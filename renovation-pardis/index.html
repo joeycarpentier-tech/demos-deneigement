@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Construction Rénovation Pardis — Rénovation résidentielle, commerciale et industrielle — Boucherville</title>
+<meta name="description" content="Entreprise de rénovation à Boucherville depuis 2019 : cuisines, salles de bain, rénovations intérieures et extérieures, projets commerciaux et industriels.">
+<style>
+:root{ --bg:#101820; --bg2:#16222e; --ink:#f2f5f7; --muted:#a7b6c2; --accent:#e0a32e; --accent2:#9c6f14; --card:#182634; --line:#2e4356; }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.demo-note{background:#f7d9e8;color:#5b2144;text-align:center;font-size:.82rem;padding:.5rem 1rem;letter-spacing:.02em;position:relative;z-index:950}
+#loader{position:fixed;inset:0;background:var(--bg);z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;transition:opacity .7s ease,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .lname{font-size:clamp(1.3rem,4vw,2.2rem);font-weight:800;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:0 1rem}
+#loader .lbar{width:min(320px,70vw);height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+#loader .lbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
+#loader .lpct{color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.2em;font-size:.85rem}
+header{position:fixed;top:0;left:0;right:0;z-index:900;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1180px;margin:0 auto;padding:.85rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.98rem}
+.logo span{color:var(--accent)}
+nav.main{display:flex;gap:1.4rem;font-size:.92rem;color:var(--muted)}
+nav.main a:hover{color:var(--ink)}
+.cta-call{background:var(--accent);color:#fff!important;padding:.55rem 1rem;border-radius:99px;font-weight:700;font-size:.9rem;white-space:nowrap}
+@media(max-width:760px){nav.main{display:none}}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:9.5rem 1.2rem 5rem;overflow:hidden}
+#bgcanvas{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,transparent 0%,var(--bg) 88%)}
+.hinner{position:relative;z-index:2;max-width:1180px;margin:0 auto;width:100%}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.28em;text-transform:uppercase;font-size:.8rem;margin-bottom:1.1rem}
+h1{font-size:clamp(2.3rem,6.2vw,4.4rem);line-height:1.04;font-weight:850;max-width:16ch}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{margin-top:1.3rem;color:var(--muted);font-size:clamp(1rem,1.6vw,1.2rem);max-width:56ch;line-height:1.65}
+.hbtns{margin-top:2.1rem;display:flex;gap:.9rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.95rem 1.7rem;border-radius:99px;font-weight:700;border:1px solid var(--line)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:none}
+.btn.ghost:hover{border-color:var(--accent)}
+.badges{margin-top:2.4rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.badges span{border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:.4rem .9rem;font-size:.83rem;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:.9rem 0;background:var(--bg2)}
+.mtrack{display:flex;gap:3rem;width:max-content;animation:mq 30s linear infinite;color:var(--muted);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:.85rem;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+section.blk{padding:5.2rem 1.2rem}
+.wrap{max-width:1180px;margin:0 auto}
+.shead{margin-bottom:2.4rem}
+.shead .kicker{margin-bottom:.6rem}
+h2{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:820;line-height:1.15}
+.shead p{color:var(--muted);margin-top:.8rem;max-width:62ch;line-height:1.65}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.card .ic{width:46px;height:46px;border-radius:12px;background:color-mix(in srgb,var(--accent) 16%,transparent);display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.card .ic svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.08rem;margin-bottom:.55rem}
+.card p{color:var(--muted);line-height:1.6;font-size:.95rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.1rem}
+.fact{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:1.7rem;text-align:center}
+.fact .big{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:850;color:var(--accent)}
+.fact .lbl{color:var(--muted);margin-top:.4rem;font-size:.92rem;line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem}
+.step{border:1px solid var(--line);border-radius:18px;padding:1.6rem;background:var(--card)}
+.step .n{font-size:2rem;font-weight:850;color:transparent;-webkit-text-stroke:1.5px var(--accent);margin-bottom:.7rem}
+.step h3{margin-bottom:.5rem;font-size:1.05rem}
+.step p{color:var(--muted);line-height:1.6;font-size:.95rem}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.split img{width:100%;height:100%;max-height:480px;object-fit:cover;border-radius:20px;border:1px solid var(--line)}
+.split .txt p{color:var(--muted);line-height:1.75;margin-top:1rem}
+.zone-list{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.2rem}
+.zone-list span{border:1px solid var(--line);border-radius:99px;padding:.4rem .95rem;font-size:.88rem;color:var(--muted)}
+form.lead{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2rem}
+form.lead .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:640px){form.lead .row{grid-template-columns:1fr}}
+form.lead label{display:block;font-size:.85rem;color:var(--muted);margin:0 0 .4rem}
+form.lead input,form.lead select,form.lead textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:.8rem 1rem;font:inherit;margin-bottom:1rem}
+form.lead button{width:100%;padding:1rem;border:none;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:1rem;cursor:pointer}
+.fmsg{margin-top:1rem;font-size:.92rem;color:var(--muted);min-height:1.2em}
+footer{border-top:1px solid var(--line);padding:2.6rem 1.2rem;background:var(--bg2)}
+.fwrap{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;color:var(--muted);font-size:.92rem;line-height:1.7}
+.fwrap strong{color:var(--ink)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <div class="lname">Construction Rénovation Pardis</div>
+  <div class="lbar"><i id="lfill"></i></div>
+  <div class="lpct"><span id="lpct">0</span>%</div>
+</div>
+<div class="demo-note">Proposition conceptuelle — démo non officielle réalisée à titre de proposition. Ce site n'est pas le site officiel de l'entreprise.</div>
+<header>
+  <div class="hwrap">
+    <div class="logo">Rénovation <span>Pardis</span></div>
+    <nav class="main">
+      <a href="#services">Services</a><a href="#apropos">À propos</a><a href="#demande">Demande en ligne</a>
+    </nav>
+    <a class="cta-call" href="tel:4385295123">438-529-5123</a>
+  </div>
+</header>
+<div class="hero">
+  <canvas id="bgcanvas"></canvas>
+  <div class="hinner">
+    <div class="kicker">Boucherville — Rive-Sud de Montréal</div>
+    <h1>Des espaces transformés, <em>une vie élevée</em>.</h1>
+    <p class="lead">Depuis 2019, Construction Rénovation Pardis transforme des espaces résidentiels, commerciaux et industriels avec précision : chaque projet raconte une histoire, livrée avec un souci du détail qui dure.</p>
+    <div class="hbtns">
+      <a class="btn primary" href="#demande">Demander une consultation</a>
+      <a class="btn ghost" href="tel:4385295123">Appeler : 438-529-5123</a>
+    </div>
+    <div class="badges"><span>En affaires depuis 2019</span><span>Résidentiel, commercial et industriel</span><span>RBQ 5819-4952-01</span></div>
+  </div>
+</div>
+<div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
+<section class="blk" id="services">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div class="kicker">Nos services</div>
+      <h2>Une expertise complète, du plan à la finition</h2>
+      <p>Une équipe expérimentée qui gère chaque étape de votre projet, avec une exécution de qualité et des délais respectés.</p>
+    </div>
+    <div class="grid"><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><h3>Gestion de projet</h3><p>Notre équipe expérimentée gère chaque étape de votre projet, en assurant la qualité de l'exécution, l'efficacité et une livraison à temps, du début à la fin.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div><h3>Rénovation intérieure</h3><p>Modernisez et transformez vos espaces intérieurs avec des designs fonctionnels, pensés pour vos besoins et votre style de vie.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg></div><h3>Rénovation extérieure</h3><p>Améliorez l'apparence et la durabilité de votre propriété avec des améliorations extérieures professionnelles et des matériaux de qualité.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20L20 4M14 4h6v6M4 14v6h6"/></svg></div><h3>Cuisines et salles de bain</h3><p>Nous concevons et construisons de belles cuisines et salles de bain qui allient style, fonctionnalité et qualité durable.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg></div><h3>Rénovation commerciale et industrielle</h3><p>Des bureaux aux entrepôts, des solutions de rénovation professionnelles qui répondent aux standards commerciaux et industriels.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 12h16M12 4v16"/></svg></div><h3>Projets de construction sur mesure</h3><p>De l'idée à la réalisation, nous construisons des solutions personnalisées qui donnent vie à votre vision, avec précision et savoir-faire.</p></div></div>
+  </div>
+</section>
+<section class="blk" style="background:var(--bg2)">
+  <div class="wrap"><div class="facts"><div class="fact reveal"><div class="big">2019</div><div class="lbl">en affaires depuis 2019</div></div><div class="fact reveal"><div class="big">3</div><div class="lbl">secteurs desservis : résidentiel, commercial et industriel</div></div><div class="fact reveal"><div class="big">Boucherville</div><div class="lbl">basée à Boucherville, sur la Rive-Sud</div></div><div class="fact reveal"><div class="big">RBQ</div><div class="lbl">licence RBQ 5819-4952-01</div></div></div></div>
+</section>
+<section class="blk" id="apropos">
+  <div class="wrap split">
+    <div class="txt reveal">
+      <div class="kicker">À propos</div>
+      <h2>L'excellence en construction, projet après projet</h2>
+      <p>Une construction de qualité repose sur l'expérience, la précision et l'attention aux détails. Des rénovations résidentielles aux projets commerciaux et industriels, notre équipe s'engage à livrer des résultats durables et de haute qualité, qui résistent à l'épreuve du temps.</p><p>Nous travaillons en étroite collaboration avec nos clients pour transformer leur vision en réalité, tout en maintenant les plus hauts standards de fabrication et de fiabilité.</p>
+      <div class="zone-list"><span>Boucherville</span><span>Longueuil</span><span>Brossard</span><span>Sainte-Julie</span><span>Montréal</span><span>Rive-Sud</span></div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=80" alt="Chantier de rénovation" loading="lazy">
+  </div>
+</section>
+<section class="blk" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div class="kicker">Comment ça marche</div>
+      <h2>Votre projet, bien mené du début à la fin</h2>
+    </div>
+    <div class="steps"><div class="step reveal"><div class="n">&#8594;</div><h3>Demandez une consultation</h3><p>Par le formulaire ou par téléphone : parlez-nous de votre projet, résidentiel, commercial ou industriel.</p></div><div class="step reveal"><div class="n">&#8594;</div><h3>On planifie ensemble</h3><p>On travaille étroitement avec vous pour transformer votre vision en un plan clair, avec des standards élevés.</p></div><div class="step reveal"><div class="n">&#8594;</div><h3>On livre avec précision</h3><p>Une exécution soignée et durable, livrée dans les délais convenus.</p></div></div>
+  </div>
+</section>
+<section class="blk" id="demande">
+  <div class="wrap split">
+    <div class="txt reveal">
+      <div class="kicker">Demande en ligne</div>
+      <h2>Parlez-nous de votre projet</h2>
+      <p>Remplissez le formulaire et on vous rappelle pour discuter de votre projet et planifier votre consultation.</p>
+      <p style="margin-top:1.2rem">Par téléphone : <strong style="color:var(--ink)">438-529-5123</strong><br>840, rue Hélène-Boullé, unité 5, Boucherville (Québec) J4B 2A7</p>
+    </div>
+    <form class="lead reveal" id="leadform" novalidate>
+      <div class="row">
+        <div><label for="f-nom">Nom</label><input id="f-nom" name="nom" required autocomplete="name"></div>
+        <div><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" required autocomplete="tel"></div>
+      </div>
+      <label for="f-service">Service demandé</label>
+      <select id="f-service" name="service"><option>Rénovation résidentielle</option><option>Cuisine ou salle de bain</option><option>Rénovation intérieure</option><option>Rénovation extérieure</option><option>Projet commercial</option><option>Projet industriel</option><option>Autre</option></select>
+      <label for="f-msg">Décrivez votre projet</label>
+      <textarea id="f-msg" name="message" rows="4"></textarea>
+      <button type="submit">Envoyer ma demande</button>
+      <div class="fmsg" id="fmsg" role="status"></div>
+    </form>
+  </div>
+</section>
+<footer>
+  <div class="fwrap">
+    <div><strong>Construction Rénovation Pardis</strong><br>840, rue Hélène-Boullé, unité 5, Boucherville (Québec) J4B 2A7</div>
+    <div>Téléphone : 438-529-5123<br>Résidentiel — Commercial — Industriel — Cuisines et salles de bain</div>
+    <div>Maquette de proposition — réalisée à titre de démonstration.</div>
+  </div>
+</footer>
+<script>
+(function(){
+  var fill=document.getElementById('lfill'), pct=document.getElementById('lpct'), loader=document.getElementById('loader');
+  var p=0, iv=setInterval(function(){ p=Math.min(96,p+Math.random()*16); fill.style.width=p+'%'; pct.textContent=Math.floor(p); },140);
+  function closeLoader(){ clearInterval(iv); fill.style.width='100%'; pct.textContent='100'; setTimeout(function(){ loader.classList.add('done'); },250); }
+  window.addEventListener('load',function(){ setTimeout(closeLoader,350); });
+  setTimeout(closeLoader,3200);
+  setTimeout(function(){ loader.classList.add('done'); },4500);
+})();
+</script>
+<script>
+(function(){
+  var cv=document.getElementById('bgcanvas'), ctx=cv.getContext('2d');
+  var W,H,parts=[],MOTION='grid', A1='#e0a32e', A2='#9c6f14', t=0;
+  function resize(){ W=cv.width=cv.offsetWidth; H=cv.height=cv.offsetHeight; }
+  resize(); window.addEventListener('resize',resize);
+  function mk(){ return { x:Math.random()*W, y:Math.random()*H, s:Math.random()*1.8+.4,
+      vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35, r:Math.random()*Math.PI*2, vr:(Math.random()-.5)*.01, ph:Math.random()*6.283 }; }
+  for(var i=0;i<70;i++) parts.push(mk());
+  function tick(){
+    t+=.012;
+    ctx.clearRect(0,0,W,H);
+    if(MOTION==='waves'){
+      for(var w=0;w<4;w++){
+        ctx.beginPath();
+        for(var x=0;x<=W;x+=14){ var y=H*.55+w*36+Math.sin(x*.008+t*1.4+w)*16; if(x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+        ctx.strokeStyle=(w%2?A2:A1); ctx.globalAlpha=.20; ctx.lineWidth=1.6; ctx.stroke();
+      }
+      ctx.globalAlpha=1;
+    }
+    for(var i=0;i<parts.length;i++){ var q=parts[i];
+      if(MOTION==='water'){ q.y+=Math.sin(t+q.ph)*.18; q.x+=q.s*.25; if(q.x>W+12){q.x=-12;q.y=Math.random()*H;}
+        ctx.beginPath(); ctx.ellipse(q.x,q.y,q.s*9,q.s*2.6,0,0,6.283); ctx.fillStyle=(i%3?A1:A2); ctx.globalAlpha=.14; ctx.fill(); }
+      else if(MOTION==='sparks'){ q.y-=q.s*1.5; q.x+=Math.sin(q.r+=.05)*.6; if(q.y<-8){q.y=H+8;q.x=Math.random()*W;}
+        ctx.beginPath(); ctx.arc(q.x,q.y,q.s*1.3,0,6.283); ctx.fillStyle=(i%4?A1:A2); ctx.globalAlpha=.55; ctx.fill(); }
+      else if(MOTION==='grid'){ q.x+=q.vx; q.y+=q.vy; if(q.x<0||q.x>W)q.vx*=-1; if(q.y<0||q.y>H)q.vy*=-1;
+        ctx.beginPath(); ctx.arc(q.x,q.y,2,0,6.283); ctx.fillStyle=A1; ctx.globalAlpha=.5; ctx.fill();
+        for(var j=i+1;j<parts.length;j++){ var o=parts[j], dx=q.x-o.x, dy=q.y-o.y; if(dx*dx+dy*dy<11000){ ctx.beginPath(); ctx.moveTo(q.x,q.y); ctx.lineTo(o.x,o.y); ctx.strokeStyle=A2; ctx.globalAlpha=.10; ctx.lineWidth=1; ctx.stroke(); } } }
+      else if(MOTION==='speed'){ q.x+=q.s*2.6; q.y+=q.s*.6; if(q.x>W+30){q.x=-30;q.y=Math.random()*H;}
+        ctx.beginPath(); ctx.moveTo(q.x,q.y); ctx.lineTo(q.x-q.s*24,q.y-q.s*6.5); ctx.strokeStyle=(i%3?A1:A2); ctx.globalAlpha=.18; ctx.lineWidth=1.6; ctx.stroke(); }
+      else if(MOTION==='rings'){ q.r+=q.vr; q.x+=q.vx; q.y+=q.vy; if(q.x<0||q.x>W)q.vx*=-1; if(q.y<0||q.y>H)q.vy*=-1;
+        ctx.beginPath(); ctx.arc(q.x,q.y,(q.s*14)%26+4,0,6.283); ctx.strokeStyle=A1; ctx.globalAlpha=.10; ctx.lineWidth=1.4; ctx.stroke(); }
+      else if(MOTION==='rise'){ q.y-=q.s*.55; q.x+=Math.sin(q.r+=.01)*.25; if(q.y<-10){q.y=H+10;q.x=Math.random()*W;}
+        ctx.beginPath(); ctx.arc(q.x,q.y,q.s*1.8,0,6.283); ctx.fillStyle=(i%3?A1:A2); ctx.globalAlpha=.30; ctx.fill(); }
+      else if(MOTION==='waves'){ q.y-=q.s*.2; if(q.y<-8){q.y=H+8;} ctx.beginPath(); ctx.arc(q.x,q.y,q.s*1.2,0,6.283); ctx.fillStyle=A1; ctx.globalAlpha=.25; ctx.fill(); }
+      ctx.globalAlpha=1;
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+  var items=["Rénovation résidentielle","Commercial et industriel","Cuisines","Salles de bain","Boucherville"];
+  var mhtml=items.map(function(x){return '<span>'+x+'</span>';}).join('');
+  document.getElementById('mtrack').innerHTML=mhtml+mhtml;
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
+  setTimeout(function(){ els.forEach(function(el){ el.classList.add('in'); }); },4000);
+  var form=document.getElementById('leadform'), msg=document.getElementById('fmsg');
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var nom=document.getElementById('f-nom').value.trim(), tel=document.getElementById('f-tel').value.trim();
+    if(!nom||!tel){ msg.textContent='Merci d\u2019indiquer votre nom et votre t\u00e9l\u00e9phone.'; return; }
+    msg.textContent='Envoi en cours\u2026';
+    var data={ nom:nom, telephone:tel, service:document.getElementById('f-service').value,
+               message:document.getElementById('f-msg').value, entreprise:'Construction Rénovation Pardis', _subject:'Demande via la maquette \u2014 Construction Rénovation Pardis' };
+    fetch('https://formsubmit.co/ajax/joeycarpentier01@gmail.com',{ method:'POST',
+      headers:{ 'Content-Type':'application/json', 'Accept':'application/json' }, body:JSON.stringify(data) })
+    .then(function(r){ return r.json(); })
+    .then(function(){ msg.textContent='Merci ! Votre demande a bien \u00e9t\u00e9 envoy\u00e9e. On vous rappelle rapidement.'; form.reset(); })
+    .catch(function(){ msg.textContent='Petit souci d\u2019envoi \u2014 appelez-nous au 438-529-5123 et on s\u2019en occupe.'; });
+  });
+})();
+</script>
+</body>
+</html>
