@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Armoires et Vanités LM — Armoires de cuisine et vanités sur mesure — Boucherville — Montérégie</title>
+<meta name="description" content="Armoires et Vanités LM à Boucherville, depuis 2003 : armoires de cuisine et vanités sur mesure, comptoirs, conception 3D et projets clé en main.">
+<style>
+:root{
+  --bg:#17120e; --bg2:#211a14; --ink:#f6efe6; --muted:#c0ab94; --accent:#c98d4e; --accent2:#8f5f27; --card:#241c15; --line:#423527;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.demo-note{background:#f7d9e8;color:#5b2144;text-align:center;font-size:.82rem;padding:.5rem 1rem;letter-spacing:.02em}
+#loader{position:fixed;inset:0;background:var(--bg);z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;transition:opacity .7s ease,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .lname{font-size:clamp(1.4rem,4vw,2.4rem);font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+#loader .lbar{width:min(320px,70vw);height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+#loader .lbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
+#loader .lpct{color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.2em;font-size:.85rem}
+header{position:fixed;top:0;left:0;right:0;z-index:900;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.demo-note{position:relative;z-index:950}
+.hwrap{max-width:1180px;margin:0 auto;padding:.85rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:1rem}
+.logo span{color:var(--accent)}
+nav.main{display:flex;gap:1.4rem;font-size:.92rem;color:var(--muted)}
+nav.main a:hover{color:var(--ink)}
+.cta-call{background:var(--accent);color:#fff!important;padding:.55rem 1rem;border-radius:99px;font-weight:700;font-size:.9rem;white-space:nowrap}
+@media(max-width:760px){nav.main{display:none}}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:9.5rem 1.2rem 5rem;overflow:hidden}
+#bgcanvas{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,transparent 0%,var(--bg) 88%)}
+.hinner{position:relative;z-index:2;max-width:1180px;margin:0 auto;width:100%}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.28em;text-transform:uppercase;font-size:.8rem;margin-bottom:1.1rem}
+h1{font-size:clamp(2.3rem,6.2vw,4.4rem);line-height:1.04;font-weight:850;max-width:15ch}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{margin-top:1.3rem;color:var(--muted);font-size:clamp(1rem,1.6vw,1.2rem);max-width:56ch;line-height:1.65}
+.hbtns{margin-top:2.1rem;display:flex;gap:.9rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.95rem 1.7rem;border-radius:99px;font-weight:700;border:1px solid var(--line)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:none}
+.btn.ghost:hover{border-color:var(--accent)}
+.badges{margin-top:2.4rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.badges span{border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:.4rem .9rem;font-size:.83rem;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:.9rem 0;background:var(--bg2)}
+.mtrack{display:flex;gap:3rem;width:max-content;animation:mq 30s linear infinite;color:var(--muted);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:.85rem;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+section.blk{padding:5.2rem 1.2rem}
+.wrap{max-width:1180px;margin:0 auto}
+.shead{margin-bottom:2.4rem}
+.shead .kicker{margin-bottom:.6rem}
+h2{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:820;line-height:1.15}
+.shead p{color:var(--muted);margin-top:.8rem;max-width:62ch;line-height:1.65}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.card .ic{width:46px;height:46px;border-radius:12px;background:color-mix(in srgb,var(--accent) 16%,transparent);display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.card .ic svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.08rem;margin-bottom:.55rem}
+.card p{color:var(--muted);line-height:1.6;font-size:.95rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.1rem}
+.fact{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:1.7rem;text-align:center}
+.fact .big{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:850;color:var(--accent)}
+.fact .lbl{color:var(--muted);margin-top:.4rem;font-size:.92rem;line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem;counter-reset:st}
+.step{border:1px solid var(--line);border-radius:18px;padding:1.6rem;background:var(--card)}
+.step .n{font-size:2rem;font-weight:850;color:transparent;-webkit-text-stroke:1.5px var(--accent);margin-bottom:.7rem}
+.step h3{margin-bottom:.5rem;font-size:1.05rem}
+.step p{color:var(--muted);line-height:1.6;font-size:.95rem}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.split img{width:100%;height:100%;max-height:480px;object-fit:cover;border-radius:20px;border:1px solid var(--line)}
+.split .txt p{color:var(--muted);line-height:1.75;margin-top:1rem}
+.zone-list{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.2rem}
+.zone-list span{border:1px solid var(--line);border-radius:99px;padding:.4rem .95rem;font-size:.88rem;color:var(--muted)}
+form.lead{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2rem}
+form.lead .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:640px){form.lead .row{grid-template-columns:1fr}}
+form.lead label{display:block;font-size:.85rem;color:var(--muted);margin:0 0 .4rem}
+form.lead input,form.lead select,form.lead textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:.8rem 1rem;font:inherit;margin-bottom:1rem}
+form.lead button{width:100%;padding:1rem;border:none;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:1rem;cursor:pointer}
+.fmsg{margin-top:1rem;font-size:.92rem;color:var(--muted);min-height:1.2em}
+footer{border-top:1px solid var(--line);padding:2.6rem 1.2rem;background:var(--bg2)}
+.fwrap{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;color:var(--muted);font-size:.92rem;line-height:1.7}
+.fwrap strong{color:var(--ink)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true"><div class="lname">Armoires et Vanités LM</div><div class="lbar"><i id="lfill"></i></div><div class="lpct"><span id="lpct">0</span>%</div></div>
+<div class="demo-note">Proposition conceptuelle — démo non officielle réalisée à titre de proposition. Ce site n'est pas le site officiel de l'entreprise.</div>
+<header><div class="hwrap"><div class="logo">Armoires et Vanités <span>LM</span></div><nav class="main"><a href="#services">Services</a><a href="#apropos">À propos</a><a href="#demande">Demande en ligne</a></nav><a class="cta-call" href="tel:4506558057">450-655-8057</a></div></header>
+<div class="hero"><canvas id="bgcanvas"></canvas><div class="hinner"><div class="kicker">Boucherville — Montérégie</div><h1>Si vous l'avez imaginé, <em>nous pouvons le réaliser</em>.</h1><p class="lead">Armoires de cuisine et vanités de salle de bain conçues sur mesure, avec planification personnalisée, plan 3D par ordinateur et projet clé en main, depuis 2003.</p><div class="hbtns"><a class="btn primary" href="#demande">Demander une soumission</a><a class="btn ghost" href="tel:4506558057">Appeler : 450-655-8057</a></div><div class="badges"><span>Sur mesure</span><span>Conception 3D</span><span>Projets clé en main</span></div></div></div>
+<div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
+<section class="blk" id="services"><div class="wrap"><div class="shead reveal"><div class="kicker">Nos services</div><h2>Cuisine et salle de bain, sur mesure</h2><p>Un large éventail de matériaux et de produits, dont 95 % sont fabriqués au Québec selon l'entreprise.</p></div><div class="grid"><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><h3>Armoires de cuisine sur mesure</h3><p>Des armoires conçues sur mesure, sans vous conformer aux dimensions standards des grands détaillants : bois, polyester, mélamine et plus.</p></div>
+<div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg></div><h3>Vanités de salle de bain</h3><p>Un excellent choix de vanités sur mesure qui s'allie à n'importe quel décor.</p></div>
+<div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div><h3>Comptoirs</h3><p>Une panoplie de comptoirs pour cuisine et salle de bain, dont le granit et le quartz.</p></div>
+<div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-8"/><path d="M2 20h20"/></svg></div><h3>Conception 3D</h3><p>Un plan 3D par ordinateur pour visualiser votre projet avant de signer, avec estimation des coûts.</p></div>
+<div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6c-2.3 4.4-9.3 9-9.3 9z"/></svg></div><h3>Planification sur mesure</h3><p>Couleurs, textures, formes et matériaux : vous choisissez, et l'équipe conçoit un plan de meuble personnalisé, avec éviers et robinetterie.</p></div>
+<div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg></div><h3>Projets clé en main</h3><p>Prise de mesures à domicile, démontage des meubles existants, installation des nouveaux et travaux connexes si nécessaire.</p></div>
+</div></div></section>
+<section class="blk" style="background:var(--bg2)"><div class="wrap"><div class="facts"><div class="fact reveal"><div class="big">Depuis 2003</div><div class="lbl">fondée par l'ébéniste Claude Laflamme</div></div>
+<div class="fact reveal"><div class="big">95 %</div><div class="lbl">des produits fabriqués au Québec, selon le site</div></div>
+<div class="fact reveal"><div class="big">3D</div><div class="lbl">des plans par ordinateur pour visualiser votre projet</div></div>
+<div class="fact reveal"><div class="big">Clé en main</div><div class="lbl">de la conception à l'installation</div></div>
+</div></div></section>
+<section class="blk" id="apropos"><div class="wrap split"><div class="txt reveal"><div class="kicker">À propos</div><h2>Des experts à votre service, depuis 2003</h2><p>Depuis son établissement en 2003 par l'ébéniste chevronné Claude Laflamme, Armoires et Vanités LM n'a cessé de grandir, avec des armoires, des vanités et des comptoirs de fabricants reconnus à l'échelle nationale et internationale.</p><p>Passez en magasin pour témoigner de la vaste sélection exposée dans la salle de montre, et laissez l'équipe professionnelle et attentionnée vous guider dans vos projets de rénovation.</p><div class="zone-list"><span>Boucherville</span><span>Longueuil</span><span>Brossard</span><span>Saint-Bruno-de-Montarville</span><span>Sainte-Julie</span><span>Saint-Lambert</span><span>Varennes</span></div></div><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&q=80" alt="Cuisine avec armoires sur mesure" loading="lazy"></div></section>
+<section class="blk" style="background:var(--bg2)"><div class="wrap"><div class="shead reveal"><div class="kicker">Comment ça marche</div><h2>Simple, de l'idée à l'installation</h2></div><div class="steps"><div class="step reveal"><div class="n">&#8594;</div><h3>Passez en magasin ou écrivez</h3><p>Découvrez la sélection en salle de montre à Boucherville et partagez vos préférences de couleurs, textures et matériaux.</p></div>
+<div class="step reveal"><div class="n">&#8594;</div><h3>Visualisez en 3D</h3><p>Un représentant conçoit un plan 3D par ordinateur et vous fournit une estimation des coûts.</p></div>
+<div class="step reveal"><div class="n">&#8594;</div><h3>On installe, clé en main</h3><p>Signature du contrat, prise de mesures à domicile, démontage et installation de vos nouveaux meubles.</p></div>
+</div></div></section>
+<section class="blk" id="demande"><div class="wrap split"><div class="txt reveal"><div class="kicker">Demande en ligne</div><h2>Parlez-nous de votre cuisine ou salle de bain</h2><p>Remplissez le formulaire et l'équipe vous recontactera pour discuter de votre projet sur mesure.</p><p style="margin-top:1.2rem">Par téléphone : <strong style="color:var(--ink)">450-655-8057</strong><br>135, chemin du Tremblay, Boucherville (Québec)</p></div>
+<form class="lead reveal" id="leadform" novalidate><div class="row"><div><label for="f-nom">Nom</label><input id="f-nom" name="nom" required autocomplete="name"></div><div><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" required autocomplete="tel"></div></div><label for="f-service">Service demandé</label><select id="f-service" name="service"><option>Armoires de cuisine sur mesure</option><option>Vanités de salle de bain</option><option>Comptoirs</option><option>Conception 3D</option><option>Planification sur mesure</option><option>Projets clé en main</option><option>Autre</option></select><label for="f-msg">Décrivez votre projet</label><textarea id="f-msg" name="message" rows="4"></textarea><button type="submit">Envoyer ma demande</button><div class="fmsg" id="fmsg" role="status"></div></form></div></section>
+<footer><div class="fwrap"><div><strong>Armoires et Vanités LM</strong><br>135, chemin du Tremblay, Boucherville (Québec)</div><div>Téléphone : 450-655-8057<br>Armoires de cuisine — Vanités — Comptoirs — Conception 3D</div><div>Maquette de proposition — réalisée à titre de démonstration.</div></div></footer>
+<script>
+(function(){ var fill=document.getElementById('lfill'), pct=document.getElementById('lpct'), loader=document.getElementById('loader'); var p=0, iv=setInterval(function(){ p=Math.min(96,p+Math.random()*16); fill.style.width=p+'%'; pct.textContent=Math.floor(p); },140); function closeLoader(){ clearInterval(iv); fill.style.width='100%'; pct.textContent='100'; setTimeout(function(){ loader.classList.add('done'); },250); } window.addEventListener('load',function(){ setTimeout(closeLoader,350); }); setTimeout(closeLoader,3200); setTimeout(function(){ loader.classList.add('done'); },4500); })();
+</script>
+<script>
+(function(){
+  var cv=document.getElementById('bgcanvas'), ctx=cv.getContext('2d');
+  var W,H,parts=[],MOTION='blueprint', A1='#c98d4e', A2='#8f5f27';
+  function resize(){ W=cv.width=cv.offsetWidth; H=cv.height=cv.offsetHeight; }
+  resize(); window.addEventListener('resize',resize);
+  function mk(){ return { x:Math.random()*W, y:Math.random()*H, s:Math.random()*1.8+.4, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35, r:Math.random()*Math.PI*2, vr:(Math.random()-.5)*.01 }; }
+  for(var i=0;i<70;i++) parts.push(mk());
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<parts.length;i++){ var q=parts[i];
+      if(MOTION==='petals'){ q.y+=q.s*.45; q.x+=Math.sin(q.r+=.015)*.6; if(q.y>H+12){q.y=-12;q.x=Math.random()*W;} }
+      else if(MOTION==='glow'){ q.y-=q.s*.55; q.x+=Math.sin(q.r+=.01)*.25; if(q.y<-10){q.y=H+10;q.x=Math.random()*W;} }
+      else if(MOTION==='tracks'){ q.x+=q.s*2.2; q.y+=q.s*.55; if(q.x>W+30){q.x=-30;q.y=Math.random()*H;} }
+      else if(MOTION==='drops'){ q.y+=q.s*2.6; q.x+=.2; if(q.y>H+16){q.y=-16;q.x=Math.random()*W;} }
+      else if(MOTION==='asphalt'){ q.x-=q.s*2.8; if(q.x<-30){q.x=W+30;q.y=Math.random()*H;} }
+      else if(MOTION==='leaves'){ q.y+=q.s*.35; q.x+=Math.sin(q.r+=.02)*.8; q.vr+=.001; if(q.y>H+12){q.y=-12;q.x=Math.random()*W;} }
+      else { q.r+=q.vr; q.x+=q.vx; q.y+=q.vy; if(q.x<0||q.x>W)q.vx*=-1; if(q.y<0||q.y>H)q.vy*=-1; }
+      ctx.beginPath();
+      if(MOTION==='blueprint'){ ctx.arc(q.x,q.y,(q.s*14)%26+4,0,6.283); ctx.strokeStyle=A1; ctx.globalAlpha=.10; ctx.lineWidth=1.4; ctx.stroke(); }
+      else if(MOTION==='tracks'||MOTION==='asphalt'){ ctx.moveTo(q.x,q.y); ctx.lineTo(q.x-q.s*22,q.y-q.s*5); ctx.strokeStyle=A2; ctx.globalAlpha=.16; ctx.lineWidth=1.6; ctx.stroke(); }
+      else if(MOTION==='drops'){ ctx.moveTo(q.x,q.y); ctx.lineTo(q.x-2,q.y+q.s*12); ctx.strokeStyle=A1; ctx.globalAlpha=.28; ctx.lineWidth=1.6; ctx.stroke(); }
+      else if(MOTION==='leaves'){ ctx.ellipse(q.x,q.y,q.s*5,q.s*2.6,q.r,0,6.283); ctx.fillStyle=(i%3?A1:A2); ctx.globalAlpha=.22; ctx.fill(); }
+      else if(MOTION==='petals'){ ctx.ellipse(q.x,q.y,q.s*4.4,q.s*2.2,q.r,0,6.283); ctx.fillStyle=(i%3?A1:A2); ctx.globalAlpha=.30; ctx.fill(); }
+      else { ctx.arc(q.x,q.y,q.s*1.7,0,6.283); ctx.fillStyle=(i%3?A1:A2); ctx.globalAlpha=.35; ctx.fill(); }
+      ctx.globalAlpha=1;
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+  var items=["Armoires de cuisine","Vanités","Comptoirs","Conception 3D","Sur mesure","Boucherville — Montérégie"];
+  var html=items.map(function(t){return '<span>'+t+'</span>';}).join('');
+  document.getElementById('mtrack').innerHTML=html+html;
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.12}); els.forEach(function(el){ io.observe(el); }); } else { els.forEach(function(el){ el.classList.add('in'); }); }
+  setTimeout(function(){ els.forEach(function(el){ el.classList.add('in'); }); },4000);
+  var form=document.getElementById('leadform'), msg=document.getElementById('fmsg');
+  form.addEventListener('submit',function(ev){ ev.preventDefault(); var nom=document.getElementById('f-nom').value.trim(), tel=document.getElementById('f-tel').value.trim(); if(!nom||!tel){ msg.textContent='Merci d\u2019indiquer votre nom et votre téléphone.'; return; } msg.textContent='Envoi en cours\u2026'; var data={ nom:nom, telephone:tel, service:document.getElementById('f-service').value, message:document.getElementById('f-msg').value, entreprise:'Armoires et Vanités LM', _subject:'Demande via la maquette — Armoires et Vanités LM' }; fetch('https://formsubmit.co/ajax/joeycarpentier01@gmail.com',{ method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' }, body:JSON.stringify(data) }).then(function(r){ return r.json(); }).then(function(){ msg.textContent='Merci ! Votre demande a bien été envoyée. On vous rappelle rapidement.'; form.reset(); }).catch(function(){ msg.textContent='Petit souci d\u2019envoi — appelez-nous au 450-655-8057 et on s\u2019en occupe.'; }); });
+})();
+</script>
+</body>
+</html>
