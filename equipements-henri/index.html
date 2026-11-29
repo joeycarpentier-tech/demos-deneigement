@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Équipements Henri — Location de toilettes portables et de clôtures temporaires — Mont-Saint-Hilaire</title>
+<meta name="description" content="Location de toilettes portables et de clôtures temporaires à Montréal et sur la Rive-Sud : livraison, installation, entretien et ramassage.">
+<style>
+:root{
+  --bg:#0a1420; --bg2:#0f1d2e; --ink:#eef6fa; --muted:#9db8c6;
+  --accent:#22b8d8; --accent2:#147a94; --card:#122334; --line:#274155;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.demo-note{background:#f7d9e8;color:#5b2144;text-align:center;font-size:.82rem;padding:.5rem 1rem;letter-spacing:.02em;position:relative;z-index:950}
+#loader{position:fixed;inset:0;background:var(--bg);z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;transition:opacity .7s ease,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .lname{font-size:clamp(1.4rem,4vw,2.4rem);font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:0 1rem}
+#loader .lbar{width:min(320px,70vw);height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+#loader .lbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
+#loader .lpct{color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.2em;font-size:.85rem}
+header{position:fixed;top:0;left:0;right:0;z-index:900;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1180px;margin:0 auto;padding:.85rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:1rem}
+.logo span{color:var(--accent)}
+nav.main{display:flex;gap:1.4rem;font-size:.92rem;color:var(--muted)}
+nav.main a:hover{color:var(--ink)}
+.cta-call{background:var(--accent);color:#fff!important;padding:.55rem 1rem;border-radius:99px;font-weight:700;font-size:.9rem;white-space:nowrap}
+@media(max-width:760px){nav.main{display:none}}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:9.5rem 1.2rem 5rem;overflow:hidden}
+#bgcanvas{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,transparent 0%,var(--bg) 88%)}
+.hinner{position:relative;z-index:2;max-width:1180px;margin:0 auto;width:100%}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.28em;text-transform:uppercase;font-size:.8rem;margin-bottom:1.1rem}
+h1{font-size:clamp(2.3rem,6.2vw,4.4rem);line-height:1.04;font-weight:850;max-width:16ch}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{margin-top:1.3rem;color:var(--muted);font-size:clamp(1rem,1.6vw,1.2rem);max-width:56ch;line-height:1.65}
+.hbtns{margin-top:2.1rem;display:flex;gap:.9rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.95rem 1.7rem;border-radius:99px;font-weight:700;border:1px solid var(--line)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:none}
+.btn.ghost:hover{border-color:var(--accent)}
+.badges{margin-top:2.4rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.badges span{border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:.4rem .9rem;font-size:.83rem;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:.9rem 0;background:var(--bg2)}
+.mtrack{display:flex;gap:3rem;width:max-content;animation:mq 30s linear infinite;color:var(--muted);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:.85rem;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+section.blk{padding:5.2rem 1.2rem}
+.wrap{max-width:1180px;margin:0 auto}
+.shead{margin-bottom:2.4rem}
+.shead .kicker{margin-bottom:.6rem}
+h2{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:820;line-height:1.15}
+.shead p{color:var(--muted);margin-top:.8rem;max-width:62ch;line-height:1.65}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.card .ic{width:46px;height:46px;border-radius:12px;background:color-mix(in srgb,var(--accent) 16%,transparent);display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.card .ic svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.08rem;margin-bottom:.55rem}
+.card p{color:var(--muted);line-height:1.6;font-size:.95rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.1rem}
+.fact{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:1.7rem;text-align:center}
+.fact .big{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:850;color:var(--accent)}
+.fact .lbl{color:var(--muted);margin-top:.4rem;font-size:.92rem;line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.1rem}
+.step{border:1px solid var(--line);border-radius:18px;padding:1.6rem;background:var(--card)}
+.step .n{font-size:2rem;font-weight:850;color:transparent;-webkit-text-stroke:1.5px var(--accent);margin-bottom:.7rem}
+.step h3{margin-bottom:.5rem;font-size:1.05rem}
+.step p{color:var(--muted);line-height:1.6;font-size:.95rem}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.split img{width:100%;height:100%;max-height:480px;object-fit:cover;border-radius:20px;border:1px solid var(--line)}
+.split .txt p{color:var(--muted);line-height:1.75;margin-top:1rem}
+.zone-list{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.2rem}
+.zone-list span{border:1px solid var(--line);border-radius:99px;padding:.4rem .95rem;font-size:.88rem;color:var(--muted)}
+form.lead{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2rem}
+form.lead .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:640px){form.lead .row{grid-template-columns:1fr}}
+form.lead label{display:block;font-size:.85rem;color:var(--muted);margin:0 0 .4rem}
+form.lead input,form.lead select,form.lead textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:.8rem 1rem;font:inherit;margin-bottom:1rem}
+form.lead button{width:100%;padding:1rem;border:none;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:1rem;cursor:pointer}
+.fmsg{margin-top:1rem;font-size:.92rem;color:var(--muted);min-height:1.2em}
+footer{border-top:1px solid var(--line);padding:2.6rem 1.2rem;background:var(--bg2)}
+.fwrap{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;color:var(--muted);font-size:.92rem;line-height:1.7}
+.fwrap strong{color:var(--ink)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <div class="lname">Équipements Henri</div>
+  <div class="lbar"><i id="lfill"></i></div>
+  <div class="lpct"><span id="lpct">0</span>%</div>
+</div>
+<div class="demo-note">Proposition conceptuelle — démo non officielle réalisée à titre de proposition. Ce site n'est pas le site officiel de l'entreprise.</div>
+<header>
+  <div class="hwrap">
+    <div class="logo">Équipements <span>Henri</span></div>
+    <nav class="main">
+      <a href="#services">Services</a><a href="#apropos">À propos</a><a href="#demande">Demande en ligne</a>
+    </nav>
+    <a class="cta-call" href="tel:4384931085">438-493-1085</a>
+  </div>
+</header>
+
+<div class="hero">
+  <canvas id="bgcanvas"></canvas>
+  <div class="hinner">
+    <div class="kicker">Mont-Saint-Hilaire — Montréal et la Rive-Sud</div>
+    <h1>Votre chantier, <em>équipé et sécurisé</em>.</h1>
+    <p class="lead">Location de toilettes portables et de clôtures temporaires pour vos chantiers de construction, vos événements et vos projets temporaires — avec livraison, installation, entretien et ramassage.</p>
+    <div class="hbtns">
+      <a class="btn primary" href="#demande">Faire une demande de location</a>
+      <a class="btn ghost" href="tel:4384931085">Appeler : 438-493-1085</a>
+    </div>
+    <div class="badges"><span>Toilettes portables</span><span>Clôtures temporaires</span><span>Livraison, installation, entretien et ramassage</span></div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
+
+<section class="blk" id="services">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div class="kicker">Nos services</div>
+      <h2>Notre priorité : votre satisfaction</h2>
+      <p>Des solutions fiables pour assurer la sécurité et la propreté de votre site, partout dans la grande région de Montréal.</p>
+    </div>
+    <div class="grid"><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><h3>Location de toilettes portables</h3><p>Des toilettes portables idéales pour les chantiers de construction, les événements et les projets temporaires, à Montréal et sur la Rive-Sud.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg></div><h3>Location de clôtures temporaires</h3><p>Des clôtures de chantier robustes, installées rapidement pour sécuriser vos chantiers et vos projets temporaires.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg></div><h3>Livraison et installation</h3><p>On livre et on installe vos équipements rapidement, partout dans la grande région de Montréal.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.2 4.2 0 0 0-5.6 5.6L3 18l3 3 6.1-6.1a4.2 4.2 0 0 0 5.6-5.6l-3 3-2.4-.7-.7-2.4 3-2.9z"/></svg></div><h3>Entretien et ramassage</h3><p>On s'occupe de l'entretien de vos toilettes portables pendant la location, puis du ramassage à la fin.</p></div></div>
+  </div>
+</section>
+
+<section class="blk" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="facts"><div class="fact reveal"><div class="big">2</div><div class="lbl">services spécialisés : toilettes portables et clôtures temporaires</div></div><div class="fact reveal"><div class="big">Montréal</div><div class="lbl">et toute la Rive-Sud desservis</div></div><div class="fact reveal"><div class="big">Mont-Saint-Hilaire</div><div class="lbl">notre base, au cœur de la Montérégie</div></div><div class="fact reveal"><div class="big">8 h à 18 h</div><div class="lbl">du lundi au vendredi, pour vos demandes de location</div></div></div>
+  </div>
+</section>
+
+<section class="blk" id="apropos">
+  <div class="wrap split">
+    <div class="txt reveal">
+      <div class="kicker">À propos</div>
+      <h2>Un partenaire de confiance pour vos chantiers</h2>
+      <p>Équipements Henri est un partenaire de confiance basé à Mont-Saint-Hilaire, spécialisé dans la location de toilettes portables et de clôtures de chantier.</p><p>Chantiers de construction, événements ou projets temporaires : on vous offre un service rapide et professionnel, de la livraison jusqu'au ramassage.</p>
+      <div class="zone-list"><span>Mont-Saint-Hilaire</span><span>Montréal</span><span>Rive-Sud</span><span>Grande région de Montréal</span></div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1200&q=80" alt="Chantier de construction équipé par Équipements Henri" loading="lazy">
+  </div>
+</section>
+
+<section class="blk" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div class="kicker">Comment ça marche</div>
+      <h2>Votre demande de location, en trois étapes</h2>
+    </div>
+    <div class="steps"><div class="step reveal"><div class="n">&#8594;</div><h3>Faites votre demande</h3><p>Par le formulaire ou par téléphone : dites-nous ce qu'il vous faut, où et pour quand.</p></div><div class="step reveal"><div class="n">&#8594;</div><h3>On livre et on installe</h3><p>Vos toilettes portables et vos clôtures arrivent sur votre site, installées et prêtes.</p></div><div class="step reveal"><div class="n">&#8594;</div><h3>On entretient et on ramasse</h3><p>Entretien pendant la location, ramassage à la fin — vous n'avez rien à gérer.</p></div></div>
+  </div>
+</section>
+
+<section class="blk" id="demande">
+  <div class="wrap split">
+    <div class="txt reveal">
+      <div class="kicker">Demande en ligne</div>
+      <h2>Faites votre demande de location</h2>
+      <p>Remplissez le formulaire et on vous revient rapidement avec la disponibilité pour votre chantier ou votre événement.</p>
+      <p style="margin-top:1.2rem">Par téléphone : <strong style="color:var(--ink)">438-493-1085</strong><br>Mont-Saint-Hilaire (Québec)</p>
+    </div>
+    <form class="lead reveal" id="leadform" novalidate>
+      <div class="row">
+        <div><label for="f-nom">Nom</label><input id="f-nom" name="nom" required autocomplete="name"></div>
+        <div><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" required autocomplete="tel"></div>
+      </div>
+      <label for="f-service">Équipement demandé</label>
+      <select id="f-service" name="service"><option>Toilettes portables</option><option>Clôtures temporaires</option><option>Toilettes et clôtures</option><option>Autre</option></select>
+      <label for="f-msg">Décrivez votre projet</label>
+      <textarea id="f-msg" name="message" rows="4"></textarea>
+      <button type="submit">Envoyer ma demande</button>
+      <div class="fmsg" id="fmsg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="fwrap">
+    <div><strong>Équipements Henri</strong><br>Mont-Saint-Hilaire (Québec)</div>
+    <div>Téléphone : 438-493-1085<br>Toilettes portables — Clôtures temporaires</div>
+    <div>Maquette de proposition — réalisée à titre de démonstration.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var fill=document.getElementById('lfill'), pct=document.getElementById('lpct'), loader=document.getElementById('loader');
+  var p=0, iv=setInterval(function(){ p=Math.min(96,p+Math.random()*16); fill.style.width=p+'%'; pct.textContent=Math.floor(p); },140);
+  function closeLoader(){ clearInterval(iv); fill.style.width='100%'; pct.textContent='100'; setTimeout(function(){ loader.classList.add('done'); },250); }
+  window.addEventListener('load',function(){ setTimeout(closeLoader,350); });
+  setTimeout(closeLoader,3200);
+  setTimeout(function(){ loader.classList.add('done'); },4500);
+})();
+</script>
+<script>
+(function(){
+  var cv=document.getElementById('bgcanvas'), ctx=cv.getContext('2d');
+  var W,H,parts=[],MOTION='dust', A1='#22b8d8', A2='#147a94', t=0;
+  function resize(){ W=cv.width=cv.offsetWidth; H=cv.height=cv.offsetHeight; }
+  resize(); window.addEventListener('resize',resize);
+  function mk(){ return { x:Math.random()*W, y:Math.random()*H, s:Math.random()*1.8+.4,
+      vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35, r:Math.random()*Math.PI*2, vr:(Math.random()-.5)*.01 }; }
+  for(var i=0;i<70;i++) parts.push(mk());
+  function tick(){
+    t+=.008;
+    ctx.clearRect(0,0,W,H);
+    if(MOTION==='wave'){
+      for(var k=0;k<3;k++){
+        ctx.beginPath();
+        for(var x=0;x<=W;x+=14){ var y=H*.32+k*H*.18+Math.sin(x*.006+t*2+k*1.7)*22; if(x===0)ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+        ctx.strokeStyle=k%2?A2:A1; ctx.globalAlpha=.13; ctx.lineWidth=1.6; ctx.stroke();
+      }
+      ctx.globalAlpha=1;
+    }
+    for(var i=0;i<parts.length;i++){ var q=parts[i];
+      if(MOTION==='dust'){ q.y-=q.s*.22; q.x+=Math.sin(q.r)*.3; if(q.y<-10){q.y=H+10;q.x=Math.random()*W;} }
+      else if(MOTION==='speed'){ q.x+=q.s*2.4; q.y+=q.s*.7; if(q.x>W+30){q.x=-30;q.y=Math.random()*H;} }
+      else if(MOTION==='rings'){ q.r+=q.vr; q.x+=q.vx; q.y+=q.vy; if(q.x<0||q.x>W)q.vx*=-1; if(q.y<0||q.y>H)q.vy*=-1; }
+      else if(MOTION==='drift'){ q.x+=q.s*.45; q.y+=Math.sin(q.r+=.008)*.35; if(q.x>W+14){q.x=-14;q.y=Math.random()*H;} }
+      else if(MOTION==='spark'){ q.y-=q.s*1.15; q.x+=Math.sin(q.r+=.05)*.6; if(q.y<-10){q.y=H+10;q.x=Math.random()*W;} }
+      else { q.y-=q.s*.5; q.x+=Math.sin(q.r+=.01)*.25; if(q.y<-10){q.y=H+10;q.x=Math.random()*W;} }
+      ctx.beginPath();
+      if(MOTION==='rings'){ ctx.arc(q.x,q.y,(q.s*14)%26+4,0,6.283); ctx.strokeStyle=A1; ctx.globalAlpha=.10; ctx.lineWidth=1.4; ctx.stroke(); }
+      else if(MOTION==='speed'){ ctx.moveTo(q.x,q.y); ctx.lineTo(q.x-q.s*22,q.y-q.s*7.4); ctx.strokeStyle=A2; ctx.globalAlpha=.16; ctx.lineWidth=1.6; ctx.stroke(); }
+      else if(MOTION==='spark'){ ctx.arc(q.x,q.y,q.s*1.3,0,6.283); ctx.fillStyle=(i%3?A1:A2); ctx.globalAlpha=.25+Math.random()*.5; ctx.fill(); }
+      else if(MOTION==='wave'){ ctx.arc(q.x,q.y,q.s*1.2,0,6.283); ctx.fillStyle=A1; ctx.globalAlpha=.14; ctx.fill(); q.y-=q.s*.18; if(q.y<-10){q.y=H+10;q.x=Math.random()*W;} }
+      else { ctx.arc(q.x,q.y,q.s*1.7,0,6.283); ctx.fillStyle=(i%3?A1:A2); ctx.globalAlpha=.35; ctx.fill(); }
+      ctx.globalAlpha=1;
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+  var items=["Toilettes portables","Clôtures temporaires","Livraison rapide","Entretien et ramassage","Montréal — Rive-Sud"];
+  var html=items.map(function(tx){return '<span>'+tx+'</span>';}).join('');
+  document.getElementById('mtrack').innerHTML=html+html;
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
+  setTimeout(function(){ els.forEach(function(el){ el.classList.add('in'); }); },4000);
+  var form=document.getElementById('leadform'), msg=document.getElementById('fmsg');
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var nom=document.getElementById('f-nom').value.trim(), tel=document.getElementById('f-tel').value.trim();
+    if(!nom||!tel){ msg.textContent='Merci d\u2019indiquer votre nom et votre téléphone.'; return; }
+    msg.textContent='Envoi en cours\u2026';
+    var data={ nom:nom, telephone:tel, service:document.getElementById('f-service').value,
+               message:document.getElementById('f-msg').value, entreprise:'Équipements Henri', _subject:'Demande via la maquette — Équipements Henri' };
+    fetch('https://formsubmit.co/ajax/joeycarpentier01@gmail.com',{ method:'POST',
+      headers:{ 'Content-Type':'application/json', 'Accept':'application/json' }, body:JSON.stringify(data) })
+    .then(function(r){ return r.json(); })
+    .then(function(){ msg.textContent='Merci ! Votre demande a bien été envoyée. On vous répond rapidement.'; form.reset(); })
+    .catch(function(){ msg.textContent='Petit souci d\u2019envoi — appelez-nous au 438-493-1085 et on s’en occupe.'; });
+  });
+})();
+</script>
+</body>
+</html>
