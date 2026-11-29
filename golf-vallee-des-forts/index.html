@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Club de golf de la Vallée des Forts — Golf et salles de réception — Saint-Jean-sur-Richelieu</title>
+<meta name="description" content="Parcours de golf à Saint-Jean-sur-Richelieu, tournois corporatifs pour plus de 180 golfeurs et trois salles de réception pour mariages et événements.">
+<style>
+:root{
+  --bg:#0d1710; --bg2:#122016; --ink:#eef6ee; --muted:#a3bfa8;
+  --accent:#7bc47f; --accent2:#3f7d46; --card:#152619; --line:#2a4230;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.demo-note{background:#f7d9e8;color:#5b2144;text-align:center;font-size:.82rem;padding:.5rem 1rem;letter-spacing:.02em}
+#loader{position:fixed;inset:0;background:var(--bg);z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;transition:opacity .7s ease,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .lname{font-size:clamp(1.4rem,4vw,2.4rem);font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+#loader .lbar{width:min(320px,70vw);height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+#loader .lbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
+#loader .lpct{color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.2em;font-size:.85rem}
+header{position:fixed;top:0;left:0;right:0;z-index:900;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.demo-note{position:relative;z-index:950}
+.hwrap{max-width:1180px;margin:0 auto;padding:.85rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:1rem}
+.logo span{color:var(--accent)}
+nav.main{display:flex;gap:1.4rem;font-size:.92rem;color:var(--muted)}
+nav.main a:hover{color:var(--ink)}
+.cta-call{background:var(--accent);color:#fff!important;padding:.55rem 1rem;border-radius:99px;font-weight:700;font-size:.9rem;white-space:nowrap}
+@media(max-width:760px){nav.main{display:none}}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:9.5rem 1.2rem 5rem;overflow:hidden}
+#bgcanvas{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,transparent 0%,var(--bg) 88%)}
+.hinner{position:relative;z-index:2;max-width:1180px;margin:0 auto;width:100%}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.28em;text-transform:uppercase;font-size:.8rem;margin-bottom:1.1rem}
+h1{font-size:clamp(2.3rem,6.2vw,4.4rem);line-height:1.04;font-weight:850;max-width:15ch}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{margin-top:1.3rem;color:var(--muted);font-size:clamp(1rem,1.6vw,1.2rem);max-width:56ch;line-height:1.65}
+.hbtns{margin-top:2.1rem;display:flex;gap:.9rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.95rem 1.7rem;border-radius:99px;font-weight:700;border:1px solid var(--line)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:none}
+.btn.ghost:hover{border-color:var(--accent)}
+.badges{margin-top:2.4rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.badges span{border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:.4rem .9rem;font-size:.83rem;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:.9rem 0;background:var(--bg2)}
+.mtrack{display:flex;gap:3rem;width:max-content;animation:mq 30s linear infinite;color:var(--muted);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:.85rem;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+section.blk{padding:5.2rem 1.2rem}
+.wrap{max-width:1180px;margin:0 auto}
+.shead{margin-bottom:2.4rem}
+.shead .kicker{margin-bottom:.6rem}
+h2{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:820;line-height:1.15}
+.shead p{color:var(--muted);margin-top:.8rem;max-width:62ch;line-height:1.65}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.card .ic{width:46px;height:46px;border-radius:12px;background:color-mix(in srgb,var(--accent) 16%,transparent);display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.card .ic svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.08rem;margin-bottom:.55rem}
+.card p{color:var(--muted);line-height:1.6;font-size:.95rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.1rem}
+.fact{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:1.7rem;text-align:center}
+.fact .big{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:850;color:var(--accent)}
+.fact .lbl{color:var(--muted);margin-top:.4rem;font-size:.92rem;line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem;counter-reset:st}
+.step{border:1px solid var(--line);border-radius:18px;padding:1.6rem;background:var(--card)}
+.step .n{font-size:2rem;font-weight:850;color:transparent;-webkit-text-stroke:1.5px var(--accent);margin-bottom:.7rem}
+.step h3{margin-bottom:.5rem;font-size:1.05rem}
+.step p{color:var(--muted);line-height:1.6;font-size:.95rem}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.split img{width:100%;height:100%;max-height:480px;object-fit:cover;border-radius:20px;border:1px solid var(--line)}
+.split .txt p{color:var(--muted);line-height:1.75;margin-top:1rem}
+.zone-list{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.2rem}
+.zone-list span{border:1px solid var(--line);border-radius:99px;padding:.4rem .95rem;font-size:.88rem;color:var(--muted)}
+form.lead{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2rem}
+form.lead .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:640px){form.lead .row{grid-template-columns:1fr}}
+form.lead label{display:block;font-size:.85rem;color:var(--muted);margin:0 0 .4rem}
+form.lead input,form.lead select,form.lead textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:.8rem 1rem;font:inherit;margin-bottom:1rem}
+form.lead button{width:100%;padding:1rem;border:none;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:1rem;cursor:pointer}
+.fmsg{margin-top:1rem;font-size:.92rem;color:var(--muted);min-height:1.2em}
+footer{border-top:1px solid var(--line);padding:2.6rem 1.2rem;background:var(--bg2)}
+.fwrap{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;color:var(--muted);font-size:.92rem;line-height:1.7}
+.fwrap strong{color:var(--ink)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <div class="lname">Club de golf de la Vallée des Forts</div>
+  <div class="lbar"><i id="lfill"></i></div>
+  <div class="lpct"><span id="lpct">0</span>%</div>
+</div>
+<div class="demo-note">Proposition conceptuelle — démo non officielle réalisée à titre de proposition. Ce site n'est pas le site officiel de l'entreprise.</div>
+<header>
+  <div class="hwrap">
+    <div class="logo">Vallée <span>des Forts</span></div>
+    <nav class="main">
+      <a href="#services">Services</a><a href="#apropos">À propos</a><a href="#demande">Demande en ligne</a>
+    </nav>
+    <a class="cta-call" href="tel:4503466090">(450) 346-6090</a>
+  </div>
+</header>
+
+<div class="hero">
+  <canvas id="bgcanvas"></canvas>
+  <div class="hinner">
+    <div class="kicker">Saint-Jean-sur-Richelieu — Montérégie</div>
+    <h1>Jouer au golf, <em>au paradis de la Montérégie</em>.</h1>
+    <p class="lead">À l'écart des tribulations de la ville, jouez dans le boisé du club, puis célébrez dans l'une de nos trois salles de réception : tournois corporatifs, mariages et événements mémorables.</p>
+    <div class="hbtns">
+      <a class="btn primary" href="#demande">Réserver votre événement</a>
+      <a class="btn ghost" href="#services">Découvrir nos services</a>
+    </div>
+    <div class="badges"><span>Trois salles de réception</span><span>Tournois de plus de 180 golfeurs</span><span>Réservation en ligne</span></div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
+
+<section class="blk" id="services">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div class="kicker">Nos services</div>
+      <h2>Le golf, et tout ce qui vient avec</h2>
+      <p>Des conditions de jeu de qualité, une équipe de professionnels et des salles qui comblent tous vos invités.</p>
+    </div>
+    <div class="grid"><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg></div><h3>Le parcours</h3><p>Une expérience de golf unique dans le boisé, sous l'oeil des canards, des bernaches et des cerfs de Virginie.</p></div>
+<div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></div><h3>Tournois corporatifs</h3><p>Un tournoi pour votre entreprise ? Nous sommes en mesure d'accueillir plus de 180 golfeurs.</p></div>
+<div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg></div><h3>Salles de réception</h3><p>Trois différentes salles de réception pour vos mariages et événements, quelle que soit la taille de votre groupe.</p></div>
+<div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 2 2v9M6 3v4M10 3v4M8 7v5"/><path d="M18 3c-2 0-3 3-3 6 0 2 1 3 3 3v9"/></svg></div><h3>Le 19e trou</h3><p>Un breuvage rafraîchissant et un bon repas après votre ronde : terrasse et salle à manger climatisée pour vous.</p></div></div>
+  </div>
+</section>
+
+<section class="blk" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="facts"><div class="fact reveal"><div class="big">3</div><div class="lbl">salles de réception pour vos événements</div></div>
+<div class="fact reveal"><div class="big">180 +</div><div class="lbl">golfeurs accueillis lors de vos tournois corporatifs</div></div>
+<div class="fact reveal"><div class="big">1145</div><div class="lbl">chemin du Petit-Bernier, à Saint-Jean-sur-Richelieu</div></div>
+<div class="fact reveal"><div class="big">19e trou</div><div class="lbl">terrasse et salle à manger climatisée après votre ronde</div></div></div>
+  </div>
+</section>
+
+<section class="blk" id="apropos">
+  <div class="wrap split">
+    <div class="txt reveal">
+      <div class="kicker">À propos</div>
+      <h2>Un club, une équipe dévouée</h2>
+      <p>Le Club de golf de la Vallée des Forts offre des conditions de jeu de qualité et un ensemble de services assurés par une équipe de professionnels dévoués.</p><p>Notre objectif : rendre votre événement mémorable et dépasser vos attentes, du premier départ jusqu'à la réception.</p>
+      <div class="zone-list"><span>Saint-Jean-sur-Richelieu</span><span>Montérégie</span><span>Rive-Sud</span><span>Haut-Richelieu</span></div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=1200&q=80" alt="Parcours de golf" loading="lazy">
+  </div>
+</section>
+
+<section class="blk" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div class="kicker">Comment ça marche</div>
+      <h2>Votre journée en 3 temps</h2>
+    </div>
+    <div class="steps"><div class="step reveal"><div class="n">&#8594;</div><h3>Contactez-nous</h3><p>Parlez-nous de votre ronde, de votre tournoi ou de votre événement.</p></div>
+<div class="step reveal"><div class="n">&#8594;</div><h3>On confirme votre date</h3><p>On vérifie les disponibilités de parcours et de salles pour vous.</p></div>
+<div class="step reveal"><div class="n">&#8594;</div><h3>Jouez et célébrez</h3><p>À vous le boisé, la terrasse et une réception dont on se souviendra.</p></div></div>
+  </div>
+</section>
+
+<section class="blk" id="demande">
+  <div class="wrap split">
+    <div class="txt reveal">
+      <div class="kicker">Demande en ligne</div>
+      <h2>Parlez-nous de votre événement</h2>
+      <p>Location de salle, tournoi corporatif ou question sur le parcours : remplissez le formulaire et on vous revient.</p>
+      <p style="margin-top:1.2rem">Par téléphone : <strong style="color:var(--ink)">(450) 346-6090</strong><br>1145, chemin du Petit-Bernier, Saint-Jean-sur-Richelieu (Québec)</p>
+    </div>
+    <form class="lead reveal" id="leadform" novalidate>
+      <div class="row">
+        <div><label for="f-nom">Nom</label><input id="f-nom" name="nom" required autocomplete="name"></div>
+        <div><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" required autocomplete="tel"></div>
+      </div>
+      <label for="f-service">Service demandé</label>
+      <select id="f-service" name="service"><option>Location de salle</option><option>Tournoi corporatif</option><option>Mariage</option><option>Réservation de golf</option><option>Publicité sur voiturette</option><option>Autre</option></select>
+      <label for="f-msg">Décrivez votre demande</label>
+      <textarea id="f-msg" name="message" rows="4"></textarea>
+      <button type="submit">Envoyer ma demande</button>
+      <div class="fmsg" id="fmsg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="fwrap">
+    <div><strong>Club de golf de la Vallée des Forts</strong><br>1145, chemin du Petit-Bernier, Saint-Jean-sur-Richelieu (Québec)</div>
+    <div>Téléphone : (450) 346-6090<br>Golf — Tournois — Salles de réception — 19e trou</div>
+    <div>Maquette de proposition — réalisée à titre de démonstration.</div>
+  </div>
+</footer>
+<script>
+(function(){
+  // Loader avec repli garanti (leçon Norac) : progression simulée + fermeture assurée.
+  var fill=document.getElementById('lfill'), pct=document.getElementById('lpct'), loader=document.getElementById('loader');
+  var p=0, iv=setInterval(function(){ p=Math.min(96,p+Math.random()*16); fill.style.width=p+'%'; pct.textContent=Math.floor(p); },140);
+  function closeLoader(){ clearInterval(iv); fill.style.width='100%'; pct.textContent='100'; setTimeout(function(){ loader.classList.add('done'); },250); }
+  window.addEventListener('load',function(){ setTimeout(closeLoader,350); });
+  setTimeout(closeLoader,3200); // repli absolu
+  setTimeout(function(){ loader.classList.add('done'); },4500);
+})();
+</script>
+<script>
+(function(){
+  var cv=document.getElementById('bgcanvas'), ctx=cv.getContext('2d');
+  var W,H,parts=[],MOTION='dust', A1='#7bc47f', A2='#3f7d46';
+  function resize(){ W=cv.width=cv.offsetWidth; H=cv.height=cv.offsetHeight; }
+  resize(); window.addEventListener('resize',resize);
+  function mk(){ return { x:Math.random()*W, y:Math.random()*H, s:Math.random()*1.8+.4,
+      vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35, r:Math.random()*Math.PI*2, vr:(Math.random()-.5)*.01 }; }
+  for(var i=0;i<70;i++) parts.push(mk());
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<parts.length;i++){ var q=parts[i];
+      if(MOTION==='dust'){ q.y-=q.s*.22; q.x+=Math.sin(q.r)*.3; if(q.y<-10){q.y=H+10;q.x=Math.random()*W;} }
+      else if(MOTION==='speed'){ q.x+=q.s*2.4; q.y+=q.s*.7; if(q.x>W+30){q.x=-30;q.y=Math.random()*H;} }
+      else if(MOTION==='rings'){ q.r+=q.vr; q.x+=q.vx; q.y+=q.vy; if(q.x<0||q.x>W)q.vx*=-1; if(q.y<0||q.y>H)q.vy*=-1; }
+      else if(MOTION==='leaves'){ q.y+=q.s*.6; q.x+=Math.sin(q.r+=.02)*.6; if(q.y>H+10){q.y=-10;q.x=Math.random()*W;} }
+      else if(MOTION==='wave'){ q.x+=q.s*.8; q.y+=Math.sin(q.r+=.03)*.5; if(q.x>W+10){q.x=-10;q.y=Math.random()*H;} }
+      else { q.y-=q.s*.5; q.x+=Math.sin(q.r+=.01)*.25; if(q.y<-10){q.y=H+10;q.x=Math.random()*W;} }
+      ctx.beginPath();
+      if(MOTION==='rings'){ ctx.arc(q.x,q.y,(q.s*14)%26+4,0,6.283); ctx.strokeStyle=A1; ctx.globalAlpha=.10; ctx.lineWidth=1.4; ctx.stroke(); }
+      else if(MOTION==='speed'){ ctx.moveTo(q.x,q.y); ctx.lineTo(q.x-q.s*22,q.y-q.s*7.4); ctx.strokeStyle=A2; ctx.globalAlpha=.16; ctx.lineWidth=1.6; ctx.stroke(); }
+      else if(MOTION==='leaves'){ ctx.ellipse(q.x,q.y,q.s*4,q.s*2,q.r,0,6.283); ctx.fillStyle=(i%3?A1:A2); ctx.globalAlpha=.28; ctx.fill(); }
+      else { ctx.arc(q.x,q.y,q.s*1.7,0,6.283); ctx.fillStyle=(i%3?A1:A2); ctx.globalAlpha=.35; ctx.fill(); }
+      ctx.globalAlpha=1;
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+  var items=["Golf", "Tournois corporatifs", "Salles de réception", "Mariages", "Terrasse", "Saint-Jean-sur-Richelieu"];
+  var html=items.map(function(t){return '<span>'+t+'</span>';}).join('');
+  document.getElementById('mtrack').innerHTML=html+html;
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
+  setTimeout(function(){ els.forEach(function(el){ el.classList.add('in'); }); },4000);
+  var form=document.getElementById('leadform'), msg=document.getElementById('fmsg');
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var nom=document.getElementById('f-nom').value.trim(), tel=document.getElementById('f-tel').value.trim();
+    if(!nom||!tel){ msg.textContent='Merci d\u2019indiquer votre nom et votre téléphone.'; return; }
+    msg.textContent='Envoi en cours\u2026';
+    var data={ nom:nom, telephone:tel, service:document.getElementById('f-service').value,
+               message:document.getElementById('f-msg').value, entreprise:'Club de golf de la Vallée des Forts', _subject:'Demande via la maquette — Club de golf de la Vallée des Forts' };
+    fetch('https://formsubmit.co/ajax/joeycarpentier01@gmail.com',{ method:'POST',
+      headers:{ 'Content-Type':'application/json', 'Accept':'application/json' }, body:JSON.stringify(data) })
+    .then(function(r){ return r.json(); })
+    .then(function(){ msg.textContent='Merci ! Votre demande a bien été envoyée. On vous revient rapidement.'; form.reset(); })
+    .catch(function(){ msg.textContent='Petit souci d\u2019envoi — écrivez-nous à info@golfvalleedesforts.com et on s\u2019en occupe.'; });
+  });
+})();
+</script>
+</body>
+</html>
