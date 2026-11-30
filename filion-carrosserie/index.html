@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Filion Carrosserie inc. — Carrosserie | Saint-Amable</title>
+<meta name="description" content="Filion Carrosserie inc. : carrosserie pour camion, auto, pick-up, tracteur et loader. 800, rue Thomas, Saint-Amable. Ouvert lun.–ven. 8 h à 17 h. 450 649-0590.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fond:#0b0e12; --encre:#10161d; --panneau:#151d26; --acier:#232f3d;
+  --bleu:#5aa9e6; --bleu-fonce:#2f6fb2; --bleu-vif:#7cc0f2;
+  --argent:#c8d2db; --creme:#edf1f5; --gris:#9fb0bf; --ligne:rgba(237,241,245,.13);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--fond);color:var(--creme);font-family:"Inter",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--bleu);color:#0b0e12}
+img{display:block;max-width:100%}
+a{color:inherit}
+.display{font-family:"Anton",sans-serif;text-transform:uppercase;line-height:.95;font-weight:400}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.acier{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+.demo-band{background:#000;color:#a9c8e8;text-align:center;font-size:.78rem;font-weight:600;padding:7px 14px;border-bottom:1px solid var(--ligne);position:relative;z-index:80}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:200;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}10%{transform:translate(-5%,-8%)}30%{transform:translate(3%,-12%)}50%{transform:translate(8%,4%)}70%{transform:translate(-9%,6%)}90%{transform:translate(4%,10%)}}
+/* ---------- Chargeur : bande de peinture ---------- */
+#loader{position:fixed;inset:0;z-index:300;background:#080b0f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#loader .mot{font-family:"Anton",sans-serif;font-size:clamp(2.6rem,9vw,5.6rem);letter-spacing:.05em;overflow:hidden}
+#loader .mot span{display:inline-block;transform:translateY(110%)}
+#loader .mot .b{color:var(--bleu)}
+#loader .peinture{width:min(420px,70vw);position:relative;padding-top:16px}
+#loader .peinture .rail{height:6px;background:rgba(237,241,245,.12);overflow:hidden;border-radius:3px}
+#loader .peinture .rail i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--bleu-fonce),var(--bleu-vif))}
+#loader .peinture .goutte{position:absolute;top:0;width:14px;height:14px;border-radius:50%;background:var(--bleu);left:0%;transform:translate(-50%,-4px);box-shadow:0 0 18px rgba(90,169,230,.9)}
+#loader .pct{font-family:"Anton",sans-serif;font-size:1.05rem;color:var(--bleu);letter-spacing:.3em}
+#loader .sous{font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gris)}
+/* ---------- Barre haute ---------- */
+.topbar{position:fixed;top:28px;left:0;right:0;z-index:60}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;max-width:1360px;margin:0 auto;background:rgba(11,14,18,.72);backdrop-filter:blur(10px);border:1px solid var(--ligne);border-radius:14px}
+.topbar .mot{font-family:"Anton",sans-serif;font-size:1.2rem;letter-spacing:.12em;text-transform:uppercase}
+.topbar .mot b{color:var(--bleu);font-weight:400}
+.topbar nav{display:flex;gap:26px}
+.topbar nav a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.topbar nav a:hover{color:var(--bleu)}
+.topbar .tel{font-weight:700;font-size:.92rem;text-decoration:none;color:var(--bleu)}
+/* ---------- Héros ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero .fond{position:absolute;inset:0;will-change:transform}
+.hero .fond img{width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:saturate(.85)}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
+#gl.pret{opacity:1}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,18,.5) 0%,rgba(11,14,18,.08) 30%,rgba(11,14,18,.55) 64%,rgba(11,14,18,.97) 100%);pointer-events:none}
+.hero .credit{position:absolute;right:18px;top:110px;z-index:3;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(237,241,245,.6)}
+.hero-side{position:absolute;top:50%;left:20px;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(237,241,245,.7);z-index:3}
+.hero-in{position:relative;z-index:2;padding:0 28px 34px;max-width:1360px;margin:0 auto;width:100%}
+.hero-kicker{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--bleu);margin-bottom:14px}
+.hero-kicker .point{color:var(--argent)}
+.hero h1{font-size:clamp(3.4rem,13.5vw,11.5rem);white-space:normal;overflow-wrap:break-word}
+.hero h1 .ligne{display:block;overflow:hidden}
+.hero h1 .ligne .txt{display:inline-block;will-change:transform}
+.hero h1 .ligne .txt .b{color:var(--bleu)}
+.hero-ligne2{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.5rem,4.4vw,3.6rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(237,241,245,.75);margin-top:6px}
+.hero-ligne2 .ligne{display:block;overflow:hidden}
+.hero-ligne2 .ligne .txt{display:inline-block;will-change:transform}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 14px}
+.hero-meta .tag{font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(237,241,245,.4);border-radius:999px;padding:7px 14px}
+.hero-meta .tag.plein{background:var(--bleu);border-color:var(--bleu);color:#0b0e12}
+.hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap}
+.hero-sub p{max-width:540px;font-size:1.06rem;color:#d5dde4}
+.hero-sub p strong{color:#fff}
+.souris-note{display:block;margin-top:10px;font-size:.82rem;color:var(--bleu);letter-spacing:.04em}
+@media (hover:none),(pointer:coarse){.souris-note{display:none}}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--bleu);color:#0b0e12;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:999px;font-size:.98rem;border:none;cursor:pointer;white-space:nowrap;will-change:transform}
+.btn-argent{background:var(--argent);color:#0b0e12}
+.btn-ligne{background:transparent;color:var(--creme);border:1.5px solid rgba(237,241,245,.55)}
+.scroll-cue{display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);margin-top:24px}
+.scroll-cue .trait{width:64px;height:2px;background:var(--bleu);position:relative;overflow:hidden}
+.scroll-cue .trait::after{content:"";position:absolute;inset:0;background:var(--argent);transform:translateX(-100%);animation:glisse 2.2s infinite}
+@keyframes glisse{55%{transform:translateX(0)}100%{transform:translateX(100%)}}
+/* ---------- Marquise ---------- */
+.marquee{background:var(--bleu-fonce);color:#fff;overflow:hidden;padding:13px 0;position:relative;z-index:4;border-top:2px solid var(--argent);border-bottom:2px solid var(--argent)}
+.marquee .piste{display:flex;width:max-content;will-change:transform}
+.marquee span{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.3rem;letter-spacing:.06em;padding:0 18px;white-space:nowrap}
+.marquee span i{font-style:normal;color:var(--argent);padding-left:36px}
+/* ---------- Manifeste ---------- */
+.manifeste{padding:130px 0 100px}
+.manifeste .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--bleu);margin-bottom:26px}
+.manifeste .ligne{overflow:hidden;margin-bottom:6px}
+.manifeste .ligne .txt{display:inline-block;font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.8rem,4.4vw,3.7rem);line-height:1.14;max-width:1180px;will-change:transform}
+.manifeste .ligne .txt .b{color:var(--bleu)}
+.manifeste .barre-bleue{height:4px;background:linear-gradient(90deg,var(--bleu-fonce),var(--bleu-vif));width:120px;margin-top:26px;transform:scaleX(0);transform-origin:left}
+/* ---------- Services ---------- */
+.services{padding:20px 0 110px;position:relative}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--ligne);padding-top:22px;margin-bottom:8px}
+.sec-head h2{font-size:clamp(2.6rem,6.5vw,5rem)}
+.sec-head .note{color:var(--gris);font-size:.9rem;max-width:320px;text-align:right}
+.svc-row{position:relative;display:flex;align-items:center;gap:22px;padding:30px 10px;border-bottom:1px solid var(--ligne);text-decoration:none;overflow:hidden}
+.svc-row .num{font-family:"Anton",sans-serif;font-size:1.15rem;color:var(--bleu);flex:none}
+.svc-row .corps{flex:1;min-width:0}
+.svc-row .titre{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.7rem,4.2vw,3.2rem);line-height:1.02;transition:color .3s;will-change:transform}
+.svc-row:hover .titre{color:var(--bleu-vif)}
+.svc-row .desc{max-width:560px;color:var(--gris);font-size:.95rem;margin-top:6px}
+.svc-row .visuel{flex:none;width:0;opacity:0;overflow:hidden;border-radius:12px;border:2px solid transparent;transition:width .5s cubic-bezier(.22,1,.36,1),opacity .35s,border-color .35s}
+.svc-row .visuel img{width:230px;height:150px;object-fit:cover}
+.svc-row:hover .visuel,.svc-row:focus-within .visuel{width:230px;opacity:1;border-color:var(--bleu)}
+.svc-row .fleche{flex:none;font-family:"Anton",sans-serif;font-size:1.5rem;color:var(--bleu);transition:transform .3s}
+.svc-row:hover .fleche{transform:translateX(8px)}
+.mention{font-size:.78rem;color:var(--gris);margin-top:14px}
+/* ---------- Semaine d'atelier ---------- */
+.semaine{background:var(--encre);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:96px 0}
+.semaine .piste-bleue{height:3px;background:rgba(237,241,245,.12);margin:34px 0 26px;overflow:hidden}
+.semaine .piste-bleue i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--bleu-fonce),var(--bleu-vif));transform:scaleX(0);transform-origin:left}
+.jours{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+.jour{background:var(--panneau);border:1px solid var(--ligne);border-radius:14px;padding:20px 14px;text-align:center;opacity:.45;transition:border-color .3s}
+.jour.actif{opacity:1;border-color:var(--bleu)}
+.jour.ferme{opacity:.3}
+.jour .j{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.05rem;letter-spacing:.06em}
+.jour .h{color:var(--bleu);font-weight:700;font-size:.95rem;margin-top:6px}
+.jour .h small{display:block;font-weight:500;color:var(--gris);font-size:.78rem;margin-top:2px}
+.jour.ferme .h{color:var(--gris)}
+.chiffres-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:70px}
+.chiffre .gros{font-family:"Anton",sans-serif;font-size:clamp(3.4rem,7.5vw,6.2rem);line-height:1}
+.chiffre .gros em{font-style:normal;color:var(--bleu)}
+.chiffre .lbl{color:var(--gris);font-size:.92rem;margin-top:8px;max-width:260px}
+/* ---------- Galerie ---------- */
+.galerie{padding:120px 0}
+.galerie-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:34px}
+.gal-card{position:relative;border-radius:16px;overflow:hidden}
+.gal-card:nth-child(2){transform:translateY(46px)}
+.gal-card:nth-child(3){transform:translateY(92px)}
+.gal-card img{width:100%;height:420px;object-fit:cover;transform:scale(1.08);will-change:transform}
+.gal-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:52px 20px 16px;background:linear-gradient(transparent,rgba(5,7,9,.92))}
+.gal-card figcaption .t{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.35rem;line-height:1.05}
+.gal-card figcaption .d{color:#cfd4d8;font-size:.85rem;margin-top:4px}
+/* ---------- Contact ---------- */
+.cta{padding:60px 0 110px}
+.cta .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--bleu);margin-bottom:16px}
+.cta h2{font-size:clamp(3rem,9vw,8rem)}
+.cta h2 .b{color:var(--bleu)}
+.cta .tel-gros{font-family:"Anton",sans-serif;font-size:clamp(2.1rem,6.8vw,5.2rem);color:var(--creme);text-decoration:none;display:inline-block;margin:16px 0 8px;border-bottom:4px solid var(--bleu);line-height:1.1;transition:color .2s}
+.cta .tel-gros:hover{color:var(--bleu)}
+.cta .coord{color:var(--gris);font-size:1rem;margin-bottom:34px}
+.cta .coord strong{color:var(--creme)}
+.form-carte{background:var(--panneau);border:1px solid var(--ligne);border-radius:16px;padding:30px;max-width:760px}
+.form-carte h3{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.4rem;margin-bottom:6px}
+.form-carte p{color:var(--gris);font-size:.93rem;margin-bottom:18px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.champs .plein{grid-column:1/-1}
+label{font-size:.82rem;font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #2a333d;border-radius:9px;font:inherit;font-size:.95rem;background:#0d1116;color:var(--creme)}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--bleu);border-color:var(--bleu)}
+.ok-msg{display:none;background:#12351c;border:1.5px solid #35a854;color:#b9f2c6;border-radius:9px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:.93rem}
+.demo-note{border:1.5px dashed #6b4a1f;color:#e8b06a;border-radius:9px;padding:10px 14px;margin-top:16px;font-size:.87rem;font-weight:600}
+footer{border-top:1px solid var(--ligne);padding:44px 0 0;color:var(--gris);font-size:.9rem;overflow:hidden}
+footer .cols{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;padding-bottom:34px}
+footer a{color:var(--gris);text-decoration:none}
+footer a:hover{color:var(--bleu)}
+footer .geant{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(4rem,15vw,15rem);line-height:.82;text-align:center;color:transparent;-webkit-text-stroke:1.5px rgba(90,169,230,.35);white-space:nowrap;user-select:none;will-change:transform}
+footer .geant b{font-weight:400;color:rgba(200,210,219,.5);-webkit-text-stroke:0}
+.reveal{opacity:0;transform:translateY(38px)}
+.no-anim .reveal{opacity:1;transform:none}
+.no-anim .manifeste .ligne .txt{transform:none!important}
+.no-anim .manifeste .barre-bleue{transform:scaleX(1)}
+.no-anim .semaine .piste-bleue i{transform:scaleX(1)}
+.no-anim .jour{opacity:1}
+@media (max-width:900px){
+  .topbar{top:16px}.topbar nav{display:none}
+  .topbar-in{padding:12px 18px}
+  .hero-side,.hero .credit{display:none}
+  .svc-row{flex-wrap:wrap}
+  .svc-row .visuel{width:84px;opacity:1}
+  .svc-row .visuel img{width:84px;height:64px}
+  .svc-row .fleche{display:none}
+  .jours{grid-template-columns:repeat(4,1fr)}
+  .chiffres-grid{grid-template-columns:1fr 1fr}
+  .galerie-grid{grid-template-columns:1fr}
+  .gal-card:nth-child(2),.gal-card:nth-child(3){transform:none}
+  .gal-card img{height:300px}
+  .sec-head .note{display:none}
+  .champs{grid-template-columns:1fr}
+  .manifeste{padding:84px 0 64px}
+  .semaine{padding:64px 0}
+  .galerie{padding:70px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-band">Proposition conceptuelle — démo non officielle réalisée à titre de proposition. Ce site n'est pas le site officiel de l'entreprise.</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="mot"><span>F</span><span>I</span><span>L</span><span>I</span><span>O</span><span>N</span><span class="b">.</span></div>
+  <div class="peinture">
+    <div class="goutte" id="loader-goutte"></div>
+    <div class="rail"><i id="loader-barre"></i></div>
+  </div>
+  <div class="pct"><span id="loader-pct">0</span> %</div>
+  <div class="sous">Carrosserie — Saint-Amable</div>
+</div>
+
+<div class="topbar">
+  <div class="topbar-in acier">
+    <div class="mot">Filion<b>.</b></div>
+    <nav>
+      <a href="#services">Véhicules</a>
+      <a href="#horaires">Horaires</a>
+      <a href="#atelier">L'atelier</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="tel" href="tel:+14506490590">450 649-0590</a>
+  </div>
+</div>
+
+<!-- HÉROS -->
+<header class="hero" id="accueil">
+  <div class="fond">
+    <img id="hero-img" src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=1800&amp;q=80" alt="Mécanicien au travail dans un atelier de carrosserie (photo d'illustration)">
+    <canvas id="gl" aria-hidden="true"></canvas>
+  </div>
+  <div class="voile"></div>
+  <div class="credit">Photo d'illustration</div>
+  <div class="hero-side">Carrosserie — Saint-Amable — 800, rue Thomas</div>
+  <div class="hero-in">
+    <p class="hero-kicker">Filion Carrosserie inc. <span class="point">·</span> Saint-Amable</p>
+    <h1 class="display" id="hero-titre" aria-label="Filion">
+      <span class="ligne"><span class="txt">Filion<span class="b">.</span></span></span>
+    </h1>
+    <div class="hero-ligne2" aria-hidden="true">
+      <span class="ligne"><span class="txt">Carrosserie</span></span>
+    </div>
+    <div class="hero-meta">
+      <span class="tag plein">Camion · Auto · Pick-up</span>
+      <span class="tag">Tracteur · Loader</span>
+      <span class="tag">Lun.–ven. 8 h – 17 h</span>
+    </div>
+    <div class="hero-sub">
+      <p><strong>La carrosserie pour tous les véhicules — du pick-up au loader.</strong> Camion, auto, tracteur : une seule adresse à Saint-Amable, au 800, rue Thomas.<span class="souris-note">Survolez la photo : le reflet de peinture suit votre curseur.</span></p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn magnet" href="tel:+14506490590">Appeler l'atelier</a>
+        <a class="btn btn-ligne magnet" href="#services">Voir les véhicules</a>
+      </div>
+    </div>
+    <div class="scroll-cue"><span class="trait"></span> Défiler</div>
+  </div>
+</header>
+
+<!-- MARQUISE -->
+<div class="marquee" aria-hidden="true">
+  <div class="piste" id="marquee-piste">
+    <span>Carrosserie <i>///</i></span><span>Camion <i>///</i></span><span>Auto <i>///</i></span><span>Pick-up <i>///</i></span><span>Tracteur <i>///</i></span><span>Loader <i>///</i></span><span>Saint-Amable <i>///</i></span>
+    <span>Carrosserie <i>///</i></span><span>Camion <i>///</i></span><span>Auto <i>///</i></span><span>Pick-up <i>///</i></span><span>Tracteur <i>///</i></span><span>Loader <i>///</i></span><span>Saint-Amable <i>///</i></span>
+  </div>
+</div>
+
+<!-- MANIFESTE -->
+<section class="manifeste">
+  <div class="wrap">
+    <p class="sur reveal">Le manifeste</p>
+    <div class="ligne"><span class="txt">Du pick-up au <span class="b">loader,</span></span></div>
+    <div class="ligne"><span class="txt">une seule adresse</span></div>
+    <div class="ligne"><span class="txt">pour la <span class="b">carrosserie.</span></span></div>
+    <div class="ligne"><span class="txt">Camion, auto, tracteur :</span></div>
+    <div class="ligne"><span class="txt">chaque véhicule repart</span></div>
+    <div class="ligne"><span class="txt">avec une finition <span class="b">soignée.</span></span></div>
+    <div class="barre-bleue" id="barre-bleue"></div>
+  </div>
+</section>
+
+<!-- VÉHICULES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Véhicules</h2>
+      <p class="note">Cinq types de véhicules, un seul métier : la carrosserie. Survolez une ligne — la photo s'ouvre dans la rangée.</p>
+    </div>
+    <a class="svc-row reveal" href="#contact">
+      <span class="num">/ 01</span>
+      <span class="corps">
+        <span class="titre">Camion</span>
+        <span class="desc">La carrosserie des camions, de la cabine à la caisse — une finition qui tient la route, kilomètre après kilomètre.</span>
+      </span>
+      <span class="visuel"><img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=800&amp;q=75" alt="Camion sur la route (photo d'illustration)" loading="lazy"></span>
+      <span class="fleche">→</span>
+    </a>
+    <a class="svc-row reveal" href="#contact">
+      <span class="num">/ 02</span>
+      <span class="corps">
+        <span class="titre">Auto</span>
+        <span class="desc">Votre auto, sa carrosserie et sa peinture remises en état avec soin — pour retrouver une allure comme neuve.</span>
+      </span>
+      <span class="visuel"><img src="https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?w=800&amp;q=75" alt="Auto blanche en stationnement (photo d'illustration)" loading="lazy"></span>
+      <span class="fleche">→</span>
+    </a>
+    <a class="svc-row reveal" href="#contact">
+      <span class="num">/ 03</span>
+      <span class="corps">
+        <span class="titre">Pick-up</span>
+        <span class="desc">Le pick-up qui travaille fort mérite une carrosserie à la hauteur — solide, propre et bien finie.</span>
+      </span>
+      <span class="visuel"><img src="https://images.unsplash.com/photo-1559416523-140ddc3d238c?w=800&amp;q=75" alt="Camionnette pick-up (photo d'illustration)" loading="lazy"></span>
+      <span class="fleche">→</span>
+    </a>
+    <a class="svc-row reveal" href="#contact">
+      <span class="num">/ 04</span>
+      <span class="corps">
+        <span class="titre">Tracteur</span>
+        <span class="desc">La carrosserie des tracteurs, pour les machines qui travaillent aux champs — remises en état pour la prochaine saison.</span>
+      </span>
+      <span class="visuel"><img src="https://images.unsplash.com/photo-1530267981375-f0de937f5f13?w=800&amp;q=75" alt="Tracteur dans un champ (photo d'illustration)" loading="lazy"></span>
+      <span class="fleche">→</span>
+    </a>
+    <a class="svc-row reveal" href="#contact">
+      <span class="num">/ 05</span>
+      <span class="corps">
+        <span class="titre">Loader</span>
+        <span class="desc">La carrosserie des loaders et de la machinerie lourde — un travail fait pour durer sur les chantiers.</span>
+      </span>
+      <span class="visuel"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&amp;q=75" alt="Travailleurs sur un chantier (photo d'illustration)" loading="lazy"></span>
+      <span class="fleche">→</span>
+    </a>
+    <p class="mention">Photos d'illustration (Unsplash). Les véhicules présentés relèvent de la carrosserie : camion, auto, pick-up, tracteur et loader.</p>
+  </div>
+</section>
+
+<!-- SEMAINE D'ATELIER -->
+<section class="semaine" id="horaires">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">La semaine d'atelier</h2>
+      <p class="note">L'atelier est ouvert du lundi au vendredi, de 8 h à 17 h — la fin de semaine, il se repose.</p>
+    </div>
+    <div class="piste-bleue" aria-hidden="true"><i id="piste-bleue"></i></div>
+    <div class="jours" id="jours">
+      <div class="jour"><div class="j">Lun.</div><div class="h">8 h – 17 h<small>Ouvert</small></div></div>
+      <div class="jour"><div class="j">Mar.</div><div class="h">8 h – 17 h<small>Ouvert</small></div></div>
+      <div class="jour"><div class="j">Mer.</div><div class="h">8 h – 17 h<small>Ouvert</small></div></div>
+      <div class="jour"><div class="j">Jeu.</div><div class="h">8 h – 17 h<small>Ouvert</small></div></div>
+      <div class="jour"><div class="j">Ven.</div><div class="h">8 h – 17 h<small>Ouvert</small></div></div>
+      <div class="jour ferme"><div class="j">Sam.</div><div class="h">Fermé<small>—</small></div></div>
+      <div class="jour ferme"><div class="j">Dim.</div><div class="h">Fermé<small>—</small></div></div>
+    </div>
+    <div class="chiffres-grid">
+      <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="5">0</span></div><div class="lbl">types de véhicules en carrosserie : camion, auto, pick-up, tracteur et loader</div></div>
+      <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="9">0</span><em> h</em></div><div class="lbl">d'ouverture par jour, de 8 h à 17 h, du lundi au vendredi</div></div>
+      <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="5">0</span><em> jours</em></div><div class="lbl">d'ouverture par semaine — l'atelier est là quand vous en avez besoin</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="galerie" id="atelier">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">L'atelier en images</h2>
+      <p class="note">Sous le capot, sur la route, prêt à repartir. Photos d'illustration.</p>
+    </div>
+    <div class="galerie-grid">
+      <figure class="gal-card reveal" data-vitesse="-14">
+        <img src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=1000&amp;q=75" alt="Mécaniciens au travail sur un moteur (photo d'illustration)" loading="lazy">
+        <figcaption><div class="t">Sous le capot</div><div class="d">Le travail d'atelier, au quotidien — photo d'illustration</div></figcaption>
+      </figure>
+      <figure class="gal-card reveal" data-vitesse="-30">
+        <img src="https://images.unsplash.com/photo-1592805144716-feeccccef5ac?w=1000&amp;q=75" alt="Camion sur la route au coucher du soleil (photo d'illustration)" loading="lazy">
+        <figcaption><div class="t">Sur la route</div><div class="d">Les camions reprennent la route — photo d'illustration</div></figcaption>
+      </figure>
+      <figure class="gal-card reveal" data-vitesse="-48">
+        <img src="https://images.unsplash.com/photo-1600661653561-629509216228?w=1000&amp;q=75" alt="Auto blanche prête à repartir (photo d'illustration)" loading="lazy">
+        <figcaption><div class="t">Prêt à repartir</div><div class="d">Une auto remise en état, une route sereine — photo d'illustration</div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <p class="sur reveal">Un accrochage ? Une peinture à refaire ?</p>
+    <h2 class="display reveal">On s'occupe de <span class="b">votre carrosserie</span></h2>
+    <a class="tel-gros reveal" href="tel:+14506490590">450 649-0590</a>
+    <p class="coord reveal"><strong>800, rue Thomas, Saint-Amable</strong> · Ouvert lun.–ven. 8 h à 17 h · Carrosserie — camion, auto, pick-up, tracteur, loader</p>
+    <form class="form-carte reveal" id="form-filion">
+      <h3>Demande de soumission</h3>
+      <p>Quelques champs, une minute : décrivez votre véhicule et votre besoin, et laissez vos coordonnées. Ouvert lun.–ven. 8 h à 17 h.</p>
+      <div class="champs">
+        <div><label for="d-nom">Nom *</label><input id="d-nom" required autocomplete="name"></div>
+        <div><label for="d-tel">Téléphone *</label><input id="d-tel" required type="tel" autocomplete="tel"></div>
+        <div class="plein"><label for="d-vehicule">Votre véhicule *</label>
+          <select id="d-vehicule" required>
+            <option value="">Choisir…</option>
+            <option>Camion</option>
+            <option>Auto</option>
+            <option>Pick-up</option>
+            <option>Tracteur</option>
+            <option>Loader</option>
+            <option>Autre véhicule</option>
+          </select></div>
+        <div class="plein"><label for="d-besoin">Votre besoin</label><textarea id="d-besoin" placeholder="Décrivez votre besoin en quelques mots"></textarea></div>
+      </div>
+      <p class="demo-note">Démonstration — ce formulaire est une maquette : aucune demande réelle n'est transmise à l'entreprise.</p>
+      <p style="margin-top:16px"><button class="btn magnet" type="submit">Envoyer la demande</button></p>
+      <div class="ok-msg">Simulation terminée. Aucune demande n'a été transmise à l'entreprise.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><strong style="color:var(--creme)">Filion Carrosserie inc.</strong></p>
+      <p style="margin-top:6px">800, rue Thomas, Saint-Amable</p>
+    </div>
+    <div>
+      <p>Ouvert lun.–ven. — 8 h à 17 h</p>
+      <p style="margin-top:6px"><a href="tel:+14506490590">450 649-0590</a></p>
+    </div>
+    <div>
+      <p>Proposition conceptuelle — démo non officielle.</p>
+      <p style="margin-top:6px">© 2026 Filion Carrosserie inc.</p>
+    </div>
+  </div>
+  <div class="geant" id="pied-geant" aria-hidden="true">Filion<b>.</b></div>
+</footer>
+
+<!-- Formulaire : simulation indépendante (vanilla, aucun lien avec les animations) -->
+<script>
+(function(){
+  var f=document.getElementById('form-filion');
+  if(!f){ return; }
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var m=f.querySelector('.ok-msg');
+    if(m){ m.style.display='block'; }
+    var b=f.querySelector('button[type="submit"]');
+    if(b){ b.disabled=true; }
+  });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+window.__filionWatchdog=setTimeout(function(){
+  if(!window.gsap){
+    document.documentElement.classList.add('no-anim');
+    var l=document.getElementById('loader'); if(l) l.style.display='none';
+    document.querySelectorAll('.compteur').forEach(function(el){
+      var v=el.dataset.cible||'0';
+      el.textContent=v;
+    });
+  }
+},2600);
+</script>
+<script>
+(function(){
+  if(!window.gsap){ return; }
+  clearTimeout(window.__filionWatchdog);
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- Défilement fluide (Lenis) ---------- */
+  var lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({ duration:1.25, smoothWheel:true });
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var cible=document.querySelector(a.getAttribute('href'));
+        if(cible){ e.preventDefault(); lenis.scrollTo(cible,{offset:-10}); }
+      });
+    });
+  }
+
+  /* ---------- Préchargeur + intro ---------- */
+  gsap.set('#hero-titre .ligne .txt, .hero-ligne2 .ligne .txt',{yPercent:112});
+  var pct={v:0};
+  gsap.timeline()
+    .to('#loader .mot span',{y:0,duration:.7,stagger:.05,ease:'power4.out'},0)
+    .to(pct,{v:100,duration:1.3,ease:'power2.inOut',onUpdate:function(){
+        var p=Math.round(pct.v);
+        document.getElementById('loader-pct').textContent=p;
+        document.getElementById('loader-barre').style.width=pct.v+'%';
+        document.getElementById('loader-goutte').style.left=pct.v+'%';
+      }},0)
+    .to('#loader .mot span',{y:'-110%',duration:.5,stagger:.04,ease:'power3.in'},'+=0.1')
+    .to('#loader',{yPercent:-100,duration:.85,ease:'power4.inOut'},'-=0.25')
+    .set('#loader',{display:'none'})
+    .to('#hero-titre .ligne .txt',{yPercent:0,duration:1,ease:'power4.out'},'-=0.55')
+    .to('.hero-ligne2 .ligne .txt',{yPercent:0,duration:.9,ease:'power4.out'},'-=0.7')
+    .from('.hero-kicker',{y:20,opacity:0,duration:.6,ease:'power3.out'},'-=0.7')
+    .from('.hero-meta .tag',{y:24,opacity:0,duration:.6,stagger:.08,ease:'power3.out'},'-=0.55')
+    .from('.hero-sub > *',{y:30,opacity:0,duration:.7,stagger:.12,ease:'power3.out'},'-=0.45')
+    .from('.topbar',{y:-30,opacity:0,duration:.6,ease:'power3.out'},'-=0.5');
+
+  /* ---------- Héros : parallaxe + zoom ---------- */
+  gsap.fromTo('.hero .fond',{scale:1.13},{scale:1,yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#hero-titre',{yPercent:-24,opacity:.3,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero-ligne2',{yPercent:-40,opacity:.15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* ---------- Marquise ---------- */
+  var piste=document.getElementById('marquee-piste');
+  var defile=gsap.to(piste,{xPercent:-50,ease:'none',duration:22,repeat:-1});
+  ScrollTrigger.create({ onUpdate:function(self){
+    var v=gsap.utils.clamp(-6,6,self.getVelocity()/-250);
+    gsap.to(defile,{timeScale:Math.abs(v)*1.6+1,duration:.3,overwrite:true});
+  }});
+
+  /* ---------- Manifeste : lignes qui montent + barre bleue ---------- */
+  gsap.set('.manifeste .ligne .txt',{yPercent:112});
+  gsap.timeline({scrollTrigger:{trigger:'.manifeste',start:'top 72%',end:'bottom 60%',scrub:false}})
+    .to('.manifeste .ligne .txt',{yPercent:0,duration:.9,stagger:.1,ease:'power4.out'})
+    .to('#barre-bleue',{scaleX:1,duration:.8,ease:'power3.out'},'-=0.4');
+
+  /* ---------- Révélations ---------- */
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+
+  /* ---------- Compteurs ---------- */
+  document.querySelectorAll('.compteur').forEach(function(el){
+    var cible=parseInt(el.dataset.cible,10), obj={v:0};
+    ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){
+      gsap.to(obj,{v:cible,duration:1.6,ease:'power2.out',onUpdate:function(){ el.textContent=Math.round(obj.v); }});
+    }});
+  });
+
+  /* ---------- Semaine : la piste bleue balaye les jours ouverts ---------- */
+  var jours=gsap.utils.toArray('.jour:not(.ferme)');
+  gsap.timeline({scrollTrigger:{trigger:'#horaires',start:'top 70%',end:'bottom 75%',scrub:true}})
+    .to('#piste-bleue',{scaleX:1,ease:'none',duration:1},0)
+    .to(jours,{opacity:1,duration:.6,stagger:.12,ease:'none',
+      onStart:function(){ jours.forEach(function(j){ j.classList.add('actif'); }); }},0);
+
+  /* ---------- Galerie : parallaxe décalée ---------- */
+  gsap.utils.toArray('.gal-card').forEach(function(card){
+    var v=parseFloat(card.dataset.vitesse||'-20');
+    gsap.fromTo(card,{y:0},{y:v,ease:'none',
+      scrollTrigger:{trigger:'.galerie',start:'top bottom',end:'bottom top',scrub:true}});
+    var img=card.querySelector('img');
+    gsap.fromTo(img,{scale:1.14},{scale:1.02,ease:'none',
+      scrollTrigger:{trigger:card,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+
+  /* ---------- Pied géant qui glisse ---------- */
+  gsap.fromTo('#pied-geant',{xPercent:-6},{xPercent:2,ease:'none',
+    scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+  /* ---------- Boutons magnétiques ---------- */
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.magnet').forEach(function(el){
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect();
+        gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.32,y:(e.clientY-r.top-r.height/2)*.32,duration:.4,ease:'power3.out'});
+      });
+      el.addEventListener('mouseleave',function(){ gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,0.4)'}); });
+    });
+  }
+
+  window.addEventListener('load',function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+<script>
+/* ================= HÉROS WebGL — reflet de peinture (vernis) ================= */
+(function(){
+  var canvas=document.getElementById('gl');
+  var gl=null;
+  try{ gl=canvas.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'}); }catch(e){}
+  if(!gl){ return; }
+  var vs='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}';
+  var fs=[
+    'precision highp float;',
+    'varying vec2 vUv;',
+    'uniform sampler2D uTex;',
+    'uniform vec2 uRes;uniform vec2 uImg;uniform vec2 uMouse;',
+    'uniform float uTime;uniform float uHover;',
+    'vec2 couv(vec2 uv){',
+    ' float rs=uRes.x/uRes.y; float ri=uImg.x/uImg.y; vec2 s;',
+    ' if(rs>ri){ s=vec2(1.0,ri/rs); } else { s=vec2(rs/ri,1.0); }',
+    ' return (uv-0.5)*s+0.5;',
+    '}',
+    'void main(){',
+    ' vec2 uv=couv(vUv);',
+    ' vec2 m=couv(uMouse);',
+    ' vec2 asp=vec2(uRes.x/uRes.y,1.0);',
+    ' float d=distance(uv*asp,m*asp);',
+    ' float vernis=smoothstep(0.62,0.0,d)*uHover;',
+    ' vec2 diag=vec2(0.7071,0.7071);',
+    ' float bande=smoothstep(0.10,0.0,abs(dot(vUv-m,diag)))*smoothstep(0.75,0.1,d)*uHover;',
+    ' float scint=0.5+0.5*sin(vUv.x*46.0+uTime*1.4)*sin(vUv.y*34.0-uTime*0.9);',
+    ' vec2 dir=(uv-m)/(d+0.001);',
+    ' float ab=(1.0-vernis)*0.006;',
+    ' vec3 c;',
+    ' c.r=texture2D(uTex,uv+dir*ab).r;',
+    ' c.g=texture2D(uTex,uv).g;',
+    ' c.b=texture2D(uTex,uv-dir*ab).b;',
+    ' vec3 eclat=c*vec3(1.14,1.18,1.30)+vec3(0.04,0.07,0.12);',
+    ' c=mix(c,eclat,vernis*0.85);',
+    ' c+=vec3(0.35,0.55,0.85)*bande*(0.35+0.3*scint);',
+    ' c*=1.0+0.02*sin(vUv.y*uRes.y*0.9+uTime*0.8);',
+    ' float vig=smoothstep(1.3,0.35,distance(vUv,vec2(0.5,0.45)));',
+    ' c*=mix(0.72,1.0,vig);',
+    ' gl_FragColor=vec4(c,1.0);',
+    '}'
+  ].join('\n');
+  function shader(type,src){ var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; }
+  var prog=gl.createProgram();
+  gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));
+  gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){ return; }
+  gl.useProgram(prog);
+  var buf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1, 1,-1, -1,1, 1,1]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(prog,'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var U={};
+  ['uTex','uRes','uImg','uMouse','uTime','uHover'].forEach(function(n){ U[n]=gl.getUniformLocation(prog,n); });
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  var tex=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([11,14,18,255]));
+  gl.uniform2f(U.uImg,1200,900);
+  var pret=false;
+  var img=document.getElementById('hero-img');
+  function charger(){
+    if(!img.complete || !img.naturalWidth){ return; }
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    gl.uniform2f(U.uImg,img.naturalWidth,img.naturalHeight);
+    pret=true;
+    canvas.classList.add('pret');
+  }
+  if(img.complete){ charger(); } else { img.addEventListener('load',charger); }
+  var souris={x:0.5,y:0.5}, cible={x:0.5,y:0.5}, survol=0, aSurvole=false;
+  var hero=document.querySelector('.hero');
+  hero.addEventListener('mousemove',function(e){
+    var r=hero.getBoundingClientRect();
+    cible.x=(e.clientX-r.left)/r.width;
+    cible.y=1-(e.clientY-r.top)/r.height;
+    aSurvole=true;
+  });
+  hero.addEventListener('mouseleave',function(){ aSurvole=false; });
+  function taille(){
+    var r=hero.getBoundingClientRect();
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.max(1,Math.floor(r.width*dpr));
+    canvas.height=Math.max(1,Math.floor(r.height*dpr));
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.uniform2f(U.uRes,canvas.width,canvas.height);
+  }
+  taille();
+  window.addEventListener('resize',taille);
+  var t0=performance.now();
+  function boucle(){
+    requestAnimationFrame(boucle);
+    var t=(performance.now()-t0)/1000;
+    if(!aSurvole){
+      cible.x=0.5+0.30*Math.cos(t*0.27);
+      cible.y=0.55+0.18*Math.sin(t*0.38);
+    }
+    souris.x+=(cible.x-souris.x)*0.06;
+    souris.y+=(cible.y-souris.y)*0.06;
+    var vise=aSurvole?1:0.55;
+    survol+=(vise-survol)*0.04;
+    if(!pret){ return; }
+    gl.uniform2f(U.uMouse,souris.x,souris.y);
+    gl.uniform1f(U.uTime,t);
+    gl.uniform1f(U.uHover,survol);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  }
+  boucle();
+})();
+</script>
+</body>
+</html>
