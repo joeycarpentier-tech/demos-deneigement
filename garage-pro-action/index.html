@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>GARAGE PRO-ACTION — Mécanique générale et carrosserie | Delson</title>
+<meta name="description" content="Garage Pro-Action, 17 rue Industrielle à Delson : mécanique générale, carrosserie, débosselage avec et sans peinture, soudure, pneus usagés, modifications, pièces et remorquage. Lun.–ven. 9 h–17 h. 450 635-8181.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --graphite:#0c0d0f; --charbon:#121417; --panneau:#17191d; --acier:#1e2126;
+  --orange:#ff7a1a; --braise:#ffa040; --creme:#f4f1ea; --gris:#9aa0a6; --ligne:rgba(244,241,234,.13);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--graphite);color:var(--creme);font-family:"Inter",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--orange);color:#0c0d0f}
+img{display:block;max-width:100%}
+a{color:inherit}
+.display{font-family:"Anton",sans-serif;text-transform:uppercase;line-height:.95;font-weight:400}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.demo-band{background:#000;color:#ffb26b;text-align:center;font-size:.78rem;font-weight:600;padding:7px 14px;border-bottom:1px solid var(--ligne);position:relative;z-index:80}
+
+/* ---------- Préchargeur : étincelles ---------- */
+#loader{position:fixed;inset:0;z-index:300;background:#08090b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#loader .mot{font-family:"Anton",sans-serif;font-size:clamp(2.6rem,9vw,6.4rem);letter-spacing:.05em;overflow:hidden;text-transform:uppercase;line-height:1}
+#loader .mot span{display:inline-block;transform:translateY(115%)}
+#loader .mot .o{color:var(--orange)}
+#loader .sous{font-size:.78rem;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:var(--gris)}
+#loader .pct{font-family:"Anton",sans-serif;font-size:1.1rem;color:var(--orange);letter-spacing:.3em}
+#loader .barre{width:min(420px,70vw);height:3px;background:rgba(244,241,234,.14);overflow:hidden;border-radius:2px}
+#loader .barre i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--braise),var(--orange));box-shadow:0 0 14px rgba(255,122,26,.9)}
+#loader .etincelle{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--braise)}
+
+/* ---------- Barre haute ---------- */
+.topbar{position:fixed;top:28px;left:0;right:0;z-index:60;mix-blend-mode:difference;color:#fff}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1360px;margin:0 auto}
+.topbar .mot{font-family:"Anton",sans-serif;font-size:1.15rem;letter-spacing:.12em;text-transform:uppercase}
+.topbar .mot b{color:var(--orange);font-weight:400}
+.topbar nav{display:flex;gap:26px}
+.topbar nav a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.topbar .tel{font-weight:700;font-size:.92rem;text-decoration:none}
+
+/* ---------- Héros ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero .fond{position:absolute;inset:0;will-change:transform}
+.hero .fond img{width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:saturate(.9) contrast(1.03)}
+#etincelles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,13,15,.55) 0%,rgba(12,13,15,.12) 34%,rgba(12,13,15,.55) 68%,rgba(12,13,15,.98) 100%);pointer-events:none;z-index:1}
+.hero-in{position:relative;z-index:3;padding:0 28px 34px;max-width:1360px;margin:0 auto;width:100%}
+.hero-kicker{font-size:.8rem;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:var(--braise);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.hero-kicker::before{content:"";width:44px;height:2px;background:var(--orange);box-shadow:0 0 10px rgba(255,122,26,.8)}
+.hero h1{font-size:clamp(3.4rem,13.5vw,12.5rem);white-space:normal;overflow-wrap:break-word;line-height:.92}
+.hero h1 .lt{display:inline-block;will-change:transform}
+.hero h1 .o{color:var(--orange)}
+.hero h1 .trait{color:var(--orange)}
+.hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;margin-top:14px}
+.hero-sub p{max-width:540px;font-size:1.06rem;color:#ddd9d0}
+.hero-sub p strong{color:#fff}
+.hero-sub .hint-souris{display:block;margin-top:10px;font-size:.82rem;color:var(--braise);letter-spacing:.06em}
+@media (hover:none),(pointer:coarse){.hint-souris{display:none!important}}
+.hero-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hero-tags .tag{font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(244,241,234,.4);border-radius:999px;padding:7px 14px}
+.hero-tags .tag.plein{background:var(--orange);border-color:var(--orange);color:#0c0d0f}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#0c0d0f;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:999px;font-size:.98rem;border:none;cursor:pointer;white-space:nowrap;will-change:transform}
+.btn-ligne{background:transparent;color:var(--creme);border:1.5px solid rgba(244,241,234,.55)}
+.hero-credit{position:absolute;right:22px;bottom:14px;z-index:4;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,234,.55)}
+.scroll-cue{display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);margin-top:26px}
+.scroll-cue .trait{width:64px;height:1px;background:var(--orange);position:relative;overflow:hidden}
+.scroll-cue .trait::after{content:"";position:absolute;inset:0;background:var(--creme);transform:translateX(-100%);animation:glisse 2.2s infinite}
+@keyframes glisse{55%{transform:translateX(0)}100%{transform:translateX(100%)}}
+
+/* ---------- Marquise ---------- */
+.marquee{background:var(--orange);color:#0c0d0f;overflow:hidden;padding:13px 0;margin-top:0;position:relative;z-index:4}
+.marquee .piste{display:flex;width:max-content;animation:defile 26s linear infinite;will-change:transform}
+@keyframes defile{to{transform:translateX(-50%)}}
+.marquee span{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.3rem;letter-spacing:.06em;padding:0 18px;white-space:nowrap}
+.marquee span i{font-style:normal;opacity:.45;padding-left:36px}
+
+/* ---------- Manifeste : lignes révélées ---------- */
+.manifeste{padding:130px 0 100px}
+.manifeste .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--orange);margin-bottom:24px}
+.manifeste .ligne{overflow:hidden}
+.manifeste .ligne span{display:block;font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.9rem,4.4vw,3.7rem);line-height:1.14;max-width:1180px;transform:translateY(110%)}
+.manifeste .ligne span em{font-style:normal;color:var(--orange)}
+.no-anim .manifeste .ligne span{transform:none}
+
+/* ---------- Services : grille de cartes ---------- */
+.services{padding:20px 0 110px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--ligne);padding-top:22px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(2.6rem,6.5vw,5rem)}
+.sec-head .note{color:var(--gris);font-size:.9rem;max-width:320px;text-align:right}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc-grid>*,.chiffres-grid>*,.atelier-grid>*,.infos-grid>*,.champs>*{min-width:0}
+.svc-card{position:relative;background:var(--panneau);border:1px solid var(--ligne);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+.svc-card:hover{border-color:rgba(255,122,26,.7);transform:translateY(-6px)}
+.svc-card::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--braise),var(--orange));transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-card .visuel{position:relative;height:210px;overflow:hidden}
+.svc-card .visuel img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;filter:saturate(.92)}
+.svc-card:hover .visuel img{transform:scale(1.07)}
+.svc-card .num{position:absolute;top:14px;left:16px;font-family:"Anton",sans-serif;font-size:1rem;color:#fff;background:rgba(12,13,15,.72);border:1px solid rgba(244,241,234,.25);border-radius:999px;padding:4px 12px;letter-spacing:.08em}
+.svc-card .corps{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.svc-card h3{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.5rem;line-height:1.05;letter-spacing:.02em}
+.svc-card p{color:var(--gris);font-size:.94rem;flex:1}
+.svc-card .aller{font-size:.82rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+.illus{font-size:.72rem;color:var(--gris);letter-spacing:.08em;margin-top:14px}
+
+/* ---------- Bande géante ---------- */
+.bande{overflow:hidden;padding:26px 0 6px;white-space:nowrap}
+.bande .mot-geant{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(4.5rem,12vw,11rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(244,241,234,.26);display:inline-block;will-change:transform}
+.bande .mot-geant b{font-weight:400;color:var(--orange);-webkit-text-stroke:0}
+
+/* ---------- Chiffres ---------- */
+.chiffres{background:var(--charbon);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:88px 0;position:relative;overflow:hidden}
+.chiffres::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--orange),transparent);opacity:.9}
+.chiffres-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.chiffre .gros{font-family:"Anton",sans-serif;font-size:clamp(3.4rem,7.5vw,6.4rem);line-height:1}
+.chiffre .gros em{font-style:normal;color:var(--orange)}
+.chiffre .lbl{color:var(--gris);font-size:.92rem;margin-top:8px;max-width:230px}
+.chiffre .souligne{width:44px;height:3px;background:var(--orange);margin-top:14px;box-shadow:0 0 12px rgba(255,122,26,.7)}
+
+/* ---------- Atelier : parallaxe décalée ---------- */
+.atelier{padding:110px 0}
+.atelier-grid{display:grid;grid-template-columns:1.15fr .85fr 1fr;gap:22px;align-items:start;margin-top:10px}
+.atelier figure{border-radius:16px;overflow:hidden;position:relative}
+.atelier figure img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.atelier figure.grande{height:560px}
+.atelier figure.moyenne{height:420px;margin-top:70px}
+.atelier figure.petite{height:340px;margin-top:150px}
+.atelier figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 14px;background:linear-gradient(transparent,rgba(5,6,7,.88));display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.atelier figcaption .t{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.25rem;line-height:1.05}
+.atelier figcaption .d{color:#cfd4d8;font-size:.78rem;text-align:right;max-width:180px}
+
+/* ---------- Infos pratiques ---------- */
+.infos{padding:20px 0 110px}
+.infos-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.infos .carte{background:var(--panneau);border:1px solid var(--ligne);border-radius:16px;padding:32px}
+.infos .carte h3{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.6rem;margin-bottom:18px}
+.infos .carte h3 em{font-style:normal;color:var(--orange)}
+.horaires{list-style:none}
+.horaires li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:13px 0;border-bottom:1px solid var(--ligne);font-size:.98rem}
+.horaires li:last-child{border-bottom:none}
+.horaires li .j{font-weight:600}
+.horaires li .h{color:var(--braise);font-weight:700}
+.coord-ligne{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--ligne);font-size:.98rem;flex-wrap:wrap}
+.coord-ligne>*{min-width:0}
+.coord-ligne a,.coord-ligne span{overflow-wrap:anywhere;word-break:break-word}
+.coord-ligne:last-child{border-bottom:none}
+.coord-ligne .etiq{font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);min-width:96px;padding-top:3px}
+.coord-ligne a{text-decoration:none}
+.coord-ligne a:hover{color:var(--orange)}
+
+/* ---------- Contact ---------- */
+.cta{padding:30px 0 110px}
+.cta .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--orange);margin-bottom:16px}
+.cta h2{font-size:clamp(3rem,9vw,8.4rem)}
+.cta h2 .o{color:var(--orange)}
+.cta .tel-gros{font-family:"Anton",sans-serif;font-size:clamp(2rem,6.4vw,5.2rem);color:var(--creme);text-decoration:none;display:inline-block;margin:16px 0 30px;border-bottom:4px solid var(--orange);line-height:1.1;transition:color .2s}
+.cta .tel-gros:hover{color:var(--orange)}
+.form-carte{background:var(--panneau);border:1px solid var(--ligne);border-radius:16px;padding:30px;max-width:760px}
+.form-carte h3{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.4rem;margin-bottom:6px}
+.form-carte p{color:var(--gris);font-size:.93rem;margin-bottom:18px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.champs .plein{grid-column:1/-1}
+label{font-size:.82rem;font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #2a2e35;border-radius:9px;font:inherit;font-size:.95rem;background:#0d0f12;color:var(--creme)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);border-color:var(--orange)}
+textarea{resize:vertical;min-height:96px}
+.ok-msg{display:none;background:#12351c;border:1.5px solid #35a854;color:#b9f2c6;border-radius:9px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:.93rem}
+.demo-note{border:1.5px dashed #6b4a1f;color:#e8b06a;border-radius:9px;padding:10px 14px;margin-top:16px;font-size:.87rem;font-weight:600}
+
+footer{border-top:1px solid var(--ligne);padding:44px 0 0;color:var(--gris);font-size:.9rem;overflow:hidden}
+footer .cols{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;padding-bottom:34px}
+footer a{color:var(--gris);text-decoration:none}
+footer a:hover{color:var(--orange)}
+footer .geant{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(3.6rem,13.5vw,13.5rem);line-height:.82;text-align:center;color:rgba(244,241,234,.13);white-space:nowrap;transform:translateY(18%);user-select:none}
+footer .geant b{font-weight:400;color:rgba(255,122,26,.4)}
+
+.reveal{opacity:0;transform:translateY(38px)}
+.no-anim .reveal{opacity:1;transform:none}
+.no-anim .manifeste .ligne span{transform:none}
+@media (max-width:900px){
+  .topbar{top:24px}.topbar nav{display:none}
+  .svc-grid{grid-template-columns:1fr}
+  .chiffres-grid{grid-template-columns:1fr 1fr}
+  .atelier-grid{grid-template-columns:1fr}
+  .atelier figure.grande,.atelier figure.moyenne,.atelier figure.petite{height:320px;margin-top:0}
+  .infos-grid{grid-template-columns:1fr}
+  .sec-head .note{display:none}
+  .champs{grid-template-columns:1fr}
+  .manifeste{padding:84px 0 64px}
+  .hero-credit{display:none}
+}
+/* ---------- Correctif mobile étroit (≤480 px) : rien ne doit dépasser 390 px ---------- */
+@media (max-width:480px){
+  .wrap{padding:0 18px}
+  .topbar-in{padding:12px 18px}
+  .topbar .mot{font-size:1rem}
+  .topbar .tel{font-size:.85rem}
+  .hero-in{padding:0 18px 28px}
+  .hero h1{font-size:clamp(2.8rem,12.5vw,12.5rem)}
+  .hero-tags .tag{font-size:.7rem;padding:6px 11px}
+  .btn{padding:14px 20px;font-size:.92rem}
+  .manifeste .ligne span{font-size:clamp(1.6rem,6.8vw,3.7rem)}
+  .sec-head{flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(2.2rem,9vw,5rem)}
+  .svc-card .corps{padding:18px}
+  .chiffre .gros{font-size:clamp(2.6rem,9vw,6.4rem)}
+  .atelier figcaption{flex-wrap:wrap;gap:4px 10px}
+  .atelier figcaption .d{text-align:left;max-width:none}
+  .infos .carte{padding:22px 18px}
+  .coord-ligne{gap:4px 14px}
+  .coord-ligne .etiq{min-width:0}
+  .form-carte{padding:22px 18px}
+  .cta h2{font-size:clamp(2.4rem,9vw,8.4rem)}
+  .cta .tel-gros{font-size:clamp(1.7rem,8.5vw,5.2rem);overflow-wrap:anywhere}
+  .bande .mot-geant{font-size:clamp(3rem,12vw,11rem)}
+  footer .geant{font-size:clamp(2.6rem,13vw,13.5rem)}
+  .demo-band{font-size:.72rem;padding:7px 10px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-band">Proposition conceptuelle — démo non officielle réalisée à titre de proposition. Ce site n'est pas le site officiel de l'entreprise.</div>
+
+<div id="loader" aria-hidden="true">
+  <div class="mot"><span>P</span><span>R</span><span>O</span><span class="o">-</span><span>A</span><span>C</span><span>T</span><span>I</span><span>O</span><span>N</span></div>
+  <div class="sous">Garage · Delson</div>
+  <div class="barre"><i id="loader-barre"></i></div>
+  <div class="pct"><span id="loader-pct">0</span> %</div>
+  <div class="etincelle">On fait chauffer l'atelier</div>
+</div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="mot">Garage <b>Pro-Action</b></div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#atelier">Atelier</a>
+      <a href="#infos">Horaires</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="tel" href="tel:+14506358181">450 635-8181</a>
+  </div>
+</div>
+
+<!-- HÉROS -->
+<header class="hero" id="accueil">
+  <div class="fond">
+    <img id="hero-img" src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=2000&q=80&auto=format&fit=crop" alt="Mécanicien au travail sous le capot ouvert d'un véhicule dans un garage">
+    <canvas id="etincelles" aria-hidden="true"></canvas>
+  </div>
+  <div class="voile"></div>
+  <div class="hero-in">
+    <p class="hero-kicker">Mécanique générale · Carrosserie · Delson</p>
+    <h1 class="display" id="hero-titre" aria-label="Pro-Action">PRO<span class="trait">-</span><span class="o">ACTION</span></h1>
+    <div class="hero-sub">
+      <p><strong>Un garage, deux métiers.</strong> La mécanique générale et la carrosserie sous un même toit, à Delson — débosselage, soudure, pneus usagés, modifications et remorquage.
+        <span class="hint-souris">Survolez la photo : les étincelles réagissent à votre curseur.</span>
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn magnet" href="tel:+14506358181">Appeler le garage</a>
+        <a class="btn btn-ligne magnet" href="#services">Voir les services</a>
+      </div>
+    </div>
+    <div class="hero-tags">
+      <span class="tag plein">Lun.–ven. 9 h – 17 h</span>
+      <span class="tag">17, rue Industrielle, Delson</span>
+      <span class="tag">450 635-8181</span>
+    </div>
+    <div class="scroll-cue"><span class="trait"></span> Défiler</div>
+  </div>
+  <div class="hero-credit">Photo d'illustration</div>
+</header>
+
+<!-- MARQUISE -->
+<div class="marquee" aria-hidden="true">
+  <div class="piste">
+    <span>Mécanique générale <i>///</i></span><span>Carrosserie <i>///</i></span><span>Débosselage <i>///</i></span><span>Soudure <i>///</i></span><span>Pneus usagés <i>///</i></span><span>Remorquage <i>///</i></span>
+    <span>Mécanique générale <i>///</i></span><span>Carrosserie <i>///</i></span><span>Débosselage <i>///</i></span><span>Soudure <i>///</i></span><span>Pneus usagés <i>///</i></span><span>Remorquage <i>///</i></span>
+  </div>
+</div>
+
+<!-- MANIFESTE -->
+<section class="manifeste">
+  <div class="wrap">
+    <p class="sur reveal">Le garage</p>
+    <div class="ligne"><span>Un seul endroit pour votre véhicule :</span></div>
+    <div class="ligne"><span>la mécanique <em>et</em> la carrosserie,</span></div>
+    <div class="ligne"><span>du débosselage à la soudure,</span></div>
+    <div class="ligne"><span>à Delson, <em>rue Industrielle.</em></span></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Services</h2>
+      <p class="note">Six services, un seul garage. Choisissez ce dont votre véhicule a besoin — on s'occupe du reste.</p>
+    </div>
+    <div class="svc-grid">
+      <a class="svc-card reveal" href="#contact">
+        <span class="visuel"><img src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=1200&q=80&auto=format&fit=crop" alt="Mécanicien penché sur le moteur d'un véhicule" loading="lazy"><span class="num">/ 01</span></span>
+        <span class="corps">
+          <h3>Mécanique générale</h3>
+          <p>Entretien et réparation de votre véhicule, par des mains d'atelier — sous le même toit que la carrosserie.</p>
+          <span class="aller">En savoir plus →</span>
+        </span>
+      </a>
+      <a class="svc-card reveal" href="#contact">
+        <span class="visuel"><img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=1200&q=80&auto=format&fit=crop" alt="Voiture à la carrosserie soignée, vue de face" loading="lazy"><span class="num">/ 02</span></span>
+        <span class="corps">
+          <h3>Carrosserie &amp; débosselage</h3>
+          <p>Débosselage avec et sans peinture : on redonne à votre carrosserie son allure d'origine.</p>
+          <span class="aller">En savoir plus →</span>
+        </span>
+      </a>
+      <a class="svc-card reveal" href="#contact">
+        <span class="visuel"><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=1200&q=80&auto=format&fit=crop" alt="Meuleuse projetant des étincelles sur du métal" loading="lazy"><span class="num">/ 03</span></span>
+        <span class="corps">
+          <h3>Soudure</h3>
+          <p>Soudure et travail du métal : un savoir-faire d'atelier pour les pièces qui demandent plus qu'un remplacement.</p>
+          <span class="aller">En savoir plus →</span>
+        </span>
+      </a>
+      <a class="svc-card reveal" href="#contact">
+        <span class="visuel"><img src="https://images.unsplash.com/photo-1613214149922-f1809c99b414?w=1200&q=80&auto=format&fit=crop" alt="Clé à chocs en train de serrer les écrous d'une roue" loading="lazy"><span class="num">/ 04</span></span>
+        <span class="corps">
+          <h3>Pneus usagés</h3>
+          <p>Des pneus usagés pour vous remettre sur la route, installés sur place au garage.</p>
+          <span class="aller">En savoir plus →</span>
+        </span>
+      </a>
+      <a class="svc-card reveal" href="#contact">
+        <span class="visuel"><img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?w=1200&q=80&auto=format&fit=crop" alt="Suspension et amortisseurs, détail mécanique" loading="lazy"><span class="num">/ 05</span></span>
+        <span class="corps">
+          <h3>Modifications de tout genre</h3>
+          <p>Des modifications de tout genre, selon votre projet : parlez-nous de ce que vous avez en tête.</p>
+          <span class="aller">En savoir plus →</span>
+        </span>
+      </a>
+      <a class="svc-card reveal" href="#contact">
+        <span class="visuel"><img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=1200&q=80&auto=format&fit=crop" alt="Mur d'outils bien rangés dans un atelier de mécanique" loading="lazy"><span class="num">/ 06</span></span>
+        <span class="corps">
+          <h3>Pièces &amp; remorquage</h3>
+          <p>Pièces et remorquage : quand votre véhicule ne peut pas se rendre au garage, on s'en occupe.</p>
+          <span class="aller">En savoir plus →</span>
+        </span>
+      </a>
+    </div>
+    <p class="illus reveal">Photos d'illustration (Unsplash).</p>
+  </div>
+</section>
+
+<!-- BANDE GÉANTE -->
+<div class="bande" aria-hidden="true"><span class="mot-geant" id="mot-geant">Pro-Action <b>·</b> Delson <b>·</b> Pro-Action <b>·</b> Delson <b>·</b>&nbsp;</span></div>
+
+<!-- CHIFFRES -->
+<section class="chiffres" id="chiffres">
+  <div class="wrap chiffres-grid">
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="6">0</span></div><div class="lbl">services sous un même toit, de la mécanique au remorquage</div><div class="souligne"></div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="5">0</span></div><div class="lbl">jours par semaine — du lundi au vendredi, sans interruption</div><div class="souligne"></div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="8">0</span><em> h</em></div><div class="lbl">d'ouverture par jour, de 9 h à 17 h</div><div class="souligne"></div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="2">0</span></div><div class="lbl">expertises réunies : mécanique générale et carrosserie</div><div class="souligne"></div></div>
+  </div>
+</section>
+
+<!-- ATELIER -->
+<section class="atelier" id="atelier">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Dans l'atelier</h2>
+      <p class="note">Continuez de défiler : les images glissent à des vitesses différentes, comme dans un atelier où tout bouge.</p>
+    </div>
+    <div class="atelier-grid">
+      <figure class="grande reveal">
+        <img class="para" data-vitesse="-8" src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1400&q=80&auto=format&fit=crop" alt="Moteur de véhicule, détail du compartiment moteur" loading="lazy">
+        <figcaption><span class="t">Sous le capot</span><span class="d">Photo d'illustration</span></figcaption>
+      </figure>
+      <figure class="moyenne reveal">
+        <img class="para" data-vitesse="6" src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1200&q=80&auto=format&fit=crop" alt="Voiture sport rouge prête à reprendre la route" loading="lazy">
+        <figcaption><span class="t">Prête à repartir</span><span class="d">Photo d'illustration</span></figcaption>
+      </figure>
+      <figure class="petite reveal">
+        <img class="para" data-vitesse="-4" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=80&auto=format&fit=crop" alt="Voiture de sport sur la route" loading="lazy">
+        <figcaption><span class="t">Sur la route</span><span class="d">Photo d'illustration</span></figcaption>
+      </figure>
+    </div>
+    <p class="illus reveal">Photos d'illustration (Unsplash) — les photos du garage seront remplacées par les vôtres.</p>
+  </div>
+</section>
+
+<!-- INFOS PRATIQUES -->
+<section class="infos" id="infos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Horaires &amp; coordonnées</h2>
+      <p class="note">Tout ce qu'il faut pour passer au garage — ou pour appeler avant de vous déplacer.</p>
+    </div>
+    <div class="infos-grid">
+      <div class="carte reveal">
+        <h3>Heures <em>d'ouverture</em></h3>
+        <ul class="horaires">
+          <li><span class="j">Lundi</span><span class="h">9 h – 17 h</span></li>
+          <li><span class="j">Mardi</span><span class="h">9 h – 17 h</span></li>
+          <li><span class="j">Mercredi</span><span class="h">9 h – 17 h</span></li>
+          <li><span class="j">Jeudi</span><span class="h">9 h – 17 h</span></li>
+          <li><span class="j">Vendredi</span><span class="h">9 h – 17 h</span></li>
+        </ul>
+      </div>
+      <div class="carte reveal">
+        <h3>Nous <em>trouver</em></h3>
+        <div class="coord-ligne"><span class="etiq">Adresse</span><span><a href="https://www.google.com/maps/search/?api=1&amp;query=17+rue+Industrielle+Delson+QC" target="_blank" rel="noopener">17, rue Industrielle, Delson</a></span></div>
+        <div class="coord-ligne"><span class="etiq">Téléphone</span><span><a href="tel:+14506358181">450 635-8181</a></span></div>
+        <div class="coord-ligne"><span class="etiq">Facebook</span><span><a href="https://www.facebook.com/garageproaction" target="_blank" rel="noopener">facebook.com/garageproaction</a></span></div>
+        <div class="coord-ligne"><span class="etiq">Services</span><span>Mécanique générale · Carrosserie · Soudure · Pneus usagés · Remorquage</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <p class="sur reveal">Votre véhicule a besoin d'attention ?</p>
+    <h2 class="display reveal">Appelez le <span class="o">garage</span></h2>
+    <a class="tel-gros reveal" href="tel:+14506358181">450 635-8181</a>
+    <form class="form-carte reveal" id="form-gpa">
+      <h3>Demande express</h3>
+      <p>Trois champs, une minute : décrivez votre besoin, puis appelez le garage ou passez nous voir pour en discuter. Lun.–ven. 9 h à 17 h.</p>
+      <div class="champs">
+        <div><label for="g-nom">Nom *</label><input id="g-nom" required autocomplete="name"></div>
+        <div><label for="g-tel">Téléphone *</label><input id="g-tel" required type="tel" autocomplete="tel"></div>
+        <div class="plein"><label for="g-service">Votre besoin *</label>
+          <select id="g-service" required>
+            <option value="">Choisir…</option>
+            <option>Mécanique générale</option>
+            <option>Carrosserie / débosselage</option>
+            <option>Soudure</option>
+            <option>Pneus usagés</option>
+            <option>Modification de mon véhicule</option>
+            <option>Pièces / remorquage</option>
+            <option>Autre demande</option>
+          </select></div>
+        <div class="plein"><label for="g-msg">Votre véhicule et votre besoin (optionnel)</label><textarea id="g-msg" placeholder="Ex. : Honda Civic 2019, bruit à l'avant quand je freine…"></textarea></div>
+      </div>
+      <p class="demo-note">Démonstration — ce formulaire est une maquette : aucune demande réelle n'est transmise à l'entreprise.</p>
+      <p style="margin-top:16px"><button class="btn magnet" type="submit">Envoyer ma demande</button></p>
+      <div class="ok-msg">Simulation terminée. Aucune demande n'a été transmise à l'entreprise.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><strong style="color:var(--creme)">Garage Pro-Action</strong></p>
+      <p style="margin-top:6px">17, rue Industrielle, Delson · Lun.–ven. 9 h – 17 h</p>
+    </div>
+    <div>
+      <p>Mécanique générale et carrosserie</p>
+      <p style="margin-top:6px"><a href="tel:+14506358181">450 635-8181</a> · <a href="https://www.facebook.com/garageproaction" target="_blank" rel="noopener">Facebook</a></p>
+    </div>
+    <div>
+      <p>Proposition conceptuelle — démo non officielle.</p>
+      <p style="margin-top:6px">Photos d'illustration (Unsplash) · © 2026 Garage Pro-Action</p>
+    </div>
+  </div>
+  <div class="geant" aria-hidden="true">PRO-<b>ACTION</b></div>
+</footer>
+
+<script>
+/* ============ FORMULAIRE — script vanilla indépendant (aucune dépendance externe) ============ */
+(function(){
+  var form=document.getElementById('form-gpa');
+  if(!form){ return; }
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var msg=form.querySelector('.ok-msg');
+    if(msg){ msg.style.display='block'; }
+    var btn=form.querySelector('button[type="submit"]');
+    if(btn){ btn.disabled=true; btn.textContent='Demande simulée'; }
+  });
+})();
+</script>
+<script>
+/* ============ SECOURS — si GSAP ne charge pas, tout reste lisible ============ */
+window.__gpaWatchdog=setTimeout(function(){
+  if(!window.gsap){
+    document.documentElement.classList.add('no-anim');
+    var l=document.getElementById('loader'); if(l) l.style.display='none';
+    document.querySelectorAll('.compteur').forEach(function(el){ el.textContent=el.dataset.cible; });
+  }
+},2600);
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+(function(){
+  if(!window.gsap){ return; }
+  clearTimeout(window.__gpaWatchdog);
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- Défilement fluide (Lenis) ---------- */
+  var lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({ duration:1.2, smoothWheel:true });
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var cible=document.querySelector(a.getAttribute('href'));
+        if(cible){ e.preventDefault(); lenis.scrollTo(cible,{offset:-10}); }
+      });
+    });
+  }
+
+  /* ---------- Titre héros en lettres ---------- */
+  (function(){
+    var h1=document.getElementById('hero-titre');
+    var noeuds=Array.prototype.slice.call(h1.childNodes), html='';
+    noeuds.forEach(function(n){
+      if(n.nodeType===3){ n.textContent.split('').forEach(function(c){ html+='<span class="lt">'+c+'</span>'; }); }
+      else if(n.nodeType===1){ n.textContent.split('').forEach(function(c){ html+='<span class="lt '+n.className+'">'+c+'</span>'; }); }
+    });
+    h1.innerHTML=html;
+    gsap.set('#hero-titre .lt',{yPercent:115});
+  })();
+
+  /* ---------- Préchargeur + intro ---------- */
+  var pct={v:0};
+  gsap.timeline()
+    .to('#loader .mot span',{y:0,duration:.7,stagger:.05,ease:'power4.out'},0)
+    .to(pct,{v:100,duration:1.2,ease:'power2.inOut',onUpdate:function(){
+        document.getElementById('loader-pct').textContent=Math.round(pct.v);
+        document.getElementById('loader-barre').style.width=pct.v+'%';
+      }},0)
+    .to('#loader .mot span',{y:'-115%',duration:.5,stagger:.04,ease:'power3.in'},'+=0.1')
+    .to('#loader',{yPercent:-100,duration:.85,ease:'power4.inOut'},'-=0.25')
+    .set('#loader',{display:'none'})
+    .to('#hero-titre .lt',{yPercent:0,duration:1,stagger:.055,ease:'power4.out'},'-=0.55')
+    .from('.hero-kicker',{x:-30,opacity:0,duration:.6,ease:'power3.out'},'-=0.7')
+    .from('.hero-sub > *',{y:30,opacity:0,duration:.7,stagger:.12,ease:'power3.out'},'-=0.5')
+    .from('.hero-tags .tag',{y:18,opacity:0,duration:.5,stagger:.07,ease:'power3.out'},'-=0.5')
+    .from('.topbar',{y:-30,opacity:0,duration:.6,ease:'power3.out'},'-=0.5');
+
+  /* ---------- Héros : parallaxe + zoom ---------- */
+  gsap.fromTo('.hero .fond',{scale:1.14},{scale:1,yPercent:10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#hero-titre',{yPercent:-24,opacity:.3,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* ---------- Manifeste : lignes qui montent une à une ---------- */
+  gsap.utils.toArray('.manifeste .ligne span').forEach(function(ligne,i){
+    gsap.to(ligne,{y:0,duration:1.05,ease:'power4.out',
+      scrollTrigger:{trigger:ligne,start:'top 86%',once:true},delay:i*0.08});
+  });
+
+  /* ---------- Révélations ---------- */
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+
+  /* ---------- Cartes services : entrée en cascade ---------- */
+  gsap.utils.toArray('.svc-card').forEach(function(card,i){
+    gsap.fromTo(card,{y:46,opacity:0},{y:0,opacity:1,duration:.9,ease:'power3.out',delay:(i%3)*0.1,
+      scrollTrigger:{trigger:card,start:'top 90%',once:true}});
+  });
+
+  /* ---------- Compteurs ---------- */
+  document.querySelectorAll('.compteur').forEach(function(el){
+    var cible=parseInt(el.dataset.cible,10), obj={v:0};
+    ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){
+      gsap.to(obj,{v:cible,duration:1.6,ease:'power2.out',onUpdate:function(){ el.textContent=Math.round(obj.v); }});
+    }});
+  });
+
+  /* ---------- Bande géante contour ---------- */
+  gsap.fromTo('#mot-geant',{xPercent:2},{xPercent:-30,ease:'none',
+    scrollTrigger:{trigger:'.bande',start:'top bottom',end:'bottom top',scrub:true}});
+
+  /* ---------- Atelier : parallaxe décalée, chaque image à sa vitesse ---------- */
+  gsap.utils.toArray('.atelier .para').forEach(function(img){
+    var v=parseFloat(img.getAttribute('data-vitesse')||'0');
+    gsap.fromTo(img,{yPercent:v},{yPercent:-v,ease:'none',
+      scrollTrigger:{trigger:img.closest('figure'),start:'top bottom',end:'bottom top',scrub:true}});
+  });
+
+  /* ---------- Chiffres : lueur orange qui balaie la section ---------- */
+  gsap.fromTo('.chiffres::before',{opacity:0},{opacity:1,duration:1,
+    scrollTrigger:{trigger:'#chiffres',start:'top 80%',once:true}});
+
+  /* ---------- Pied géant ---------- */
+  gsap.fromTo('footer .geant',{yPercent:46},{yPercent:18,ease:'none',
+    scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+  /* ---------- Boutons magnétiques ---------- */
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.magnet').forEach(function(el){
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect();
+        gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.3,y:(e.clientY-r.top-r.height/2)*.3,duration:.4,ease:'power3.out'});
+      });
+      el.addEventListener('mouseleave',function(){ gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,0.4)'}); });
+    });
+  }
+
+  window.addEventListener('load',function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+<script>
+/* ================= ÉTINCELLES — canvas 2D, braises qui montent du bas du héros ================= */
+(function(){
+  var canvas=document.getElementById('etincelles');
+  var hero=document.querySelector('.hero');
+  if(!canvas||!hero){ return; }
+  var ctx=canvas.getContext('2d');
+  if(!ctx){ return; }
+  var W=0,H=0,dpr=1,particules=[],souris={x:-9999,y:-9999,actif:false};
+  var COULEURS=['255,122,26','255,160,64','255,200,110','255,90,10'];
+  function redim(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=hero.clientWidth; H=hero.clientHeight;
+    canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function naissance(aleatoire){
+    return {
+      x:Math.random()*W,
+      y:aleatoire?Math.random()*H:H+8,
+      vx:(Math.random()-0.5)*0.5,
+      vy:-(0.5+Math.random()*1.6),
+      taille:0.8+Math.random()*2.2,
+      vie:1,
+      dec:0.0015+Math.random()*0.004,
+      couleur:COULEURS[Math.floor(Math.random()*COULEURS.length)],
+      scintille:Math.random()*Math.PI*2
+    };
+  }
+  function amorcer(){
+    particules=[];
+    var n=Math.min(110,Math.floor(W/12));
+    for(var i=0;i<n;i++){ particules.push(naissance(true)); }
+  }
+  redim(); amorcer();
+  window.addEventListener('resize',function(){ redim(); amorcer(); });
+  hero.addEventListener('mousemove',function(e){
+    var r=hero.getBoundingClientRect();
+    souris.x=e.clientX-r.left; souris.y=e.clientY-r.top; souris.actif=true;
+  });
+  hero.addEventListener('mouseleave',function(){ souris.actif=false; souris.x=-9999; souris.y=-9999; });
+  hero.addEventListener('touchmove',function(e){
+    if(e.touches.length){
+      var r=hero.getBoundingClientRect();
+      souris.x=e.touches[0].clientX-r.left; souris.y=e.touches[0].clientY-r.top; souris.actif=true;
+    }
+  },{passive:true});
+  function boucle(){
+    requestAnimationFrame(boucle);
+    if(window.scrollY>window.innerHeight*1.2){ return; }
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<particules.length;i++){
+      var p=particules[i];
+      p.scintille+=0.12;
+      p.x+=p.vx+Math.sin(p.scintille)*0.25;
+      p.y+=p.vy;
+      p.vie-=p.dec;
+      if(souris.actif){
+        var dx=p.x-souris.x, dy=p.y-souris.y, d2=dx*dx+dy*dy;
+        if(d2<14400&&d2>1){
+          var d=Math.sqrt(d2), force=(120-d)/120*0.9;
+          p.x+=dx/d*force*3; p.y+=dy/d*force*3;
+        }
+      }
+      if(p.y<-12||p.vie<=0){ particules[i]=naissance(false); continue; }
+      var alpha=Math.max(0,Math.min(1,p.vie))*(0.55+0.45*Math.abs(Math.sin(p.scintille)));
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.taille,0,Math.PI*2);
+      ctx.fillStyle='rgba('+p.couleur+','+alpha.toFixed(3)+')';
+      ctx.shadowColor='rgba(255,122,26,0.9)';
+      ctx.shadowBlur=8;
+      ctx.fill();
+      ctx.shadowBlur=0;
+      ctx.beginPath();
+      ctx.moveTo(p.x,p.y);
+      ctx.lineTo(p.x-p.vx*6,p.y-p.vy*6);
+      ctx.strokeStyle='rgba('+p.couleur+','+(alpha*0.5).toFixed(3)+')';
+      ctx.lineWidth=1;
+      ctx.stroke();
+    }
+  }
+  boucle();
+})();
+</script>
+</body>
+</html>
