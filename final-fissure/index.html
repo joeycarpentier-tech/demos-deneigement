@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Fissure Inc. — Réparation de fissures et drain français — Boucherville</title>
+<meta name="description" content="Final Fissure Inc. — réparation de fissures de fondation et drain français à Boucherville. Denis Bélanger, expert en fondation. Note de 5,0/5 sur Google.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f4f1ec;--panel:#ffffff;--ink:#22303a;--muted:#5d6d77;--acc:#0f766e;--acc2:#115e59;--line:rgba(34,48,58,.13)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+.demo-note{background:var(--acc);color:#fff;text-align:center;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:9px 16px}
+#loader{position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .7s ease,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .lname{font-size:clamp(22px,4vw,34px);font-weight:800;letter-spacing:3px;text-transform:uppercase}
+#loader .lsub{color:var(--muted);letter-spacing:2px;font-size:13px;text-transform:uppercase}
+#loader .bar{width:min(320px,70vw);height:3px;background:rgba(34,48,58,.14);overflow:hidden;border-radius:2px}
+#loader .bar i{display:block;height:100%;width:0;background:var(--acc);animation:load 1.6s ease forwards}
+@keyframes load{to{width:100%}}
+header{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:#22303a}
+#bg{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:120px 24px 80px;width:100%;color:#f4f1ec}
+.kicker{color:#5eead4;letter-spacing:3px;text-transform:uppercase;font-size:13px;font-weight:700}
+h1{font-size:clamp(38px,6.5vw,66px);line-height:1.05;font-weight:900;margin:16px 0 20px}
+h1 span{color:#5eead4}
+.hero p{max-width:620px;color:#c3ced4;font-size:18px}
+.cta{display:inline-block;margin-top:32px;background:var(--acc);color:#fff;font-weight:800;padding:15px 30px;border-radius:8px;text-decoration:none;letter-spacing:.4px}
+.cta.ghost{background:transparent;color:#f4f1ec;border:1px solid rgba(244,241,236,.35);margin-left:12px}
+nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px 32px;color:#f4f1ec}
+nav .brand{font-weight:800;letter-spacing:2px;text-transform:uppercase}
+nav .brand b{color:#5eead4}
+nav a{color:#c3ced4;text-decoration:none;margin-left:22px;font-size:14px}
+section{max-width:1100px;margin:0 auto;padding:90px 24px}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800;margin-bottom:10px}
+.sub{color:var(--muted);max-width:640px;margin-bottom:42px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;transition:transform .35s ease,border-color .35s;box-shadow:0 2px 10px rgba(34,48,58,.05)}
+.card:hover{transform:translateY(-6px);border-color:var(--acc)}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.card .n{font-size:30px;font-weight:900;color:var(--acc);opacity:.85}
+.bandeau{background:#22303a;color:#f4f1ec;border-radius:14px;padding:32px;text-align:center}
+.bandeau .gros{font-size:clamp(26px,4vw,38px);font-weight:900;color:#5eead4}
+.bandeau p{color:#c3ced4;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{border-left:3px solid var(--acc);padding:6px 0 6px 18px}
+.step h3{margin-bottom:6px}
+.step p{color:var(--muted);font-size:15px}
+.zone{display:flex;flex-wrap:wrap;gap:10px}
+.zone span{border:1px solid var(--line);background:var(--panel);padding:8px 16px;border-radius:99px;font-size:14px}
+form{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:32px;display:grid;gap:14px;box-shadow:0 2px 10px rgba(34,48,58,.05)}
+.sim{display:inline-block;background:rgba(15,118,110,.08);border:1px dashed var(--acc);color:var(--acc2);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 12px;border-radius:6px;font-weight:700}
+form input,form select,form textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:13px 15px;color:var(--ink);font-size:15px;font-family:inherit;width:100%}
+form button{background:var(--acc);color:#fff;border:0;font-weight:800;padding:15px;border-radius:8px;font-size:16px;cursor:pointer}
+#ok{display:none;background:rgba(15,118,110,.1);border:1px solid rgba(15,118,110,.5);padding:14px 18px;border-radius:8px}
+footer{border-top:1px solid var(--line);padding:36px 24px;text-align:center;color:var(--muted);font-size:14px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:640px){nav a{display:none}.cta.ghost{margin-left:0;margin-top:12px}}
+</style>
+</head>
+<body>
+<div class="demo-note">Maquette personnalisée — préparée pour Final Fissure Inc.</div>
+<div id="loader"><div class="lname">Final Fissure Inc.</div><div class="bar"><i></i></div><div class="lsub">Boucherville — Fondations</div></div>
+<header>
+<canvas id="bg"></canvas>
+<nav><div class="brand">Final <b>Fissure</b></div><div><a href="#services">Services</a><a href="#processus">Processus</a><a href="#contact">Contact</a></div></nav>
+<div class="hero">
+<div class="kicker">Fissures de fondation et drain français — Boucherville</div>
+<h1>Une fissure dans votre fondation? <span>On règle ça pour de bon.</span></h1>
+<p>Réparation de fissures, drain français et travaux de fondation par Denis Bélanger, expert en fondation. Une entreprise de Boucherville notée 5,0 sur 5 par ses clients sur Google.</p>
+<a class="cta" href="#contact">Demander une évaluation</a>
+<a class="cta ghost" href="tel:4506419667">Appeler : 450-641-9667</a>
+</div>
+</header>
+<section id="services"><h2 class="reveal">Nos services</h2><p class="sub reveal">Les fondations, c'est notre spécialité — du diagnostic à la réparation complète.</p><div class="grid"><div class="card reveal"><div class="n">01</div><h3>Réparation de fissures</h3><p>Fissures de fondation réparées à la source, pour stopper les infiltrations d'eau et protéger la structure de votre maison.</p></div><div class="card reveal"><div class="n">02</div><h3>Drain français</h3><p>Installation et remplacement de drain français pour garder votre sous-sol au sec, même au printemps.</p></div><div class="card reveal"><div class="n">03</div><h3>Fondations</h3><p>Évaluation et travaux de fondation par un expert du domaine — on vous explique l'état réel de vos fondations avant de toucher à quoi que ce soit.</p></div></div></section>
+<section><div class="bandeau reveal"><div class="gros">5,0 / 5 sur Google</div><p>Note parfaite, basée sur les 9 avis Google de l'entreprise. La réputation de Final Fissure repose sur des clients satisfaits, un travail à la fois.</p></div></section>
+<section id="processus"><h2 class="reveal">Comment ça se passe</h2><p class="sub reveal">Simple, du premier appel à la fin des travaux.</p><div class="steps"><div class="step reveal"><h3>1. Vous nous décrivez le problème</h3><p>Fissure, infiltration, sous-sol humide : un appel ou le formulaire ci-dessous, et on en parle.</p></div><div class="step reveal"><h3>2. On évalue sur place</h3><p>Denis Bélanger évalue l'état de vos fondations et vous explique ce qui doit être fait — et ce qui n'a pas besoin de l'être.</p></div><div class="step reveal"><h3>3. On répare</h3><p>Travaux de réparation ou de drainage réalisés proprement, et votre fondation est protégée pour les années à venir.</p></div></div></section>
+<section><h2 class="reveal">Zone desservie</h2><p class="sub reveal">Nous desservons les secteurs suivants :</p><div class="zone"><span>Boucherville</span><span>Longueuil</span><span>Sainte-Julie</span><span>Varennes</span><span>Saint-Bruno-de-Montarville</span></div></section>
+<section id="contact"><h2 class="reveal">Demander une évaluation</h2><p class="sub reveal">Décrivez votre problème de fondation — nous vous revenons rapidement pour en discuter. Vous pouvez aussi nous appeler au 450-641-9667. Notre adresse : 34, rue de Muy, Boucherville (Québec) J4B 4T1.</p>
+<form id="f"><span class="sim">Simulation — formulaire de démonstration</span>
+<input required type="text" placeholder="Votre nom" aria-label="Votre nom">
+<input type="tel" placeholder="Téléphone" aria-label="Téléphone">
+<input type="email" placeholder="Courriel" aria-label="Courriel">
+<select aria-label="Service demandé"><option>Réparation de fissure</option><option>Drain français</option><option>Évaluation de fondation</option><option>Infiltration d'eau</option></select>
+<textarea rows="4" placeholder="Décrivez le problème (fissure, infiltration, emplacement…)" aria-label="Décrivez le problème"></textarea>
+<div id="ok">Merci ! Votre demande a bien été reçue. (Simulation — aucun envoi réel n'a été fait.)</div>
+<button type="submit">Envoyer ma demande</button></form></section>
+<footer>Final Fissure Inc. — 34, rue de Muy, Boucherville (Québec) J4B 4T1 — 450-641-9667<br>Maquette de site web personnalisée, préparée pour Final Fissure Inc.</footer>
+<script>
+var c=document.getElementById('bg'),x=c.getContext('2d'),W,H;
+function rs(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}rs();addEventListener('resize',rs);
+var D=[];for(var i=0;i<38;i++){D.push({x:Math.random()*2000,y:Math.random()*1200,r:1.5+Math.random()*3,v:.25+Math.random()*.7,ph:Math.random()*6.28})}
+(function loop(){x.clearRect(0,0,W,H);
+x.strokeStyle='rgba(94,234,212,.13)';x.lineWidth=1;
+for(var g=0;g<7;g++){var yy=(H/7)*g+((Date.now()/60+g*40)%(H/7));x.beginPath();x.moveTo(0,yy);x.lineTo(W,yy);x.stroke()}
+for(var i=0;i<D.length;i++){var d=D[i];d.y+=d.v;d.x+=Math.sin(d.y/50+d.ph)*.4;if(d.y>H+8){d.y=-8;d.x=Math.random()*W}
+x.fillStyle='rgba(94,234,212,'+(0.3+0.35*Math.abs(Math.sin(d.y/34+d.ph)))+')';x.beginPath();x.arc(d.x%(W+10),d.y,d.r,0,6.29);x.fill()}
+requestAnimationFrame(loop)})();
+</script>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('done')},1500)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+document.getElementById('f').addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('ok').style.display='block';this.reset();window.scrollTo({top:document.getElementById('ok').offsetTop-140,behavior:'smooth'})});
+</script>
+</body>
+</html>
