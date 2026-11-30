@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>LES ENTREPRISES MGP — Plomberie d'urgence 24/7 | Sorel-Tracy</title>
+<meta name="description" content="Les Entreprises MGP : urgence plomberie 24/7 à Sorel-Tracy, débouchage d'égouts et de conduits sanitaires, inspection par caméra, coupe et détartrage de racines. 10 ans d'expérience. 450 881-1065.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#050a13; --encre:#081120; --panneau:#0c1a2e; --panneau2:#0e2138;
+  --ambre:#ffc21a; --ambre-fonce:#f0a500; --creme:#eef3f8; --gris:#93a5b8; --ligne:rgba(238,243,248,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--nuit);color:var(--creme);font-family:"Inter",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--ambre);color:#050a13}
+img{display:block;max-width:100%}
+a{color:inherit}
+.display{font-family:"Anton",sans-serif;text-transform:uppercase;line-height:.95;font-weight:400}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.demo-band{background:#000;color:#ffd76a;text-align:center;font-size:.78rem;font-weight:600;padding:7px 14px;border-bottom:1px solid var(--ligne);position:relative;z-index:80}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:200;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}10%{transform:translate(-5%,-8%)}30%{transform:translate(3%,-12%)}50%{transform:translate(8%,4%)}70%{transform:translate(-9%,6%)}90%{transform:translate(4%,10%)}}
+#loader{position:fixed;inset:0;z-index:300;background:#04070d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#loader .mot{font-family:"Anton",sans-serif;font-size:clamp(3rem,10vw,7rem);letter-spacing:.06em;overflow:hidden}
+#loader .mot span{display:inline-block;transform:translateY(110%)}
+#loader .mot .o{color:var(--ambre)}
+#loader .sous{font-size:.78rem;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gris)}
+#loader .pct{font-family:"Anton",sans-serif;font-size:1.1rem;color:var(--ambre);letter-spacing:.3em}
+#loader .barre{width:min(420px,70vw);height:2px;background:rgba(238,243,248,.15);overflow:hidden}
+#loader .barre i{display:block;height:100%;width:0%;background:var(--ambre)}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:250;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor-dot{width:8px;height:8px;background:var(--ambre)}
+.cursor-ring{width:38px;height:38px;border:1.5px solid rgba(255,194,26,.75);transition:width .25s,height .25s,background .25s;display:flex;align-items:center;justify-content:center}
+.cursor-ring.gros{width:84px;height:84px;background:rgba(255,194,26,.92)}
+.cursor-ring .vue{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#050a13;opacity:0;transition:opacity .2s}
+.cursor-ring.gros .vue{opacity:1}
+@media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+.topbar{position:fixed;top:28px;left:0;right:0;z-index:60;mix-blend-mode:difference;color:#fff}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1360px;margin:0 auto}
+.topbar .mot{font-family:"Anton",sans-serif;font-size:1.25rem;letter-spacing:.14em;text-transform:uppercase}
+.topbar nav{display:flex;gap:26px}
+.topbar nav a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.topbar .tel{font-weight:700;font-size:.92rem;text-decoration:none}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero .fond{position:absolute;inset:0;will-change:transform}
+.hero .fond img{width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:saturate(.85) brightness(.9)}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
+#gl.pret{opacity:1}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,19,.55) 0%,rgba(5,10,19,.08) 32%,rgba(5,10,19,.55) 66%,rgba(5,10,19,.97) 100%);pointer-events:none}
+.hero-side{position:absolute;top:50%;right:22px;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(238,243,248,.75);z-index:3}
+/* --- Radar de vigilance : balayage lent --- */
+.radar{position:absolute;right:44px;bottom:230px;width:150px;height:150px;z-index:4;pointer-events:none;border:1px solid rgba(255,194,26,.35);border-radius:50%;background:
+  radial-gradient(circle,rgba(255,194,26,.10) 0%,rgba(255,194,26,.03) 55%,transparent 70%)}
+.radar::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,194,26,.85) 0deg,rgba(255,194,26,.18) 70deg,transparent 110deg);animation:balayage 6s linear infinite}
+.radar::after{content:"";position:absolute;inset:26%;border:1px solid rgba(255,194,26,.28);border-radius:50%}
+.radar .cercle2{position:absolute;inset:52px;border:1px solid rgba(255,194,26,.22);border-radius:50%}
+.radar .point{position:absolute;top:50%;left:50%;width:7px;height:7px;margin:-3px 0 0 -3px;background:var(--ambre);border-radius:50%;box-shadow:0 0 12px var(--ambre)}
+.radar .cible{position:absolute;top:26%;left:64%;width:6px;height:6px;background:var(--ambre);border-radius:50%;animation:clignote 6s linear infinite}
+@keyframes balayage{to{transform:rotate(360deg)}}
+@keyframes clignote{0%,58%{opacity:0}60%,78%{opacity:1}80%,100%{opacity:0}}
+.badge-rond{position:absolute;left:34px;bottom:210px;width:128px;height:128px;z-index:4;animation:tourne 16s linear infinite;pointer-events:none}
+.badge-rond svg{width:100%;height:100%}
+.badge-rond text{font-size:10.5px;font-weight:700;letter-spacing:2.4px;fill:var(--creme);text-transform:uppercase}
+.badge-rond .fleche{fill:var(--ambre)}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.hero-in{position:relative;z-index:2;padding:0 28px 30px;max-width:1360px;margin:0 auto;width:100%}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hero-meta .tag{font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(238,243,248,.4);border-radius:999px;padding:7px 14px}
+.hero-meta .tag.plein{background:var(--ambre);border-color:var(--ambre);color:#050a13}
+.hero-meta .tag.pulse{border-color:var(--ambre);color:var(--ambre);animation:pulse-bordure 2.4s ease-in-out infinite}
+@keyframes pulse-bordure{0%,100%{box-shadow:0 0 0 0 rgba(255,194,26,.45)}50%{box-shadow:0 0 0 7px rgba(255,194,26,0)}}
+.hero h1{font-size:clamp(4.4rem,16.5vw,16.5rem);white-space:nowrap}
+.hero h1 .lt{display:inline-block;will-change:transform}
+.hero h1 .o{color:var(--ambre)}
+.hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;margin-top:8px}
+.hero-sub p{max-width:520px;font-size:1.06rem;color:#d5dde6}
+.hero-sub p strong{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ambre);color:#050a13;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:999px;font-size:.98rem;border:none;cursor:pointer;white-space:nowrap;will-change:transform}
+.btn-ligne{background:transparent;color:var(--creme);border:1.5px solid rgba(238,243,248,.55)}
+.scroll-cue{display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);margin-top:24px}
+.scroll-cue .trait{width:64px;height:1px;background:var(--ambre);position:relative;overflow:hidden}
+.scroll-cue .trait::after{content:"";position:absolute;inset:0;background:var(--creme);transform:translateX(-100%);animation:glisse 2.2s infinite}
+@keyframes glisse{55%{transform:translateX(0)}100%{transform:translateX(100%)}}
+.marquee{background:var(--ambre);color:#050a13;overflow:hidden;padding:13px 0;transform:rotate(-1.1deg) scale(1.03);margin-top:30px;position:relative;z-index:4}
+.marquee .piste{display:flex;width:max-content;will-change:transform}
+.marquee span{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.35rem;letter-spacing:.06em;padding:0 18px;white-space:nowrap}
+.marquee span i{font-style:normal;opacity:.45;padding-left:36px}
+.manifeste{padding:130px 0 100px}
+.manifeste .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--ambre);margin-bottom:24px}
+.manifeste p{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.9rem,4.6vw,3.9rem);line-height:1.16;max-width:1180px}
+.manifeste p .mot{opacity:.13}
+.services{padding:20px 0 110px;position:relative}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--ligne);padding-top:22px;margin-bottom:8px}
+.sec-head h2{font-size:clamp(2.6rem,6.5vw,5rem)}
+.sec-head .note{color:var(--gris);font-size:.9rem;max-width:300px;text-align:right}
+.svc-row{position:relative;display:grid;grid-template-columns:90px 1fr;gap:22px;align-items:center;padding:30px 10px;border-bottom:1px solid var(--ligne);text-decoration:none;overflow:hidden;isolation:isolate}
+.svc-row::before{content:"";position:absolute;inset:0;background:var(--panneau);transform:scaleY(0);transform-origin:bottom;transition:transform .35s ease;z-index:-1}
+.svc-row:hover::before{transform:scaleY(1)}
+.svc-row .num{font-family:"Anton",sans-serif;font-size:1.15rem;color:var(--ambre)}
+.svc-row .titre{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.7rem,4.2vw,3.3rem);line-height:1.02;transition:transform .35s ease,color .35s;will-change:transform}
+.svc-row:hover .titre{transform:translateX(14px);color:var(--ambre)}
+.svc-row .desc{grid-column:2;max-width:560px;color:var(--gris);font-size:.95rem;margin-top:-8px}
+.svc-row .etiquette{grid-column:2;justify-self:start;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ambre);border:1px solid rgba(255,194,26,.5);border-radius:999px;padding:5px 12px;margin-top:10px}
+#svc-float{position:fixed;top:0;left:0;width:300px;height:210px;border-radius:14px;overflow:hidden;pointer-events:none;z-index:90;opacity:0;transform:translate(-50%,-58%) rotate(-3deg);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+#svc-float img{width:100%;height:100%;object-fit:cover}
+.bande{overflow:hidden;padding:26px 0 6px;white-space:nowrap}
+.bande .mot-geant{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(4.5rem,12vw,11rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(238,243,248,.28);display:inline-block;will-change:transform}
+.bande .mot-geant b{font-weight:400;color:var(--ambre);-webkit-text-stroke:0}
+.chiffres{background:var(--encre);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:88px 0;will-change:background-color}
+.chiffres-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.chiffre .gros{font-family:"Anton",sans-serif;font-size:clamp(3.4rem,7.5vw,6.4rem);line-height:1}
+.chiffre .gros em{font-style:normal;color:var(--ambre)}
+.chiffres.ambre .chiffre .gros em{color:#050a13}
+.chiffre .lbl{color:var(--gris);font-size:.92rem;margin-top:8px;max-width:230px}
+/* --- Quand appeler : signes d'urgence --- */
+.signes{padding:110px 0}
+.signes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.signe{background:var(--panneau);border:1px solid var(--ligne);border-radius:16px;padding:28px;position:relative;overflow:hidden}
+.signe::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ambre);transform:scaleY(0);transform-origin:top;transition:transform .4s ease}
+.signe:hover::after{transform:scaleY(1)}
+.signe .icone{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ambre);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.signe .icone svg{width:26px;height:26px;stroke:var(--ambre);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.signe h3{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.35rem;line-height:1.1;margin-bottom:10px}
+.signe p{color:var(--gris);font-size:.95rem}
+.rea-sec{position:relative;overflow:hidden}
+.rea-pin{padding:100px 0 0}
+.rea-track{display:flex;gap:26px;padding:34px 28px 90px;width:max-content;will-change:transform}
+.rea-card{position:relative;width:min(62vw,760px);height:min(62vh,540px);border-radius:16px;overflow:hidden;flex:none}
+.rea-card.etroit{width:min(40vw,480px)}
+.rea-card img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.rea-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:52px 22px 18px;background:linear-gradient(transparent,rgba(3,6,11,.92));display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.rea-card figcaption .t{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.3rem,2.4vw,2rem);line-height:1.05}
+.rea-card figcaption .d{color:#cfd4d8;font-size:.86rem;text-align:right;max-width:240px}
+.rea-card .idx{position:absolute;top:16px;left:18px;font-family:"Anton",sans-serif;font-size:1rem;color:var(--ambre);letter-spacing:.1em;z-index:2}
+.mention-photos{color:var(--gris);font-size:.85rem;text-align:center;padding:0 28px 70px}
+.urgence{padding:110px 0}
+.urgence-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px}
+.etape{background:var(--panneau);border:1px solid var(--ligne);border-radius:16px;padding:30px}
+.etape:first-child{grid-row:span 2;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,var(--panneau2),var(--encre))}
+.etape .num{font-family:"Anton",sans-serif;font-size:3.4rem;color:var(--ambre);line-height:1}
+.etape h3{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.6rem;margin:12px 0 8px}
+.etape p{color:var(--gris);font-size:.95rem}
+.cta{padding:30px 0 110px}
+.cta .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--ambre);margin-bottom:16px}
+.cta h2{font-size:clamp(3.2rem,10vw,9rem)}
+.cta h2 .o{color:var(--ambre)}
+.cta .tel-gros{font-family:"Anton",sans-serif;font-size:clamp(2.1rem,6.8vw,5.4rem);color:var(--creme);text-decoration:none;display:inline-block;margin:16px 0 30px;border-bottom:4px solid var(--ambre);line-height:1.1;transition:color .2s}
+.cta .tel-gros:hover{color:var(--ambre)}
+.form-carte{background:var(--panneau);border:1px solid var(--ligne);border-radius:16px;padding:30px;max-width:760px}
+.form-carte h3{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.4rem;margin-bottom:6px}
+.form-carte p{color:var(--gris);font-size:.93rem;margin-bottom:18px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.champs .plein{grid-column:1/-1}
+label{font-size:.82rem;font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #22344d;border-radius:9px;font:inherit;font-size:.95rem;background:#060d18;color:var(--creme)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ambre);border-color:var(--ambre)}
+textarea{resize:vertical;min-height:96px}
+.ok-msg{display:none;background:#0f2a1c;border:1.5px solid #35a854;color:#b9f2c6;border-radius:9px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:.93rem}
+.demo-note{border:1.5px dashed #6b5518;color:#ffd76a;border-radius:9px;padding:10px 14px;margin-top:16px;font-size:.87rem;font-weight:600}
+footer{border-top:1px solid var(--ligne);padding:44px 0 0;color:var(--gris);font-size:.9rem;overflow:hidden}
+footer .cols{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;padding-bottom:34px}
+footer a{color:var(--gris);text-decoration:none}
+footer a:hover{color:var(--ambre)}
+footer .geant{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(4rem,15.5vw,15.5rem);line-height:.82;text-align:center;color:rgba(238,243,248,.13);white-space:nowrap;transform:translateY(18%);user-select:none}
+.reveal{opacity:0;transform:translateY(38px)}
+.no-anim .reveal{opacity:1;transform:none}
+.no-anim .manifeste p .mot{opacity:1}
+.no-anim #svc-float{display:none}
+@media (max-width:900px){
+  .topbar{top:24px}.topbar nav{display:none}
+  .hero-side,.badge-rond,.radar{display:none}
+  .svc-row{grid-template-columns:52px 1fr}
+  #svc-float{display:none}
+  .chiffres-grid{grid-template-columns:1fr 1fr}
+  .signes-grid{grid-template-columns:1fr}
+  .urgence-grid{grid-template-columns:1fr}
+  .rea-track{flex-direction:column;width:auto;padding-bottom:60px}
+  .rea-card,.rea-card.etroit{width:100%;height:320px}
+  .sec-head .note{display:none}
+  .champs{grid-template-columns:1fr}
+  .manifeste{padding:84px 0 64px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-band">Proposition conceptuelle — démo non officielle réalisée à titre de proposition. Ce site n'est pas le site officiel de l'entreprise.</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span class="vue">Voir</span></div>
+<div id="svc-float" aria-hidden="true"><img id="svc-float-img" src="" alt=""></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="mot"><span>M</span><span>G</span><span class="o">P</span></div>
+  <div class="sous">Urgence plomberie · Sorel-Tracy</div>
+  <div class="barre"><i id="loader-barre"></i></div>
+  <div class="pct"><span id="loader-pct">0</span> %</div>
+</div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="mot">MGP</div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#signes">Quand appeler</a>
+      <a href="#realisations">Sur le terrain</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="tel" href="tel:+14508811065">450 881-1065</a>
+  </div>
+</div>
+
+<!-- HÉROS -->
+<header class="hero" id="accueil">
+  <div class="fond">
+    <img id="hero-img" src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=1800&q=80" alt="Robinetterie de salle de bain en chrome, photo d'illustration">
+    <canvas id="gl" aria-hidden="true"></canvas>
+  </div>
+  <div class="voile"></div>
+  <div class="hero-side">Plomberie d'urgence — Sorel-Tracy — 24/7</div>
+  <div class="radar" aria-hidden="true"><span class="cercle2"></span><span class="point"></span><span class="cible"></span></div>
+  <div class="badge-rond" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <defs><path id="cercle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+      <text><textPath href="#cercle">Urgence 24/7 · Sorel-Tracy · 10 ans · Urgence 24/7 ·</textPath></text>
+      <path class="fleche" d="M60 48v24m0 0l-8-8m8 8l8-8" stroke="#ffc21a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,-2)"/>
+    </svg>
+  </div>
+  <div class="hero-in">
+    <div class="hero-meta">
+      <span class="tag pulse">Urgence 24/7</span>
+      <span class="tag plein">10 ans d'expérience</span>
+      <span class="tag">Sorel-Tracy</span>
+    </div>
+    <h1 class="display" id="hero-titre" aria-label="MGP">M<span class="o">G</span>P</h1>
+    <div class="hero-sub">
+      <p><strong>La plomberie d'urgence, jour et nuit.</strong> Dégât d'eau, égout bouché, drain à inspecter : un seul numéro à retenir, à Sorel-Tracy. <em style="color:var(--ambre);font-style:normal">Bouge ta souris sur la photo.</em></p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn magnet" href="tel:+14508811065">Appeler — 450 881-1065</a>
+        <a class="btn btn-ligne magnet" href="#services">Voir les services</a>
+      </div>
+    </div>
+    <div class="scroll-cue"><span class="trait"></span> Défiler</div>
+  </div>
+</header>
+
+<!-- MARQUISE -->
+<div class="marquee" aria-hidden="true">
+  <div class="piste" id="marquee-piste">
+    <span>Urgence plomberie 24/7 <i>///</i></span><span>Débouchage d'égouts <i>///</i></span><span>Inspection par caméra <i>///</i></span><span>Coupe et détartrage de racines <i>///</i></span><span>10 ans d'expérience <i>///</i></span>
+    <span>Urgence plomberie 24/7 <i>///</i></span><span>Débouchage d'égouts <i>///</i></span><span>Inspection par caméra <i>///</i></span><span>Coupe et détartrage de racines <i>///</i></span><span>10 ans d'expérience <i>///</i></span>
+  </div>
+</div>
+
+<!-- MANIFESTE -->
+<section class="manifeste">
+  <div class="wrap">
+    <p class="sur reveal">Le manifeste</p>
+    <p id="manifeste-texte">Une urgence ne peut pas attendre qu'on trouve le bon numéro. Quand l'eau monte, on répond. Quand le drain bloque, on voit avant de creuser. C'est notre métier depuis 10 ans, à Sorel-Tracy.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Services</h2>
+      <p class="note">Quatre spécialités, une seule promesse : on répond, jour et nuit. Survolez la liste — la photo suit votre curseur.</p>
+    </div>
+    <a class="svc-row reveal" href="#contact" data-curseur="Appeler" data-img="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=900&q=75">
+      <span class="num">/ 01</span>
+      <span class="titre">Urgence plomberie 24/7</span>
+      <span class="desc">Dégât d'eau, fuite importante, bris soudain : une ligne d'urgence ouverte jour et nuit, 7 jours sur 7, pour intervenir quand ça ne peut pas attendre au lendemain.</span>
+      <span class="etiquette">Disponible 24/7</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Appeler" data-img="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=900&q=75">
+      <span class="num">/ 02</span>
+      <span class="titre">Débouchage d'égouts</span>
+      <span class="desc">Débouchage d'égouts et de conduits sanitaires : refoulement, écoulement lent, odeurs — on dégage la conduite et on remet l'eau en circulation.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Appeler" data-img="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=900&q=75">
+      <span class="num">/ 03</span>
+      <span class="titre">Inspection par caméra</span>
+      <span class="desc">Voir avant de creuser. L'inspection par caméra montre l'état réel de vos conduits — avec ou sans clé USB, et pour le drain français — avant de décider des travaux.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Appeler" data-img="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=900&q=75">
+      <span class="num">/ 04</span>
+      <span class="titre">Coupe et détartrage de racines</span>
+      <span class="desc">Les racines s'infiltrent dans les conduits et les bouchent de l'intérieur. On les coupe et on détartre la conduite pour lui redonner son plein diamètre.</span>
+    </a>
+  </div>
+</section>
+
+<!-- BANDE GÉANTE -->
+<div class="bande" aria-hidden="true"><span class="mot-geant" id="mot-geant">Urgence <b>·</b> 24/7 <b>·</b> Urgence <b>·</b> 24/7 <b>·</b>&nbsp;</span></div>
+
+<!-- CHIFFRES -->
+<section class="chiffres" id="chiffres">
+  <div class="wrap chiffres-grid">
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="10">0</span><em> ans</em></div><div class="lbl">d'expérience en plomberie d'urgence à Sorel-Tracy</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="24">0</span><em>/7</em></div><div class="lbl">ligne d'urgence ouverte jour et nuit, 7 jours sur 7</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="4">0</span></div><div class="lbl">services d'urgence : plomberie, débouchage, caméra, racines</div></div>
+    <div class="chiffre reveal"><div class="gros">1<em> nº</em></div><div class="lbl">à retenir : 450 881-1065, Sorel-Tracy</div></div>
+  </div>
+</section>
+
+<!-- QUAND APPELER -->
+<section class="signes" id="signes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Quand appeler</h2>
+      <p class="note">Trois signes qui ne s'arrangent pas tout seuls. Si vous les voyez, appelez — c'est pour ça que la ligne est ouverte 24/7.</p>
+    </div>
+    <div class="signes-grid">
+      <article class="signe reveal">
+        <div class="icone"><svg viewBox="0 0 24 24"><path d="M12 3c3 4.5 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 3-6.5 6-11z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg></div>
+        <h3>L'eau monte</h3>
+        <p>Refoulement d'égout, toilette qui déborde, eau qui remonte dans le sous-sol : chaque minute compte, et attendre ne fait qu'aggraver les dégâts.</p>
+      </article>
+      <article class="signe reveal">
+        <div class="icone"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Ça ne s'écoule plus</h3>
+        <p>Évier, douche ou toilette qui se vide lentement, gargouillements dans les tuyaux : la conduite est en train de se boucher, avant de bloquer complètement.</p>
+      </article>
+      <article class="signe reveal">
+        <div class="icone"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+        <h3>On ne sait pas ce qui bloque</h3>
+        <p>Problème qui revient, odeurs, drain français incertain : l'inspection par caméra montre l'état réel de la conduite avant de décider quoi que ce soit.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SUR LE TERRAIN — GALERIE HORIZONTALE -->
+<section class="rea-sec" id="realisations">
+  <div class="rea-pin">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="display">Sur le terrain</h2>
+        <p class="note">Continuez de défiler : la galerie avance de côté. Photos d'illustration — maquette de présentation.</p>
+      </div>
+    </div>
+    <div class="rea-track" id="rea-track">
+      <figure class="rea-card" data-curseur="Voir">
+        <span class="idx">/ 01</span>
+        <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=1400&q=75" alt="Robinetterie de salle de bain, photo d'illustration" loading="lazy">
+        <figcaption><span class="t">Salle de bain</span><span class="d">Robinetterie et conduits, photo d'illustration</span></figcaption>
+      </figure>
+      <figure class="rea-card etroit" data-curseur="Voir">
+        <span class="idx">/ 02</span>
+        <img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=1200&q=75" alt="Conduits et tuyauterie industrielle, photo d'illustration" loading="lazy">
+        <figcaption><span class="t">Conduits</span><span class="d">Tuyauterie et raccords, photo d'illustration</span></figcaption>
+      </figure>
+      <figure class="rea-card" data-curseur="Voir">
+        <span class="idx">/ 03</span>
+        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=1400&q=75" alt="Salle de bain moderne, photo d'illustration" loading="lazy">
+        <figcaption><span class="t">Après l'intervention</span><span class="d">Une salle de bain qui fonctionne, photo d'illustration</span></figcaption>
+      </figure>
+      <figure class="rea-card etroit" data-curseur="Voir">
+        <span class="idx">/ 04</span>
+        <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=1200&q=75" alt="Baignoire et lavabo dans une salle de bain, photo d'illustration" loading="lazy">
+        <figcaption><span class="t">Drain français</span><span class="d">Inspection par caméra, avec ou sans clé USB</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<p class="mention-photos">Photos d'illustration — maquette de présentation. Les photos réelles des interventions de l'entreprise les remplaceront.</p>
+
+<!-- COMMENT ÇA SE PASSE -->
+<section class="urgence" id="urgence">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Comment ça se passe</h2>
+      <p class="note">Trois étapes, pas de détour : on répond, on voit, on intervient.</p>
+    </div>
+    <div class="urgence-grid">
+      <article class="etape reveal">
+        <div class="num">01</div>
+        <h3>Vous appelez</h3>
+        <p>450 881-1065, jour et nuit. Décrivez ce qui se passe : où, depuis quand, ce que vous voyez. On vous dit tout de suite quoi faire en attendant — couper l'eau, par exemple — et on planifie l'intervention.</p>
+      </article>
+      <article class="etape reveal">
+        <div class="num">02</div>
+        <h3>On diagnostique</h3>
+        <p>Sur place, on inspecte — par caméra quand il faut voir à l'intérieur des conduits. On vous montre ce qu'on trouve avant de décider des travaux.</p>
+      </article>
+      <article class="etape reveal">
+        <div class="num">03</div>
+        <h3>On intervient</h3>
+        <p>Débouchage, coupe de racines, détartrage, réparation : on remet vos conduits en état et on vous explique ce qui a été fait.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <p class="sur reveal">Une urgence en ce moment ?</p>
+    <h2 class="display reveal">Parlez à <span class="o">Martin</span></h2>
+    <a class="tel-gros reveal" href="tel:+14508811065">450 881-1065</a>
+    <form class="form-carte reveal" id="form-mgp">
+      <h3>Demande d'intervention d'urgence</h3>
+      <p>Quatre champs, une minute : décrivez votre urgence et Martin Pelletier vous rappelle. Ligne d'urgence ouverte 24/7.</p>
+      <div class="champs">
+        <div><label for="d-nom">Nom *</label><input id="d-nom" required autocomplete="name"></div>
+        <div><label for="d-tel">Téléphone *</label><input id="d-tel" required type="tel" autocomplete="tel"></div>
+        <div class="plein"><label for="d-service">Votre urgence *</label>
+          <select id="d-service" required>
+            <option value="">Choisir…</option>
+            <option>Urgence plomberie — dégât d'eau, fuite, bris</option>
+            <option>Débouchage d'égout ou de conduit sanitaire</option>
+            <option>Inspection par caméra de mes conduits</option>
+            <option>Coupe et détartrage de racines</option>
+            <option>Autre urgence de plomberie</option>
+          </select></div>
+        <div class="plein"><label for="d-msg">Décrivez ce qui se passe</label><textarea id="d-msg" placeholder="Ex. : l'eau remonte dans le sous-sol depuis ce matin…"></textarea></div>
+      </div>
+      <p class="demo-note">Démonstration — ce formulaire est une maquette : aucune demande réelle n'est transmise à l'entreprise.</p>
+      <p style="margin-top:16px"><button class="btn magnet" type="submit">Envoyer ma demande d'urgence</button></p>
+      <div class="ok-msg" id="ok-msg">Demande bien reçue (simulation). Aucune demande n'a été transmise à l'entreprise — ceci est une maquette de présentation.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><strong style="color:var(--creme)">Les Entreprises MGP</strong></p>
+      <p style="margin-top:6px">Sorel-Tracy, Québec · Propriétaire : Martin Pelletier</p>
+    </div>
+    <div>
+      <p>Urgence plomberie 24/7 — Sorel-Tracy</p>
+      <p style="margin-top:6px"><a href="tel:+14508811065">450 881-1065</a></p>
+    </div>
+    <div>
+      <p>Maquette de présentation — Joey Carpentier, Développement web — Rive-Sud</p>
+      <p style="margin-top:6px">© 2026 Les Entreprises MGP</p>
+    </div>
+  </div>
+  <div class="geant" aria-hidden="true">MGP</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+window.__mgpWatchdog=setTimeout(function(){
+  if(!window.gsap){
+    document.documentElement.classList.add('no-anim');
+    var l=document.getElementById('loader'); if(l) l.style.display='none';
+    document.querySelectorAll('.compteur').forEach(function(el){ el.textContent=el.dataset.cible; });
+  }
+},2600);
+</script>
+<script>
+(function(){
+  if(!window.gsap){ return; }
+  clearTimeout(window.__mgpWatchdog);
+  gsap.registerPlugin(ScrollTrigger);
+  document.getElementById('form-mgp').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var m=document.getElementById('ok-msg');
+    if(m) m.style.display='block';
+    this.querySelector('button[type="submit"]').textContent='Demande envoyée (simulation)';
+  });
+
+  /* ---------- Défilement fluide (Lenis) ---------- */
+  var lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({ duration:1.25, smoothWheel:true });
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var cible=document.querySelector(a.getAttribute('href'));
+        if(cible){ e.preventDefault(); lenis.scrollTo(cible,{offset:-10}); }
+      });
+    });
+  }
+
+  /* ---------- Titre héros en lettres ---------- */
+  (function(){
+    var h1=document.getElementById('hero-titre');
+    var noeuds=Array.prototype.slice.call(h1.childNodes), html='';
+    noeuds.forEach(function(n){
+      if(n.nodeType===3){ n.textContent.split('').forEach(function(c){ html+='<span class="lt">'+c+'</span>'; }); }
+      else if(n.nodeType===1){ n.textContent.split('').forEach(function(c){ html+='<span class="lt '+n.className+'">'+c+'</span>'; }); }
+    });
+    h1.innerHTML=html;
+    gsap.set('#hero-titre .lt',{yPercent:110});
+  })();
+
+  /* ---------- Préchargeur + intro ---------- */
+  var pct={v:0};
+  gsap.timeline()
+    .to('#loader .mot span',{y:0,duration:.7,stagger:.06,ease:'power4.out'},0)
+    .to(pct,{v:100,duration:1.25,ease:'power2.inOut',onUpdate:function(){
+        document.getElementById('loader-pct').textContent=Math.round(pct.v);
+        document.getElementById('loader-barre').style.width=pct.v+'%';
+      }},0)
+    .to('#loader .mot span',{y:'-110%',duration:.5,stagger:.05,ease:'power3.in'},'+=0.1')
+    .to('#loader',{yPercent:-100,duration:.85,ease:'power4.inOut'},'-=0.25')
+    .set('#loader',{display:'none'})
+    .to('#hero-titre .lt',{yPercent:0,duration:1,stagger:.06,ease:'power4.out'},'-=0.55')
+    .from('.hero-meta .tag',{y:24,opacity:0,duration:.6,stagger:.09,ease:'power3.out'},'-=0.6')
+    .from('.hero-sub > *',{y:30,opacity:0,duration:.7,stagger:.13,ease:'power3.out'},'-=0.45')
+    .from('.badge-rond',{scale:0,opacity:0,duration:.7,ease:'back.out(1.6)'},'-=0.5')
+    .from('.radar',{scale:0,opacity:0,duration:.8,ease:'back.out(1.4)'},'-=0.55')
+    .from('.topbar',{y:-30,opacity:0,duration:.6,ease:'power3.out'},'-=0.5');
+
+  /* ---------- Héros : parallaxe + zoom ---------- */
+  gsap.fromTo('.hero .fond',{scale:1.13},{scale:1,yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#hero-titre',{yPercent:-30,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* ---------- Marquise + vélocité ---------- */
+  var piste=document.getElementById('marquee-piste');
+  var defile=gsap.to(piste,{xPercent:-50,ease:'none',duration:18,repeat:-1});
+  ScrollTrigger.create({ onUpdate:function(self){
+    var v=gsap.utils.clamp(-6,6,self.getVelocity()/-250);
+    gsap.to(defile,{timeScale:Math.abs(v)*1.6+1,duration:.3,overwrite:true});
+    gsap.to(piste,{skewX:v*1.4,duration:.3,overwrite:'auto'});
+    gsap.to('.svc-row .titre, .display',{skewX:gsap.utils.clamp(-4,4,v*0.8),duration:.3,overwrite:'auto'});
+  }});
+
+  /* ---------- Manifeste mot à mot ---------- */
+  (function(){
+    var p=document.getElementById('manifeste-texte');
+    p.innerHTML=p.textContent.trim().split(/\s+/).map(function(m){ return '<span class="mot">'+m+'</span>'; }).join(' ');
+    gsap.to('#manifeste-texte .mot',{opacity:1,stagger:.06,ease:'none',
+      scrollTrigger:{trigger:'.manifeste',start:'top 75%',end:'bottom 55%',scrub:true}});
+  })();
+
+  /* ---------- Révélations par vagues successives ---------- */
+  gsap.utils.toArray('.reveal').forEach(function(el,i){
+    gsap.to(el,{opacity:1,y:0,duration:1,delay:(i%3)*0.12,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+
+  /* ---------- Compteurs ---------- */
+  document.querySelectorAll('.compteur').forEach(function(el){
+    var cible=parseInt(el.dataset.cible,10), obj={v:0};
+    ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){
+      gsap.to(obj,{v:cible,duration:1.6,ease:'power2.out',onUpdate:function(){ el.textContent=Math.round(obj.v); }});
+    }});
+  });
+
+  /* ---------- Bande géante contour ---------- */
+  gsap.fromTo('#mot-geant',{xPercent:2},{xPercent:-32,ease:'none',
+    scrollTrigger:{trigger:'.bande',start:'top bottom',end:'bottom top',scrub:true}});
+
+  /* ---------- Chiffres : la section vire à l'ambre ---------- */
+  gsap.timeline({scrollTrigger:{trigger:'#chiffres',start:'top 65%',end:'bottom 95%',scrub:true}})
+    .to('#chiffres',{backgroundColor:'#ffc21a'},0)
+    .to('#chiffres .gros',{color:'#050a13'},0)
+    .to('#chiffres .gros em',{color:'#eef3f8'},0)
+    .to('#chiffres .lbl',{color:'rgba(5,10,19,0.72)'},0);
+
+  /* ---------- Réalisations horizontales (bureau) ---------- */
+  var mm=gsap.matchMedia();
+  mm.add('(min-width: 901px)',function(){
+    var track=document.getElementById('rea-track');
+    function distance(){ return Math.max(0, track.scrollWidth - window.innerWidth + 56); }
+    var horiz=gsap.to(track,{x:function(){ return -distance(); },ease:'none',
+      scrollTrigger:{trigger:'.rea-sec',start:'top top',end:function(){ return '+='+distance(); },
+        pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
+    gsap.utils.toArray('.rea-card img').forEach(function(img){
+      gsap.fromTo(img,{xPercent:-5},{xPercent:5,ease:'none',
+        scrollTrigger:{trigger:img.closest('.rea-card'),containerAnimation:horiz,start:'left right',end:'right left',scrub:true}});
+    });
+  });
+
+  /* ---------- Pied géant ---------- */
+  gsap.fromTo('footer .geant',{yPercent:46},{yPercent:18,ease:'none',
+    scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+  /* ---------- Services : la photo suit le curseur ---------- */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var fl=document.getElementById('svc-float'), fimg=document.getElementById('svc-float-img');
+    gsap.set(fl,{xPercent:-50,yPercent:-58,scale:.85});
+    var fx=gsap.quickTo(fl,'x',{duration:.55,ease:'power3'}), fy=gsap.quickTo(fl,'y',{duration:.55,ease:'power3'});
+    window.addEventListener('mousemove',function(e){ fx(e.clientX); fy(e.clientY); });
+    document.querySelectorAll('.svc-row').forEach(function(row){
+      row.addEventListener('mouseenter',function(){
+        var src=row.getAttribute('data-img');
+        if(src && fimg.getAttribute('src')!==src) fimg.setAttribute('src',src);
+        gsap.to(fl,{autoAlpha:1,scale:1,rotate:gsap.utils.random(-5,4),duration:.45,ease:'power3.out'});
+      });
+    });
+    document.getElementById('services').addEventListener('mouseleave',function(){
+      gsap.to(fl,{autoAlpha:0,scale:.85,duration:.35,ease:'power3.out'});
+    });
+  }
+
+  /* ---------- Curseur personnalisé ---------- */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var dot=document.querySelector('.cursor-dot'), ring=document.querySelector('.cursor-ring'), vue=ring.querySelector('.vue');
+    var dx=gsap.quickTo(dot,'x',{duration:.08,ease:'power2'}), dy=gsap.quickTo(dot,'y',{duration:.08,ease:'power2'});
+    var rx=gsap.quickTo(ring,'x',{duration:.38,ease:'power3'}), ry=gsap.quickTo(ring,'y',{duration:.38,ease:'power3'});
+    window.addEventListener('mousemove',function(e){ dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); });
+    document.querySelectorAll('a, button, [data-curseur]').forEach(function(el){
+      el.addEventListener('mouseenter',function(){ vue.textContent=el.getAttribute('data-curseur')||''; ring.classList.add('gros'); });
+      el.addEventListener('mouseleave',function(){ ring.classList.remove('gros'); });
+    });
+  } else {
+    document.querySelector('.cursor-dot').style.display='none';
+    document.querySelector('.cursor-ring').style.display='none';
+  }
+
+  /* ---------- Boutons magnétiques ---------- */
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.magnet').forEach(function(el){
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect();
+        gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.32,y:(e.clientY-r.top-r.height/2)*.32,duration:.4,ease:'power3.out'});
+      });
+      el.addEventListener('mouseleave',function(){ gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,0.4)'}); });
+    });
+  }
+
+  window.addEventListener('load',function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+<script>
+/* ================= HÉROS WebGL — la photo vit sous la souris ================= */
+(function(){
+  var canvas=document.getElementById('gl');
+  var gl=null;
+  try{ gl=canvas.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'}); }catch(e){}
+  if(!gl){ return; }
+  var vs='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}';
+  var fs=[
+    'precision highp float;',
+    'varying vec2 vUv;',
+    'uniform sampler2D uTex;',
+    'uniform vec2 uRes;uniform vec2 uImg;uniform vec2 uMouse;',
+    'uniform float uTime;uniform float uVel;uniform float uHover;',
+    'vec2 couv(vec2 uv){',
+    ' float rs=uRes.x/uRes.y; float ri=uImg.x/uImg.y; vec2 s;',
+    ' if(rs>ri){ s=vec2(1.0,ri/rs); } else { s=vec2(rs/ri,1.0); }',
+    ' return (uv-0.5)*s+0.5;',
+    '}',
+    'void main(){',
+    ' vec2 uv=couv(vUv);',
+    ' vec2 m=couv(uMouse);',
+    ' vec2 asp=vec2(uRes.x/uRes.y,1.0);',
+    ' float d=distance(uv*asp,m*asp);',
+    ' float onde=sin(d*26.0-uTime*2.8)*0.0075*exp(-d*3.2)*uHover;',
+    ' vec2 dir=(uv-m)/(d+0.001);',
+    ' uv+=dir*onde;',
+    ' float ab=uVel*0.014+onde*1.6;',
+    ' vec3 c;',
+    ' c.r=texture2D(uTex,uv+vec2(ab,0.0)).r;',
+    ' c.g=texture2D(uTex,uv).g;',
+    ' c.b=texture2D(uTex,uv-vec2(ab,0.0)).b;',
+    ' float vig=smoothstep(1.3,0.3,distance(vUv,vec2(0.5,0.45)));',
+    ' c*=mix(0.8,1.0,vig);',
+    ' gl_FragColor=vec4(c,1.0);',
+    '}'
+  ].join('\n');
+  function shader(type,src){ var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; }
+  var prog=gl.createProgram();
+  gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));
+  gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){ return; }
+  gl.useProgram(prog);
+  var buf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1, 1,-1, -1,1, 1,1]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(prog,'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var U={};
+  ['uTex','uRes','uImg','uMouse','uTime','uVel','uHover'].forEach(function(n){ U[n]=gl.getUniformLocation(prog,n); });
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  var tex=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([5,10,19,255]));
+  gl.uniform2f(U.uImg,1600,1067);
+  var pret=false;
+  var img=new Image();
+  img.crossOrigin='anonymous';
+  img.onload=function(){
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    gl.uniform2f(U.uImg,img.width,img.height);
+    pret=true;
+    canvas.classList.add('pret');
+  };
+  img.src='https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=1800&q=80';
+  var hero=document.querySelector('.hero');
+  var souris={x:.5,y:.5,tx:.5,ty:.5,survol:0,survolCible:0};
+  var dernierY=window.scrollY, vel=0;
+  function redim(){
+    var dpr=Math.min(window.devicePixelRatio||1,1.5);
+    var w=hero.clientWidth, h=hero.clientHeight;
+    canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.uniform2f(U.uRes,canvas.width,canvas.height);
+  }
+  redim();
+  window.addEventListener('resize',redim);
+  hero.addEventListener('mousemove',function(e){
+    var r=hero.getBoundingClientRect();
+    souris.tx=(e.clientX-r.left)/r.width;
+    souris.ty=1-(e.clientY-r.top)/r.height;
+    souris.survolCible=1;
+  });
+  hero.addEventListener('mouseleave',function(){ souris.survolCible=0; });
+  var debut=performance.now();
+  function boucle(now){
+    var t=(now-debut)/1000;
+    souris.x+=(souris.tx-souris.x)*0.06;
+    souris.y+=(souris.ty-souris.y)*0.06;
+    souris.survol+=(souris.survolCible-souris.survol)*0.05;
+    var y=window.scrollY;
+    vel+=(Math.abs(y-dernierY)*0.02-vel)*0.08;
+    dernierY=y;
+    gl.uniform2f(U.uMouse,souris.x,souris.y);
+    gl.uniform1f(U.uTime,t);
+    gl.uniform1f(U.uVel,Math.min(vel,1));
+    gl.uniform1f(U.uHover,souris.survol);
+    if(pret){ gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
+    requestAnimationFrame(boucle);
+  }
+  requestAnimationFrame(boucle);
+})();
+</script>
+</body>
+</html>
