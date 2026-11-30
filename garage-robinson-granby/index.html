@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ROBINSON — Centre de Service | Mécanique générale à Granby</title>
+<meta name="description" content="Garage Centre de Service Robinson, 324 rue Saint-Jean-Baptiste, Granby. Mécanique générale, pneus — détaillant Nokian Tyres listé officiellement. Lun.–ven. 8 h à 17 h. 450 375-1666.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#0a1120; --encre:#0d1626; --panneau:#111c30;
+  --rouge:#d22630; --rouge-fonce:#8f1a22; --creme:#eef1f4; --gris:#9aa7b4; --ligne:rgba(238,241,244,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--nuit);color:var(--creme);font-family:"Inter",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--rouge);color:#fff}
+img{display:block;max-width:100%}
+a{color:inherit}
+.display{font-family:"Anton",sans-serif;text-transform:uppercase;line-height:.95;font-weight:400}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.demo-band{background:#000;color:#ffb3b8;text-align:center;font-size:.78rem;font-weight:600;padding:7px 14px;border-bottom:1px solid var(--ligne);position:relative;z-index:80}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:200;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}10%{transform:translate(-5%,-8%)}30%{transform:translate(3%,-12%)}50%{transform:translate(8%,4%)}70%{transform:translate(-9%,6%)}90%{transform:translate(4%,10%)}}
+#loader{position:fixed;inset:0;z-index:300;background:#070c16;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:hidden}
+#loader .mot{font-family:"Anton",sans-serif;font-size:clamp(2.6rem,9vw,6.4rem);letter-spacing:.05em;overflow:hidden;text-transform:uppercase}
+#loader .mot span{display:inline-block;transform:translateY(115%) rotate(4deg)}
+#loader .mot .r{color:var(--rouge)}
+#loader .scan{width:min(420px,70vw);height:2px;background:rgba(238,241,244,.15);position:relative;overflow:hidden}
+#loader .scan i{position:absolute;top:0;bottom:0;left:0;width:38%;background:var(--rouge)}
+#loader .pct{font-family:"Anton",sans-serif;font-size:1.05rem;color:var(--rouge);letter-spacing:.3em}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:250;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor-dot{width:8px;height:8px;background:var(--rouge)}
+.cursor-ring{width:38px;height:38px;border:1.5px solid rgba(210,38,48,.8);transition:width .25s,height .25s,background .25s;display:flex;align-items:center;justify-content:center}
+.cursor-ring.gros{width:88px;height:88px;background:rgba(210,38,48,.92)}
+.cursor-ring .vue{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .2s}
+.cursor-ring.gros .vue{opacity:1}
+@media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+.topbar{position:fixed;top:28px;left:0;right:0;z-index:60;mix-blend-mode:difference;color:#fff}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1360px;margin:0 auto}
+.topbar .mot{font-family:"Anton",sans-serif;font-size:1.25rem;letter-spacing:.14em;text-transform:uppercase}
+.topbar nav{display:flex;gap:26px}
+.topbar nav a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.topbar .tel{font-weight:700;font-size:.92rem;text-decoration:none}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero .fond{position:absolute;inset:0;will-change:transform}
+.hero .fond img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:saturate(.9)}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
+#gl.pret{opacity:1}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,17,32,.5) 0%,rgba(10,17,32,.08) 30%,rgba(10,17,32,.55) 64%,rgba(10,17,32,.97) 100%);pointer-events:none}
+.hero-side{position:absolute;top:50%;left:22px;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(238,241,244,.75);z-index:3}
+.badge-rond{position:absolute;right:34px;bottom:210px;width:132px;height:132px;z-index:4;animation:tourne 16s linear infinite;pointer-events:none}
+.badge-rond svg{width:100%;height:100%}
+.badge-rond text{font-size:10.5px;font-weight:700;letter-spacing:2.4px;fill:var(--creme);text-transform:uppercase}
+.badge-rond .centre{fill:var(--rouge)}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.hero-in{position:relative;z-index:2;padding:0 28px 30px;max-width:1360px;margin:0 auto;width:100%}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.hero-meta .tag{font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(238,241,244,.4);border-radius:999px;padding:7px 14px}
+.hero-meta .tag.plein{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.hero h1{font-size:clamp(3rem,12.5vw,12rem);overflow-wrap:break-word;white-space:normal;max-width:100%}
+.hero h1 .lt{display:inline-block;will-change:transform}
+.hero h1 .r{color:var(--rouge)}
+.hero .souligne{height:5px;background:var(--rouge);width:0%;margin-top:14px;max-width:520px}
+.hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;margin-top:18px}
+.hero-sub p{max-width:540px;font-size:1.06rem;color:#d5dbe2}
+.hero-sub p strong{color:#fff}
+.souris-hint{display:block;margin-top:10px;font-size:.85rem;color:var(--rouge);font-weight:600;letter-spacing:.04em}
+@media (hover:none),(pointer:coarse){.souris-hint{display:none}}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--rouge);color:#fff;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:999px;font-size:.98rem;border:none;cursor:pointer;white-space:nowrap;will-change:transform}
+.btn-ligne{background:transparent;color:var(--creme);border:1.5px solid rgba(238,241,244,.55)}
+.scroll-cue{display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);margin-top:24px}
+.scroll-cue .trait{width:64px;height:1px;background:var(--rouge);position:relative;overflow:hidden}
+.scroll-cue .trait::after{content:"";position:absolute;inset:0;background:var(--creme);transform:translateX(-100%);animation:glisse 2.2s infinite}
+@keyframes glisse{55%{transform:translateX(0)}100%{transform:translateX(100%)}}
+.credit-photo{font-size:.75rem;color:var(--gris);margin-top:14px}
+.marquee-wrap{padding:26px 0 0;position:relative;z-index:4}
+.marquee{background:var(--rouge);color:#fff;overflow:hidden;padding:13px 0;transform:rotate(1deg) scale(1.03)}
+.marquee.outline{background:transparent;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);transform:rotate(-1deg) scale(1.03);margin-top:14px}
+.marquee .piste{display:flex;width:max-content;will-change:transform}
+.marquee span{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.35rem;letter-spacing:.06em;padding:0 18px;white-space:nowrap}
+.marquee span i{font-style:normal;opacity:.45;padding-left:36px}
+.marquee.outline span{color:transparent;-webkit-text-stroke:1.2px rgba(238,241,244,.5)}
+.manifeste{padding:130px 0 100px}
+.manifeste .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--rouge);margin-bottom:24px}
+.manifeste p{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.9rem,4.6vw,3.9rem);line-height:1.16;max-width:1180px}
+.manifeste p .mot{opacity:.13}
+.manifeste p .mot-cle{background-image:linear-gradient(var(--rouge),var(--rouge));background-repeat:no-repeat;background-size:0% 46%;background-position:0 82%;padding:0 .08em}
+.services{padding:20px 0 110px;position:relative}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--ligne);padding-top:22px;margin-bottom:8px}
+.sec-head h2{font-size:clamp(2.6rem,6.5vw,5rem)}
+.sec-head .note{color:var(--gris);font-size:.9rem;max-width:300px;text-align:right}
+.svc-row{position:relative;display:grid;grid-template-columns:90px 1fr;gap:22px;align-items:center;padding:30px 10px;border-bottom:1px solid var(--ligne);text-decoration:none;overflow:hidden;isolation:isolate}
+.svc-row::before{content:"";position:absolute;inset:0;background:var(--panneau);transform:scaleY(0);transform-origin:bottom;transition:transform .35s ease;z-index:-1}
+.svc-row:hover::before{transform:scaleY(1)}
+.svc-row .barre-g{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--rouge);transform:scaleY(0);transform-origin:top;transition:transform .35s ease}
+.svc-row:hover .barre-g{transform:scaleY(1)}
+.svc-row .num{font-family:"Anton",sans-serif;font-size:1.15rem;color:var(--rouge)}
+.svc-row .titre{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.7rem,4.2vw,3.3rem);line-height:1.02;transition:transform .35s ease,color .35s;will-change:transform}
+.svc-row:hover .titre{transform:translateX(14px);color:var(--rouge)}
+.svc-row .desc{grid-column:2;max-width:560px;color:var(--gris);font-size:.95rem;margin-top:-8px}
+.svc-row .tag-pneu{display:inline-block;margin-top:8px;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--rouge);border:1px solid rgba(210,38,48,.6);border-radius:999px;padding:4px 10px}
+#svc-float{position:fixed;top:0;left:0;width:300px;height:210px;border-radius:14px;overflow:hidden;pointer-events:none;z-index:90;opacity:0;transform:translate(-50%,-58%) rotate(3deg);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+#svc-float img{width:100%;height:100%;object-fit:cover}
+.bande{overflow:hidden;padding:26px 0 6px;white-space:nowrap}
+.bande .mot-geant{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(4.5rem,12vw,11rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(238,241,244,.28);display:inline-block;will-change:transform}
+.bande .mot-geant b{font-weight:400;color:var(--rouge);-webkit-text-stroke:0}
+.chiffres{background:var(--encre);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:88px 0;will-change:background-color}
+.chiffres-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.chiffre .gros{font-family:"Anton",sans-serif;font-size:clamp(3.2rem,7vw,6.2rem);line-height:1}
+.chiffre .gros em{font-style:normal;color:var(--rouge)}
+.chiffre .lbl{color:var(--gris);font-size:.92rem;margin-top:8px;max-width:230px}
+.nokian{padding:130px 0;position:relative;overflow:hidden}
+.nokian-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.nokian .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--rouge);margin-bottom:20px}
+.nokian h2{font-size:clamp(2.8rem,7vw,5.6rem)}
+.nokian h2 .r{color:var(--rouge)}
+.nokian p{color:#cfd6de;max-width:560px;font-size:1.05rem;margin-top:18px}
+.nokian .points{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.nokian .points div{display:flex;gap:12px;align-items:baseline;font-size:.98rem}
+.nokian .points b{color:var(--rouge);font-family:"Anton",sans-serif;font-weight:400;letter-spacing:.06em}
+.nokian-visuel{position:relative}
+.nokian-visuel img{width:100%;height:460px;object-fit:cover;border-radius:16px}
+.nokian-visuel .anneau{position:absolute;left:-46px;top:-46px;width:150px;height:150px;animation:tourne 18s linear infinite}
+.nokian-visuel .anneau text{font-size:11px;font-weight:700;letter-spacing:2.6px;fill:var(--creme);text-transform:uppercase}
+.nokian-visuel figcaption{font-size:.78rem;color:var(--gris);margin-top:10px}
+.rea-sec{position:relative;overflow:hidden}
+.rea-pin{padding:100px 0 0}
+.rea-track{display:flex;gap:26px;padding:34px 28px 90px;width:max-content;will-change:transform}
+.rea-card{position:relative;width:min(62vw,760px);height:min(62vh,540px);border-radius:16px;overflow:hidden;flex:none}
+.rea-card.etroit{width:min(40vw,480px)}
+.rea-card img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.rea-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:52px 22px 18px;background:linear-gradient(transparent,rgba(5,8,14,.92));display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.rea-card figcaption .t{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.3rem,2.4vw,2rem);line-height:1.05}
+.rea-card figcaption .d{color:#cfd6de;font-size:.86rem;text-align:right;max-width:240px}
+.rea-card .idx{position:absolute;top:16px;left:18px;font-family:"Anton",sans-serif;font-size:1rem;color:#fff;background:var(--rouge);border-radius:999px;padding:5px 12px;letter-spacing:.1em;z-index:2}
+.cta{padding:30px 0 110px}
+.cta .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--rouge);margin-bottom:16px}
+.cta h2{font-size:clamp(3.2rem,10vw,9rem)}
+.cta h2 .r{color:var(--rouge)}
+.cta .tel-gros{font-family:"Anton",sans-serif;font-size:clamp(2.1rem,6.8vw,5.4rem);color:var(--creme);text-decoration:none;display:inline-block;margin:16px 0 30px;border-bottom:4px solid var(--rouge);line-height:1.1;transition:color .2s}
+.cta .tel-gros:hover{color:var(--rouge)}
+.cta .horaires{color:var(--gris);font-size:1rem;margin-bottom:26px;max-width:560px}
+.form-carte{background:var(--panneau);border:1px solid var(--ligne);border-radius:16px;padding:30px;max-width:760px}
+.form-carte h3{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.4rem;margin-bottom:6px}
+.form-carte p{color:var(--gris);font-size:.93rem;margin-bottom:18px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.champs .plein{grid-column:1/-1}
+label{font-size:.82rem;font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #26344a;border-radius:9px;font:inherit;font-size:.95rem;background:#0b1322;color:var(--creme)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--rouge);border-color:var(--rouge)}
+textarea{resize:vertical;min-height:90px}
+.ok-msg{display:none;background:#12351c;border:1.5px solid #35a854;color:#b9f2c6;border-radius:9px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:.93rem}
+.demo-note{border:1.5px dashed #6b4a1f;color:#e8b06a;border-radius:9px;padding:10px 14px;margin-top:16px;font-size:.87rem;font-weight:600}
+footer{border-top:1px solid var(--ligne);padding:44px 0 0;color:var(--gris);font-size:.9rem;overflow:hidden}
+footer .cols{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;padding-bottom:34px}
+footer a{color:var(--gris);text-decoration:none}
+footer a:hover{color:var(--rouge)}
+footer .geant{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(3.4rem,14.5vw,14.5rem);line-height:.82;text-align:center;color:rgba(238,241,244,.13);white-space:nowrap;transform:translateY(18%);user-select:none;overflow-wrap:break-word}
+.reveal{opacity:0;transform:translateY(38px)}
+.no-anim .reveal{opacity:1;transform:none}
+.no-anim .manifeste p .mot{opacity:1}
+.no-anim .manifeste p .mot-cle{background-size:100% 46%}
+.no-anim #svc-float{display:none}
+@media (max-width:900px){
+  .topbar{top:24px}.topbar nav{display:none}
+  .hero-side,.badge-rond{display:none}
+  .svc-row{grid-template-columns:52px 1fr}
+  #svc-float{display:none}
+  .chiffres-grid{grid-template-columns:1fr 1fr}
+  .nokian-grid{grid-template-columns:1fr;gap:34px}
+  .nokian-visuel img{height:320px}
+  .nokian-visuel .anneau{left:auto;right:14px;top:-40px;width:118px;height:118px}
+  .rea-track{flex-direction:column;width:auto;padding-bottom:60px}
+  .rea-card,.rea-card.etroit{width:100%;height:320px}
+  .sec-head .note{display:none}
+  .champs{grid-template-columns:1fr}
+  .manifeste{padding:84px 0 64px}
+  .nokian{padding:84px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-band">Proposition conceptuelle — démo non officielle réalisée à titre de proposition. Ce site n'est pas le site officiel de l'entreprise.</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span class="vue">Voir</span></div>
+<div id="svc-float" aria-hidden="true"><img id="svc-float-img" src="" alt=""></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="mot"><span>R</span><span>O</span><span>B</span><span>I</span><span>N</span><span class="r">S</span><span>O</span><span>N</span></div>
+  <div class="scan"><i id="loader-scan"></i></div>
+  <div class="pct"><span id="loader-pct">0</span> %</div>
+</div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="mot">Robinson</div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#pneus">Pneus</a>
+      <a href="#atelier">Atelier</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="tel" href="tel:+14503751666">450 375-1666</a>
+  </div>
+</div>
+
+<!-- HÉROS -->
+<header class="hero" id="accueil">
+  <div class="fond">
+    <img id="hero-img" src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&amp;fit=crop&amp;w=1800&amp;q=80" alt="Mécanicien au travail sur un moteur dans un atelier — photo d'illustration">
+    <canvas id="gl" aria-hidden="true"></canvas>
+  </div>
+  <div class="voile"></div>
+  <div class="hero-side">Mécanique générale — Granby — Depuis le 324, rue Saint-Jean-Baptiste</div>
+  <div class="badge-rond" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <defs><path id="cercle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+      <text><textPath href="#cercle">Granby · Mécanique · Pneus · Granby ·</textPath></text>
+      <circle class="centre" cx="60" cy="60" r="10"/>
+      <path d="M60 54v12m0 0l-4-4m4 4l4-4" stroke="#0a1120" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="hero-in">
+    <div class="hero-meta">
+      <span class="tag plein">Mécanique générale</span>
+      <span class="tag">Granby</span>
+      <span class="tag">Détaillant Nokian Tyres</span>
+    </div>
+    <h1 class="display" id="hero-titre" aria-label="Robinson">ROBIN<span class="r">SON</span></h1>
+    <div class="souligne" id="hero-souligne" aria-hidden="true"></div>
+    <div class="hero-sub">
+      <p><strong>L'atelier de réparation automobile de Granby.</strong> Mécanique générale, entretien et pneus — un service direct, au 324, rue Saint-Jean-Baptiste.<span class="souris-hint">Bouge ta souris sur la photo.</span></p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn magnet" href="#contact">Prendre rendez-vous</a>
+        <a class="btn btn-ligne magnet" href="#services">Voir les services</a>
+      </div>
+    </div>
+    <div class="scroll-cue"><span class="trait"></span> Défiler</div>
+    <p class="credit-photo">Photo d'illustration — Unsplash.</p>
+  </div>
+</header>
+
+<!-- MARQUISES -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee">
+    <div class="piste" id="marquee-piste">
+      <span>Mécanique générale <i>///</i></span><span>Pneus Nokian <i>///</i></span><span>Entretien <i>///</i></span><span>Freins <i>///</i></span><span>Diagnostic <i>///</i></span><span>Granby <i>///</i></span>
+      <span>Mécanique générale <i>///</i></span><span>Pneus Nokian <i>///</i></span><span>Entretien <i>///</i></span><span>Freins <i>///</i></span><span>Diagnostic <i>///</i></span><span>Granby <i>///</i></span>
+    </div>
+  </div>
+  <div class="marquee outline">
+    <div class="piste" id="marquee-piste-2">
+      <span>Robinson · Granby ·&nbsp;</span><span>Robinson · Granby ·&nbsp;</span><span>Robinson · Granby ·&nbsp;</span><span>Robinson · Granby ·&nbsp;</span>
+      <span>Robinson · Granby ·&nbsp;</span><span>Robinson · Granby ·&nbsp;</span><span>Robinson · Granby ·&nbsp;</span><span>Robinson · Granby ·&nbsp;</span>
+    </div>
+  </div>
+</div>
+
+<!-- MANIFESTE -->
+<section class="manifeste">
+  <div class="wrap">
+    <p class="sur reveal">Le manifeste</p>
+    <p id="manifeste-texte">Un atelier de quartier, à Granby. On répare, on entretient, on conseille — sans détour et sans surprise. La mécanique, faite comme il faut.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Services</h2>
+      <p class="note">Cinq spécialités, un seul atelier. Survolez la liste — la photo suit votre curseur.</p>
+    </div>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&amp;fit=crop&amp;w=900&amp;q=75">
+      <span class="barre-g" aria-hidden="true"></span>
+      <span class="num">/ 01</span>
+      <span class="titre">Mécanique générale</span>
+      <span class="desc">Diagnostic, réparation et entretien de votre véhicule : moteur, transmission, direction, échappement. Le cœur de métier de l'atelier.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&amp;fit=crop&amp;w=900&amp;q=75">
+      <span class="barre-g" aria-hidden="true"></span>
+      <span class="num">/ 02</span>
+      <span class="titre">Pneus — Nokian Tyres</span>
+      <span class="desc">Vente et pose de pneus, permutation saisonnière. L'atelier est listé officiellement parmi les détaillants Nokian Tyres.<span class="tag-pneu">Détaillant Nokian Tyres</span></span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&amp;fit=crop&amp;w=900&amp;q=75">
+      <span class="barre-g" aria-hidden="true"></span>
+      <span class="num">/ 03</span>
+      <span class="titre">Entretien préventif</span>
+      <span class="desc">Vidange, filtres, liquides et inspections : l'entretien régulier qui évite les grosses réparations.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&amp;fit=crop&amp;w=900&amp;q=75">
+      <span class="barre-g" aria-hidden="true"></span>
+      <span class="num">/ 04</span>
+      <span class="titre">Freins et suspension</span>
+      <span class="desc">Plaquettes, disques, amortisseurs : ce qui vous arrête et ce qui vous tient sur la route, vérifié et remplacé.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&amp;fit=crop&amp;w=900&amp;q=75">
+      <span class="barre-g" aria-hidden="true"></span>
+      <span class="num">/ 05</span>
+      <span class="titre">Diagnostic et réparation</span>
+      <span class="desc">Bruits, voyants, pannes intermittentes : on trouve la cause avant de remplacer quoi que ce soit.</span>
+    </a>
+  </div>
+</section>
+
+<!-- BANDE GÉANTE -->
+<div class="bande" aria-hidden="true"><span class="mot-geant" id="mot-geant">Mécanique <b>·</b> Pneus <b>·</b> Granby <b>·</b> Mécanique <b>·</b> Pneus <b>·</b>&nbsp;</span></div>
+
+<!-- CHIFFRES -->
+<section class="chiffres" id="chiffres">
+  <div class="wrap chiffres-grid">
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="324">0</span></div><div class="lbl">rue Saint-Jean-Baptiste, Granby — l'adresse de l'atelier</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="5">0</span><em> jours</em></div><div class="lbl">par semaine, du lundi au vendredi — l'atelier est ouvert en semaine</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="9">0</span><em> h</em></div><div class="lbl">d'ouverture par jour : de 8 h à 17 h, du lundi au vendredi</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="1">0</span></div><div class="lbl">marque de pneus mise en avant : Nokian Tyres, détaillant listé officiellement</div></div>
+  </div>
+</section>
+
+<!-- PNEUS NOKIAN -->
+<section class="nokian" id="pneus">
+  <div class="wrap nokian-grid">
+    <div class="reveal">
+      <p class="sur">Pneus</p>
+      <h2 class="display">Nokian <span class="r">Tyres</span></h2>
+      <p>Le Centre de Service Robinson est <strong>listé officiellement parmi les détaillants Nokian Tyres</strong>. Des pneus d'hiver et quatre saisons pensés pour nos routes, avec la pose et la permutation à l'atelier.</p>
+      <div class="points">
+        <div><b>01 —</b><span>Pneus d'hiver, quatre saisons et toutes saisons</span></div>
+        <div><b>02 —</b><span>Vente, pose et permutation à l'atelier</span></div>
+        <div><b>03 —</b><span>Une affiliation vérifiable sur la liste officielle des détaillants Nokian</span></div>
+      </div>
+    </div>
+    <figure class="nokian-visuel reveal">
+      <svg class="anneau" viewBox="0 0 150 150" aria-hidden="true">
+        <defs><path id="cercle-nokian" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
+        <text><textPath href="#cercle-nokian">Nokian Tyres · Granby · Nokian Tyres ·</textPath></text>
+      </svg>
+      <img src="https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Pile de pneus d'hiver — photo d'illustration" loading="lazy">
+      <figcaption>Photo d'illustration — Unsplash.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ATELIER — HORIZONTAL -->
+<section class="rea-sec" id="atelier">
+  <div class="rea-pin">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="display">L'atelier</h2>
+        <p class="note">Continuez de défiler : la galerie avance de côté. Photos d'illustration — Unsplash.</p>
+      </div>
+    </div>
+    <div class="rea-track" id="rea-track">
+      <figure class="rea-card" data-curseur="Voir">
+        <span class="idx">/ 01</span>
+        <img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Véhicule sur le pont, capot ouvert, en atelier — photo d'illustration" loading="lazy">
+        <figcaption><span class="t">Sur le pont</span><span class="d">Inspection et réparation, véhicule surélevé</span></figcaption>
+      </figure>
+      <figure class="rea-card etroit" data-curseur="Voir">
+        <span class="idx">/ 02</span>
+        <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Mur d'outils d'atelier — photo d'illustration" loading="lazy">
+        <figcaption><span class="t">L'outillage</span><span class="d">Les bons outils, à portée de main</span></figcaption>
+      </figure>
+      <figure class="rea-card" data-curseur="Voir">
+        <span class="idx">/ 03</span>
+        <img src="https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Pile de pneus d'hiver — photo d'illustration" loading="lazy">
+        <figcaption><span class="t">Pneus d'hiver</span><span class="d">Prêts pour la saison froide</span></figcaption>
+      </figure>
+      <figure class="rea-card etroit" data-curseur="Voir">
+        <span class="idx">/ 04</span>
+        <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Vidange d'huile moteur — photo d'illustration" loading="lazy">
+        <figcaption><span class="t">Vidange</span><span class="d">L'entretien de base, fait régulièrement</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <p class="sur reveal">Un bruit ? Un voyant ? Un rendez-vous ?</p>
+    <h2 class="display reveal">Parlez à <span class="r">l'atelier</span></h2>
+    <a class="tel-gros reveal" href="tel:+14503751666">450 375-1666</a>
+    <p class="horaires reveal">Lun.–ven. 8 h à 17 h — 324, rue Saint-Jean-Baptiste, Granby.</p>
+    <form class="form-carte reveal" id="form-robinson">
+      <h3>Demande de rendez-vous</h3>
+      <p>Trois champs, une minute : décrivez votre besoin et laissez vos coordonnées. Lun.–ven. 8 h à 17 h.</p>
+      <div class="champs">
+        <div><label for="d-nom">Nom *</label><input id="d-nom" required autocomplete="name"></div>
+        <div><label for="d-tel">Téléphone *</label><input id="d-tel" required type="tel" autocomplete="tel"></div>
+        <div class="plein"><label for="d-service">Votre besoin *</label>
+          <select id="d-service" required>
+            <option value="">Choisir…</option>
+            <option>Mécanique générale</option>
+            <option>Pneus — vente, pose ou permutation</option>
+            <option>Entretien préventif — vidange et inspections</option>
+            <option>Freins et suspension</option>
+            <option>Diagnostic — bruit, voyant ou panne</option>
+            <option>Autre demande</option>
+          </select></div>
+        <div class="plein"><label for="d-msg">Précisions (optionnel)</label><textarea id="d-msg" placeholder="Modèle du véhicule, kilométrage, description du problème…"></textarea></div>
+      </div>
+      <p class="demo-note">Démonstration — ce formulaire est une maquette : aucune demande réelle n'est transmise à l'entreprise.</p>
+      <p style="margin-top:16px"><button class="btn magnet" type="submit">Envoyer ma demande</button></p>
+      <div class="ok-msg">Simulation terminée. Aucune demande n'a été transmise à l'entreprise.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><strong style="color:var(--creme)">Garage Centre de Service Robinson</strong></p>
+      <p style="margin-top:6px">324, rue Saint-Jean-Baptiste, Granby, QC</p>
+    </div>
+    <div>
+      <p>Lun.–ven. 8 h à 17 h</p>
+      <p style="margin-top:6px"><a href="tel:+14503751666">450 375-1666</a></p>
+    </div>
+    <div>
+      <p>Proposition conceptuelle — démo non officielle.</p>
+      <p style="margin-top:6px">Photos d'illustration : Unsplash. © 2026 Garage Centre de Service Robinson.</p>
+    </div>
+  </div>
+  <div class="geant" aria-hidden="true">ROBINSON</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+window.__robinsonWatchdog=setTimeout(function(){
+  if(!window.gsap){
+    document.documentElement.classList.add('no-anim');
+    var l=document.getElementById('loader'); if(l) l.style.display='none';
+    document.querySelectorAll('.compteur').forEach(function(el){ el.textContent=el.dataset.cible; });
+  }
+},2600);
+</script>
+<script>
+(function(){
+  if(!window.gsap){ return; }
+  clearTimeout(window.__robinsonWatchdog);
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- Défilement fluide (Lenis) ---------- */
+  var lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({ duration:1.25, smoothWheel:true });
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var cible=document.querySelector(a.getAttribute('href'));
+        if(cible){ e.preventDefault(); lenis.scrollTo(cible,{offset:-10}); }
+      });
+    });
+  }
+
+  /* ---------- Titre héros en lettres (rotation à l'arrivée) ---------- */
+  (function(){
+    var h1=document.getElementById('hero-titre');
+    var noeuds=Array.prototype.slice.call(h1.childNodes), html='';
+    noeuds.forEach(function(n){
+      if(n.nodeType===3){ n.textContent.split('').forEach(function(c){ html+='<span class="lt">'+c+'</span>'; }); }
+      else if(n.nodeType===1){ n.textContent.split('').forEach(function(c){ html+='<span class="lt '+n.className+'">'+c+'</span>'; }); }
+    });
+    h1.innerHTML=html;
+    gsap.set('#hero-titre .lt',{yPercent:115,rotate:5});
+  })();
+
+  /* ---------- Préchargeur + intro ---------- */
+  var pct={v:0};
+  gsap.timeline()
+    .to('#loader .mot span',{y:0,rotate:0,duration:.7,stagger:.05,ease:'power4.out'},0)
+    .to('#loader-scan',{x:'162%',duration:1.25,ease:'power2.inOut'},0)
+    .to(pct,{v:100,duration:1.25,ease:'power2.inOut',onUpdate:function(){
+        document.getElementById('loader-pct').textContent=Math.round(pct.v);
+      }},0)
+    .to('#loader .mot span',{y:'-115%',rotate:-4,duration:.5,stagger:.04,ease:'power3.in'},'+=0.1')
+    .to('#loader',{yPercent:-100,duration:.85,ease:'power4.inOut'},'-=0.25')
+    .set('#loader',{display:'none'})
+    .to('#hero-titre .lt',{yPercent:0,rotate:0,duration:1,stagger:.055,ease:'power4.out'},'-=0.55')
+    .to('#hero-souligne',{width:'100%',duration:.9,ease:'power3.inOut'},'-=0.5')
+    .from('.hero-meta .tag',{y:24,opacity:0,duration:.6,stagger:.08,ease:'power3.out'},'-=0.7')
+    .from('.hero-sub > *',{y:30,opacity:0,duration:.7,stagger:.12,ease:'power3.out'},'-=0.45')
+    .from('.badge-rond',{scale:0,opacity:0,duration:.7,ease:'back.out(1.6)'},'-=0.5')
+    .from('.topbar',{y:-30,opacity:0,duration:.6,ease:'power3.out'},'-=0.5');
+
+  /* ---------- Héros : parallaxe + zoom ---------- */
+  gsap.fromTo('.hero .fond',{scale:1.13},{scale:1,yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#hero-titre',{yPercent:-28,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* ---------- Marquises : deux sens opposés ---------- */
+  var piste=document.getElementById('marquee-piste');
+  var piste2=document.getElementById('marquee-piste-2');
+  gsap.to(piste,{xPercent:-50,ease:'none',duration:20,repeat:-1});
+  gsap.fromTo(piste2,{xPercent:-50},{xPercent:0,ease:'none',duration:26,repeat:-1});
+  ScrollTrigger.create({ onUpdate:function(self){
+    var v=gsap.utils.clamp(-6,6,self.getVelocity()/-250);
+    gsap.to('.svc-row .titre, .display',{skewX:gsap.utils.clamp(-4,4,v*0.8),duration:.3,overwrite:'auto'});
+  }});
+
+  /* ---------- Manifeste mot à mot + surlignage ---------- */
+  (function(){
+    var p=document.getElementById('manifeste-texte');
+    var cles={'Granby.':1,'répare,':1,'entretient,':1,'conseille':1};
+    p.innerHTML=p.textContent.trim().split(/\s+/).map(function(m){
+      var cls=cles[m] ? 'mot mot-cle' : 'mot';
+      return '<span class="'+cls+'">'+m+'</span>';
+    }).join(' ');
+    gsap.to('#manifeste-texte .mot',{opacity:1,stagger:.06,ease:'none',
+      scrollTrigger:{trigger:'.manifeste',start:'top 75%',end:'bottom 55%',scrub:true}});
+    gsap.to('#manifeste-texte .mot-cle',{backgroundSize:'100% 46%',stagger:.15,ease:'none',
+      scrollTrigger:{trigger:'.manifeste',start:'top 55%',end:'bottom 45%',scrub:true}});
+  })();
+
+  /* ---------- Révélations ---------- */
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+
+  /* ---------- Compteurs ---------- */
+  document.querySelectorAll('.compteur').forEach(function(el){
+    var cible=parseInt(el.dataset.cible,10), obj={v:0};
+    ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){
+      gsap.to(obj,{v:cible,duration:1.6,ease:'power2.out',onUpdate:function(){ el.textContent=Math.round(obj.v); }});
+    }});
+  });
+
+  /* ---------- Bande géante contour ---------- */
+  gsap.fromTo('#mot-geant',{xPercent:2},{xPercent:-32,ease:'none',
+    scrollTrigger:{trigger:'.bande',start:'top bottom',end:'bottom top',scrub:true}});
+
+  /* ---------- Chiffres : la section vire au rouge ---------- */
+  gsap.timeline({scrollTrigger:{trigger:'#chiffres',start:'top 65%',end:'bottom 95%',scrub:true}})
+    .to('#chiffres',{backgroundColor:'#c8102e'},0)
+    .to('#chiffres .gros',{color:'#ffffff'},0)
+    .to('#chiffres .gros em',{color:'#0a1120'},0)
+    .to('#chiffres .lbl',{color:'rgba(255,255,255,0.82)'},0);
+
+  /* ---------- Atelier horizontal (bureau) ---------- */
+  var mm=gsap.matchMedia();
+  mm.add('(min-width: 901px)',function(){
+    var track=document.getElementById('rea-track');
+    function distance(){ return Math.max(0, track.scrollWidth - window.innerWidth + 56); }
+    var horiz=gsap.to(track,{x:function(){ return -distance(); },ease:'none',
+      scrollTrigger:{trigger:'.rea-sec',start:'top top',end:function(){ return '+='+distance(); },
+        pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
+    gsap.utils.toArray('.rea-card img').forEach(function(img){
+      gsap.fromTo(img,{xPercent:-5},{xPercent:5,ease:'none',
+        scrollTrigger:{trigger:img.closest('.rea-card'),containerAnimation:horiz,start:'left right',end:'right left',scrub:true}});
+    });
+  });
+
+  /* ---------- Nokian : le visuel pivote légèrement ---------- */
+  gsap.fromTo('.nokian-visuel img',{rotate:1.2},{rotate:0,ease:'none',
+    scrollTrigger:{trigger:'.nokian',start:'top bottom',end:'center center',scrub:true}});
+
+  /* ---------- Pied géant ---------- */
+  gsap.fromTo('footer .geant',{yPercent:46},{yPercent:18,ease:'none',
+    scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+  /* ---------- Services : la photo suit le curseur ---------- */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var fl=document.getElementById('svc-float'), fimg=document.getElementById('svc-float-img');
+    gsap.set(fl,{xPercent:-50,yPercent:-58,scale:.85});
+    var fx=gsap.quickTo(fl,'x',{duration:.55,ease:'power3'}), fy=gsap.quickTo(fl,'y',{duration:.55,ease:'power3'});
+    window.addEventListener('mousemove',function(e){ fx(e.clientX); fy(e.clientY); });
+    document.querySelectorAll('.svc-row').forEach(function(row){
+      row.addEventListener('mouseenter',function(){
+        var src=row.getAttribute('data-img');
+        if(src && fimg.getAttribute('src')!==src) fimg.setAttribute('src',src);
+        gsap.to(fl,{autoAlpha:1,scale:1,rotate:gsap.utils.random(-4,5),duration:.45,ease:'power3.out'});
+      });
+    });
+    document.getElementById('services').addEventListener('mouseleave',function(){
+      gsap.to(fl,{autoAlpha:0,scale:.85,duration:.35,ease:'power3.out'});
+    });
+  }
+
+  /* ---------- Curseur personnalisé ---------- */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var dot=document.querySelector('.cursor-dot'), ring=document.querySelector('.cursor-ring'), vue=ring.querySelector('.vue');
+    var dx=gsap.quickTo(dot,'x',{duration:.08,ease:'power2'}), dy=gsap.quickTo(dot,'y',{duration:.08,ease:'power2'});
+    var rx=gsap.quickTo(ring,'x',{duration:.38,ease:'power3'}), ry=gsap.quickTo(ring,'y',{duration:.38,ease:'power3'});
+    window.addEventListener('mousemove',function(e){ dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); });
+    document.querySelectorAll('a, button, [data-curseur]').forEach(function(el){
+      el.addEventListener('mouseenter',function(){ vue.textContent=el.getAttribute('data-curseur')||''; ring.classList.add('gros'); });
+      el.addEventListener('mouseleave',function(){ ring.classList.remove('gros'); });
+    });
+  } else {
+    document.querySelector('.cursor-dot').style.display='none';
+    document.querySelector('.cursor-ring').style.display='none';
+  }
+
+  /* ---------- Boutons magnétiques ---------- */
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.magnet').forEach(function(el){
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect();
+        gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.32,y:(e.clientY-r.top-r.height/2)*.32,duration:.4,ease:'power3.out'});
+      });
+      el.addEventListener('mouseleave',function(){ gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,0.4)'}); });
+    });
+  }
+
+  window.addEventListener('load',function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+<script>
+/* ============ Formulaire de démonstration — script vanilla indépendant ============ */
+(function(){
+  var form=document.getElementById('form-robinson');
+  if(!form){ return; }
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var msg=form.querySelector('.ok-msg');
+    if(msg){ msg.style.display='block'; }
+    var btn=form.querySelector('button[type="submit"]');
+    if(btn){ btn.disabled=true; btn.textContent='Demande enregistrée (simulation)'; }
+  });
+})();
+</script>
+<script>
+/* ================= HÉROS WebGL — la photo vit sous la souris ================= */
+(function(){
+  var canvas=document.getElementById('gl');
+  var gl=null;
+  try{ gl=canvas.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'}); }catch(e){}
+  if(!gl){ return; }
+  var vs='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}';
+  var fs=[
+    'precision highp float;',
+    'varying vec2 vUv;',
+    'uniform sampler2D uTex;',
+    'uniform vec2 uRes;uniform vec2 uImg;uniform vec2 uMouse;',
+    'uniform float uTime;uniform float uVel;uniform float uHover;',
+    'vec2 couv(vec2 uv){',
+    ' float rs=uRes.x/uRes.y; float ri=uImg.x/uImg.y; vec2 s;',
+    ' if(rs>ri){ s=vec2(1.0,ri/rs); } else { s=vec2(rs/ri,1.0); }',
+    ' return (uv-0.5)*s+0.5;',
+    '}',
+    'void main(){',
+    ' vec2 uv=couv(vUv);',
+    ' vec2 m=couv(uMouse);',
+    ' vec2 asp=vec2(uRes.x/uRes.y,1.0);',
+    ' float d=distance(uv*asp,m*asp);',
+    ' float onde=sin(d*20.0-uTime*2.2)*0.009*exp(-d*2.6)*uHover;',
+    ' vec2 dir=(uv-m)/(d+0.001);',
+    ' uv+=dir*onde;',
+    ' float ab=uVel*0.012+onde*1.4;',
+    ' vec3 c;',
+    ' c.r=texture2D(uTex,uv+vec2(ab,0.0)).r;',
+    ' c.g=texture2D(uTex,uv).g;',
+    ' c.b=texture2D(uTex,uv-vec2(ab,0.0)).b;',
+    ' c=mix(c,vec3(dot(c,vec3(0.35,0.45,0.2))),0.08);',
+    ' float vig=smoothstep(1.35,0.3,distance(vUv,vec2(0.5,0.45)));',
+    ' c*=mix(0.82,1.0,vig);',
+    ' gl_FragColor=vec4(c,1.0);',
+    '}'
+  ].join('\n');
+  function shader(type,src){ var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; }
+  var prog=gl.createProgram();
+  gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));
+  gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){ return; }
+  gl.useProgram(prog);
+  var buf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1, 1,-1, -1,1, 1,1]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(prog,'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var U={};
+  ['uTex','uRes','uImg','uMouse','uTime','uVel','uHover'].forEach(function(n){ U[n]=gl.getUniformLocation(prog,n); });
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  var tex=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([10,17,32,255]));
+  gl.uniform2f(U.uImg,800,1200);
+  var img=new Image();
+  img.crossOrigin='anonymous';
+  img.onload=function(){
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    gl.uniform2f(U.uImg,img.width,img.height);
+    canvas.classList.add('pret');
+  };
+  img.src='https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=1800&q=80';
+
+  var hero=document.querySelector('.hero');
+  var souris={x:.5,y:.5,tx:.5,ty:.5,survol:0,survolCible:0};
+  var dernierY=window.scrollY, vel=0;
+  function redim(){
+    var dpr=Math.min(window.devicePixelRatio||1,1.5);
+    var w=hero.clientWidth, h=hero.clientHeight;
+    canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.uniform2f(U.uRes,canvas.width,canvas.height);
+  }
+  redim();
+  window.addEventListener('resize',redim);
+  hero.addEventListener('mousemove',function(e){
+    var r=hero.getBoundingClientRect();
+    souris.tx=(e.clientX-r.left)/r.width;
+    souris.ty=1-(e.clientY-r.top)/r.height;
+    souris.survolCible=1;
+  });
+  hero.addEventListener('mouseleave',function(){ souris.survolCible=0; });
+  var debut=performance.now();
+  function boucle(){
+    requestAnimationFrame(boucle);
+    if(window.scrollY>window.innerHeight*1.15){ return; }
+    souris.x+=(souris.tx-souris.x)*0.06;
+    souris.y+=(souris.ty-souris.y)*0.06;
+    souris.survol+=(souris.survolCible-souris.survol)*0.05;
+    var dy=window.scrollY-dernierY; dernierY=window.scrollY;
+    vel+=(Math.max(-1,Math.min(1,dy/60))-vel)*0.08;
+    gl.uniform2f(U.uMouse,souris.x,souris.y);
+    gl.uniform1f(U.uTime,(performance.now()-debut)/1000);
+    gl.uniform1f(U.uVel,Math.abs(vel));
+    gl.uniform1f(U.uHover,0.35+souris.survol*0.85);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  }
+  boucle();
+})();
+</script>
+</body>
+</html>
