@@ -160,9 +160,28 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
   padding:150px 20px 120px;
   overflow:hidden;
 }
+/* Fond photo du hero : le camion de déneigement, flouté et
+   assombri, en lent zoom continu (Ken Burns) — la page bouge
+   dès la première seconde, comme la vidéo d'accueil du Picnic. */
+.hero-bg{
+  position:absolute;inset:0;overflow:hidden;
+  z-index:0;pointer-events:none;
+}
+.hero-bg img{
+  width:100%;height:100%;object-fit:cover;
+  filter:blur(16px) brightness(.5) saturate(1.08);
+  transform:scale(1);
+  animation:kenburns 24s ease-in-out infinite alternate;
+  will-change:transform;
+}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(45,37,20,.55),rgba(72,40,20,.38) 55%,rgba(45,37,20,.72));
+}
+@keyframes kenburns{from{transform:scale(1);}to{transform:scale(1.12);}}
 #grain-canvas{
-  position:absolute;inset:0;width:100%;height:100%;
-  opacity:.5;pointer-events:none;
+  position:absolute;inset:0;width:100%;height:100%;z-index:1;
+  opacity:.55;pointer-events:none;
 }
 .hero .eyebrow{color:var(--tan-clair);position:relative;z-index:3;}
 .hero-word{
@@ -236,14 +255,20 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
 @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 /* Séparateurs paysages */
 .divider{display:block;width:100%;height:clamp(70px,10vw,130px);margin-bottom:-4px;}
+/* Révélation des grands titres de section : montée + fondu
+   quand ils entrent dans le viewport (classe posée par JS). */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,.8,.3,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
 /* Flottement lent des formes */
-@keyframes floaty{0%,100%{margin-top:0;}50%{margin-top:-16px;}}
-.float-el{animation:floaty 7s ease-in-out infinite;}
-.float-el:nth-of-type(odd){animation-duration:9s;}
+@keyframes floaty{0%,100%{margin-top:0;margin-left:0;}50%{margin-top:-42px;margin-left:18px;}}
+.float-el{animation:floaty 4.6s ease-in-out infinite;}
+.float-el:nth-of-type(odd){animation-duration:6.1s;}
 /* Accessibilité : mouvement réduit */
 @media (prefers-reduced-motion: reduce){
   .marquee-track{animation:none;}
   .float-el{animation:none;}
+  .hero-bg img{animation:none;}
+  .reveal{opacity:1;transform:none;transition:none;}
   .scroll-hint .line{animation:none;}
   html{scroll-behavior:auto;}
 }
@@ -287,6 +312,7 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
 
   <!-- ============ HERO ============ -->
   <header class="hero" data-pill="creme">
+    <div class="hero-bg" aria-hidden="true"><img src="img/deneigement.webp" alt=""></div>
     <canvas id="grain-canvas" aria-hidden="true"></canvas>
     <div class="orbit-ring" data-parallax="0.12" style="width:560px;height:560px;top:-160px;right:-140px;"></div>
     <div class="orbit-ring" data-parallax="-0.08" style="width:340px;height:340px;bottom:6%;left:-120px;"></div>
@@ -524,19 +550,23 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
   mask-image:radial-gradient(ellipse 92% 88% at 50% 50%, #000 58%, transparent 97%);
 }
 .pinned-copy{
-  position:absolute;z-index:3;
+  position:absolute;z-index:4;
   left:6vw;top:50%;transform:translateY(-50%);
   width:min(600px,86vw);
   pointer-events:none;
 }
-.pinned-copy .eyebrow{color:var(--tan-clair);}
+.pinned-copy .eyebrow{color:var(--tan-clair);margin-bottom:22px;}
+/* Les 3 titres sont empilés AU CENTRE de la scène (plein cadre,
+   flex centré) et se relaient selon la progression du scroll. */
 .pinned-titles{
-  position:relative;
-  margin-top:22px;
-  min-height:clamp(300px,36vw,420px);
+  position:absolute;inset:0;z-index:3;
+  pointer-events:none;
 }
 .pinned-title{
-  position:absolute;top:0;left:0;right:0;
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+  padding:0 6vw;
   font-family:var(--serif);font-weight:900;
   font-variation-settings:"SOFT" 100,"WONK" 1;
   font-size:clamp(2.9rem,7.4vw,6.4rem);
@@ -545,9 +575,10 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
   opacity:0;
   will-change:transform,opacity;
 }
+.pinned-title .pt-in{display:block;max-width:1050px;}
 .pinned-title em{font-style:italic;color:var(--orange-chaud);}
 .pinned-title .sub{
-  display:block;margin-top:22px;
+  display:block;margin-top:22px;margin-left:auto;margin-right:auto;
   font-family:var(--sans);font-weight:400;
   font-size:clamp(.98rem,1.5vw,1.13rem);line-height:1.65;letter-spacing:0;
   color:var(--creme-soft);max-width:46ch;
@@ -569,7 +600,6 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
 @media(max-width:900px){
   .pinned-media{width:97vw;top:36%;}
   .pinned-copy{left:5vw;top:auto;bottom:7%;transform:none;width:90vw;}
-  .pinned-titles{min-height:300px;}
   .pinned-title{font-size:clamp(2.5rem,11.5vw,3.6rem);}
   .pinned-scroll-cue{display:none;}
 }
@@ -582,19 +612,19 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
       <div class="pinned-media" id="pinned-media">
         <img id="pinned-img" src="img/deneigement.webp" alt="" aria-hidden="true">
       </div>
-      <div class="pinned-copy">
-        <p class="eyebrow">Conception de site web</p>
-        <div class="pinned-titles">
-          <h2 class="pinned-title" data-ptitle="0">Ton site,<br>à <em>ta façon.</em>
-            <span class="sub">Pas un modèle acheté à la chaîne : ton site part de ton métier, de tes clients, de ta façon de travailler.</span>
+      <div class="pinned-titles">
+          <h2 class="pinned-title" data-ptitle="0"><span class="pt-in">Ton site,<br>à <em>ta façon.</em>
+            <span class="sub">Pas un modèle acheté à la chaîne : ton site part de ton métier, de tes clients, de ta façon de travailler.</span></span>
           </h2>
-          <h2 class="pinned-title" data-ptitle="1">Et avec <em>ça ?</em>
-            <span class="sub">Un formulaire de demande de soumission, un bouton d'appel bien en vue, ta fiche Google à jour : tout ce qu'il faut pour qu'on te trouve — et qu'on te contacte.</span>
+          <h2 class="pinned-title" data-ptitle="1"><span class="pt-in">Et avec <em>ça ?</em>
+            <span class="sub">Un formulaire de demande de soumission, un bouton d'appel bien en vue, ta fiche Google à jour : tout ce qu'il faut pour qu'on te trouve — et qu'on te contacte.</span></span>
           </h2>
-          <h2 class="pinned-title" data-ptitle="2">Des demandes<br>qui <em>rentrent.</em>
-            <span class="sub">Les demandes arrivent directement dans ta boîte courriel, à toute heure. Toi, tu rappelles et tu soumissionnes.</span>
+          <h2 class="pinned-title" data-ptitle="2"><span class="pt-in">Des demandes<br>qui <em>rentrent.</em>
+            <span class="sub">Les demandes arrivent directement dans ta boîte courriel, à toute heure. Toi, tu rappelles et tu soumissionnes.</span></span>
           </h2>
         </div>
+      <div class="pinned-copy">
+        <p class="eyebrow">Conception de site web</p>
         <div class="pinned-steps" id="pinned-steps">
           <span class="hot">1 · Ton site</span>
           <span>2 · Tes outils</span>
@@ -644,7 +674,7 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
     <div class="decl-float" data-parallax="-0.2" style="width:26px;height:26px;bottom:20%;right:9%;background:var(--vert);opacity:.8;"></div>
     <div class="decl-float" data-parallax="0.24" style="width:12px;height:12px;top:64%;left:14%;background:var(--cafe);opacity:.6;"></div>
     <span class="script-note">la formule est simple</span>
-    <p class="declaration-text">Des sites pensés pour les entreprises d'ici : <em>déneigement, climatisation, pavage, mécanique, toiture.</em> Une maquette personnalisée d'abord — <span class="vert">tu décides après l'avoir vue.</span></p>
+    <p class="declaration-text reveal">Des sites pensés pour les entreprises d'ici : <em>déneigement, climatisation, pavage, mécanique, toiture.</em> Une maquette personnalisée d'abord — <span class="vert">tu décides après l'avoir vue.</span></p>
     <p class="eyebrow">Rive-Sud · Montérégie · En ligne seulement</p>
   </section>
 
@@ -750,7 +780,7 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
   <!-- ============ FAIM DE CLIENTS — CARROUSEL DES DÉMOS ============ -->
   <section class="faim" id="demos" data-pill="creme">
     <span class="script-note">Fait ici, à la main.</span>
-    <h2 class="faim-title">Faim de <em>clients.</em></h2>
+    <h2 class="faim-title reveal">Faim de <em>clients.</em></h2>
     <p class="eyebrow">Cinq maquettes réelles, déjà en ligne</p>
 
     <div class="coverflow" id="coverflow">
@@ -1057,7 +1087,7 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
   <section class="services" id="services" data-pill="creme">
     <div class="services-head">
       <p class="eyebrow">Les services</p>
-      <h2 class="services-title">Tout se demande<br><em>en ligne.</em></h2>
+      <h2 class="services-title reveal">Tout se demande<br><em>en ligne.</em></h2>
       <span class="script-note">plus d'options en appel, aussi</span>
     </div>
     <div class="services-grid">
@@ -1191,14 +1221,14 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
       W = canvas.width = hero.offsetWidth;
       H = canvas.height = hero.offsetHeight;
       grains = [];
-      var n = Math.min(150, Math.floor(W * H / 11000));
+      var n = Math.min(340, Math.floor(W * H / 6200));
       for(var i = 0; i < n; i++){
         grains.push({
           x: Math.random() * W,
           y: Math.random() * H,
-          r: Math.random() * 2.1 + .5,
-          s: Math.random() * .35 + .08,
-          o: Math.random() * .5 + .15,
+          r: Math.random() * 3.4 + 1.1,
+          s: Math.random() * .95 + .38,
+          o: Math.random() * .55 + .25,
           drift: Math.random() * Math.PI * 2
         });
       }
@@ -1208,7 +1238,7 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
       for(var i = 0; i < grains.length; i++){
         var g = grains[i];
         g.y -= g.s;
-        g.x += Math.sin(t / 1600 + g.drift) * .18;
+        g.x += Math.sin(t / 1200 + g.drift) * .5;
         if(g.y < -4){ g.y = H + 4; g.x = Math.random() * W; }
         ctx.beginPath();
         ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
@@ -1272,7 +1302,7 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
   var tradeCaption = document.getElementById("trade-caption");
   var tradeItems = Array.prototype.slice.call(document.querySelectorAll(".trade-item"));
   var ticks = document.querySelectorAll(".trade-ticks button");
-  var tradePos = 0, tradeTarget = 0, activeTrade = 0, swapTimer = null;
+  var tradePos = 0, tradeTarget = 0, activeTrade = 0, textTrade = 0;
 
   var pinnedImg = document.getElementById("pinned-img");
   var particleMode = 0;
@@ -1295,35 +1325,39 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
       item.style.pointerEvents = abs > .35 ? "auto" : "none";
     });
   }
-  function onActiveTrade(idx){
-    activeTrade = idx;
+  /* Le nom du métier, son aparté et sa légende se mettent à jour
+     IMMÉDIATEMENT quand la cible change (glissement du slider,
+     clic, clavier) — jamais en attendant l'interpolation de la rangée. */
+  function applyTradeText(idx){
+    textTrade = idx;
     ticks.forEach(function(t, i){ t.classList.toggle("on", i === idx); });
     /* La scène épinglée qui suit utilise le métier sélectionné ici. */
     if(pinnedImg && pinnedImg.getAttribute("src") !== TRADES[idx].img){
       pinnedImg.src = TRADES[idx].img;
     }
     particleMode = idx;
-    if(swapTimer){ clearTimeout(swapTimer); }
-    tradeName.classList.add("swap");
-    tradeAside.classList.add("swap");
-    tradeCaption.classList.add("swap");
-    swapTimer = setTimeout(function(){
-      tradeName.textContent = TRADES[idx].name;
-      tradeAside.textContent = TRADES[idx].aside;
-      tradeCaption.textContent = TRADES[idx].caption;
-      tradeName.classList.remove("swap");
-      tradeAside.classList.remove("swap");
-      tradeCaption.classList.remove("swap");
-    }, 200);
+    tradeName.classList.remove("swap");
+    tradeAside.classList.remove("swap");
+    tradeCaption.classList.remove("swap");
+    tradeName.textContent = TRADES[idx].name;
+    tradeAside.textContent = TRADES[idx].aside;
+    tradeCaption.textContent = TRADES[idx].caption;
+  }
+  function onActiveTrade(idx){
+    activeTrade = idx;
+    if(idx !== textTrade){ applyTradeText(idx); }
   }
   function setTradeTarget(idx){
     tradeTarget = Math.max(0, Math.min(2, idx));
+    applyTradeText(tradeTarget);
     if(Math.abs(parseFloat(tradeSlider.value) - tradeTarget) > .001){
       tradeSlider.value = tradeTarget;
     }
   }
   tradeSlider.addEventListener("input", function(){
     tradeTarget = parseFloat(tradeSlider.value);
+    var idx = Math.round(tradeTarget);
+    if(idx !== textTrade){ applyTradeText(idx); }
   });
   tradeSlider.addEventListener("change", function(){
     setTradeTarget(Math.round(parseFloat(tradeSlider.value)));
@@ -1364,7 +1398,8 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
   var pinCanvas = document.getElementById("pin-particles");
   var pinCtx = pinCanvas ? pinCanvas.getContext("2d") : null;
   var pinSmooth = 0, pinTargetP = 0;
-  var TITLE_CENTERS = [0.16, 0.5, 0.84];
+  var TITLE_CENTERS = [0.20, 0.50, 0.80];
+  var TITLE_HALF = 0.24;
 
   var PMODES = [
     { cols:["255,255,255","205,228,246"], vyMin:.25,  vyMax:.8,   sway:1,   flicker:false }, /* neige qui tombe */
@@ -1414,21 +1449,32 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
       pinCtx.fill();
     }
   }
+  function smooth01(v){ v = clamp01(v); return v * v * (3 - 2 * v); }
   function renderPin(p, t){
+    /* Garde-fou : une progression incohérente retombe sur la phase 1,
+       jamais sur un écran vide. */
+    if(typeof p !== "number" || !isFinite(p)){ p = TITLE_CENTERS[0]; }
+    p = clamp01(p);
     pinStage.style.background = "linear-gradient(180deg," +
       hexLerp("#482814", "#1E4634", p) + "," +
       hexLerp("#2D2514", "#143324", p) + ")";
     if(pinMedia){
       var vw = window.innerWidth;
-      var x, s, tt;
+      /* L'image reste TOUJOURS à l'écran : elle entre à droite
+         (phase 1), se centre (phase 2), glisse à gauche (phase 3).
+         Le déplacement maximal est borné par la place réelle
+         autour de l'image, échelle contenue entre 0,95 et 1,15. */
+      var w = pinMedia.offsetWidth || vw * .74;
+      var maxX = Math.max(0, (vw - w) / 2) * .94;
+      var x, s;
       if(p < .5){
-        tt = p / .5;
-        x = (.42 - .40 * tt) * vw;
-        s = .92 + .26 * tt;
+        var e1 = smooth01(p / .5);
+        x = maxX * (1 - e1);
+        s = .95 + .20 * e1;
       } else {
-        tt = (p - .5) / .5;
-        x = (.02 - .40 * tt) * vw;
-        s = 1.18 - .22 * tt;
+        var e2 = smooth01((p - .5) / .5);
+        x = -maxX * e2;
+        s = 1.15 - .17 * e2;
       }
       var rot = (p - .5) * 5;
       var bobY = Math.sin(p * Math.PI) * -14;
@@ -1438,20 +1484,30 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
         " scale(" + s.toFixed(3) + ")" +
         " rotate(" + rot.toFixed(2) + "deg)";
     }
+    /* Relais des titres : fenêtres larges centrées sur 0,20 / 0,50 /
+       0,80 (demi-fenêtre 0,24), fondu smoothstep, légère montée. */
+    var best = -1, bestVis = -1;
     pinTitles.forEach(function(title, i){
       var c = TITLE_CENTERS[i];
-      var vis = clamp01(1 - Math.abs(p - c) / .30);
-      vis = vis * vis * (3 - 2 * vis);
+      var vis = smooth01(1 - Math.abs(p - c) / TITLE_HALF);
       title.style.opacity = vis.toFixed(3);
-      title.style.transform = "translateY(" + ((c - p) * 110).toFixed(1) + "px)";
+      title.style.transform = "translateY(" + ((c - p) * 90).toFixed(1) + "px)";
+      if(vis > bestVis){ bestVis = vis; best = i; }
     });
-    var phase = p < .36 ? 0 : (p < .70 ? 1 : 2);
+    /* Garde-fou : si aucun titre n'est visible (progression
+       incohérente), le titre le plus proche s'affiche par défaut. */
+    if(best >= 0 && bestVis < .05){
+      pinTitles[best].style.opacity = "1";
+      pinTitles[best].style.transform = "translateY(0px)";
+    }
+    var phase = p < .35 ? 0 : (p < .68 ? 1 : 2);
     pinStepEls.forEach(function(sp, i){ sp.classList.toggle("hot", i === phase); });
     drawParticles(t, p);
   }
   function scrollLoop(t){
-    /* Sélecteur : interpolation douce vers la cible du slider. */
-    tradePos += (tradeTarget - tradePos) * .085;
+    /* Sélecteur : interpolation franche vers la cible du slider
+       (transition complète en ~0,8-1 s, sans traînée). */
+    tradePos += (tradeTarget - tradePos) * .16;
     if(Math.abs(tradeTarget - tradePos) < .0006){ tradePos = tradeTarget; }
     renderTradeRow();
     var act = Math.round(tradePos);
@@ -1558,6 +1614,22 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
       submitBtn.textContent = "Envoyer la demande";
     });
   });
+
+  /* ---------- RÉVÉLATION DES GRANDS TITRES DE SECTION ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var revealObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add("in");
+          revealObs.unobserve(en.target);
+        }
+      });
+    }, { threshold:.25 });
+    revealEls.forEach(function(el){ revealObs.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
 
   /* ---------- RÉVÉLATION DOUCE DES CARTES SERVICES ---------- */
   var svcCards = document.querySelectorAll(".svc-card");
