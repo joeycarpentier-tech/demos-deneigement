@@ -160,25 +160,29 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
   padding:150px 20px 120px;
   overflow:hidden;
 }
-/* Fond photo du hero : le camion de déneigement, flouté et
-   assombri, en lent zoom continu (Ken Burns) — la page bouge
-   dès la première seconde, comme la vidéo d'accueil du Picnic. */
+/* Fond vidéo du hero : le camion de déneigement, légèrement
+   flouté et assombri — la page bouge dès la première seconde,
+   comme la vidéo d'accueil du Picnic. La photo reste derrière
+   comme poster/fallback si la vidéo ne charge pas. */
 .hero-bg{
   position:absolute;inset:0;overflow:hidden;
   z-index:0;pointer-events:none;
 }
-.hero-bg img{
+.hero-bg img,
+.hero-bg video{
+  position:absolute;inset:0;
   width:100%;height:100%;object-fit:cover;
-  filter:blur(16px) brightness(.5) saturate(1.08);
-  transform:scale(1);
-  animation:kenburns 24s ease-in-out infinite alternate;
-  will-change:transform;
+}
+.hero-bg img{
+  filter:blur(6px) brightness(.55) saturate(1.08);
+}
+.hero-bg video{
+  filter:blur(6px) brightness(.55) saturate(1.08);
 }
 .hero-bg::after{
-  content:"";position:absolute;inset:0;
+  content:"";position:absolute;inset:0;z-index:2;
   background:linear-gradient(180deg,rgba(45,37,20,.55),rgba(72,40,20,.38) 55%,rgba(45,37,20,.72));
 }
-@keyframes kenburns{from{transform:scale(1);}to{transform:scale(1.12);}}
 #grain-canvas{
   position:absolute;inset:0;width:100%;height:100%;z-index:1;
   opacity:.55;pointer-events:none;
@@ -312,7 +316,7 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
 
   <!-- ============ HERO ============ -->
   <header class="hero" data-pill="creme">
-    <div class="hero-bg" aria-hidden="true"><img src="img/deneigement.webp" alt=""></div>
+    <div class="hero-bg" aria-hidden="true"><img src="img/deneigement.webp" alt=""><video autoplay muted loop playsinline preload="metadata" poster="img/deneigement.webp"><source src="img/hero-camion.mp4" type="video/mp4"></video></div>
     <canvas id="grain-canvas" aria-hidden="true"></canvas>
     <div class="orbit-ring" data-parallax="0.12" style="width:560px;height:560px;top:-160px;right:-140px;"></div>
     <div class="orbit-ring" data-parallax="-0.08" style="width:340px;height:340px;bottom:6%;left:-120px;"></div>
@@ -528,7 +532,8 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
    ============================================================ */
 .pinned-zone{position:relative;height:300vh;}
 .pinned-stage{
-  position:sticky;top:0;height:100vh;height:100svh;
+  position:absolute;top:0;left:0;width:100%;
+  height:100vh;height:100svh;
   overflow:hidden;
   background:#482814;
 }
@@ -1383,7 +1388,9 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
   renderTradeRow();
 
   /* ---------- SCÈNE ÉPINGLÉE AU SCROLL ----------
-     Zone de 300 vh, conteneur sticky plein écran. La progression
+     Zone de 300 vh, scène plein écran épinglée par le JS de la
+     boucle rAF (absolute / fixed / absolute selon la position de
+     la zone). La progression
      du scroll est lissée par lerp dans une boucle rAF : l'image du
      métier choisi entre géante à droite, traverse l'écran en
      grandissant, puis recule vers la gauche pendant que le fond
@@ -1398,6 +1405,30 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
   var pinCanvas = document.getElementById("pin-particles");
   var pinCtx = pinCanvas ? pinCanvas.getContext("2d") : null;
   var pinSmooth = 0, pinTargetP = 0;
+  var pinMode = "before";
+  function setPinMode(mode){
+    if(mode === pinMode || !pinStage){ return; }
+    pinMode = mode;
+    if(mode === "before"){
+      pinStage.style.position = "absolute";
+      pinStage.style.top = "0";
+      pinStage.style.bottom = "auto";
+      pinStage.style.left = "0";
+      pinStage.style.width = "100%";
+    } else if(mode === "during"){
+      pinStage.style.position = "fixed";
+      pinStage.style.top = "0";
+      pinStage.style.bottom = "auto";
+      pinStage.style.left = "0";
+      pinStage.style.width = "100%";
+    } else {
+      pinStage.style.position = "absolute";
+      pinStage.style.top = "auto";
+      pinStage.style.bottom = "0";
+      pinStage.style.left = "0";
+      pinStage.style.width = "100%";
+    }
+  }
   var TITLE_CENTERS = [0.20, 0.50, 0.80];
   var TITLE_HALF = 0.24;
 
@@ -1516,6 +1547,8 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
     /* Scène épinglée : progression lissée, rendue quand elle est visible. */
     if(pinZone && pinStage){
       var r = pinZone.getBoundingClientRect();
+      var pinModeNow = r.top > 0 ? "before" : (r.bottom < window.innerHeight ? "after" : "during");
+      setPinMode(pinModeNow);
       var total = pinZone.offsetHeight - window.innerHeight;
       pinTargetP = total > 0 ? clamp01(-r.top / total) : 0;
       pinSmooth += (pinTargetP - pinSmooth) * .09;
