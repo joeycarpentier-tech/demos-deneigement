@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>EXCAVATIONS ST-CÉSAIRE — Excavation, transport, déneigement | Saint-Césaire — depuis 1966</title>
+<meta name="description" content="Excavations St-Césaire inc. : excavation de tous genres, transport, déneigement, sablière et carrière, travaux agricoles. Entreprise familiale de 3 générations fondée en 1966, implantée à Saint-Césaire depuis 1975, 125 unités. 450 469-3157.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --charbon:#14110b; --encre:#1b1712; --panneau:#221d14;
+  --ocre:#f0a500; --jaune:#ffc233; --creme:#f6f0e2; --gris:#a89c86; --ligne:rgba(246,240,226,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--charbon);color:var(--creme);font-family:"Inter",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--ocre);color:#14110b}
+img{display:block;max-width:100%}
+a{color:inherit}
+.display{font-family:"Archivo Black",sans-serif;text-transform:uppercase;line-height:.98;font-weight:400}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.demo-band{background:#000;color:#ffd977;text-align:center;font-size:.78rem;font-weight:600;padding:7px 14px;border-bottom:1px solid var(--ligne);position:relative;z-index:80}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:200;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}10%{transform:translate(-5%,-8%)}30%{transform:translate(3%,-12%)}50%{transform:translate(8%,4%)}70%{transform:translate(-9%,6%)}90%{transform:translate(4%,10%)}}
+#loader{position:fixed;inset:0;z-index:300;background:#0d0b07;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#loader .mot{font-family:"Archivo Black",sans-serif;font-size:clamp(2rem,8vw,5.2rem);letter-spacing:.04em;overflow:hidden;text-transform:uppercase;text-align:center;padding:0 16px}
+#loader .mot span{display:inline-block;transform:translateY(110%)}
+#loader .mot .o{color:var(--ocre)}
+#loader .pct{font-family:"Archivo Black",sans-serif;font-size:1.05rem;color:var(--ocre);letter-spacing:.3em}
+#loader .barre{width:min(420px,70vw);height:3px;background:rgba(246,240,226,.15);overflow:hidden}
+#loader .barre i{display:block;height:100%;width:0%;background:var(--ocre)}
+#loader .sous{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gris)}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:250;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor-dot{width:8px;height:8px;background:var(--ocre)}
+.cursor-ring{width:38px;height:38px;border:1.5px solid rgba(240,165,0,.8);transition:width .25s,height .25s,background .25s;display:flex;align-items:center;justify-content:center}
+.cursor-ring.gros{width:84px;height:84px;background:rgba(240,165,0,.92)}
+.cursor-ring .vue{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#14110b;opacity:0;transition:opacity .2s}
+.cursor-ring.gros .vue{opacity:1}
+@media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+.topbar{position:fixed;top:28px;left:0;right:0;z-index:60;mix-blend-mode:difference;color:#fff}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1360px;margin:0 auto}
+.topbar .mot{font-family:"Archivo Black",sans-serif;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase}
+.topbar nav{display:flex;gap:26px}
+.topbar nav a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.topbar .tel{font-weight:700;font-size:.92rem;text-decoration:none}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero .fond{position:absolute;inset:0;will-change:transform}
+.hero .fond img{width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:saturate(.95)}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
+#gl.pret{opacity:1}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,11,.5) 0%,rgba(20,17,11,.08) 30%,rgba(20,17,11,.55) 64%,rgba(20,17,11,.97) 100%);pointer-events:none}
+.hero-side{position:absolute;top:50%;right:22px;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(246,240,226,.75);z-index:3}
+.badge-rond{position:absolute;right:34px;bottom:210px;width:132px;height:132px;z-index:4;animation:tourne 16s linear infinite;pointer-events:none}
+.badge-rond svg{width:100%;height:100%}
+.badge-rond text{font-size:10.5px;font-weight:700;letter-spacing:2.4px;fill:var(--creme);text-transform:uppercase}
+.badge-rond .fleche{fill:var(--ocre)}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.hero-in{position:relative;z-index:2;padding:0 28px 26px;max-width:1360px;margin:0 auto;width:100%}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.hero-meta .tag{font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(246,240,226,.4);border-radius:999px;padding:7px 14px}
+.hero-meta .tag.plein{background:var(--ocre);border-color:var(--ocre);color:#14110b}
+.hero h1{font-size:clamp(2.6rem,11vw,10.5rem);white-space:normal;overflow-wrap:break-word}
+.hero h1 .lt{display:inline-block;will-change:transform}
+.hero h1 .o{color:var(--ocre)}
+.hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;margin-top:10px}
+.hero-sub p{max-width:540px;font-size:1.06rem;color:#ddd5c2}
+.hero-sub p strong{color:#fff}
+.hint-souris{color:var(--jaune);font-style:normal}
+@media (hover:none),(pointer:coarse){.hint-souris{display:none}}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ocre);color:#14110b;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:999px;font-size:.98rem;border:none;cursor:pointer;white-space:nowrap;will-change:transform}
+.btn-ligne{background:transparent;color:var(--creme);border:1.5px solid rgba(246,240,226,.55)}
+.scroll-cue{display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);margin-top:24px}
+.scroll-cue .trait{width:64px;height:1px;background:var(--ocre);position:relative;overflow:hidden}
+.scroll-cue .trait::after{content:"";position:absolute;inset:0;background:var(--creme);transform:translateX(-100%);animation:glisse 2.2s infinite}
+@keyframes glisse{55%{transform:translateX(0)}100%{transform:translateX(100%)}}
+.photo-note{font-size:.75rem;color:rgba(246,240,226,.55);margin-top:10px}
+.marquee{background:var(--ocre);color:#14110b;overflow:hidden;padding:13px 0;transform:rotate(-1.1deg) scale(1.03);margin-top:30px;position:relative;z-index:4}
+.marquee .piste{display:flex;width:max-content;will-change:transform}
+.marquee span{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:1.3rem;letter-spacing:.05em;padding:0 18px;white-space:nowrap}
+.marquee span i{font-style:normal;opacity:.45;padding-left:36px}
+.manifeste{padding:130px 0 100px}
+.manifeste .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--ocre);margin-bottom:24px}
+.manifeste p{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(1.8rem,4.4vw,3.7rem);line-height:1.18;max-width:1180px}
+.manifeste p .mot{opacity:.13}
+.services{padding:20px 0 110px;position:relative}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--ligne);padding-top:22px;margin-bottom:8px}
+.sec-head h2{font-size:clamp(2.4rem,6.2vw,4.8rem)}
+.sec-head .note{color:var(--gris);font-size:.9rem;max-width:300px;text-align:right}
+.svc-row{position:relative;display:grid;grid-template-columns:90px 1fr;gap:22px;align-items:center;padding:30px 10px;border-bottom:1px solid var(--ligne);text-decoration:none;overflow:hidden;isolation:isolate}
+.svc-row::before{content:"";position:absolute;inset:0;background:var(--panneau);transform:scaleY(0);transform-origin:bottom;transition:transform .35s ease;z-index:-1}
+.svc-row:hover::before{transform:scaleY(1)}
+.svc-row .num{font-family:"Archivo Black",sans-serif;font-size:1.15rem;color:var(--ocre)}
+.svc-row .titre{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(1.6rem,4vw,3.1rem);line-height:1.02;transition:transform .35s ease,color .35s;will-change:transform}
+.svc-row:hover .titre{transform:translateX(14px);color:var(--ocre)}
+.svc-row .desc{grid-column:2;max-width:560px;color:var(--gris);font-size:.95rem;margin-top:-8px}
+#svc-float{position:fixed;top:0;left:0;width:300px;height:210px;border-radius:14px;overflow:hidden;pointer-events:none;z-index:90;opacity:0;transform:translate(-50%,-58%) rotate(-3deg);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+#svc-float img{width:100%;height:100%;object-fit:cover}
+.bande{overflow:hidden;padding:26px 0 6px;white-space:nowrap}
+.bande .mot-geant{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(4.2rem,11vw,10.5rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(246,240,226,.28);display:inline-block;will-change:transform}
+.bande .mot-geant b{font-weight:400;color:var(--ocre);-webkit-text-stroke:0}
+.chiffres{background:var(--encre);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:88px 0;will-change:background-color}
+.chiffres-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.chiffre .gros{font-family:"Archivo Black",sans-serif;font-size:clamp(3.2rem,7vw,6rem);line-height:1}
+.chiffre .gros em{font-style:normal;color:var(--ocre)}
+.chiffres.ocre .chiffre .gros em{color:#14110b}
+.chiffre .lbl{color:var(--gris);font-size:.92rem;margin-top:8px;max-width:230px}
+/* Terrassement : les strates remontent du sol */
+.generations{padding:120px 0}
+.gen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.gen-card{position:relative;background:var(--panneau);border:1px solid var(--ligne);border-radius:16px;padding:30px 26px 26px;overflow:hidden}
+.gen-card::before{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--ocre)}
+.gen-card .etape{font-family:"Archivo Black",sans-serif;font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ocre)}
+.gen-card h3{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:1.5rem;line-height:1.1;margin:14px 0 10px}
+.gen-card p{color:#cfc7b4;font-size:.96rem}
+.gen-card .strate{position:absolute;top:0;right:0;font-family:"Archivo Black",sans-serif;font-size:4.4rem;line-height:1;color:rgba(246,240,226,.07);padding:10px 14px 0 0}
+.seao{padding:40px 0 120px}
+.seao-carte{background:linear-gradient(135deg,#2a2113,#1b1712 60%);border:1px solid rgba(240,165,0,.35);border-radius:18px;padding:44px 40px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.seao-carte h3{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.08}
+.seao-carte h3 span{color:var(--ocre)}
+.seao-carte p{color:#d8cfba;margin-top:14px;max-width:640px}
+.seao-carte .grand{font-family:"Archivo Black",sans-serif;font-size:clamp(4rem,9vw,7rem);line-height:.9;color:var(--ocre);text-align:center}
+.seao-carte .grand small{display:block;font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;color:var(--creme);margin-top:10px}
+.galerie{padding:20px 0 110px}
+.gal-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin-top:34px}
+.gal-card{position:relative;border-radius:16px;overflow:hidden;min-height:420px}
+.gal-card img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transform:scale(1.12);will-change:transform}
+.gal-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:56px 22px 18px;background:linear-gradient(transparent,rgba(10,8,5,.92));display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.gal-card figcaption .t{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(1.25rem,2.2vw,1.9rem);line-height:1.05}
+.gal-card figcaption .d{color:#cfd4d8;font-size:.86rem;text-align:right;max-width:240px}
+.gal-card .idx{position:absolute;top:16px;left:18px;font-family:"Archivo Black",sans-serif;font-size:1rem;color:var(--ocre);letter-spacing:.1em;z-index:2}
+.gal-col{display:grid;gap:22px}
+.gal-col .gal-card{min-height:199px}
+.facebook{padding:30px 0 120px}
+.fb-carte{background:var(--ocre);color:#14110b;border-radius:18px;padding:48px 40px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.fb-carte h3{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(1.9rem,4vw,3rem);line-height:1.05}
+.fb-carte p{margin-top:10px;font-weight:600;max-width:520px}
+.fb-carte .suiveurs{font-family:"Archivo Black",sans-serif;font-size:clamp(3rem,7vw,5.4rem);line-height:.95;text-align:center}
+.fb-carte .suiveurs small{display:block;font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;margin-top:8px}
+.cta{padding:30px 0 110px}
+.cta .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--ocre);margin-bottom:16px}
+.cta h2{font-size:clamp(2.9rem,9vw,8.4rem)}
+.cta h2 .o{color:var(--ocre)}
+.cta .tel-gros{font-family:"Archivo Black",sans-serif;font-size:clamp(2rem,6.4vw,5.2rem);color:var(--creme);text-decoration:none;display:inline-block;margin:16px 0 30px;border-bottom:4px solid var(--ocre);line-height:1.1;transition:color .2s}
+.cta .tel-gros:hover{color:var(--ocre)}
+.cta .adresse{color:var(--gris);font-size:1rem;margin:-14px 0 28px}
+.form-carte{background:var(--panneau);border:1px solid var(--ligne);border-radius:16px;padding:30px;max-width:760px}
+.form-carte h3{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:1.4rem;margin-bottom:6px}
+.form-carte p{color:var(--gris);font-size:.93rem;margin-bottom:18px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.champs .plein{grid-column:1/-1}
+label{font-size:.82rem;font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #2a251b;border-radius:9px;font:inherit;font-size:.95rem;background:#0d0b07;color:var(--creme)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ocre);border-color:var(--ocre)}
+.ok-msg{display:none;background:#12351c;border:1.5px solid #35a854;color:#b9f2c6;border-radius:9px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:.93rem}
+.demo-note{border:1.5px dashed #6b4a1f;color:#e8b06a;border-radius:9px;padding:10px 14px;margin-top:16px;font-size:.87rem;font-weight:600}
+footer{border-top:1px solid var(--ligne);padding:44px 0 0;color:var(--gris);font-size:.9rem;overflow:hidden}
+footer .cols{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;padding-bottom:34px}
+footer a{color:var(--gris);text-decoration:none}
+footer a:hover{color:var(--ocre)}
+footer .geant{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(3.4rem,13.5vw,13.5rem);line-height:.82;text-align:center;color:rgba(246,240,226,.13);white-space:nowrap;transform:translateY(18%);user-select:none}
+.reveal{opacity:0;transform:translateY(38px)}
+.no-anim .reveal{opacity:1;transform:none}
+.no-anim .manifeste p .mot{opacity:1}
+.no-anim #svc-float{display:none}
+@media (max-width:900px){
+  .topbar{top:24px}.topbar nav{display:none}
+  .hero-side,.badge-rond{display:none}
+  .svc-row{grid-template-columns:52px 1fr}
+  #svc-float{display:none}
+  .chiffres-grid{grid-template-columns:1fr 1fr}
+  .gen-grid{grid-template-columns:1fr}
+  .seao-carte{grid-template-columns:1fr;padding:32px 24px}
+  .gal-grid{grid-template-columns:1fr}
+  .gal-card{min-height:320px}
+  .sec-head .note{display:none}
+  .champs{grid-template-columns:1fr}
+  .manifeste{padding:84px 0 64px}
+  .fb-carte{padding:34px 24px}
+}
+@media (max-width:520px){
+  .wrap{padding:0 20px}
+  .topbar-in{padding:14px 20px}
+  .hero-in{padding:0 20px 22px}
+  .hero h1{font-size:clamp(2.3rem,10.5vw,10.5rem)}
+  .chiffre .gros{font-size:2.6rem}
+  .chiffre .lbl{font-size:.85rem}
+  .gal-card figcaption{flex-wrap:wrap}
+  .gal-card figcaption .d{text-align:left;max-width:none}
+  .form-carte{padding:24px 18px}
+  .seao-carte .grand{font-size:3.4rem}
+  .cta .tel-gros{font-size:1.9rem}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-band">Proposition conceptuelle — démo non officielle réalisée à titre de proposition. Ce site n'est pas le site officiel de l'entreprise.</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span class="vue">Voir</span></div>
+<div id="svc-float" aria-hidden="true"><img id="svc-float-img" src="" alt=""></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="mot"><span>S</span><span>T</span><span>-</span><span>C</span><span class="o">É</span><span>S</span><span>A</span><span>I</span><span>R</span><span>E</span></div>
+  <div class="barre"><i id="loader-barre"></i></div>
+  <div class="pct"><span id="loader-pct">0</span> %</div>
+  <div class="sous">Excavations · depuis 1966</div>
+</div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="mot">St-Césaire</div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#generations">3 générations</a>
+      <a href="#terrain">Sur le terrain</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="tel" href="tel:+14504693157">450 469-3157</a>
+  </div>
+</div>
+
+<!-- HÉROS -->
+<header class="hero" id="accueil">
+  <div class="fond">
+    <img id="hero-img" src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=1800&q=80" alt="Excavatrice au travail sur un chantier de terrassement (Photo d'illustration)">
+    <canvas id="gl" aria-hidden="true"></canvas>
+  </div>
+  <div class="voile"></div>
+  <div class="hero-side">Excavation — Transport — Déneigement — Saint-Césaire</div>
+  <div class="badge-rond" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <defs><path id="cercle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+      <text><textPath href="#cercle">Depuis 1966 · 3 générations · Saint-Césaire ·</textPath></text>
+      <path class="fleche" d="M60 48v24m0 0l-8-8m8 8l8-8" stroke="#f0a500" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,-2)"/>
+    </svg>
+  </div>
+  <div class="hero-in">
+    <div class="hero-meta">
+      <span class="tag plein">Depuis 1966</span>
+      <span class="tag">3 générations</span>
+      <span class="tag">125 unités</span>
+    </div>
+    <h1 class="display" id="hero-titre" aria-label="Excavations St-Césaire">ST-<span class="o">CÉSAIRE</span></h1>
+    <div class="hero-sub">
+      <p><strong>L'excavation de tous genres, faite pour durer.</strong> Transport, déneigement, sablière et carrière, travaux agricoles : une entreprise familiale fondée en 1966, implantée à Saint-Césaire depuis 1975 et au service de la Montérégie. <em class="hint-souris">Bouge ta souris sur la photo.</em></p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn magnet" href="#contact">Demander une soumission</a>
+        <a class="btn btn-ligne magnet" href="#services">Voir les services</a>
+      </div>
+    </div>
+    <p class="photo-note">Photo d'illustration.</p>
+    <div class="scroll-cue"><span class="trait"></span> Défiler</div>
+  </div>
+</header>
+
+<!-- MARQUISE -->
+<div class="marquee" aria-hidden="true">
+  <div class="piste" id="marquee-piste">
+    <span>Excavation <i>///</i></span><span>Transport <i>///</i></span><span>Déneigement <i>///</i></span><span>Sablière &amp; carrière <i>///</i></span><span>Concassage <i>///</i></span><span>Agricole <i>///</i></span><span>Depuis 1966 <i>///</i></span>
+    <span>Excavation <i>///</i></span><span>Transport <i>///</i></span><span>Déneigement <i>///</i></span><span>Sablière &amp; carrière <i>///</i></span><span>Concassage <i>///</i></span><span>Agricole <i>///</i></span><span>Depuis 1966 <i>///</i></span>
+  </div>
+</div>
+
+<!-- MANIFESTE -->
+<section class="manifeste">
+  <div class="wrap">
+    <p class="sur reveal">Le manifeste</p>
+    <p id="manifeste-texte">Creuser droit. Livrer propre. Tenir parole. Trois générations d'une même famille, un même standard sur chaque chantier, depuis 1966.</p>
+  </div>
+</section>
+
+<!-- CHIFFRES -->
+<section class="chiffres" id="chiffres">
+  <div class="wrap chiffres-grid">
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="1966">0</span></div><div class="lbl">année de fondation — 60 ans d'histoire, implantée à Saint-Césaire depuis 1975</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="125">0</span><em> unités</em></div><div class="lbl">dans le parc d'équipement de l'entreprise</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="48">0</span></div><div class="lbl">contrats publics publiés au SEAO entre 2009 et septembre 2026</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="4200">0</span></div><div class="lbl">abonnés suivent la page Facebook de l'entreprise</div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Services</h2>
+      <p class="note">Six métiers, un seul parc d'équipement. Survolez la liste — la photo suit votre curseur.</p>
+    </div>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=1200&q=80">
+      <span class="num">/ 01</span>
+      <span class="titre">Excavation de tous genres</span>
+      <span class="desc">Excavation résidentielle, commerciale et agricole : fondations, tranchées, nivellement et préparation de terrain, exécutés par des équipes d'expérience.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80">
+      <span class="num">/ 02</span>
+      <span class="titre">Transport</span>
+      <span class="desc">Transport de matériaux et d'équipement : un parc de 125 unités pour déplacer ce qu'il faut, où il faut, quand il faut.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1477601263568-180e2c6d046e?w=1200&q=80">
+      <span class="num">/ 03</span>
+      <span class="titre">Déneigement</span>
+      <span class="desc">Déneigement commercial et routier, été comme hiver : l'entreprise détient une soumission admissible au déneigement de l'autoroute 10 (avis SEAO 2026).</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1200&q=80">
+      <span class="num">/ 04</span>
+      <span class="titre">Sablière &amp; carrière</span>
+      <span class="desc">Sable, gravier et pierre concassée : des matériaux de qualité, produits et livrés pour vos chantiers résidentiels, agricoles et commerciaux.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1560493676-04071c5f467b?w=1200&q=80">
+      <span class="num">/ 05</span>
+      <span class="titre">Travaux agricoles</span>
+      <span class="desc">Aplanissement, défrichement, creusage de lacs et bâtiments agricoles : des travaux de terrassement pensés pour les terres et les producteurs d'ici.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=80">
+      <span class="num">/ 06</span>
+      <span class="titre">Concassage</span>
+      <span class="desc">Concassage de pierre et de matériaux : une capacité de production qui alimente les chantiers de la région, du plus petit au plus grand.</span>
+    </a>
+  </div>
+</section>
+
+<!-- BANDE GÉANTE -->
+<div class="bande" aria-hidden="true"><span class="mot-geant" id="mot-geant">Terrassement <b>·</b> Saint-Césaire <b>·</b> Terrassement <b>·</b> Saint-Césaire <b>·</b>&nbsp;</span></div>
+
+<!-- TROIS GÉNÉRATIONS -->
+<section class="generations" id="generations">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Trois générations</h2>
+      <p class="note">Une entreprise familiale, une envergure qui grandit strate après strate.</p>
+    </div>
+    <div class="gen-grid">
+      <article class="gen-card reveal">
+        <span class="strate">01</span>
+        <p class="etape">1<sup>re</sup> génération — 1966</p>
+        <h3>La fondation</h3>
+        <p>L'entreprise familiale voit le jour en 1966. En 1975, elle est acquise et s'implante à Saint-Césaire. On y creuse, on y transporte, on y sert les gens d'ici — et on ne s'arrête plus.</p>
+      </article>
+      <article class="gen-card reveal">
+        <span class="strate">02</span>
+        <p class="etape">2<sup>e</sup> génération</p>
+        <h3>La croissance</h3>
+        <p>Le parc d'équipement grandit jusqu'à 125 unités. Sablière, carrière, concassage et travaux agricoles s'ajoutent à l'excavation et au transport. En 2004, l'entreprise prend le nom d'Excavations St-Césaire.</p>
+      </article>
+      <article class="gen-card reveal">
+        <span class="strate">03</span>
+        <p class="etape">3<sup>e</sup> génération — aujourd'hui</p>
+        <h3>L'envergure</h3>
+        <p>48 contrats publics publiés au SEAO, une soumission admissible au déneigement de l'autoroute 10, et une page Facebook suivie par 4 200 abonnés.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTRATS PUBLICS -->
+<section class="seao">
+  <div class="wrap">
+    <div class="seao-carte reveal">
+      <div>
+        <h3>Une référence pour les <span>contrats publics</span></h3>
+        <p>48 contrats publics publiés au SEAO entre 2009 et septembre 2026. Une présence constante dans les appels d'offres de la région — dont une soumission admissible au déneigement de l'autoroute 10 (avis SEAO 2026). Une envergure qui parle d'elle-même, pour les municipalités comme pour les particuliers.</p>
+      </div>
+      <div class="grand"><span class="compteur" data-cible="48">0</span><small>contrats publics SEAO</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUR LE TERRAIN -->
+<section class="galerie" id="terrain">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Sur le terrain</h2>
+      <p class="note">Excavation, transport, agricole : le travail, en images. Photos d'illustration.</p>
+    </div>
+    <div class="gal-grid">
+      <figure class="gal-card reveal" data-curseur="Voir">
+        <span class="idx">/ 01</span>
+        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1400&q=80" alt="Chantier de construction en cours (Photo d'illustration)" loading="lazy">
+        <figcaption><span class="t">Chantiers</span><span class="d">Excavation et préparation de terrain</span></figcaption>
+      </figure>
+      <div class="gal-col">
+        <figure class="gal-card reveal" data-curseur="Voir">
+          <span class="idx">/ 02</span>
+          <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?w=1200&q=80" alt="Tracteur dans un champ agricole (Photo d'illustration)" loading="lazy">
+          <figcaption><span class="t">Agricole</span><span class="d">Aplanissement et défrichement</span></figcaption>
+        </figure>
+        <figure class="gal-card reveal" data-curseur="Voir">
+          <span class="idx">/ 03</span>
+          <img src="https://images.unsplash.com/photo-1418985991508-e47386d96a71?w=1200&q=80" alt="Paysage enneigé en hiver (Photo d'illustration)" loading="lazy">
+          <figcaption><span class="t">Hiver</span><span class="d">Déneigement, saison après saison</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="photo-note reveal">Toutes les photos de cette page sont des photos d'illustration.</p>
+  </div>
+</section>
+
+<!-- FACEBOOK -->
+<section class="facebook">
+  <div class="wrap">
+    <div class="fb-carte reveal">
+      <div>
+        <h3>Une page qui vit, tous les jours</h3>
+        <p>La page Facebook de l'entreprise est très active : chantiers, équipement, équipes et réalisations y sont partagés régulièrement. C'est là que la région suit le travail, en direct.</p>
+      </div>
+      <div class="suiveurs"><span class="compteur" data-cible="4200">0</span><small>abonnés Facebook</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <p class="sur reveal">Un projet d'excavation, de transport ou de déneigement ?</p>
+    <h2 class="display reveal">Parlez à <span class="o">l'équipe</span></h2>
+    <a class="tel-gros reveal" href="tel:+14504693157">450 469-3157</a>
+    <p class="adresse reveal">255, route 112, Saint-Césaire, Québec</p>
+    <form class="form-carte reveal" id="form-stcesaire">
+      <h3>Demande de soumission</h3>
+      <p>Trois champs, une minute : décrivez votre projet — voici comment la demande serait présentée à l'équipe.</p>
+      <div class="champs">
+        <div><label for="d-nom">Nom *</label><input id="d-nom" required autocomplete="name"></div>
+        <div><label for="d-tel">Téléphone *</label><input id="d-tel" required type="tel" autocomplete="tel"></div>
+        <div class="plein"><label for="d-service">Votre besoin *</label>
+          <select id="d-service" required>
+            <option value="">Choisir…</option>
+            <option>Excavation de tous genres</option>
+            <option>Transport</option>
+            <option>Déneigement</option>
+            <option>Sablière / carrière / concassage</option>
+            <option>Travaux agricoles</option>
+            <option>Contrat public / autre projet</option>
+          </select></div>
+        <div class="plein"><label for="d-msg">Votre projet (facultatif)</label><textarea id="d-msg" rows="3" placeholder="Ex. : excavation pour une fondation, déneigement commercial…"></textarea></div>
+      </div>
+      <p class="demo-note">Démonstration — ce formulaire est une maquette : aucune demande réelle n'est transmise à l'entreprise.</p>
+      <p style="margin-top:16px"><button class="btn magnet" type="submit">Envoyer la demande</button></p>
+      <div class="ok-msg">Simulation terminée. Aucune demande n'a été transmise à l'entreprise.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><strong style="color:var(--creme)">Excavations St-Césaire inc.</strong></p>
+      <p style="margin-top:6px">255, route 112, Saint-Césaire, Québec</p>
+    </div>
+    <div>
+      <p>Saint-Césaire et la Montérégie</p>
+      <p style="margin-top:6px"><a href="tel:+14504693157">450 469-3157</a></p>
+    </div>
+    <div>
+      <p>Proposition conceptuelle — démo non officielle.</p>
+      <p style="margin-top:6px">© 2026 Excavations St-Césaire inc.</p>
+    </div>
+  </div>
+  <div class="geant" aria-hidden="true">ST-CÉSAIRE</div>
+</footer>
+
+<script>
+/* Formulaire de contact — simulation autonome (aucune dépendance, aucune transmission). */
+(function(){
+  var form=document.getElementById('form-stcesaire');
+  if(!form){ return; }
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var msg=form.querySelector('.ok-msg');
+    if(msg){ msg.style.display='block'; }
+    var btn=form.querySelector('button[type="submit"]');
+    if(btn){ btn.disabled=true; btn.textContent='Demande simulée'; }
+  });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+window.__stcWatchdog=setTimeout(function(){
+  if(!window.gsap){
+    document.documentElement.classList.add('no-anim');
+    var l=document.getElementById('loader'); if(l) l.style.display='none';
+    document.querySelectorAll('.compteur').forEach(function(el){
+      el.textContent=parseInt(el.dataset.cible,10).toLocaleString('fr-CA');
+    });
+  }
+},2600);
+</script>
+<script>
+(function(){
+  if(!window.gsap){ return; }
+  clearTimeout(window.__stcWatchdog);
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- Défilement fluide (Lenis) ---------- */
+  var lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({ duration:1.25, smoothWheel:true });
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var cible=document.querySelector(a.getAttribute('href'));
+        if(cible){ e.preventDefault(); lenis.scrollTo(cible,{offset:-10}); }
+      });
+    });
+  }
+
+  /* ---------- Titre héros en lettres ---------- */
+  (function(){
+    var h1=document.getElementById('hero-titre');
+    var noeuds=Array.prototype.slice.call(h1.childNodes), html='';
+    noeuds.forEach(function(n){
+      if(n.nodeType===3){ n.textContent.split('').forEach(function(c){ html+='<span class="lt">'+c+'</span>'; }); }
+      else if(n.nodeType===1){ n.textContent.split('').forEach(function(c){ html+='<span class="lt '+n.className+'">'+c+'</span>'; }); }
+    });
+    h1.innerHTML=html;
+    gsap.set('#hero-titre .lt',{yPercent:110});
+  })();
+
+  /* ---------- Préchargeur + intro ---------- */
+  var pct={v:0};
+  gsap.timeline()
+    .to('#loader .mot span',{y:0,duration:.7,stagger:.05,ease:'power4.out'},0)
+    .to(pct,{v:100,duration:1.25,ease:'power2.inOut',onUpdate:function(){
+        document.getElementById('loader-pct').textContent=Math.round(pct.v);
+        document.getElementById('loader-barre').style.width=pct.v+'%';
+      }},0)
+    .to('#loader .mot span',{y:'-110%',duration:.5,stagger:.04,ease:'power3.in'},'+=0.1')
+    .to('#loader',{yPercent:-100,duration:.85,ease:'power4.inOut'},'-=0.25')
+    .set('#loader',{display:'none'})
+    .to('#hero-titre .lt',{yPercent:0,duration:1,stagger:.055,ease:'power4.out'},'-=0.55')
+    .from('.hero-meta .tag',{y:24,opacity:0,duration:.6,stagger:.08,ease:'power3.out'},'-=0.6')
+    .from('.hero-sub > *',{y:30,opacity:0,duration:.7,stagger:.12,ease:'power3.out'},'-=0.45')
+    .from('.badge-rond',{scale:0,opacity:0,duration:.7,ease:'back.out(1.6)'},'-=0.5')
+    .from('.topbar',{y:-30,opacity:0,duration:.6,ease:'power3.out'},'-=0.5');
+
+  /* ---------- Héros : parallaxe + zoom ---------- */
+  gsap.fromTo('.hero .fond',{scale:1.13},{scale:1,yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#hero-titre',{yPercent:-30,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* ---------- Marquise + vélocité ---------- */
+  var piste=document.getElementById('marquee-piste');
+  var defile=gsap.to(piste,{xPercent:-50,ease:'none',duration:18,repeat:-1});
+  ScrollTrigger.create({ onUpdate:function(self){
+    var v=gsap.utils.clamp(-6,6,self.getVelocity()/-250);
+    gsap.to(defile,{timeScale:Math.abs(v)*1.6+1,duration:.3,overwrite:true});
+    gsap.to(piste,{skewX:v*1.4,duration:.3,overwrite:'auto'});
+  }});
+
+  /* ---------- Manifeste mot à mot ---------- */
+  (function(){
+    var p=document.getElementById('manifeste-texte');
+    p.innerHTML=p.textContent.trim().split(/\s+/).map(function(m){ return '<span class="mot">'+m+'</span>'; }).join(' ');
+    gsap.to('#manifeste-texte .mot',{opacity:1,stagger:.06,ease:'none',
+      scrollTrigger:{trigger:'.manifeste',start:'top 75%',end:'bottom 55%',scrub:true}});
+  })();
+
+  /* ---------- Révélations ---------- */
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+
+  /* ---------- Compteurs (format fr-CA : 4 200) ---------- */
+  document.querySelectorAll('.compteur').forEach(function(el){
+    var cible=parseInt(el.dataset.cible,10), obj={v:0};
+    ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){
+      gsap.to(obj,{v:cible,duration:1.8,ease:'power2.out',onUpdate:function(){
+        el.textContent=Math.round(obj.v).toLocaleString('fr-CA');
+      }});
+    }});
+  });
+
+  /* ---------- Bande géante contour ---------- */
+  gsap.fromTo('#mot-geant',{xPercent:2},{xPercent:-32,ease:'none',
+    scrollTrigger:{trigger:'.bande',start:'top bottom',end:'bottom top',scrub:true}});
+
+  /* ---------- Chiffres : la section vire à l'ocre ---------- */
+  gsap.timeline({scrollTrigger:{trigger:'#chiffres',start:'top 65%',end:'bottom 95%',scrub:true}})
+    .to('#chiffres',{backgroundColor:'#f0a500'},0)
+    .to('#chiffres .gros',{color:'#14110b'},0)
+    .to('#chiffres .gros em',{color:'#f6f0e2'},0)
+    .to('#chiffres .lbl',{color:'rgba(20,17,11,0.75)'},0);
+
+  /* ---------- Générations : les cartes remontent comme des strates ---------- */
+  gsap.utils.toArray('.gen-card').forEach(function(card,i){
+    gsap.fromTo(card,{y:90,opacity:0},{y:0,opacity:1,duration:1,delay:i*0.12,ease:'power3.out',
+      scrollTrigger:{trigger:card,start:'top 88%',once:true}});
+    gsap.fromTo(card,{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.1,ease:'power3.out',
+      scrollTrigger:{trigger:card,start:'top 88%',once:true}});
+  });
+
+  /* ---------- Galerie : parallaxe verticale sur chaque image ---------- */
+  gsap.utils.toArray('.gal-card img').forEach(function(img){
+    gsap.fromTo(img,{yPercent:-6},{yPercent:6,ease:'none',
+      scrollTrigger:{trigger:img.closest('.gal-card'),start:'top bottom',end:'bottom top',scrub:true}});
+  });
+
+  /* ---------- Cartes SEAO et Facebook : léger zoom à l'entrée ---------- */
+  gsap.fromTo('.seao-carte',{scale:.96,opacity:0},{scale:1,opacity:1,duration:1,ease:'power3.out',
+    scrollTrigger:{trigger:'.seao-carte',start:'top 85%',once:true}});
+  gsap.fromTo('.fb-carte',{y:60,opacity:0},{y:0,opacity:1,duration:1,ease:'power3.out',
+    scrollTrigger:{trigger:'.fb-carte',start:'top 85%',once:true}});
+
+  /* ---------- Pied géant ---------- */
+  gsap.fromTo('footer .geant',{yPercent:46},{yPercent:18,ease:'none',
+    scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+  /* ---------- Services : la photo suit le curseur ---------- */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var fl=document.getElementById('svc-float'), fimg=document.getElementById('svc-float-img');
+    gsap.set(fl,{xPercent:-50,yPercent:-58,scale:.85});
+    var fx=gsap.quickTo(fl,'x',{duration:.55,ease:'power3'}), fy=gsap.quickTo(fl,'y',{duration:.55,ease:'power3'});
+    window.addEventListener('mousemove',function(e){ fx(e.clientX); fy(e.clientY); });
+    document.querySelectorAll('.svc-row').forEach(function(row){
+      row.addEventListener('mouseenter',function(){
+        var src=row.getAttribute('data-img');
+        if(src && fimg.getAttribute('src')!==src) fimg.setAttribute('src',src);
+        gsap.to(fl,{autoAlpha:1,scale:1,rotate:gsap.utils.random(-5,4),duration:.45,ease:'power3.out'});
+      });
+    });
+    document.getElementById('services').addEventListener('mouseleave',function(){
+      gsap.to(fl,{autoAlpha:0,scale:.85,duration:.35,ease:'power3.out'});
+    });
+  }
+
+  /* ---------- Curseur personnalisé ---------- */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var dot=document.querySelector('.cursor-dot'), ring=document.querySelector('.cursor-ring'), vue=ring.querySelector('.vue');
+    var dx=gsap.quickTo(dot,'x',{duration:.08,ease:'power2'}), dy=gsap.quickTo(dot,'y',{duration:.08,ease:'power2'});
+    var rx=gsap.quickTo(ring,'x',{duration:.38,ease:'power3'}), ry=gsap.quickTo(ring,'y',{duration:.38,ease:'power3'});
+    window.addEventListener('mousemove',function(e){ dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); });
+    document.querySelectorAll('a, button, [data-curseur]').forEach(function(el){
+      el.addEventListener('mouseenter',function(){ vue.textContent=el.getAttribute('data-curseur')||''; ring.classList.add('gros'); });
+      el.addEventListener('mouseleave',function(){ ring.classList.remove('gros'); });
+    });
+  } else {
+    document.querySelector('.cursor-dot').style.display='none';
+    document.querySelector('.cursor-ring').style.display='none';
+  }
+
+  /* ---------- Boutons magnétiques ---------- */
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.magnet').forEach(function(el){
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect();
+        gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.32,y:(e.clientY-r.top-r.height/2)*.32,duration:.4,ease:'power3.out'});
+      });
+      el.addEventListener('mouseleave',function(){ gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,0.4)'}); });
+    });
+  }
+
+  window.addEventListener('load',function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+<script>
+/* ================= HÉROS WebGL — poussière de chantier : anneaux concentriques + teinte ocre ================= */
+(function(){
+  var canvas=document.getElementById('gl');
+  var gl=null;
+  try{ gl=canvas.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'}); }catch(e){}
+  if(!gl){ return; }
+  var vs='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}';
+  var fs=[
+    'precision highp float;',
+    'varying vec2 vUv;',
+    'uniform sampler2D uTex;',
+    'uniform vec2 uRes;uniform vec2 uImg;uniform vec2 uMouse;',
+    'uniform float uTime;uniform float uVel;uniform float uHover;',
+    'vec2 couv(vec2 uv){',
+    ' float rs=uRes.x/uRes.y; float ri=uImg.x/uImg.y; vec2 s;',
+    ' if(rs>ri){ s=vec2(1.0,ri/rs); } else { s=vec2(rs/ri,1.0); }',
+    ' return (uv-0.5)*s+0.5;',
+    '}',
+    'void main(){',
+    ' vec2 uv=couv(vUv);',
+    ' vec2 m=couv(uMouse);',
+    ' vec2 asp=vec2(uRes.x/uRes.y,1.0);',
+    ' float d=distance(uv*asp,m*asp);',
+    ' float anneau=sin(d*38.0-uTime*3.4)*0.006*exp(-d*2.6)*uHover;',
+    ' float derive=sin(uv.y*9.0+uTime*0.6)*0.0016;',
+    ' vec2 dir=(uv-m)/(d+0.001);',
+    ' uv+=dir*anneau+vec2(derive,0.0);',
+    ' float ab=uVel*0.010+anneau*1.4;',
+    ' vec3 c;',
+    ' c.r=texture2D(uTex,uv+vec2(ab,0.0)).r;',
+    ' c.g=texture2D(uTex,uv).g;',
+    ' c.b=texture2D(uTex,uv-vec2(ab,0.0)).b;',
+    ' float ocre=0.5+0.5*sin(uTime*0.25);',
+    ' c=mix(c,c*vec3(1.06,0.99,0.86),0.35*ocre);',
+    ' float vig=smoothstep(1.35,0.35,distance(vUv,vec2(0.5,0.45)));',
+    ' c*=mix(0.82,1.0,vig);',
+    ' gl_FragColor=vec4(c,1.0);',
+    '}'
+  ].join('\n');
+  function shader(type,src){ var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; }
+  var prog=gl.createProgram();
+  gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));
+  gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){ return; }
+  gl.useProgram(prog);
+  var buf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1, 1,-1, -1,1, 1,1]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(prog,'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var U={};
+  ['uTex','uRes','uImg','uMouse','uTime','uVel','uHover'].forEach(function(n){ U[n]=gl.getUniformLocation(prog,n); });
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  var tex=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([20,17,11,255]));
+  gl.uniform2f(U.uImg,933,1400);
+  var pret=false;
+  var img=new Image();
+  img.crossOrigin='anonymous';
+  img.onload=function(){
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    gl.uniform2f(U.uImg,img.width,img.height);
+    pret=true;
+    canvas.classList.add('pret');
+  };
+  img.src=document.getElementById('hero-img').src;
+  var souris={x:0.5,y:0.5,tx:0.5,ty:0.5,vel:0,survol:0};
+  var tactile=window.matchMedia('(hover:none),(pointer:coarse)').matches;
+  if(!tactile){
+    window.addEventListener('mousemove',function(e){
+      var r=canvas.getBoundingClientRect();
+      souris.tx=e.clientX/r.width;
+      souris.ty=1-(e.clientY-r.top)/r.height;
+      souris.survol=1;
+    });
+    window.addEventListener('mouseleave',function(){ souris.survol=0; });
+  }
+  function taille(){
+    var r=canvas.getBoundingClientRect();
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.max(1,Math.round(r.width*dpr));
+    canvas.height=Math.max(1,Math.round(r.height*dpr));
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.uniform2f(U.uRes,canvas.width,canvas.height);
+  }
+  taille();
+  window.addEventListener('resize',taille);
+  var debut=performance.now();
+  var precX=0.5, precY=0.5;
+  (function boucle(){
+    requestAnimationFrame(boucle);
+    var t=(performance.now()-debut)/1000;
+    souris.x+=(souris.tx-souris.x)*0.08;
+    souris.y+=(souris.ty-souris.y)*0.08;
+    var v=Math.abs(souris.x-precX)+Math.abs(souris.y-precY);
+    souris.vel+=(Math.min(v*6,1)-souris.vel)*0.08;
+    precX=souris.x; precY=souris.y;
+    if(!pret){ return; }
+    gl.uniform2f(U.uMouse,souris.x,souris.y);
+    gl.uniform1f(U.uTime,t);
+    gl.uniform1f(U.uVel,souris.vel);
+    gl.uniform1f(U.uHover,souris.survol);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  })();
+})();
+</script>
+</body>
+</html>
