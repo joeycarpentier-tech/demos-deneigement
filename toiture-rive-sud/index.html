@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Toiture Rive-Sud — Couvreurs à Sainte-Catherine | Bardeaux, soffites, gouttières — depuis 2004</title>
+<meta name="description" content="Toiture Rive-Sud inc., Sainte-Catherine : installation et réfection de toiture en bardeaux d'asphalte, soffites, fascias, gouttières, calfeutrage et revêtement d'aluminium. 4,8/5 sur 252 avis. Certifiés IKO. 450 635-8148.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#ece7db; --papier2:#f6f2e9; --carte:#fffdf7;
+  --ardoise:#1d2b39; --ardoise2:#27394c; --encre:#16222e;
+  --cuivre:#a86f24; --cuivre-clair:#cf9450; --cuivre-fond:#f3e2c8;
+  --gris:#5a6a79; --gris-doux:#7c8a97; --ligne:rgba(22,34,46,.16); --ligne-claire:rgba(246,242,233,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--papier);color:var(--encre);font-family:"Inter",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--cuivre);color:#fff}
+img{display:block;max-width:100%}
+a{color:inherit}
+.display{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;line-height:.92;font-weight:600}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.demo-band{background:var(--encre);color:#e8c48a;text-align:center;font-size:.78rem;font-weight:600;padding:8px 14px;position:relative;z-index:80}
+.demo-band b{color:#fff}
+/* ---------- Préchargeur ---------- */
+#loader{position:fixed;inset:0;z-index:300;background:var(--papier);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .6s ease,visibility .6s}
+#loader.fini{opacity:0;visibility:hidden;pointer-events:none}
+#loader .mot{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(2.6rem,9vw,6rem);letter-spacing:.04em;line-height:.95;text-align:center;color:var(--encre);overflow:hidden}
+#loader .mot span{display:inline-block;transform:translateY(110%)}
+#loader .mot .c{color:var(--cuivre)}
+#loader .sous{font-size:.78rem;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gris)}
+#loader .barre{width:min(420px,70vw);height:3px;background:rgba(22,34,46,.14);overflow:hidden;border-radius:99px}
+#loader .barre i{display:block;height:100%;width:0%;background:var(--cuivre)}
+#loader .pct{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:1.25rem;color:var(--cuivre);letter-spacing:.18em}
+/* ---------- Barre haute ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(236,231,219,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--ligne)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;padding:13px 28px;max-width:1360px;margin:0 auto}
+.topbar .mot{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:.1em;text-transform:uppercase}
+.topbar .mot b{color:var(--cuivre);font-weight:700}
+.topbar nav{display:flex;gap:26px}
+.topbar nav a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ardoise);opacity:.85}
+.topbar nav a:hover{color:var(--cuivre);opacity:1}
+.topbar .tel{font-weight:800;font-size:.95rem;text-decoration:none;background:var(--encre);color:var(--papier2);padding:9px 18px;border-radius:999px}
+.topbar .tel:hover{background:var(--cuivre)}
+/* ---------- Héros partagé ---------- */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.04fr .96fr;align-items:stretch;padding-top:64px}
+.hero-texte{padding:64px 28px 56px 28px;display:flex;flex-direction:column;justify-content:center;max-width:760px;margin-left:auto;width:100%}
+.hero-texte .oeil{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--cuivre);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.hero-texte .oeil::before{content:"";width:34px;height:2px;background:var(--cuivre)}
+.hero h1{font-size:clamp(4rem,9.2vw,8.6rem);color:var(--encre)}
+.hero h1 .lt{display:inline-block;will-change:transform}
+.hero h1 .c{color:var(--cuivre)}
+.hero h1 .ligne2{display:block}
+.hero-sub{font-size:1.08rem;color:#3d4c5b;max-width:520px;margin-top:20px}
+.hero-sub strong{color:var(--encre)}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--cuivre);color:#fff;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:999px;font-size:.98rem;border:none;cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s}
+.btn:hover{background:var(--encre)}
+.btn-ligne{background:transparent;color:var(--encre);border:1.5px solid rgba(22,34,46,.45)}
+.btn-ligne:hover{border-color:var(--encre);background:rgba(22,34,46,.05)}
+.hero-preuves{display:flex;gap:0;flex-wrap:wrap;margin-top:38px;border-top:1px solid var(--ligne);padding-top:22px}
+.hero-preuves .pr{padding:0 26px;border-left:1px solid var(--ligne)}
+.hero-preuves .pr:first-child{padding-left:0;border-left:none}
+.hero-preuves .gros{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:2.1rem;line-height:1;color:var(--encre)}
+.hero-preuves .gros em{font-style:normal;color:var(--cuivre)}
+.hero-preuves .lbl{font-size:.8rem;color:var(--gris);margin-top:4px;max-width:150px;line-height:1.35}
+.hero-visuel{position:relative;overflow:hidden;min-height:520px}
+.hero-visuel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-visuel .voile{position:absolute;inset:0;background:linear-gradient(200deg,rgba(22,34,46,0) 55%,rgba(22,34,46,.42) 100%);pointer-events:none}
+#pluie{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.hero-visuel .etiquette{position:absolute;left:22px;bottom:22px;z-index:3;background:rgba(22,34,46,.88);color:var(--papier2);border-radius:12px;padding:13px 18px;font-size:.86rem;line-height:1.45;max-width:300px}
+.hero-visuel .etiquette strong{color:var(--cuivre-clair)}
+.badge-rond{position:absolute;right:26px;top:26px;width:118px;height:118px;z-index:3;animation:tourne 16s linear infinite;pointer-events:none}
+.badge-rond svg{width:100%;height:100%}
+.badge-rond text{font-size:10px;font-weight:700;letter-spacing:2.4px;fill:var(--encre);text-transform:uppercase}
+.badge-rond .centre{fill:var(--cuivre)}
+@keyframes tourne{to{transform:rotate(360deg)}}
+/* ---------- Frise de bardeaux ---------- */
+.frise{height:58px;background-color:var(--ardoise);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='58'%3E%3Cg fill='none' stroke='%23cf9450' stroke-opacity='.55' stroke-width='1.4'%3E%3Cpath d='M0 14 Q9 2 18 14 T36 14 T54 14 T72 14'/%3E%3Cpath d='M0 32 Q9 20 18 32 T36 32 T54 32 T72 32'/%3E%3Cpath d='M0 50 Q9 38 18 50 T36 50 T54 50 T72 50'/%3E%3C/g%3E%3C/svg%3E");background-size:72px 58px}
+/* ---------- Bandeau défilant ---------- */
+.marquee{background:var(--cuivre);color:#fff;overflow:hidden;padding:13px 0;position:relative;z-index:4}
+.marquee .piste{display:flex;width:max-content;will-change:transform}
+.marquee span{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;font-size:1.4rem;letter-spacing:.05em;padding:0 18px;white-space:nowrap}
+.marquee span i{font-style:normal;opacity:.5;padding-left:36px}
+/* ---------- Manifeste ---------- */
+.manifeste{padding:110px 0 90px}
+.manifeste .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--cuivre);margin-bottom:22px}
+.manifeste p{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(1.9rem,4.4vw,3.7rem);line-height:1.12;max-width:1150px;color:var(--encre)}
+.manifeste p .mot{opacity:.14}
+.manifeste p .hl{color:var(--cuivre)}
+/* ---------- Chiffres ---------- */
+.chiffres{background:var(--ardoise);color:var(--papier2);padding:84px 0}
+.chiffres-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.chiffre{border-left:1px solid var(--ligne-claire);padding-left:22px}
+.chiffre:first-child{border-left:none;padding-left:0}
+.chiffre .gros{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(3.2rem,6.5vw,5.6rem);line-height:1}
+.chiffre .gros em{font-style:normal;color:var(--cuivre-clair)}
+.chiffre .lbl{color:#aeb9c4;font-size:.92rem;margin-top:8px;max-width:230px}
+.chiffre .lbl small{display:block;color:#7c8a97;font-size:.8rem;margin-top:3px}
+/* ---------- Sections ---------- */
+section.bloc{padding:110px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:2px solid var(--encre);padding-top:20px;margin-bottom:10px}
+.sec-head h2{font-size:clamp(2.5rem,6vw,4.6rem)}
+.sec-head h2 .c{color:var(--cuivre)}
+.sec-head .note{color:var(--gris);font-size:.9rem;max-width:320px;text-align:right}
+/* ---------- Services ---------- */
+.svc-row{position:relative;display:grid;grid-template-columns:80px 1fr auto;gap:22px;align-items:center;padding:28px 14px;border-bottom:1px solid var(--ligne);text-decoration:none;overflow:hidden;isolation:isolate;border-radius:6px}
+.svc-row::before{content:"";position:absolute;inset:0;background:var(--ardoise);transform:scaleY(0);transform-origin:bottom;transition:transform .35s ease;z-index:-1}
+.svc-row:hover::before{transform:scaleY(1)}
+.svc-row .num{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.2rem;color:var(--cuivre)}
+.svc-row .titre{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(1.7rem,3.8vw,3rem);line-height:1;transition:transform .35s ease,color .35s;will-change:transform}
+.svc-row:hover .titre{transform:translateX(12px);color:var(--papier2)}
+.svc-row .desc{grid-column:2;max-width:600px;color:var(--gris);font-size:.95rem;margin-top:-6px;transition:color .35s}
+.svc-row:hover .desc{color:#b9c4cd}
+.svc-row .fleche{font-size:1.6rem;color:var(--cuivre);transition:transform .35s}
+.svc-row:hover .fleche{transform:translateX(6px)}
+#svc-float{position:fixed;top:0;left:0;width:300px;height:210px;border-radius:12px;overflow:hidden;pointer-events:none;z-index:90;opacity:0;transform:translate(-50%,-58%) rotate(-3deg);box-shadow:0 30px 60px rgba(22,34,46,.35);border:3px solid var(--cuivre)}
+#svc-float img{width:100%;height:100%;object-fit:cover}
+/* ---------- Pourquoi eux ---------- */
+.pourquoi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.carte{background:var(--carte);border:1px solid var(--ligne);border-radius:16px;padding:30px 28px;transition:transform .3s ease,box-shadow .3s ease}
+.carte:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(22,34,46,.14)}
+.carte .icone{width:52px;height:52px;border-radius:12px;background:var(--cuivre-fond);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.carte .icone svg{width:26px;height:26px;stroke:var(--cuivre);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.carte h3{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;font-size:1.55rem;line-height:1.05;margin-bottom:10px}
+.carte p{color:var(--gris);font-size:.95rem}
+.carte p strong{color:var(--encre)}
+.carte .source{font-size:.8rem;color:var(--gris-doux);margin-top:12px;display:block}
+/* ---------- Processus ---------- */
+.processus{background:var(--papier2);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
+.etapes{position:relative;margin-top:44px;padding-left:34px}
+.etapes::before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--cuivre),rgba(168,111,36,.15))}
+.etape{position:relative;padding:0 0 42px 26px}
+.etape:last-child{padding-bottom:0}
+.etape .pastille{position:absolute;left:-34px;top:2px;width:28px;height:28px;border-radius:50%;background:var(--cuivre);color:#fff;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.05rem;display:flex;align-items:center;justify-content:center}
+.etape h3{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;font-size:1.7rem;line-height:1.05}
+.etape p{color:var(--gris);font-size:.96rem;max-width:620px;margin-top:6px}
+/* ---------- Galerie ---------- */
+.galerie-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:22px;margin-top:34px}
+.gal{position:relative;border-radius:16px;overflow:hidden;min-height:340px}
+.gal img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .6s ease}
+.gal:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:52px 20px 16px;background:linear-gradient(transparent,rgba(22,34,46,.88));color:var(--papier2);z-index:2}
+.gal figcaption .t{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;font-size:1.4rem;line-height:1.05}
+.gal figcaption .d{color:#c3ccd4;font-size:.85rem;margin-top:4px}
+.gal .tag-illu{position:absolute;top:14px;left:14px;z-index:2;background:rgba(22,34,46,.82);color:#e8c48a;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+/* ---------- Financement ---------- */
+.financement{background:var(--ardoise);color:var(--papier2);padding:74px 0}
+.financement .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.financement h2{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1}
+.financement h2 .c{color:var(--cuivre-clair)}
+.financement p{color:#aeb9c4;max-width:520px;margin-top:10px;font-size:.98rem}
+.financement .gros-offre{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(2.6rem,6vw,4.4rem);line-height:.95;text-align:right;color:var(--cuivre-clair)}
+.financement .gros-offre small{display:block;font-family:"Inter",sans-serif;font-weight:500;font-size:.85rem;color:#aeb9c4;margin-top:8px;letter-spacing:0;text-transform:none}
+/* ---------- Contact / formulaire ---------- */
+.cta{padding:110px 0}
+.cta-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
+.cta .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--cuivre);margin-bottom:16px}
+.cta h2{font-size:clamp(3rem,7.5vw,6rem);line-height:.95}
+.cta h2 .c{color:var(--cuivre)}
+.cta .tel-gros{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(2rem,5vw,3.6rem);color:var(--encre);text-decoration:none;display:inline-block;margin:20px 0 6px;border-bottom:4px solid var(--cuivre);line-height:1.1}
+.cta .tel-gros:hover{color:var(--cuivre)}
+.cta .courriel{display:block;color:var(--gris);font-size:1.05rem;margin-bottom:26px;text-decoration:none}
+.cta .courriel:hover{color:var(--cuivre)}
+.cta .adresse{color:var(--gris);font-size:.98rem;max-width:340px}
+.form-carte{background:var(--carte);border:1px solid var(--ligne);border-radius:16px;padding:32px;box-shadow:0 24px 60px rgba(22,34,46,.1)}
+.form-carte h3{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;font-size:1.5rem;margin-bottom:6px}
+.form-carte p{color:var(--gris);font-size:.93rem;margin-bottom:18px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.champs .plein{grid-column:1/-1}
+label{font-size:.82rem;font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #c9c2b2;border-radius:9px;font:inherit;font-size:.95rem;background:#fff;color:var(--encre)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--cuivre);border-color:var(--cuivre)}
+textarea{resize:vertical;min-height:96px}
+.fmsg{display:none;border-radius:9px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:.93rem}
+.fmsg.ok{display:block;background:#e2f0dd;border:1.5px solid #4d8a4a;color:#2c5a2a}
+.fmsg.err{display:block;background:#fbe7e0;border:1.5px solid #c25a3a;color:#7c2f1a}
+.demo-note{border:1.5px dashed #a8842f;color:#8a6a1f;border-radius:9px;padding:10px 14px;margin-top:16px;font-size:.87rem;font-weight:600}
+footer{background:var(--encre);color:#9fb0bd;padding:52px 0 0;overflow:hidden}
+footer .cols{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;padding-bottom:34px}
+footer a{color:#9fb0bd;text-decoration:none}
+footer a:hover{color:var(--cuivre-clair)}
+footer .geant{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(4rem,15.5vw,15.5rem);line-height:.82;text-align:center;color:rgba(246,242,233,.1);white-space:nowrap;transform:translateY(18%);user-select:none}
+.reveal{opacity:0;transform:translateY(38px)}
+.no-anim .reveal{opacity:1;transform:none}
+.no-anim .manifeste p .mot{opacity:1}
+.no-anim #svc-float{display:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+@media (max-width:900px){
+  .topbar nav{display:none}
+  .hero{grid-template-columns:1fr;padding-top:58px}
+  .hero-texte{padding:48px 22px 44px;margin:0}
+  .hero-visuel{min-height:420px}
+  .badge-rond{display:none}
+  .chiffres-grid{grid-template-columns:1fr 1fr;gap:34px 20px}
+  .chiffre:nth-child(3){border-left:none;padding-left:0}
+  .pourquoi-grid{grid-template-columns:1fr}
+  .galerie-grid{grid-template-columns:1fr}
+  .gal{min-height:300px}
+  .cta-grid{grid-template-columns:1fr;gap:36px}
+  .champs{grid-template-columns:1fr}
+  .svc-row{grid-template-columns:52px 1fr}
+  .svc-row .fleche{display:none}
+  #svc-float{display:none}
+  .sec-head .note{display:none}
+  .financement .gros-offre{text-align:left}
+  .manifeste,.bloc,.cta{padding-top:72px;padding-bottom:64px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-band">Maquette personnalisée — <b>Toiture Rive-Sud inc., Sainte-Catherine</b>. Démo non officielle réalisée à titre de proposition.</div>
+
+<div id="loader" aria-hidden="true">
+  <div class="mot"><span>TOITURE</span> <span class="c">RIVE-SUD</span></div>
+  <div class="sous">Couvreurs · Sainte-Catherine · Depuis 2004</div>
+  <div class="barre"><i id="loader-barre"></i></div>
+  <div class="pct"><span id="loader-pct">0</span> %</div>
+</div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="mot">Toiture <b>Rive-Sud</b></div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#pourquoi">Pourquoi nous</a>
+      <a href="#etapes">Étapes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="tel" href="tel:+14506358148">450 635-8148</a>
+  </div>
+</div>
+
+<!-- HÉROS -->
+<header class="hero" id="accueil">
+  <div class="hero-texte">
+    <div class="oeil">Couvreurs · Sainte-Catherine · Rive-Sud</div>
+    <h1 class="display" id="hero-titre">Toiture <span class="c">Rive-Sud</span></h1>
+    <p class="hero-sub">Une toiture bien faite, ça se voit de la rue — et ça se mesure aux avis : <strong>4,8/5 sur 252 avis</strong>. Bardeaux d'asphalte, soffites, gouttières : on couvre les maisons d'ici depuis 2004.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#contact">Demander une soumission</a>
+      <a class="btn btn-ligne" href="tel:+14506358148">450 635-8148</a>
+    </div>
+    <div class="hero-preuves">
+      <div class="pr"><div class="gros">4,8<em>/5</em></div><div class="lbl">Note moyenne sur RenoChoix</div></div>
+      <div class="pr"><div class="gros">252</div><div class="lbl">Avis de clients vérifiés</div></div>
+      <div class="pr"><div class="gros">2004</div><div class="lbl">En affaires à Sainte-Catherine</div></div>
+      <div class="pr"><div class="gros">IKO</div><div class="lbl">Installateurs certifiés</div></div>
+    </div>
+  </div>
+  <div class="hero-visuel">
+    <img id="hero-img" src="https://images.unsplash.com/photo-1632759145351-1d592919f522?w=1600&amp;q=80" alt="Couvreur au travail sur une toiture en bardeaux — Toiture Rive-Sud, Sainte-Catherine">
+    <canvas id="pluie" aria-hidden="true"></canvas>
+    <div class="voile"></div>
+    <div class="badge-rond" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <defs><path id="cercle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+        <circle cx="60" cy="60" r="58" fill="rgba(246,242,233,.92)"/>
+        <circle class="centre" cx="60" cy="60" r="24"/>
+        <text><textPath href="#cercle">Certifiés IKO · Depuis 2004 · </textPath></text>
+        <text x="60" y="66" text-anchor="middle" style="fill:#f6f2e9;font-size:15px;letter-spacing:0">4,8/5</text>
+      </svg>
+    </div>
+    <div class="etiquette"><strong>La pluie, on la connaît.</strong><br>Nos toitures sont faites pour la supporter — année après année.</div>
+  </div>
+</header>
+
+<div class="frise" aria-hidden="true"></div>
+
+<!-- BANDEAU -->
+<div class="marquee" aria-hidden="true">
+  <div class="piste" id="marquee-piste">
+    <span>Bardeaux d'asphalte <i>·</i></span><span>Soffites et fascias <i>·</i></span><span>Gouttières <i>·</i></span><span>Calfeutrage <i>·</i></span><span>Revêtement d'aluminium <i>·</i></span><span>Certifiés IKO <i>·</i></span><span>Depuis 2004 <i>·</i></span>
+    <span>Bardeaux d'asphalte <i>·</i></span><span>Soffites et fascias <i>·</i></span><span>Gouttières <i>·</i></span><span>Calfeutrage <i>·</i></span><span>Revêtement d'aluminium <i>·</i></span><span>Certifiés IKO <i>·</i></span><span>Depuis 2004 <i>·</i></span>
+  </div>
+</div>
+
+<!-- MANIFESTE -->
+<section class="manifeste">
+  <div class="wrap">
+    <div class="sur reveal">Notre façon de travailler</div>
+    <p id="manifeste-texte">Une toiture, c'est ce qui protège tout le reste. Alors on la fait <span class="hl">comme il faut</span> : on monte, on inspecte, on explique — et on ne part pas tant que chaque détail n'est pas vérifié.</p>
+  </div>
+</section>
+
+<!-- CHIFFRES -->
+<section class="chiffres">
+  <div class="wrap chiffres-grid">
+    <div class="chiffre reveal"><div class="gros"><span class="compte" data-cible="4.8" data-decimales="1">0</span><em>/5</em></div><div class="lbl">Note moyenne des clients<small>Source : RenoChoix — mise à jour le 12 nov. 2026</small></div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compte" data-cible="252">0</span></div><div class="lbl">Avis de clients<small>Une réputation bâtie toit après toit</small></div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compte" data-cible="20">0</span><em>+ ans</em></div><div class="lbl">D'expérience en toiture<small>En affaires depuis 2004</small></div></div>
+    <div class="chiffre reveal"><div class="gros">IKO</div><div class="lbl">Installateurs certifiés<small>Pose conforme aux standards du fabricant</small></div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="bloc" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2 class="display">Nos <span class="c">services</span></h2><div class="note">Résidentiel — Sainte-Catherine et la Rive-Sud de Montréal.</div></div>
+    <div id="svc-liste">
+      <a class="svc-row reveal" href="#contact" data-img="https://images.unsplash.com/photo-1632759145351-1d592919f522?w=800&amp;q=80">
+        <span class="num">01</span><span class="titre">Installation de toiture</span><span class="fleche">→</span>
+        <span class="desc">Bardeaux d'asphalte posés dans les règles de l'art, du larmier au faîte, avec sous-couche et solins neufs.</span>
+      </a>
+      <a class="svc-row reveal" href="#contact" data-img="https://images.unsplash.com/photo-1605276373954-0c4a0dac5b12?w=800&amp;q=80">
+        <span class="num">02</span><span class="titre">Réfection de toiture</span><span class="fleche">→</span>
+        <span class="desc">On retire l'ancien revêtement, on inspecte le pontage, on corrige ce qui doit l'être et on repose du neuf.</span>
+      </a>
+      <a class="svc-row reveal" href="#contact" data-img="https://images.unsplash.com/photo-1605146769289-440113cc3d00?w=800&amp;q=80">
+        <span class="num">03</span><span class="titre">Soffites et fascias</span><span class="fleche">→</span>
+        <span class="desc">Ventilation et finition qui protègent la structure, habillent les rives et prolongent la vie de la toiture.</span>
+      </a>
+      <a class="svc-row reveal" href="#contact" data-img="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&amp;q=80">
+        <span class="num">04</span><span class="titre">Gouttières</span><span class="fleche">→</span>
+        <span class="desc">Une évacuation de l'eau maîtrisée, pour protéger fondations, revêtement et aménagement autour de la maison.</span>
+      </a>
+      <a class="svc-row reveal" href="#contact" data-img="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&amp;q=80">
+        <span class="num">05</span><span class="titre">Calfeutrage</span><span class="fleche">→</span>
+        <span class="desc">Joints étanches autour des solins, des cheminées et des évents — là où l'eau aime s'infiltrer.</span>
+      </a>
+      <a class="svc-row reveal" href="#contact" data-img="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&amp;q=80">
+        <span class="num">06</span><span class="titre">Revêtement d'aluminium</span><span class="fleche">→</span>
+        <span class="desc">Un fini durable et sans entretien qui complète la toiture et protège les rives de la maison.</span>
+      </a>
+    </div>
+  </div>
+</section>
+<div id="svc-float" aria-hidden="true"><img id="svc-float-img" src="" alt=""></div>
+
+<!-- POURQUOI EUX -->
+<section class="bloc" id="pourquoi" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2 class="display">Pourquoi <span class="c">Toiture Rive-Sud</span></h2><div class="note">Trois raisons de nous confier votre toit — et elles se vérifient.</div></div>
+    <div class="pourquoi-grid">
+      <article class="carte reveal">
+        <div class="icone"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></div>
+        <h3>Une réputation vérifiable</h3>
+        <p><strong>4,8/5 sur 252 avis.</strong> Pas une promesse : une note moyenne publiée, que n'importe qui peut aller vérifier.</p>
+        <span class="source">Source : RenoChoix — mise à jour le 12 nov. 2026</span>
+      </article>
+      <article class="carte reveal">
+        <div class="icone"><svg viewBox="0 0 24 24"><path d="M12 2l8 3.5v5.2c0 5-3.4 9.3-8 11.3-4.6-2-8-6.3-8-11.3V5.5z"/><path d="M8.5 12l2.4 2.4L15.5 9.5"/></svg></div>
+        <h3>Certifiés IKO</h3>
+        <p>Installateurs certifiés : la pose suit les standards du fabricant de bardeaux, du début à la fin du chantier.</p>
+        <span class="source">Certification IKO — installation conforme</span>
+      </article>
+      <article class="carte reveal">
+        <div class="icone"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></div>
+        <h3>Plus de 20 ans de métier</h3>
+        <p><strong>En affaires depuis 2004</strong> à Sainte-Catherine. Des centaines de toitures sur la Rive-Sud — et des clients qui nous réfèrent.</p>
+        <span class="source">Sainte-Catherine · Rive-Sud de Montréal</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSUS -->
+<section class="bloc processus" id="etapes">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2 class="display">Comment ça <span class="c">marche</span></h2><div class="note">Quatre étapes, sans surprise — du premier appel à la vérification finale.</div></div>
+    <div class="etapes">
+      <div class="etape reveal"><span class="pastille">1</span><h3>Visite et inspection</h3><p>On monte sur le toit, on regarde l'état des bardeaux, du pontage et des solins, et on mesure ce qu'il y a à faire.</p></div>
+      <div class="etape reveal"><span class="pastille">2</span><h3>Soumission claire</h3><p>Vous savez ce qui sera fait, avec quels matériaux, et dans quel ordre. Une soumission écrite, détaillée, sans frais cachés.</p></div>
+      <div class="etape reveal"><span class="pastille">3</span><h3>Travaux soignés</h3><p>Une équipe qui protège votre terrain et votre aménagement, qui travaille proprement et qui nettoie le chantier chaque jour.</p></div>
+      <div class="etape reveal"><span class="pastille">4</span><h3>Vérification finale</h3><p>Avant de partir, on repasse chaque détail avec vous : bardeaux, solins, gouttières, propreté du terrain. Rien n'est laissé au hasard.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="bloc">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2 class="display">Le métier, <span class="c">en images</span></h2><div class="note">Photos d'illustration — des toitures comme celles qu'on réalise chaque semaine.</div></div>
+    <div class="galerie-grid">
+      <figure class="gal reveal"><span class="tag-illu">Photo d'illustration</span><img src="https://images.unsplash.com/photo-1632759145351-1d592919f522?w=1200&amp;q=80" alt="Couvreur au travail sur une toiture en bardeaux"><figcaption><div class="t">Un couvreur au travail</div><div class="d">Pose de bardeaux — le geste précis, rangée après rangée.</div></figcaption></figure>
+      <figure class="gal reveal"><span class="tag-illu">Photo d'illustration</span><img src="https://images.unsplash.com/photo-1605276373954-0c4a0dac5b12?w=1200&amp;q=80" alt="Grande maison résidentielle avec toiture en bardeaux"><figcaption><div class="t">Une toiture qui tient la maison</div><div class="d">Bardeaux d'asphalte sur une résidence de la Rive-Sud.</div></figcaption></figure>
+      <figure class="gal reveal"><span class="tag-illu">Photo d'illustration</span><img src="https://images.unsplash.com/photo-1605146769289-440113cc3d00?w=1200&amp;q=80" alt="Maisons de quartier avec toitures en bardeaux"><figcaption><div class="t">Des toits de quartier</div><div class="d">Chaque maison a sa toiture — chaque toiture, son histoire.</div></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCEMENT -->
+<section class="financement">
+  <div class="wrap">
+    <div class="reveal">
+      <h2 class="display">Une toiture neuve, <span class="c">sans attendre</span></h2>
+      <p>Le financement est disponible sur nos travaux. Renseignez-vous sur l'offre en vigueur au moment de votre soumission — on vous explique tout simplement.</p>
+    </div>
+    <div class="gros-offre reveal">0 % · 0 paiement<br>avant 1 an<small>Offre de l'entreprise — détails et conditions sur demande.</small></div>
+  </div>
+</section>
+
+<!-- CONTACT / FORMULAIRE -->
+<section class="cta" id="contact">
+  <div class="wrap cta-grid">
+    <div class="reveal">
+      <div class="sur">Parlons de votre toit</div>
+      <h2 class="display">Demandez<br>votre <span class="c">soumission</span></h2>
+      <a class="tel-gros" href="tel:+14506358148">450 635-8148</a>
+      <a class="courriel" href="mailto:toiturerivesud@gmail.com">toiturerivesud@gmail.com</a>
+      <p class="adresse">465, rue du Gloria<br>Sainte-Catherine (Québec) J5C 2A7</p>
+    </div>
+    <form class="form-carte reveal" id="form-toiture" novalidate>
+      <h3>Demande de soumission</h3>
+      <p>Quelques champs, et on vous rappelle pour planifier la visite d'inspection de votre toiture.</p>
+      <div class="champs">
+        <div><label for="f-nom">Nom *</label><input id="f-nom" name="nom" required autocomplete="name"></div>
+        <div><label for="f-tel">Téléphone *</label><input id="f-tel" name="telephone" required type="tel" autocomplete="tel"></div>
+        <div class="plein"><label for="f-courriel">Courriel</label><input id="f-courriel" name="courriel" type="email" autocomplete="email"></div>
+        <div class="plein"><label for="f-service">Votre besoin *</label>
+          <select id="f-service" name="service" required>
+            <option value="">Choisir…</option>
+            <option>Installation de toiture — bardeaux d'asphalte</option>
+            <option>Réfection de toiture</option>
+            <option>Soffites et fascias</option>
+            <option>Gouttières</option>
+            <option>Calfeutrage</option>
+            <option>Revêtement d'aluminium</option>
+            <option>Autre — inspection ou conseil</option>
+          </select></div>
+        <div class="plein"><label for="f-msg">Décrivez votre projet</label><textarea id="f-msg" name="message" rows="4" placeholder="Ex. : toiture à refaire, maison de 2 étages à Sainte-Catherine…"></textarea></div>
+      </div>
+      <p style="margin-top:16px"><button class="btn" type="submit">Envoyer ma demande</button></p>
+      <div class="fmsg" id="fmsg" role="status"></div>
+      <p class="demo-note">Maquette personnalisée — cette démo transmet les demandes à l'adresse de démonstration.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><strong style="color:var(--papier2)">Toiture Rive-Sud inc.</strong></p>
+      <p style="margin-top:6px">465, rue du Gloria, Sainte-Catherine (Québec) J5C 2A7</p>
+    </div>
+    <div>
+      <p>En affaires depuis 2004 · Certifiés IKO</p>
+      <p style="margin-top:6px"><a href="tel:+14506358148">450 635-8148</a> · <a href="mailto:toiturerivesud@gmail.com">toiturerivesud@gmail.com</a></p>
+    </div>
+    <div>
+      <p>Maquette personnalisée — proposition non officielle.</p>
+      <p style="margin-top:6px">© 2026 Toiture Rive-Sud inc.</p>
+    </div>
+  </div>
+  <div class="geant" aria-hidden="true">Rive-Sud</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+/* Gardien : si GSAP ne charge pas, on affiche tout et on retire le préchargeur. */
+window.__trsWatchdog = setTimeout(function(){
+  if(!window.gsap){
+    document.documentElement.classList.add('no-anim');
+    var l = document.getElementById('loader');
+    if(l){ l.classList.add('fini'); }
+  }
+}, 2600);
+/* Fermeture absolue du préchargeur : il ne doit jamais rester bloqué. */
+setTimeout(function(){
+  var l = document.getElementById('loader');
+  if(l){ l.classList.add('fini'); }
+}, 4500);
+</script>
+<script>
+(function(){
+  if(!window.gsap){ return; }
+  clearTimeout(window.__trsWatchdog);
+  gsap.registerPlugin(ScrollTrigger);
+  var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduit){ document.documentElement.classList.add('no-anim'); }
+
+  /* ---------- Défilement fluide (Lenis) ---------- */
+  var lenis = null;
+  if(window.Lenis && !reduit){
+    lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        var cible = document.querySelector(a.getAttribute('href'));
+        if(cible){ e.preventDefault(); lenis.scrollTo(cible, { offset: -10 }); }
+      });
+    });
+  }
+
+  /* ---------- Titre héros en lettres ---------- */
+  (function(){
+    var h1 = document.getElementById('hero-titre');
+    var noeuds = Array.prototype.slice.call(h1.childNodes), html = '';
+    noeuds.forEach(function(n){
+      if(n.nodeType === 3){
+        n.textContent.split('').forEach(function(c){ html += '<span class="lt">' + c + '</span>'; });
+      } else if(n.nodeType === 1){
+        n.textContent.split('').forEach(function(c){ html += '<span class="lt ' + n.className + '">' + c + '</span>'; });
+      }
+    });
+    h1.innerHTML = html;
+    gsap.set('#hero-titre .lt', { yPercent: 110 });
+  })();
+
+  /* ---------- Préchargeur + intro ---------- */
+  var pct = { v: 0 };
+  var tl = gsap.timeline();
+  tl.to('#loader .mot span', { y: 0, duration: .7, stagger: .06, ease: 'power4.out' }, 0)
+    .to(pct, { v: 100, duration: 1.2, ease: 'power2.inOut', onUpdate: function(){
+        document.getElementById('loader-pct').textContent = Math.round(pct.v);
+        document.getElementById('loader-barre').style.width = pct.v + '%';
+      } }, 0)
+    .to('#loader .mot span', { y: '-110%', duration: .45, stagger: .04, ease: 'power3.in' }, '+=0.1')
+    .to('#loader', { yPercent: -100, duration: .8, ease: 'power4.inOut' }, '-=0.2')
+    .set('#loader', { display: 'none' })
+    .fromTo('#hero-titre .lt', { yPercent: 110 }, { yPercent: 0, duration: .8, stagger: .035, ease: 'power4.out' }, '-=0.55')
+    .fromTo('.hero-texte .oeil, .hero-sub, .hero-cta, .hero-preuves', { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .09, ease: 'power3.out' }, '-=0.5')
+    .fromTo('.hero-visuel', { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 1, ease: 'power4.inOut' }, 0.15);
+
+  /* ---------- Parallaxe douce sur l'image du héros ---------- */
+  gsap.fromTo('.hero-visuel img', { scale: 1.12, yPercent: -4 }, { scale: 1, yPercent: 6, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero-texte', { yPercent: -8, opacity: .35, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  /* ---------- Bandeau défilant (vitesse liée au défilement) ---------- */
+  var piste = document.getElementById('marquee-piste');
+  var defile = gsap.to(piste, { xPercent: -50, ease: 'none', duration: 22, repeat: -1 });
+  ScrollTrigger.create({
+    trigger: '.marquee', start: 'top bottom', end: 'bottom top',
+    onUpdate: function(self){
+      var v = gsap.utils.clamp(-5, 5, self.getVelocity() / -300);
+      defile.timeScale(1 + Math.abs(v));
+    }
+  });
+
+  /* ---------- Révélations en « tuiles » : le contenu se découvre par le haut ---------- */
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    gsap.fromTo(el,
+      { opacity: 0, y: 38, clipPath: 'inset(0 0 100% 0)' },
+      { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: .9, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%' } });
+  });
+
+  /* ---------- Manifeste : les mots s'allument un à un ---------- */
+  (function(){
+    var p = document.getElementById('manifeste-texte');
+    var noeuds = Array.prototype.slice.call(p.childNodes), html = '';
+    noeuds.forEach(function(n){
+      if(n.nodeType === 3){
+        n.textContent.split(' ').forEach(function(w){
+          if(w){ html += '<span class="mot">' + w + '</span> '; }
+        });
+      } else if(n.nodeType === 1){
+        html += '<span class="mot hl">' + n.textContent + '</span> ';
+      }
+    });
+    p.innerHTML = html;
+    gsap.to('#manifeste-texte .mot', { opacity: 1, stagger: .06, ease: 'none',
+      scrollTrigger: { trigger: '#manifeste-texte', start: 'top 78%', end: 'bottom 45%', scrub: true } });
+  })();
+
+  /* ---------- Compteurs des chiffres ---------- */
+  document.querySelectorAll('.compte').forEach(function(el){
+    var cible = parseFloat(el.getAttribute('data-cible'));
+    var dec = parseInt(el.getAttribute('data-decimales') || '0', 10);
+    var obj = { v: 0 };
+    gsap.to(obj, { v: cible, duration: 1.6, ease: 'power2.out',
+      onUpdate: function(){ el.textContent = obj.v.toFixed(dec).replace('.', ','); },
+      scrollTrigger: { trigger: el, start: 'top 88%' } });
+  });
+
+  /* ---------- Image flottante qui suit le curseur sur les services ---------- */
+  var flottant = document.getElementById('svc-float');
+  var flottantImg = document.getElementById('svc-float-img');
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.svc-row').forEach(function(rang){
+      rang.addEventListener('mouseenter', function(){
+        flottantImg.src = rang.getAttribute('data-img');
+        gsap.to(flottant, { opacity: 1, duration: .3 });
+      });
+      rang.addEventListener('mouseleave', function(){
+        gsap.to(flottant, { opacity: 0, duration: .3 });
+      });
+    });
+    document.addEventListener('mousemove', function(e){
+      gsap.to(flottant, { x: e.clientX, y: e.clientY, duration: .55, ease: 'power3.out' });
+    });
+  }
+})();
+</script>
+<script>
+/* ---------- Pluie sur le visuel du héros (canvas 2D, indépendant de GSAP) ---------- */
+(function(){
+  var canvas = document.getElementById('pluie');
+  if(!canvas){ return; }
+  var ctx = canvas.getContext('2d');
+  var parent = canvas.parentElement;
+  var W = 0, H = 0, gouttes = [], actif = true, reduit = false;
+  try { reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+  function dimensionner(){
+    W = canvas.width = parent.clientWidth;
+    H = canvas.height = parent.clientHeight;
+  }
+  function nouvelleGoutte(haut){
+    return {
+      x: Math.random() * (W + 120) - 60,
+      y: haut ? Math.random() * -80 : Math.random() * H,
+      l: 14 + Math.random() * 26,
+      v: 7 + Math.random() * 9,
+      o: 0.12 + Math.random() * 0.22
+    };
+  }
+  function init(){
+    dimensionner();
+    gouttes = [];
+    var n = Math.min(110, Math.floor(W / 9));
+    for(var i = 0; i < n; i++){ gouttes.push(nouvelleGoutte(false)); }
+  }
+  function boucle(){
+    requestAnimationFrame(boucle);
+    if(!actif || reduit){ return; }
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1.4;
+    for(var i = 0; i < gouttes.length; i++){
+      var g = gouttes[i];
+      ctx.strokeStyle = 'rgba(22,34,46,' + g.o + ')';
+      ctx.beginPath();
+      ctx.moveTo(g.x, g.y);
+      ctx.lineTo(g.x - g.l * 0.22, g.y + g.l);
+      ctx.stroke();
+      g.y += g.v;
+      g.x -= g.v * 0.22;
+      if(g.y > H + 30 || g.x < -60){ gouttes[i] = nouvelleGoutte(true); }
+    }
+  }
+  init();
+  window.addEventListener('resize', init);
+  document.addEventListener('visibilitychange', function(){
+    actif = !document.hidden;
+  });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entrees){
+      actif = entrees[0].isIntersecting && !document.hidden;
+    }, { threshold: 0 }).observe(parent);
+  }
+  boucle();
+})();
+</script>
+<script>
+/* ---------- Formulaire — envoi FormSubmit (même patron que les autres démos du projet) ---------- */
+(function(){
+  var form = document.getElementById('form-toiture');
+  var msg = document.getElementById('fmsg');
+  if(!form){ return; }
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var nom = document.getElementById('f-nom').value.trim();
+    var tel = document.getElementById('f-tel').value.trim();
+    if(!nom || !tel){
+      msg.className = 'fmsg err';
+      msg.textContent = 'Merci d\u2019indiquer votre nom et votre téléphone.';
+      return;
+    }
+    msg.className = 'fmsg ok';
+    msg.textContent = 'Envoi en cours\u2026';
+    var data = {
+      nom: nom,
+      telephone: tel,
+      courriel: document.getElementById('f-courriel').value.trim(),
+      service: document.getElementById('f-service').value,
+      message: document.getElementById('f-msg').value,
+      entreprise: 'Toiture Rive-Sud inc.',
+      _subject: 'Demande de soumission via la maquette — Toiture Rive-Sud'
+    };
+    fetch('https://formsubmit.co/ajax/joeycarpentier01@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(){
+      msg.className = 'fmsg ok';
+      msg.textContent = 'Merci ! Votre demande a bien été envoyée. On vous rappelle rapidement.';
+      form.reset();
+    })
+    .catch(function(){
+      msg.className = 'fmsg err';
+      msg.textContent = 'Petit souci d\u2019envoi — appelez-nous directement au 450 635-8148.';
+    });
+  });
+})();
+</script>
+</body>
+</html>
