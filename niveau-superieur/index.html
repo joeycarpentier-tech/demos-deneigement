@@ -306,424 +306,302 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
 
 <style>
 /* ============================================================
-   3. SÉLECTEUR DE MÉTIER
+   3. SÉLECTEUR PRODUIT — LE CŒUR (style Le Picnic) :
+   rangée 3D d'images photoréalistes pilotée par un slider.
+   L'élément central est énorme, les voisins sont inclinés
+   en perspective, assombris et croppés par les bords.
    ============================================================ */
 .metiers{
   position:relative;
-  padding:130px 20px 150px;
+  padding:120px 0 130px;
   text-align:center;
+  background:#482814;
   overflow:hidden;
 }
-.metiers .script-note{
-  color:var(--orange-chaud);
-  font-size:clamp(1.7rem,4vw,2.8rem);
-  transform:rotate(-2deg);
-  display:inline-block;
+.metiers .eyebrow{color:var(--tan-clair);}
+/* Rangée 3D des produits */
+.trade-row-wrap{
+  position:relative;
+  height:clamp(330px,50vw,600px);
+  margin-top:24px;
+  perspective:1600px;
 }
-.metiers .eyebrow{color:var(--tan-clair);margin-top:20px;}
+.trade-row{
+  position:absolute;inset:0;
+  transform-style:preserve-3d;
+}
+.trade-item{
+  position:absolute;top:50%;left:50%;
+  width:min(860px,64vw);
+  padding:0;
+  will-change:transform,filter;
+  -webkit-tap-highlight-color:transparent;
+}
+.trade-item:focus-visible{outline:2px solid var(--creme);outline-offset:6px;border-radius:10px;}
+.trade-item img{
+  width:100%;height:auto;
+  aspect-ratio:3/2;object-fit:cover;
+  -webkit-mask-image:radial-gradient(ellipse 94% 92% at 50% 50%, #000 60%, transparent 98%);
+  mask-image:radial-gradient(ellipse 94% 92% at 50% 50%, #000 60%, transparent 98%);
+  user-select:none;
+  -webkit-user-drag:none;
+}
+/* Nom, aparté, légende sous la rangée */
+.trade-info{position:relative;padding:0 20px;}
 .trade-name{
   font-family:var(--serif);font-weight:900;
   font-variation-settings:"SOFT" 100,"WONK" 1;
-  font-size:clamp(3rem,10.5vw,9rem);
+  font-size:clamp(3rem,10.5vw,8.6rem);
   line-height:.95;letter-spacing:-.02em;
   color:var(--creme);
-  margin-top:26px;
-  min-height:1em;
-  transition:opacity .45s ease,transform .45s ease;
+  transition:opacity .22s ease,transform .22s ease;
 }
-.trade-name.swap{opacity:0;transform:translateY(16px) scale(.985);}
-.trade-stage{
-  position:relative;
-  width:min(880px,92vw);
-  height:clamp(300px,46vw,470px);
-  margin:44px auto 0;
-  border-radius:36px;
-  overflow:hidden;
-  box-shadow:0 40px 90px rgba(10,6,0,.45), inset 0 0 0 1px rgba(255,238,188,.14);
+.trade-aside{
+  color:var(--orange-chaud);
+  font-size:clamp(1.6rem,3.6vw,2.5rem);
+  transform:rotate(-2deg);
+  display:inline-block;margin-top:12px;
+  transition:opacity .22s ease,transform .22s ease;
 }
-.trade-scene{
-  position:absolute;inset:0;
-  opacity:0;transform:scale(1.06);
-  transition:opacity .8s ease,transform 1.1s ease;
-  pointer-events:none;
-}
-.trade-scene.active{opacity:1;transform:scale(1);pointer-events:auto;}
-.trade-scene svg{width:100%;height:100%;}
+.trade-name.swap,.trade-caption.swap{opacity:0;transform:translateY(14px);}
+.trade-aside.swap{opacity:0;transform:translateY(14px) rotate(-2deg);}
 .trade-caption{
-  margin:30px auto 0;max-width:560px;
+  margin:18px auto 0;max-width:560px;
   color:var(--creme-soft);
   font-size:clamp(.98rem,1.5vw,1.12rem);line-height:1.65;
   min-height:3.2em;
-  transition:opacity .45s ease;
+  transition:opacity .3s ease,transform .3s ease;
 }
-.trade-caption.swap{opacity:0;}
-/* Slider à 3 positions */
-.trade-slider-zone{width:min(680px,90vw);margin:38px auto 0;position:relative;}
+.trade-next{
+  margin-top:24px;
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  padding:0 16px;
+}
+.trade-micro{
+  font-family:var(--script);font-weight:700;
+  color:var(--creme);
+  font-size:clamp(1.35rem,2.8vw,1.9rem);
+  transform:rotate(-1.5deg);
+}
+.trade-arrow{
+  width:52px;height:52px;border-radius:50%;flex:none;
+  border:2px solid rgba(255,238,188,.65);
+  color:var(--creme);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .3s ease,border-color .3s ease;
+  animation:bob 2.6s ease-in-out infinite;
+}
+.trade-arrow:hover{background:var(--orange);border-color:var(--orange);}
+.trade-arrow svg{width:20px;height:20px;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+/* Slider signature : piste fine tan → orange → vert, bouton crème lumineux */
+.trade-slider-zone{width:min(680px,94vw);margin:36px auto 0;position:relative;padding:0 20px;}
 .trade-slider-zone input[type=range]{
   -webkit-appearance:none;appearance:none;
-  width:100%;height:16px;border-radius:999px;outline:none;
+  width:100%;height:10px;border-radius:999px;outline:none;
   background:linear-gradient(90deg,var(--tan) 0%,var(--orange) 50%,var(--vert-vif) 100%);
-  box-shadow:inset 0 2px 6px rgba(20,12,2,.45), 0 10px 26px rgba(10,6,0,.3);
+  box-shadow:inset 0 2px 5px rgba(20,12,2,.5), 0 10px 26px rgba(10,6,0,.3);
   cursor:pointer;
 }
 .trade-slider-zone input[type=range]::-webkit-slider-thumb{
   -webkit-appearance:none;appearance:none;
-  width:44px;height:44px;border-radius:50%;
+  width:46px;height:46px;border-radius:50%;
   background:radial-gradient(circle at 34% 30%,#FFF9E3,var(--creme) 55%,#E8CF8E);
   border:2px solid rgba(45,37,20,.25);
-  box-shadow:0 0 0 6px rgba(255,238,188,.22),0 10px 24px rgba(10,6,0,.5),0 0 34px rgba(255,238,188,.55);
+  box-shadow:0 0 0 7px rgba(255,238,188,.20),0 10px 24px rgba(10,6,0,.5),0 0 38px rgba(255,238,188,.65);
   cursor:grab;
 }
 .trade-slider-zone input[type=range]::-moz-range-thumb{
-  width:44px;height:44px;border-radius:50%;border:2px solid rgba(45,37,20,.25);
+  width:46px;height:46px;border-radius:50%;border:2px solid rgba(45,37,20,.25);
   background:radial-gradient(circle at 34% 30%,#FFF9E3,var(--creme) 55%,#E8CF8E);
-  box-shadow:0 0 0 6px rgba(255,238,188,.22),0 10px 24px rgba(10,6,0,.5),0 0 34px rgba(255,238,188,.55);
+  box-shadow:0 0 0 7px rgba(255,238,188,.20),0 10px 24px rgba(10,6,0,.5),0 0 38px rgba(255,238,188,.65);
   cursor:grab;
 }
+.trade-slider-zone input[type=range]:active::-webkit-slider-thumb{cursor:grabbing;}
+.trade-slider-zone input[type=range]:active::-moz-range-thumb{cursor:grabbing;}
+.trade-dots{position:absolute;top:5px;left:0;right:0;height:0;pointer-events:none;}
+.trade-dots i{
+  position:absolute;top:0;width:9px;height:9px;border-radius:50%;
+  background:rgba(255,238,188,.6);
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 0 2px rgba(72,40,20,.35);
+}
 .trade-ticks{
-  display:flex;justify-content:space-between;margin-top:16px;
+  display:flex;justify-content:space-between;margin-top:18px;
 }
 .trade-ticks button{
   font-size:.66rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;
-  color:var(--tan-clair);opacity:.65;transition:opacity .3s,color .3s;
+  color:var(--tan-clair);opacity:.6;transition:opacity .3s,color .3s;
   padding:6px 2px;
 }
 .trade-ticks button.on{opacity:1;color:var(--creme);}
-.trade-note{
-  margin-top:24px;color:var(--orange-chaud);
-  font-family:var(--script);font-weight:700;
-  font-size:clamp(1.3rem,2.6vw,1.8rem);transform:rotate(-2deg);display:inline-block;
+@media(max-width:640px){
+  .trade-item{width:80vw;}
+  .trade-row-wrap{height:clamp(240px,56vw,380px);}
+  .trade-ticks button{letter-spacing:.14em;}
+}
+@media (prefers-reduced-motion: reduce){
+  .trade-arrow{animation:none;}
 }
 </style>
 
 <div class="marquee-band" aria-hidden="true"><div class="marquee-track"><span>Déneigement <b>·</b> Climatisation <b>·</b> Pavage <b>·</b> Mécanique <b>·</b> Toiture <b>·</b> Plomberie <b>·</b> </span><span>Déneigement <b>·</b> Climatisation <b>·</b> Pavage <b>·</b> Mécanique <b>·</b> Toiture <b>·</b> Plomberie <b>·</b> </span><span>Déneigement <b>·</b> Climatisation <b>·</b> Pavage <b>·</b> Mécanique <b>·</b> Toiture <b>·</b> Plomberie <b>·</b> </span><span>Déneigement <b>·</b> Climatisation <b>·</b> Pavage <b>·</b> Mécanique <b>·</b> Toiture <b>·</b> Plomberie <b>·</b> </span></div></div>
 
-  <!-- ============ SÉLECTEUR DE MÉTIER ============ -->
+    <!-- ============ SÉLECTEUR PRODUIT : CHOISIS TON MÉTIER ============ -->
   <section class="metiers" id="metiers" data-pill="creme">
-    <span class="script-note">Choisis ton métier pour passer à la prochaine étape</span>
-    <p class="eyebrow">Trois métiers, trois démos interactives</p>
-    <h2 class="trade-name" id="trade-name">Déneigement</h2>
+    <p class="eyebrow">Trois métiers, trois maquettes interactives</p>
 
-    <div class="trade-stage" id="trade-stage">
-      <!-- Scène DÉNEIGEMENT : nuit d'hiver, maison, souffleuse stylisée -->
-      <div class="trade-scene active" data-scene="0" aria-hidden="false">
-        <svg viewBox="0 0 880 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Scène de déneigement dessinée">
-          <defs>
-            <linearGradient id="skySnow" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#16324A"/><stop offset=".6" stop-color="#2C5A7A"/><stop offset="1" stop-color="#7FA8C4"/>
-            </linearGradient>
-            <linearGradient id="drift" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCEBF5"/>
-            </linearGradient>
-          </defs>
-          <rect width="880" height="470" fill="url(#skySnow)"/>
-          <circle cx="740" cy="78" r="40" fill="#F4F8FB" opacity=".9"/>
-          <circle cx="740" cy="78" r="58" fill="#F4F8FB" opacity=".18"/>
-          <g fill="#FFFFFF">
-            <circle cx="90" cy="60" r="3"/><circle cx="210" cy="120" r="2.4"/><circle cx="330" cy="52" r="3.2"/>
-            <circle cx="470" cy="96" r="2.2"/><circle cx="580" cy="44" r="3"/><circle cx="660" cy="150" r="2.4"/>
-            <circle cx="130" cy="190" r="2.2"/><circle cx="420" cy="180" r="3"/><circle cx="800" cy="190" r="2.6"/>
-            <circle cx="260" cy="230" r="2"/><circle cx="540" cy="230" r="2.6"/><circle cx="60" cy="150" r="2.6"/>
-          </g>
-          <path d="M0 330 Q 220 290 460 322 T 880 318 V470 H0 Z" fill="url(#drift)"/>
-          <path d="M0 392 Q 260 356 520 386 T 880 380 V470 H0 Z" fill="#EFF7FC"/>
-          <!-- maison -->
-          <g>
-            <rect x="120" y="238" width="210" height="118" rx="6" fill="#482814"/>
-            <path d="M104 244 L225 168 L346 244 Z" fill="#2D2514"/>
-            <path d="M104 244 L225 168 L346 244 L322 244 L225 184 L128 244 Z" fill="#FFFFFF" opacity=".85"/>
-            <rect x="196" y="292" width="56" height="64" rx="4" fill="#2D2514"/>
-            <rect x="142" y="262" width="40" height="34" rx="3" fill="#FFC85E"/>
-            <rect x="272" y="262" width="40" height="34" rx="3" fill="#FFC85E"/>
-            <rect x="238" y="196" width="20" height="42" fill="#5A3418"/>
-          </g>
-          <!-- sapins -->
-          <g fill="#1E4634">
-            <path d="M420 356 L452 268 L484 356 Z"/><path d="M432 300 L452 252 L472 300 Z" fill="#2E6B4F"/>
-            <path d="M790 360 L816 292 L842 360 Z"/><path d="M800 322 L816 282 L832 322 Z" fill="#2E6B4F"/>
-          </g>
-          <!-- souffleuse stylisée -->
-          <g>
-            <path d="M560 386 q60 -26 118 -6 l-8 22 q-52 -16 -102 4 Z" fill="#E8622C"/>
-            <rect x="586" y="392" width="86" height="30" rx="10" fill="#C24E20"/>
-            <rect x="664" y="352" width="14" height="46" rx="6" fill="#2D2514" transform="rotate(18 671 375)"/>
-            <circle cx="606" cy="428" r="17" fill="#2D2514"/><circle cx="606" cy="428" r="7" fill="#8A8F94"/>
-            <circle cx="664" cy="428" r="13" fill="#2D2514"/><circle cx="664" cy="428" r="5" fill="#8A8F94"/>
-            <path d="M690 372 q40 -34 74 -30" stroke="#F4F8FB" stroke-width="9" fill="none" stroke-linecap="round" opacity=".8"/>
-          </g>
-          <path d="M520 448 Q 640 430 880 444 L880 470 L520 470 Z" fill="#FFFFFF" opacity=".65"/>
-        </svg>
-      </div>
-
-      <!-- Scène CLIMATISATION : intérieur frais, unité murale, ondes d'air -->
-      <div class="trade-scene" data-scene="1" aria-hidden="true">
-        <svg viewBox="0 0 880 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Scène de climatisation dessinée">
-          <defs>
-            <linearGradient id="wallCool" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#BFE3DE"/><stop offset="1" stop-color="#7FBFB2"/>
-            </linearGradient>
-            <linearGradient id="floorCool" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#5E9384"/><stop offset="1" stop-color="#3E6B5E"/>
-            </linearGradient>
-          </defs>
-          <rect width="880" height="330" fill="url(#wallCool)"/>
-          <rect y="330" width="880" height="140" fill="url(#floorCool)"/>
-          <circle cx="120" cy="86" r="52" fill="#FFF3C4" opacity=".85"/>
-          <g stroke="#FFF3C4" stroke-width="7" stroke-linecap="round" opacity=".7">
-            <path d="M120 8 v26"/><path d="M42 86 h26"/><path d="M172 86 h26"/><path d="M66 32 l18 18"/><path d="M174 32 l-18 18"/>
-          </g>
-          <!-- fenêtre -->
-          <rect x="618" y="66" width="188" height="216" rx="10" fill="#EAF7F3"/>
-          <rect x="634" y="82" width="156" height="184" rx="6" fill="#A9D8CE"/>
-          <path d="M634 174 h156 M712 82 v184" stroke="#EAF7F3" stroke-width="8"/>
-          <circle cx="676" cy="118" r="17" fill="#FFF3C4"/>
-          <!-- unité murale -->
-          <g>
-            <rect x="238" y="88" width="330" height="74" rx="26" fill="#F7FAF8"/>
-            <rect x="238" y="88" width="330" height="74" rx="26" fill="none" stroke="#D7E6E0" stroke-width="3"/>
-            <rect x="262" y="138" width="282" height="10" rx="5" fill="#B9CFC8"/>
-            <circle cx="528" cy="112" r="7" fill="#2E6B4F"/>
-            <rect x="266" y="106" width="90" height="12" rx="6" fill="#DCEAE4"/>
-          </g>
-          <!-- ondes d'air frais -->
-          <g fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".75">
-            <path d="M300 196 q14 30 0 58 q-14 28 0 56"/>
-            <path d="M392 196 q14 30 0 58 q-14 28 0 56"/>
-            <path d="M484 196 q14 30 0 58 q-14 28 0 56"/>
-          </g>
-          <g fill="none" stroke="#DFF3EE" stroke-width="5" stroke-linecap="round" opacity=".8">
-            <path d="M346 200 q12 26 0 50 q-12 24 0 48"/>
-            <path d="M438 200 q12 26 0 50 q-12 24 0 48"/>
-          </g>
-          <!-- fauteuil -->
-          <g>
-            <path d="M330 356 q0 -34 40 -34 h66 q40 0 40 34 v44 h-146 Z" fill="#E8622C"/>
-            <rect x="318" y="392" width="170" height="34" rx="14" fill="#C24E20"/>
-            <rect x="330" y="420" width="16" height="26" fill="#7A3418"/>
-            <rect x="460" y="420" width="16" height="26" fill="#7A3418"/>
-          </g>
-          <!-- plante -->
-          <g>
-            <path d="M120 446 v-52" stroke="#2E6B4F" stroke-width="7" stroke-linecap="round"/>
-            <path d="M120 402 q-34 -8 -40 -38 q32 4 40 38 M120 394 q34 -8 40 -38 q-32 4 -40 38 M120 386 q0 -36 22 -48 q8 30 -22 48" fill="#2E6B4F"/>
-            <path d="M96 470 l8 -26 h32 l8 26 Z" fill="#C99B5F"/>
-          </g>
-          <text x="402" y="66" text-anchor="middle" font-family="Archivo, sans-serif" font-size="17" letter-spacing="6" fill="#2D4A40" font-weight="600">21 DEGRÉS, PARTOUT</text>
-        </svg>
-      </div>
-
-      <!-- Scène PAVAGE : allée neuve, rouleau, soleil couchant -->
-      <div class="trade-scene" data-scene="2" aria-hidden="true">
-        <svg viewBox="0 0 880 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Scène de pavage dessinée">
-          <defs>
-            <linearGradient id="skyPave" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#F07B3A"/><stop offset=".55" stop-color="#E8622C"/><stop offset="1" stop-color="#C99B5F"/>
-            </linearGradient>
-            <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#3A3A3C"/><stop offset="1" stop-color="#232324"/>
-            </linearGradient>
-          </defs>
-          <rect width="880" height="470" fill="url(#skyPave)"/>
-          <circle cx="440" cy="238" r="86" fill="#FFD98A"/>
-          <circle cx="440" cy="238" r="120" fill="#FFD98A" opacity=".25"/>
-          <path d="M0 268 H880 V470 H0 Z" fill="#6E4A22"/>
-          <path d="M0 268 H880 V300 H0 Z" fill="#7C5626"/>
-          <!-- maison au fond -->
-          <g opacity=".92">
-            <rect x="66" y="176" width="168" height="94" fill="#482814"/>
-            <path d="M54 180 L150 122 L246 180 Z" fill="#2D2514"/>
-            <rect x="132" y="216" width="38" height="54" fill="#2D2514"/>
-            <rect x="86" y="196" width="30" height="26" fill="#FFC85E"/>
-            <rect x="188" y="196" width="30" height="26" fill="#FFC85E"/>
-          </g>
-          <g fill="#1E4634">
-            <path d="M700 272 L736 178 L772 272 Z"/><path d="M716 232 L736 190 L756 232 Z" fill="#2E6B4F"/>
-            <path d="M792 272 L820 210 L848 272 Z"/>
-          </g>
-          <!-- allée pavée en perspective -->
-          <path d="M330 470 L408 292 H472 L550 470 Z" fill="url(#asphalt)"/>
-          <path d="M330 470 L408 292 H424 L356 470 Z" fill="#FFEEBC" opacity=".85"/>
-          <path d="M550 470 L472 292 H456 L524 470 Z" fill="#FFEEBC" opacity=".85"/>
-          <g stroke="#55555A" stroke-width="3" opacity=".7">
-            <path d="M392 330 H488"/><path d="M378 372 H502"/><path d="M362 420 H518"/>
-          </g>
-          <!-- rouleau compresseur stylisé -->
-          <g>
-            <circle cx="618" cy="392" r="42" fill="#2D2514"/>
-            <circle cx="618" cy="392" r="30" fill="#3E3E40"/>
-            <circle cx="618" cy="392" r="10" fill="#8A8F94"/>
-            <path d="M618 392 L690 322" stroke="#2D2514" stroke-width="15" stroke-linecap="round"/>
-            <rect x="668" y="276" width="86" height="52" rx="10" fill="#F5A623"/>
-            <rect x="668" y="276" width="86" height="16" rx="8" fill="#2D2514"/>
-            <circle cx="742" cy="352" r="21" fill="#2D2514"/><circle cx="742" cy="352" r="8" fill="#8A8F94"/>
-            <rect x="690" y="238" width="12" height="42" fill="#2D2514"/>
-            <path d="M690 238 h44" stroke="#2D2514" stroke-width="10" stroke-linecap="round"/>
-          </g>
-          <!-- cônes -->
-          <g>
-            <path d="M252 428 l13 -36 13 36 Z" fill="#E8622C"/><rect x="246" y="426" width="38" height="8" rx="3" fill="#C24E20"/>
-            <path d="M150 392 l10 -28 10 28 Z" fill="#E8622C"/><rect x="145" y="390" width="30" height="7" rx="3" fill="#C24E20"/>
-          </g>
-        </svg>
+    <div class="trade-row-wrap">
+      <div class="trade-row" id="trade-row">
+        <button type="button" class="trade-item" data-trade="0" aria-label="Choisir le déneigement">
+          <img src="img/deneigement.webp" alt="Camion orange équipé d'une pelle à neige" draggable="false">
+        </button>
+        <button type="button" class="trade-item" data-trade="1" aria-label="Choisir la climatisation">
+          <img src="img/climatisation.webp" alt="Unité de climatisation blanche dégageant un air frais bleuté" draggable="false">
+        </button>
+        <button type="button" class="trade-item" data-trade="2" aria-label="Choisir le pavage">
+          <img src="img/pavage.webp" alt="Paveuse jaune en plein travail, vapeur au-dessus de l'asphalte neuf" draggable="false">
+        </button>
       </div>
     </div>
 
-    <p class="trade-caption" id="trade-caption">Des entrées déneigées, des clients qui réservent en ligne, un téléphone qui sonne dès la première bordée.</p>
+    <div class="trade-info">
+      <h2 class="trade-name" id="trade-name">Déneigement</h2>
+      <span class="trade-aside script-note" id="trade-aside">La neige attend pas.</span>
+      <p class="trade-caption" id="trade-caption">Des entrées déneigées, des clients qui réservent en ligne, un téléphone qui sonne dès la première bordée.</p>
+      <div class="trade-next">
+        <span class="trade-micro">Choisis ton métier pour passer à la prochaine étape</span>
+        <a class="trade-arrow" href="#facon" aria-label="Passer à la prochaine étape">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v15m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
 
     <div class="trade-slider-zone">
-      <input type="range" id="trade-slider" min="0" max="2" step="1" value="0" aria-label="Choisir un métier">
+      <input type="range" id="trade-slider" min="0" max="2" step="0.01" value="0" aria-label="Choisir un métier">
+      <div class="trade-dots" aria-hidden="true">
+        <i style="left:43px"></i>
+        <i style="left:calc(43px + (100% - 86px) * .5)"></i>
+        <i style="left:calc(43px + (100% - 86px))"></i>
+      </div>
       <div class="trade-ticks">
         <button type="button" data-goto="0" class="on">Déneigement</button>
         <button type="button" data-goto="1">Climatisation</button>
         <button type="button" data-goto="2">Pavage</button>
       </div>
     </div>
-    <span class="trade-note">glisse, ça change tout</span>
   </section>
 
 <style>
 /* ============================================================
-   4. SCÈNE ÉPINGLÉE AU SCROLL
+   4. SCÈNE ÉPINGLÉE AU SCROLL (style Le Picnic) :
+   le produit choisi traverse l'écran, grandit puis recule,
+   le fond passe du brun café au vert forêt et le titre
+   change en trois temps. Tout est piloté par la progression
+   du scroll, interpolée en douceur (lerp).
    ============================================================ */
-.pinned-zone{position:relative;height:260vh;}
+.pinned-zone{position:relative;height:300vh;}
 .pinned-stage{
-  position:sticky;top:0;height:100vh;
-  display:flex;align-items:center;
+  position:sticky;top:0;height:100vh;height:100svh;
   overflow:hidden;
-  transition:background 0s;
+  background:#482814;
 }
-.pinned-inner{
-  width:min(1240px,94vw);margin:0 auto;
-  display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center;
-  padding:110px 10px 60px;
+#pin-particles{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:1;
+}
+.pinned-media{
+  position:absolute;top:50%;left:50%;
+  width:min(920px,74vw);
+  z-index:2;
+  will-change:transform;
+  pointer-events:none;
+}
+.pinned-media img{
+  width:100%;height:auto;
+  aspect-ratio:3/2;object-fit:cover;
+  -webkit-mask-image:radial-gradient(ellipse 92% 88% at 50% 50%, #000 58%, transparent 97%);
+  mask-image:radial-gradient(ellipse 92% 88% at 50% 50%, #000 58%, transparent 97%);
+}
+.pinned-copy{
+  position:absolute;z-index:3;
+  left:6vw;top:50%;transform:translateY(-50%);
+  width:min(600px,86vw);
+  pointer-events:none;
 }
 .pinned-copy .eyebrow{color:var(--tan-clair);}
+.pinned-titles{
+  position:relative;
+  margin-top:22px;
+  min-height:clamp(300px,36vw,420px);
+}
 .pinned-title{
+  position:absolute;top:0;left:0;right:0;
   font-family:var(--serif);font-weight:900;
   font-variation-settings:"SOFT" 100,"WONK" 1;
-  font-size:clamp(3rem,7.6vw,6.8rem);
+  font-size:clamp(2.9rem,7.4vw,6.4rem);
   line-height:.94;letter-spacing:-.02em;color:var(--creme);
-  margin-top:22px;
+  text-shadow:0 12px 46px rgba(20,10,0,.5);
+  opacity:0;
+  will-change:transform,opacity;
 }
 .pinned-title em{font-style:italic;color:var(--orange-chaud);}
-.pinned-copy p{
-  margin-top:28px;max-width:480px;
-  color:var(--creme-soft);font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.7;
+.pinned-title .sub{
+  display:block;margin-top:22px;
+  font-family:var(--sans);font-weight:400;
+  font-size:clamp(.98rem,1.5vw,1.13rem);line-height:1.65;letter-spacing:0;
+  color:var(--creme-soft);max-width:46ch;
+  text-shadow:0 6px 26px rgba(20,10,0,.55);
 }
-.pinned-copy .script-note{
-  color:var(--tan-clair);font-size:clamp(1.4rem,2.8vw,2rem);
-  transform:rotate(-2.5deg);display:inline-block;margin-top:26px;
-}
-.pinned-steps{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap;}
+.pinned-steps{display:flex;gap:10px;flex-wrap:wrap;}
 .pinned-steps span{
   font-size:.64rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
   color:var(--creme);border:1.5px solid rgba(255,238,188,.4);
   padding:9px 16px;border-radius:999px;
+  transition:background .4s ease,border-color .4s ease;
 }
 .pinned-steps span.hot{background:var(--orange);border-color:var(--orange);}
-/* Fenêtre de navigateur dessinée */
-.browser-mock{
-  position:relative;
-  will-change:transform;
-  filter:drop-shadow(0 50px 80px rgba(8,5,0,.5));
+.pinned-scroll-cue{
+  position:absolute;z-index:3;left:6vw;bottom:34px;
+  color:var(--tan-clair);
+  font-size:.62rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;
 }
-.browser-frame{
-  background:var(--creme-soft);
-  border-radius:26px;overflow:hidden;
-  border:1px solid rgba(45,37,20,.15);
-}
-.browser-bar{
-  display:flex;align-items:center;gap:8px;
-  background:#EFE0B8;padding:13px 18px;
-}
-.browser-bar i{width:12px;height:12px;border-radius:50%;display:block;}
-.browser-bar i:nth-child(1){background:#E8622C;}
-.browser-bar i:nth-child(2){background:#F5A623;}
-.browser-bar i:nth-child(3){background:#2E6B4F;}
-.browser-url{
-  margin-left:10px;flex:1;background:#FFF9E9;border-radius:999px;
-  font-size:.68rem;letter-spacing:.14em;color:#7A6A45;
-  padding:6px 14px;font-weight:600;text-transform:uppercase;white-space:nowrap;overflow:hidden;
-}
-.browser-body{padding:30px 30px 36px;background:linear-gradient(180deg,#FFF6DA,#FFEEBC);}
-.browser-body .mini-eyebrow{font-size:.58rem;font-weight:700;letter-spacing:.34em;color:#A4762A;text-transform:uppercase;}
-.browser-body .mini-title{
-  font-family:var(--serif);font-weight:900;color:var(--cafe);
-  font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.02;margin-top:10px;letter-spacing:-.01em;
-}
-.browser-body .mini-title em{font-style:italic;color:var(--orange);}
-.browser-lines{margin-top:20px;display:grid;gap:9px;}
-.browser-lines i{display:block;height:9px;border-radius:99px;background:rgba(72,40,20,.16);}
-.browser-lines i:nth-child(1){width:88%;}
-.browser-lines i:nth-child(2){width:64%;}
-.browser-lines i:nth-child(3){width:74%;}
-.browser-chips{display:flex;gap:9px;margin-top:22px;flex-wrap:wrap;}
-.browser-chips b{
-  font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
-  background:var(--vert);color:var(--creme);padding:8px 14px;border-radius:999px;
-}
-.browser-chips b.alt{background:var(--tan);color:var(--cafe);}
-.browser-btn{
-  margin-top:24px;display:inline-block;background:var(--orange);color:#FFF6DA;
-  font-weight:700;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
-  padding:14px 26px;border-radius:999px;
-}
-.phone-chip{
-  position:absolute;right:-26px;bottom:-30px;
-  width:128px;border-radius:22px;background:var(--cafe);
-  padding:10px;box-shadow:0 30px 60px rgba(8,5,0,.5);
-  will-change:transform;
-}
-.phone-chip .scr{background:linear-gradient(180deg,#2E6B4F,#17402E);border-radius:14px;padding:14px 12px;color:var(--creme);}
-.phone-chip .scr small{font-size:.5rem;letter-spacing:.26em;text-transform:uppercase;opacity:.8;font-weight:700;}
-.phone-chip .scr strong{font-family:var(--serif);font-size:.95rem;line-height:1.15;display:block;margin-top:6px;}
-.phone-chip .scr span{display:block;margin-top:10px;background:var(--orange);color:#FFF6DA;font-size:.52rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:7px 4px;border-radius:99px;}
-.pin-float{position:absolute;border-radius:50%;pointer-events:none;will-change:transform;}
 @media(max-width:900px){
-  .pinned-inner{grid-template-columns:1fr;gap:44px;padding-top:120px;}
-  .pinned-zone{height:230vh;}
-  .phone-chip{right:6px;}
+  .pinned-media{width:97vw;top:36%;}
+  .pinned-copy{left:5vw;top:auto;bottom:7%;transform:none;width:90vw;}
+  .pinned-titles{min-height:300px;}
+  .pinned-title{font-size:clamp(2.5rem,11.5vw,3.6rem);}
+  .pinned-scroll-cue{display:none;}
 }
 </style>
 
-  <!-- ============ SCÈNE ÉPINGLÉE : TON SITE, À TA FAÇON ============ -->
+    <!-- ============ SCÈNE ÉPINGLÉE : LE PRODUIT TRAVERSE L'ÉCRAN ============ -->
   <div class="pinned-zone" id="facon">
     <div class="pinned-stage" id="pinned-stage">
-      <div class="pin-float" data-pinfloat="1" style="width:90px;height:90px;top:14%;right:6%;background:radial-gradient(circle at 35% 35%,#F07B3A,#7A3418);opacity:.8;"></div>
-      <div class="pin-float" data-pinfloat="2" style="width:18px;height:18px;top:70%;left:5%;background:var(--creme);opacity:.85;"></div>
-      <div class="pin-float" data-pinfloat="3" style="width:44px;height:44px;bottom:12%;right:16%;background:radial-gradient(circle at 35% 35%,#E3C08A,#8A5A24);opacity:.85;"></div>
-      <div class="pinned-inner">
-        <div class="pinned-copy">
-          <p class="eyebrow">Conception de site web</p>
-          <h2 class="pinned-title">Ton site,<br>à <em>ta façon.</em></h2>
-          <p>Pas un modèle acheté à la chaîne. Ton site part de ton métier, de tes clients, de ta façon de travailler — et il est pensé pour le cellulaire, là où tes clients te cherchent vraiment.</p>
-          <span class="script-note">rien de générique, promis</span>
-          <div class="pinned-steps">
-            <span class="hot">1 · La maquette</span>
-            <span>2 · Ton avis</span>
-            <span>3 · La mise en ligne</span>
-          </div>
+      <canvas id="pin-particles" aria-hidden="true"></canvas>
+      <div class="pinned-media" id="pinned-media">
+        <img id="pinned-img" src="img/deneigement.webp" alt="" aria-hidden="true">
+      </div>
+      <div class="pinned-copy">
+        <p class="eyebrow">Conception de site web</p>
+        <div class="pinned-titles">
+          <h2 class="pinned-title" data-ptitle="0">Ton site,<br>à <em>ta façon.</em>
+            <span class="sub">Pas un modèle acheté à la chaîne : ton site part de ton métier, de tes clients, de ta façon de travailler.</span>
+          </h2>
+          <h2 class="pinned-title" data-ptitle="1">Et avec <em>ça ?</em>
+            <span class="sub">Un formulaire de demande de soumission, un bouton d'appel bien en vue, ta fiche Google à jour : tout ce qu'il faut pour qu'on te trouve — et qu'on te contacte.</span>
+          </h2>
+          <h2 class="pinned-title" data-ptitle="2">Des demandes<br>qui <em>rentrent.</em>
+            <span class="sub">Les demandes arrivent directement dans ta boîte courriel, à toute heure. Toi, tu rappelles et tu soumissionnes.</span>
+          </h2>
         </div>
-        <div class="browser-mock" id="browser-mock">
-          <div class="browser-frame">
-            <div class="browser-bar"><i></i><i></i><i></i><div class="browser-url">tonentreprise.ca</div></div>
-            <div class="browser-body">
-              <div class="mini-eyebrow">Ton entreprise — Rive-Sud</div>
-              <div class="mini-title">Ton métier,<br><em>en première page.</em></div>
-              <div class="browser-lines"><i></i><i></i><i></i></div>
-              <div class="browser-chips"><b>Demande de soumission</b><b class="alt">Appel direct</b></div>
-              <span class="browser-btn">Demander une soumission</span>
-            </div>
-          </div>
-          <div class="phone-chip" id="phone-chip">
-            <div class="scr">
-              <small>Sur cellulaire</small>
-              <strong>Ton site, dans leur poche.</strong>
-              <span>Appeler</span>
-            </div>
-          </div>
+        <div class="pinned-steps" id="pinned-steps">
+          <span class="hot">1 · Ton site</span>
+          <span>2 · Tes outils</span>
+          <span>3 · Tes demandes</span>
         </div>
       </div>
+      <div class="pinned-scroll-cue">Continue de défiler</div>
     </div>
   </div>
 
@@ -1363,90 +1241,237 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
   }, { passive:true });
   applyParallax();
 
-  /* ---------- SÉLECTEUR DE MÉTIER ---------- */
-  var TRADES = [
-    { name:"Déneigement",
-      caption:"Des entrées déneigées, des clients qui réservent en ligne, un téléphone qui sonne dès la première bordée." },
-    { name:"Climatisation",
-      caption:"Des demandes de soumission qui entrent pendant la canicule, pendant que tu es sur un toit, les mains dans une unité." },
-    { name:"Pavage",
-      caption:"Des allées à remplir dès le printemps : photos de tes chantiers, demandes en ligne, saison pleine avant qu'elle commence." }
-  ];
-  var tradeSlider = document.getElementById("trade-slider");
-  var tradeName = document.getElementById("trade-name");
-  var tradeCaption = document.getElementById("trade-caption");
-  var scenes = document.querySelectorAll(".trade-scene");
-  var ticks = document.querySelectorAll(".trade-ticks button");
-  var currentTrade = 0;
-  function setTrade(idx, animate){
-    if(idx === currentTrade && animate){ return; }
-    currentTrade = idx;
-    function swap(){
-      tradeName.textContent = TRADES[idx].name;
-      tradeCaption.textContent = TRADES[idx].caption;
-      tradeName.classList.remove("swap");
-      tradeCaption.classList.remove("swap");
-    }
-    if(animate){
-      tradeName.classList.add("swap");
-      tradeCaption.classList.add("swap");
-      setTimeout(swap, 240);
-    } else { swap(); }
-    scenes.forEach(function(sc, i){
-      var on = i === idx;
-      sc.classList.toggle("active", on);
-      sc.setAttribute("aria-hidden", on ? "false" : "true");
-    });
-    ticks.forEach(function(t, i){ t.classList.toggle("on", i === idx); });
-    if(parseInt(tradeSlider.value, 10) !== idx){ tradeSlider.value = idx; }
-  }
-  tradeSlider.addEventListener("input", function(){
-    setTrade(parseInt(tradeSlider.value, 10), true);
-  });
-  ticks.forEach(function(t){
-    t.addEventListener("click", function(){
-      setTrade(parseInt(t.getAttribute("data-goto"), 10), true);
-    });
-  });
-
-  /* ---------- SCÈNE ÉPINGLÉE : progression du scroll ---------- */
-  var pinZone = document.querySelector(".pinned-zone");
-  var pinStage = document.getElementById("pinned-stage");
-  var browserMock = document.getElementById("browser-mock");
-  var phoneChip = document.getElementById("phone-chip");
-  var pinFloats = document.querySelectorAll("[data-pinfloat]");
+  /* ---------- OUTILS PARTAGÉS ---------- */
+  function clamp01(v){ return Math.min(1, Math.max(0, v)); }
   function hexLerp(a, b, t){
     var pa = [parseInt(a.slice(1,3),16), parseInt(a.slice(3,5),16), parseInt(a.slice(5,7),16)];
     var pb = [parseInt(b.slice(1,3),16), parseInt(b.slice(3,5),16), parseInt(b.slice(5,7),16)];
     var out = pa.map(function(v, i){ return Math.round(v + (pb[i] - v) * t); });
     return "rgb(" + out.join(",") + ")";
   }
-  function applyPin(){
-    if(!pinZone || !pinStage){ return; }
-    var r = pinZone.getBoundingClientRect();
-    var total = pinZone.offsetHeight - window.innerHeight;
-    var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
-    pinStage.style.background = "linear-gradient(180deg," +
-      hexLerp("#462911", "#1E4634", p) + "," +
-      hexLerp("#2D2514", "#143324", p) + ")";
-    if(browserMock){
-      var slide = (1 - p) * 90;
-      var scale = .94 + p * .06;
-      browserMock.style.transform = "translateY(" + slide.toFixed(1) + "px) scale(" + scale.toFixed(3) + ") rotate(" + ((1 - p) * -1.6).toFixed(2) + "deg)";
-    }
-    if(phoneChip){
-      phoneChip.style.transform = "translateY(" + ((1 - p) * 46).toFixed(1) + "px) rotate(" + ((1 - p) * 5).toFixed(2) + "deg)";
-    }
-    pinFloats.forEach(function(f, i){
-      var dir = i % 2 === 0 ? 1 : -1;
-      f.style.transform = "translateY(" + (dir * p * (50 + i * 26)).toFixed(1) + "px)";
+
+  /* ---------- SÉLECTEUR PRODUIT 3D (style Le Picnic) ----------
+     Rangée d'images en perspective pilotée par un slider continu.
+     Une boucle requestAnimationFrame interpole la position (lerp) :
+     le centre est énorme, les voisins pivotent, s'assombrissent
+     et se font croquer par les bords. */
+  var TRADES = [
+    { name:"Déneigement", img:"img/deneigement.webp",
+      aside:"La neige attend pas.",
+      caption:"Des entrées déneigées, des clients qui réservent en ligne, un téléphone qui sonne dès la première bordée." },
+    { name:"Climatisation", img:"img/climatisation.webp",
+      aside:"Le froid, à la demande.",
+      caption:"Des demandes de soumission qui entrent pendant la canicule, pendant que tu es sur un toit, les mains dans une unité." },
+    { name:"Pavage", img:"img/pavage.webp",
+      aside:"Chaud, lisse, fini.",
+      caption:"Des allées à remplir dès le printemps : photos de tes chantiers, demandes en ligne, saison pleine avant qu'elle commence." }
+  ];
+  var tradeSlider = document.getElementById("trade-slider");
+  var tradeName = document.getElementById("trade-name");
+  var tradeAside = document.getElementById("trade-aside");
+  var tradeCaption = document.getElementById("trade-caption");
+  var tradeItems = Array.prototype.slice.call(document.querySelectorAll(".trade-item"));
+  var ticks = document.querySelectorAll(".trade-ticks button");
+  var tradePos = 0, tradeTarget = 0, activeTrade = 0, swapTimer = null;
+
+  var pinnedImg = document.getElementById("pinned-img");
+  var particleMode = 0;
+
+  function renderTradeRow(){
+    tradeItems.forEach(function(item, i){
+      var off = i - tradePos;
+      var abs = Math.abs(off);
+      var x = off * 74;                                   /* % de la largeur de l'image */
+      var rot = -off * 34;                                /* inclinaison en perspective */
+      var scale = Math.max(.42, 1 - abs * .45);           /* voisine ≈ 55 % au repos */
+      var bright = Math.max(.38, 1 - abs * .42);          /* voisine assombrie */
+      var y = abs * abs * 14;
+      item.style.transform = "translate(-50%,-50%) translateX(" + x.toFixed(2) + "%)" +
+        " translateY(" + y.toFixed(1) + "px) rotateY(" + rot.toFixed(2) + "deg)" +
+        " scale(" + scale.toFixed(3) + ")";
+      item.style.filter = "brightness(" + bright.toFixed(3) + ")" +
+        " drop-shadow(0 34px 44px rgba(10,5,0,.45))";
+      item.style.zIndex = Math.round(100 - abs * 10);
+      item.style.pointerEvents = abs > .35 ? "auto" : "none";
     });
   }
-  var pinTicking = false;
-  window.addEventListener("scroll", function(){
-    if(!pinTicking){ pinTicking = true; requestAnimationFrame(function(){ applyPin(); pinTicking = false; }); }
-  }, { passive:true });
-  applyPin();
+  function onActiveTrade(idx){
+    activeTrade = idx;
+    ticks.forEach(function(t, i){ t.classList.toggle("on", i === idx); });
+    /* La scène épinglée qui suit utilise le métier sélectionné ici. */
+    if(pinnedImg && pinnedImg.getAttribute("src") !== TRADES[idx].img){
+      pinnedImg.src = TRADES[idx].img;
+    }
+    particleMode = idx;
+    if(swapTimer){ clearTimeout(swapTimer); }
+    tradeName.classList.add("swap");
+    tradeAside.classList.add("swap");
+    tradeCaption.classList.add("swap");
+    swapTimer = setTimeout(function(){
+      tradeName.textContent = TRADES[idx].name;
+      tradeAside.textContent = TRADES[idx].aside;
+      tradeCaption.textContent = TRADES[idx].caption;
+      tradeName.classList.remove("swap");
+      tradeAside.classList.remove("swap");
+      tradeCaption.classList.remove("swap");
+    }, 200);
+  }
+  function setTradeTarget(idx){
+    tradeTarget = Math.max(0, Math.min(2, idx));
+    if(Math.abs(parseFloat(tradeSlider.value) - tradeTarget) > .001){
+      tradeSlider.value = tradeTarget;
+    }
+  }
+  tradeSlider.addEventListener("input", function(){
+    tradeTarget = parseFloat(tradeSlider.value);
+  });
+  tradeSlider.addEventListener("change", function(){
+    setTradeTarget(Math.round(parseFloat(tradeSlider.value)));
+  });
+  tradeSlider.addEventListener("keydown", function(e){
+    if(e.key === "ArrowRight" || e.key === "ArrowUp"){
+      e.preventDefault(); setTradeTarget(Math.round(tradeTarget) + 1);
+    }
+    if(e.key === "ArrowLeft" || e.key === "ArrowDown"){
+      e.preventDefault(); setTradeTarget(Math.round(tradeTarget) - 1);
+    }
+  });
+  tradeItems.forEach(function(item){
+    item.addEventListener("click", function(){
+      setTradeTarget(parseInt(item.getAttribute("data-trade"), 10));
+    });
+  });
+  ticks.forEach(function(t){
+    t.addEventListener("click", function(){
+      setTradeTarget(parseInt(t.getAttribute("data-goto"), 10));
+    });
+  });
+  renderTradeRow();
+
+  /* ---------- SCÈNE ÉPINGLÉE AU SCROLL ----------
+     Zone de 300 vh, conteneur sticky plein écran. La progression
+     du scroll est lissée par lerp dans une boucle rAF : l'image du
+     métier choisi entre géante à droite, traverse l'écran en
+     grandissant, puis recule vers la gauche pendant que le fond
+     passe du brun café au vert forêt et que le titre change
+     en trois temps. Des particules propres au métier flottent
+     en parallaxe à différentes profondeurs. */
+  var pinZone = document.querySelector(".pinned-zone");
+  var pinStage = document.getElementById("pinned-stage");
+  var pinMedia = document.getElementById("pinned-media");
+  var pinTitles = Array.prototype.slice.call(document.querySelectorAll(".pinned-title"));
+  var pinStepEls = document.querySelectorAll("#pinned-steps span");
+  var pinCanvas = document.getElementById("pin-particles");
+  var pinCtx = pinCanvas ? pinCanvas.getContext("2d") : null;
+  var pinSmooth = 0, pinTargetP = 0;
+  var TITLE_CENTERS = [0.16, 0.5, 0.84];
+
+  var PMODES = [
+    { cols:["255,255,255","205,228,246"], vyMin:.25,  vyMax:.8,   sway:1,   flicker:false }, /* neige qui tombe */
+    { cols:["168,222,246","224,246,255"], vyMin:-.6,  vyMax:-.22, sway:.6,  flicker:false }, /* air frais qui monte */
+    { cols:["255,176,84","255,122,48"],   vyMin:-1.15, vyMax:-.5, sway:.35, flicker:true }   /* étincelles */
+  ];
+  var parts = [];
+  var PW = 0, PH = 0;
+  function sizePinCanvas(){
+    if(!pinCanvas || !pinStage){ return; }
+    var dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    PW = pinStage.offsetWidth;
+    PH = pinStage.offsetHeight;
+    pinCanvas.width = Math.round(PW * dpr);
+    pinCanvas.height = Math.round(PH * dpr);
+    pinCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if(!parts.length){
+      for(var i = 0; i < 80; i++){
+        parts.push({
+          x: Math.random(), y: Math.random(),
+          z: .35 + Math.random() * .65,
+          r: .9 + Math.random() * 2.5,
+          s: .6 + Math.random() * .9,
+          ph: Math.random() * Math.PI * 2,
+          c: Math.floor(Math.random() * 2)
+        });
+      }
+    }
+  }
+  function drawParticles(t, p){
+    if(!pinCtx || !PW || !PH){ return; }
+    var mode = PMODES[particleMode] || PMODES[0];
+    pinCtx.clearRect(0, 0, PW, PH);
+    for(var i = 0; i < parts.length; i++){
+      var pt = parts[i];
+      var vy = mode.vyMin + (mode.vyMax - mode.vyMin) * pt.s;
+      pt.y += vy * pt.z * pt.s * .0016;
+      if(pt.y > 1.02){ pt.y = -.02; pt.x = Math.random(); }
+      if(pt.y < -.02){ pt.y = 1.02; pt.x = Math.random(); }
+      var px = (pt.x + Math.sin(t / 1400 + pt.ph) * .006 * mode.sway * pt.z) * PW;
+      var py = (((pt.y - p * .22 * pt.z) % 1) + 1) % 1 * PH;
+      var alpha = .22 + pt.z * .55;
+      if(mode.flicker){ alpha *= .68 + .32 * Math.sin(t / 90 + pt.ph); }
+      pinCtx.beginPath();
+      pinCtx.arc(px, py, pt.r * pt.z * 1.7, 0, Math.PI * 2);
+      pinCtx.fillStyle = "rgba(" + mode.cols[pt.c] + "," + alpha.toFixed(2) + ")";
+      pinCtx.fill();
+    }
+  }
+  function renderPin(p, t){
+    pinStage.style.background = "linear-gradient(180deg," +
+      hexLerp("#482814", "#1E4634", p) + "," +
+      hexLerp("#2D2514", "#143324", p) + ")";
+    if(pinMedia){
+      var vw = window.innerWidth;
+      var x, s, tt;
+      if(p < .5){
+        tt = p / .5;
+        x = (.42 - .40 * tt) * vw;
+        s = .92 + .26 * tt;
+      } else {
+        tt = (p - .5) / .5;
+        x = (.02 - .40 * tt) * vw;
+        s = 1.18 - .22 * tt;
+      }
+      var rot = (p - .5) * 5;
+      var bobY = Math.sin(p * Math.PI) * -14;
+      pinMedia.style.transform = "translate(-50%,-50%)" +
+        " translateX(" + x.toFixed(1) + "px)" +
+        " translateY(" + bobY.toFixed(1) + "px)" +
+        " scale(" + s.toFixed(3) + ")" +
+        " rotate(" + rot.toFixed(2) + "deg)";
+    }
+    pinTitles.forEach(function(title, i){
+      var c = TITLE_CENTERS[i];
+      var vis = clamp01(1 - Math.abs(p - c) / .30);
+      vis = vis * vis * (3 - 2 * vis);
+      title.style.opacity = vis.toFixed(3);
+      title.style.transform = "translateY(" + ((c - p) * 110).toFixed(1) + "px)";
+    });
+    var phase = p < .36 ? 0 : (p < .70 ? 1 : 2);
+    pinStepEls.forEach(function(sp, i){ sp.classList.toggle("hot", i === phase); });
+    drawParticles(t, p);
+  }
+  function scrollLoop(t){
+    /* Sélecteur : interpolation douce vers la cible du slider. */
+    tradePos += (tradeTarget - tradePos) * .085;
+    if(Math.abs(tradeTarget - tradePos) < .0006){ tradePos = tradeTarget; }
+    renderTradeRow();
+    var act = Math.round(tradePos);
+    if(act !== activeTrade){ onActiveTrade(act); }
+
+    /* Scène épinglée : progression lissée, rendue quand elle est visible. */
+    if(pinZone && pinStage){
+      var r = pinZone.getBoundingClientRect();
+      var total = pinZone.offsetHeight - window.innerHeight;
+      pinTargetP = total > 0 ? clamp01(-r.top / total) : 0;
+      pinSmooth += (pinTargetP - pinSmooth) * .09;
+      if(Math.abs(pinTargetP - pinSmooth) < .0004){ pinSmooth = pinTargetP; }
+      var visible = r.bottom > -80 && r.top < window.innerHeight + 80;
+      if(visible){ renderPin(pinSmooth, t || 0); }
+    }
+    requestAnimationFrame(scrollLoop);
+  }
+  sizePinCanvas();
+  window.addEventListener("resize", sizePinCanvas);
+  requestAnimationFrame(scrollLoop);
 
   /* ---------- CARROUSEL COVERFLOW ---------- */
   var cards = Array.prototype.slice.call(document.querySelectorAll(".cf-card"));
