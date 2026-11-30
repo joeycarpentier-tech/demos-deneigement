@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>SEDNA — Plomberie résidentielle et commerciale | Sorel-Tracy</title>
+<meta name="description" content="Plomberie Sedna inc. : plomberie résidentielle et commerciale à Sorel-Tracy. Débouchage, urgences, chauffe-eau, inspection par caméra, inspection après sinistre, valve anti-retour. Membre CMMTQ. 438 525-2425.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abysses:#03101d; --profondeur:#062033; --panneau:#0a2c44;
+  --turquoise:#2dd4bf; --turquoise-fonce:#0d9488; --ecume:#eaf7f4;
+  --gris:#9db8c4; --ligne:rgba(234,247,244,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--abysses);color:var(--ecume);font-family:"Inter",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--turquoise);color:#03101d}
+img{display:block;max-width:100%}
+a{color:inherit}
+.display{font-family:"Sora",sans-serif;font-weight:800;line-height:1;letter-spacing:-.01em}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.demo-band{background:#000;color:#8fe8d8;text-align:center;font-size:.78rem;font-weight:600;padding:7px 14px;border-bottom:1px solid var(--ligne);position:relative;z-index:80}
+.gouttes{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.gouttes i{position:absolute;bottom:-12vh;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(45,212,191,.5),rgba(45,212,191,.06));animation:monte linear infinite}
+@keyframes monte{from{transform:translateY(0)}to{transform:translateY(-125vh)}}
+/* ---------- Préchargeur : la jauge se remplit ---------- */
+#loader{position:fixed;inset:0;z-index:300;background:#02090f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#loader .mot{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(3rem,11vw,7rem);letter-spacing:.08em;overflow:hidden}
+#loader .mot span{display:inline-block;transform:translateY(110%)}
+#loader .mot .t{color:var(--turquoise)}
+#loader .jauge{width:min(420px,70vw);height:26px;border:1px solid rgba(45,212,191,.4);border-radius:999px;overflow:hidden;position:relative;background:rgba(45,212,191,.06)}
+#loader .jauge i{position:absolute;left:0;bottom:0;top:0;width:0%;background:linear-gradient(90deg,var(--turquoise-fonce),var(--turquoise));display:block}
+#loader .jauge i::after{content:"";position:absolute;right:-2px;top:-4px;bottom:-4px;width:14px;border-radius:50%;background:rgba(234,247,244,.55);filter:blur(2px)}
+#loader .pct{font-family:"Sora",sans-serif;font-weight:700;font-size:1rem;color:var(--turquoise);letter-spacing:.3em}
+#loader .sous{font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gris)}
+/* ---------- Curseur ---------- */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:250;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor-dot{width:8px;height:8px;background:var(--turquoise)}
+.cursor-ring{width:38px;height:38px;border:1.5px solid rgba(45,212,191,.75);transition:width .25s,height .25s,background .25s;display:flex;align-items:center;justify-content:center}
+.cursor-ring.gros{width:84px;height:84px;background:rgba(45,212,191,.92)}
+.cursor-ring .vue{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#03101d;opacity:0;transition:opacity .2s}
+.cursor-ring.gros .vue{opacity:1}
+@media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+/* ---------- Barre haute ---------- */
+.topbar{position:fixed;top:28px;left:0;right:0;z-index:60;mix-blend-mode:difference;color:#fff}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1360px;margin:0 auto}
+.topbar .mot{font-family:"Sora",sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:.16em;text-transform:uppercase}
+.topbar nav{display:flex;gap:26px}
+.topbar nav a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.topbar .tel{font-weight:700;font-size:.92rem;text-decoration:none}
+/* ---------- Héros ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero .fond{position:absolute;inset:0;will-change:transform}
+.hero .fond img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:saturate(.95)}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,16,29,.5) 0%,rgba(3,16,29,.08) 30%,rgba(3,16,29,.55) 62%,rgba(3,16,29,.98) 100%);pointer-events:none}
+#vagues{position:absolute;left:0;right:0;bottom:0;width:100%;height:34vh;pointer-events:none;z-index:2}
+.hero-side{position:absolute;top:50%;right:22px;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(234,247,244,.75);z-index:3}
+.hero-in{position:relative;z-index:3;padding:0 28px 30px;max-width:1360px;margin:0 auto;width:100%}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.hero-meta .tag{font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(234,247,244,.4);border-radius:999px;padding:7px 14px}
+.hero-meta .tag.plein{background:var(--turquoise);border-color:var(--turquoise);color:#03101d}
+.hero h1{font-size:clamp(3.4rem,15vw,13rem);white-space:normal;overflow-wrap:break-word;line-height:.92}
+.hero h1 .lt{display:inline-block;will-change:transform}
+.hero h1 .t{color:var(--turquoise)}
+.hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;margin-top:14px}
+.hero-sub p{max-width:540px;font-size:1.06rem;color:#d3e6e2}
+.hero-sub p strong{color:#fff}
+.hero-sub .souris-only{color:var(--turquoise);font-style:normal;font-weight:600}
+@media (hover:none),(pointer:coarse){.souris-only{display:none}}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--turquoise);color:#03101d;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:999px;font-size:.98rem;border:none;cursor:pointer;white-space:nowrap;will-change:transform}
+.btn-ligne{background:transparent;color:var(--ecume);border:1.5px solid rgba(234,247,244,.55)}
+.scroll-cue{display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);margin-top:24px}
+.scroll-cue .trait{width:64px;height:1px;background:var(--turquoise);position:relative;overflow:hidden}
+.scroll-cue .trait::after{content:"";position:absolute;inset:0;background:var(--ecume);transform:translateX(-100%);animation:glisse 2.2s infinite}
+@keyframes glisse{55%{transform:translateX(0)}100%{transform:translateX(100%)}}
+/* ---------- Marquee ---------- */
+.marquee{background:var(--turquoise);color:#03101d;overflow:hidden;padding:13px 0;transform:rotate(-1deg) scale(1.03);margin-top:30px;position:relative;z-index:4}
+.marquee .piste{display:flex;width:max-content;animation:defile 26s linear infinite}
+.marquee span{font-family:"Sora",sans-serif;font-weight:800;text-transform:uppercase;font-size:1.3rem;letter-spacing:.05em;padding:0 18px;white-space:nowrap}
+.marquee span i{font-style:normal;opacity:.45;padding-left:36px}
+@keyframes defile{to{transform:translateX(-50%)}}
+/* ---------- Manifeste ---------- */
+.manifeste{padding:130px 0 100px;position:relative;z-index:2}
+.manifeste .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--turquoise);margin-bottom:24px}
+.manifeste p{font-family:"Sora",sans-serif;font-weight:700;font-size:clamp(1.9rem,4.4vw,3.8rem);line-height:1.18;max-width:1180px}
+.manifeste p .mot{opacity:.13}
+.manifeste p .t{color:var(--turquoise)}
+/* ---------- Services : cartes avec montée d'eau ---------- */
+.services{padding:20px 0 110px;position:relative;z-index:2}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--ligne);padding-top:22px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(2.6rem,6.5vw,5rem)}
+.sec-head .note{color:var(--gris);font-size:.9rem;max-width:320px;text-align:right}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc-card{position:relative;border:1px solid var(--ligne);border-radius:18px;overflow:hidden;background:var(--panneau);text-decoration:none;display:flex;flex-direction:column;min-height:420px;isolation:isolate}
+.svc-card .img{position:relative;height:210px;overflow:hidden;flex:none}
+.svc-card .img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.svc-card:hover .img img{transform:scale(1.07)}
+.svc-card .eau{position:absolute;left:0;right:0;bottom:0;height:0%;background:linear-gradient(180deg,rgba(45,212,191,0),rgba(13,148,136,.55));transition:height .6s ease;z-index:1}
+.svc-card:hover .eau{height:100%}
+.svc-card .corps{position:relative;z-index:2;padding:24px 22px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.svc-card .num{font-family:"Sora",sans-serif;font-weight:800;font-size:.95rem;color:var(--turquoise);letter-spacing:.1em}
+.svc-card h3{font-family:"Sora",sans-serif;font-weight:800;font-size:1.45rem;line-height:1.1}
+.svc-card p{color:var(--gris);font-size:.94rem;flex:1}
+.svc-card .lien{font-weight:700;font-size:.88rem;letter-spacing:.06em;color:var(--turquoise);text-transform:uppercase}
+.illus{font-size:.72rem;color:var(--gris);margin-top:10px}
+/* ---------- Jauge : le niveau monte au scroll ---------- */
+.jauge-sec{background:var(--profondeur);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:96px 0;position:relative;z-index:2;overflow:hidden}
+.jauge-grid{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:center}
+.jauge-sec h2{font-size:clamp(2.4rem,5.5vw,4.2rem);margin-bottom:14px}
+.jauge-sec .intro{color:var(--gris);max-width:560px;font-size:1.02rem}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+.chiffre .gros{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(2.8rem,5.5vw,4.6rem);line-height:1}
+.chiffre .gros em{font-style:normal;color:var(--turquoise)}
+.chiffre .lbl{color:var(--gris);font-size:.92rem;margin-top:8px;max-width:230px}
+.reservoir{position:relative;width:280px;height:380px;margin:0 auto;border:2px solid rgba(45,212,191,.5);border-radius:22px 22px 14px 14px;overflow:hidden;background:rgba(45,212,191,.04)}
+.reservoir .remplissage{position:absolute;left:0;right:0;bottom:0;height:8%;background:linear-gradient(180deg,rgba(45,212,191,.75),rgba(13,148,136,.9))}
+.reservoir .remplissage::before{content:"";position:absolute;left:-50%;top:-14px;width:200%;height:28px;background:radial-gradient(ellipse at center,rgba(234,247,244,.5) 0%,transparent 65%);animation:houle 3.2s ease-in-out infinite alternate}
+@keyframes houle{from{transform:translateX(-4%) scaleY(.7)}to{transform:translateX(4%) scaleY(1.15)}}
+.reservoir .graduations{position:absolute;right:12px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 0;font-size:.7rem;font-weight:700;letter-spacing:.12em;color:rgba(234,247,244,.6);z-index:2}
+.reservoir .etiquette{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:"Sora",sans-serif;font-weight:800;font-size:1rem;color:var(--ecume);z-index:2;text-shadow:0 1px 6px rgba(3,16,29,.8)}
+/* ---------- Confiance ---------- */
+.confiance{padding:120px 0;position:relative;z-index:2}
+.conf-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+.confiance h2{font-size:clamp(2.4rem,5.5vw,4.2rem);margin-bottom:18px}
+.confiance p{color:#c8dde0;max-width:600px;font-size:1.02rem}
+.confiance p+p{margin-top:14px}
+.confiance .badge-cmmtq{margin-top:30px;display:inline-flex;align-items:center;gap:14px;background:var(--ecume);color:#062033;border-radius:14px;padding:16px 20px}
+.confiance .badge-cmmtq .sigle{font-family:"Sora",sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:.04em}
+.confiance .badge-cmmtq p{color:#3c5563;font-size:.88rem;max-width:340px;margin:0}
+.conf-photo{border-radius:18px;overflow:hidden;position:relative}
+.conf-photo img{width:100%;height:100%;min-height:340px;object-fit:cover;will-change:transform}
+.conf-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 14px;background:linear-gradient(transparent,rgba(3,16,29,.92));font-size:.85rem;color:#d3e6e2}
+/* ---------- Galerie ---------- */
+.galerie{padding:20px 0 120px;position:relative;z-index:2}
+.gal-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.gal-item{border-radius:18px;overflow:hidden;position:relative}
+.gal-item.grand{grid-row:span 2}
+.gal-item img{width:100%;height:100%;min-height:300px;object-fit:cover;will-change:transform}
+.gal-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:52px 20px 16px;background:linear-gradient(transparent,rgba(3,16,29,.92));display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.gal-item figcaption .t{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(1.2rem,2.2vw,1.7rem);line-height:1.05}
+.gal-item figcaption .d{color:#cfd4d8;font-size:.85rem;text-align:right;max-width:220px}
+/* ---------- Contact ---------- */
+.cta{padding:30px 0 110px;position:relative;z-index:2}
+.cta .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--turquoise);margin-bottom:16px}
+.cta h2{font-size:clamp(3rem,9vw,8rem)}
+.cta h2 .t{color:var(--turquoise)}
+.cta .tel-gros{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(2rem,6.4vw,5rem);color:var(--ecume);text-decoration:none;display:inline-block;margin:16px 0 34px;border-bottom:4px solid var(--turquoise);line-height:1.1;transition:color .2s;overflow-wrap:break-word}
+.cta .tel-gros:hover{color:var(--turquoise)}
+.cta .adresse{color:var(--gris);font-size:1rem;margin-bottom:30px}
+.form-carte{background:var(--panneau);border:1px solid var(--ligne);border-radius:16px;padding:30px;max-width:760px}
+.form-carte h3{font-family:"Sora",sans-serif;font-weight:800;font-size:1.4rem;margin-bottom:6px}
+.form-carte p{color:var(--gris);font-size:.93rem;margin-bottom:18px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.champs .plein{grid-column:1/-1}
+label{font-size:.82rem;font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #23465c;border-radius:9px;font:inherit;font-size:.95rem;background:#041525;color:var(--ecume)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--turquoise);border-color:var(--turquoise)}
+textarea{resize:vertical;min-height:90px}
+.ok-msg{display:none;background:#0b352e;border:1.5px solid #2dd4bf;color:#b9f2e6;border-radius:9px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:.93rem}
+.demo-note{border:1.5px dashed #2a6b60;color:#8fe8d8;border-radius:9px;padding:10px 14px;margin-top:16px;font-size:.87rem;font-weight:600}
+footer{border-top:1px solid var(--ligne);padding:44px 0 0;color:var(--gris);font-size:.9rem;overflow:hidden;position:relative;z-index:2}
+footer .cols{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;padding-bottom:34px}
+footer a{color:var(--gris);text-decoration:none}
+footer a:hover{color:var(--turquoise)}
+footer .geant{font-family:"Sora",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(4rem,15.5vw,15.5rem);line-height:.82;text-align:center;color:rgba(234,247,244,.1);white-space:nowrap;transform:translateY(18%);user-select:none}
+.reveal{opacity:0;transform:translateY(38px)}
+.no-anim .reveal{opacity:1;transform:none}
+.no-anim .manifeste p .mot{opacity:1}
+.no-anim .gouttes{display:none}
+@media (max-width:900px){
+  .topbar{top:24px}.topbar nav{display:none}
+  .hero-side{display:none}
+  .svc-grid{grid-template-columns:1fr}
+  .svc-card{min-height:0}
+  .jauge-grid{grid-template-columns:1fr;gap:40px}
+  .chiffres{grid-template-columns:1fr 1fr}
+  .conf-grid{grid-template-columns:1fr;gap:34px}
+  .gal-grid{grid-template-columns:1fr}
+  .gal-item.grand{grid-row:auto}
+  .sec-head .note{display:none}
+  .champs{grid-template-columns:1fr}
+  .manifeste{padding:84px 0 64px}
+}
+/* ---------- Ajustements petits écrans (390 px) ---------- */
+@media (max-width:480px){
+  .wrap{padding:0 18px}
+  .topbar-in{padding:14px 18px}
+  .hero-in{padding:0 18px 24px}
+  .chiffres{grid-template-columns:1fr;gap:20px}
+  .form-carte{padding:20px}
+  .reservoir{width:min(280px,100%)}
+  .confiance .badge-cmmtq{flex-wrap:wrap}
+  .gal-item figcaption .d{max-width:150px}
+  .manifeste{padding:64px 0 48px}
+  .cta .tel-gros{font-size:clamp(1.7rem,8vw,5rem)}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-band">Proposition conceptuelle — démo non officielle réalisée à titre de proposition. Ce site n'est pas le site officiel de l'entreprise.</div>
+
+<div class="gouttes" aria-hidden="true"><i style="left:6%;width:7px;height:7px;animation-duration:17s;animation-delay:-4s"></i><i style="left:18%;width:4px;height:4px;animation-duration:13s;animation-delay:-9s"></i><i style="left:31%;width:9px;height:9px;animation-duration:21s;animation-delay:-2s"></i><i style="left:47%;width:5px;height:5px;animation-duration:15s;animation-delay:-12s"></i><i style="left:59%;width:8px;height:8px;animation-duration:19s;animation-delay:-6s"></i><i style="left:73%;width:4px;height:4px;animation-duration:12s;animation-delay:-1s"></i><i style="left:86%;width:10px;height:10px;animation-duration:23s;animation-delay:-8s"></i><i style="left:94%;width:5px;height:5px;animation-duration:14s;animation-delay:-11s"></i></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span class="vue">Voir</span></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="mot"><span>S</span><span>E</span><span>D</span><span>N</span><span class="t">A</span></div>
+  <div class="jauge"><i id="loader-jauge"></i></div>
+  <div class="pct"><span id="loader-pct">0</span> %</div>
+  <div class="sous">Plomberie · Sorel-Tracy</div>
+</div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="mot">Sedna</div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#confiance">Confiance</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="tel" href="tel:+14385252425">438 525-2425</a>
+  </div>
+</div>
+
+<!-- HÉROS -->
+<header class="hero" id="accueil">
+  <div class="fond">
+    <img id="hero-img" src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1800&q=80" alt="Plombier professionnel au travail avec une clé à molette">
+  </div>
+  <div class="voile"></div>
+  <canvas id="vagues" aria-hidden="true"></canvas>
+  <div class="hero-side">Plomberie — Sorel-Tracy — Résidentiel &amp; commercial</div>
+  <div class="hero-in">
+    <div class="hero-meta">
+      <span class="tag plein">Membre CMMTQ</span>
+      <span class="tag">Résidentiel &amp; commercial</span>
+      <span class="tag">Sorel-Tracy</span>
+    </div>
+    <h1 class="display" id="hero-titre" aria-label="Sedna">SED<span class="t">N</span>A</h1>
+    <div class="hero-sub">
+      <p><strong>La plomberie qui coule de source.</strong> Débouchage, urgences, chauffe-eau, inspection par caméra : une équipe de métier, à Sorel-Tracy, pour les maisons comme pour les commerces. <span class="souris-only">Survolez l'eau en bas de l'écran — elle répond à votre curseur.</span></p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn magnet" href="#contact">Nous joindre</a>
+        <a class="btn btn-ligne magnet" href="#services">Voir les services</a>
+      </div>
+    </div>
+    <div class="scroll-cue"><span class="trait"></span> Défiler</div>
+    <p class="illus">Photo d'illustration</p>
+  </div>
+</header>
+
+<!-- MARQUISE -->
+<div class="marquee" aria-hidden="true">
+  <div class="piste">
+    <span>Débouchage <i>///</i></span><span>Urgences <i>///</i></span><span>Chauffe-eau <i>///</i></span><span>Inspection par caméra <i>///</i></span><span>Inspection après sinistre <i>///</i></span><span>Valve anti-retour <i>///</i></span>
+    <span>Débouchage <i>///</i></span><span>Urgences <i>///</i></span><span>Chauffe-eau <i>///</i></span><span>Inspection par caméra <i>///</i></span><span>Inspection après sinistre <i>///</i></span><span>Valve anti-retour <i>///</i></span>
+  </div>
+</div>
+
+<!-- MANIFESTE -->
+<section class="manifeste">
+  <div class="wrap">
+    <p class="sur reveal">Le manifeste</p>
+    <p id="manifeste-texte">L'eau trouve toujours son chemin. Nous, on la remet à sa place — proprement, durablement, et avec le souci du travail bien fait.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Services</h2>
+      <p class="note">Six spécialités, un seul réflexe : régler le problème à la source. Survolez une carte — l'eau monte.</p>
+    </div>
+    <div class="svc-grid">
+      <a class="svc-card reveal" href="#contact" data-curseur="Joindre">
+        <span class="img"><img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=1200&q=80" alt="Plombier intervenant sous un évier" loading="lazy"><span class="eau"></span></span>
+        <span class="corps">
+          <span class="num">/ 01</span>
+          <h3>Débouchage</h3>
+          <p>Éviers, toilettes, drains : on dégage ce qui bloque et on remet l'eau en circulation, sans dégâts autour.</p>
+          <span class="lien">Nous joindre →</span>
+        </span>
+      </a>
+      <a class="svc-card reveal" href="#contact" data-curseur="Joindre">
+        <span class="img"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=80" alt="Technicien en intervention" loading="lazy"><span class="eau"></span></span>
+        <span class="corps">
+          <span class="num">/ 02</span>
+          <h3>Urgences</h3>
+          <p>Fuite, dégât d'eau, tuyau qui lâche : une intervention rapide quand chaque minute compte.</p>
+          <span class="lien">Nous joindre →</span>
+        </span>
+      </a>
+      <a class="svc-card reveal" href="#contact" data-curseur="Joindre">
+        <span class="img"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80" alt="Robinet d'eau courante" loading="lazy"><span class="eau"></span></span>
+        <span class="corps">
+          <span class="num">/ 03</span>
+          <h3>Chauffe-eau</h3>
+          <p>Installation et réparation de chauffe-eau, pour retrouver l'eau chaude sans attendre.</p>
+          <span class="lien">Nous joindre →</span>
+        </span>
+      </a>
+      <a class="svc-card reveal" href="#contact" data-curseur="Joindre">
+        <span class="img"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80" alt="Technicien inspectant une installation" loading="lazy"><span class="eau"></span></span>
+        <span class="corps">
+          <span class="num">/ 04</span>
+          <h3>Inspection par caméra</h3>
+          <p>On regarde à l'intérieur des conduits avant de décider quoi que ce soit — voir avant de creuser.</p>
+          <span class="lien">Nous joindre →</span>
+        </span>
+      </a>
+      <a class="svc-card reveal" href="#contact" data-curseur="Joindre">
+        <span class="img"><img src="https://images.unsplash.com/photo-1504893524553-b855bce32c67?auto=format&fit=crop&w=1200&q=80" alt="Cours d'eau" loading="lazy"><span class="eau"></span></span>
+        <span class="corps">
+          <span class="num">/ 05</span>
+          <h3>Inspection après sinistre</h3>
+          <p>Après un dégât d'eau, on inspecte l'installation pour établir ce qui doit être réparé — et dans quel ordre.</p>
+          <span class="lien">Nous joindre →</span>
+        </span>
+      </a>
+      <a class="svc-card reveal" href="#contact" data-curseur="Joindre">
+        <span class="img"><img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1200&q=80" alt="Salle de bain" loading="lazy"><span class="eau"></span></span>
+        <span class="corps">
+          <span class="num">/ 06</span>
+          <h3>Valve anti-retour</h3>
+          <p>Installation de clapet anti-retour : une protection contre les refoulements d'égout, pour les maisons du secteur.</p>
+          <span class="lien">Nous joindre →</span>
+        </span>
+      </a>
+    </div>
+    <p class="illus reveal">Photos d'illustration</p>
+  </div>
+</section>
+
+<!-- JAUGE : LE NIVEAU MONTE AU SCROLL -->
+<section class="jauge-sec" id="jauge">
+  <div class="wrap jauge-grid">
+    <div>
+      <h2 class="display reveal">Le niveau monte.<br>La confiance aussi.</h2>
+      <p class="intro reveal">Une page Facebook active, une fiche Yelp à jour avec 39 photos, six services offerts : Plomberie Sedna inc. fait partie du paysage de Sorel-Tracy. Continuez de défiler — le réservoir se remplit.</p>
+      <div class="chiffres">
+        <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="210">0</span></div><div class="lbl">abonnés sur la page Facebook de l'entreprise</div></div>
+        <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="39">0</span></div><div class="lbl">photos sur la fiche Yelp, mise à jour en novembre 2026</div></div>
+        <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="6">0</span></div><div class="lbl">services offerts, du débouchage à la valve anti-retour</div></div>
+      </div>
+    </div>
+    <div class="reservoir reveal" aria-hidden="true">
+      <div class="remplissage" id="remplissage"></div>
+      <div class="graduations"><span>PLEIN</span><span>3/4</span><span>1/2</span><span>1/4</span><span>VIDE</span></div>
+      <div class="etiquette">SEDNA</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIANCE -->
+<section class="confiance" id="confiance">
+  <div class="wrap conf-grid">
+    <div>
+      <p class="sur reveal" style="font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--turquoise);margin-bottom:24px">La confiance du milieu</p>
+      <h2 class="display reveal">Une entreprise<br>du milieu.</h2>
+      <p class="reveal">Plomberie Sedna inc. est membre de la Corporation des maîtres mécaniciens en tuyauterie du Québec (CMMTQ) — l'entreprise affiche le sceau du métier sur sa page Facebook, dans une publication du 7 mai 2025.</p>
+      <p class="reveal">Sa page Facebook est active, avec 210 abonnés, et sa fiche Yelp, mise à jour en novembre 2026, compte 39 photos. Une présence suivie, à Sorel-Tracy.</p>
+      <div class="badge-cmmtq reveal">
+        <span class="sigle">CMMTQ</span>
+        <p><strong>Membre de la Corporation des maîtres mécaniciens en tuyauterie du Québec</strong> — le sceau du métier, affiché par l'entreprise.</p>
+      </div>
+    </div>
+    <figure class="conf-photo reveal">
+      <img id="conf-img" src="https://images.unsplash.com/photo-1504893524553-b855bce32c67?auto=format&fit=crop&w=1400&q=80" alt="Cours d'eau limpide" loading="lazy">
+      <figcaption>Sorel-Tracy, au fil de l'eau <span style="display:block;font-size:.72rem;color:#9db8c4">Photo d'illustration</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="galerie" id="galerie">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Le métier, en images</h2>
+      <p class="note">Des gestes précis, des installations propres. Les photos défilent doucement — comme l'eau.</p>
+    </div>
+    <div class="gal-grid">
+      <figure class="gal-item grand reveal" data-curseur="Voir">
+        <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1400&q=80" alt="Lavabo de salle de bain moderne" loading="lazy">
+        <figcaption><span class="t">Salles de bain</span><span class="d">Installations soignées, finitions propres — Photo d'illustration</span></figcaption>
+      </figure>
+      <figure class="gal-item reveal" data-curseur="Voir">
+        <img src="https://images.unsplash.com/photo-1585412727339-54e4bae3bbf9?auto=format&fit=crop&w=1200&q=80" alt="Tuyauterie et raccords" loading="lazy">
+        <figcaption><span class="t">Tuyauterie</span><span class="d">Raccords et conduits — Photo d'illustration</span></figcaption>
+      </figure>
+      <figure class="gal-item reveal" data-curseur="Voir">
+        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80" alt="Eau courante au robinet" loading="lazy">
+        <figcaption><span class="t">Eau courante</span><span class="d">Le résultat qu'on attend — Photo d'illustration</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <p class="sur reveal">Un problème d'eau ? Un projet ?</p>
+    <h2 class="display reveal">Appelez <span class="t">Sedna</span></h2>
+    <a class="tel-gros reveal" href="tel:+14385252425">438 525-2425</a>
+    <p class="adresse reveal">3284, chemin du Golf, Sorel-Tracy</p>
+    <form class="form-carte reveal" id="form-sedna">
+      <h3>Demande express</h3>
+      <p>Quelques champs, une minute : décrivez votre besoin et voyez comment une demande se présenterait sur un site moderne.</p>
+      <div class="champs">
+        <div><label for="d-nom">Nom *</label><input id="d-nom" required autocomplete="name"></div>
+        <div><label for="d-tel">Téléphone *</label><input id="d-tel" required type="tel" autocomplete="tel"></div>
+        <div class="plein"><label for="d-service">Votre besoin *</label>
+          <select id="d-service" required>
+            <option value="">Choisir…</option>
+            <option>Débouchage</option>
+            <option>Urgence — fuite ou dégât d'eau</option>
+            <option>Chauffe-eau</option>
+            <option>Inspection par caméra</option>
+            <option>Inspection après sinistre</option>
+            <option>Valve anti-retour (clapet)</option>
+            <option>Autre besoin en plomberie</option>
+          </select></div>
+        <div class="plein"><label for="d-msg">Décrivez votre situation</label><textarea id="d-msg" placeholder="Ex. : évier de cuisine bouché depuis hier…"></textarea></div>
+      </div>
+      <p class="demo-note">Démonstration — ce formulaire est une maquette : aucune demande réelle n'est transmise à l'entreprise.</p>
+      <p style="margin-top:16px"><button class="btn magnet" type="submit">Simuler la demande</button></p>
+      <div class="ok-msg">Simulation terminée. Aucune demande n'a été transmise à l'entreprise.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><strong style="color:var(--ecume)">Plomberie Sedna inc.</strong></p>
+      <p style="margin-top:6px">3284, chemin du Golf, Sorel-Tracy</p>
+    </div>
+    <div>
+      <p>Plomberie résidentielle et commerciale</p>
+      <p style="margin-top:6px"><a href="tel:+14385252425">438 525-2425</a></p>
+    </div>
+    <div>
+      <p>Proposition conceptuelle — démo non officielle.</p>
+      <p style="margin-top:6px">© 2026 Plomberie Sedna inc.</p>
+    </div>
+  </div>
+  <div class="geant" aria-hidden="true">SEDNA</div>
+</footer>
+
+<!-- Formulaire : script indépendant (vanilla, aucune dépendance) -->
+<script>
+(function(){
+  var form=document.getElementById('form-sedna');
+  if(!form){ return; }
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var msg=form.querySelector('.ok-msg');
+    if(msg){ msg.style.display='block'; }
+    var btn=form.querySelector('button[type="submit"]');
+    if(btn){ btn.disabled=true; btn.textContent='Demande simulée'; }
+  });
+})();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+window.__sednaWatchdog=setTimeout(function(){
+  if(!window.gsap){
+    document.documentElement.classList.add('no-anim');
+    var l=document.getElementById('loader'); if(l) l.style.display='none';
+    document.querySelectorAll('.compteur').forEach(function(el){ el.textContent=el.dataset.cible; });
+    var r=document.getElementById('remplissage'); if(r) r.style.height='88%';
+  }
+},2600);
+</script>
+<script>
+(function(){
+  if(!window.gsap){ return; }
+  clearTimeout(window.__sednaWatchdog);
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- Défilement fluide (Lenis) ---------- */
+  var lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({ duration:1.25, smoothWheel:true });
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var cible=document.querySelector(a.getAttribute('href'));
+        if(cible){ e.preventDefault(); lenis.scrollTo(cible,{offset:-10}); }
+      });
+    });
+  }
+
+  /* ---------- Titre héros en lettres ---------- */
+  (function(){
+    var h1=document.getElementById('hero-titre');
+    var noeuds=Array.prototype.slice.call(h1.childNodes), html='';
+    noeuds.forEach(function(n){
+      if(n.nodeType===3){ n.textContent.split('').forEach(function(c){ html+='<span class="lt">'+c+'</span>'; }); }
+      else if(n.nodeType===1){ n.textContent.split('').forEach(function(c){ html+='<span class="lt '+n.className+'">'+c+'</span>'; }); }
+    });
+    h1.innerHTML=html;
+    gsap.set('#hero-titre .lt',{yPercent:110});
+  })();
+
+  /* ---------- Préchargeur : la jauge se remplit ---------- */
+  var pct={v:0};
+  gsap.timeline()
+    .to('#loader .mot span',{y:0,duration:.7,stagger:.05,ease:'power4.out'},0)
+    .to(pct,{v:100,duration:1.3,ease:'power2.inOut',onUpdate:function(){
+        document.getElementById('loader-pct').textContent=Math.round(pct.v);
+        document.getElementById('loader-jauge').style.width=pct.v+'%';
+      }},0)
+    .to('#loader .mot span',{y:'-110%',duration:.5,stagger:.04,ease:'power3.in'},'+=0.1')
+    .to('#loader',{yPercent:-100,duration:.85,ease:'power4.inOut'},'-=0.25')
+    .set('#loader',{display:'none'})
+    .to('#hero-titre .lt',{yPercent:0,duration:1,stagger:.055,ease:'power4.out'},'-=0.55')
+    .from('.hero-meta .tag',{y:24,opacity:0,duration:.6,stagger:.08,ease:'power3.out'},'-=0.6')
+    .from('.hero-sub > *',{y:30,opacity:0,duration:.7,stagger:.12,ease:'power3.out'},'-=0.45')
+    .from('.topbar',{y:-30,opacity:0,duration:.6,ease:'power3.out'},'-=0.5');
+
+  /* ---------- Héros : parallaxe + titre qui s'éloigne ---------- */
+  gsap.fromTo('.hero .fond',{scale:1.12},{scale:1,yPercent:10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#hero-titre',{yPercent:-24,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* ---------- Manifeste mot à mot ---------- */
+  (function(){
+    var p=document.getElementById('manifeste-texte');
+    p.innerHTML=p.textContent.trim().split(/\s+/).map(function(m){ return '<span class="mot">'+m+'</span>'; }).join(' ');
+    gsap.to('#manifeste-texte .mot',{opacity:1,stagger:.06,ease:'none',
+      scrollTrigger:{trigger:'.manifeste',start:'top 75%',end:'bottom 55%',scrub:true}});
+  })();
+
+  /* ---------- Révélations ---------- */
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+
+  /* ---------- Compteurs ---------- */
+  document.querySelectorAll('.compteur').forEach(function(el){
+    var cible=parseInt(el.dataset.cible,10), obj={v:0};
+    ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){
+      gsap.to(obj,{v:cible,duration:1.6,ease:'power2.out',onUpdate:function(){ el.textContent=Math.round(obj.v); }});
+    }});
+  });
+
+  /* ---------- Réservoir : le niveau monte au scroll ---------- */
+  gsap.fromTo('#remplissage',{height:'8%'},{height:'88%',ease:'none',
+    scrollTrigger:{trigger:'#jauge',start:'top 80%',end:'bottom 45%',scrub:true}});
+
+  /* ---------- Galerie : parallaxe douce ---------- */
+  gsap.utils.toArray('.gal-item img, #conf-img').forEach(function(img){
+    gsap.fromTo(img,{yPercent:-6},{yPercent:6,ease:'none',
+      scrollTrigger:{trigger:img.closest('figure'),start:'top bottom',end:'bottom top',scrub:true}});
+  });
+
+  /* ---------- Pied géant ---------- */
+  gsap.fromTo('footer .geant',{yPercent:46},{yPercent:18,ease:'none',
+    scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+  /* ---------- Curseur personnalisé ---------- */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var dot=document.querySelector('.cursor-dot'), ring=document.querySelector('.cursor-ring'), vue=ring.querySelector('.vue');
+    var dx=gsap.quickTo(dot,'x',{duration:.08,ease:'power2'}), dy=gsap.quickTo(dot,'y',{duration:.08,ease:'power2'});
+    var rx=gsap.quickTo(ring,'x',{duration:.38,ease:'power3'}), ry=gsap.quickTo(ring,'y',{duration:.38,ease:'power3'});
+    window.addEventListener('mousemove',function(e){ dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); });
+    document.querySelectorAll('a, button, [data-curseur]').forEach(function(el){
+      el.addEventListener('mouseenter',function(){ vue.textContent=el.getAttribute('data-curseur')||''; ring.classList.add('gros'); });
+      el.addEventListener('mouseleave',function(){ ring.classList.remove('gros'); });
+    });
+  } else {
+    document.querySelector('.cursor-dot').style.display='none';
+    document.querySelector('.cursor-ring').style.display='none';
+  }
+
+  /* ---------- Boutons magnétiques ---------- */
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.magnet').forEach(function(el){
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect();
+        gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.32,y:(e.clientY-r.top-r.height/2)*.32,duration:.4,ease:'power3.out'});
+      });
+      el.addEventListener('mouseleave',function(){ gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,0.4)'}); });
+    });
+  }
+
+  window.addEventListener('load',function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+<script>
+/* ================= VAGUES DU HÉROS — canvas 2D autonome ================= */
+(function(){
+  var canvas=document.getElementById('vagues');
+  if(!canvas){ return; }
+  var ctx=canvas.getContext('2d');
+  if(!ctx){ return; }
+  var W=0, H=0, t=0, sourisX=-9999, sourisCible=-9999, raf=null;
+  var reduit=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize(){
+    var r=canvas.getBoundingClientRect();
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    W=r.width; H=r.height;
+    canvas.width=Math.max(1,Math.floor(W*dpr));
+    canvas.height=Math.max(1,Math.floor(H*dpr));
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function vague(baseY, amp, longueur, vitesse, couleur, decalage){
+    ctx.beginPath();
+    ctx.moveTo(0,H);
+    for(var x=0;x<=W;x+=6){
+      var proximite=Math.exp(-Math.pow((x-sourisX)/180,2));
+      var a=amp*(0.65+0.7*proximite);
+      var y=baseY+Math.sin(x/longueur+t*vitesse+decalage)*a+Math.sin(x/(longueur*0.43)-t*vitesse*1.4)*a*0.4;
+      ctx.lineTo(x,y);
+    }
+    ctx.lineTo(W,H);
+    ctx.closePath();
+    ctx.fillStyle=couleur;
+    ctx.fill();
+  }
+  function dessine(){
+    t+=0.016;
+    sourisX+=(sourisCible-sourisX)*0.06;
+    ctx.clearRect(0,0,W,H);
+    vague(H*0.42,10,190,0.9,'rgba(13,148,136,0.20)',0);
+    vague(H*0.58,13,150,1.15,'rgba(45,212,191,0.28)',2.1);
+    vague(H*0.76,16,120,1.4,'rgba(6,32,51,0.55)',4.2);
+    if(!reduit){ raf=requestAnimationFrame(dessine); }
+  }
+  window.addEventListener('mousemove',function(e){
+    var r=canvas.getBoundingClientRect();
+    sourisCible=e.clientX-r.left;
+  });
+  window.addEventListener('resize',function(){ resize(); if(reduit){ dessine(); } });
+  resize();
+  dessine();
+  window.addEventListener('load',resize);
+})();
+</script>
+</body>
+</html>
