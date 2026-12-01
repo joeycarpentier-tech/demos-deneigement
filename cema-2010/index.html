@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Cema (2010) Inc — Mécanique générale, Sorel-Tracy</title>
+<meta name="description" content="Cema (2010) Inc à Sorel-Tracy : mécanique générale — diagnostic électronique, freins, suspension et direction, pneus et alignement, moteurs et transmissions, inspection pré-achat. 60, rue Adélaïde. 450 742-6450.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#0a0e0d; --encre:#0f1513; --panneau:#131a17;
+  --sarcelle:#2ec4b6; --sarcelle-doux:#8fe3d9; --acier:#a8bcb6; --creme:#f1eee7; --gris:#8fa39d; --ligne:rgba(241,238,231,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--noir);color:var(--creme);font-family:"Inter",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--sarcelle);color:#0a0e0d}
+img{display:block;max-width:100%}
+a{color:inherit}
+.display{font-family:"Anton",sans-serif;text-transform:uppercase;line-height:.95;font-weight:400}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.diag-strip{height:6px;background:repeating-linear-gradient(90deg,var(--sarcelle) 0 64px,transparent 64px 128px);background-size:256px 100%;animation:diag-defile 5s linear infinite;opacity:.85}
+@keyframes diag-defile{to{background-position:-256px 0}}
+.demo-band{background:#000;color:var(--sarcelle-doux);text-align:center;font-size:.78rem;font-weight:600;padding:7px 14px;border-bottom:1px solid var(--ligne);position:relative;z-index:80}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:200;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}10%{transform:translate(-5%,-8%)}30%{transform:translate(3%,-12%)}50%{transform:translate(8%,4%)}70%{transform:translate(-9%,6%)}90%{transform:translate(4%,10%)}}
+#loader{position:fixed;inset:0;z-index:300;background:#070a09;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#loader .mot{font-family:"Anton",sans-serif;font-size:clamp(2.8rem,10vw,6.8rem);letter-spacing:.05em;overflow:hidden}
+#loader .mot span{display:inline-block;transform:translateY(110%)}
+#loader .mot .t{color:var(--sarcelle)}
+#loader .pct{font-family:"Anton",sans-serif;font-size:1.1rem;color:var(--sarcelle);letter-spacing:.3em}
+#loader .barre{width:min(420px,70vw);height:4px;background:rgba(241,238,231,.15);overflow:hidden;border-radius:2px}
+#loader .barre i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--sarcelle),var(--sarcelle-doux))}
+#loader .sous{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gris)}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:250;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor-dot{width:8px;height:8px;background:var(--sarcelle)}
+.cursor-ring{width:38px;height:38px;border:1.5px solid rgba(46,196,182,.8);transition:width .25s,height .25s,background .25s;display:flex;align-items:center;justify-content:center}
+.cursor-ring.gros{width:84px;height:84px;background:rgba(46,196,182,.94)}
+.cursor-ring .vue{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0a0e0d;opacity:0;transition:opacity .2s}
+.cursor-ring.gros .vue{opacity:1}
+@media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+.topbar{position:fixed;top:28px;left:0;right:0;z-index:60;mix-blend-mode:difference;color:#fff}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1360px;margin:0 auto}
+.topbar .mot{font-family:"Anton",sans-serif;font-size:1.25rem;letter-spacing:.1em;text-transform:uppercase}
+.topbar .mot b{color:var(--sarcelle)}
+.topbar nav{display:flex;gap:26px}
+.topbar nav a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.topbar .tel{font-weight:700;font-size:.92rem;text-decoration:none}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero .fond{position:absolute;inset:0;will-change:transform}
+.hero .fond img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:saturate(.9) contrast(1.04)}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
+#gl.pret{opacity:1}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,13,.5) 0%,rgba(10,14,13,.08) 32%,rgba(10,14,13,.55) 66%,rgba(10,14,13,.97) 100%);pointer-events:none}
+.hero .grille{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.14;background-image:linear-gradient(rgba(46,196,182,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(46,196,182,.55) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%)}
+.hero .scan{position:absolute;left:0;right:0;height:110px;z-index:3;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(46,196,182,.12) 45%,rgba(46,196,182,.3) 50%,rgba(46,196,182,.12) 55%,transparent);animation:balayage 6.5s ease-in-out infinite}
+@keyframes balayage{0%{top:-15%}50%{top:88%}100%{top:-15%}}
+.hero-side{position:absolute;top:50%;left:22px;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(241,238,231,.75);z-index:3}
+.badge-rond{position:absolute;right:34px;bottom:210px;width:128px;height:128px;z-index:4;animation:tourne 16s linear infinite;pointer-events:none}
+.badge-rond svg{width:100%;height:100%}
+.badge-rond text{font-size:10.5px;font-weight:700;letter-spacing:2.4px;fill:var(--creme);text-transform:uppercase}
+.badge-rond .fleche{fill:var(--sarcelle)}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.hero-in{position:relative;z-index:2;padding:0 28px 30px;max-width:1360px;margin:0 auto;width:100%}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hero-meta .tag{font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(241,238,231,.4);border-radius:999px;padding:7px 14px}
+.hero-meta .tag.plein{background:var(--sarcelle);border-color:var(--sarcelle);color:#0a0e0d}
+.hero h1{font-size:clamp(4rem,15vw,14rem);white-space:nowrap}
+.hero h1 .lt{display:inline-block;will-change:transform}
+.hero h1 .t{color:var(--sarcelle)}
+.hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;margin-top:8px}
+.hero-sub p{max-width:540px;font-size:1.06rem;color:#d8d4cc}
+.hero-sub p strong{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--sarcelle);color:#0a0e0d;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:10px;font-size:.98rem;border:none;cursor:pointer;white-space:nowrap;will-change:transform}
+.btn-ligne{background:transparent;color:var(--creme);border:1.5px solid rgba(241,238,231,.55)}
+.scroll-cue{display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);margin-top:24px}
+.scroll-cue .trait{width:64px;height:1px;background:var(--sarcelle);position:relative;overflow:hidden}
+.scroll-cue .trait::after{content:"";position:absolute;inset:0;background:var(--creme);transform:translateX(-100%);animation:glisse 2.2s infinite}
+@keyframes glisse{55%{transform:translateX(0)}100%{transform:translateX(100%)}}
+.marquee{background:var(--sarcelle);color:#0a0e0d;overflow:hidden;padding:13px 0;transform:rotate(.9deg) scale(1.02);margin-top:30px;position:relative;z-index:4}
+.marquee .piste{display:flex;width:max-content;will-change:transform}
+.marquee span{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.35rem;letter-spacing:.06em;padding:0 18px;white-space:nowrap}
+.marquee span i{font-style:normal;opacity:.45;padding-left:36px}
+.manifeste{padding:130px 0 100px}
+.manifeste .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--sarcelle);margin-bottom:24px}
+.manifeste p{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.9rem,4.6vw,3.9rem);line-height:1.16;max-width:1180px}
+.manifeste p .mot{opacity:.13}
+.manifeste .reco{margin-top:34px;max-width:680px;font-family:"Inter",system-ui,sans-serif;text-transform:none;font-size:1rem;line-height:1.6;color:var(--gris)}
+.manifeste .reco strong{color:var(--creme)}
+.services{padding:20px 0 110px;position:relative}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--ligne);padding-top:22px;margin-bottom:8px}
+.sec-head h2{font-size:clamp(2.6rem,6.5vw,5rem)}
+.sec-head .note{color:var(--gris);font-size:.9rem;max-width:300px;text-align:right}
+.svc-row{position:relative;display:grid;grid-template-columns:90px 1fr 40px;gap:22px;align-items:center;padding:32px 10px;border-bottom:1px solid var(--ligne);text-decoration:none;overflow:hidden;isolation:isolate}
+.svc-row::before{content:"";position:absolute;inset:0;background:var(--panneau);transform:scaleY(0);transform-origin:bottom;transition:transform .35s ease;z-index:-1}
+.svc-row:hover::before{transform:scaleY(1)}
+.svc-row .num{font-family:"Anton",sans-serif;font-size:1.15rem;color:var(--sarcelle)}
+.svc-row .titre{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.6rem,3.8vw,3rem);line-height:1.02;transition:transform .35s ease,color .35s;will-change:transform}
+.svc-row:hover .titre{transform:translateX(14px);color:var(--sarcelle)}
+.svc-row .desc{grid-column:2;max-width:560px;color:var(--gris);font-size:.95rem;margin-top:-8px}
+.svc-row .fleche{grid-row:1/3;grid-column:3;font-family:"Anton",sans-serif;font-size:2rem;color:var(--sarcelle);transition:transform .35s ease}
+.svc-row:hover .fleche{transform:translateX(8px)}
+#svc-float{position:fixed;top:0;left:0;width:300px;height:210px;border-radius:12px;overflow:hidden;pointer-events:none;z-index:90;opacity:0;transform:translate(-50%,-58%) rotate(-3deg);box-shadow:0 30px 60px rgba(0,0,0,.55);border:3px solid var(--sarcelle)}
+#svc-float img{width:100%;height:100%;object-fit:cover}
+.bande{overflow:hidden;padding:26px 0 6px;white-space:nowrap}
+.bande .mot-geant{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(4.5rem,12vw,11rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(241,238,231,.28);display:inline-block;will-change:transform}
+.bande .mot-geant b{font-weight:400;color:var(--sarcelle);-webkit-text-stroke:0}
+.chiffres{background:var(--encre);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:88px 0;will-change:background-color}
+.chiffres-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.chiffre .gros{font-family:"Anton",sans-serif;font-size:clamp(3.4rem,7.5vw,6.4rem);line-height:1}
+.chiffre .gros em{font-style:normal;color:var(--sarcelle)}
+.chiffres.sarcelle .chiffre .gros em{color:#0a0e0d}
+.chiffre .lbl{color:var(--gris);font-size:.92rem;margin-top:8px;max-width:260px}
+.etapes{padding:110px 0}
+.etapes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.etape{background:var(--panneau);border:1px solid var(--ligne);border-top:4px solid var(--sarcelle);border-radius:12px;padding:30px 26px;transition:transform .3s ease,border-color .3s ease}
+.etape:hover{transform:translateY(-6px);border-color:var(--sarcelle-doux)}
+.etape .num{font-family:"Anton",sans-serif;font-size:2.6rem;color:var(--sarcelle);line-height:1}
+.etape h3{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.5rem;margin:14px 0 8px;letter-spacing:.02em}
+.etape p{color:var(--gris);font-size:.95rem}
+.rea-sec{position:relative;overflow:hidden}
+.rea-pin{padding:100px 0 0}
+.rea-track{display:flex;gap:26px;padding:34px 28px 90px;width:max-content;will-change:transform}
+.rea-card{position:relative;width:min(62vw,760px);height:min(62vh,540px);border-radius:12px;overflow:hidden;flex:none;border:1px solid var(--ligne)}
+.rea-card.etroit{width:min(40vw,480px)}
+.rea-card img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.rea-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:52px 22px 18px;background:linear-gradient(transparent,rgba(5,7,9,.9));display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.rea-card figcaption .t{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.3rem,2.4vw,2rem);line-height:1.05}
+.rea-card figcaption .d{color:#cfd4d8;font-size:.86rem;text-align:right;max-width:240px}
+.rea-card .idx{position:absolute;top:16px;left:18px;font-family:"Anton",sans-serif;font-size:1rem;color:var(--sarcelle);letter-spacing:.1em;z-index:2}
+.symptomes{padding:0 0 110px}
+.symptomes .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.chip{background:var(--panneau);border:1.5px solid var(--ligne);color:var(--creme);border-radius:999px;padding:12px 20px;font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;transition:border-color .25s,background .25s,color .25s,transform .25s}
+.chip:hover{border-color:var(--sarcelle);transform:translateY(-2px)}
+.chip.actif{background:var(--sarcelle);border-color:var(--sarcelle);color:#0a0e0d}
+.symptomes .astuce{color:var(--gris);font-size:.92rem;margin-top:18px;max-width:640px}
+.cta{padding:30px 0 110px}
+.cta .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--sarcelle);margin-bottom:16px}
+.cta h2{font-size:clamp(3.2rem,10vw,9rem)}
+.cta h2 .t{color:var(--sarcelle)}
+.cta .tel-gros{font-family:"Anton",sans-serif;font-size:clamp(2rem,6.4vw,5.2rem);color:var(--creme);text-decoration:none;display:inline-block;margin:16px 0 30px;border-bottom:4px solid var(--sarcelle);line-height:1.1;transition:color .2s}
+.cta .tel-gros:hover{color:var(--sarcelle)}
+.cta-infos{display:flex;gap:40px;flex-wrap:wrap;margin-bottom:34px}
+.cta-infos .bloc{max-width:320px}
+.cta-infos .lbl{font-size:.78rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--sarcelle);margin-bottom:6px}
+.cta-infos p{color:#cfd4d8;font-size:.98rem}
+.form-carte{background:var(--panneau);border:1px solid var(--ligne);border-radius:12px;padding:30px;max-width:760px}
+.form-carte h3{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.4rem;margin-bottom:6px}
+.form-carte p{color:var(--gris);font-size:.93rem;margin-bottom:18px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.champs .plein{grid-column:1/-1}
+label{font-size:.82rem;font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #2a333d;border-radius:8px;font:inherit;font-size:.95rem;background:#0d1116;color:var(--creme)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sarcelle);border-color:var(--sarcelle)}
+.ok-msg{display:none;background:#0d2b28;border:1.5px solid var(--sarcelle);color:#b9f2e8;border-radius:8px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:.93rem}
+.demo-note{border:1.5px dashed #2e6b64;color:#8fe3d9;border-radius:8px;padding:10px 14px;margin-top:16px;font-size:.87rem;font-weight:600}
+footer{border-top:1px solid var(--ligne);padding:44px 0 0;color:var(--gris);font-size:.9rem;overflow:hidden}
+footer .cols{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;padding-bottom:34px}
+footer a{color:var(--gris);text-decoration:none}
+footer a:hover{color:var(--sarcelle)}
+footer .geant{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(4rem,15.5vw,15.5rem);line-height:.82;text-align:center;color:rgba(241,238,231,.13);white-space:nowrap;transform:translateY(18%);user-select:none}
+.reveal{opacity:0;transform:translateY(38px)}
+.no-anim .reveal{opacity:1;transform:none}
+.no-anim .manifeste p .mot{opacity:1}
+.no-anim #svc-float{display:none}
+@media (max-width:900px){
+  .topbar{top:24px}.topbar nav{display:none}
+  .hero-side,.badge-rond{display:none}
+  .svc-row{grid-template-columns:52px 1fr}
+  .svc-row .fleche{display:none}
+  #svc-float{display:none}
+  .chiffres-grid{grid-template-columns:1fr}
+  .etapes-grid{grid-template-columns:1fr}
+  .rea-track{flex-direction:column;width:auto;padding-bottom:60px}
+  .rea-card,.rea-card.etroit{width:100%;height:320px}
+  .sec-head .note{display:none}
+  .champs{grid-template-columns:1fr}
+  .manifeste{padding:84px 0 64px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-band">Maquette personnalisée — proposition conceptuelle non officielle. Ce site n’est pas le site officiel de l’entreprise.</div>
+<div class="diag-strip" aria-hidden="true"></div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span class="vue">Voir</span></div>
+<div id="svc-float" aria-hidden="true"><img id="svc-float-img" src="" alt=""></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="mot"><span>C</span><span>E</span><span>M</span><span class="t">A</span></div>
+  <div class="barre"><i id="loader-barre"></i></div>
+  <div class="pct"><span id="loader-pct">0</span> %</div>
+  <div class="sous">Mécanique générale · Sorel-Tracy · Depuis 2010</div>
+</div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="mot">Cema <b>(2010) Inc</b></div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#atelier">L’atelier</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="tel" href="tel:+14507426450">450 742-6450</a>
+  </div>
+</div>
+
+<!-- HÉROS -->
+<header class="hero" id="accueil">
+  <div class="fond">
+    <img id="hero-img" src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&amp;fit=crop&amp;w=1800&amp;q=80" alt="Entretien mécanique d’un véhicule en atelier">
+    <canvas id="gl" aria-hidden="true"></canvas>
+  </div>
+  <div class="voile"></div>
+  <div class="grille" aria-hidden="true"></div>
+  <div class="scan" aria-hidden="true"></div>
+  <div class="hero-side">Mécanique générale — Sorel-Tracy — Depuis 2010</div>
+  <div class="badge-rond" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <defs><path id="cercle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+      <text><textPath href="#cercle">Sorel-Tracy · Depuis 2010 · Mécanique ·</textPath></text>
+      <path class="fleche" d="M60 48v24m0 0l-8-8m8 8l8-8" stroke="#2ec4b6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,-2)"/>
+    </svg>
+  </div>
+  <div class="hero-in">
+    <div class="hero-meta">
+      <span class="tag plein">Depuis 2010</span>
+      <span class="tag">Sorel-Tracy</span>
+      <span class="tag">Mécanique générale</span>
+    </div>
+    <h1 class="display" id="hero-titre" aria-label="Cema">CEM<span class="t">A</span></h1>
+    <div class="hero-sub">
+      <p><strong>La mécanique de confiance à Sorel-Tracy.</strong> Diagnostic électronique, freins, pneus, moteurs : un atelier fondé en 2010 par Marc Larrivée et Nicole Parise, au 60, rue Adélaïde. <em style="color:var(--sarcelle);font-style:normal">Bougez la souris sur la photo.</em></p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn magnet" href="#contact">Demander une soumission</a>
+        <a class="btn btn-ligne magnet" href="#services">Voir les services</a>
+      </div>
+    </div>
+    <div class="scroll-cue"><span class="trait"></span> Défiler</div>
+  </div>
+</header>
+
+<!-- MARQUISE -->
+<div class="marquee" aria-hidden="true">
+  <div class="piste" id="marquee-piste">
+    <span>Diagnostic électronique <i>///</i></span><span>Freins · Suspension · Direction <i>///</i></span><span>Pneus et alignement <i>///</i></span><span>Moteurs et transmissions <i>///</i></span><span>Depuis 2010 <i>///</i></span>
+    <span>Diagnostic électronique <i>///</i></span><span>Freins · Suspension · Direction <i>///</i></span><span>Pneus et alignement <i>///</i></span><span>Moteurs et transmissions <i>///</i></span><span>Depuis 2010 <i>///</i></span>
+  </div>
+</div>
+
+<!-- MANIFESTE -->
+<section class="manifeste">
+  <div class="wrap">
+    <p class="sur reveal">L’atelier</p>
+    <p id="manifeste-texte">Diagnostiquer avant de réparer. Expliquer avant de facturer. Un atelier de Sorel-Tracy, fondé en 2010, qui connaît vos véhicules et vos routes.</p>
+    <p class="reco reveal"><strong>Recommandée par la communauté.</strong> Cema (2010) Inc a été recommandée dans le fil Spotted Sorel-Tracy, en mai 2026 — par des gens du coin, pour des gens du coin.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Services</h2>
+      <p class="note">Sept spécialités, un seul atelier. Survolez la liste — la photo suit votre curseur.</p>
+    </div>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&amp;fit=crop&amp;w=900&amp;q=80">
+      <span class="num">/ 01</span>
+      <span class="titre">Diagnostic électronique</span>
+      <span class="desc">Votre voyant est allumé, votre véhicule se comporte bizarrement ? Le diagnostic électronique trouve la cause avant de remplacer quoi que ce soit.</span>
+      <span class="fleche" aria-hidden="true">→</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&amp;fit=crop&amp;w=900&amp;q=80">
+      <span class="num">/ 02</span>
+      <span class="titre">Freins · Suspension · Direction</span>
+      <span class="desc">Freinage, tenue de route, direction : ce qui vous arrête et ce qui vous tient sur la route, vérifié et remis en état.</span>
+      <span class="fleche" aria-hidden="true">→</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&amp;fit=crop&amp;w=900&amp;q=80">
+      <span class="num">/ 03</span>
+      <span class="titre">Pneus et alignement</span>
+      <span class="desc">Pneus et alignement des roues : une usure régulière, une conduite droite, et des pneus qui durent comme ils devraient.</span>
+      <span class="fleche" aria-hidden="true">→</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&amp;fit=crop&amp;w=900&amp;q=80">
+      <span class="num">/ 04</span>
+      <span class="titre">Moteurs et transmissions</span>
+      <span class="desc">Le cœur du véhicule : moteurs et transmissions, de l’entretien à la réparation — par des mécaniciens qui les connaissent par cœur.</span>
+      <span class="fleche" aria-hidden="true">→</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&amp;fit=crop&amp;w=900&amp;q=80">
+      <span class="num">/ 05</span>
+      <span class="titre">Nettoyage moteur et dessous</span>
+      <span class="desc">Un moteur et un dessous de véhicule propres, ça se voit — et ça aide à repérer les fuites avant qu’elles deviennent des réparations.</span>
+      <span class="fleche" aria-hidden="true">→</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&amp;fit=crop&amp;w=900&amp;q=80">
+      <span class="num">/ 06</span>
+      <span class="titre">Inspection pré-achat</span>
+      <span class="desc">Vous achetez un véhicule usagé ? Faites-le inspecter avant de signer : l’état réel du véhicule, sans surprise après l’achat.</span>
+      <span class="fleche" aria-hidden="true">→</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1600661653561-629509216228?auto=format&amp;fit=crop&amp;w=900&amp;q=80">
+      <span class="num">/ 07</span>
+      <span class="titre">Programmation de modules</span>
+      <span class="desc">Modules électroniques à programmer ou à mettre à jour : l’atelier s’occupe de l’électronique embarquée de votre véhicule.</span>
+      <span class="fleche" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- BANDE GÉANTE -->
+<div class="bande" aria-hidden="true"><span class="mot-geant" id="mot-geant">Mécanique <b>·</b> Diagnostic <b>·</b> Sorel-Tracy <b>·</b> Mécanique <b>·</b> Diagnostic <b>·</b>&nbsp;</span></div>
+
+<!-- CHIFFRES -->
+<section class="chiffres" id="chiffres">
+  <div class="wrap chiffres-grid">
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="16">0</span><em> ans</em></div><div class="lbl">d’expérience à Sorel-Tracy — l’atelier a ouvert ses portes en 2010</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="7">0</span></div><div class="lbl">services de mécanique générale, du diagnostic à la programmation de modules</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="2">0</span><em> fondateurs</em></div><div class="lbl">Marc Larrivée et Nicole Parise, aux commandes depuis le premier jour</div></div>
+  </div>
+</section>
+
+<!-- ÉTAPES -->
+<section class="etapes" id="atelier">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Comment ça marche</h2>
+      <p class="note">Simple, direct, sans détour : c’est un atelier, pas un formulaire.</p>
+    </div>
+    <div class="etapes-grid">
+      <div class="etape reveal">
+        <div class="num">01</div>
+        <h3>Vous appelez</h3>
+        <p>Un coup de fil au 450 742-6450. Vous expliquez ce qui ne va pas — un bruit, un voyant, un achat à faire inspecter.</p>
+      </div>
+      <div class="etape reveal">
+        <div class="num">02</div>
+        <h3>Vous passez à l’atelier</h3>
+        <p>60, rue Adélaïde, à Sorel-Tracy. Diagnostic, réparation ou inspection : tout se fait sur place, par l’équipe de Cema.</p>
+      </div>
+      <div class="etape reveal">
+        <div class="num">03</div>
+        <h3>Vous repartez</h3>
+        <p>Le travail fait, la cause trouvée, le véhicule remis en état. Une seule adresse à retenir pour la prochaine fois.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE — HORIZONTAL -->
+<section class="rea-sec" id="galerie">
+  <div class="rea-pin">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="display">Dans l’atelier</h2>
+        <p class="note">Continuez de défiler : la galerie avance de côté.</p>
+      </div>
+    </div>
+    <div class="rea-track" id="rea-track">
+      <figure class="rea-card" data-curseur="Voir">
+        <span class="idx">/ 01</span>
+        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Mécanicien au travail sous le capot d’un véhicule" loading="lazy">
+        <figcaption><span class="t">Sous le capot</span><span class="d">Mécanique générale, diagnostic et réparation</span></figcaption>
+      </figure>
+      <figure class="rea-card etroit" data-curseur="Voir">
+        <span class="idx">/ 02</span>
+        <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Mécanicien en train de travailler sur un véhicule à l’atelier" loading="lazy">
+        <figcaption><span class="t">Le travail bien fait</span><span class="d">Un atelier, des mains expertes</span></figcaption>
+      </figure>
+      <figure class="rea-card" data-curseur="Voir">
+        <span class="idx">/ 03</span>
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Voiture sur la route, après un passage à l’atelier" loading="lazy">
+        <figcaption><span class="t">Sur la route</span><span class="d">Une mécanique en ordre, une conduite sereine</span></figcaption>
+      </figure>
+      <figure class="rea-card etroit" data-curseur="Voir">
+        <span class="idx">/ 04</span>
+        <img src="https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Habitacle d’un véhicule, volant et tableau de bord" loading="lazy">
+        <figcaption><span class="t">Au volant</span><span class="d">Direction, freins, électronique : tout doit répondre</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- SYMPTÔMES -->
+<section class="symptomes" id="symptomes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Qu’est-ce qui cloche ?</h2>
+      <p class="note">Touchez le symptôme : le bon service se choisit tout seul dans le formulaire.</p>
+    </div>
+    <div class="chips reveal" id="chips">
+      <button class="chip" type="button" data-service="Diagnostic électronique">Un voyant est allumé</button>
+      <button class="chip" type="button" data-service="Freins, suspension et direction">Ça grince ou ça freine mal</button>
+      <button class="chip" type="button" data-service="Pneus et alignement">Le véhicule tire d’un côté</button>
+      <button class="chip" type="button" data-service="Pneus et alignement">Mes pneus s’usent de travers</button>
+      <button class="chip" type="button" data-service="Moteurs et transmissions">Le moteur fait un bruit bizarre</button>
+      <button class="chip" type="button" data-service="Inspection pré-achat">J’achète un véhicule usagé</button>
+      <button class="chip" type="button" data-service="Programmation de modules">Un module doit être programmé</button>
+    </div>
+    <p class="astuce reveal">Un symptôme, un service : touchez une pastille, le formulaire de demande de soumission se remplit avec le bon choix — il ne reste que vos coordonnées.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <p class="sur reveal">Un bruit, un voyant, un achat à inspecter ?</p>
+    <h2 class="display reveal">Appelez <span class="t">Cema</span></h2>
+    <a class="tel-gros reveal" href="tel:+14507426450">450 742-6450</a>
+    <div class="cta-infos reveal">
+      <div class="bloc">
+        <div class="lbl">Adresse</div>
+        <p>60, rue Adélaïde<br>Sorel-Tracy, Québec</p>
+      </div>
+      <div class="bloc">
+        <div class="lbl">L’atelier</div>
+        <p>Fondé en 2010 par Marc Larrivée et Nicole Parise. Mécanique générale, à Sorel-Tracy.</p>
+      </div>
+      <div class="bloc">
+        <div class="lbl">Aussi en ligne</div>
+        <p>Retrouvez Cema sur Instagram — sa seule présence en ligne pour l’instant.</p>
+      </div>
+    </div>
+    <form class="form-carte reveal" id="form-defi">
+      <h3>Demande de soumission</h3>
+      <p>Quelques champs, une minute : l’atelier vous rappelle avec une soumission claire.</p>
+      <div class="champs">
+        <div><label for="d-nom">Nom *</label><input id="d-nom" required autocomplete="name"></div>
+        <div><label for="d-tel">Téléphone *</label><input id="d-tel" required type="tel" autocomplete="tel"></div>
+        <div class="plein"><label for="d-service">Votre besoin *</label>
+          <select id="d-service" required>
+            <option value="">Choisir…</option>
+            <option>Diagnostic électronique</option>
+            <option>Freins, suspension et direction</option>
+            <option>Pneus et alignement</option>
+            <option>Moteurs et transmissions</option>
+            <option>Nettoyage moteur et dessous</option>
+            <option>Inspection pré-achat</option>
+            <option>Programmation de modules</option>
+            <option>Autre demande</option>
+          </select></div>
+        <div class="plein"><label for="d-msg">Votre véhicule / votre besoin</label><textarea id="d-msg" rows="3" placeholder="Ex. : mon véhicule fait un bruit au freinage…"></textarea></div>
+      </div>
+      <p class="demo-note">Démonstration — ce formulaire est une maquette : aucune demande réelle n’est transmise à l’entreprise.</p>
+      <p style="margin-top:16px"><button class="btn magnet" type="submit">Être rappelé</button></p>
+      <div class="ok-msg">Simulation terminée. Aucune demande n’a été transmise à l’entreprise.</div>
+    </form>
+  </div>
+</section>
+
+<div class="diag-strip" aria-hidden="true"></div>
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><strong style="color:var(--creme)">Cema (2010) Inc</strong></p>
+      <p style="margin-top:6px">60, rue Adélaïde, Sorel-Tracy, Québec</p>
+    </div>
+    <div>
+      <p>Mécanique générale · Depuis 2010</p>
+      <p style="margin-top:6px"><a href="tel:+14507426450">450 742-6450</a></p>
+    </div>
+    <div>
+      <p>Maquette personnalisée — démo non officielle.</p>
+      <p style="margin-top:6px">© 2026 Cema (2010) Inc</p>
+    </div>
+  </div>
+  <div class="geant" aria-hidden="true">CEMA</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+window.__defiWatchdog=setTimeout(function(){
+  if(!window.gsap){
+    document.documentElement.classList.add('no-anim');
+    var l=document.getElementById('loader'); if(l) l.style.display='none';
+    document.querySelectorAll('.compteur').forEach(function(el){ el.textContent=el.dataset.cible; });
+  }
+},2600);
+</script>
+<script>
+(function(){
+  if(!window.gsap){ return; }
+  clearTimeout(window.__defiWatchdog);
+  gsap.registerPlugin(ScrollTrigger);
+  document.getElementById('form-defi').addEventListener('submit',function(ev){ ev.preventDefault(); var m=this.querySelector('.ok-msg'); if(m) m.style.display='block'; });
+
+  /* ---------- Pastilles symptômes : pré-remplissent le formulaire ---------- */
+  var selectService=document.getElementById('d-service');
+  document.querySelectorAll('#chips .chip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      document.querySelectorAll('#chips .chip').forEach(function(c){ c.classList.remove('actif'); });
+      chip.classList.add('actif');
+      var voulu=chip.getAttribute('data-service');
+      for(var i=0;i<selectService.options.length;i++){
+        if(selectService.options[i].text===voulu){ selectService.selectedIndex=i; break; }
+      }
+      var form=document.getElementById('form-defi');
+      if(form){ form.scrollIntoView({behavior:'smooth',block:'center'}); }
+    });
+  });
+
+  /* ---------- Défilement fluide (Lenis) ---------- */
+  var lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({ duration:1.25, smoothWheel:true });
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var cible=document.querySelector(a.getAttribute('href'));
+        if(cible){ e.preventDefault(); lenis.scrollTo(cible,{offset:-10}); }
+      });
+    });
+  }
+
+  /* ---------- Titre héros en lettres ---------- */
+  (function(){
+    var h1=document.getElementById('hero-titre');
+    var noeuds=Array.prototype.slice.call(h1.childNodes), html='';
+    noeuds.forEach(function(n){
+      if(n.nodeType===3){ n.textContent.split('').forEach(function(c){ html+='<span class="lt">'+c+'</span>'; }); }
+      else if(n.nodeType===1){ n.textContent.split('').forEach(function(c){ html+='<span class="lt '+n.className+'">'+c+'</span>'; }); }
+    });
+    h1.innerHTML=html;
+    gsap.set('#hero-titre .lt',{yPercent:110});
+  })();
+
+  /* ---------- Préchargeur + intro ---------- */
+  var pct={v:0};
+  gsap.timeline()
+    .to('#loader .mot span',{y:0,duration:.7,stagger:.05,ease:'power4.out'},0)
+    .to(pct,{v:100,duration:1.25,ease:'power2.inOut',onUpdate:function(){
+        document.getElementById('loader-pct').textContent=Math.round(pct.v);
+        document.getElementById('loader-barre').style.width=pct.v+'%';
+      }},0)
+    .to('#loader .mot span',{y:'-110%',duration:.5,stagger:.04,ease:'power3.in'},'+=0.1')
+    .to('#loader',{yPercent:-100,duration:.85,ease:'power4.inOut'},'-=0.25')
+    .set('#loader',{display:'none'})
+    .to('#hero-titre .lt',{yPercent:0,duration:1,stagger:.055,ease:'power4.out'},'-=0.55')
+    .from('.hero-meta .tag',{y:24,opacity:0,duration:.6,stagger:.08,ease:'power3.out'},'-=0.6')
+    .from('.hero-sub > *',{y:30,opacity:0,duration:.7,stagger:.12,ease:'power3.out'},'-=0.45')
+    .from('.badge-rond',{scale:0,opacity:0,duration:.7,ease:'back.out(1.6)'},'-=0.5')
+    .from('.topbar',{y:-30,opacity:0,duration:.6,ease:'power3.out'},'-=0.5');
+
+  /* ---------- Héros : parallaxe + zoom ---------- */
+  gsap.fromTo('.hero .fond',{scale:1.13},{scale:1,yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#hero-titre',{yPercent:-30,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* ---------- Marquise + vélocité ---------- */
+  var piste=document.getElementById('marquee-piste');
+  var defile=gsap.to(piste,{xPercent:-50,ease:'none',duration:18,repeat:-1});
+  ScrollTrigger.create({ onUpdate:function(self){
+    var v=gsap.utils.clamp(-6,6,self.getVelocity()/-250);
+    gsap.to(defile,{timeScale:Math.abs(v)*1.6+1,duration:.3,overwrite:true});
+    gsap.to(piste,{skewX:v*1.4,duration:.3,overwrite:'auto'});
+    gsap.to('.svc-row .titre, .display',{skewX:gsap.utils.clamp(-4,4,v*0.8),duration:.3,overwrite:'auto'});
+  }});
+
+  /* ---------- Manifeste mot à mot ---------- */
+  (function(){
+    var p=document.getElementById('manifeste-texte');
+    p.innerHTML=p.textContent.trim().split(/\s+/).map(function(m){ return '<span class="mot">'+m+'</span>'; }).join(' ');
+    gsap.to('#manifeste-texte .mot',{opacity:1,stagger:.06,ease:'none',
+      scrollTrigger:{trigger:'.manifeste',start:'top 75%',end:'bottom 55%',scrub:true}});
+  })();
+
+  /* ---------- Révélations ---------- */
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+
+  /* ---------- Compteurs ---------- */
+  document.querySelectorAll('.compteur').forEach(function(el){
+    var cible=parseInt(el.dataset.cible,10), obj={v:0};
+    ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){
+      gsap.to(obj,{v:cible,duration:1.6,ease:'power2.out',onUpdate:function(){ el.textContent=Math.round(obj.v); }});
+    }});
+  });
+
+  /* ---------- Bande géante contour ---------- */
+  gsap.fromTo('#mot-geant',{xPercent:2},{xPercent:-32,ease:'none',
+    scrollTrigger:{trigger:'.bande',start:'top bottom',end:'bottom top',scrub:true}});
+
+  /* ---------- Chiffres : la section vire à la sarcelle ---------- */
+  gsap.timeline({scrollTrigger:{trigger:'#chiffres',start:'top 65%',end:'bottom 95%',scrub:true}})
+    .to('#chiffres',{backgroundColor:'#2ec4b6'},0)
+    .to('#chiffres .gros',{color:'#0a0e0d'},0)
+    .to('#chiffres .gros em',{color:'#f1eee7'},0)
+    .to('#chiffres .lbl',{color:'rgba(10,14,13,0.75)'},0)
+    .add(function(){ document.getElementById('chiffres').classList.add('sarcelle'); },0);
+
+  /* ---------- Étapes : cartes qui montent en cascade ---------- */
+  gsap.utils.toArray('.etape').forEach(function(card,i){
+    gsap.from(card,{y:70,opacity:0,rotation:(i%2===0?-1.4:1.4),duration:.9,ease:'power3.out',
+      scrollTrigger:{trigger:card,start:'top 88%',once:true}});
+  });
+
+  /* ---------- Galerie horizontale (bureau) ---------- */
+  var mm=gsap.matchMedia();
+  mm.add('(min-width: 901px)',function(){
+    var track=document.getElementById('rea-track');
+    function distance(){ return Math.max(0, track.scrollWidth - window.innerWidth + 56); }
+    var horiz=gsap.to(track,{x:function(){ return -distance(); },ease:'none',
+      scrollTrigger:{trigger:'.rea-sec',start:'top top',end:function(){ return '+='+distance(); },
+        pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
+    gsap.utils.toArray('.rea-card img').forEach(function(img){
+      gsap.fromTo(img,{xPercent:-5},{xPercent:5,ease:'none',
+        scrollTrigger:{trigger:img.closest('.rea-card'),containerAnimation:horiz,start:'left right',end:'right left',scrub:true}});
+    });
+  });
+
+  /* ---------- Pied géant ---------- */
+  gsap.fromTo('footer .geant',{yPercent:46},{yPercent:18,ease:'none',
+    scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+  /* ---------- Services : la photo suit le curseur ---------- */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var fl=document.getElementById('svc-float'), fimg=document.getElementById('svc-float-img');
+    gsap.set(fl,{xPercent:-50,yPercent:-58,scale:.85});
+    var fx=gsap.quickTo(fl,'x',{duration:.55,ease:'power3'}), fy=gsap.quickTo(fl,'y',{duration:.55,ease:'power3'});
+    window.addEventListener('mousemove',function(e){ fx(e.clientX); fy(e.clientY); });
+    document.querySelectorAll('.svc-row').forEach(function(row){
+      row.addEventListener('mouseenter',function(){
+        var src=row.getAttribute('data-img');
+        if(src && fimg.getAttribute('src')!==src) fimg.setAttribute('src',src);
+        gsap.to(fl,{autoAlpha:1,scale:1,rotate:gsap.utils.random(-5,4),duration:.45,ease:'power3.out'});
+      });
+    });
+    document.getElementById('services').addEventListener('mouseleave',function(){
+      gsap.to(fl,{autoAlpha:0,scale:.85,duration:.35,ease:'power3.out'});
+    });
+  }
+
+  /* ---------- Curseur personnalisé ---------- */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var dot=document.querySelector('.cursor-dot'), ring=document.querySelector('.cursor-ring'), vue=ring.querySelector('.vue');
+    var dx=gsap.quickTo(dot,'x',{duration:.08,ease:'power2'}), dy=gsap.quickTo(dot,'y',{duration:.08,ease:'power2'});
+    var rx=gsap.quickTo(ring,'x',{duration:.38,ease:'power3'}), ry=gsap.quickTo(ring,'y',{duration:.38,ease:'power3'});
+    window.addEventListener('mousemove',function(e){ dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); });
+    document.querySelectorAll('a, button, [data-curseur]').forEach(function(el){
+      el.addEventListener('mouseenter',function(){ vue.textContent=el.getAttribute('data-curseur')||''; ring.classList.add('gros'); });
+      el.addEventListener('mouseleave',function(){ ring.classList.remove('gros'); });
+    });
+  } else {
+    document.querySelector('.cursor-dot').style.display='none';
+    document.querySelector('.cursor-ring').style.display='none';
+  }
+
+  /* ---------- Boutons magnétiques ---------- */
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.magnet').forEach(function(el){
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect();
+        gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.32,y:(e.clientY-r.top-r.height/2)*.32,duration:.4,ease:'power3.out'});
+      });
+      el.addEventListener('mouseleave',function(){ gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,0.4)'}); });
+    });
+  }
+
+  window.addEventListener('load',function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+
+<script>
+/* ============ HÉROS WebGL — la photo vit sous la souris + anneaux de diagnostic ============ */
+(function(){
+  var canvas=document.getElementById('gl');
+  var gl=null;
+  try{ gl=canvas.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'}); }catch(e){}
+  if(!gl){ return; }
+  var vs='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}';
+  var fs=[
+    'precision highp float;',
+    'varying vec2 vUv;',
+    'uniform sampler2D uTex;',
+    'uniform vec2 uRes;uniform vec2 uImg;uniform vec2 uMouse;',
+    'uniform float uTime;uniform float uVel;uniform float uHover;',
+    'vec2 couv(vec2 uv){',
+    ' float rs=uRes.x/uRes.y; float ri=uImg.x/uImg.y; vec2 s;',
+    ' if(rs>ri){ s=vec2(1.0,ri/rs); } else { s=vec2(rs/ri,1.0); }',
+    ' return (uv-0.5)*s+0.5;',
+    '}',
+    'void main(){',
+    ' vec2 uv=couv(vUv);',
+    ' vec2 m=couv(uMouse);',
+    ' vec2 asp=vec2(uRes.x/uRes.y,1.0);',
+    ' float d=distance(uv*asp,m*asp);',
+    ' float onde=sin(d*24.0-uTime*2.6)*0.008*exp(-d*3.0)*uHover;',
+    ' vec2 dir=(uv-m)/(d+0.001);',
+    ' uv+=dir*onde;',
+    ' float ab=uVel*0.014+onde*1.6;',
+    ' vec3 c;',
+    ' c.r=texture2D(uTex,uv+vec2(ab,0.0)).r;',
+    ' c.g=texture2D(uTex,uv).g;',
+    ' c.b=texture2D(uTex,uv-vec2(ab,0.0)).b;',
+    ' float anneau=sin(d*40.0-uTime*3.2)*0.5+0.5;',
+    ' float masque=exp(-d*2.2)*uHover;',
+    ' c=mix(c,c*vec3(1.06,1.22,1.18)+vec3(0.01,0.07,0.06),anneau*masque*0.4);',
+    ' float scan=sin((vUv.y*0.5+uTime*0.1)*6.2831);',
+    ' float bande=smoothstep(0.6,0.95,scan);',
+    ' c=mix(c,c*vec3(1.05,1.16,1.14)+vec3(0.02,0.06,0.05),bande*0.22);',
+    ' float vig=smoothstep(1.3,0.3,distance(vUv,vec2(0.5,0.45)));',
+    ' c*=mix(0.82,1.0,vig);',
+    ' gl_FragColor=vec4(c,1.0);',
+    '}'
+  ].join('\n');
+  function shader(type,src){ var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; }
+  var prog=gl.createProgram();
+  gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));
+  gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){ return; }
+  gl.useProgram(prog);
+  var buf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1, 1,-1, -1,1, 1,1]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(prog,'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var U={};
+  ['uTex','uRes','uImg','uMouse','uTime','uVel','uHover'].forEach(function(n){ U[n]=gl.getUniformLocation(prog,n); });
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  var tex=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([10,14,13,255]));
+  gl.uniform2f(U.uImg,1800,1200);
+  var hero=document.querySelector('.hero');
+  var souris={x:.5,y:.5,tx:.5,ty:.5,survol:0,survolCible:0};
+  var dernierY=window.scrollY, vel=0;
+  function redim(){
+    var dpr=Math.min(window.devicePixelRatio||1,1.5);
+    var w=hero.clientWidth, h=hero.clientHeight;
+    canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.uniform2f(U.uRes,canvas.width,canvas.height);
+  }
+  redim();
+  window.addEventListener('resize',redim);
+  hero.addEventListener('mousemove',function(e){
+    var r=hero.getBoundingClientRect();
+    souris.tx=(e.clientX-r.left)/r.width;
+    souris.ty=1-(e.clientY-r.top)/r.height;
+    souris.survolCible=1;
+  });
+  hero.addEventListener('mouseleave',function(){ souris.survolCible=0; });
+  var img=new Image();
+  img.crossOrigin='anonymous';
+  img.onload=function(){
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    gl.uniform2f(U.uImg,img.width,img.height);
+    canvas.classList.add('pret');
+  };
+  img.src=document.getElementById('hero-img').src;
+  var debut=performance.now();
+  function boucle(){
+    requestAnimationFrame(boucle);
+    if(window.scrollY>window.innerHeight*1.15){ return; }
+    souris.x+=(souris.tx-souris.x)*0.06;
+    souris.y+=(souris.ty-souris.y)*0.06;
+    souris.survol+=(souris.survolCible-souris.survol)*0.05;
+    var dy=window.scrollY-dernierY; dernierY=window.scrollY;
+    vel+=(Math.max(-1,Math.min(1,dy/60))-vel)*0.08;
+    gl.uniform2f(U.uMouse,souris.x,souris.y);
+    gl.uniform1f(U.uTime,(performance.now()-debut)/1000);
+    gl.uniform1f(U.uVel,Math.abs(vel));
+    gl.uniform1f(U.uHover,0.35+souris.survol*0.85);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  }
+  boucle();
+})();
+</script>
+</body>
+</html>
