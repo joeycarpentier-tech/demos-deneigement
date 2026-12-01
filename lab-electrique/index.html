@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>LAB Électrique inc. — Électricien à La Prairie | Résidentiel et commercial</title>
+<meta name="description" content="LAB Électrique inc. à La Prairie : électricité résidentielle et commerciale. Licence RBQ 5816-1670-01 active depuis 2022. Ouvert 7 jours, 7 h à 20 h. 514 449-4949.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#04070d; --encre:#081020; --panneau:#0c1626;
+  --cyan:#2dd4ff; --volt:#ffd60a; --glace:#eef4f8; --gris:#8fa3b8; --ligne:rgba(238,244,248,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--nuit);color:var(--glace);font-family:"Inter",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--cyan);color:#04070d}
+img{display:block;max-width:100%}
+a{color:inherit}
+.display{font-family:"Space Grotesk",sans-serif;text-transform:uppercase;line-height:.92;font-weight:700}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.demo-band{background:#000;color:#9adfff;text-align:center;font-size:.78rem;font-weight:600;padding:7px 14px;border-bottom:1px solid var(--ligne);position:relative;z-index:80}
+/* Grille de fond façon circuit imprimé */
+.circuit-bg{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:linear-gradient(rgba(45,212,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(45,212,255,.05) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 90%);
+          mask-image:linear-gradient(180deg,#000 0%,transparent 90%)}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:200;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}10%{transform:translate(-5%,-8%)}30%{transform:translate(3%,-12%)}50%{transform:translate(8%,4%)}70%{transform:translate(-9%,6%)}90%{transform:translate(4%,10%)}}
+/* ---------- Préchargeur ---------- */
+#loader{position:fixed;inset:0;z-index:300;background:#03060b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#loader .mot{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(3.4rem,11vw,7.5rem);letter-spacing:.04em;overflow:hidden;line-height:1}
+#loader .mot span{display:inline-block;transform:translateY(110%)}
+#loader .mot .c{color:var(--cyan)}
+#loader .sous{font-size:.78rem;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:var(--gris)}
+#loader .barre{width:min(420px,70vw);height:2px;background:rgba(238,244,248,.15);overflow:hidden;position:relative}
+#loader .barre i{display:block;height:100%;width:0%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+#loader .barre b{position:absolute;top:50%;left:0;width:10px;height:10px;border-radius:50%;background:var(--volt);transform:translate(-50%,-50%);box-shadow:0 0 16px var(--volt)}
+#loader .pct{font-family:"Space Grotesk",sans-serif;font-size:1.1rem;color:var(--cyan);letter-spacing:.3em}
+/* ---------- Curseur ---------- */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:250;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor-dot{width:8px;height:8px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.cursor-ring{width:38px;height:38px;border:1.5px solid rgba(45,212,255,.75);transition:width .25s,height .25s,background .25s;display:flex;align-items:center;justify-content:center}
+.cursor-ring.gros{width:84px;height:84px;background:rgba(45,212,255,.92)}
+.cursor-ring .vue{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#04070d;opacity:0;transition:opacity .2s}
+.cursor-ring.gros .vue{opacity:1}
+@media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+/* ---------- Barre haute ---------- */
+.topbar{position:fixed;top:28px;left:0;right:0;z-index:60;mix-blend-mode:difference;color:#fff}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1360px;margin:0 auto}
+.topbar .mot{font-family:"Space Grotesk",sans-serif;font-size:1.25rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.topbar .mot b{color:var(--cyan)}
+.topbar nav{display:flex;gap:26px}
+.topbar nav a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.topbar .tel{font-weight:700;font-size:.92rem;text-decoration:none}
+/* ---------- Héros ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero .fond{position:absolute;inset:0;will-change:transform}
+.hero .fond img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:saturate(.9) brightness(.92)}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
+#gl.pret{opacity:1}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,7,13,.5) 0%,rgba(4,7,13,.08) 30%,rgba(4,7,13,.55) 66%,rgba(4,7,13,.97) 100%);pointer-events:none}
+.hero-side{position:absolute;top:50%;right:22px;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(238,244,248,.75);z-index:3}
+.badge-rond{position:absolute;right:34px;bottom:210px;width:128px;height:128px;z-index:4;animation:tourne 16s linear infinite;pointer-events:none}
+.badge-rond svg{width:100%;height:100%}
+.badge-rond text{font-size:10px;font-weight:700;letter-spacing:2.4px;fill:var(--glace);text-transform:uppercase;font-family:"Inter",sans-serif}
+.badge-rond .eclair{fill:var(--volt)}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.hero-in{position:relative;z-index:2;padding:0 28px 30px;max-width:1360px;margin:0 auto;width:100%}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.hero-meta .tag{font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(238,244,248,.4);border-radius:999px;padding:7px 14px}
+.hero-meta .tag.plein{background:var(--cyan);border-color:var(--cyan);color:#04070d}
+.hero-meta .tag.volt{background:var(--volt);border-color:var(--volt);color:#04070d}
+.hero h1{font-size:clamp(5rem,19vw,19rem)}
+.hero h1 .lt{display:inline-block;will-change:transform}
+.hero h1 .c{color:var(--cyan)}
+.hero .soustitre{font-size:clamp(1.6rem,4.6vw,3.4rem);color:transparent;-webkit-text-stroke:1.5px rgba(238,244,248,.85);letter-spacing:.06em}
+.hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;margin-top:14px}
+.hero-sub p{max-width:540px;font-size:1.06rem;color:#d5dee7}
+.hero-sub p strong{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--cyan);color:#04070d;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:999px;font-size:.98rem;border:none;cursor:pointer;white-space:nowrap;will-change:transform}
+.btn-volt{background:var(--volt)}
+.btn-ligne{background:transparent;color:var(--glace);border:1.5px solid rgba(238,244,248,.55)}
+.scroll-cue{display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);margin-top:24px}
+.scroll-cue .trait{width:64px;height:1px;background:var(--cyan);position:relative;overflow:hidden}
+.scroll-cue .trait::after{content:"";position:absolute;inset:0;background:var(--glace);transform:translateX(-100%);animation:glisse 2.2s infinite}
+@keyframes glisse{55%{transform:translateX(0)}100%{transform:translateX(100%)}}
+/* ---------- Bandeau défilant ---------- */
+.marquee{background:var(--volt);color:#04070d;overflow:hidden;padding:13px 0;margin-top:30px;position:relative;z-index:4}
+.marquee .piste{display:flex;width:max-content;will-change:transform}
+.marquee span{font-family:"Space Grotesk",sans-serif;font-weight:700;text-transform:uppercase;font-size:1.35rem;letter-spacing:.05em;padding:0 18px;white-space:nowrap}
+.marquee span i{font-style:normal;opacity:.45;padding-left:36px}
+/* ---------- Manifeste ---------- */
+.manifeste{padding:130px 0 100px;position:relative;z-index:1}
+.manifeste .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin-bottom:24px}
+.manifeste p{font-family:"Space Grotesk",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(1.9rem,4.4vw,3.7rem);line-height:1.18;max-width:1180px}
+.manifeste p .mot{opacity:.13}
+.manifeste p .mot.eclat{color:var(--cyan)}
+/* ---------- Services : cartes ---------- */
+.services{padding:20px 0 110px;position:relative;z-index:1}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--ligne);padding-top:22px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(2.6rem,6.5vw,5rem)}
+.sec-head .note{color:var(--gris);font-size:.9rem;max-width:320px;text-align:right}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.svc-card{position:relative;background:var(--panneau);border:1px solid var(--ligne);border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;will-change:transform}
+.svc-card:hover{transform:translateY(-8px);border-color:rgba(45,212,255,.65);box-shadow:0 26px 60px rgba(0,0,0,.5),0 0 0 1px rgba(45,212,255,.25),0 0 42px rgba(45,212,255,.12)}
+.svc-card .visuel{height:230px;overflow:hidden}
+.svc-card .visuel img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;filter:saturate(.92)}
+.svc-card:hover .visuel img{transform:scale(1.07)}
+.svc-card .corps{padding:26px 26px 28px}
+.svc-card .num{font-family:"Space Grotesk",sans-serif;font-size:1rem;font-weight:700;color:var(--cyan)}
+.svc-card h3{font-family:"Space Grotesk",sans-serif;text-transform:uppercase;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.05;margin:8px 0 10px}
+.svc-card p{color:var(--gris);font-size:.96rem;max-width:480px}
+.svc-card .pied{margin-top:16px;font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+.svc-card.recrute{background:linear-gradient(135deg,#0c1626,#0a2a3a)}
+.svc-card.recrute .pied{color:var(--volt)}
+/* ---------- Bande géante ---------- */
+.bande{overflow:hidden;padding:26px 0 6px;white-space:nowrap;position:relative;z-index:1}
+.bande .mot-geant{font-family:"Space Grotesk",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(4.5rem,12vw,11rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(238,244,248,.28);display:inline-block;will-change:transform}
+.bande .mot-geant b{font-weight:700;color:var(--cyan);-webkit-text-stroke:0}
+/* ---------- Chiffres ---------- */
+.chiffres{background:var(--encre);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:88px 0;will-change:background-color;position:relative;z-index:1}
+.chiffres-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.chiffre .gros{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(3rem,6.8vw,5.6rem);line-height:1}
+.chiffre .gros em{font-style:normal;color:var(--cyan)}
+.chiffre .lbl{color:var(--gris);font-size:.92rem;margin-top:8px;max-width:230px}
+.chiffre .barre-tension{height:3px;background:rgba(238,244,248,.15);margin-top:18px;overflow:hidden;border-radius:2px}
+.chiffre .barre-tension i{display:block;height:100%;width:0%;background:var(--cyan)}
+/* ---------- Panneau interactif ---------- */
+.panneau-sec{padding:120px 0;position:relative;z-index:1}
+.panneau-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:stretch;margin-top:10px}
+.maison{position:relative;background:var(--panneau);border:1px solid var(--ligne);border-radius:18px;padding:26px;overflow:hidden}
+.maison .toit{font-family:"Space Grotesk",sans-serif;font-weight:700;text-transform:uppercase;font-size:1.05rem;letter-spacing:.08em;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.maison .toit .etat{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--cyan);border:1px solid rgba(45,212,255,.5);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.pieces{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.piece{position:relative;border:1px solid var(--ligne);border-radius:14px;padding:20px 18px 16px;min-height:150px;transition:background .4s ease,border-color .4s ease}
+.piece .ampoule{width:34px;height:34px;border-radius:50%;border:2px solid var(--gris);margin-bottom:12px;position:relative;transition:all .35s ease}
+.piece .ampoule::after{content:"";position:absolute;inset:8px;border-radius:50%;background:transparent;transition:background .35s ease}
+.piece h4{font-family:"Space Grotesk",sans-serif;text-transform:uppercase;font-size:1.05rem}
+.piece p{color:var(--gris);font-size:.86rem;margin-top:4px}
+.piece.allumee{background:rgba(255,214,10,.09);border-color:rgba(255,214,10,.55)}
+.piece.allumee .ampoule{border-color:var(--volt);box-shadow:0 0 26px rgba(255,214,10,.55)}
+.piece.allumee .ampoule::after{background:var(--volt);box-shadow:0 0 18px var(--volt)}
+.piece.large{grid-column:1/-1;min-height:120px}
+.disjoncteurs{background:var(--panneau);border:1px solid var(--ligne);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.disjoncteurs h3{font-family:"Space Grotesk",sans-serif;text-transform:uppercase;font-size:1.25rem}
+.disjoncteurs .intro{color:var(--gris);font-size:.92rem}
+.interrupteur{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#0a1322;border:1px solid var(--ligne);border-radius:12px;padding:14px 16px;cursor:pointer;text-align:left;width:100%;color:var(--glace);font:inherit;transition:border-color .25s ease}
+.interrupteur:hover{border-color:rgba(45,212,255,.6)}
+.interrupteur .lbl b{display:block;font-family:"Space Grotesk",sans-serif;text-transform:uppercase;font-size:1rem;letter-spacing:.04em}
+.interrupteur .lbl span{font-size:.82rem;color:var(--gris)}
+.interrupteur .levier{flex:none;width:58px;height:30px;border-radius:999px;background:#1a2636;position:relative;transition:background .3s ease;border:1px solid rgba(238,244,248,.2)}
+.interrupteur .levier::after{content:"";position:absolute;top:3px;left:4px;width:22px;height:22px;border-radius:50%;background:#8fa3b8;transition:all .3s ease}
+.interrupteur.actif .levier{background:var(--cyan)}
+.interrupteur.actif .levier::after{left:30px;background:#04070d}
+.interrupteur.actif{border-color:rgba(45,212,255,.6)}
+.panneau-actions{display:flex;gap:10px;margin-top:4px}
+.panneau-actions .btn{padding:11px 20px;font-size:.88rem}
+/* ---------- RBQ ---------- */
+.rbq{padding:40px 0 110px;position:relative;z-index:1}
+.rbq-carte{background:linear-gradient(120deg,#0c1626,#0a2436);border:1px solid rgba(45,212,255,.35);border-radius:18px;padding:44px 40px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.rbq-carte h2{font-size:clamp(2rem,4.5vw,3.4rem);margin-bottom:14px}
+.rbq-carte h2 .c{color:var(--cyan)}
+.rbq-carte p{color:#c6d3de;font-size:1.02rem;max-width:560px}
+.rbq-num{text-align:center}
+.rbq-num .lic{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(1.7rem,3.6vw,2.7rem);letter-spacing:.04em;color:var(--volt);line-height:1.1}
+.rbq-num .lbl{font-size:.8rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gris);margin-top:10px}
+/* ---------- Galerie ---------- */
+.galerie{padding:20px 0 120px;position:relative;z-index:1}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.gal-card{position:relative;border-radius:16px;overflow:hidden;flex:none}
+.gal-card:nth-child(even){transform:translateY(34px)}
+.gal-card img{width:100%;height:380px;object-fit:cover;transition:transform .6s ease;filter:saturate(.92)}
+.gal-card:hover img{transform:scale(1.06)}
+.gal-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 18px 16px;background:linear-gradient(transparent,rgba(4,7,13,.92));display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.gal-card figcaption .t{font-family:"Space Grotesk",sans-serif;font-weight:700;text-transform:uppercase;font-size:1.05rem;line-height:1.1}
+.gal-card figcaption .d{color:#c6d3de;font-size:.8rem;text-align:right;max-width:150px}
+.gal-note{margin-top:64px;color:var(--gris);font-size:.85rem}
+/* ---------- Contact ---------- */
+.cta{padding:30px 0 110px;position:relative;z-index:1}
+.cta .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px}
+.cta h2{font-size:clamp(3.2rem,10vw,9rem)}
+.cta h2 .c{color:var(--cyan)}
+.cta .tel-gros{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(2.1rem,6.8vw,5.4rem);color:var(--glace);text-decoration:none;display:inline-block;margin:16px 0 8px;border-bottom:4px solid var(--cyan);line-height:1.1;transition:color .2s}
+.cta .tel-gros:hover{color:var(--cyan)}
+.cta .heures{color:var(--gris);font-size:1rem;margin-bottom:30px}
+.cta .heures strong{color:var(--glace)}
+.form-carte{background:var(--panneau);border:1px solid var(--ligne);border-radius:16px;padding:30px;max-width:760px}
+.form-carte h3{font-family:"Space Grotesk",sans-serif;text-transform:uppercase;font-size:1.4rem;margin-bottom:6px}
+.form-carte p{color:var(--gris);font-size:.93rem;margin-bottom:18px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.champs .plein{grid-column:1/-1}
+label{font-size:.82rem;font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em}
+input,select{width:100%;padding:12px;border:1.5px solid #22303f;border-radius:9px;font:inherit;font-size:.95rem;background:#0a1322;color:var(--glace)}
+input:focus,select:focus{outline:2px solid var(--cyan);border-color:var(--cyan)}
+.ok-msg{display:none;background:#0e2f26;border:1.5px solid #35a854;color:#b9f2c6;border-radius:9px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:.93rem}
+.demo-note{border:1.5px dashed #4a5a2a;color:#e8d06a;border-radius:9px;padding:10px 14px;margin-top:16px;font-size:.87rem;font-weight:600}
+footer{border-top:1px solid var(--ligne);padding:44px 0 0;color:var(--gris);font-size:.9rem;overflow:hidden;position:relative;z-index:1}
+footer .cols{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;padding-bottom:34px}
+footer a{color:var(--gris);text-decoration:none}
+footer a:hover{color:var(--cyan)}
+footer .geant{font-family:"Space Grotesk",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(4rem,15.5vw,15.5rem);line-height:.82;text-align:center;color:rgba(238,244,248,.13);white-space:nowrap;transform:translateY(18%);user-select:none}
+.reveal{opacity:0;transform:translateY(38px)}
+.no-anim .reveal{opacity:1;transform:none}
+.no-anim .manifeste p .mot{opacity:1}
+@media (max-width:900px){
+  .topbar{top:24px}.topbar nav{display:none}
+  .hero-side,.badge-rond{display:none}
+  .svc-grid{grid-template-columns:1fr}
+  .chiffres-grid{grid-template-columns:1fr 1fr}
+  .panneau-grid{grid-template-columns:1fr}
+  .rbq-carte{grid-template-columns:1fr;padding:32px 24px}
+  .gal-grid{grid-template-columns:1fr 1fr}
+  .gal-card:nth-child(even){transform:none}
+  .gal-card img{height:260px}
+  .sec-head .note{display:none}
+  .champs{grid-template-columns:1fr}
+  .manifeste{padding:84px 0 64px}
+  .panneau-sec{padding:80px 0}
+}
+@media (max-width:560px){
+  .gal-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-band">Proposition conceptuelle — démo non officielle réalisée à titre de proposition. Ce site n'est pas le site officiel de l'entreprise.</div>
+<div class="circuit-bg" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span class="vue">Voir</span></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="mot"><span>L</span><span>A</span><span class="c">B</span></div>
+  <div class="sous">Électrique — La Prairie</div>
+  <div class="barre"><i id="loader-barre"></i><b id="loader-etincelle"></b></div>
+  <div class="pct"><span id="loader-pct">0</span> %</div>
+</div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="mot">LAB <b>Électrique</b></div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#panneau">Panneau interactif</a>
+      <a href="#galerie">En images</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="tel" href="tel:+15144494949">514 449-4949</a>
+  </div>
+</div>
+
+<!-- HÉROS -->
+<header class="hero" id="accueil">
+  <div class="fond">
+    <img id="hero-img" src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1800&q=75" alt="Électricien au travail sur un panneau électrique">
+    <canvas id="gl" aria-hidden="true"></canvas>
+  </div>
+  <div class="voile"></div>
+  <div class="hero-side">Électricité — La Prairie — Rive-Sud</div>
+  <div class="badge-rond" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <defs><path id="cercle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+      <text><textPath href="#cercle">La Prairie · Ouvert 7 jours · RBQ · La Prairie ·</textPath></text>
+      <path class="eclair" d="M62 44 L50 64 h8 L54 78 L68 56 h-8 Z"/>
+    </svg>
+  </div>
+  <div class="hero-in">
+    <div class="hero-meta">
+      <span class="tag plein">Licence RBQ 5816-1670-01</span>
+      <span class="tag volt">Ouvert 7 jours · 7 h – 20 h</span>
+      <span class="tag">Résidentiel · Commercial</span>
+    </div>
+    <h1 class="display" id="hero-titre" aria-label="LAB">LA<span class="c">B</span></h1>
+    <div class="soustitre display" id="hero-soustitre">Électrique</div>
+    <div class="hero-sub">
+      <p><strong>Le courant passe quand le travail est bien fait.</strong> Électricité résidentielle et commerciale à La Prairie, par une entreprise licenciée RBQ, active depuis 2022 — et en pleine croissance. <em style="color:var(--cyan);font-style:normal">Bougez la souris sur la photo : l'image réagit.</em></p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn magnet" href="tel:+15144494949">Appeler — 514 449-4949</a>
+        <a class="btn btn-ligne magnet" href="#services">Voir les services</a>
+      </div>
+    </div>
+    <div class="scroll-cue"><span class="trait"></span> Défiler</div>
+  </div>
+</header>
+
+<!-- BANDEAU -->
+<div class="marquee" aria-hidden="true">
+  <div class="piste" id="marquee-piste">
+    <span>Résidentiel <i>///</i></span><span>Commercial <i>///</i></span><span>Licence RBQ <i>///</i></span><span>Ouvert 7 jours <i>///</i></span><span>La Prairie <i>///</i></span>
+    <span>Résidentiel <i>///</i></span><span>Commercial <i>///</i></span><span>Licence RBQ <i>///</i></span><span>Ouvert 7 jours <i>///</i></span><span>La Prairie <i>///</i></span>
+  </div>
+</div>
+
+<!-- MANIFESTE -->
+<section class="manifeste">
+  <div class="wrap">
+    <p class="sur reveal">Le manifeste</p>
+    <p id="manifeste-texte">Une licence RBQ active. Une équipe en croissance. Une porte ouverte sept jours sur sept. L'électricité, faite comme il faut — et rien d'autre.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Services</h2>
+      <p class="note">Deux marchés, une même exigence : du travail d'électricien licencié, propre et conforme.</p>
+    </div>
+    <div class="svc-grid">
+      <a class="svc-card reveal" href="#contact" data-curseur="Go">
+        <div class="visuel"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=70" alt="Maison résidentielle moderne" loading="lazy"></div>
+        <div class="corps">
+          <span class="num">/ 01</span>
+          <h3>Résidentiel</h3>
+          <p>Travaux électriques pour les maisons et les condos de La Prairie et de la Rive-Sud — par une entreprise licenciée RBQ, active depuis 2022.</p>
+          <div class="pied">Maisons · Condos →</div>
+        </div>
+      </a>
+      <a class="svc-card reveal" href="#contact" data-curseur="Go">
+        <div class="visuel"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=70" alt="Intérieur d'un espace commercial moderne" loading="lazy"></div>
+        <div class="corps">
+          <span class="num">/ 02</span>
+          <h3>Commercial</h3>
+          <p>Travaux électriques pour les commerces et les bâtiments commerciaux — le deuxième marché de l'entreprise, au même standard de conformité.</p>
+          <div class="pied">Commerces · Bâtiments →</div>
+        </div>
+      </a>
+      <a class="svc-card reveal" href="#contact" data-curseur="Go">
+        <div class="visuel"><img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1200&q=70" alt="Électricien en tenue de chantier" loading="lazy"></div>
+        <div class="corps">
+          <span class="num">/ 03</span>
+          <h3>Ouvert 7 jours</h3>
+          <p>Sept jours sur sept, de 7 h à 20 h. Quand un problème électrique survient, on peut joindre un électricien — même le dimanche.</p>
+          <div class="pied">7 h – 20 h · 7 jours →</div>
+        </div>
+      </a>
+      <a class="svc-card recrute reveal" href="#contact" data-curseur="Go">
+        <div class="corps" style="padding-top:34px">
+          <span class="num" style="color:var(--volt)">/ 04</span>
+          <h3>On recrute</h3>
+          <p>Apprenti électricien recherché — l'équipe grandit. Une entreprise en croissance, qui embauche : c'est le signe d'un carnet de commandes bien rempli.</p>
+          <div class="pied">Offre publiée le 24 février 2026 →</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BANDE GÉANTE -->
+<div class="bande" aria-hidden="true"><span class="mot-geant" id="mot-geant">Électricité <b>·</b> Courant <b>·</b> Électricité <b>·</b> Courant <b>·</b>&nbsp;</span></div>
+
+<!-- CHIFFRES -->
+<section class="chiffres" id="chiffres">
+  <div class="wrap chiffres-grid">
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="7">0</span><em> jours</em></div><div class="lbl">d'ouverture par semaine — de 7 h à 20 h, même le dimanche</div><div class="barre-tension"><i data-largeur="100"></i></div></div>
+    <div class="chiffre reveal"><div class="gros">2022</div><div class="lbl">année d'entrée en vigueur de la licence RBQ 5816-1670-01</div><div class="barre-tension"><i data-largeur="82"></i></div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="2">0</span><em> marchés</em></div><div class="lbl">résidentiel et commercial — deux clientèles, un seul standard</div><div class="barre-tension"><i data-largeur="55"></i></div></div>
+    <div class="chiffre reveal"><div class="gros">RBQ</div><div class="lbl">licence 5816-1670-01, active — l'encadrement qui protège le client</div><div class="barre-tension"><i data-largeur="100"></i></div></div>
+  </div>
+</section>
+
+<!-- PANNEAU INTERACTIF -->
+<section class="panneau-sec" id="panneau">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Le panneau interactif</h2>
+      <p class="note">Essayez-le : chaque disjoncteur commande une pièce de la maison. Une image vaut mille mots — surtout en électricité.</p>
+    </div>
+    <div class="panneau-grid">
+      <div class="maison reveal">
+        <div class="toit"><span>La maison — démonstration</span><span class="etat" id="panneau-etat">0 circuit allumé</span></div>
+        <div class="pieces">
+          <div class="piece" id="piece-salon">
+            <div class="ampoule" aria-hidden="true"></div>
+            <h4>Salon</h4>
+            <p>Circuit 1 — éclairage et prises du salon.</p>
+          </div>
+          <div class="piece" id="piece-cuisine">
+            <div class="ampoule" aria-hidden="true"></div>
+            <h4>Cuisine</h4>
+            <p>Circuit 2 — éclairage et prises de la cuisine.</p>
+          </div>
+          <div class="piece large" id="piece-chambre">
+            <div class="ampoule" aria-hidden="true"></div>
+            <h4>Chambre</h4>
+            <p>Circuit 3 — éclairage et prises de la chambre.</p>
+          </div>
+        </div>
+      </div>
+      <div class="disjoncteurs reveal">
+        <h3>Panneau électrique</h3>
+        <p class="intro">Cliquez sur un disjoncteur pour allumer ou éteindre sa pièce. Dans une vraie maison, c'est exactement comme ça que ça fonctionne.</p>
+        <button class="interrupteur" type="button" data-piece="piece-salon" aria-pressed="false">
+          <span class="lbl"><b>Disjoncteur 1 — Salon</b><span>Éclairage et prises</span></span>
+          <span class="levier" aria-hidden="true"></span>
+        </button>
+        <button class="interrupteur" type="button" data-piece="piece-cuisine" aria-pressed="false">
+          <span class="lbl"><b>Disjoncteur 2 — Cuisine</b><span>Éclairage et prises</span></span>
+          <span class="levier" aria-hidden="true"></span>
+        </button>
+        <button class="interrupteur" type="button" data-piece="piece-chambre" aria-pressed="false">
+          <span class="lbl"><b>Disjoncteur 3 — Chambre</b><span>Éclairage et prises</span></span>
+          <span class="levier" aria-hidden="true"></span>
+        </button>
+        <div class="panneau-actions">
+          <button class="btn magnet" type="button" id="tout-allumer">Tout allumer</button>
+          <button class="btn btn-ligne magnet" type="button" id="tout-eteindre">Tout éteindre</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RBQ -->
+<section class="rbq">
+  <div class="wrap">
+    <div class="rbq-carte reveal">
+      <div>
+        <h2 class="display">Licencié <span class="c">RBQ</span></h2>
+        <p>Au Québec, les travaux d'électricité doivent être réalisés par un entrepreneur titulaire d'une licence de la Régie du bâtiment du Québec. C'est l'encadrement qui protège le client — et la première chose à vérifier avant de confier ses travaux à qui que ce soit.</p>
+      </div>
+      <div class="rbq-num">
+        <div class="lic">5816-1670-01</div>
+        <div class="lbl">Licence RBQ · Active depuis 2022</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="galerie" id="galerie">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Le métier en images</h2>
+      <p class="note">Photos d'illustration — banque d'images libres de droits. Le métier, lui, est bien réel.</p>
+    </div>
+    <div class="gal-grid">
+      <figure class="gal-card reveal" data-curseur="Voir">
+        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1000&q=70" alt="Électricien au travail sur un panneau électrique" loading="lazy">
+        <figcaption><span class="t">Au panneau</span><span class="d">Intervention et raccordements</span></figcaption>
+      </figure>
+      <figure class="gal-card reveal" data-curseur="Voir">
+        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1000&q=70" alt="Électricien en tenue de chantier" loading="lazy">
+        <figcaption><span class="t">Sur le terrain</span><span class="d">Le métier, chaque jour</span></figcaption>
+      </figure>
+      <figure class="gal-card reveal" data-curseur="Voir">
+        <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1000&q=70" alt="Maison résidentielle moderne" loading="lazy">
+        <figcaption><span class="t">Résidentiel</span><span class="d">Maisons et condos</span></figcaption>
+      </figure>
+      <figure class="gal-card reveal" data-curseur="Voir">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=70" alt="Intérieur moderne d'un espace commercial" loading="lazy">
+        <figcaption><span class="t">Commercial</span><span class="d">Bureaux et commerces</span></figcaption>
+      </figure>
+    </div>
+    <p class="gal-note reveal">Photos d'illustration (Unsplash, libres de droits) — elles montrent le métier, pas des chantiers de l'entreprise.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <p class="sur reveal">Un projet électrique ? Une question ?</p>
+    <h2 class="display reveal">Appelez <span class="c">LAB</span></h2>
+    <a class="tel-gros reveal" href="tel:+15144494949">514 449-4949</a>
+    <p class="heures reveal"><strong>286, rue Saint-Ignace, La Prairie</strong> · Ouvert 7 jours, de 7 h à 20 h</p>
+    <form class="form-carte reveal" id="form-defi">
+      <h3>Demande express</h3>
+      <p>Trois champs, une minute : LAB Électrique vous rappelle. Ouvert 7 jours, 7 h à 20 h.</p>
+      <div class="champs">
+        <div><label for="d-nom">Nom *</label><input id="d-nom" required autocomplete="name"></div>
+        <div><label for="d-tel">Téléphone *</label><input id="d-tel" required type="tel" autocomplete="tel"></div>
+        <div class="plein"><label for="d-besoin">Votre besoin *</label>
+          <select id="d-besoin" required>
+            <option value="">Choisir…</option>
+            <option>Travaux électriques — résidentiel</option>
+            <option>Travaux électriques — commercial</option>
+            <option>Autre demande</option>
+          </select></div>
+      </div>
+      <p class="demo-note">Démonstration — ce formulaire est une maquette : aucune demande réelle n'est transmise à l'entreprise.</p>
+      <p style="margin-top:16px"><button class="btn magnet" type="submit">Être rappelé</button></p>
+      <div class="ok-msg">Simulation terminée. Aucune demande n'a été transmise à l'entreprise.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><strong style="color:var(--glace)">LAB Électrique inc.</strong></p>
+      <p style="margin-top:6px">286, rue Saint-Ignace, La Prairie, QC · RBQ : 5816-1670-01</p>
+    </div>
+    <div>
+      <p>La Prairie et la Rive-Sud de Montréal</p>
+      <p style="margin-top:6px"><a href="tel:+15144494949">514 449-4949</a> · Ouvert 7 jours, 7 h – 20 h</p>
+    </div>
+    <div>
+      <p>Proposition conceptuelle — démo non officielle.</p>
+      <p style="margin-top:6px">© 2026 LAB Électrique inc.</p>
+    </div>
+  </div>
+  <div class="geant" aria-hidden="true">LAB</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+window.__labWatchdog=setTimeout(function(){
+  if(!window.gsap){
+    document.documentElement.classList.add('no-anim');
+    var l=document.getElementById('loader'); if(l) l.style.display='none';
+    document.querySelectorAll('.compteur').forEach(function(el){ el.textContent=el.dataset.cible; });
+    document.querySelectorAll('.barre-tension i').forEach(function(el){ el.style.width=el.dataset.largeur+'%'; });
+  }
+},2600);
+</script>
+<script>
+(function(){
+  if(!window.gsap){ return; }
+  clearTimeout(window.__labWatchdog);
+  gsap.registerPlugin(ScrollTrigger);
+  document.getElementById('form-defi').addEventListener('submit',function(ev){ ev.preventDefault(); var m=this.querySelector('.ok-msg'); if(m) m.style.display='block'; });
+
+  /* ---------- Défilement fluide (Lenis) ---------- */
+  var lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({ duration:1.25, smoothWheel:true });
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var cible=document.querySelector(a.getAttribute('href'));
+        if(cible){ e.preventDefault(); lenis.scrollTo(cible,{offset:-10}); }
+      });
+    });
+  }
+
+  /* ---------- Titre héros en lettres ---------- */
+  (function(){
+    var h1=document.getElementById('hero-titre');
+    var noeuds=Array.prototype.slice.call(h1.childNodes), html='';
+    noeuds.forEach(function(n){
+      if(n.nodeType===3){ n.textContent.split('').forEach(function(c){ html+='<span class="lt">'+c+'</span>'; }); }
+      else if(n.nodeType===1){ n.textContent.split('').forEach(function(c){ html+='<span class="lt '+n.className+'">'+c+'</span>'; }); }
+    });
+    h1.innerHTML=html;
+    gsap.set('#hero-titre .lt',{yPercent:110});
+  })();
+
+  /* ---------- Préchargeur + intro ---------- */
+  var pct={v:0};
+  gsap.timeline()
+    .to('#loader .mot span',{y:0,duration:.7,stagger:.06,ease:'power4.out'},0)
+    .to(pct,{v:100,duration:1.25,ease:'power2.inOut',onUpdate:function(){
+        document.getElementById('loader-pct').textContent=Math.round(pct.v);
+        document.getElementById('loader-barre').style.width=pct.v+'%';
+        document.getElementById('loader-etincelle').style.left=pct.v+'%';
+      }},0)
+    .to('#loader .mot span',{y:'-110%',duration:.5,stagger:.05,ease:'power3.in'},'+=0.1')
+    .to('#loader',{yPercent:-100,duration:.85,ease:'power4.inOut'},'-=0.25')
+    .set('#loader',{display:'none'})
+    .to('#hero-titre .lt',{yPercent:0,duration:1,stagger:.07,ease:'power4.out'},'-=0.55')
+    .from('#hero-soustitre',{y:40,opacity:0,duration:.8,ease:'power3.out'},'-=0.6')
+    .from('.hero-meta .tag',{y:24,opacity:0,duration:.6,stagger:.08,ease:'power3.out'},'-=0.6')
+    .from('.hero-sub > *',{y:30,opacity:0,duration:.7,stagger:.12,ease:'power3.out'},'-=0.45')
+    .from('.badge-rond',{scale:0,opacity:0,duration:.7,ease:'back.out(1.6)'},'-=0.5')
+    .from('.topbar',{y:-30,opacity:0,duration:.6,ease:'power3.out'},'-=0.5');
+
+  /* ---------- Héros : parallaxe + zoom ---------- */
+  gsap.fromTo('.hero .fond',{scale:1.13},{scale:1,yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#hero-titre',{yPercent:-30,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#hero-soustitre',{yPercent:-60,opacity:.1,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* ---------- Bandeau + vélocité ---------- */
+  var piste=document.getElementById('marquee-piste');
+  var defile=gsap.to(piste,{xPercent:-50,ease:'none',duration:16,repeat:-1});
+  ScrollTrigger.create({ onUpdate:function(self){
+    var v=gsap.utils.clamp(-6,6,self.getVelocity()/-250);
+    gsap.to(defile,{timeScale:Math.abs(v)*1.6+1,duration:.3,overwrite:true});
+    gsap.to(piste,{skewX:v*1.4,duration:.3,overwrite:'auto'});
+    gsap.to('.svc-card h3, .display',{skewX:gsap.utils.clamp(-4,4,v*0.8),duration:.3,overwrite:'auto'});
+  }});
+
+  /* ---------- Manifeste mot à mot, avec éclat cyan ---------- */
+  (function(){
+    var p=document.getElementById('manifeste-texte');
+    var mots=p.textContent.trim().split(/\s+/);
+    p.innerHTML=mots.map(function(m,i){
+      var eclat=(m.toLowerCase().indexOf('rbq')>-1 || m.toLowerCase().indexOf('sept')>-1 || m.toLowerCase().indexOf('croissance')>-1) ? ' eclat' : '';
+      return '<span class="mot'+eclat+'">'+m+'</span>';
+    }).join(' ');
+    gsap.to('#manifeste-texte .mot',{opacity:1,stagger:.06,ease:'none',
+      scrollTrigger:{trigger:'.manifeste',start:'top 75%',end:'bottom 55%',scrub:true}});
+  })();
+
+  /* ---------- Révélations ---------- */
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+
+  /* ---------- Compteurs + barres de tension ---------- */
+  document.querySelectorAll('.compteur').forEach(function(el){
+    var cible=parseInt(el.dataset.cible,10), obj={v:0};
+    ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){
+      gsap.to(obj,{v:cible,duration:1.6,ease:'power2.out',onUpdate:function(){ el.textContent=Math.round(obj.v); }});
+    }});
+  });
+  document.querySelectorAll('.barre-tension i').forEach(function(el){
+    ScrollTrigger.create({trigger:el,start:'top 92%',once:true,onEnter:function(){
+      gsap.to(el,{width:el.dataset.largeur+'%',duration:1.4,ease:'power3.out'});
+    }});
+  });
+
+  /* ---------- Bande géante contour ---------- */
+  gsap.fromTo('#mot-geant',{xPercent:2},{xPercent:-32,ease:'none',
+    scrollTrigger:{trigger:'.bande',start:'top bottom',end:'bottom top',scrub:true}});
+
+  /* ---------- Chiffres : la section vire au jaune volt ---------- */
+  gsap.timeline({scrollTrigger:{trigger:'#chiffres',start:'top 65%',end:'bottom 95%',scrub:true}})
+    .to('#chiffres',{backgroundColor:'#ffd60a'},0)
+    .to('#chiffres .gros',{color:'#04070d'},0)
+    .to('#chiffres .gros em',{color:'#0a4a63'},0)
+    .to('#chiffres .lbl',{color:'rgba(4,7,13,0.72)'},0)
+    .to('#chiffres .barre-tension i',{backgroundColor:'#04070d'},0);
+
+  /* ---------- Galerie : images qui montent en décalé ---------- */
+  gsap.utils.toArray('.gal-card').forEach(function(card,i){
+    gsap.fromTo(card,{y:60,opacity:0},{y:0,opacity:1,duration:.9,delay:(i%2)*.12,ease:'power3.out',
+      scrollTrigger:{trigger:card,start:'top 92%',once:true}});
+  });
+
+  /* ---------- Pied géant ---------- */
+  gsap.fromTo('footer .geant',{yPercent:46},{yPercent:18,ease:'none',
+    scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+  /* ---------- Curseur personnalisé ---------- */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var dot=document.querySelector('.cursor-dot'), ring=document.querySelector('.cursor-ring'), vue=ring.querySelector('.vue');
+    var dx=gsap.quickTo(dot,'x',{duration:.08,ease:'power2'}), dy=gsap.quickTo(dot,'y',{duration:.08,ease:'power2'});
+    var rx=gsap.quickTo(ring,'x',{duration:.38,ease:'power3'}), ry=gsap.quickTo(ring,'y',{duration:.38,ease:'power3'});
+    window.addEventListener('mousemove',function(e){ dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); });
+    document.querySelectorAll('a, button, [data-curseur]').forEach(function(el){
+      el.addEventListener('mouseenter',function(){ vue.textContent=el.getAttribute('data-curseur')||''; ring.classList.add('gros'); });
+      el.addEventListener('mouseleave',function(){ ring.classList.remove('gros'); });
+    });
+  } else {
+    document.querySelector('.cursor-dot').style.display='none';
+    document.querySelector('.cursor-ring').style.display='none';
+  }
+
+  /* ---------- Boutons magnétiques ---------- */
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.magnet').forEach(function(el){
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect();
+        gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.32,y:(e.clientY-r.top-r.height/2)*.32,duration:.4,ease:'power3.out'});
+      });
+      el.addEventListener('mouseleave',function(){ gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,0.4)'}); });
+    });
+  }
+
+  window.addEventListener('load',function(){ ScrollTrigger.refresh(); });
+})();
+
+/* ================= Panneau interactif — disjoncteurs ============ */
+(function(){
+  var etat=document.getElementById('panneau-etat');
+  function majEtat(){
+    var n=document.querySelectorAll('.piece.allumee').length;
+    etat.textContent=n===0 ? '0 circuit allumé' : (n===1 ? '1 circuit allumé' : n+' circuits allumés');
+  }
+  function basculer(btn,force){
+    var piece=document.getElementById(btn.getAttribute('data-piece'));
+    var allume=(typeof force==='boolean') ? force : !piece.classList.contains('allumee');
+    piece.classList.toggle('allumee',allume);
+    btn.classList.toggle('actif',allume);
+    btn.setAttribute('aria-pressed',allume ? 'true' : 'false');
+    majEtat();
+  }
+  document.querySelectorAll('.interrupteur').forEach(function(btn){
+    btn.addEventListener('click',function(){ basculer(btn); });
+  });
+  document.getElementById('tout-allumer').addEventListener('click',function(){
+    document.querySelectorAll('.interrupteur').forEach(function(btn){ basculer(btn,true); });
+  });
+  document.getElementById('tout-eteindre').addEventListener('click',function(){
+    document.querySelectorAll('.interrupteur').forEach(function(btn){ basculer(btn,false); });
+  });
+  majEtat();
+})();
+</script>
+<script>
+/* ================= HÉROS WebGL — étincelle et balayage ============ */
+(function(){
+  var canvas=document.getElementById('gl');
+  var gl=null;
+  try{ gl=canvas.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'}); }catch(e){}
+  if(!gl){ return; }
+  var vs='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}';
+  var fs=[
+    'precision highp float;',
+    'varying vec2 vUv;',
+    'uniform sampler2D uTex;',
+    'uniform vec2 uRes;uniform vec2 uImg;uniform vec2 uMouse;',
+    'uniform float uTime;uniform float uVel;uniform float uHover;',
+    'vec2 couv(vec2 uv){',
+    ' float rs=uRes.x/uRes.y; float ri=uImg.x/uImg.y; vec2 s;',
+    ' if(rs>ri){ s=vec2(1.0,ri/rs); } else { s=vec2(rs/ri,1.0); }',
+    ' return (uv-0.5)*s+0.5;',
+    '}',
+    'void main(){',
+    ' vec2 uv=couv(vUv);',
+    ' vec2 m=couv(uMouse);',
+    ' vec2 asp=vec2(uRes.x/uRes.y,1.0);',
+    ' float d=distance(uv*asp,m*asp);',
+    ' float onde=sin(d*30.0-uTime*3.2)*0.006*exp(-d*3.0)*uHover;',
+    ' vec2 dir=(uv-m)/(d+0.001);',
+    ' uv+=dir*onde;',
+    ' float ab=uVel*0.012+onde*1.4;',
+    ' vec3 c;',
+    ' c.r=texture2D(uTex,uv+vec2(ab,0.0)).r;',
+    ' c.g=texture2D(uTex,uv).g;',
+    ' c.b=texture2D(uTex,uv-vec2(ab,0.0)).b;',
+    ' float lueur=exp(-d*5.0)*uHover*0.28;',
+    ' c=mix(c,vec3(0.18,0.83,1.0),lueur);',
+    ' float balayage=0.94+0.06*sin(vUv.y*uRes.y*1.4+uTime*2.0);',
+    ' c*=balayage;',
+    ' float pulse=0.97+0.03*sin(uTime*1.6);',
+    ' c*=pulse;',
+    ' float vig=smoothstep(1.35,0.3,distance(vUv,vec2(0.5,0.45)));',
+    ' c*=mix(0.82,1.0,vig);',
+    ' gl_FragColor=vec4(c,1.0);',
+    '}'
+  ].join('\n');
+  function shader(type,src){ var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; }
+  var prog=gl.createProgram();
+  gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));
+  gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){ return; }
+  gl.useProgram(prog);
+  var buf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1, 1,-1, -1,1, 1,1]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(prog,'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var U={};
+  ['uTex','uRes','uImg','uMouse','uTime','uVel','uHover'].forEach(function(n){ U[n]=gl.getUniformLocation(prog,n); });
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  var tex=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([4,7,13,255]));
+  gl.uniform2f(U.uImg,1800,1200);
+  var pret=false;
+  var img=new Image();
+  img.crossOrigin='anonymous';
+  img.onload=function(){
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    gl.uniform2f(U.uImg,img.width,img.height);
+    pret=true;
+    canvas.classList.add('pret');
+  };
+  img.onerror=function(){ /* la photo <img> sous le canvas reste visible */ };
+  img.src='https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1800&q=75';
+  var hero=document.querySelector('.hero');
+  var souris={x:.5,y:.5,tx:.5,ty:.5,survol:0,survolCible:0};
+  var dernierY=window.scrollY, vel=0;
+  function redim(){
+    var dpr=Math.min(window.devicePixelRatio||1,1.5);
+    var w=hero.clientWidth, h=hero.clientHeight;
+    canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.uniform2f(U.uRes,canvas.width,canvas.height);
+  }
+  redim();
+  window.addEventListener('resize',redim);
+  hero.addEventListener('mousemove',function(e){
+    var r=hero.getBoundingClientRect();
+    souris.tx=(e.clientX-r.left)/r.width;
+    souris.ty=1-(e.clientY-r.top)/r.height;
+    souris.survolCible=1;
+  });
+  hero.addEventListener('mouseleave',function(){ souris.survolCible=0; });
+  var debut=performance.now();
+  function boucle(){
+    requestAnimationFrame(boucle);
+    if(window.scrollY>window.innerHeight*1.15){ return; }
+    souris.x+=(souris.tx-souris.x)*0.06;
+    souris.y+=(souris.ty-souris.y)*0.06;
+    souris.survol+=(souris.survolCible-souris.survol)*0.05;
+    var dy=window.scrollY-dernierY; dernierY=window.scrollY;
+    vel+=(Math.max(-1,Math.min(1,dy/60))-vel)*0.08;
+    gl.uniform2f(U.uMouse,souris.x,souris.y);
+    gl.uniform1f(U.uTime,(performance.now()-debut)/1000);
+    gl.uniform1f(U.uVel,Math.abs(vel));
+    gl.uniform1f(U.uHover,0.35+souris.survol*0.85);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  }
+  boucle();
+})();
+</script>
+</body>
+</html>
