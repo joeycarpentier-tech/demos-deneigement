@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Les Toitures Nadeau and Morin inc. — Couvreur à Granby | Toitures neuves, réparation et réfection</title>
+<meta name="description" content="Les Toitures Nadeau and Morin inc., couvreur à Granby : toitures neuves, remise à neuf, réparation et réfection, toits plats, membrane élastomère, bardeau d'asphalte, asphalte et gravier, inspection pour entretien. Garantie écrite sur les travaux effectués. 450-378-2037.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#0c1b24; --ardoise:#122833; --panneau:#162f3c; --panneau2:#1b3a49;
+  --cuivre:#c97b3f; --cuivre-clair:#e0a266; --terracotta:#b85c38;
+  --creme:#f3ede1; --sable:#d8cfbc; --gris:#9db0b8; --ligne:rgba(243,237,225,.14);
+  --ardoise-clair:#7fa3b8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{background:var(--nuit);color:var(--creme);font-family:"Inter",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--cuivre);color:#0c1b24}
+img{display:block;max-width:100%}
+a{color:inherit}
+.display{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.02;letter-spacing:-.01em}
+.wrap{max-width:1340px;margin:0 auto;padding:0 28px}
+.demo-band{background:#000;color:#e8b06a;text-align:center;font-size:.78rem;font-weight:600;padding:8px 14px;border-bottom:1px solid var(--ligne);position:relative;z-index:80}
+.illustration{font-size:.78rem;color:var(--gris);letter-spacing:.04em;margin-top:10px}
+/* ---- voile de pluie (canvas 2D) ---- */
+#pluie{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:120;opacity:.5}
+/* ---- préchargeur : ligne de toit qui se dessine ---- */
+#loader{position:fixed;inset:0;z-index:300;background:#08131a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#loader svg{width:min(420px,78vw);height:auto}
+#loader .toit-ligne{fill:none;stroke:var(--cuivre);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:640;stroke-dashoffset:640}
+#loader .toit-ligne.fin{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s ease}
+#loader .mot{font-family:"Fraunces",serif;font-size:clamp(1.6rem,5vw,2.6rem);letter-spacing:.02em;text-align:center;padding:0 20px}
+#loader .mot em{font-style:normal;color:var(--cuivre-clair)}
+#loader .pct{font-family:"Fraunces",serif;font-size:1.05rem;color:var(--cuivre-clair);letter-spacing:.28em}
+#loader .barre{width:min(420px,70vw);height:2px;background:rgba(243,237,225,.15);overflow:hidden;border-radius:2px}
+#loader .barre i{display:block;height:100%;width:0%;background:var(--cuivre)}
+/* ---- barre haute ---- */
+.topbar{position:fixed;top:34px;left:0;right:0;z-index:60}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 28px;max-width:1340px;margin:0 auto;background:rgba(12,27,36,.55);border:1px solid var(--ligne);border-radius:999px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.topbar .mot{font-family:"Fraunces",serif;font-size:1.12rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;overflow-wrap:break-word}
+.topbar .mot span{color:var(--cuivre-clair)}
+.topbar nav{display:flex;gap:24px}
+.topbar nav a{text-decoration:none;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.topbar nav a:hover{color:var(--cuivre-clair);opacity:1}
+.topbar .tel{font-weight:700;font-size:.92rem;text-decoration:none;color:var(--cuivre-clair);white-space:nowrap}
+/* ---- héros ---- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero .fond{position:absolute;inset:0;will-change:transform}
+.hero .fond img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:saturate(.9)}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
+#gl.pret{opacity:1}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,27,36,.5) 0%,rgba(12,27,36,.08) 30%,rgba(12,27,36,.55) 62%,rgba(12,27,36,.97) 100%);pointer-events:none}
+.hero .ligne-toit{position:absolute;left:0;right:0;bottom:0;z-index:3;pointer-events:none}
+.hero .ligne-toit svg{width:100%;height:120px;display:block}
+.hero-in{position:relative;z-index:2;padding:0 28px 150px;max-width:1340px;margin:0 auto;width:100%}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.hero-meta .tag{font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(243,237,225,.45);border-radius:999px;padding:7px 14px;background:rgba(12,27,36,.35)}
+.hero-meta .tag.plein{background:var(--cuivre);border-color:var(--cuivre);color:#0c1b24}
+.hero h1{font-size:clamp(2.9rem,8.2vw,7.6rem);max-width:1050px}
+.hero h1 .lt{display:inline-block;will-change:transform}
+.hero h1 .o{color:var(--cuivre-clair);font-style:italic}
+.hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;margin-top:18px}
+.hero-sub p{max-width:560px;font-size:1.06rem;color:#e6ded0}
+.hero-sub p strong{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--cuivre);color:#0c1b24;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:999px;font-size:.98rem;border:none;cursor:pointer;white-space:nowrap;will-change:transform}
+.btn:hover{background:var(--cuivre-clair)}
+.btn-ligne{background:transparent;color:var(--creme);border:1.5px solid rgba(243,237,225,.55)}
+.btn-ligne:hover{border-color:var(--cuivre-clair);color:var(--cuivre-clair)}
+.scroll-cue{display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);margin-top:26px}
+.scroll-cue .trait{width:64px;height:1px;background:var(--cuivre);position:relative;overflow:hidden}
+.scroll-cue .trait::after{content:"";position:absolute;inset:0;background:var(--creme);transform:translateX(-100%);animation:glisse 2.2s infinite}
+@keyframes glisse{55%{transform:translateX(0)}100%{transform:translateX(100%)}}
+/* ---- marquise diagonale ---- */
+.marquee{background:var(--cuivre);color:#0c1b24;overflow:hidden;padding:13px 0;transform:rotate(1.1deg) scale(1.03);margin-top:-46px;position:relative;z-index:4}
+.marquee .piste{display:flex;width:max-content;will-change:transform}
+.marquee span{font-family:"Fraunces",serif;font-weight:600;font-size:1.3rem;letter-spacing:.02em;padding:0 18px;white-space:nowrap}
+.marquee span i{font-style:normal;opacity:.45;padding-left:36px}
+/* ---- manifeste ---- */
+.manifeste{padding:130px 0 90px}
+.manifeste .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--cuivre-clair);margin-bottom:24px}
+.manifeste p.texte{font-family:"Fraunces",serif;font-size:clamp(1.7rem,4.2vw,3.5rem);line-height:1.22;max-width:1150px}
+.manifeste p.texte .mot{opacity:.13}
+.manifeste p.texte .mot.acc{color:var(--cuivre-clair)}
+/* ---- sections ---- */
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--ligne);padding-top:22px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(2.4rem,6vw,4.6rem)}
+.sec-head .note{color:var(--gris);font-size:.9rem;max-width:320px;text-align:right}
+/* ---- services : cartes avec inclinaison 3D ---- */
+.services{padding:20px 0 100px}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc-card{position:relative;background:var(--panneau);border:1px solid var(--ligne);border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;min-height:340px;transform-style:preserve-3d;will-change:transform}
+.svc-card .img{height:170px;overflow:hidden;flex:none}
+.svc-card .img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;transform:scale(1.02)}
+.svc-card:hover .img img{transform:scale(1.12)}
+.svc-card .corps{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.svc-card .num{font-family:"Fraunces",serif;font-size:1rem;color:var(--cuivre-clair);letter-spacing:.08em}
+.svc-card h3{font-family:"Fraunces",serif;font-size:1.42rem;line-height:1.12}
+.svc-card p{color:var(--gris);font-size:.92rem;flex:1}
+.svc-card .aller{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cuivre-clair)}
+.svc-card:hover{border-color:rgba(201,123,63,.65)}
+/* ---- bande géante contour ---- */
+.bande{overflow:hidden;padding:20px 0 4px;white-space:nowrap}
+.bande .mot-geant{font-family:"Fraunces",serif;font-weight:700;font-size:clamp(4rem,11vw,10rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(243,237,225,.26);display:inline-block;will-change:transform}
+.bande .mot-geant b{font-weight:700;color:var(--cuivre);-webkit-text-stroke:0;font-style:italic}
+/* ---- chiffres ---- */
+.chiffres{background:var(--ardoise);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:88px 0;will-change:background-color}
+.chiffres-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.chiffre .gros{font-family:"Fraunces",serif;font-size:clamp(3.4rem,7.5vw,6.2rem);line-height:1}
+.chiffre .gros em{font-style:italic;color:var(--cuivre-clair)}
+.chiffre .lbl{color:var(--gris);font-size:.92rem;margin-top:8px;max-width:280px}
+/* ---- territoire : 15 villes + filtre ---- */
+.territoire{padding:110px 0}
+.territoire .intro{max-width:640px;color:var(--sable);font-size:1.05rem;margin-bottom:28px}
+.filtre-villes{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.filtre-villes input{flex:1;min-width:220px;max-width:420px;padding:13px 18px;border:1.5px solid #2a4250;border-radius:999px;font:inherit;font-size:.95rem;background:#0d1f29;color:var(--creme)}
+.filtre-villes input:focus{outline:2px solid var(--cuivre);border-color:var(--cuivre)}
+.filtre-villes .compte{font-size:.85rem;color:var(--gris);font-weight:600}
+.villes{display:flex;flex-wrap:wrap;gap:12px}
+.ville{font-family:"Fraunces",serif;font-size:1.25rem;padding:12px 22px;border:1px solid var(--ligne);border-radius:999px;background:var(--panneau);transition:background .3s,border-color .3s,transform .3s;will-change:transform}
+.ville:hover{background:var(--cuivre);border-color:var(--cuivre);color:#0c1b24;transform:translateY(-3px)}
+.ville.cachee{display:none}
+.villes-vide{display:none;color:var(--gris);margin-top:8px}
+.villes-vide.visible{display:block}
+/* ---- démarche : ligne de progression ---- */
+.demarche{padding:20px 0 110px}
+.etapes{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:34px}
+.etapes::before{content:"";position:absolute;top:0;left:0;height:2px;width:100%;background:rgba(243,237,225,.15)}
+.etapes .progres{position:absolute;top:0;left:0;height:2px;width:0%;background:var(--cuivre)}
+.etape{padding-top:6px}
+.etape .no{font-family:"Fraunces",serif;font-size:2.6rem;color:var(--cuivre-clair);line-height:1}
+.etape h3{font-family:"Fraunces",serif;font-size:1.35rem;margin:12px 0 8px}
+.etape p{color:var(--gris);font-size:.93rem}
+/* ---- galerie : deux colonnes en parallaxe ---- */
+.galerie{padding:20px 0 100px}
+.gal-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.gal-col{display:flex;flex-direction:column;gap:22px}
+.gal-col.decale{margin-top:70px}
+.gal-card{position:relative;border-radius:18px;overflow:hidden}
+.gal-card img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.gal-card.haute{height:520px}
+.gal-card.basse{height:360px}
+.gal-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:52px 20px 16px;background:linear-gradient(transparent,rgba(5,10,14,.9));display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.gal-card figcaption .t{font-family:"Fraunces",serif;font-size:clamp(1.2rem,2.2vw,1.7rem);line-height:1.05}
+.gal-card figcaption .d{color:#cfd4d8;font-size:.85rem;text-align:right;max-width:220px}
+/* ---- questions ---- */
+.questions{padding:20px 0 110px}
+.accordeon{border-top:1px solid var(--ligne)}
+.acc-item{border-bottom:1px solid var(--ligne)}
+.acc-btn{width:100%;background:none;border:none;color:var(--creme);font-family:"Fraunces",serif;font-size:clamp(1.25rem,2.6vw,1.8rem);text-align:left;padding:24px 8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.acc-btn .plus{font-family:"Inter",sans-serif;font-size:1.8rem;color:var(--cuivre-clair);flex:none;transition:transform .35s}
+.acc-item.ouvert .plus{transform:rotate(45deg)}
+.acc-corps{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.acc-corps p{color:var(--gris);max-width:720px;padding:0 8px 26px;font-size:.98rem}
+/* ---- contact ---- */
+.cta{padding:30px 0 110px}
+.cta .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--cuivre-clair);margin-bottom:16px}
+.cta h2{font-size:clamp(3rem,9vw,8rem)}
+.cta h2 .o{color:var(--cuivre-clair);font-style:italic}
+.cta .tel-gros{font-family:"Fraunces",serif;font-size:clamp(2rem,6.4vw,5rem);color:var(--creme);text-decoration:none;display:inline-block;margin:16px 0 30px;border-bottom:4px solid var(--cuivre);line-height:1.1;transition:color .2s}
+.cta .tel-gros:hover{color:var(--cuivre-clair)}
+.cta .horaires{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.cta .horaires span{font-size:.85rem;font-weight:600;letter-spacing:.06em;border:1px solid var(--ligne);border-radius:999px;padding:8px 16px;color:var(--sable)}
+.form-carte{background:var(--panneau);border:1px solid var(--ligne);border-radius:18px;padding:30px;max-width:780px}
+.form-carte h3{font-family:"Fraunces",serif;font-size:1.45rem;margin-bottom:6px}
+.form-carte p{color:var(--gris);font-size:.93rem;margin-bottom:18px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.champs .plein{grid-column:1/-1}
+label{font-size:.82rem;font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #2a4250;border-radius:9px;font:inherit;font-size:.95rem;background:#0d1f29;color:var(--creme)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--cuivre);border-color:var(--cuivre)}
+textarea{min-height:110px;resize:vertical}
+.ok-msg{display:none;background:#12351c;border:1.5px solid #35a854;color:#b9f2c6;border-radius:9px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:.93rem}
+.demo-note{border:1.5px dashed #6b4a1f;color:#e8b06a;border-radius:9px;padding:10px 14px;margin-top:16px;font-size:.87rem;font-weight:600}
+footer{border-top:1px solid var(--ligne);padding:44px 0 0;color:var(--gris);font-size:.9rem;overflow:hidden}
+footer .cols{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;padding-bottom:34px}
+footer a{color:var(--gris);text-decoration:none}
+footer a:hover{color:var(--cuivre-clair)}
+footer .geant{font-family:"Fraunces",serif;font-weight:700;font-size:clamp(3.4rem,12.5vw,12.5rem);line-height:.85;text-align:center;color:rgba(243,237,225,.12);white-space:nowrap;transform:translateY(16%);user-select:none}
+.reveal{opacity:0;transform:translateY(38px)}
+.no-anim .reveal{opacity:1;transform:none}
+.no-anim .manifeste p.texte .mot{opacity:1}
+@media (max-width:1000px){ .svc-grid{grid-template-columns:1fr 1fr} .etapes{grid-template-columns:1fr 1fr} }
+@media (max-width:900px){
+  .topbar{top:38px}.topbar nav{display:none}
+  .topbar-in{padding:12px 20px}
+  .hero-in{padding-bottom:130px}
+  .sec-head .note{display:none}
+  .chiffres-grid{grid-template-columns:1fr}
+  .gal-cols{grid-template-columns:1fr}
+  .gal-col.decale{margin-top:0}
+  .gal-card.haute,.gal-card.basse{height:320px}
+  .champs{grid-template-columns:1fr}
+  .manifeste{padding:84px 0 64px}
+  .etapes{grid-template-columns:1fr}
+}
+@media (max-width:560px){ .svc-grid{grid-template-columns:1fr} .topbar .mot{font-size:.95rem} }
+</style>
+</head>
+<body>
+
+<div class="demo-band">Proposition conceptuelle — démo non officielle réalisée à titre de proposition. Ce site n'est pas le site officiel de l'entreprise.</div>
+<canvas id="pluie" aria-hidden="true"></canvas>
+
+<div id="loader" aria-hidden="true">
+  <svg viewBox="0 0 420 120" aria-hidden="true">
+    <polyline class="toit-ligne" id="toit-ligne" points="10,105 150,18 210,58 270,18 410,105"/>
+    <line x1="150" y1="18" x2="150" y2="105" stroke="#c97b3f" stroke-width="2" opacity=".45"/>
+    <line x1="270" y1="18" x2="270" y2="105" stroke="#c97b3f" stroke-width="2" opacity=".45"/>
+  </svg>
+  <div class="mot">Les Toitures <em>Nadeau and Morin</em></div>
+  <div class="barre"><i id="loader-barre"></i></div>
+  <div class="pct"><span id="loader-pct">0</span> %</div>
+</div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="mot">Nadeau <span>and Morin</span></div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#territoire">Territoire</a>
+      <a href="#galerie">Réalisations</a>
+      <a href="#questions">Questions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="tel" href="tel:+14503782037">450-378-2037</a>
+  </div>
+</div>
+
+<!-- HÉROS -->
+<header class="hero" id="accueil">
+  <div class="fond">
+    <img id="hero-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&amp;w=2000&amp;auto=format&amp;fit=crop" alt="Maison résidentielle avec toiture en bon état, sous un ciel clair">
+    <canvas id="gl" aria-hidden="true"></canvas>
+  </div>
+  <div class="voile"></div>
+  <div class="ligne-toit" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><polyline points="0,120 360,20 720,110 1080,20 1440,120" fill="none" stroke="#c97b3f" stroke-width="3" opacity=".8"/></svg>
+  </div>
+  <div class="hero-in">
+    <div class="hero-meta">
+      <span class="tag plein">Couvreur — Granby</span>
+      <span class="tag">Garantie écrite</span>
+      <span class="tag">15 villes desservies</span>
+    </div>
+    <h1 class="display" id="hero-titre" aria-label="Un toit qui tient, une équipe qui répond">Un toit qui <span class="o">tient,</span> une équipe qui répond.</h1>
+    <div class="hero-sub">
+      <p><strong>Les Toitures Nadeau and Morin inc.</strong> — toitures neuves, remise à neuf, réparation et réfection à Granby et dans 15 villes des environs. Travaux effectués avec une garantie écrite. <span style="color:var(--cuivre-clair)">Bouge ta souris sur la photo : la pluie répond.</span></p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn magnet" href="#contact">Demander une soumission</a>
+        <a class="btn btn-ligne magnet" href="#services">Voir les services</a>
+      </div>
+    </div>
+    <p class="illustration">Photo d'illustration</p>
+    <div class="scroll-cue"><span class="trait"></span> Défiler</div>
+  </div>
+</header>
+
+<!-- MARQUISE -->
+<div class="marquee" aria-hidden="true">
+  <div class="piste" id="marquee-piste">
+    <span>Toitures neuves <i>///</i></span><span>Remise à neuf <i>///</i></span><span>Réparation et réfection <i>///</i></span><span>Toits plats <i>///</i></span><span>Membrane élastomère <i>///</i></span><span>Bardeau d'asphalte <i>///</i></span>
+    <span>Toitures neuves <i>///</i></span><span>Remise à neuf <i>///</i></span><span>Réparation et réfection <i>///</i></span><span>Toits plats <i>///</i></span><span>Membrane élastomère <i>///</i></span><span>Bardeau d'asphalte <i>///</i></span>
+  </div>
+</div>
+
+<!-- MANIFESTE -->
+<section class="manifeste">
+  <div class="wrap">
+    <p class="sur reveal">Le manifeste</p>
+    <p class="texte" id="manifeste-texte">Un toit, c'est ce qui protège tout le reste. On le refait, on le répare, on l'inspecte — et on met notre garantie par écrit. De Granby à Waterloo, un seul standard : un travail bien fait, qui dure.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Services</h2>
+      <p class="note">Huit services de toiture, du neuf à l'entretien. Survolez une carte : elle s'incline vers vous.</p>
+    </div>
+    <div class="svc-grid">
+      <a class="svc-card reveal tilt" href="#contact">
+        <span class="img"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Maison avec toiture neuve" loading="lazy"></span>
+        <span class="corps"><span class="num">/ 01</span><h3>Toitures neuves</h3><p>Une toiture neuve, installée selon les règles du métier, pour une maison qui part sur une base solide.</p><span class="aller">En parler</span></span>
+      </a>
+      <a class="svc-card reveal tilt" href="#contact">
+        <span class="img"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Maison au crépuscule avec toiture refaite" loading="lazy"></span>
+        <span class="corps"><span class="num">/ 02</span><h3>Remise à neuf</h3><p>Quand la toiture a fait son temps, on la remet à neuf : on repart sur une base saine, sans surprise.</p><span class="aller">En parler</span></span>
+      </a>
+      <a class="svc-card reveal tilt" href="#contact">
+        <span class="img"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Travailleurs sur un chantier de construction" loading="lazy"></span>
+        <span class="corps"><span class="num">/ 03</span><h3>Réparation et réfection</h3><p>Fuite, bardeau abîmé, section à refaire : on répare ce qui peut l'être et on refait ce qui doit l'être.</p><span class="aller">En parler</span></span>
+      </a>
+      <a class="svc-card reveal tilt" href="#contact">
+        <span class="img"><img src="https://images.unsplash.com/photo-1635424710928-0544e8512eae?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Toit plat d'un bâtiment" loading="lazy"></span>
+        <span class="corps"><span class="num">/ 04</span><h3>Toits plats</h3><p>Les toits plats demandent une étanchéité sans faille : c'est un métier en soi, et c'est le nôtre.</p><span class="aller">En parler</span></span>
+      </a>
+      <a class="svc-card reveal tilt" href="#contact">
+        <span class="img"><img src="https://images.unsplash.com/photo-1632759145351-1d592919f522?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Toiture en cours de travaux" loading="lazy"></span>
+        <span class="corps"><span class="num">/ 05</span><h3>Membrane élastomère</h3><p>Membrane élastomère pour toits plats : une surface continue, souple et étanche, faite pour durer.</p><span class="aller">En parler</span></span>
+      </a>
+      <a class="svc-card reveal tilt" href="#contact">
+        <span class="img"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Chalet avec toiture en bardeau" loading="lazy"></span>
+        <span class="corps"><span class="num">/ 06</span><h3>Bardeau d'asphalte</h3><p>Le classique des toitures résidentielles : bardeau d'asphalte posé proprement, rangée après rangée.</p><span class="aller">En parler</span></span>
+      </a>
+      <a class="svc-card reveal tilt" href="#contact">
+        <span class="img"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Chantier de construction avec grue" loading="lazy"></span>
+        <span class="corps"><span class="num">/ 07</span><h3>Asphalte et gravier</h3><p>Asphalte et gravier : une solution éprouvée pour les toits plats, avec une finition qui protège la membrane.</p><span class="aller">En parler</span></span>
+      </a>
+      <a class="svc-card reveal tilt" href="#contact">
+        <span class="img"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Intérieur lumineux d'une maison bien entretenue" loading="lazy"></span>
+        <span class="corps"><span class="num">/ 08</span><h3>Inspection pour entretien</h3><p>Une inspection pour l'entretien, avant que les petits problèmes deviennent des dégâts : on regarde, on vous dit ce qu'il en est.</p><span class="aller">En parler</span></span>
+      </a>
+    </div>
+    <p class="illustration">Photos d'illustration</p>
+  </div>
+</section>
+
+<!-- BANDE GÉANTE -->
+<div class="bande" aria-hidden="true"><span class="mot-geant" id="mot-geant">Toiture <b>·</b> Granby <b>·</b> Toiture <b>·</b> Granby <b>·</b>&nbsp;</span></div>
+
+<!-- CHIFFRES -->
+<section class="chiffres" id="chiffres">
+  <div class="wrap chiffres-grid">
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="15">0</span><em> villes</em></div><div class="lbl">desservies autour de Granby, de Bromont à Waterloo</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="8">0</span><em> services</em></div><div class="lbl">de toiture, du neuf à l'inspection pour entretien</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="6">0</span><em> jours</em></div><div class="lbl">par semaine : du lundi au samedi, sur le terrain</div></div>
+  </div>
+</section>
+
+<!-- TERRITOIRE -->
+<section class="territoire" id="territoire">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">15 villes, un territoire</h2>
+      <p class="note">Tapez le nom de votre ville pour vérifier qu'on s'y rend.</p>
+    </div>
+    <p class="intro reveal">Les Toitures Nadeau and Morin inc. desservent Granby et 14 autres villes des environs. Si votre ville est dans la liste, on peut venir voir votre toiture.</p>
+    <div class="filtre-villes reveal">
+      <input id="filtre-ville" type="search" placeholder="Chercher votre ville…" aria-label="Chercher votre ville">
+      <span class="compte" id="compte-villes">15 villes desservies</span>
+    </div>
+    <div class="villes" id="villes">
+      <span class="ville reveal">Ange-Gardien</span><span class="ville reveal">Brigham</span><span class="ville reveal">Bromont</span><span class="ville reveal">Cowansville</span><span class="ville reveal">Farnham</span><span class="ville reveal">Granby</span><span class="ville reveal">Rougemont</span><span class="ville reveal">Roxton-Pond</span><span class="ville reveal">Roxton-Falls</span><span class="ville reveal">St-Alphonse</span><span class="ville reveal">St-Césaire</span><span class="ville reveal">St-Joachim-de-Shefford</span><span class="ville reveal">St-Paul-d'Abbotsford</span><span class="ville reveal">Warden</span><span class="ville reveal">Waterloo</span>
+    </div>
+    <p class="villes-vide" id="villes-vide">Aucune ville ne correspond à cette recherche — essayez un autre nom, ou appelez-nous au 450-378-2037.</p>
+  </div>
+</section>
+
+<!-- DÉMARCHE -->
+<section class="demarche">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Comment ça se passe</h2>
+      <p class="note">Quatre étapes, du premier appel à la garantie écrite.</p>
+    </div>
+    <div class="etapes" id="etapes">
+      <span class="progres" id="etapes-progres"></span>
+      <div class="etape reveal"><div class="no">01</div><h3>Vous appelez</h3><p>Vous décrivez votre toiture et votre besoin au 450-378-2037, du lundi au samedi.</p></div>
+      <div class="etape reveal"><div class="no">02</div><h3>On inspecte</h3><p>On vient voir votre toiture sur place pour évaluer son état et ce qu'il faut vraiment faire.</p></div>
+      <div class="etape reveal"><div class="no">03</div><h3>On fait le travail</h3><p>Toiture neuve, remise à neuf, réparation ou réfection : le travail est fait selon les règles du métier.</p></div>
+      <div class="etape reveal"><div class="no">04</div><h3>Garantie écrite</h3><p>Les travaux effectués sont couverts par une garantie écrite. C'est écrit, c'est clair.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="galerie" id="galerie">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Des toits, des maisons</h2>
+      <p class="note">Continuez de défiler : les deux colonnes glissent à des vitesses différentes.</p>
+    </div>
+    <div class="gal-cols">
+      <div class="gal-col" id="gal-col-a">
+        <figure class="gal-card haute reveal"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="Maison résidentielle moderne" loading="lazy"><figcaption><span class="t">Résidentiel</span><span class="d">Toitures neuves et remise à neuf</span></figcaption></figure>
+        <figure class="gal-card basse reveal"><img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="Toiture de maison vue de l'extérieur" loading="lazy"><figcaption><span class="t">Bardeau d'asphalte</span><span class="d">Le classique, posé proprement</span></figcaption></figure>
+      </div>
+      <div class="gal-col decale" id="gal-col-b">
+        <figure class="gal-card basse reveal"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="Maison au crépuscule" loading="lazy"><figcaption><span class="t">Remise à neuf</span><span class="d">Une toiture qui repart à neuf</span></figcaption></figure>
+        <figure class="gal-card haute reveal"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="Chalet avec toiture en pente" loading="lazy"><figcaption><span class="t">Toits en pente</span><span class="d">Bardeau et étanchéité soignée</span></figcaption></figure>
+      </div>
+    </div>
+    <p class="illustration">Photos d'illustration</p>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section class="questions" id="questions">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Questions fréquentes</h2>
+      <p class="note">Cliquez sur une question pour voir la réponse.</p>
+    </div>
+    <div class="accordeon reveal">
+      <div class="acc-item">
+        <button class="acc-btn" type="button">Quels services offrez-vous ? <span class="plus">+</span></button>
+        <div class="acc-corps"><p>Toitures neuves, remise à neuf, réparation et réfection, toits plats, membrane élastomère, bardeau d'asphalte, asphalte et gravier, et inspection pour entretien.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button">Où travaillez-vous ? <span class="plus">+</span></button>
+        <div class="acc-corps"><p>À Granby et dans 15 villes des environs : Ange-Gardien, Brigham, Bromont, Cowansville, Farnham, Granby, Rougemont, Roxton-Pond, Roxton-Falls, St-Alphonse, St-Césaire, St-Joachim-de-Shefford, St-Paul-d'Abbotsford, Warden et Waterloo.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button">Les travaux sont-ils garantis ? <span class="plus">+</span></button>
+        <div class="acc-corps"><p>Oui : une garantie écrite est offerte sur les travaux effectués.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button">Quand peut-on vous joindre ? <span class="plus">+</span></button>
+        <div class="acc-corps"><p>Du lundi au vendredi de 7 h à 17 h, et le samedi de 9 h à 17 h, au 450-378-2037.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button">Faites-vous des inspections d'entretien ? <span class="plus">+</span></button>
+        <div class="acc-corps"><p>Oui, l'inspection pour entretien fait partie de nos services : on examine votre toiture et on vous dit ce qu'il en est, avant que les petits problèmes deviennent des dégâts.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <p class="sur reveal">Un toit à refaire, à réparer, à inspecter ?</p>
+    <h2 class="display reveal">Appelez <span class="o">Granby</span></h2>
+    <a class="tel-gros reveal" href="tel:+14503782037">450-378-2037</a>
+    <div class="horaires reveal"><span>Lun.–ven. 7 h – 17 h</span><span>Sam. 9 h – 17 h</span><span>400, rue Cabana, Granby</span></div>
+    <form class="form-carte reveal" id="form-nadeau">
+      <h3>Demande de soumission</h3>
+      <p>Essayez ce formulaire de démonstration pour visualiser une prise de contact. Aucune demande réelle n'est envoyée à l'entreprise.</p>
+      <div class="champs">
+        <div><label for="d-nom">Nom *</label><input id="d-nom" required autocomplete="name"></div>
+        <div><label for="d-tel">Téléphone *</label><input id="d-tel" required type="tel" autocomplete="tel"></div>
+        <div><label for="d-ville">Votre ville *</label><input id="d-ville" required autocomplete="address-level2" placeholder="Ex. Granby"></div>
+        <div><label for="d-service">Votre besoin *</label>
+          <select id="d-service" required>
+            <option value="">Choisir…</option>
+            <option>Toiture neuve</option>
+            <option>Remise à neuf</option>
+            <option>Réparation ou réfection</option>
+            <option>Toit plat</option>
+            <option>Membrane élastomère</option>
+            <option>Bardeau d'asphalte</option>
+            <option>Asphalte et gravier</option>
+            <option>Inspection pour entretien</option>
+            <option>Autre question sur ma toiture</option>
+          </select></div>
+        <div class="plein"><label for="d-msg">Décrivez votre toiture</label><textarea id="d-msg" placeholder="Type de toiture, âge approximatif, problème observé…"></textarea></div>
+      </div>
+      <p class="demo-note">Démonstration — ce formulaire est une maquette : aucune demande réelle n'est transmise à l'entreprise.</p>
+      <p style="margin-top:16px"><button class="btn magnet" type="submit">Envoyer la demande</button></p>
+      <div class="ok-msg">Simulation terminée. Aucune demande n'a été transmise à l'entreprise.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><strong style="color:var(--creme)">Les Toitures Nadeau and Morin inc.</strong></p>
+      <p style="margin-top:6px">400, rue Cabana, Granby, QC</p>
+    </div>
+    <div>
+      <p>Granby et 15 villes des environs</p>
+      <p style="margin-top:6px"><a href="tel:+14503782037">450-378-2037</a></p>
+    </div>
+    <div>
+      <p>Proposition conceptuelle — démo non officielle.</p>
+      <p style="margin-top:6px">© 2026 Les Toitures Nadeau and Morin inc.</p>
+    </div>
+  </div>
+  <div class="geant" aria-hidden="true">NADEAU MORIN</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+/* Formulaire simule, accordeon et filtre des villes : JavaScript vanilla,
+   independant des animations ci-dessous. Aucun envoi reel. */
+(function(){
+  var form=document.getElementById('form-nadeau');
+  if(form){
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var m=form.querySelector('.ok-msg');
+      if(m){ m.style.display='block'; }
+      var btn=form.querySelector('button[type="submit"]');
+      if(btn){ btn.disabled=true; btn.textContent='Demande simulee'; }
+    });
+  }
+  var items=document.querySelectorAll('.acc-item');
+  items.forEach(function(item){
+    var btn=item.querySelector('.acc-btn');
+    var corps=item.querySelector('.acc-corps');
+    btn.addEventListener('click',function(){
+      var ouvert=item.classList.contains('ouvert');
+      items.forEach(function(it){
+        it.classList.remove('ouvert');
+        it.querySelector('.acc-corps').style.maxHeight=null;
+      });
+      if(!ouvert){
+        item.classList.add('ouvert');
+        corps.style.maxHeight=corps.scrollHeight+'px';
+      }
+    });
+  });
+  var filtre=document.getElementById('filtre-ville');
+  var villes=Array.prototype.slice.call(document.querySelectorAll('#villes .ville'));
+  var compte=document.getElementById('compte-villes');
+  var vide=document.getElementById('villes-vide');
+  function normaliser(s){
+    return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  }
+  if(filtre){
+    filtre.addEventListener('input',function(){
+      var q=normaliser(filtre.value.trim());
+      var visibles=0;
+      villes.forEach(function(v){
+        var ok=!q || normaliser(v.textContent).indexOf(q)!==-1;
+        v.classList.toggle('cachee',!ok);
+        if(ok){ visibles+=1; }
+      });
+      if(compte){
+        compte.textContent=visibles===15 ? '15 villes desservies' : visibles+' ville(s) trouvee(s) sur 15';
+      }
+      if(vide){ vide.classList.toggle('visible',visibles===0); }
+    });
+  }
+})();
+</script>
+<script>
+window.__nadeauWatchdog=setTimeout(function(){
+  if(!window.gsap){
+    document.documentElement.classList.add('no-anim');
+    var l=document.getElementById('loader'); if(l) l.style.display='none';
+    document.querySelectorAll('.compteur').forEach(function(el){ el.textContent=el.dataset.cible; });
+  }
+},2600);
+</script>
+<script>
+(function(){
+  if(!window.gsap){ return; }
+  clearTimeout(window.__nadeauWatchdog);
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- Defilement fluide (Lenis) ---------- */
+  var lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({ duration:1.2, smoothWheel:true });
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var cible=document.querySelector(a.getAttribute('href'));
+        if(cible){ e.preventDefault(); lenis.scrollTo(cible,{offset:-10}); }
+      });
+    });
+  }
+
+  /* ---------- Titre heros en lettres ---------- */
+  (function(){
+    var h1=document.getElementById('hero-titre');
+    var noeuds=Array.prototype.slice.call(h1.childNodes), html='';
+    noeuds.forEach(function(n){
+      if(n.nodeType===3){ n.textContent.split('').forEach(function(c){ html+='<span class="lt">'+c+'</span>'; }); }
+      else if(n.nodeType===1){ n.textContent.split('').forEach(function(c){ html+='<span class="lt '+n.className+'">'+c+'</span>'; }); }
+    });
+    h1.innerHTML=html;
+    gsap.set('#hero-titre .lt',{yPercent:110,rotate:4});
+  })();
+
+  /* ---------- Prechargeur : la ligne de toit se dessine ---------- */
+  var ligne=document.getElementById('toit-ligne');
+  if(ligne){ ligne.classList.add('fin'); }
+  var pct={v:0};
+  gsap.timeline()
+    .to(pct,{v:100,duration:1.35,ease:'power2.inOut',onUpdate:function(){
+        document.getElementById('loader-pct').textContent=Math.round(pct.v);
+        document.getElementById('loader-barre').style.width=pct.v+'%';
+      }},0)
+    .to('#loader',{yPercent:-100,duration:.85,ease:'power4.inOut'},'+=0.15')
+    .set('#loader',{display:'none'})
+    .to('#hero-titre .lt',{yPercent:0,rotate:0,duration:1,stagger:.035,ease:'power4.out'},'-=0.55')
+    .from('.hero-meta .tag',{y:24,opacity:0,duration:.6,stagger:.08,ease:'power3.out'},'-=0.6')
+    .from('.hero-sub > *',{y:30,opacity:0,duration:.7,stagger:.12,ease:'power3.out'},'-=0.45')
+    .from('.topbar',{y:-30,opacity:0,duration:.6,ease:'power3.out'},'-=0.5');
+
+  /* ---------- Heros : parallaxe + zoom ---------- */
+  gsap.fromTo('.hero .fond',{scale:1.12},{scale:1,yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#hero-titre',{yPercent:-28,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.fromTo('.hero .ligne-toit svg',{yPercent:60},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* ---------- Marquise + velocite ---------- */
+  var piste=document.getElementById('marquee-piste');
+  var defile=gsap.to(piste,{xPercent:-50,ease:'none',duration:20,repeat:-1});
+  ScrollTrigger.create({ onUpdate:function(self){
+    var v=gsap.utils.clamp(-6,6,self.getVelocity()/-250);
+    gsap.to(defile,{timeScale:Math.abs(v)*1.6+1,duration:.3,overwrite:true});
+    gsap.to(piste,{skewX:v*1.2,duration:.3,overwrite:'auto'});
+  }});
+
+  /* ---------- Manifeste mot a mot ---------- */
+  (function(){
+    var p=document.getElementById('manifeste-texte');
+    var mots=p.textContent.trim().split(/\s+/);
+    p.innerHTML=mots.map(function(m){
+      var acc=(m==='garantie'||m==='écrite.'||m==='Granby'||m==='Waterloo,') ? ' acc' : '';
+      return '<span class="mot'+acc+'">'+m+'</span>';
+    }).join(' ');
+    gsap.to('#manifeste-texte .mot',{opacity:1,stagger:.05,ease:'none',
+      scrollTrigger:{trigger:'.manifeste',start:'top 75%',end:'bottom 55%',scrub:true}});
+  })();
+
+  /* ---------- Revelations ---------- */
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+
+  /* ---------- Compteurs ---------- */
+  document.querySelectorAll('.compteur').forEach(function(el){
+    var cible=parseInt(el.dataset.cible,10), obj={v:0};
+    ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){
+      gsap.to(obj,{v:cible,duration:1.6,ease:'power2.out',onUpdate:function(){ el.textContent=Math.round(obj.v); }});
+    }});
+  });
+
+  /* ---------- Bande geante contour ---------- */
+  gsap.fromTo('#mot-geant',{xPercent:-30},{xPercent:2,ease:'none',
+    scrollTrigger:{trigger:'.bande',start:'top bottom',end:'bottom top',scrub:true}});
+
+  /* ---------- Chiffres : la section vire au cuivre ---------- */
+  gsap.timeline({scrollTrigger:{trigger:'#chiffres',start:'top 65%',end:'bottom 95%',scrub:true}})
+    .to('#chiffres',{backgroundColor:'#c97b3f'},0)
+    .to('#chiffres .gros',{color:'#0c1b24'},0)
+    .to('#chiffres .gros em',{color:'#f3ede1'},0)
+    .to('#chiffres .lbl',{color:'rgba(12,27,36,0.75)'},0);
+
+  /* ---------- Demarche : la ligne progresse au defilement ---------- */
+  gsap.to('#etapes-progres',{width:'100%',ease:'none',
+    scrollTrigger:{trigger:'#etapes',start:'top 80%',end:'bottom 60%',scrub:true}});
+
+  /* ---------- Galerie : colonnes en parallaxe opposee ---------- */
+  gsap.to('#gal-col-a',{y:-60,ease:'none',scrollTrigger:{trigger:'.galerie',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.to('#gal-col-b',{y:60,ease:'none',scrollTrigger:{trigger:'.galerie',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.utils.toArray('.gal-card img').forEach(function(img){
+    gsap.fromTo(img,{scale:1.18,yPercent:-4},{scale:1.18,yPercent:4,ease:'none',
+      scrollTrigger:{trigger:img.closest('.gal-card'),start:'top bottom',end:'bottom top',scrub:true}});
+  });
+
+  /* ---------- Pied geant ---------- */
+  gsap.fromTo('footer .geant',{yPercent:44},{yPercent:16,ease:'none',
+    scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+  /* ---------- Cartes services : inclinaison 3D ---------- */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.querySelectorAll('.tilt').forEach(function(card){
+      card.addEventListener('mousemove',function(e){
+        var r=card.getBoundingClientRect();
+        var px=(e.clientX-r.left)/r.width-0.5;
+        var py=(e.clientY-r.top)/r.height-0.5;
+        gsap.to(card,{rotateY:px*9,rotateX:-py*9,y:-6,duration:.4,ease:'power3.out',transformPerspective:900});
+      });
+      card.addEventListener('mouseleave',function(){
+        gsap.to(card,{rotateY:0,rotateX:0,y:0,duration:.7,ease:'elastic.out(1,0.5)'});
+      });
+    });
+  }
+
+  /* ---------- Boutons magnetiques ---------- */
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.magnet').forEach(function(el){
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect();
+        gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.32,y:(e.clientY-r.top-r.height/2)*.32,duration:.4,ease:'power3.out'});
+      });
+      el.addEventListener('mouseleave',function(){ gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,0.4)'}); });
+    });
+  }
+
+  window.addEventListener('load',function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+<script>
+/* ============ HEROS WebGL : la pluie repond a la souris (ondes + reflets) ============ */
+(function(){
+  var canvas=document.getElementById('gl');
+  var gl=null;
+  try{ gl=canvas.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'}); }catch(e){}
+  if(!gl){ return; }
+  var vs='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}';
+  var fs=[
+    'precision highp float;',
+    'varying vec2 vUv;',
+    'uniform sampler2D uTex;',
+    'uniform vec2 uRes;uniform vec2 uImg;uniform vec2 uMouse;',
+    'uniform float uTime;uniform float uVel;uniform float uHover;',
+    'vec2 couv(vec2 uv){',
+    ' float rs=uRes.x/uRes.y; float ri=uImg.x/uImg.y; vec2 s;',
+    ' if(rs>ri){ s=vec2(1.0,ri/rs); } else { s=vec2(rs/ri,1.0); }',
+    ' return (uv-0.5)*s+0.5;',
+    '}',
+    'void main(){',
+    ' vec2 uv=couv(vUv);',
+    ' vec2 m=couv(uMouse);',
+    ' vec2 asp=vec2(uRes.x/uRes.y,1.0);',
+    ' float d=distance(uv*asp,m*asp);',
+    ' float anneau=sin(d*34.0-uTime*3.4)*0.009*exp(-d*2.6)*uHover;',
+    ' float pluie=sin((uv.y*46.0+uv.x*9.0)-uTime*5.0)*0.0016;',
+    ' vec2 dir=(uv-m)/(d+0.001);',
+    ' uv+=dir*anneau+vec2(0.0,pluie);',
+    ' float ab=uVel*0.012+anneau*1.4;',
+    ' vec3 c;',
+    ' c.r=texture2D(uTex,uv+vec2(ab,0.0)).r;',
+    ' c.g=texture2D(uTex,uv).g;',
+    ' c.b=texture2D(uTex,uv-vec2(ab,0.0)).b;',
+    ' float vig=smoothstep(1.35, 0.3,distance(vUv,vec2(0.5, 0.45)));',
+    ' c*=mix(0.82,1.0,vig);',
+    ' c=mix(c,c*vec3(0.92,0.98,1.05),0.25*uHover);',
+    ' gl_FragColor=vec4(c,1.0);',
+    '}'
+  ].join('\n');
+  function shader(type,src){ var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; }
+  var prog=gl.createProgram();
+  gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));
+  gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){ return; }
+  gl.useProgram(prog);
+  var buf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1, 1,-1, -1,1, 1,1]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(prog,'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var U={};
+  ['uTex','uRes','uImg','uMouse','uTime','uVel','uHover'].forEach(function(n){ U[n]=gl.getUniformLocation(prog,n); });
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  var tex=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([12,27,36,255]));
+  gl.uniform2f(U.uImg,1600,1067);
+  var pret=false;
+  var img=new Image();
+  img.crossOrigin='anonymous';
+  img.onload=function(){
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    gl.uniform2f(U.uImg,img.width,img.height);
+    pret=true;
+    canvas.classList.add('pret');
+  };
+  img.src=document.getElementById('hero-img').src;
+  var hero=document.querySelector('.hero');
+  var souris={x:.5,y:.5,tx:.5,ty:.5,survol:0,survolCible:0};
+  var dernierY=window.scrollY, vel=0;
+  function redim(){
+    var dpr=Math.min(window.devicePixelRatio||1,1.5);
+    var w=hero.clientWidth, h=hero.clientHeight;
+    canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.uniform2f(U.uRes,canvas.width,canvas.height);
+  }
+  redim();
+  window.addEventListener('resize',redim);
+  hero.addEventListener('mousemove',function(e){
+    var r=hero.getBoundingClientRect();
+    souris.tx=(e.clientX-r.left)/r.width;
+    souris.ty=1-(e.clientY-r.top)/r.height;
+    souris.survolCible=1;
+  });
+  hero.addEventListener('mouseleave',function(){ souris.survolCible=0; });
+  var debut=performance.now();
+  function boucle(){
+    requestAnimationFrame(boucle);
+    if(!pret || window.scrollY>window.innerHeight*1.15){ return; }
+    souris.x+=(souris.tx-souris.x)*0.06;
+    souris.y+=(souris.ty-souris.y)*0.06;
+    souris.survol+=(souris.survolCible-souris.survol)*0.05;
+    var dy=window.scrollY-dernierY; dernierY=window.scrollY;
+    vel+=(Math.max(-1,Math.min(1,dy/60))-vel)*0.08;
+    gl.uniform2f(U.uMouse,souris.x,souris.y);
+    gl.uniform1f(U.uTime,(performance.now()-debut)/1000);
+    gl.uniform1f(U.uVel,Math.abs(vel));
+    gl.uniform1f(U.uHover,0.35+souris.survol*0.85);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  }
+  boucle();
+})();
+</script>
+<script>
+/* ============ Pluie fine en canvas 2D sur toute la page (legere, se desactive si reduit) ============ */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ return; }
+  var cv=document.getElementById('pluie');
+  var ctx=cv.getContext('2d');
+  if(!ctx){ return; }
+  var W=0,H=0,gouttes=[];
+  function redim(){
+    W=cv.width=window.innerWidth; H=cv.height=window.innerHeight;
+    gouttes=[];
+    var n=Math.min(70,Math.floor(W/22));
+    for(var i=0;i<n;i++){
+      gouttes.push({x:Math.random()*W,y:Math.random()*H,l:10+Math.random()*18,v:2+Math.random()*3,o:0.05+Math.random()*0.12});
+    }
+  }
+  redim();
+  window.addEventListener('resize',redim);
+  var visible=true;
+  document.addEventListener('visibilitychange',function(){ visible=!document.hidden; });
+  (function boucle(){
+    requestAnimationFrame(boucle);
+    if(!visible){ return; }
+    ctx.clearRect(0,0,W,H);
+    ctx.lineWidth=1;
+    for(var i=0;i<gouttes.length;i++){
+      var g=gouttes[i];
+      ctx.strokeStyle='rgba(224,162,102,'+g.o+')';
+      ctx.beginPath();
+      ctx.moveTo(g.x,g.y);
+      ctx.lineTo(g.x-2,g.y+g.l);
+      ctx.stroke();
+      g.y+=g.v; g.x-=0.4;
+      if(g.y>H){ g.y=-20; g.x=Math.random()*W; }
+    }
+  })();
+})();
+</script>
+</body>
+</html>
