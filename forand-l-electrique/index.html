@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>FORAND.L Électrique — Maître électricien | Saint-Hyacinthe</title>
+<meta name="description" content="Forand.L Électrique inc. — Maître électricien à Saint-Hyacinthe. Panneaux électriques, bornes de recharge, génératrices, branchement de piscine et spa, entrée électrique. Résidentiel, commercial, industriel. 450 501-0629. RBQ 5830-8529-01.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#04070d; --encre:#081020; --panneau:#0d1729;
+  --jaune:#ffd500; --cyan:#2fd4ff; --creme:#f2f5f7; --gris:#93a1b3; --ligne:rgba(242,245,247,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--nuit);color:var(--creme);font-family:"Inter",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--jaune);color:#04070d}
+img{display:block;max-width:100%}
+a{color:inherit}
+.display{font-family:"Archivo Black",sans-serif;text-transform:uppercase;line-height:.95;font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.demo-band{background:#000;color:#ffe45e;text-align:center;font-size:.78rem;font-weight:600;padding:7px 14px;border-bottom:1px solid var(--ligne);position:relative;z-index:80}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:200;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}10%{transform:translate(-5%,-8%)}30%{transform:translate(3%,-12%)}50%{transform:translate(8%,4%)}70%{transform:translate(-9%,6%)}90%{transform:translate(4%,10%)}}
+#loader{position:fixed;inset:0;z-index:300;background:#04070d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#loader .mot{font-family:"Archivo Black",sans-serif;font-size:clamp(2.6rem,9vw,6.4rem);letter-spacing:.02em;overflow:hidden;text-transform:uppercase}
+#loader .mot span{display:inline-block;transform:translateY(110%)}
+#loader .mot .pt{color:var(--jaune)}
+#loader .courant{width:min(420px,70vw);height:26px;position:relative}
+#loader .courant svg{width:100%;height:100%;overflow:visible}
+#loader .courant .fil{stroke:rgba(242,245,247,.22);stroke-width:2;fill:none}
+#loader .courant .flux{stroke:var(--jaune);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:60 480;animation:flux 1.1s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-540}}
+#loader .pct{font-family:"Archivo Black",sans-serif;font-size:1.05rem;color:var(--jaune);letter-spacing:.3em}
+#loader .sous{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gris)}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:250;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor-dot{width:8px;height:8px;background:var(--jaune)}
+.cursor-ring{width:38px;height:38px;border:1.5px solid rgba(255,213,0,.8);transition:width .25s,height .25s,background .25s;display:flex;align-items:center;justify-content:center}
+.cursor-ring.gros{width:84px;height:84px;background:rgba(255,213,0,.94)}
+.cursor-ring .vue{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#04070d;opacity:0;transition:opacity .2s}
+.cursor-ring.gros .vue{opacity:1}
+@media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+.topbar{position:fixed;top:28px;left:0;right:0;z-index:60;mix-blend-mode:difference;color:#fff}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1360px;margin:0 auto}
+.topbar .mot{font-family:"Archivo Black",sans-serif;font-size:1.2rem;letter-spacing:.04em;text-transform:uppercase}
+.topbar .mot b{color:var(--jaune)}
+.topbar nav{display:flex;gap:26px}
+.topbar nav a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.topbar .tel{font-weight:700;font-size:.92rem;text-decoration:none}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero .fond{position:absolute;inset:0;will-change:transform}
+.hero .fond img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:saturate(.9)}
+#arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,7,13,.55) 0%,rgba(4,7,13,.12) 30%,rgba(4,7,13,.55) 64%,rgba(4,7,13,.98) 100%);pointer-events:none}
+.hero-side{position:absolute;top:50%;right:22px;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(242,245,247,.78);z-index:3}
+.badge-rond{position:absolute;right:34px;bottom:210px;width:128px;height:128px;z-index:4;animation:tourne 16s linear infinite;pointer-events:none}
+.badge-rond svg{width:100%;height:100%}
+.badge-rond text{font-size:10.5px;font-weight:700;letter-spacing:2.4px;fill:var(--creme);text-transform:uppercase}
+.badge-rond .eclair{fill:var(--jaune)}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.hero-in{position:relative;z-index:2;padding:0 28px 30px;max-width:1360px;margin:0 auto;width:100%}
+.tension{display:inline-flex;align-items:center;gap:9px;font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(255,213,0,.55);border-radius:999px;padding:7px 14px;color:var(--jaune);margin-bottom:14px}
+.tension .pt{width:8px;height:8px;border-radius:50%;background:var(--jaune);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,213,0,.55)}55%{box-shadow:0 0 0 9px rgba(255,213,0,0)}}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hero-meta .tag{font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(242,245,247,.4);border-radius:999px;padding:7px 14px}
+.hero-meta .tag.plein{background:var(--jaune);border-color:var(--jaune);color:#04070d}
+.hero h1{font-size:clamp(3.4rem,13.5vw,12.5rem);white-space:nowrap}
+.hero h1 .lt{display:inline-block;will-change:transform}
+.hero h1 .pt{color:var(--jaune)}
+.hero h1 .l{color:var(--cyan)}
+.onde{width:min(560px,86vw);height:34px;margin:10px 0 2px}
+.onde path{fill:none;stroke:var(--cyan);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:120 900;animation:onde 2.6s linear infinite}
+@keyframes onde{to{stroke-dashoffset:-1020}}
+.hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;margin-top:10px}
+.hero-sub p{max-width:540px;font-size:1.06rem;color:#d9dee5}
+.hero-sub p strong{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--jaune);color:#04070d;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:999px;font-size:.98rem;border:none;cursor:pointer;white-space:nowrap;will-change:transform}
+.btn-ligne{background:transparent;color:var(--creme);border:1.5px solid rgba(242,245,247,.55)}
+.btn-cyan{background:var(--cyan)}
+.credit-photo{font-size:.72rem;color:rgba(242,245,247,.55);letter-spacing:.08em;margin-top:18px}
+.scroll-cue{display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);margin-top:20px}
+.scroll-cue .trait{width:64px;height:1px;background:var(--jaune);position:relative;overflow:hidden}
+.scroll-cue .trait::after{content:"";position:absolute;inset:0;background:var(--creme);transform:translateX(-100%);animation:glisse 2.2s infinite}
+@keyframes glisse{55%{transform:translateX(0)}100%{transform:translateX(100%)}}
+.marquee{background:var(--jaune);color:#04070d;overflow:hidden;padding:13px 0;transform:rotate(1.1deg) scale(1.03);margin-top:30px;position:relative;z-index:4}
+.marquee .piste{display:flex;width:max-content;will-change:transform}
+.marquee span{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:1.35rem;letter-spacing:.02em;padding:0 18px;white-space:nowrap;display:flex;align-items:center;gap:36px}
+.marquee span svg{width:20px;height:20px;fill:#04070d;flex:none}
+.manifeste{padding:130px 0 100px}
+.manifeste .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--jaune);margin-bottom:24px}
+.manifeste p{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(1.8rem,4.4vw,3.7rem);line-height:1.18;max-width:1180px}
+.manifeste p .mot{opacity:.13}
+.manifeste p .mot.j{color:var(--jaune)}
+.manifeste p .mot.c{color:var(--cyan)}
+</style>
+</head>
+<body>
+
+<div class="demo-band">Proposition conceptuelle — démo non officielle réalisée à titre de proposition. Ce site n'est pas le site officiel de l'entreprise.</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span class="vue">Voir</span></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="mot"><span>F</span><span>O</span><span>R</span><span>A</span><span>N</span><span>D</span><span class="pt">.</span><span class="pt">L</span></div>
+  <div class="courant" aria-hidden="true">
+    <svg viewBox="0 0 420 26" preserveAspectRatio="none">
+      <path class="fil" d="M0 13 H420"/>
+      <path class="flux" d="M0 13 H420"/>
+    </svg>
+  </div>
+  <div class="pct"><span id="loader-pct">0</span> %</div>
+  <div class="sous">Mise sous tension</div>
+</div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="mot">Forand<b>.L</b></div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#secteurs">Secteurs</a>
+      <a href="#processus">Étapes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="tel" href="tel:+14505010629">450 501-0629</a>
+  </div>
+</div>
+
+<!-- HÉROS -->
+<header class="hero" id="accueil">
+  <div class="fond">
+    <img id="hero-img" src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&amp;w=2000&amp;auto=format&amp;fit=crop" alt="Électricien au travail sur un panneau électrique">
+    <canvas id="arcs" aria-hidden="true"></canvas>
+  </div>
+  <div class="voile"></div>
+  <div class="hero-side">Maître électricien — Saint-Hyacinthe</div>
+  <div class="badge-rond" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <defs><path id="cercle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+      <text><textPath href="#cercle">Saint-Hyacinthe · RBQ 5830-8529-01 · Saint-Hyacinthe ·</textPath></text>
+      <path class="eclair" d="M64 38 L50 64 h9 L54 84 L70 58 h-9 Z"/>
+    </svg>
+  </div>
+  <div class="hero-in">
+    <div class="tension"><span class="pt"></span> Sous tension — Saint-Hyacinthe</div>
+    <div class="hero-meta">
+      <span class="tag plein">Maître électricien</span>
+      <span class="tag">RBQ 5830-8529-01</span>
+      <span class="tag">Résidentiel · Commercial · Industriel</span>
+    </div>
+    <h1 class="display" id="hero-titre" aria-label="Forand.L">FORAND.L</h1>
+    <svg class="onde" viewBox="0 0 560 34" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 17 C 35 2, 70 32, 105 17 S 175 2, 210 17 S 280 32, 315 17 S 385 2, 420 17 S 490 32, 525 17 S 560 17, 560 17"/>
+    </svg>
+    <div class="hero-sub">
+      <p><strong>Le courant passe, la sécurité d'abord.</strong> Panneaux, bornes de recharge, génératrices, piscine et spa : des installations propres, conformes et pensées pour durer. <em style="color:var(--jaune);font-style:normal">Bougez la souris sur la photo — le courant suit.</em></p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn magnet" href="#contact">Demander une soumission</a>
+        <a class="btn btn-ligne magnet" href="#services">Voir les services</a>
+      </div>
+    </div>
+    <p class="credit-photo">Photo d'illustration — Unsplash</p>
+    <div class="scroll-cue"><span class="trait"></span> Défiler</div>
+  </div>
+</header>
+
+<!-- MARQUISE -->
+<div class="marquee" aria-hidden="true">
+  <div class="piste" id="marquee-piste">
+    <span>Panneaux électriques <svg viewBox="0 0 24 24"><path d="M13 2 L5 13 h5 L9 22 L19 10 h-5 Z"/></svg></span><span>Bornes de recharge <svg viewBox="0 0 24 24"><path d="M13 2 L5 13 h5 L9 22 L19 10 h-5 Z"/></svg></span><span>Génératrices <svg viewBox="0 0 24 24"><path d="M13 2 L5 13 h5 L9 22 L19 10 h-5 Z"/></svg></span><span>Piscine et spa <svg viewBox="0 0 24 24"><path d="M13 2 L5 13 h5 L9 22 L19 10 h-5 Z"/></svg></span><span>Entrée électrique <svg viewBox="0 0 24 24"><path d="M13 2 L5 13 h5 L9 22 L19 10 h-5 Z"/></svg></span>
+    <span>Panneaux électriques <svg viewBox="0 0 24 24"><path d="M13 2 L5 13 h5 L9 22 L19 10 h-5 Z"/></svg></span><span>Bornes de recharge <svg viewBox="0 0 24 24"><path d="M13 2 L5 13 h5 L9 22 L19 10 h-5 Z"/></svg></span><span>Génératrices <svg viewBox="0 0 24 24"><path d="M13 2 L5 13 h5 L9 22 L19 10 h-5 Z"/></svg></span><span>Piscine et spa <svg viewBox="0 0 24 24"><path d="M13 2 L5 13 h5 L9 22 L19 10 h-5 Z"/></svg></span><span>Entrée électrique <svg viewBox="0 0 24 24"><path d="M13 2 L5 13 h5 L9 22 L19 10 h-5 Z"/></svg></span>
+  </div>
+</div>
+
+<!-- MANIFESTE -->
+<section class="manifeste">
+  <div class="wrap">
+    <p class="sur reveal">Le manifeste</p>
+    <p id="manifeste-texte">Un panneau qui tient la charge. Une borne qui recharge chaque soir. Une génératrice qui démarre quand le réseau tombe. Du travail propre, vérifié, sans surprise.</p>
+  </div>
+</section>
+<style>
+.services{padding:20px 0 110px;position:relative}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--ligne);padding-top:22px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(2.4rem,6vw,4.6rem)}
+.sec-head .note{color:var(--gris);font-size:.9rem;max-width:320px;text-align:right}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc-card{position:relative;display:block;text-decoration:none;background:var(--panneau);border:1px solid var(--ligne);border-radius:18px;overflow:hidden;transition:transform .35s ease,border-color .35s ease}
+.svc-card::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--jaune),var(--cyan),transparent);transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+.svc-card:hover{transform:translateY(-8px);border-color:rgba(255,213,0,.55)}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-card .visuel{position:relative;height:210px;overflow:hidden}
+.svc-card .visuel img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;filter:saturate(.92)}
+.svc-card:hover .visuel img{transform:scale(1.08)}
+.svc-card .illu{position:absolute;left:12px;bottom:10px;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,245,247,.85);background:rgba(4,7,13,.55);border-radius:999px;padding:4px 10px}
+.svc-card .corps{padding:22px 22px 24px}
+.svc-card .ico{width:46px;height:46px;border-radius:12px;background:rgba(255,213,0,.12);border:1px solid rgba(255,213,0,.35);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.svc-card .ico svg{width:24px;height:24px;fill:var(--jaune)}
+.svc-card h3{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:1.3rem;line-height:1.1;margin-bottom:8px}
+.svc-card p{color:var(--gris);font-size:.94rem}
+.svc-card .num{position:absolute;top:14px;right:16px;font-family:"Archivo Black",sans-serif;font-size:.95rem;color:var(--jaune);letter-spacing:.08em;z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.svc-card.jaune{background:var(--jaune);color:#04070d;border-color:var(--jaune)}
+.svc-card.jaune h3{color:#04070d}
+.svc-card.jaune p{color:rgba(4,7,13,.72)}
+.svc-card.jaune .secteur-liste{list-style:none;margin-top:6px}
+.svc-card.jaune .secteur-liste li{display:flex;align-items:center;gap:10px;font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:1.05rem;padding:9px 0;border-top:1px solid rgba(4,7,13,.18)}
+.svc-card.jaune .secteur-liste li:first-child{border-top:0}
+.svc-card.jaune .secteur-liste svg{width:18px;height:18px;fill:#04070d;flex:none}
+.svc-card.jaune .ico{background:rgba(4,7,13,.1);border-color:rgba(4,7,13,.3)}
+.svc-card.jaune .ico svg{fill:#04070d}
+.bande{overflow:hidden;padding:26px 0 6px;white-space:nowrap}
+.bande .mot-geant{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(4rem,11vw,10rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(242,245,247,.28);display:inline-block;will-change:transform}
+.bande .mot-geant b{font-weight:400;color:var(--cyan);-webkit-text-stroke:0}
+.chiffres{background:var(--encre);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:88px 0;will-change:background-color}
+.chiffres-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.chiffre .gros{font-family:"Archivo Black",sans-serif;font-size:clamp(3.2rem,7vw,6rem);line-height:1}
+.chiffre .gros em{font-style:normal;color:var(--jaune)}
+.chiffres.jaune .chiffre .gros em{color:#04070d}
+.chiffre .lbl{color:var(--gris);font-size:.92rem;margin-top:8px;max-width:230px}
+.chiffre .gros.flicker{animation:volt .12s steps(2) infinite}
+@keyframes volt{0%{opacity:1}50%{opacity:.55}100%{opacity:.85}}
+.processus{padding:110px 0 40px}
+.etapes{position:relative;margin-top:20px}
+.etapes .ligne{position:absolute;left:0;right:0;top:23px;height:2px;background:rgba(242,245,247,.14);overflow:hidden}
+.etapes .ligne i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--jaune),var(--cyan));transform:scaleX(0);transform-origin:left}
+.etapes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;position:relative}
+.etape .pt{width:46px;height:46px;border-radius:50%;background:var(--nuit);border:2px solid var(--jaune);color:var(--jaune);font-family:"Archivo Black",sans-serif;font-size:1rem;display:flex;align-items:center;justify-content:center;margin-bottom:18px;position:relative;z-index:2}
+.etape h3{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:1.25rem;margin-bottom:8px}
+.etape p{color:var(--gris);font-size:.94rem}
+.galerie{padding:90px 0 110px}
+.pile{margin-top:34px}
+.pile-carte{position:sticky;top:110px;border-radius:18px;overflow:hidden;height:min(64vh,560px);margin-bottom:26px;border:1px solid var(--ligne);will-change:transform}
+.pile-carte img{width:100%;height:100%;object-fit:cover}
+.pile-carte figcaption{position:absolute;left:0;right:0;bottom:0;padding:56px 24px 20px;background:linear-gradient(transparent,rgba(4,7,13,.92));display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.pile-carte figcaption .t{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(1.3rem,2.6vw,2.1rem);line-height:1.05}
+.pile-carte figcaption .d{color:#cfd6de;font-size:.86rem;text-align:right;max-width:280px}
+.pile-carte .idx{position:absolute;top:16px;left:18px;font-family:"Archivo Black",sans-serif;font-size:1rem;color:var(--jaune);letter-spacing:.1em;z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.cta{padding:30px 0 110px}
+.cta .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--jaune);margin-bottom:16px}
+.cta h2{font-size:clamp(2.9rem,9vw,8rem)}
+.cta h2 .o{color:var(--jaune)}
+.cta .tel-gros{font-family:"Archivo Black",sans-serif;font-size:clamp(2rem,6.4vw,5.2rem);color:var(--creme);text-decoration:none;display:inline-block;margin:16px 0 8px;border-bottom:4px solid var(--jaune);line-height:1.1;transition:color .2s;overflow-wrap:anywhere}
+.cta .tel-gros:hover{color:var(--jaune)}
+.cta .coord{color:var(--gris);font-size:.98rem;margin-bottom:30px}
+.cta .coord a{color:var(--creme);text-decoration:none;border-bottom:1px solid rgba(242,245,247,.35)}
+.form-carte{background:var(--panneau);border:1px solid var(--ligne);border-radius:16px;padding:30px;max-width:760px}
+.form-carte h3{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:1.35rem;margin-bottom:6px}
+.form-carte p{color:var(--gris);font-size:.93rem;margin-bottom:18px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.champs .plein{grid-column:1/-1}
+label{font-size:.82rem;font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #223047;border-radius:9px;font:inherit;font-size:.95rem;background:#0a1220;color:var(--creme)}
+textarea{resize:vertical;min-height:90px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--jaune);border-color:var(--jaune)}
+.ok-msg{display:none;background:#0f3517;border:1.5px solid #35a854;color:#b9f2c6;border-radius:9px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:.93rem}
+.demo-note{border:1.5px dashed #6b5a1f;color:#e8c96a;border-radius:9px;padding:10px 14px;margin-top:16px;font-size:.87rem;font-weight:600}
+footer{border-top:1px solid var(--ligne);padding:44px 0 0;color:var(--gris);font-size:.9rem;overflow:hidden}
+footer .cols{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;padding-bottom:34px}
+footer a{color:var(--gris);text-decoration:none}
+footer a:hover{color:var(--jaune)}
+footer .geant{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(3.4rem,13.5vw,13.5rem);line-height:.82;text-align:center;color:rgba(242,245,247,.13);white-space:nowrap;transform:translateY(18%);user-select:none}
+.reveal{opacity:0;transform:translateY(38px)}
+.no-anim .reveal{opacity:1;transform:none}
+.no-anim .manifeste p .mot{opacity:1}
+.no-anim #arcs{display:none}
+@media (max-width:900px){
+  .topbar{top:24px}.topbar nav{display:none}
+  .hero-side,.badge-rond{display:none}
+  .svc-grid{grid-template-columns:1fr}
+  .chiffres-grid{grid-template-columns:1fr 1fr}
+  .etapes-grid{grid-template-columns:1fr}
+  .etapes .ligne{display:none}
+  .sec-head .note{display:none}
+  .champs{grid-template-columns:1fr}
+  .manifeste{padding:84px 0 64px}
+  .pile-carte{height:340px;top:90px}
+  .pile-carte figcaption .d{display:none}
+}
+</style>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Services</h2>
+      <p class="note">Cinq spécialités, un seul standard : le travail propre et conforme. Survolez une carte pour voir le détail.</p>
+    </div>
+    <div class="svc-grid">
+      <a class="svc-card reveal" href="#contact" data-curseur="Go">
+        <span class="num">/ 01</span>
+        <span class="visuel"><img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Électricien devant un panneau électrique" loading="lazy"><span class="illu">Photo d'illustration</span></span>
+        <span class="corps">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4V4zm2 2v4h4V6H6zm6 0v4h6V6h-6zM6 12v6h4v-6H6zm6 0v6h6v-6h-6z"/></svg></span>
+          <h3>Panneaux électriques</h3>
+          <p>Remplacement et mise à niveau de votre panneau : plus de capacité, une installation ordonnée et conforme, prête pour vos prochains appareils.</p>
+        </span>
+      </a>
+      <a class="svc-card reveal" href="#contact" data-curseur="Go">
+        <span class="num">/ 02</span>
+        <span class="visuel"><img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Branchement d'une borne de recharge pour véhicule électrique" loading="lazy"><span class="illu">Photo d'illustration</span></span>
+        <span class="corps">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 L5 13 h5 L9 22 L19 10 h-5 Z"/></svg></span>
+          <h3>Bornes de recharge</h3>
+          <p>Installation de bornes de recharge à la maison ou pour votre entreprise : branchement dédié, recharge chaque soir, sans bricolage sur le panneau.</p>
+        </span>
+      </a>
+      <a class="svc-card reveal" href="#contact" data-curseur="Go">
+        <span class="num">/ 03</span>
+        <span class="visuel"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Installation d'énergie autonome au soleil couchant" loading="lazy"><span class="illu">Photo d'illustration</span></span>
+        <span class="corps">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.4 1.2 4.2 2.6 5.6.9.9 1.4 1.9 1.4 3.4h6c0-1.5.5-2.5 1.4-3.4C17.8 13.2 19 11.4 19 9a7 7 0 0 0-7-7zM9 19h6v1.5a3 3 0 0 1-6 0V19z"/></svg></span>
+          <h3>Génératrices</h3>
+          <p>Installation de génératrice avec transfert automatique : quand le réseau tombe, le courant reprend tout seul, sans que vous ayez à sortir.</p>
+        </span>
+      </a>
+      <a class="svc-card reveal" href="#contact" data-curseur="Go">
+        <span class="num">/ 04</span>
+        <span class="visuel"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Piscine éclairée au crépuscule" loading="lazy"><span class="illu">Photo d'illustration</span></span>
+        <span class="corps">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M2 16c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0 3-1.5 4.5 0 1.6 1.3 2 1.5v2.5H2v-4zm0-4.5c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0 3-1.5 4.5 0 1.6 1.3 2 1.5V15H2v-3.5zM12 2c1.8 2 3 3.6 3 5.5a3 3 0 1 1-6 0C9 5.6 10.2 4 12 2z"/></svg></span>
+          <h3>Piscine et spa</h3>
+          <p>Branchement de piscine et de spa : pompe, chauffe-eau et éclairage raccordés de façon sécuritaire, avec les protections qu'il faut autour de l'eau.</p>
+        </span>
+      </a>
+      <a class="svc-card reveal" href="#contact" data-curseur="Go">
+        <span class="num">/ 05</span>
+        <span class="visuel"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Lignes électriques au soleil couchant" loading="lazy"><span class="illu">Photo d'illustration</span></span>
+        <span class="corps">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 L2 12 h3 v8 h6 v-6 h2 v6 h6 v-8 h3 Z"/></svg></span>
+          <h3>Entrée électrique</h3>
+          <p>Installation et mise à niveau de votre entrée électrique : le point de départ de tout le reste, refait proprement pour supporter vos besoins d'aujourd'hui.</p>
+        </span>
+      </a>
+      <div class="svc-card jaune reveal">
+        <span class="corps">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 21h18v-2H3v2zm2-4h14v-2H5v2zm2-4h10v-2H7v2zM3 5h18v6H3V5zm4 2v2h10V7H7z"/></svg></span>
+          <h3>Trois secteurs</h3>
+          <p>Une même exigence, de la maison unifamiliale au bâtiment industriel.</p>
+          <ul class="secteur-liste">
+            <li><svg viewBox="0 0 24 24"><path d="M13 2 L5 13 h5 L9 22 L19 10 h-5 Z"/></svg> Résidentiel</li>
+            <li><svg viewBox="0 0 24 24"><path d="M13 2 L5 13 h5 L9 22 L19 10 h-5 Z"/></svg> Commercial</li>
+            <li><svg viewBox="0 0 24 24"><path d="M13 2 L5 13 h5 L9 22 L19 10 h-5 Z"/></svg> Industriel</li>
+          </ul>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANDE GÉANTE -->
+<div class="bande" id="secteurs" aria-hidden="true"><span class="mot-geant" id="mot-geant">Résidentiel <b>—</b> Commercial <b>—</b> Industriel <b>—</b> Résidentiel <b>—</b> Commercial <b>—</b> Industriel <b>—</b>&nbsp;</span></div>
+
+<!-- CHIFFRES -->
+<section class="chiffres" id="chiffres">
+  <div class="wrap chiffres-grid">
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="5">0</span></div><div class="lbl">services offerts, du panneau à la borne de recharge</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="3">0</span></div><div class="lbl">secteurs desservis : résidentiel, commercial, industriel</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="2">0</span></div><div class="lbl">réseaux où suivre l'entreprise : Instagram et Facebook</div></div>
+    <div class="chiffre reveal"><div class="gros"><em>RBQ</em></div><div class="lbl">licence 5830-8529-01 — maître électricien</div></div>
+  </div>
+</section>
+
+<!-- PROCESSUS -->
+<section class="processus" id="processus">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Comment ça se passe</h2>
+      <p class="note">Quatre étapes illustratives, du premier appel à la mise sous tension — un parcours à confirmer avec l'entreprise.</p>
+    </div>
+    <div class="etapes">
+      <div class="ligne" aria-hidden="true"><i id="ligne-etapes"></i></div>
+      <div class="etapes-grid">
+        <div class="etape reveal"><div class="pt">01</div><h3>Appel</h3><p>Vous décrivez votre projet. On écoute, on pose les bonnes questions et on fixe la suite.</p></div>
+        <div class="etape reveal"><div class="pt">02</div><h3>Visite</h3><p>Évaluation sur place de vos besoins et de votre installation actuelle, avant tout travaux.</p></div>
+        <div class="etape reveal"><div class="pt">03</div><h3>Travaux</h3><p>Installation réalisée par un maître électricien, dans les règles et proprement, sans dégâts inutiles.</p></div>
+        <div class="etape reveal"><div class="pt">04</div><h3>Mise sous tension</h3><p>Vérification complète, mise en marche et explications : vous savez ce qui a été fait et pourquoi.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE — SUR LE TERRAIN -->
+<section class="galerie" id="realisations">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Sur le terrain</h2>
+      <p class="note">Continuez de défiler : les images s'empilent. Photos d'illustration, en attendant les photos de vrais chantiers.</p>
+    </div>
+    <div class="pile" id="pile">
+      <figure class="pile-carte" data-curseur="Voir">
+        <span class="idx">/ 01</span>
+        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Électricien qui prépare un plan de travail" loading="lazy">
+        <figcaption><span class="t">Préparation</span><span class="d">Chaque installation commence par une évaluation sur place. Photo d'illustration.</span></figcaption>
+      </figure>
+      <figure class="pile-carte" data-curseur="Voir">
+        <span class="idx">/ 02</span>
+        <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Panneaux solaires sous un ciel bleu" loading="lazy">
+        <figcaption><span class="t">Autonomie énergétique</span><span class="d">Génératrice, transfert automatique : le courant reprend tout seul. Photo d'illustration.</span></figcaption>
+      </figure>
+      <figure class="pile-carte" data-curseur="Voir">
+        <span class="idx">/ 03</span>
+        <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Piscine extérieure en journée" loading="lazy">
+        <figcaption><span class="t">Piscine et spa</span><span class="d">Branchement sécuritaire autour de l'eau : pompe, chauffe-eau, éclairage. Photo d'illustration.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <p class="sur reveal">Un projet électrique ?</p>
+    <h2 class="display reveal">Parlez à <span class="o">Alex</span></h2>
+    <a class="tel-gros reveal" href="tel:+14505010629">450 501-0629</a>
+    <p class="coord reveal">Forand.L Électrique inc. — 2794, rue Saint-Pierre Ouest, Saint-Hyacinthe, QC J2T 4R9 · RBQ 5830-8529-01<br>Suivez l'entreprise sur Instagram : <a href="https://www.instagram.com/forandelectrique" target="_blank" rel="noopener">@forandelectrique</a> — aussi sur Facebook.</p>
+    <form class="form-carte reveal" id="form-demo">
+      <h3>Demande de soumission</h3>
+      <p>Essayez ce formulaire de démonstration pour visualiser une prise de contact. Aucune demande réelle n'est envoyée à l'entreprise.</p>
+      <div class="champs">
+        <div><label for="d-nom">Nom *</label><input id="d-nom" required autocomplete="name"></div>
+        <div><label for="d-tel">Téléphone *</label><input id="d-tel" required type="tel" autocomplete="tel"></div>
+        <div class="plein"><label for="d-service">Votre besoin *</label>
+          <select id="d-service" required>
+            <option value="">Choisir…</option>
+            <option>Panneau électrique — remplacement ou mise à niveau</option>
+            <option>Borne de recharge — résidentiel</option>
+            <option>Borne de recharge — commercial</option>
+            <option>Génératrice — installation et transfert automatique</option>
+            <option>Branchement de piscine ou de spa</option>
+            <option>Entrée électrique</option>
+            <option>Autre projet électrique</option>
+          </select></div>
+        <div class="plein"><label for="d-msg">Détails de votre projet</label><textarea id="d-msg" placeholder="Décrivez votre projet en quelques mots…"></textarea></div>
+      </div>
+      <p class="demo-note">Démonstration — ce formulaire est une maquette : aucune demande réelle n'est transmise à l'entreprise.</p>
+      <p style="margin-top:16px"><button class="btn magnet" type="submit">Envoyer la demande</button></p>
+      <div class="ok-msg">Simulation terminée. Aucune demande n'a été transmise à l'entreprise.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><strong style="color:var(--creme)">Forand.L Électrique inc.</strong></p>
+      <p style="margin-top:6px">2794, rue Saint-Pierre Ouest, Saint-Hyacinthe, QC J2T 4R9 · RBQ : 5830-8529-01</p>
+    </div>
+    <div>
+      <p>Saint-Hyacinthe et la Montérégie</p>
+      <p style="margin-top:6px"><a href="tel:+14505010629">450 501-0629</a></p>
+    </div>
+    <div>
+      <p>Proposition conceptuelle — démo non officielle.</p>
+      <p style="margin-top:6px">© 2026 Forand.L Électrique inc.</p>
+    </div>
+  </div>
+  <div class="geant" aria-hidden="true">FORAND.L</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+window.__forandWatchdog=setTimeout(function(){
+  if(!window.gsap){
+    document.documentElement.classList.add('no-anim');
+    var l=document.getElementById('loader'); if(l) l.style.display='none';
+    document.querySelectorAll('.compteur').forEach(function(el){ el.textContent=el.dataset.cible; });
+  }
+},2600);
+</script>
+<script>
+/* ================= FORMULAIRE SIMULÉ — indépendant des animations ================= */
+(function(){
+  var form=document.getElementById('form-demo');
+  if(!form){ return; }
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var m=form.querySelector('.ok-msg');
+    if(m){ m.style.display='block'; }
+    var b=form.querySelector('button[type="submit"]');
+    if(b){ b.disabled=true; b.textContent='Demande simulée'; }
+  });
+})();
+</script>
+<script>
+/* ================= ARCS ÉLECTRIQUES — canvas 2D, indépendant de GSAP ================= */
+(function(){
+  var canvas=document.getElementById('arcs');
+  var hero=document.querySelector('.hero');
+  if(!canvas||!hero){ return; }
+  var ctx=canvas.getContext('2d');
+  if(!ctx){ return; }
+  var W=0,H=0,dpr=1;
+  var souris={x:.5,y:.5,tx:.5,ty:.5,presente:false};
+  var eclairs=[];
+  var particules=[];
+  function redim(){
+    dpr=Math.min(window.devicePixelRatio||1,1.5);
+    W=hero.clientWidth; H=hero.clientHeight;
+    canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  redim();
+  window.addEventListener('resize',redim);
+  hero.addEventListener('mousemove',function(e){
+    var r=hero.getBoundingClientRect();
+    souris.tx=(e.clientX-r.left)/r.width;
+    souris.ty=(e.clientY-r.top)/r.height;
+    souris.presente=true;
+  });
+  hero.addEventListener('mouseleave',function(){ souris.presente=false; });
+  function tracerEclair(x1,y1,x2,y2,segments){
+    var pts=[[x1,y1]];
+    var dx=(x2-x1)/segments, dy=(y2-y1)/segments;
+    for(var i=1;i<segments;i++){
+      pts.push([x1+dx*i+(Math.random()-0.5)*34, y1+dy*i+(Math.random()-0.5)*34]);
+    }
+    pts.push([x2,y2]);
+    return pts;
+  }
+  function nouvelEclair(){
+    var departX=Math.random()*W;
+    var cibleX=souris.presente ? souris.x*W+(Math.random()-0.5)*120 : Math.random()*W;
+    var cibleY=souris.presente ? souris.y*H+(Math.random()-0.5)*90 : H*(0.25+Math.random()*0.6);
+    eclairs.push({pts:tracerEclair(departX,-10,cibleX,cibleY,9),vie:1});
+    if(eclairs.length>4){ eclairs.shift(); }
+  }
+  function nouvelleParticule(){
+    particules.push({x:Math.random()*W,y:H*(0.15+Math.random()*0.75),vx:(0.4+Math.random()*1.4)*(Math.random()<0.5?-1:1),vie:1});
+    if(particules.length>26){ particules.shift(); }
+  }
+  var compteur=0;
+  function boucle(){
+    requestAnimationFrame(boucle);
+    if(window.scrollY>window.innerHeight*1.2){ return; }
+    souris.x+=(souris.tx-souris.x)*0.07;
+    souris.y+=(souris.ty-souris.y)*0.07;
+    ctx.clearRect(0,0,W,H);
+    compteur++;
+    if(compteur%110===0){ nouvelEclair(); }
+    if(compteur%46===0 && souris.presente){ nouvelEclair(); }
+    if(compteur%9===0){ nouvelleParticule(); }
+    var i,j;
+    for(i=eclairs.length-1;i>=0;i--){
+      var e=eclairs[i];
+      e.vie-=0.09;
+      if(e.vie<=0){ eclairs.splice(i,1); continue; }
+      ctx.save();
+      ctx.globalAlpha=Math.max(0,e.vie);
+      ctx.strokeStyle='#ffd500';
+      ctx.shadowColor='#ffd500';
+      ctx.shadowBlur=16;
+      ctx.lineWidth=2;
+      ctx.beginPath();
+      ctx.moveTo(e.pts[0][0],e.pts[0][1]);
+      for(j=1;j<e.pts.length;j++){ ctx.lineTo(e.pts[j][0],e.pts[j][1]); }
+      ctx.stroke();
+      ctx.strokeStyle='#ffffff';
+      ctx.shadowBlur=6;
+      ctx.lineWidth=1;
+      ctx.stroke();
+      ctx.restore();
+    }
+    for(i=particules.length-1;i>=0;i--){
+      var p=particules[i];
+      p.x+=p.vx; p.vie-=0.012;
+      if(p.vie<=0||p.x<-10||p.x>W+10){ particules.splice(i,1); continue; }
+      ctx.save();
+      ctx.globalAlpha=Math.max(0,p.vie)*0.85;
+      ctx.fillStyle='#2fd4ff';
+      ctx.shadowColor='#2fd4ff';
+      ctx.shadowBlur=10;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,2.2,0,Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+  boucle();
+})();
+</script>
+<script>
+(function(){
+  if(!window.gsap){ return; }
+  clearTimeout(window.__forandWatchdog);
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- Défilement fluide (Lenis) ---------- */
+  var lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({ duration:1.25, smoothWheel:true });
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var cible=document.querySelector(a.getAttribute('href'));
+        if(cible){ e.preventDefault(); lenis.scrollTo(cible,{offset:-10}); }
+      });
+    });
+  }
+
+  /* ---------- Titre héros en lettres ---------- */
+  (function(){
+    var h1=document.getElementById('hero-titre');
+    var noeuds=Array.prototype.slice.call(h1.childNodes), html='';
+    noeuds.forEach(function(n){
+      if(n.nodeType===3){ n.textContent.split('').forEach(function(c){ html+='<span class="lt">'+c+'</span>'; }); }
+      else if(n.nodeType===1){ n.textContent.split('').forEach(function(c){ html+='<span class="lt '+n.className+'">'+c+'</span>'; }); }
+    });
+    h1.innerHTML=html;
+    gsap.set('#hero-titre .lt',{yPercent:110});
+  })();
+
+  /* ---------- Préchargeur + intro ---------- */
+  var pct={v:0};
+  gsap.timeline()
+    .to('#loader .mot span',{y:0,duration:.7,stagger:.05,ease:'power4.out'},0)
+    .to(pct,{v:100,duration:1.25,ease:'power2.inOut',onUpdate:function(){
+        document.getElementById('loader-pct').textContent=Math.round(pct.v);
+      }},0)
+    .to('#loader .mot span',{y:'-110%',duration:.5,stagger:.04,ease:'power3.in'},'+=0.1')
+    .to('#loader',{yPercent:-100,duration:.85,ease:'power4.inOut'},'-=0.25')
+    .set('#loader',{display:'none'})
+    .to('#hero-titre .lt',{yPercent:0,duration:1,stagger:.055,ease:'power4.out'},'-=0.55')
+    .from('.tension',{y:20,opacity:0,duration:.6,ease:'power3.out'},'-=0.6')
+    .from('.hero-meta .tag',{y:24,opacity:0,duration:.6,stagger:.08,ease:'power3.out'},'-=0.6')
+    .from('.onde',{opacity:0,duration:.8,ease:'power2.out'},'-=0.5')
+    .from('.hero-sub > *',{y:30,opacity:0,duration:.7,stagger:.12,ease:'power3.out'},'-=0.45')
+    .from('.credit-photo',{opacity:0,duration:.6},'-=0.4')
+    .from('.badge-rond',{scale:0,opacity:0,duration:.7,ease:'back.out(1.6)'},'-=0.5')
+    .from('.topbar',{y:-30,opacity:0,duration:.6,ease:'power3.out'},'-=0.5');
+
+  /* ---------- Héros : parallaxe + zoom ---------- */
+  gsap.fromTo('.hero .fond',{scale:1.13},{scale:1,yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#hero-titre',{yPercent:-30,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* ---------- Marquise + vélocité (sens inversé) ---------- */
+  var piste=document.getElementById('marquee-piste');
+  var defile=gsap.fromTo(piste,{xPercent:-50},{xPercent:0,ease:'none',duration:20,repeat:-1});
+  ScrollTrigger.create({ onUpdate:function(self){
+    var v=gsap.utils.clamp(-6,6,self.getVelocity()/-250);
+    gsap.to(defile,{timeScale:Math.abs(v)*1.6+1,duration:.3,overwrite:true});
+    gsap.to(piste,{skewX:v*-1.4,duration:.3,overwrite:'auto'});
+    gsap.to('.svc-card h3, .display',{skewX:gsap.utils.clamp(-4,4,v*0.8),duration:.3,overwrite:'auto'});
+  }});
+
+  /* ---------- Manifeste mot à mot (jaune et cyan en surbrillance) ---------- */
+  (function(){
+    var p=document.getElementById('manifeste-texte');
+    var mots=p.textContent.trim().split(/\s+/);
+    p.innerHTML=mots.map(function(m){
+      var cls='mot';
+      if(m.indexOf('courant')===0||m.indexOf('propre')===0){ cls+=' j'; }
+      if(m.indexOf('vérifié')===0){ cls+=' c'; }
+      return '<span class="'+cls+'">'+m+'</span>';
+    }).join(' ');
+    gsap.to('#manifeste-texte .mot',{opacity:1,stagger:.06,ease:'none',
+      scrollTrigger:{trigger:'.manifeste',start:'top 75%',end:'bottom 55%',scrub:true}});
+  })();
+
+  /* ---------- Révélations ---------- */
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+
+  /* ---------- Compteurs avec scintillement ---------- */
+  document.querySelectorAll('.compteur').forEach(function(el){
+    var cible=parseInt(el.dataset.cible,10), obj={v:0};
+    ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){
+      var gros=el.closest('.gros');
+      if(gros){ gros.classList.add('flicker'); }
+      gsap.to(obj,{v:cible,duration:1.6,ease:'power2.out',onUpdate:function(){ el.textContent=Math.round(obj.v); },
+        onComplete:function(){ if(gros){ gros.classList.remove('flicker'); } }});
+    }});
+  });
+
+  /* ---------- Bande géante contour ---------- */
+  gsap.fromTo('#mot-geant',{xPercent:-32},{xPercent:2,ease:'none',
+    scrollTrigger:{trigger:'.bande',start:'top bottom',end:'bottom top',scrub:true}});
+
+  /* ---------- Chiffres : la section vire au jaune ---------- */
+  gsap.timeline({scrollTrigger:{trigger:'#chiffres',start:'top 65%',end:'bottom 95%',scrub:true}})
+    .to('#chiffres',{backgroundColor:'#ffd500'},0)
+    .to('#chiffres .gros',{color:'#04070d'},0)
+    .to('#chiffres .gros em',{color:'#f2f5f7'},0)
+    .to('#chiffres .lbl',{color:'rgba(4,7,13,0.72)'},0);
+
+  /* ---------- Processus : la ligne se trace ---------- */
+  gsap.to('#ligne-etapes',{scaleX:1,ease:'none',
+    scrollTrigger:{trigger:'.etapes',start:'top 80%',end:'bottom 60%',scrub:true}});
+
+  /* ---------- Galerie empilée : les cartes se tassent ---------- */
+  gsap.utils.toArray('.pile-carte').forEach(function(carte,i,arr){
+    if(i===arr.length-1){ return; }
+    gsap.to(carte,{scale:0.94,opacity:0.55,ease:'none',
+      scrollTrigger:{trigger:arr[i+1],start:'top bottom',end:'top 120px',scrub:true}});
+  });
+
+  /* ---------- Pied géant ---------- */
+  gsap.fromTo('footer .geant',{yPercent:46},{yPercent:18,ease:'none',
+    scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+  /* ---------- Curseur personnalisé ---------- */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var dot=document.querySelector('.cursor-dot'), ring=document.querySelector('.cursor-ring'), vue=ring.querySelector('.vue');
+    var dx=gsap.quickTo(dot,'x',{duration:.08,ease:'power2'}), dy=gsap.quickTo(dot,'y',{duration:.08,ease:'power2'});
+    var rx=gsap.quickTo(ring,'x',{duration:.38,ease:'power3'}), ry=gsap.quickTo(ring,'y',{duration:.38,ease:'power3'});
+    window.addEventListener('mousemove',function(e){ dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); });
+    document.querySelectorAll('a, button, [data-curseur]').forEach(function(el){
+      el.addEventListener('mouseenter',function(){ vue.textContent=el.getAttribute('data-curseur')||''; ring.classList.add('gros'); });
+      el.addEventListener('mouseleave',function(){ ring.classList.remove('gros'); });
+    });
+  } else {
+    document.querySelector('.cursor-dot').style.display='none';
+    document.querySelector('.cursor-ring').style.display='none';
+  }
+
+  /* ---------- Boutons magnétiques ---------- */
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.magnet').forEach(function(el){
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect();
+        gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.32,y:(e.clientY-r.top-r.height/2)*.32,duration:.4,ease:'power3.out'});
+      });
+      el.addEventListener('mouseleave',function(){ gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,0.4)'}); });
+    });
+  }
+
+  window.addEventListener('load',function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+</body>
+</html>
