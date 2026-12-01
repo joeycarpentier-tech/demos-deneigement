@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>GARAGE MÉCANIQUE SABAH — Mécanique générale | Longueuil — Tech-Net depuis 2012</title>
+<meta name="description" content="Garage Mécanique Sabah, Longueuil : mécanique générale, entretien et réparation, toutes marques. Membre Tech-Net (CARQUEST) depuis 2012. 4,4/5 sur 25 avis Google. 450 646-6457.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#0a0d12; --acier:#10151d; --panneau:#141a23;
+  --jaune:#ffc400; --creme:#f2efe8; --gris:#9aa7b4; --acier-clair:#6f9cc4;
+  --ligne:rgba(242,239,232,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--nuit);color:var(--creme);font-family:"Inter",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--jaune);color:#0a0d12}
+img{display:block;max-width:100%}
+a{color:inherit}
+.display{font-family:"Archivo Black",sans-serif;text-transform:uppercase;line-height:.98;font-weight:400;letter-spacing:.01em}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.demo-band{background:#000;color:#ffd84d;text-align:center;font-size:.78rem;font-weight:600;padding:7px 14px;border-bottom:1px solid var(--ligne);position:relative;z-index:80}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:200;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}10%{transform:translate(-5%,-8%)}30%{transform:translate(3%,-12%)}50%{transform:translate(8%,4%)}70%{transform:translate(-9%,6%)}90%{transform:translate(4%,10%)}}
+#loader{position:fixed;inset:0;z-index:300;background:#06080b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#loader .mot{font-family:"Archivo Black",sans-serif;font-size:clamp(3rem,10vw,7rem);letter-spacing:.04em;overflow:hidden}
+#loader .mot span{display:inline-block;transform:translateY(110%)}
+#loader .mot .j{color:var(--jaune)}
+#loader .pct{font-family:"Archivo Black",sans-serif;font-size:1.1rem;color:var(--jaune);letter-spacing:.3em}
+#loader .barre{width:min(420px,70vw);height:2px;background:rgba(242,239,232,.15);overflow:hidden}
+#loader .barre i{display:block;height:100%;width:0%;background:var(--jaune)}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:250;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor-dot{width:8px;height:8px;background:var(--jaune)}
+.cursor-ring{width:38px;height:38px;border:1.5px solid rgba(255,196,0,.75);transition:width .25s,height .25s,background .25s;display:flex;align-items:center;justify-content:center}
+.cursor-ring.gros{width:84px;height:84px;background:rgba(255,196,0,.92)}
+.cursor-ring .vue{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0a0d12;opacity:0;transition:opacity .2s}
+.cursor-ring.gros .vue{opacity:1}
+@media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+.topbar{position:fixed;top:28px;left:0;right:0;z-index:60;mix-blend-mode:difference;color:#fff}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1360px;margin:0 auto}
+.topbar .mot{font-family:"Archivo Black",sans-serif;font-size:1.15rem;letter-spacing:.08em;text-transform:uppercase}
+.topbar nav{display:flex;gap:26px}
+.topbar nav a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.topbar .tel{font-weight:700;font-size:.92rem;text-decoration:none}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero .fond{position:absolute;inset:0;will-change:transform}
+.hero .fond img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:saturate(.85)}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
+#gl.pret{opacity:1}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,13,18,.5) 0%,rgba(10,13,18,.08) 32%,rgba(10,13,18,.55) 66%,rgba(10,13,18,.97) 100%);pointer-events:none}
+.hero .scan{position:absolute;left:0;right:0;height:120px;background:linear-gradient(180deg,transparent,rgba(255,196,0,.10),transparent);pointer-events:none;z-index:2;animation:scan 7s linear infinite}
+@keyframes scan{0%{top:-15%}100%{top:110%}}
+.hero-side{position:absolute;top:50%;left:22px;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(242,239,232,.75);z-index:3}
+.badge-rond{position:absolute;right:34px;bottom:200px;width:128px;height:128px;z-index:4;pointer-events:none}
+.badge-rond .anneau{animation:tourne 16s linear infinite}
+.badge-rond svg{width:100%;height:100%}
+.badge-rond text{font-size:10.5px;font-weight:700;letter-spacing:2.6px;fill:var(--creme);text-transform:uppercase}
+.badge-rond .centre{fill:var(--jaune)}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.hero-in{position:relative;z-index:2;padding:0 28px 30px;max-width:1360px;margin:0 auto;width:100%}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hero-meta .tag{font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(242,239,232,.4);border-radius:999px;padding:7px 14px}
+.hero-meta .tag.plein{background:var(--jaune);border-color:var(--jaune);color:#0a0d12}
+.hero h1{font-size:clamp(4.2rem,15.5vw,15.5rem);white-space:nowrap}
+.hero h1 .lt{display:inline-block;will-change:transform}
+.hero h1 .j{color:var(--jaune)}
+.hero h1 .barre-j{color:var(--jaune)}
+.hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;margin-top:8px}
+.hero-sub p{max-width:520px;font-size:1.06rem;color:#d8d4cc}
+.hero-sub p strong{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--jaune);color:#0a0d12;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:999px;font-size:.98rem;border:none;cursor:pointer;white-space:nowrap;will-change:transform}
+.btn-ligne{background:transparent;color:var(--creme);border:1.5px solid rgba(242,239,232,.55)}
+.scroll-cue{display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);margin-top:24px}
+.scroll-cue .trait{width:64px;height:1px;background:var(--jaune);position:relative;overflow:hidden}
+.scroll-cue .trait::after{content:"";position:absolute;inset:0;background:var(--creme);transform:translateX(-100%);animation:glisse 2.2s infinite}
+@keyframes glisse{55%{transform:translateX(0)}100%{transform:translateX(100%)}}
+.marquee{background:var(--jaune);color:#0a0d12;overflow:hidden;padding:13px 0;transform:rotate(1.1deg) scale(1.03);margin-top:30px;position:relative;z-index:4}
+.marquee .piste{display:flex;width:max-content;will-change:transform}
+.marquee span{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:1.3rem;letter-spacing:.03em;padding:0 18px;white-space:nowrap}
+.marquee span i{font-style:normal;opacity:.45;padding-left:36px}
+.manifeste{padding:130px 0 100px}
+.manifeste .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--jaune);margin-bottom:24px}
+.manifeste p{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(1.8rem,4.4vw,3.7rem);line-height:1.18;max-width:1180px}
+.manifeste p .mot{opacity:.13}
+.services{padding:20px 0 110px;position:relative}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--ligne);padding-top:22px;margin-bottom:8px}
+.sec-head h2{font-size:clamp(2.6rem,6.5vw,5rem)}
+.sec-head .note{color:var(--gris);font-size:.9rem;max-width:300px;text-align:right}
+.svc-row{position:relative;display:grid;grid-template-columns:90px 1fr;gap:22px;align-items:center;padding:30px 10px;border-bottom:1px solid var(--ligne);text-decoration:none;overflow:hidden;isolation:isolate}
+.svc-row::before{content:"";position:absolute;inset:0;background:var(--panneau);transform:scaleY(0);transform-origin:bottom;transition:transform .35s ease;z-index:-1}
+.svc-row:hover::before{transform:scaleY(1)}
+.svc-row .num{font-family:"Archivo Black",sans-serif;font-size:1.15rem;color:var(--jaune)}
+.svc-row .titre{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(1.7rem,4.2vw,3.3rem);line-height:1.02;transition:transform .35s ease,color .35s;will-change:transform}
+.svc-row:hover .titre{transform:translateX(14px);color:var(--jaune)}
+.svc-row .desc{grid-column:2;max-width:560px;color:var(--gris);font-size:.95rem;margin-top:-8px}
+#svc-float{position:fixed;top:0;left:0;width:min(300px,80vw);height:210px;max-height:60vw;border-radius:14px;overflow:hidden;pointer-events:none;z-index:90;opacity:0;transform:translate(-50%,-58%) rotate(3deg);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+#svc-float img{width:100%;height:100%;object-fit:cover}
+.bande{overflow:hidden;padding:26px 0 6px;white-space:nowrap}
+.bande .mot-geant{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(4.5rem,12vw,11rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(242,239,232,.28);display:inline-block;will-change:transform}
+.bande .mot-geant b{font-weight:400;color:var(--jaune);-webkit-text-stroke:0}
+.chiffres{background:var(--acier);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:88px 0;will-change:background-color}
+.chiffres-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.chiffre .gros{font-family:"Archivo Black",sans-serif;font-size:clamp(3.4rem,7.5vw,6.4rem);line-height:1}
+.chiffre .gros em{font-style:normal;color:var(--jaune)}
+.chiffres.jaune .chiffre .gros em{color:#0a0d12}
+.chiffre .lbl{color:var(--gris);font-size:.92rem;margin-top:8px;max-width:230px}
+.reseau{background:var(--panneau);border-bottom:1px solid var(--ligne);padding:64px 0}
+.reseau-in{display:flex;align-items:center;gap:34px;flex-wrap:wrap}
+.reseau .sigle{font-family:"Archivo Black",sans-serif;font-size:clamp(2.2rem,5vw,3.6rem);text-transform:uppercase;line-height:1;color:var(--jaune);white-space:nowrap}
+.reseau p{max-width:640px;color:#cfd4d8;font-size:1.02rem}
+.reseau p strong{color:#fff}
+.atelier{padding:110px 0 40px;position:relative;overflow:hidden}
+.atelier-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:34px}
+.atelier-col{display:flex;flex-direction:column;gap:26px}
+.atelier-col.decale{margin-top:90px}
+.atelier figure{position:relative;border-radius:16px;overflow:hidden}
+.atelier figure img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.atelier figure.grand{height:min(68vh,560px)}
+.atelier figure.moyen{height:min(52vh,420px)}
+.atelier figcaption{position:absolute;left:0;right:0;bottom:0;padding:52px 22px 18px;background:linear-gradient(transparent,rgba(5,7,9,.92));display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.atelier figcaption .t{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(1.25rem,2.2vw,1.9rem);line-height:1.05}
+.atelier figcaption .d{color:#cfd4d8;font-size:.86rem;text-align:right;max-width:240px}
+.avis{padding:130px 0}
+.avis-grid{display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center}
+.avis .mega{font-family:"Archivo Black",sans-serif;font-size:clamp(6.5rem,18vw,16rem);line-height:.9;will-change:transform}
+.avis .mega em{font-style:normal;color:var(--jaune)}
+.etoiles{position:relative;display:inline-block;margin-bottom:14px;line-height:0}
+.etoiles .fond,.etoiles .rempli{display:flex;gap:4px}
+.etoiles .fond svg{width:26px;height:26px;fill:#3a4552}
+.etoiles .rempli{position:absolute;top:0;left:0;overflow:hidden;width:88%}
+.etoiles .rempli svg{width:26px;height:26px;fill:var(--jaune);flex:none}
+.avis p{color:#cfd4d8;max-width:560px;font-size:1.05rem}
+.avis .spotted{display:flex;align-items:flex-start;gap:18px;margin-top:28px;background:var(--creme);border-radius:14px;padding:18px 20px;max-width:560px}
+.avis .spotted .guillemet{font-family:"Archivo Black",sans-serif;font-size:2.6rem;line-height:.8;color:var(--jaune);flex:none}
+.avis .spotted p{color:#3c4249;font-size:.93rem}
+.cta{padding:30px 0 110px}
+.cta .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--jaune);margin-bottom:16px}
+.cta h2{font-size:clamp(3.2rem,10vw,9rem)}
+.cta h2 .j{color:var(--jaune)}
+.cta .tel-gros{font-family:"Archivo Black",sans-serif;font-size:clamp(2rem,6.4vw,5.2rem);color:var(--creme);text-decoration:none;display:inline-block;margin:16px 0 30px;border-bottom:4px solid var(--jaune);line-height:1.1;transition:color .2s}
+.cta .tel-gros:hover{color:var(--jaune)}
+.horaires{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.horaires .carte{background:var(--panneau);border:1px solid var(--ligne);border-radius:14px;padding:18px 22px;min-width:min(260px,100%)}
+.horaires .carte .k{font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--jaune);margin-bottom:6px}
+.horaires .carte p{font-size:.98rem;color:#d8d4cc}
+.form-carte{background:var(--panneau);border:1px solid var(--ligne);border-radius:16px;padding:30px;max-width:760px}
+.form-carte h3{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:1.4rem;margin-bottom:6px}
+.form-carte p{color:var(--gris);font-size:.93rem;margin-bottom:18px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.champs .plein{grid-column:1/-1}
+label{font-size:.82rem;font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #2a333d;border-radius:9px;font:inherit;font-size:.95rem;background:#0d1116;color:var(--creme)}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--jaune);border-color:var(--jaune)}
+.ok-msg{display:none;background:#12351c;border:1.5px solid #35a854;color:#b9f2c6;border-radius:9px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:.93rem}
+.demo-note{border:1.5px dashed #6b5a1f;color:#e8c96a;border-radius:9px;padding:10px 14px;margin-top:16px;font-size:.87rem;font-weight:600}
+footer{border-top:1px solid var(--ligne);padding:44px 0 0;color:var(--gris);font-size:.9rem;overflow:hidden}
+footer .cols{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;padding-bottom:34px}
+footer a{color:var(--gris);text-decoration:none}
+footer a:hover{color:var(--jaune)}
+footer .geant{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(4rem,15.5vw,15.5rem);line-height:.82;text-align:center;color:rgba(242,239,232,.13);white-space:nowrap;transform:translateY(18%);user-select:none}
+.reveal{opacity:0;transform:translateY(38px)}
+.no-anim .reveal{opacity:1;transform:none}
+.no-anim .manifeste p .mot{opacity:1}
+.no-anim #svc-float{display:none}
+@media (max-width:900px){
+  .topbar{top:24px}.topbar nav{display:none}
+  .hero-side,.badge-rond{display:none}
+  .svc-row{grid-template-columns:52px 1fr}
+  #svc-float{display:none}
+  .chiffres-grid{grid-template-columns:1fr 1fr}
+  .atelier-grid{grid-template-columns:1fr}
+  .atelier-col.decale{margin-top:0}
+  .atelier figure.grand,.atelier figure.moyen{height:320px}
+  .avis-grid{grid-template-columns:1fr;gap:20px}
+  .sec-head .note{display:none}
+  .champs{grid-template-columns:1fr}
+  .manifeste{padding:84px 0 64px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-band">Proposition conceptuelle — démo non officielle réalisée à titre de proposition. Ce site n'est pas le site officiel de l'entreprise.</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span class="vue">Voir</span></div>
+<div id="svc-float" aria-hidden="true"><img id="svc-float-img" src="" alt=""></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="mot"><span>S</span><span>A</span><span>B</span><span>A</span><span class="j">H</span></div>
+  <div class="barre"><i id="loader-barre"></i></div>
+  <div class="pct"><span id="loader-pct">0</span> %</div>
+</div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="mot">SABAH</div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#atelier">L'atelier</a>
+      <a href="#avis">Avis</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="tel" href="tel:+14506466457">450 646-6457</a>
+  </div>
+</div>
+
+<!-- HÉROS -->
+<header class="hero" id="accueil">
+  <div class="fond">
+    <img id="hero-img" src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?q=80&amp;w=1920&amp;auto=format&amp;fit=crop" alt="Moteur de voiture en gros plan — courroies et poulies">
+    <canvas id="gl" aria-hidden="true"></canvas>
+  </div>
+  <div class="voile"></div>
+  <div class="scan" aria-hidden="true"></div>
+  <div class="hero-side">Mécanique générale — Longueuil — Rive-Sud</div>
+  <div class="badge-rond" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <defs><path id="cercle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+      <g class="anneau"><text><textPath href="#cercle">Mécanique générale · Longueuil · Depuis 2012 ·</textPath></text></g>
+      <g class="centre">
+        <circle cx="60" cy="60" r="17" fill="#ffc400"/>
+        <circle cx="60" cy="60" r="7" fill="#0a0d12"/>
+        <g fill="#ffc400">
+          <rect x="57" y="38" width="6" height="8" rx="1"/>
+          <rect x="57" y="74" width="6" height="8" rx="1"/>
+          <rect x="38" y="57" width="8" height="6" rx="1"/>
+          <rect x="74" y="57" width="8" height="6" rx="1"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-in">
+    <div class="hero-meta">
+      <span class="tag plein">Tech-Net depuis 2012</span>
+      <span class="tag">4,4 · 25 avis Google</span>
+      <span class="tag">Longueuil</span>
+    </div>
+    <h1 class="display" id="hero-titre" aria-label="Sabah">SABA<span class="j">H</span></h1>
+    <div class="hero-sub">
+      <p><strong>La mécanique générale, sans détour.</strong> Entretien et réparation, toutes marques — asiatiques, américaines, européennes. Un garage de Longueuil, membre Tech-Net depuis 2012. <em style="color:var(--jaune);font-style:normal">Bouge ta souris sur la photo.</em></p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn magnet" href="#contact">Prendre rendez-vous</a>
+        <a class="btn btn-ligne magnet" href="#services">Voir les services</a>
+      </div>
+    </div>
+    <div class="scroll-cue"><span class="trait"></span> Défiler</div>
+  </div>
+</header>
+
+<!-- MARQUISE -->
+<div class="marquee" aria-hidden="true">
+  <div class="piste" id="marquee-piste">
+    <span>Mécanique générale <i>///</i></span><span>Toutes marques <i>///</i></span><span>Tech-Net depuis 2012 <i>///</i></span><span>Longueuil <i>///</i></span><span>Entretien &amp; réparation <i>///</i></span>
+    <span>Mécanique générale <i>///</i></span><span>Toutes marques <i>///</i></span><span>Tech-Net depuis 2012 <i>///</i></span><span>Longueuil <i>///</i></span><span>Entretien &amp; réparation <i>///</i></span>
+  </div>
+</div>
+
+<!-- MANIFESTE -->
+<section class="manifeste">
+  <div class="wrap">
+    <p class="sur reveal">Le manifeste</p>
+    <p id="manifeste-texte">Un garage de quartier. Des mécaniciens qui connaissent votre auto. Une réputation bâtie une réparation à la fois — depuis 2012 dans le réseau Tech-Net.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Services</h2>
+      <p class="note">Trois promesses, un seul standard : le travail bien fait. Survolez la liste — la photo suit votre curseur.</p>
+    </div>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?q=80&amp;w=900&amp;auto=format&amp;fit=crop">
+      <span class="num">/ 01</span>
+      <span class="titre">Entretien</span>
+      <span class="desc">L'entretien régulier de votre véhicule, fait avec soin, pour rouler l'esprit tranquille — saison après saison.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&amp;w=900&amp;auto=format&amp;fit=crop">
+      <span class="num">/ 02</span>
+      <span class="titre">Réparation</span>
+      <span class="desc">Quand quelque chose cloche, on trouve le problème et on le règle. Sans détour, sans surprise, avec des explications claires.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1632245889029-e406faaa34cd?q=80&amp;w=900&amp;auto=format&amp;fit=crop">
+      <span class="num">/ 03</span>
+      <span class="titre">Toutes marques</span>
+      <span class="desc">Asiatiques, américaines, européennes : votre véhicule est entre bonnes mains, quelle que soit sa marque.</span>
+    </a>
+  </div>
+</section>
+
+<!-- BANDE GÉANTE -->
+<div class="bande" aria-hidden="true"><span class="mot-geant" id="mot-geant">Mécanique <b>·</b> Longueuil <b>·</b> Mécanique <b>·</b> Longueuil <b>·</b>&nbsp;</span></div>
+
+<!-- CHIFFRES -->
+<section class="chiffres" id="chiffres">
+  <div class="wrap chiffres-grid">
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="2012">0</span></div><div class="lbl">membre du réseau Tech-Net (CARQUEST) depuis cette année-là</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="5000">0</span><em>+</em></div><div class="lbl">ateliers dans le réseau Tech-Net à travers le pays</div></div>
+    <div class="chiffre reveal"><div class="gros">4<em>,</em>4</div><div class="lbl">note moyenne sur Google — la confiance des clients de Longueuil</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="25">0</span></div><div class="lbl">avis Google publiés par des clients du garage</div></div>
+  </div>
+</section>
+
+<!-- RÉSEAU -->
+<section class="reseau">
+  <div class="wrap reseau-in reveal">
+    <div class="sigle">Tech-Net</div>
+    <p><strong>Un garage indépendant, adossé à un grand réseau.</strong> Affilié Tech-Net (CARQUEST) depuis 2012, Garage Mécanique Sabah fait partie d'un réseau de plus de 5 000 ateliers — la force d'un réseau, le service d'un garage de quartier.</p>
+  </div>
+</section>
+
+<!-- ATELIER — GALERIE VERTICALE EN PARALLAXE -->
+<section class="atelier" id="atelier">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Dans l'atelier</h2>
+      <p class="note">Continuez de défiler : les photos glissent à des vitesses différentes, comme dans un atelier qui ne s'arrête jamais.</p>
+    </div>
+    <div class="atelier-grid">
+      <div class="atelier-col">
+        <figure class="grand" data-curseur="Voir">
+          <img class="px" data-vitesse="-8" src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Mécanicien au travail sous le capot ouvert d'une voiture dans l'atelier" loading="lazy">
+          <figcaption><span class="t">Sous le capot</span><span class="d">Le diagnostic commence toujours par un vrai regard de mécanicien</span></figcaption>
+        </figure>
+        <figure class="moyen" data-curseur="Voir">
+          <img class="px" data-vitesse="10" src="https://images.unsplash.com/photo-1613214149922-f1809c99b414?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Mécanicien serrant les boulons d'une roue avec une clé à chocs" loading="lazy">
+          <figcaption><span class="t">La roue bien serrée</span><span class="d">Le geste précis, répété des centaines de fois par année</span></figcaption>
+        </figure>
+      </div>
+      <div class="atelier-col decale">
+        <figure class="moyen" data-curseur="Voir">
+          <img class="px" data-vitesse="-6" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Vidange d'huile : remplissage du moteur à l'aide d'un entonnoir" loading="lazy">
+          <figcaption><span class="t">L'entretien régulier</span><span class="d">La base de tout : un moteur bien entretenu dure plus longtemps</span></figcaption>
+        </figure>
+        <figure class="grand" data-curseur="Voir">
+          <img class="px" data-vitesse="8" src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Mains de mécanicien avec une clé à molette sur un moteur" loading="lazy">
+          <figcaption><span class="t">Le travail à la main</span><span class="d">Des outils, de l'expérience — et le souci du détail</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="avis" id="avis">
+  <div class="wrap avis-grid">
+    <div class="mega" id="mega-note">4<em>,</em>4</div>
+    <div class="reveal">
+      <div class="etoiles" aria-label="4,4 étoiles sur 5">
+        <div class="fond">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>
+        </div>
+        <div class="rempli" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>
+        </div>
+      </div>
+      <p><strong>4,4 sur 5, sur 25 avis Google.</strong> C'est la note que les clients de Garage Mécanique Sabah lui donnent — et ce qui revient, c'est la confiance : un garage qui explique, qui ne pousse pas, et qui fait le travail demandé.</p>
+      <div class="spotted">
+        <span class="guillemet" aria-hidden="true">&ldquo;</span>
+        <p><strong>Recommandé par la communauté.</strong> En janvier 2026, le garage a été recommandé dans les fils Spotted Brossard, dans une discussion sur les garagistes honnêtes pour les petits budgets. Le bouche-à-oreille, ça ne s'achète pas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <p class="sur reveal">Un bruit bizarre ? Un entretien à prévoir ?</p>
+    <h2 class="display reveal">Appelez <span class="j">Sabah</span></h2>
+    <a class="tel-gros reveal" href="tel:+14506466457">450 646-6457</a>
+    <div class="horaires reveal">
+      <div class="carte">
+        <div class="k">Adresse</div>
+        <p>1445, boul. Nobert<br>Longueuil, QC</p>
+      </div>
+      <div class="carte">
+        <div class="k">Heures d'ouverture</div>
+        <p>Lun. – ven. : 8 h à 18 h<br>Sam. : 8 h à 12 h</p>
+      </div>
+      <div class="carte">
+        <div class="k">En ligne</div>
+        <p>Retrouvez le garage<br>sur Instagram</p>
+      </div>
+    </div>
+    <form class="form-carte reveal" id="form-defi">
+      <h3>Demande express</h3>
+      <p>Trois champs, une minute : le garage vous rappelle pour fixer votre rendez-vous. Lun.–ven. 8 h à 18 h, sam. 8 h à 12 h.</p>
+      <div class="champs">
+        <div><label for="d-nom">Nom *</label><input id="d-nom" required autocomplete="name"></div>
+        <div><label for="d-tel">Téléphone *</label><input id="d-tel" required type="tel" autocomplete="tel"></div>
+        <div class="plein"><label for="d-vehicule">Marque et modèle de votre véhicule</label><input id="d-vehicule" placeholder="Ex. : Honda Civic 2019"></div>
+        <div class="plein"><label for="d-message">Votre besoin</label><textarea id="d-message" placeholder="Entretien régulier, bruit inhabituel, réparation à prévoir…"></textarea></div>
+      </div>
+      <p class="demo-note">Démonstration — ce formulaire est une maquette : aucune demande réelle n'est transmise à l'entreprise.</p>
+      <p style="margin-top:16px"><button class="btn magnet" type="submit">Être rappelé</button></p>
+      <div class="ok-msg">Simulation terminée. Aucune demande n'a été transmise à l'entreprise.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><strong style="color:var(--creme)">Garage Mécanique Sabah</strong></p>
+      <p style="margin-top:6px">1445, boul. Nobert, Longueuil, QC</p>
+    </div>
+    <div>
+      <p>Mécanique générale — toutes marques</p>
+      <p style="margin-top:6px"><a href="tel:+14506466457">450 646-6457</a></p>
+    </div>
+    <div>
+      <p>Proposition conceptuelle — démo non officielle.</p>
+      <p style="margin-top:6px">© 2026 Garage Mécanique Sabah</p>
+    </div>
+  </div>
+  <div class="geant" aria-hidden="true">SABAH</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+window.__defiWatchdog=setTimeout(function(){
+  if(!window.gsap){
+    document.documentElement.classList.add('no-anim');
+    var l=document.getElementById('loader'); if(l) l.style.display='none';
+    document.querySelectorAll('.compteur').forEach(function(el){ el.textContent=el.dataset.cible; });
+  }
+},2600);
+</script>
+<script>
+(function(){
+  if(!window.gsap){ return; }
+  clearTimeout(window.__defiWatchdog);
+  gsap.registerPlugin(ScrollTrigger);
+  document.getElementById('form-defi').addEventListener('submit',function(ev){ ev.preventDefault(); var m=this.querySelector('.ok-msg'); if(m) m.style.display='block'; });
+
+  /* ---------- Défilement fluide (Lenis) ---------- */
+  var lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({ duration:1.25, smoothWheel:true });
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var cible=document.querySelector(a.getAttribute('href'));
+        if(cible){ e.preventDefault(); lenis.scrollTo(cible,{offset:-10}); }
+      });
+    });
+  }
+
+  /* ---------- Titre héros en lettres ---------- */
+  (function(){
+    var h1=document.getElementById('hero-titre');
+    var noeuds=Array.prototype.slice.call(h1.childNodes), html='';
+    noeuds.forEach(function(n){
+      if(n.nodeType===3){ n.textContent.split('').forEach(function(c){ html+='<span class="lt">'+c+'</span>'; }); }
+      else if(n.nodeType===1){ n.textContent.split('').forEach(function(c){ html+='<span class="lt '+n.className+'">'+c+'</span>'; }); }
+    });
+    h1.innerHTML=html;
+    gsap.set('#hero-titre .lt',{yPercent:110});
+  })();
+
+  /* ---------- Préchargeur + intro ---------- */
+  var pct={v:0};
+  gsap.timeline()
+    .to('#loader .mot span',{y:0,duration:.7,stagger:.05,ease:'power4.out'},0)
+    .to(pct,{v:100,duration:1.25,ease:'power2.inOut',onUpdate:function(){
+        document.getElementById('loader-pct').textContent=Math.round(pct.v);
+        document.getElementById('loader-barre').style.width=pct.v+'%';
+      }},0)
+    .to('#loader .mot span',{y:'-110%',duration:.5,stagger:.04,ease:'power3.in'},'+=0.1')
+    .to('#loader',{yPercent:-100,duration:.85,ease:'power4.inOut'},'-=0.25')
+    .set('#loader',{display:'none'})
+    .to('#hero-titre .lt',{yPercent:0,duration:1,stagger:.055,ease:'power4.out'},'-=0.55')
+    .from('.hero-meta .tag',{y:24,opacity:0,duration:.6,stagger:.08,ease:'power3.out'},'-=0.6')
+    .from('.hero-sub > *',{y:30,opacity:0,duration:.7,stagger:.12,ease:'power3.out'},'-=0.45')
+    .from('.badge-rond',{scale:0,opacity:0,duration:.7,ease:'back.out(1.6)'},'-=0.5')
+    .from('.topbar',{y:-30,opacity:0,duration:.6,ease:'power3.out'},'-=0.5');
+
+  /* ---------- Héros : parallaxe + zoom ---------- */
+  gsap.fromTo('.hero .fond',{scale:1.13},{scale:1,yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#hero-titre',{yPercent:-30,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* ---------- Marquise + vélocité (sens inversé) ---------- */
+  var piste=document.getElementById('marquee-piste');
+  gsap.set(piste,{xPercent:-50});
+  var defile=gsap.to(piste,{xPercent:0,ease:'none',duration:18,repeat:-1});
+  ScrollTrigger.create({ onUpdate:function(self){
+    var v=gsap.utils.clamp(-6,6,self.getVelocity()/-250);
+    gsap.to(defile,{timeScale:Math.abs(v)*1.6+1,duration:.3,overwrite:true});
+    gsap.to(piste,{skewX:v*1.4,duration:.3,overwrite:'auto'});
+    gsap.to('.svc-row .titre, .display',{skewX:gsap.utils.clamp(-4,4,v*0.8),duration:.3,overwrite:'auto'});
+  }});
+
+  /* ---------- Manifeste mot à mot ---------- */
+  (function(){
+    var p=document.getElementById('manifeste-texte');
+    p.innerHTML=p.textContent.trim().split(/\s+/).map(function(m){ return '<span class="mot">'+m+'</span>'; }).join(' ');
+    gsap.to('#manifeste-texte .mot',{opacity:1,stagger:.06,ease:'none',
+      scrollTrigger:{trigger:'.manifeste',start:'top 75%',end:'bottom 55%',scrub:true}});
+  })();
+
+  /* ---------- Révélations ---------- */
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+
+  /* ---------- Compteurs ---------- */
+  document.querySelectorAll('.compteur').forEach(function(el){
+    var cible=parseInt(el.dataset.cible,10), obj={v:0};
+    ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){
+      gsap.to(obj,{v:cible,duration:1.6,ease:'power2.out',onUpdate:function(){ el.textContent=Math.round(obj.v); }});
+    }});
+  });
+
+  /* ---------- Bande géante contour (sens inversé) ---------- */
+  gsap.fromTo('#mot-geant',{xPercent:-32},{xPercent:2,ease:'none',
+    scrollTrigger:{trigger:'.bande',start:'top bottom',end:'bottom top',scrub:true}});
+
+  /* ---------- Chiffres : la section vire au jaune ---------- */
+  gsap.timeline({scrollTrigger:{trigger:'#chiffres',start:'top 65%',end:'bottom 95%',scrub:true}})
+    .to('#chiffres',{backgroundColor:'#ffc400'},0)
+    .to('#chiffres .gros',{color:'#0a0d12'},0)
+    .to('#chiffres .gros em',{color:'#f2efe8'},0)
+    .to('#chiffres .lbl',{color:'rgba(10,13,18,0.72)'},0);
+
+  /* ---------- Atelier : parallaxe verticale différenciée ---------- */
+  document.querySelectorAll('.atelier img.px').forEach(function(img){
+    var v=parseFloat(img.getAttribute('data-vitesse'))||0;
+    gsap.fromTo(img,{yPercent:v},{yPercent:-v,ease:'none',
+      scrollTrigger:{trigger:img.closest('figure'),start:'top bottom',end:'bottom top',scrub:true}});
+    gsap.fromTo(img,{scale:1.18},{scale:1.02,ease:'none',
+      scrollTrigger:{trigger:img.closest('figure'),start:'top bottom',end:'bottom top',scrub:true}});
+  });
+  gsap.fromTo('.atelier-col.decale',{y:70},{y:0,ease:'none',
+    scrollTrigger:{trigger:'.atelier-grid',start:'top bottom',end:'bottom top',scrub:true}});
+
+  /* ---------- Note géante qui grossit ---------- */
+  gsap.fromTo('#mega-note',{scale:.8},{scale:1,ease:'none',
+    scrollTrigger:{trigger:'.avis',start:'top bottom',end:'center center',scrub:true}});
+
+  /* ---------- Pied géant ---------- */
+  gsap.fromTo('footer .geant',{yPercent:46},{yPercent:18,ease:'none',
+    scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+  /* ---------- Services : la photo suit le curseur ---------- */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var fl=document.getElementById('svc-float'), fimg=document.getElementById('svc-float-img');
+    gsap.set(fl,{xPercent:-50,yPercent:-58,scale:.85});
+    var fx=gsap.quickTo(fl,'x',{duration:.55,ease:'power3'}), fy=gsap.quickTo(fl,'y',{duration:.55,ease:'power3'});
+    window.addEventListener('mousemove',function(e){ fx(e.clientX); fy(e.clientY); });
+    document.querySelectorAll('.svc-row').forEach(function(row){
+      row.addEventListener('mouseenter',function(){
+        var src=row.getAttribute('data-img');
+        if(src && fimg.getAttribute('src')!==src) fimg.setAttribute('src',src);
+        gsap.to(fl,{autoAlpha:1,scale:1,rotate:gsap.utils.random(-4,5),duration:.45,ease:'power3.out'});
+      });
+    });
+    document.getElementById('services').addEventListener('mouseleave',function(){
+      gsap.to(fl,{autoAlpha:0,scale:.85,duration:.35,ease:'power3.out'});
+    });
+  }
+
+  /* ---------- Curseur personnalisé ---------- */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var dot=document.querySelector('.cursor-dot'), ring=document.querySelector('.cursor-ring'), vue=ring.querySelector('.vue');
+    var dx=gsap.quickTo(dot,'x',{duration:.08,ease:'power2'}), dy=gsap.quickTo(dot,'y',{duration:.08,ease:'power2'});
+    var rx=gsap.quickTo(ring,'x',{duration:.38,ease:'power3'}), ry=gsap.quickTo(ring,'y',{duration:.38,ease:'power3'});
+    window.addEventListener('mousemove',function(e){ dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); });
+    document.querySelectorAll('a, button, [data-curseur]').forEach(function(el){
+      el.addEventListener('mouseenter',function(){ vue.textContent=el.getAttribute('data-curseur')||''; ring.classList.add('gros'); });
+      el.addEventListener('mouseleave',function(){ ring.classList.remove('gros'); });
+    });
+  } else {
+    document.querySelector('.cursor-dot').style.display='none';
+    document.querySelector('.cursor-ring').style.display='none';
+  }
+
+  /* ---------- Boutons magnétiques ---------- */
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.magnet').forEach(function(el){
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect();
+        gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.32,y:(e.clientY-r.top-r.height/2)*.32,duration:.4,ease:'power3.out'});
+      });
+      el.addEventListener('mouseleave',function(){ gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,0.4)'}); });
+    });
+  }
+
+  window.addEventListener('load',function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+<script>
+/* ================= HÉROS WebGL — tourbillon + aberration sous la souris ================= */
+(function(){
+  var canvas=document.getElementById('gl');
+  var gl=null;
+  try{ gl=canvas.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'}); }catch(e){}
+  if(!gl){ return; }
+  var vs='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}';
+  var fs=[
+    'precision highp float;',
+    'varying vec2 vUv;',
+    'uniform sampler2D uTex;',
+    'uniform vec2 uRes;uniform vec2 uImg;uniform vec2 uMouse;',
+    'uniform float uTime;uniform float uVel;uniform float uHover;',
+    'vec2 couv(vec2 uv){',
+    ' float rs=uRes.x/uRes.y; float ri=uImg.x/uImg.y; vec2 s;',
+    ' if(rs>ri){ s=vec2(1.0,ri/rs); } else { s=vec2(rs/ri,1.0); }',
+    ' return (uv-0.5)*s+0.5;',
+    '}',
+    'void main(){',
+    ' vec2 uv=couv(vUv);',
+    ' vec2 m=couv(uMouse);',
+    ' vec2 asp=vec2(uRes.x/uRes.y,1.0);',
+    ' vec2 rel=(uv-m)*asp;',
+    ' float d=length(rel);',
+    ' float tourbillon=exp(-d*3.0)*0.35*uHover;',
+    ' float angle=atan(rel.y,rel.x)+tourbillon*sin(uTime*1.4);',
+    ' vec2 uvT=m+vec2(cos(angle),sin(angle))/asp*d;',
+    ' float onde=sin(d*30.0-uTime*3.2)*0.006*exp(-d*2.6)*uHover;',
+    ' vec2 dir=(uv-m)/(d+0.001);',
+    ' uvT+=dir*onde;',
+    ' float ab=uVel*0.016+tourbillon*0.05;',
+    ' vec3 c;',
+    ' c.r=texture2D(uTex,uvT+vec2(ab,0.0)).r;',
+    ' c.g=texture2D(uTex,uvT).g;',
+    ' c.b=texture2D(uTex,uvT-vec2(ab,0.0)).b;',
+    ' float scan=0.97+0.03*sin(vUv.y*240.0+uTime*2.0);',
+    ' c*=scan;',
+    ' float vig=smoothstep(1.35,0.3,distance(vUv,vec2(0.5,0.45)));',
+    ' c*=mix(0.78,1.0,vig);',
+    ' gl_FragColor=vec4(c,1.0);',
+    '}'
+  ].join('\n');
+  function shader(type,src){ var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; }
+  var prog=gl.createProgram();
+  gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));
+  gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){ return; }
+  gl.useProgram(prog);
+  var buf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1, 1,-1, -1,1, 1,1]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(prog,'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var U={};
+  ['uTex','uRes','uImg','uMouse','uTime','uVel','uHover'].forEach(function(n){ U[n]=gl.getUniformLocation(prog,n); });
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  var tex=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([10,13,18,255]));
+  gl.uniform2f(U.uImg,1920,1080);
+  var img=new Image();
+  img.crossOrigin='anonymous';
+  img.onload=function(){
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    gl.uniform2f(U.uImg,img.width,img.height);
+    canvas.classList.add('pret');
+  };
+  img.src='https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?q=80&w=1920&auto=format&fit=crop';
+
+  var hero=document.querySelector('.hero');
+  var souris={x:.5,y:.5,tx:.5,ty:.5,survol:0,survolCible:0};
+  var dernierY=window.scrollY, vel=0;
+  function redim(){
+    var dpr=Math.min(window.devicePixelRatio||1,1.5);
+    var w=hero.clientWidth, h=hero.clientHeight;
+    canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.uniform2f(U.uRes,canvas.width,canvas.height);
+  }
+  redim();
+  window.addEventListener('resize',redim);
+  hero.addEventListener('mousemove',function(e){
+    var r=hero.getBoundingClientRect();
+    souris.tx=(e.clientX-r.left)/r.width;
+    souris.ty=1-(e.clientY-r.top)/r.height;
+    souris.survolCible=1;
+  });
+  hero.addEventListener('mouseleave',function(){ souris.survolCible=0; });
+  var debut=performance.now();
+  function boucle(){
+    requestAnimationFrame(boucle);
+    if(window.scrollY>window.innerHeight*1.15){ return; }
+    souris.x+=(souris.tx-souris.x)*0.06;
+    souris.y+=(souris.ty-souris.y)*0.06;
+    souris.survol+=(souris.survolCible-souris.survol)*0.05;
+    var dy=window.scrollY-dernierY; dernierY=window.scrollY;
+    vel+=(Math.max(-1,Math.min(1,dy/60))-vel)*0.08;
+    gl.uniform2f(U.uMouse,souris.x,souris.y);
+    gl.uniform1f(U.uTime,(performance.now()-debut)/1000);
+    gl.uniform1f(U.uVel,Math.abs(vel));
+    gl.uniform1f(U.uHover,0.35+souris.survol*0.85);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  }
+  boucle();
+})();
+</script>
+</body>
+</html>
