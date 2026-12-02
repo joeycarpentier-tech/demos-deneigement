@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Pro Entretien 4 Saisons — Entretien ménager à Boucherville et sur la Rive-Sud</title>
+<meta name="description" content="Pro Entretien 4 Saisons inc. : entretien ménager résidentiel, commercial, industriel et institutionnel à Boucherville et sur la Rive-Sud. Nettoyage après construction, grand ménage, vitres et planchers. Depuis 2016, 7 jours sur 7. (438) 876-2542.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --glacier:#f2f7f5; --encre:#0b2e2a; --pin:#0e3a34; --panneau:#e3efe9;
+  --emeraude:#0aa47a; --emeraude-fonce:#078a66; --aqua:#5cc8b4; --ciel:#d9efe8;
+  --creme:#fbfdfc; --gris:#5b6f6a; --ligne:rgba(11,46,42,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--glacier);color:var(--encre);font-family:"Inter",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--emeraude);color:#fff}
+img{display:block;max-width:100%}
+a{color:inherit}
+.display{font-family:"Fraunces",serif;font-weight:900;line-height:.98;letter-spacing:-.01em}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.demo-band{background:var(--encre);color:#bfe9dc;text-align:center;font-size:.78rem;font-weight:600;padding:7px 14px;border-bottom:1px solid rgba(255,255,255,.08);position:relative;z-index:80}
+/* ---------- Bulles de savon ---------- */
+.bulle{position:absolute;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(255,255,255,.18) 42%,rgba(92,200,180,.28) 78%,rgba(92,200,180,.05));
+  box-shadow:inset 0 0 12px rgba(255,255,255,.55),0 0 0 1px rgba(255,255,255,.25);
+  animation:monte linear infinite;opacity:0}
+@keyframes monte{
+  0%{transform:translateY(0) translateX(0) scale(.7);opacity:0}
+  12%{opacity:.85}
+  50%{transform:translateY(-46vh) translateX(14px) scale(1)}
+  85%{opacity:.6}
+  100%{transform:translateY(-92vh) translateX(-10px) scale(1.08);opacity:0}
+}
+#loader{position:fixed;inset:0;z-index:300;background:var(--encre);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden}
+#loader .mot{font-family:"Fraunces",serif;font-weight:900;font-size:clamp(3rem,11vw,7.5rem);letter-spacing:.02em;overflow:hidden;color:var(--creme)}
+#loader .mot span{display:inline-block;transform:translateY(110%)}
+#loader .mot .o{color:var(--aqua)}
+#loader .sous{font-size:.8rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#8fc9b8}
+#loader .pct{font-family:"Fraunces",serif;font-size:1.1rem;color:var(--aqua);letter-spacing:.3em}
+#loader .barre{width:min(420px,70vw);height:2px;background:rgba(251,253,252,.15);overflow:hidden}
+#loader .barre i{display:block;height:100%;width:0%;background:var(--emeraude)}
+#loader .bulle{animation-duration:7s}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:250;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor-dot{width:8px;height:8px;background:var(--emeraude)}
+.cursor-ring{width:38px;height:38px;border:1.5px solid rgba(10,164,122,.75);transition:width .25s,height .25s,background .25s;display:flex;align-items:center;justify-content:center}
+.cursor-ring.gros{width:84px;height:84px;background:rgba(10,164,122,.92)}
+.cursor-ring .vue{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .2s}
+.cursor-ring.gros .vue{opacity:1}
+@media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+.topbar{position:fixed;top:28px;left:0;right:0;z-index:60;mix-blend-mode:difference;color:#fff}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1360px;margin:0 auto}
+.topbar .mot{font-family:"Fraunces",serif;font-weight:900;font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase}
+.topbar .mot em{font-style:normal;color:#7fe3c8}
+.topbar nav{display:flex;gap:26px}
+.topbar nav a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.topbar .tel{font-weight:700;font-size:.92rem;text-decoration:none}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--pin)}
+.hero .fond{position:absolute;inset:0;will-change:transform}
+.hero .fond img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:saturate(1.02)}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
+#gl.pret{opacity:1}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,46,42,.42) 0%,rgba(11,46,42,.04) 30%,rgba(11,46,42,.42) 62%,rgba(11,46,42,.96) 100%);pointer-events:none}
+.hero .bulles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.hero .bulles .bulle{animation-duration:11s}
+.hero-side{position:absolute;top:50%;right:22px;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(251,253,252,.8);z-index:3}
+.badge-rond{position:absolute;right:34px;bottom:210px;width:128px;height:128px;z-index:4;animation:tourne 16s linear infinite;pointer-events:none}
+.badge-rond svg{width:100%;height:100%}
+.badge-rond text{font-size:10.5px;font-weight:700;letter-spacing:2.6px;fill:var(--creme);text-transform:uppercase}
+.badge-rond .fleche{fill:var(--aqua)}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.hero-in{position:relative;z-index:2;padding:0 28px 30px;max-width:1360px;margin:0 auto;width:100%;color:var(--creme)}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.hero-meta .tag{font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(251,253,252,.45);border-radius:999px;padding:7px 14px}
+.hero-meta .tag.plein{background:var(--emeraude);border-color:var(--emeraude);color:#fff}
+.hero h1{font-size:clamp(4.2rem,15.5vw,15rem);text-transform:uppercase;color:var(--creme)}
+.hero h1 .lt{display:inline-block;will-change:transform}
+.hero h1 .o{color:var(--aqua)}
+.hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;margin-top:10px}
+.hero-sub p{max-width:560px;font-size:1.06rem;color:#dcebe6}
+.hero-sub p strong{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--emeraude);color:#fff;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:999px;font-size:.98rem;border:none;cursor:pointer;white-space:nowrap;will-change:transform}
+.btn:hover{background:var(--emeraude-fonce)}
+.btn-ligne{background:transparent;color:var(--creme);border:1.5px solid rgba(251,253,252,.55)}
+.btn-ligne:hover{border-color:#fff}
+.scroll-cue{display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:#b9d6cc;margin-top:24px}
+.scroll-cue .trait{width:64px;height:1px;background:var(--aqua);position:relative;overflow:hidden}
+.scroll-cue .trait::after{content:"";position:absolute;inset:0;background:var(--creme);transform:translateX(-100%);animation:glisse 2.2s infinite}
+@keyframes glisse{55%{transform:translateX(0)}100%{transform:translateX(100%)}}
+.marquee{background:var(--emeraude);color:#fff;overflow:hidden;padding:13px 0;transform:rotate(-1.1deg) scale(1.03);margin-top:30px;position:relative;z-index:4}
+.marquee .piste{display:flex;width:max-content;will-change:transform}
+.marquee span{font-family:"Fraunces",serif;font-weight:700;text-transform:uppercase;font-size:1.35rem;letter-spacing:.02em;padding:0 18px;white-space:nowrap}
+.marquee span i{font-style:normal;opacity:.5;padding-left:36px}
+.manifeste{padding:130px 0 100px}
+.manifeste .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--emeraude);margin-bottom:24px}
+.manifeste p{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(1.9rem,4.4vw,3.7rem);line-height:1.2;max-width:1180px}
+.manifeste p .mot{opacity:.13}
+.manifeste p em{font-style:normal;color:var(--emeraude)}
+.services{padding:20px 0 110px;position:relative}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--ligne);padding-top:22px;margin-bottom:8px}
+.sec-head h2{font-size:clamp(2.6rem,6.5vw,5rem);text-transform:uppercase}
+.sec-head .note{color:var(--gris);font-size:.9rem;max-width:300px;text-align:right}
+.svc-row{position:relative;display:grid;grid-template-columns:90px 1fr;gap:22px;align-items:center;padding:30px 10px;border-bottom:1px solid var(--ligne);text-decoration:none;overflow:hidden;isolation:isolate}
+.svc-row::before{content:"";position:absolute;inset:0;background:var(--panneau);transform:scaleY(0);transform-origin:bottom;transition:transform .35s ease;z-index:-1}
+.svc-row:hover::before{transform:scaleY(1)}
+.svc-row .num{font-family:"Fraunces",serif;font-weight:700;font-size:1.15rem;color:var(--emeraude)}
+.svc-row .titre{font-family:"Fraunces",serif;font-weight:700;text-transform:uppercase;font-size:clamp(1.6rem,4vw,3.1rem);line-height:1.02;transition:transform .35s ease,color .35s;will-change:transform}
+.svc-row:hover .titre{transform:translateX(14px);color:var(--emeraude-fonce)}
+.svc-row .desc{grid-column:2;max-width:560px;color:var(--gris);font-size:.95rem;margin-top:-8px}
+#svc-float{position:fixed;top:0;left:0;width:300px;height:210px;border-radius:14px;overflow:hidden;pointer-events:none;z-index:90;opacity:0;transform:translate(-50%,-58%) rotate(-3deg);box-shadow:0 30px 60px rgba(11,46,42,.35)}
+#svc-float img{width:100%;height:100%;object-fit:cover}
+.bande{overflow:hidden;padding:26px 0 6px;white-space:nowrap}
+.bande .mot-geant{font-family:"Fraunces",serif;font-weight:900;text-transform:uppercase;font-size:clamp(4.5rem,12vw,11rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(11,46,42,.28);display:inline-block;will-change:transform}
+.bande .mot-geant b{font-weight:900;color:var(--emeraude);-webkit-text-stroke:0}
+.faits{background:var(--glacier);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:88px 0;will-change:background-color}
+.faits-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.fait .gros{font-family:"Fraunces",serif;font-weight:900;font-size:clamp(2.6rem,5.5vw,4.6rem);line-height:1.02}
+.fait .gros em{font-style:normal;color:var(--emeraude)}
+.faits.vert .fait .gros em{color:var(--aqua)}
+.fait .lbl{color:var(--gris);font-size:.92rem;margin-top:10px;max-width:240px}
+.rea-sec{position:relative;overflow:hidden}
+.rea-pin{padding:100px 0 0}
+.rea-track{display:flex;gap:26px;padding:34px 28px 90px;width:max-content;will-change:transform}
+.rea-card{position:relative;width:min(62vw,760px);height:min(62vh,540px);border-radius:16px;overflow:hidden;flex:none}
+.rea-card.etroit{width:min(40vw,480px)}
+.rea-card img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.rea-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:52px 22px 18px;background:linear-gradient(transparent,rgba(11,46,42,.92));display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.rea-card figcaption .t{font-family:"Fraunces",serif;font-weight:700;text-transform:uppercase;font-size:clamp(1.3rem,2.4vw,2rem);line-height:1.05;color:var(--creme)}
+.rea-card figcaption .d{color:#cfe4dc;font-size:.86rem;text-align:right;max-width:240px}
+.rea-card .idx{position:absolute;top:16px;left:18px;font-family:"Fraunces",serif;font-weight:700;font-size:1rem;color:var(--aqua);letter-spacing:.1em;z-index:2}
+.valeurs{padding:120px 0}
+.valeurs-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:44px}
+.valeur{background:var(--creme);border:1px solid var(--ligne);border-radius:16px;padding:26px 22px;transition:transform .3s ease,box-shadow .3s ease}
+.valeur:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(11,46,42,.12)}
+.valeur .lettre{font-family:"Fraunces",serif;font-weight:900;font-size:3rem;line-height:1;color:var(--emeraude)}
+.valeur h3{font-family:"Fraunces",serif;font-weight:700;font-size:1.25rem;margin:12px 0 8px}
+.valeur p{color:var(--gris);font-size:.92rem}
+.zones{padding:0 0 120px}
+.zones-chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.zones-chips span{font-weight:700;font-size:1.05rem;border:1.5px solid var(--ligne);border-radius:999px;padding:12px 22px;background:var(--creme);transition:background .25s,color .25s,border-color .25s}
+.zones-chips span:hover{background:var(--emeraude);border-color:var(--emeraude);color:#fff}
+.cta{padding:30px 0 110px}
+.cta .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--emeraude);margin-bottom:16px}
+.cta h2{font-size:clamp(3rem,9vw,8rem);text-transform:uppercase}
+.cta h2 .o{color:var(--emeraude)}
+.cta .tel-gros{font-family:"Fraunces",serif;font-weight:900;font-size:clamp(2rem,6.4vw,5rem);color:var(--encre);text-decoration:none;display:inline-block;margin:16px 0 8px;border-bottom:4px solid var(--emeraude);line-height:1.1;transition:color .2s}
+.cta .tel-gros:hover{color:var(--emeraude-fonce)}
+.cta .courriel{font-size:1.15rem;font-weight:600;color:var(--encre);text-decoration:none;border-bottom:2px solid var(--aqua)}
+.cta .horaires{color:var(--gris);margin-top:14px;max-width:560px}
+.form-carte{background:var(--creme);border:1px solid var(--ligne);border-radius:16px;padding:30px;max-width:760px;margin-top:34px;box-shadow:0 18px 40px rgba(11,46,42,.08)}
+.form-carte h3{font-family:"Fraunces",serif;font-weight:700;text-transform:uppercase;font-size:1.4rem;margin-bottom:6px}
+.form-carte p{color:var(--gris);font-size:.93rem;margin-bottom:18px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.champs .plein{grid-column:1/-1}
+label{font-size:.82rem;font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #c9d8d2;border-radius:9px;font:inherit;font-size:.95rem;background:#fff;color:var(--encre)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--emeraude);border-color:var(--emeraude)}
+textarea{min-height:96px;resize:vertical}
+.ok-msg{display:none;background:#e2f5ec;border:1.5px solid #35a854;color:#14663a;border-radius:9px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:.93rem}
+.demo-note{border:1.5px dashed #7a9a8e;color:#4a6b60;border-radius:9px;padding:10px 14px;margin-top:16px;font-size:.87rem;font-weight:600}
+footer{border-top:1px solid var(--ligne);padding:44px 0 0;color:var(--gris);font-size:.9rem;overflow:hidden;background:var(--encre);color:#9dbfb3}
+footer a{color:#cfe4dc;text-decoration:none}
+footer a:hover{color:var(--aqua)}
+footer .cols{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;padding-bottom:34px}
+footer .cols strong{color:var(--creme)}
+footer .geant{font-family:"Fraunces",serif;font-weight:900;text-transform:uppercase;font-size:clamp(3.4rem,12.5vw,12.5rem);line-height:.82;text-align:center;color:rgba(251,253,252,.1);white-space:nowrap;transform:translateY(18%);user-select:none}
+.reveal{opacity:0;transform:translateY(38px)}
+.no-anim .reveal{opacity:1;transform:none}
+.no-anim .manifeste p .mot{opacity:1}
+.no-anim #svc-float{display:none}
+@media (max-width:900px){
+  .topbar{top:24px}.topbar nav{display:none}
+  .hero-side,.badge-rond{display:none}
+  .svc-row{grid-template-columns:52px 1fr}
+  #svc-float{display:none}
+  .faits-grid{grid-template-columns:1fr 1fr}
+  .valeurs-grid{grid-template-columns:1fr 1fr}
+  .rea-track{flex-direction:column;width:auto;padding-bottom:60px}
+  .rea-card,.rea-card.etroit{width:100%;height:320px}
+  .sec-head .note{display:none}
+  .champs{grid-template-columns:1fr}
+  .manifeste{padding:84px 0 64px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-band">Proposition conceptuelle — démo non officielle réalisée à titre de proposition. Ce site n'est pas le site officiel de l'entreprise.</div>
+
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span class="vue">Voir</span></div>
+<div id="svc-float" aria-hidden="true"><img id="svc-float-img" src="" alt=""></div>
+
+<div id="loader" aria-hidden="true">
+  <span class="bulle" style="width:26px;height:26px;left:12%;bottom:-40px;animation-delay:0s"></span>
+  <span class="bulle" style="width:44px;height:44px;left:30%;bottom:-60px;animation-delay:1.4s"></span>
+  <span class="bulle" style="width:18px;height:18px;left:58%;bottom:-30px;animation-delay:.7s"></span>
+  <span class="bulle" style="width:34px;height:34px;left:76%;bottom:-50px;animation-delay:2.1s"></span>
+  <span class="bulle" style="width:14px;height:14px;left:88%;bottom:-24px;animation-delay:2.8s"></span>
+  <div class="mot"><span>P</span><span>R</span><span class="o">O</span><span>P</span><span>R</span><span>E</span></div>
+  <div class="sous">Pro Entretien 4 Saisons</div>
+  <div class="barre"><i id="loader-barre"></i></div>
+  <div class="pct"><span id="loader-pct">0</span> %</div>
+</div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="mot">Pro Entretien <em>4 Saisons</em></div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#pourquoi">Pourquoi nous</a>
+      <a href="#zones">Zones</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="tel" href="tel:+14388762542">(438) 876-2542</a>
+  </div>
+</div>
+
+<!-- HÉROS -->
+<header class="hero" id="accueil">
+  <div class="fond">
+    <img id="hero-img" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&amp;fit=crop&amp;w=2000&amp;q=80" alt="Professionnelle de l'entretien ménager qui nettoie un volet de fenêtre">
+    <canvas id="gl" aria-hidden="true"></canvas>
+  </div>
+  <div class="voile"></div>
+  <div class="bulles" aria-hidden="true">
+    <span class="bulle" style="width:22px;height:22px;left:8%;bottom:-30px;animation-delay:0s"></span>
+    <span class="bulle" style="width:38px;height:38px;left:22%;bottom:-50px;animation-delay:2.4s"></span>
+    <span class="bulle" style="width:15px;height:15px;left:41%;bottom:-24px;animation-delay:1.2s"></span>
+    <span class="bulle" style="width:52px;height:52px;left:63%;bottom:-70px;animation-delay:3.6s"></span>
+    <span class="bulle" style="width:26px;height:26px;left:79%;bottom:-34px;animation-delay:4.8s"></span>
+    <span class="bulle" style="width:18px;height:18px;left:92%;bottom:-26px;animation-delay:6s"></span>
+  </div>
+  <div class="hero-side">Entretien ménager — Boucherville — Rive-Sud</div>
+  <div class="badge-rond" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <defs><path id="cercle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+      <text><textPath href="#cercle">Depuis 2016 · Boucherville · Rive-Sud · Depuis 2016 ·</textPath></text>
+      <path class="fleche" d="M60 48v24m0 0l-8-8m8 8l8-8" stroke="#5cc8b4" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,-2)"/>
+    </svg>
+  </div>
+  <div class="hero-in">
+    <div class="hero-meta">
+      <span class="tag plein">Depuis 2016</span>
+      <span class="tag">Assurance responsabilité 1 M$</span>
+      <span class="tag">7 jours sur 7</span>
+    </div>
+    <h1 class="display" id="hero-titre" aria-label="Propre">PR<span class="o">O</span>PRE</h1>
+    <div class="hero-sub">
+      <p><strong>Un lieu propre, un esprit tranquille.</strong> Entretien ménager résidentiel, commercial, industriel et institutionnel — à Boucherville et sur toute la Rive-Sud. <em style="color:var(--aqua);font-style:normal">Bougez la souris sur la photo.</em></p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn magnet" href="#contact">Demander une soumission</a>
+        <a class="btn btn-ligne magnet" href="#services">Voir les services</a>
+      </div>
+    </div>
+    <div class="scroll-cue"><span class="trait"></span> Défiler</div>
+  </div>
+</header>
+
+<!-- MARQUISE -->
+<div class="marquee" aria-hidden="true">
+  <div class="piste" id="marquee-piste">
+    <span>Entretien résidentiel <i>///</i></span><span>Commercial <i>///</i></span><span>Après construction <i>///</i></span><span>Grand ménage <i>///</i></span><span>Lavage de vitres <i>///</i></span><span>Planchers <i>///</i></span>
+    <span>Entretien résidentiel <i>///</i></span><span>Commercial <i>///</i></span><span>Après construction <i>///</i></span><span>Grand ménage <i>///</i></span><span>Lavage de vitres <i>///</i></span><span>Planchers <i>///</i></span>
+  </div>
+</div>
+
+<!-- MANIFESTE -->
+<section class="manifeste">
+  <div class="wrap">
+    <p class="sur reveal">Le manifeste</p>
+    <p id="manifeste-texte">Un espace propre change tout. On nettoie les maisons, les bureaux, les usines et les chantiers — avec soin, chaque fois, <em>7 jours sur 7</em>.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Services</h2>
+      <p class="note">Sept spécialités, une seule exigence : le travail bien fait. Survolez la liste — la photo suit votre curseur.</p>
+    </div>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1528740561666-dc2479dc08ab?auto=format&amp;fit=crop&amp;w=900&amp;q=75">
+      <span class="num">/ 01</span>
+      <span class="titre">Entretien résidentiel</span>
+      <span class="desc">Maisons, condos et appartements : un ménage régulier ou ponctuel, fait avec soin, pièce par pièce.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1603712725038-e9334ae8f39f?auto=format&amp;fit=crop&amp;w=900&amp;q=75">
+      <span class="num">/ 02</span>
+      <span class="titre">Entretien commercial</span>
+      <span class="desc">Bureaux, commerces et espaces communs : des lieux accueillants pour vos clients et vos équipes.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=900&amp;q=75">
+      <span class="num">/ 03</span>
+      <span class="titre">Nettoyage après construction</span>
+      <span class="desc">Poussière, résidus et traces de chantier : on remet le lieu en état, prêt à habiter ou à ouvrir.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&amp;fit=crop&amp;w=900&amp;q=75">
+      <span class="num">/ 04</span>
+      <span class="titre">Après rénovation &amp; événements</span>
+      <span class="desc">Après les travaux ou après la fête : un nettoyage complet, avant et après vos événements.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&amp;fit=crop&amp;w=900&amp;q=75">
+      <span class="num">/ 05</span>
+      <span class="titre">Grand ménage</span>
+      <span class="desc">Le grand ménage de fond en comble, du plancher au plafond, quand la maison en a besoin.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=900&amp;q=75">
+      <span class="num">/ 06</span>
+      <span class="titre">Vitres &amp; planchers</span>
+      <span class="desc">Lavage de vitres, récurage, polissage et cirage de planchers : des surfaces qui brillent.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&amp;fit=crop&amp;w=900&amp;q=75">
+      <span class="num">/ 07</span>
+      <span class="titre">Industriel, institutionnel &amp; paysager</span>
+      <span class="desc">Usines, laboratoires, chantiers de construction et institutions — et l'entretien paysager de vos extérieurs.</span>
+    </a>
+  </div>
+</section>
+
+<!-- BANDE GÉANTE -->
+<div class="bande" aria-hidden="true"><span class="mot-geant" id="mot-geant">Propre <b>·</b> Net <b>·</b> Frais <b>·</b> Propre <b>·</b> Net <b>·</b> Frais <b>·</b>&nbsp;</span></div>
+
+<!-- FAITS -->
+<section class="faits" id="faits">
+  <div class="wrap faits-grid">
+    <div class="fait reveal"><div class="gros">Depuis<em> 2016</em></div><div class="lbl">sur la Rive-Sud — Brossard, Saint-Hubert, Longueuil et les environs</div></div>
+    <div class="fait reveal"><div class="gros">1 M<em>$</em></div><div class="lbl">d'assurance responsabilité — vos lieux sont entre bonnes mains</div></div>
+    <div class="fait reveal"><div class="gros">7 j<em>/7</em></div><div class="lbl">ouvert 8 h à 21 h — jours fériés de 10 h à 15 h</div></div>
+    <div class="fait reveal"><div class="gros">4<em> secteurs</em></div><div class="lbl">résidentiel, commercial, industriel et institutionnel</div></div>
+  </div>
+</section>
+
+<!-- GALERIE — EN IMAGES -->
+<section class="rea-sec" id="images">
+  <div class="rea-pin">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="display">En images</h2>
+        <p class="note">Continuez de défiler : la galerie avance de côté. Photos d'illustration.</p>
+      </div>
+    </div>
+    <div class="rea-track" id="rea-track">
+      <figure class="rea-card" data-curseur="Voir">
+        <span class="idx">/ 01</span>
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1600&amp;q=75" alt="Intérieur lumineux et propre d'une maison" loading="lazy">
+        <figcaption><span class="t">Résidentiel</span><span class="d">Des pièces nettes, du plancher au plafond</span></figcaption>
+      </figure>
+      <figure class="rea-card etroit" data-curseur="Voir">
+        <span class="idx">/ 02</span>
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1200&amp;q=75" alt="Maison moderne lumineuse après nettoyage" loading="lazy">
+        <figcaption><span class="t">Après construction</span><span class="d">Prêt à habiter, prêt à ouvrir</span></figcaption>
+      </figure>
+      <figure class="rea-card" data-curseur="Voir">
+        <span class="idx">/ 03</span>
+        <img src="https://images.unsplash.com/photo-1603712725038-e9334ae8f39f?auto=format&amp;fit=crop&amp;w=1600&amp;q=75" alt="Entretien des planchers d'une entrée commerciale" loading="lazy">
+        <figcaption><span class="t">Commercial</span><span class="d">Des entrées impeccables pour vos clients</span></figcaption>
+      </figure>
+      <figure class="rea-card etroit" data-curseur="Voir">
+        <span class="idx">/ 04</span>
+        <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&amp;fit=crop&amp;w=1200&amp;q=75" alt="Nettoyage d'un tapis après un événement" loading="lazy">
+        <figcaption><span class="t">Après un événement</span><span class="d">On s'occupe du ménage, vous gardez les souvenirs</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI NOUS — CRIFE -->
+<section class="valeurs" id="pourquoi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Pourquoi nous</h2>
+      <p class="note">Cinq valeurs, affichées et appliquées : CRIFE.</p>
+    </div>
+    <div class="valeurs-grid">
+      <div class="valeur reveal"><div class="lettre">C</div><h3>Communication</h3><p>Des échanges clairs, avant, pendant et après le service.</p></div>
+      <div class="valeur reveal"><div class="lettre">R</div><h3>Respect</h3><p>Vos lieux, vos biens et vos gens, traités avec égard.</p></div>
+      <div class="valeur reveal"><div class="lettre">I</div><h3>Intégrité</h3><p>Ce qui est promis est fait — et ce qui est fait est vérifiable.</p></div>
+      <div class="valeur reveal"><div class="lettre">F</div><h3>Fiabilité</h3><p>Une équipe qui se présente, à l'heure convenue, 7 jours sur 7.</p></div>
+      <div class="valeur reveal"><div class="lettre">E</div><h3>Engagement</h3><p>On ne part pas tant que le travail n'est pas bien fait.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONES -->
+<section class="zones" id="zones">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Zones desservies</h2>
+      <p class="note">Basés à Boucherville, présents sur toute la Rive-Sud.</p>
+    </div>
+    <div class="zones-chips reveal">
+      <span>Boucherville</span><span>Brossard</span><span>Saint-Hubert</span><span>Longueuil</span><span>Rive-Sud</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <p class="sur reveal">Un ménage à faire ? Un chantier à remettre en état ?</p>
+    <h2 class="display reveal">Parlons-<span class="o">en</span></h2>
+    <a class="tel-gros reveal" href="tel:+14388762542">(438) 876-2542</a><br>
+    <a class="courriel reveal" href="mailto:infos@proentretien4saisons.ca">infos@proentretien4saisons.ca</a>
+    <p class="horaires reveal">Ouvert 7 jours sur 7, de 8 h à 21 h — jours fériés de 10 h à 15 h. Boucherville et toute la Rive-Sud.</p>
+    <form class="form-carte reveal" id="form-defi">
+      <h3>Demander une soumission</h3>
+      <p>Quelques champs, une minute : l'équipe vous rappelle pour discuter de votre besoin.</p>
+      <div class="champs">
+        <div><label for="d-nom">Nom *</label><input id="d-nom" required autocomplete="name"></div>
+        <div><label for="d-tel">Téléphone *</label><input id="d-tel" required type="tel" autocomplete="tel"></div>
+        <div class="plein"><label for="d-service">Votre besoin *</label>
+          <select id="d-service" required>
+            <option value="">Choisir…</option>
+            <option>Entretien résidentiel</option>
+            <option>Entretien commercial</option>
+            <option>Nettoyage après construction</option>
+            <option>Nettoyage après rénovation ou événement</option>
+            <option>Grand ménage</option>
+            <option>Lavage de vitres et planchers</option>
+            <option>Entretien industriel ou institutionnel</option>
+            <option>Entretien paysager</option>
+            <option>Autre besoin d'entretien</option>
+          </select></div>
+        <div class="plein"><label for="d-msg">Détails (lieu, fréquence, superficie…)</label><textarea id="d-msg" placeholder="Ex. : maison à Boucherville, ménage aux deux semaines…"></textarea></div>
+      </div>
+      <p class="demo-note">Démonstration — ce formulaire est une maquette : aucune demande réelle n'est transmise à l'entreprise.</p>
+      <p style="margin-top:16px"><button class="btn magnet" type="submit">Envoyer ma demande</button></p>
+      <div class="ok-msg">Simulation terminée. Aucune demande n'a été transmise à l'entreprise.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><strong>Pro Entretien 4 Saisons inc.</strong></p>
+      <p style="margin-top:6px">Boucherville · Rive-Sud de Montréal</p>
+    </div>
+    <div>
+      <p>7 jours sur 7, 8 h à 21 h — jours fériés 10 h à 15 h</p>
+      <p style="margin-top:6px"><a href="tel:+14388762542">(438) 876-2542</a> · <a href="mailto:infos@proentretien4saisons.ca">infos@proentretien4saisons.ca</a></p>
+    </div>
+    <div>
+      <p>Proposition conceptuelle — démo non officielle.</p>
+      <p style="margin-top:6px">© 2026 Pro Entretien 4 Saisons inc.</p>
+    </div>
+  </div>
+  <div class="geant" aria-hidden="true">Pro Entretien</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+window.__defiWatchdog=setTimeout(function(){
+  if(!window.gsap){
+    document.documentElement.classList.add('no-anim');
+    var l=document.getElementById('loader'); if(l) l.style.display='none';
+  }
+},2600);
+</script>
+<script>
+(function(){
+  if(!window.gsap){ return; }
+  clearTimeout(window.__defiWatchdog);
+  gsap.registerPlugin(ScrollTrigger);
+  document.getElementById('form-defi').addEventListener('submit',function(ev){ ev.preventDefault(); var m=this.querySelector('.ok-msg'); if(m) m.style.display='block'; });
+
+  /* ---------- Défilement fluide (Lenis) ---------- */
+  var lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({ duration:1.25, smoothWheel:true });
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var cible=document.querySelector(a.getAttribute('href'));
+        if(cible){ e.preventDefault(); lenis.scrollTo(cible,{offset:-10}); }
+      });
+    });
+  }
+
+  /* ---------- Titre héros en lettres ---------- */
+  (function(){
+    var h1=document.getElementById('hero-titre');
+    var noeuds=Array.prototype.slice.call(h1.childNodes), html='';
+    noeuds.forEach(function(n){
+      if(n.nodeType===3){ n.textContent.split('').forEach(function(c){ html+='<span class="lt">'+c+'</span>'; }); }
+      else if(n.nodeType===1){ n.textContent.split('').forEach(function(c){ html+='<span class="lt '+n.className+'">'+c+'</span>'; }); }
+    });
+    h1.innerHTML=html;
+    gsap.set('#hero-titre .lt',{yPercent:110});
+  })();
+
+  /* ---------- Préchargeur + intro ---------- */
+  var pct={v:0};
+  gsap.timeline()
+    .to('#loader .mot span',{y:0,duration:.7,stagger:.05,ease:'power4.out'},0)
+    .to(pct,{v:100,duration:1.25,ease:'power2.inOut',onUpdate:function(){
+        document.getElementById('loader-pct').textContent=Math.round(pct.v);
+        document.getElementById('loader-barre').style.width=pct.v+'%';
+      }},0)
+    .to('#loader .mot span',{y:'-110%',duration:.5,stagger:.04,ease:'power3.in'},'+=0.1')
+    .to('#loader',{yPercent:-100,duration:.85,ease:'power4.inOut'},'-=0.25')
+    .set('#loader',{display:'none'})
+    .to('#hero-titre .lt',{yPercent:0,duration:1,stagger:.055,ease:'power4.out'},'-=0.55')
+    .from('.hero-meta .tag',{y:24,opacity:0,duration:.6,stagger:.08,ease:'power3.out'},'-=0.6')
+    .from('.hero-sub > *',{y:30,opacity:0,duration:.7,stagger:.12,ease:'power3.out'},'-=0.45')
+    .from('.badge-rond',{scale:0,opacity:0,duration:.7,ease:'back.out(1.6)'},'-=0.5')
+    .from('.topbar',{y:-30,opacity:0,duration:.6,ease:'power3.out'},'-=0.5');
+
+  /* ---------- Héros : parallaxe + zoom ---------- */
+  gsap.fromTo('.hero .fond',{scale:1.13},{scale:1,yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#hero-titre',{yPercent:-30,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* ---------- Marquise + vélocité ---------- */
+  var piste=document.getElementById('marquee-piste');
+  var defile=gsap.to(piste,{xPercent:-50,ease:'none',duration:18,repeat:-1});
+  ScrollTrigger.create({ onUpdate:function(self){
+    var v=gsap.utils.clamp(-6,6,self.getVelocity()/-250);
+    gsap.to(defile,{timeScale:Math.abs(v)*1.6+1,duration:.3,overwrite:true});
+    gsap.to(piste,{skewX:v*1.4,duration:.3,overwrite:'auto'});
+    gsap.to('.svc-row .titre, .display',{skewX:gsap.utils.clamp(-4,4,v*0.8),duration:.3,overwrite:'auto'});
+  }});
+
+  /* ---------- Manifeste mot à mot ---------- */
+  (function(){
+    var p=document.getElementById('manifeste-texte');
+    var noeuds=Array.prototype.slice.call(p.childNodes), html='';
+    noeuds.forEach(function(n){
+      if(n.nodeType===3){ n.textContent.trim().split(/\s+/).forEach(function(m){ if(m) html+='<span class="mot">'+m+'</span> '; }); }
+      else if(n.nodeType===1){ html+='<span class="mot"><em>'+n.textContent+'</em></span> '; }
+    });
+    p.innerHTML=html;
+    gsap.to('#manifeste-texte .mot',{opacity:1,stagger:.06,ease:'none',
+      scrollTrigger:{trigger:'.manifeste',start:'top 75%',end:'bottom 55%',scrub:true}});
+  })();
+
+  /* ---------- Révélations ---------- */
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+
+  /* ---------- Bande géante contour ---------- */
+  gsap.fromTo('#mot-geant',{xPercent:2},{xPercent:-32,ease:'none',
+    scrollTrigger:{trigger:'.bande',start:'top bottom',end:'bottom top',scrub:true}});
+
+  /* ---------- Faits : la section vire au vert pin ---------- */
+  gsap.timeline({scrollTrigger:{trigger:'#faits',start:'top 65%',end:'bottom 95%',scrub:true}})
+    .to('#faits',{backgroundColor:'#0b2e2a'},0)
+    .add(function(){ document.getElementById('faits').classList.add('vert'); },0)
+    .to('#faits .fait .gros',{color:'#fbfdfc'},0)
+    .to('#faits .fait .lbl',{color:'rgba(251,253,252,0.72)'},0);
+
+  /* ---------- Galerie horizontale (bureau) ---------- */
+  var mm=gsap.matchMedia();
+  mm.add('(min-width: 901px)',function(){
+    var track=document.getElementById('rea-track');
+    function distance(){ return Math.max(0, track.scrollWidth - window.innerWidth + 56); }
+    var horiz=gsap.to(track,{x:function(){ return -distance(); },ease:'none',
+      scrollTrigger:{trigger:'.rea-sec',start:'top top',end:function(){ return '+='+distance(); },
+        pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
+    gsap.utils.toArray('.rea-card img').forEach(function(img){
+      gsap.fromTo(img,{xPercent:-5},{xPercent:5,ease:'none',
+        scrollTrigger:{trigger:img.closest('.rea-card'),containerAnimation:horiz,start:'left right',end:'right left',scrub:true}});
+    });
+  });
+
+  /* ---------- Pied géant ---------- */
+  gsap.fromTo('footer .geant',{yPercent:46},{yPercent:18,ease:'none',
+    scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+  /* ---------- Services : la photo suit le curseur ---------- */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var fl=document.getElementById('svc-float'), fimg=document.getElementById('svc-float-img');
+    gsap.set(fl,{xPercent:-50,yPercent:-58,scale:.85});
+    var fx=gsap.quickTo(fl,'x',{duration:.55,ease:'power3'}), fy=gsap.quickTo(fl,'y',{duration:.55,ease:'power3'});
+    window.addEventListener('mousemove',function(e){ fx(e.clientX); fy(e.clientY); });
+    document.querySelectorAll('.svc-row').forEach(function(row){
+      row.addEventListener('mouseenter',function(){
+        var src=row.getAttribute('data-img');
+        if(src && fimg.getAttribute('src')!==src) fimg.setAttribute('src',src);
+        gsap.to(fl,{autoAlpha:1,scale:1,rotate:gsap.utils.random(-5,4),duration:.45,ease:'power3.out'});
+      });
+    });
+    document.getElementById('services').addEventListener('mouseleave',function(){
+      gsap.to(fl,{autoAlpha:0,scale:.85,duration:.35,ease:'power3.out'});
+    });
+  }
+
+  /* ---------- Curseur personnalisé ---------- */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var dot=document.querySelector('.cursor-dot'), ring=document.querySelector('.cursor-ring'), vue=ring.querySelector('.vue');
+    var dx=gsap.quickTo(dot,'x',{duration:.08,ease:'power2'}), dy=gsap.quickTo(dot,'y',{duration:.08,ease:'power2'});
+    var rx=gsap.quickTo(ring,'x',{duration:.38,ease:'power3'}), ry=gsap.quickTo(ring,'y',{duration:.38,ease:'power3'});
+    window.addEventListener('mousemove',function(e){ dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); });
+    document.querySelectorAll('a, button, [data-curseur]').forEach(function(el){
+      el.addEventListener('mouseenter',function(){ vue.textContent=el.getAttribute('data-curseur')||''; ring.classList.add('gros'); });
+      el.addEventListener('mouseleave',function(){ ring.classList.remove('gros'); });
+    });
+  } else {
+    document.querySelector('.cursor-dot').style.display='none';
+    document.querySelector('.cursor-ring').style.display='none';
+  }
+
+  /* ---------- Boutons magnétiques ---------- */
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.magnet').forEach(function(el){
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect();
+        gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.32,y:(e.clientY-r.top-r.height/2)*.32,duration:.4,ease:'power3.out'});
+      });
+      el.addEventListener('mouseleave',function(){ gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,0.4)'}); });
+    });
+  }
+
+  window.addEventListener('load',function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+
+<script>
+/* ================= HÉROS WebGL — la photo ondule doucement sous la souris ================= */
+(function(){
+  var canvas=document.getElementById('gl');
+  var gl=null;
+  try{ gl=canvas.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'}); }catch(e){}
+  if(!gl){ return; }
+  var vs='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}';
+  var fs=[
+    'precision highp float;',
+    'varying vec2 vUv;',
+    'uniform sampler2D uTex;',
+    'uniform vec2 uRes;uniform vec2 uImg;uniform vec2 uMouse;',
+    'uniform float uTime;uniform float uVel;uniform float uHover;',
+    'vec2 couv(vec2 uv){',
+    ' float rs=uRes.x/uRes.y; float ri=uImg.x/uImg.y; vec2 s;',
+    ' if(rs>ri){ s=vec2(1.0,ri/rs); } else { s=vec2(rs/ri,1.0); }',
+    ' return (uv-0.5)*s+0.5;',
+    '}',
+    'void main(){',
+    ' vec2 uv=couv(vUv);',
+    ' vec2 m=couv(uMouse);',
+    ' vec2 asp=vec2(uRes.x/uRes.y,1.0);',
+    ' float d=distance(uv*asp,m*asp);',
+    ' float onde=sin(d*24.0-uTime*2.4)*0.008*exp(-d*3.0)*uHover;',
+    ' vec2 dir=(uv-m)/(d+0.001);',
+    ' uv+=dir*onde;',
+    ' float ab=uVel*0.012+onde*1.5;',
+    ' vec3 c;',
+    ' c.r=texture2D(uTex,uv+vec2(ab,0.0)).r;',
+    ' c.g=texture2D(uTex,uv).g;',
+    ' c.b=texture2D(uTex,uv-vec2(ab,0.0)).b;',
+    ' float vig=smoothstep(1.35,0.35,distance(vUv,vec2(0.5,0.45)));',
+    ' c*=mix(0.82,1.0,vig);',
+    ' gl_FragColor=vec4(c,1.0);',
+    '}'
+  ].join('\n');
+  function shader(type,src){ var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; }
+  var prog=gl.createProgram();
+  gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));
+  gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){ return; }
+  gl.useProgram(prog);
+  var buf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1, 1,-1, -1,1, 1,1]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(prog,'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var U={};
+  ['uTex','uRes','uImg','uMouse','uTime','uVel','uHover'].forEach(function(n){ U[n]=gl.getUniformLocation(prog,n); });
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  var tex=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([11,46,42,255]));
+  gl.uniform2f(U.uImg,1600,1067);
+  var hero=document.querySelector('.hero');
+  var souris={x:.5,y:.5,tx:.5,ty:.5,survol:0,survolCible:0};
+  var dernierY=window.scrollY, vel=0;
+  function redim(){
+    var dpr=Math.min(window.devicePixelRatio||1,1.5);
+    var w=hero.clientWidth, h=hero.clientHeight;
+    canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.uniform2f(U.uRes,canvas.width,canvas.height);
+  }
+  redim();
+  window.addEventListener('resize',redim);
+  hero.addEventListener('mousemove',function(e){
+    var r=hero.getBoundingClientRect();
+    souris.tx=(e.clientX-r.left)/r.width;
+    souris.ty=1-(e.clientY-r.top)/r.height;
+    souris.survolCible=1;
+  });
+  hero.addEventListener('mouseleave',function(){ souris.survolCible=0; });
+  var img=document.getElementById('hero-img');
+  function chargerTexture(){
+    if(!img.complete || !img.naturalWidth){ return; }
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    gl.uniform2f(U.uImg,img.naturalWidth,img.naturalHeight);
+    canvas.classList.add('pret');
+  }
+  if(img.complete){ chargerTexture(); } else { img.addEventListener('load',chargerTexture); }
+  var debut=performance.now();
+  function boucle(){
+    requestAnimationFrame(boucle);
+    if(window.scrollY>window.innerHeight*1.15){ return; }
+    souris.x+=(souris.tx-souris.x)*0.06;
+    souris.y+=(souris.ty-souris.y)*0.06;
+    souris.survol+=(souris.survolCible-souris.survol)*0.05;
+    var dy=window.scrollY-dernierY; dernierY=window.scrollY;
+    vel+=(Math.max(-1,Math.min(1,dy/60))-vel)*0.08;
+    gl.uniform2f(U.uMouse,souris.x,souris.y);
+    gl.uniform1f(U.uTime,(performance.now()-debut)/1000);
+    gl.uniform1f(U.uVel,Math.abs(vel));
+    gl.uniform1f(U.uHover,0.35+souris.survol*0.85);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  }
+  boucle();
+})();
+</script>
+</body>
+</html>
