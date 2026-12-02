@@ -681,11 +681,13 @@ window.__defiWatchdog=setTimeout(function(){
     ' vec2 asp=vec2(uRes.x/uRes.y,1.0);',
     ' float d=distance(uv*asp,m*asp);',
     ' float infl=exp(-d*3.4)*uHover;',
+    /* chaque assise (rangée de briques) glisse d'un pas propre, comme un mur qui se monte */
     ' float assise=floor(uv.y*16.0);',
     ' float pas=(alea(assise)-0.5)*0.02;',
     ' float onde=sin(assise*2.4+uTime*0.7)*0.004;',
     ' uv.x+=(pas+onde)*infl;',
     ' uv.y+=sin(assise*5.1+uTime*0.5)*0.0016*infl;',
+    /* lueur chaude le long des joints, près de la souris */
     ' float joint=smoothstep(0.06,0.0,abs(fract(uv.y*16.0)-0.5)-0.44);',
     ' float ab=uVel*0.010+infl*0.004;',
     ' vec3 c;',
