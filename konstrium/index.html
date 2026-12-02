@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>KONSTRIUM — Entretien commercial et préparation de propriétés | Beloeil, Vallée-du-Richelieu</title>
+<meta name="description" content="Konstrium, Beloeil : entretien ménager commercial récurrent, nettoyage après travaux, remise en état et préparation de propriétés. Protocole en 4 étapes, preuve photo, retouche 24 h. Assurance responsabilité civile de 2 millions. 514 503-3777.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#f5f1e6; --creme2:#efe9d8; --encre:#101d15; --foret:#173d28; --foret-fonce:#0d2417;
+  --vert:#1e5631; --vert-vif:#57a773; --lime:#cfe8b8; --sauge:#8fbc8f; --gris:#5c6b60; --ligne:rgba(16,29,21,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--creme);color:var(--encre);font-family:"Inter",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--vert-vif);color:#0d2417}
+img{display:block;max-width:100%}
+a{color:inherit}
+.display{font-family:"Anton",sans-serif;text-transform:uppercase;line-height:.95;font-weight:400}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.demo-band{background:#0d2417;color:#cfe8b8;text-align:center;font-size:.78rem;font-weight:600;padding:7px 14px;border-bottom:1px solid rgba(207,232,184,.25);position:relative;z-index:80}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:200;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}10%{transform:translate(-5%,-8%)}30%{transform:translate(3%,-12%)}50%{transform:translate(8%,4%)}70%{transform:translate(-9%,6%)}90%{transform:translate(4%,10%)}}
+#loader{position:fixed;inset:0;z-index:300;background:#0d2417;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#loader .mot{font-family:"Anton",sans-serif;font-size:clamp(2.4rem,9vw,6.4rem);letter-spacing:.05em;overflow:hidden;color:var(--creme)}
+#loader .mot span{display:inline-block;transform:translateY(110%)}
+#loader .mot .o{color:var(--vert-vif)}
+#loader .pct{font-family:"Anton",sans-serif;font-size:1.1rem;color:var(--vert-vif);letter-spacing:.3em}
+#loader .barre{width:min(420px,70vw);height:2px;background:rgba(245,241,230,.15);overflow:hidden}
+#loader .barre i{display:block;height:100%;width:0%;background:var(--vert-vif)}
+#loader .sous{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(245,241,230,.6)}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:250;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor-dot{width:8px;height:8px;background:var(--vert-vif)}
+.cursor-ring{width:38px;height:38px;border:1.5px solid rgba(87,167,115,.85);transition:width .25s,height .25s,background .25s;display:flex;align-items:center;justify-content:center}
+.cursor-ring.gros{width:84px;height:84px;background:rgba(87,167,115,.92)}
+.cursor-ring .vue{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0d2417;opacity:0;transition:opacity .2s}
+.cursor-ring.gros .vue{opacity:1}
+@media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+.topbar{position:fixed;top:28px;left:0;right:0;z-index:60;mix-blend-mode:difference;color:#fff}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1360px;margin:0 auto}
+.topbar .mot{font-family:"Anton",sans-serif;font-size:1.25rem;letter-spacing:.12em;text-transform:uppercase}
+.topbar nav{display:flex;gap:26px}
+.topbar nav a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.topbar .tel{font-weight:700;font-size:.92rem;text-decoration:none}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--foret-fonce);color:var(--creme)}
+.hero .fond{position:absolute;inset:0;will-change:transform}
+.hero .fond img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:saturate(.95)}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
+#gl.pret{opacity:1}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,36,23,.5) 0%,rgba(13,36,23,.08) 32%,rgba(13,36,23,.55) 66%,rgba(13,36,23,.97) 100%);pointer-events:none}
+.hero-side{position:absolute;top:50%;right:22px;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(245,241,230,.75);z-index:3}
+.badge-rond{position:absolute;right:34px;bottom:210px;width:128px;height:128px;z-index:4;animation:tourne 16s linear infinite;pointer-events:none}
+.badge-rond svg{width:100%;height:100%}
+.badge-rond text{font-size:10.5px;font-weight:700;letter-spacing:2.4px;fill:var(--creme);text-transform:uppercase}
+.badge-rond .coche{stroke:var(--vert-vif);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.hero-in{position:relative;z-index:2;padding:0 28px 30px;max-width:1360px;margin:0 auto;width:100%}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hero-meta .tag{font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(245,241,230,.4);border-radius:999px;padding:7px 14px}
+.hero-meta .tag.plein{background:var(--vert-vif);border-color:var(--vert-vif);color:#0d2417}
+.hero h1{font-size:clamp(3.6rem,14.5vw,14.5rem);white-space:nowrap}
+.hero h1 .lt{display:inline-block;will-change:transform}
+.hero h1 .o{color:var(--vert-vif)}
+.hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;margin-top:8px}
+.hero-sub p{max-width:540px;font-size:1.06rem;color:#dfe6da}
+.hero-sub p strong{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--vert-vif);color:#0d2417;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:999px;font-size:.98rem;border:none;cursor:pointer;white-space:nowrap;will-change:transform}
+.btn-ligne{background:transparent;color:var(--creme);border:1.5px solid rgba(245,241,230,.55)}
+.btn-sombre{background:var(--foret);color:var(--creme)}
+.scroll-cue{display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:#9db3a4;margin-top:24px}
+.scroll-cue .trait{width:64px;height:1px;background:var(--vert-vif);position:relative;overflow:hidden}
+.scroll-cue .trait::after{content:"";position:absolute;inset:0;background:var(--creme);transform:translateX(-100%);animation:glisse 2.2s infinite}
+@keyframes glisse{55%{transform:translateX(0)}100%{transform:translateX(100%)}}
+.marquee{background:var(--vert-vif);color:#0d2417;overflow:hidden;padding:13px 0;transform:rotate(-1.1deg) scale(1.03);margin-top:30px;position:relative;z-index:4}
+.marquee .piste{display:flex;width:max-content;will-change:transform}
+.marquee span{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.35rem;letter-spacing:.06em;padding:0 18px;white-space:nowrap}
+.marquee span i{font-style:normal;opacity:.45;padding-left:36px}
+.manifeste{padding:130px 0 100px}
+.manifeste .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--vert);margin-bottom:24px}
+.manifeste p{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.9rem,4.6vw,3.9rem);line-height:1.16;max-width:1180px}
+.manifeste p .mot{opacity:.13}
+.manifeste p .mot.vert{color:var(--vert)}
+.services{padding:20px 0 110px;position:relative}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--ligne);padding-top:22px;margin-bottom:8px}
+.sec-head h2{font-size:clamp(2.6rem,6.5vw,5rem)}
+.sec-head .note{color:var(--gris);font-size:.9rem;max-width:300px;text-align:right}
+.svc-row{position:relative;display:grid;grid-template-columns:90px 1fr;gap:22px;align-items:center;padding:30px 10px;border-bottom:1px solid var(--ligne);text-decoration:none;overflow:hidden;isolation:isolate}
+.svc-row::before{content:"";position:absolute;inset:0;background:#e9e2cd;transform:scaleY(0);transform-origin:bottom;transition:transform .35s ease;z-index:-1}
+.svc-row:hover::before{transform:scaleY(1)}
+.svc-row .num{font-family:"Anton",sans-serif;font-size:1.15rem;color:var(--vert)}
+.svc-row .titre{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.7rem,4.2vw,3.3rem);line-height:1.02;transition:transform .35s ease,color .35s;will-change:transform}
+.svc-row:hover .titre{transform:translateX(14px);color:var(--vert)}
+.svc-row .desc{grid-column:2;max-width:560px;color:var(--gris);font-size:.95rem;margin-top:-8px}
+#svc-float{position:fixed;top:0;left:0;width:300px;height:210px;border-radius:14px;overflow:hidden;pointer-events:none;z-index:90;opacity:0;transform:translate(-50%,-58%) rotate(-3deg);box-shadow:0 30px 60px rgba(13,36,23,.45)}
+#svc-float img{width:100%;height:100%;object-fit:cover}
+.bande{overflow:hidden;padding:26px 0 6px;white-space:nowrap}
+.bande .mot-geant{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(4.5rem,12vw,11rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(16,29,21,.28);display:inline-block;will-change:transform}
+.bande .mot-geant b{font-weight:400;color:var(--vert);-webkit-text-stroke:0}
+/* ---------- Protocole : la checklist qui se coche ---------- */
+.protocole{background:var(--foret-fonce);color:var(--creme);padding:110px 0}
+.protocole .sec-head{border-top-color:rgba(245,241,230,.2)}
+.protocole .sec-head .note{color:#9db3a4}
+.proto-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:40px}
+.proto-liste{display:flex;flex-direction:column}
+.proto-etape{display:flex;gap:20px;align-items:flex-start;padding:26px 12px;border-bottom:1px solid rgba(245,241,230,.16);cursor:pointer;background:transparent;border-left:none;border-right:none;border-top:none;text-align:left;color:var(--creme);font:inherit;width:100%}
+.proto-etape .coche-wrap{flex:none;width:64px;height:64px}
+.proto-etape .coche-wrap svg{width:64px;height:64px}
+.proto-etape .cercle{fill:none;stroke:rgba(245,241,230,.3);stroke-width:2.5}
+.proto-etape .coche{fill:none;stroke:var(--vert-vif);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .7s ease .15s}
+.proto-etape.actif .coche{stroke-dashoffset:0}
+.proto-etape.actif .cercle{stroke:var(--vert-vif)}
+.proto-etape .proto-titre{display:block;font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.05;font-weight:400}
+.proto-etape .proto-desc{display:block;color:#b9c8bc;font-size:.95rem;margin-top:6px;max-width:460px}
+.proto-etape .num{font-family:"Anton",sans-serif;color:var(--vert-vif);font-size:.95rem;letter-spacing:.1em}
+.proto-detail{position:sticky;top:120px;background:var(--foret);border:1px solid rgba(245,241,230,.16);border-radius:18px;padding:34px;min-height:340px}
+.proto-detail .kicker{font-size:.75rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--vert-vif)}
+.proto-detail h3{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.05;margin:14px 0 12px;font-weight:400}
+.proto-detail p{color:#dfe6da;font-size:1rem;max-width:480px}
+.proto-detail .barre-prog{height:4px;background:rgba(245,241,230,.15);border-radius:99px;margin-top:28px;overflow:hidden}
+.proto-detail .barre-prog i{display:block;height:100%;width:25%;background:var(--vert-vif);border-radius:99px;transition:width .6s ease}
+.proto-detail .compteur-etapes{font-family:"Anton",sans-serif;font-size:1rem;color:var(--lime);letter-spacing:.08em;margin-top:12px}
+/* ---------- Avant / après ---------- */
+.avant-apres{padding:120px 0}
+.ba-wrap{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;max-width:1080px;margin:44px auto 0;box-shadow:0 30px 70px rgba(13,36,23,.3);touch-action:none;user-select:none}
+.ba-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-apres{clip-path:inset(0 0 0 55%)}
+.ba-avant{filter:grayscale(.85) brightness(.72) sepia(.25)}
+.ba-poignee{position:absolute;top:0;bottom:0;left:55%;width:3px;background:var(--creme);transform:translateX(-50%);z-index:3;pointer-events:none}
+.ba-poignee::after{content:"Glisser";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--vert-vif);color:#0d2417;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border-radius:999px;white-space:nowrap}
+.ba-etiquette{position:absolute;top:18px;z-index:2;font-size:.75rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.ba-etiquette.av{left:18px;background:rgba(13,36,23,.75);color:var(--creme)}
+.ba-etiquette.ap{right:18px;background:var(--vert-vif);color:#0d2417}
+.ba-note{text-align:center;color:var(--gris);font-size:.9rem;margin-top:18px;max-width:680px;margin-left:auto;margin-right:auto}
+.chiffres{background:var(--creme2);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:88px 0}
+.chiffres-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.chiffre .gros{font-family:"Anton",sans-serif;font-size:clamp(3.4rem,7.5vw,6.4rem);line-height:1}
+.chiffre .gros em{font-style:normal;color:var(--vert)}
+.chiffre .lbl{color:var(--gris);font-size:.92rem;margin-top:8px;max-width:230px}
+.zones{padding:120px 0}
+.zones .puces{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.zones .puce{font-size:.95rem;font-weight:700;border:1.5px solid var(--ligne);border-radius:999px;padding:10px 20px;background:#fffdf6}
+.zones .puce.chef{background:var(--foret);color:var(--creme);border-color:var(--foret)}
+.zones p.intro{color:var(--gris);max-width:640px;font-size:1.02rem;margin-top:16px}
+.cta{padding:30px 0 110px}
+.cta .sur{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--vert);margin-bottom:16px}
+.cta h2{font-size:clamp(3.2rem,10vw,9rem)}
+.cta h2 .o{color:var(--vert)}
+.cta .tel-gros{font-family:"Anton",sans-serif;font-size:clamp(2.1rem,6.8vw,5.4rem);color:var(--encre);text-decoration:none;display:inline-block;margin:16px 0 8px;border-bottom:4px solid var(--vert-vif);line-height:1.1;transition:color .2s}
+.cta .tel-gros:hover{color:var(--vert)}
+.cta .courriel-gros{font-size:1.25rem;font-weight:700;color:var(--vert);text-decoration:none;display:inline-block;margin-bottom:30px}
+.form-carte{background:#fffdf6;border:1px solid var(--ligne);border-radius:16px;padding:30px;max-width:760px}
+.form-carte h3{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.4rem;margin-bottom:6px}
+.form-carte p{color:var(--gris);font-size:.93rem;margin-bottom:18px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.champs .plein{grid-column:1/-1}
+label{font-size:.82rem;font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #cfc8b2;border-radius:9px;font:inherit;font-size:.95rem;background:#fff;color:var(--encre)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--vert-vif);border-color:var(--vert-vif)}
+.ok-msg{display:none;background:#e4f2df;border:1.5px solid #57a773;color:#173d28;border-radius:9px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:.93rem}
+.demo-note{border:1.5px dashed #7a9a7a;color:#3d6b48;border-radius:9px;padding:10px 14px;margin-top:16px;font-size:.87rem;font-weight:600}
+footer{background:var(--foret-fonce);color:#9db3a4;padding:44px 0 0;font-size:.9rem;overflow:hidden}
+footer .cols{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;padding-bottom:34px}
+footer a{color:#cfe8b8;text-decoration:none}
+footer a:hover{color:var(--vert-vif)}
+footer .geant{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(3.4rem,13.5vw,13.5rem);line-height:.82;text-align:center;color:rgba(245,241,230,.12);white-space:nowrap;transform:translateY(18%);user-select:none}
+.reveal{opacity:0;transform:translateY(38px)}
+.no-anim .reveal{opacity:1;transform:none}
+.no-anim .manifeste p .mot{opacity:1}
+.no-anim #svc-float{display:none}
+.no-anim .proto-etape .coche{stroke-dashoffset:0}
+@media (max-width:900px){
+  .topbar{top:24px}.topbar nav{display:none}
+  .hero-side,.badge-rond{display:none}
+  .svc-row{grid-template-columns:52px 1fr}
+  #svc-float{display:none}
+  .chiffres-grid{grid-template-columns:1fr 1fr}
+  .proto-grid{grid-template-columns:1fr;gap:30px}
+  .proto-detail{position:static;min-height:0}
+  .sec-head .note{display:none}
+  .champs{grid-template-columns:1fr}
+  .manifeste{padding:84px 0 64px}
+  .ba-wrap{aspect-ratio:4/3}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-band">Proposition conceptuelle — démo non officielle réalisée à titre de proposition. Ce site n'est pas le site officiel de l'entreprise.</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span class="vue">Voir</span></div>
+<div id="svc-float" aria-hidden="true"><img id="svc-float-img" src="" alt=""></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="mot"><span>K</span><span>O</span><span>N</span><span>S</span><span>T</span><span>R</span><span>I</span><span>U</span><span class="o">M</span></div>
+  <div class="barre"><i id="loader-barre"></i></div>
+  <div class="pct"><span id="loader-pct">0</span> %</div>
+  <div class="sous">Beloeil · Vallée-du-Richelieu</div>
+</div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="mot">KONSTRIUM</div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#protocole">Protocole</a>
+      <a href="#preuve">Preuve photo</a>
+      <a href="#zones">Zones</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="tel" href="tel:+15145033777">514 503-3777</a>
+  </div>
+</div>
+
+<!-- HÉROS -->
+<header class="hero" id="accueil">
+  <div class="fond">
+    <img id="hero-img" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Professionnel de l'entretien commercial en train de nettoyer une surface vitrée">
+    <canvas id="gl" aria-hidden="true"></canvas>
+  </div>
+  <div class="voile"></div>
+  <div class="hero-side">Entretien commercial — Beloeil — Rive-Sud</div>
+  <div class="badge-rond" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <defs><path id="cercle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+      <text><textPath href="#cercle">Inspection · Validation · Preuve photo · Retouche 24 h ·</textPath></text>
+      <path class="coche" d="M48 61l8 8 16-18"/>
+    </svg>
+  </div>
+  <div class="hero-in">
+    <div class="hero-meta">
+      <span class="tag plein">Beloeil</span>
+      <span class="tag">Vallée-du-Richelieu · Rive-Sud</span>
+      <span class="tag">Assurance responsabilité civile de 2 millions</span>
+    </div>
+    <h1 class="display" id="hero-titre" aria-label="Konstrium">K<span class="o">O</span>NSTRIUM</h1>
+    <div class="hero-sub">
+      <p><strong>L'entretien commercial qui se prouve.</strong> Entretien récurrent, nettoyage après travaux et préparation de propriétés — avec inspection, validation et preuve photo à chaque passage. <em style="color:var(--vert-vif);font-style:normal">Bouge ta souris sur la photo.</em></p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn magnet" href="#contact">Demander une visite</a>
+        <a class="btn btn-ligne magnet" href="#protocole">Voir le protocole</a>
+      </div>
+    </div>
+    <div class="scroll-cue"><span class="trait"></span> Défiler</div>
+  </div>
+</header>
+
+<!-- MARQUISE -->
+<div class="marquee" aria-hidden="true">
+  <div class="piste" id="marquee-piste">
+    <span>Entretien commercial <i>///</i></span><span>Après travaux <i>///</i></span><span>Remise en état <i>///</i></span><span>Preuve photo <i>///</i></span><span>Retouche 24 h <i>///</i></span>
+    <span>Entretien commercial <i>///</i></span><span>Après travaux <i>///</i></span><span>Remise en état <i>///</i></span><span>Preuve photo <i>///</i></span><span>Retouche 24 h <i>///</i></span>
+  </div>
+</div>
+
+<!-- MANIFESTE -->
+<section class="manifeste">
+  <div class="wrap">
+    <p class="sur reveal">Le manifeste</p>
+    <p id="manifeste-texte">Propre ne se dit pas. Propre se montre. Une checklist terrain, une validation, une photo — et une retouche en 24 heures si quelque chose cloche.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Services</h2>
+      <p class="note">Cinq mandats, un seul standard : le protocole en 4 étapes. Survolez la liste — la photo suit votre curseur.</p>
+    </div>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&amp;q=80&amp;auto=format&amp;fit=crop">
+      <span class="num">/ 01</span>
+      <span class="titre">Entretien commercial récurrent</span>
+      <span class="desc">Bureaux, cabinets professionnels, cliniques, commerces, espaces communs et entrepôts — un passage régulier, toujours avec la même checklist.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=900&amp;q=80&amp;auto=format&amp;fit=crop">
+      <span class="num">/ 02</span>
+      <span class="titre">Nettoyage après travaux</span>
+      <span class="desc">Nettoyage de livraison après travaux ou rénovations : poussière de chantier, résidus, vitres et surfaces remises en état avant la remise des clés.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1563453392212-326f5e854473?w=900&amp;q=80&amp;auto=format&amp;fit=crop">
+      <span class="num">/ 03</span>
+      <span class="titre">Remise en état</span>
+      <span class="desc">Un local qui a besoin d'un vrai coup de propre, pas d'un passage rapide : remise en état complète, pièce par pièce, avec validation à la fin.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=900&amp;q=80&amp;auto=format&amp;fit=crop">
+      <span class="num">/ 04</span>
+      <span class="titre">Préparation résidentielle</span>
+      <span class="desc">Préparation avant ou après occupation : après le départ des occupants et avant l'arrivée des nouveaux propriétaires, pour une remise en état sans surprise.</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Go" data-img="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&amp;q=80&amp;auto=format&amp;fit=crop">
+      <span class="num">/ 05</span>
+      <span class="titre">Espaces communs &amp; entrepôts</span>
+      <span class="desc">Halls, corridors, salles communes et entrepôts : des lieux de passage qui se salissent vite et qui méritent le même standard que les bureaux.</span>
+    </a>
+  </div>
+</section>
+
+<!-- BANDE GÉANTE -->
+<div class="bande" aria-hidden="true"><span class="mot-geant" id="mot-geant">Propre <b>·</b> Prouvé <b>·</b> Propre <b>·</b> Prouvé <b>·</b>&nbsp;</span></div>
+<!-- PROTOCOLE — LA CHECKLIST QUI SE COCHE -->
+<section class="protocole" id="protocole">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Le protocole</h2>
+      <p class="note">Quatre étapes, à chaque mandat. Cliquez sur une étape — ou laissez-la défiler toute seule.</p>
+    </div>
+    <div class="proto-grid">
+      <div class="proto-liste" id="proto-liste">
+        <button class="proto-etape reveal" type="button" data-etape="0">
+          <span class="coche-wrap"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="cercle" cx="32" cy="32" r="28"/><path class="coche" d="M20 33l8 8 16-18"/></svg></span>
+          <span><span class="num">ÉTAPE 01</span><span class="proto-titre">Inspection</span><span class="proto-desc">Une checklist terrain avant de commencer : chaque zone est notée, rien n'est laissé au hasard.</span></span>
+        </button>
+        <button class="proto-etape reveal" type="button" data-etape="1">
+          <span class="coche-wrap"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="cercle" cx="32" cy="32" r="28"/><path class="coche" d="M20 33l8 8 16-18"/></svg></span>
+          <span><span class="num">ÉTAPE 02</span><span class="proto-titre">Validation</span><span class="proto-desc">Le travail est vérifié point par point avant de quitter les lieux — pas de « on repassera ».</span></span>
+        </button>
+        <button class="proto-etape reveal" type="button" data-etape="2">
+          <span class="coche-wrap"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="cercle" cx="32" cy="32" r="28"/><path class="coche" d="M20 33l8 8 16-18"/></svg></span>
+          <span><span class="num">ÉTAPE 03</span><span class="proto-titre">Preuve photo</span><span class="proto-desc">Des photos du résultat, envoyées après chaque passage : le gestionnaire voit le travail sans se déplacer.</span></span>
+        </button>
+        <button class="proto-etape reveal" type="button" data-etape="3">
+          <span class="coche-wrap"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="cercle" cx="32" cy="32" r="28"/><path class="coche" d="M20 33l8 8 16-18"/></svg></span>
+          <span><span class="num">ÉTAPE 04</span><span class="proto-titre">Retouche 24 h</span><span class="proto-desc">Quelque chose cloche ? La retouche est faite en 24 heures, sans frais. C'est écrit, c'est appliqué.</span></span>
+        </button>
+      </div>
+      <div class="proto-detail reveal" id="proto-detail">
+        <p class="kicker">Protocole Konstrium — <span id="proto-kicker-num">Étape 01 / 04</span></p>
+        <h3 id="proto-titre">Inspection</h3>
+        <p id="proto-texte">Tout commence par une inspection avec checklist terrain : chaque zone du mandat est passée en revue avant le premier coup de chiffon. Le gestionnaire sait exactement ce qui sera fait — et peut vérifier que ça l'a été.</p>
+        <div class="barre-prog"><i id="proto-barre"></i></div>
+        <div class="compteur-etapes" id="proto-compteur">01 — 04</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVANT / APRÈS -->
+<section class="avant-apres" id="preuve">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">La preuve photo</h2>
+      <p class="note">Glissez la poignée : c'est exactement ce que reçoit le client après chaque passage.</p>
+    </div>
+    <div class="ba-wrap reveal" id="ba-wrap">
+      <img class="ba-avant" src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Matériel de nettoyage avant le passage — illustration">
+      <img class="ba-apres" id="ba-apres" src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Matériel de nettoyage après le passage — illustration">
+      <span class="ba-etiquette av">Avant</span>
+      <span class="ba-etiquette ap">Après</span>
+      <div class="ba-poignee" id="ba-poignee"></div>
+    </div>
+    <p class="ba-note reveal">Illustration du principe de la preuve photo : la même image, avant et après le passage. Sur le vrai site, ces images seraient les photos réelles des mandats de Konstrium.</p>
+  </div>
+</section>
+
+<!-- CHIFFRES -->
+<section class="chiffres" id="chiffres">
+  <div class="wrap chiffres-grid">
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="4">0</span></div><div class="lbl">étapes dans le protocole, appliquées à chaque mandat</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="24">0</span><em> h</em></div><div class="lbl">pour une retouche, sans frais, si quelque chose cloche</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="2">0</span><em> M</em></div><div class="lbl">d'assurance responsabilité civile — en millions</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="10">0</span></div><div class="lbl">municipalités desservies, de Beloeil à Brossard</div></div>
+  </div>
+</section>
+
+<!-- ZONES -->
+<section class="zones" id="zones">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Zones desservies</h2>
+      <p class="note">Vallée-du-Richelieu et Rive-Sud de Montréal.</p>
+    </div>
+    <p class="intro reveal">Konstrium est basée à Beloeil et dessert la Vallée-du-Richelieu et la Rive-Sud : entreprises, gestionnaires et professionnels de l'immobilier, partout dans ces municipalités.</p>
+    <div class="puces reveal">
+      <span class="puce chef">Beloeil</span>
+      <span class="puce">Mont-Saint-Hilaire</span>
+      <span class="puce">McMasterville</span>
+      <span class="puce">Saint-Basile-le-Grand</span>
+      <span class="puce">Sainte-Julie</span>
+      <span class="puce">Saint-Bruno</span>
+      <span class="puce">Chambly</span>
+      <span class="puce">Boucherville</span>
+      <span class="puce">Longueuil</span>
+      <span class="puce">Brossard</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <p class="sur reveal">Un local à entretenir ? Un chantier à livrer propre ?</p>
+    <h2 class="display reveal">Parlez à <span class="o">Patrick</span></h2>
+    <a class="tel-gros reveal" href="tel:+15145033777">514 503-3777</a><br>
+    <a class="courriel-gros reveal" href="mailto:info@konstrium.com">info@konstrium.com</a>
+    <form class="form-carte reveal" id="form-defi">
+      <h3>Demande express</h3>
+      <p>Trois champs, une minute : Patrick Dumont vous rappelle pour planifier une visite et une inspection de vos lieux. Beloeil, Québec, Canada.</p>
+      <div class="champs">
+        <div><label for="d-nom">Nom *</label><input id="d-nom" required autocomplete="name"></div>
+        <div><label for="d-tel">Téléphone *</label><input id="d-tel" required type="tel" autocomplete="tel"></div>
+        <div class="plein"><label for="d-service">Votre besoin *</label>
+          <select id="d-service" required>
+            <option value="">Choisir…</option>
+            <option>Entretien commercial récurrent</option>
+            <option>Nettoyage après travaux ou rénovations</option>
+            <option>Remise en état</option>
+            <option>Préparation résidentielle avant ou après occupation</option>
+            <option>Espaces communs ou entrepôt</option>
+            <option>Autre mandat</option>
+          </select></div>
+        <div class="plein"><label for="d-msg">Vos lieux (ville, type de local, fréquence souhaitée)</label><textarea id="d-msg" rows="3"></textarea></div>
+      </div>
+      <p class="demo-note">Démonstration — ce formulaire est une maquette : aucune demande réelle n'est transmise à l'entreprise.</p>
+      <p style="margin-top:16px"><button class="btn magnet" type="submit">Être rappelé</button></p>
+      <div class="ok-msg">Simulation terminée. Aucune demande n'a été transmise à l'entreprise.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><strong style="color:var(--creme)">Konstrium</strong></p>
+      <p style="margin-top:6px">Beloeil, Québec, Canada · Vallée-du-Richelieu et Rive-Sud</p>
+    </div>
+    <div>
+      <p>Patrick Dumont</p>
+      <p style="margin-top:6px"><a href="tel:+15145033777">514 503-3777</a> · <a href="mailto:info@konstrium.com">info@konstrium.com</a></p>
+    </div>
+    <div>
+      <p>Proposition conceptuelle — démo non officielle.</p>
+      <p style="margin-top:6px">Photos d'illustration (Unsplash) — à remplacer par les photos réelles des mandats.</p>
+      <p style="margin-top:6px">© 2026 Konstrium</p>
+    </div>
+  </div>
+  <div class="geant" aria-hidden="true">KONSTRIUM</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+window.__defiWatchdog=setTimeout(function(){
+  if(!window.gsap){
+    document.documentElement.classList.add('no-anim');
+    var l=document.getElementById('loader'); if(l) l.style.display='none';
+    document.querySelectorAll('.compteur').forEach(function(el){ el.textContent=el.dataset.cible; });
+  }
+},2600);
+</script>
+<script>
+(function(){
+  if(!window.gsap){ return; }
+  clearTimeout(window.__defiWatchdog);
+  gsap.registerPlugin(ScrollTrigger);
+  document.getElementById('form-defi').addEventListener('submit',function(ev){ ev.preventDefault(); var m=this.querySelector('.ok-msg'); if(m) m.style.display='block'; });
+
+  /* ---------- Défilement fluide (Lenis) ---------- */
+  var lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({ duration:1.25, smoothWheel:true });
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var cible=document.querySelector(a.getAttribute('href'));
+        if(cible){ e.preventDefault(); lenis.scrollTo(cible,{offset:-10}); }
+      });
+    });
+  }
+
+  /* ---------- Titre héros en lettres ---------- */
+  (function(){
+    var h1=document.getElementById('hero-titre');
+    var noeuds=Array.prototype.slice.call(h1.childNodes), html='';
+    noeuds.forEach(function(n){
+      if(n.nodeType===3){ n.textContent.split('').forEach(function(c){ html+='<span class="lt">'+c+'</span>'; }); }
+      else if(n.nodeType===1){ n.textContent.split('').forEach(function(c){ html+='<span class="lt '+n.className+'">'+c+'</span>'; }); }
+    });
+    h1.innerHTML=html;
+    gsap.set('#hero-titre .lt',{yPercent:110});
+  })();
+
+  /* ---------- Préchargeur + intro ---------- */
+  var pct={v:0};
+  gsap.timeline()
+    .to('#loader .mot span',{y:0,duration:.7,stagger:.05,ease:'power4.out'},0)
+    .to(pct,{v:100,duration:1.25,ease:'power2.inOut',onUpdate:function(){
+        document.getElementById('loader-pct').textContent=Math.round(pct.v);
+        document.getElementById('loader-barre').style.width=pct.v+'%';
+      }},0)
+    .to('#loader .mot span',{y:'-110%',duration:.5,stagger:.04,ease:'power3.in'},'+=0.1')
+    .to('#loader',{yPercent:-100,duration:.85,ease:'power4.inOut'},'-=0.25')
+    .set('#loader',{display:'none'})
+    .to('#hero-titre .lt',{yPercent:0,duration:1,stagger:.055,ease:'power4.out'},'-=0.55')
+    .from('.hero-meta .tag',{y:24,opacity:0,duration:.6,stagger:.08,ease:'power3.out'},'-=0.6')
+    .from('.hero-sub > *',{y:30,opacity:0,duration:.7,stagger:.12,ease:'power3.out'},'-=0.45')
+    .from('.badge-rond',{scale:0,opacity:0,duration:.7,ease:'back.out(1.6)'},'-=0.5')
+    .from('.topbar',{y:-30,opacity:0,duration:.6,ease:'power3.out'},'-=0.5');
+
+  /* ---------- Héros : parallaxe + zoom ---------- */
+  gsap.fromTo('.hero .fond',{scale:1.13},{scale:1,yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#hero-titre',{yPercent:-30,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* ---------- Marquise + vélocité ---------- */
+  var piste=document.getElementById('marquee-piste');
+  var defile=gsap.to(piste,{xPercent:-50,ease:'none',duration:18,repeat:-1});
+  ScrollTrigger.create({ onUpdate:function(self){
+    var v=gsap.utils.clamp(-6,6,self.getVelocity()/-250);
+    gsap.to(defile,{timeScale:Math.abs(v)*1.6+1,duration:.3,overwrite:true});
+    gsap.to(piste,{skewX:v*1.4,duration:.3,overwrite:'auto'});
+    gsap.to('.svc-row .titre, .display',{skewX:gsap.utils.clamp(-4,4,v*0.8),duration:.3,overwrite:'auto'});
+  }});
+
+  /* ---------- Manifeste mot à mot ---------- */
+  (function(){
+    var p=document.getElementById('manifeste-texte');
+    p.innerHTML=p.textContent.trim().split(/\s+/).map(function(m){ return '<span class="mot">'+m+'</span>'; }).join(' ');
+    gsap.to('#manifeste-texte .mot',{opacity:1,stagger:.06,ease:'none',
+      scrollTrigger:{trigger:'.manifeste',start:'top 75%',end:'bottom 55%',scrub:true}});
+  })();
+
+  /* ---------- Révélations ---------- */
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+
+  /* ---------- Compteurs ---------- */
+  document.querySelectorAll('.compteur').forEach(function(el){
+    var cible=parseInt(el.dataset.cible,10), obj={v:0};
+    ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){
+      gsap.to(obj,{v:cible,duration:1.6,ease:'power2.out',onUpdate:function(){ el.textContent=Math.round(obj.v); }});
+    }});
+  });
+
+  /* ---------- Bande géante contour ---------- */
+  gsap.fromTo('#mot-geant',{xPercent:2},{xPercent:-32,ease:'none',
+    scrollTrigger:{trigger:'.bande',start:'top bottom',end:'bottom top',scrub:true}});
+
+  /* ---------- Pied géant ---------- */
+  gsap.fromTo('footer .geant',{yPercent:46},{yPercent:18,ease:'none',
+    scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+  /* ---------- Protocole : la checklist qui se coche ---------- */
+  var etapes=[
+    {titre:'Inspection', texte:'Tout commence par une inspection avec checklist terrain : chaque zone du mandat est passée en revue avant le premier coup de chiffon. Le gestionnaire sait exactement ce qui sera fait — et peut vérifier que ça l\u2019a été.'},
+    {titre:'Validation', texte:'Une fois le travail fait, chaque point de la checklist est validé avant de quitter les lieux. Pas de passage expédié, pas de zone oubliée : la validation fait partie du mandat, pas une option.'},
+    {titre:'Preuve photo', texte:'Des photos du résultat sont envoyées après chaque passage. Le gestionnaire ou le propriétaire voit le travail sans se déplacer — la preuve arrive avec le passage, pas sur demande.'},
+    {titre:'Retouche 24 h', texte:'Quelque chose cloche malgré la validation ? La retouche est faite en 24 heures, sans frais. C\u2019est écrit dans le protocole, et c\u2019est appliqué à chaque mandat.'}
+  ];
+  var boutons=Array.prototype.slice.call(document.querySelectorAll('.proto-etape'));
+  var etapeCourante=-1, minuteurProto=null, protoDemarre=false;
+  function afficherEtape(i){
+    if(i===etapeCourante){ return; }
+    etapeCourante=i;
+    boutons.forEach(function(b,idx){ b.classList.toggle('actif', idx<=i); });
+    var e=etapes[i];
+    document.getElementById('proto-titre').textContent=e.titre;
+    document.getElementById('proto-texte').textContent=e.texte;
+    document.getElementById('proto-kicker-num').textContent='Étape 0'+(i+1)+' / 04';
+    document.getElementById('proto-compteur').textContent='0'+(i+1)+' — 04';
+    document.getElementById('proto-barre').style.width=((i+1)*25)+'%';
+    gsap.fromTo('#proto-detail h3, #proto-detail p',{y:14,opacity:0},{y:0,opacity:1,duration:.5,ease:'power3.out',stagger:.06,overwrite:true});
+  }
+  function avancerProto(){
+    var suivant=(etapeCourante+1)%etapes.length;
+    afficherEtape(suivant);
+    minuteurProto=setTimeout(avancerProto,2600);
+  }
+  boutons.forEach(function(b){
+    b.addEventListener('click',function(){
+      if(minuteurProto){ clearTimeout(minuteurProto); }
+      afficherEtape(parseInt(b.getAttribute('data-etape'),10));
+      minuteurProto=setTimeout(avancerProto,6000);
+    });
+  });
+  ScrollTrigger.create({trigger:'#proto-liste',start:'top 70%',once:true,onEnter:function(){
+    if(!protoDemarre){ protoDemarre=true; afficherEtape(0); minuteurProto=setTimeout(avancerProto,2600); }
+  }});
+
+  /* ---------- Avant / après : la poignée glissante ---------- */
+  (function(){
+    var wrap=document.getElementById('ba-wrap');
+    var apres=document.getElementById('ba-apres');
+    var poignee=document.getElementById('ba-poignee');
+    var enCours=false;
+    function placer(clientX){
+      var r=wrap.getBoundingClientRect();
+      var pos=Math.max(4,Math.min(96,((clientX-r.left)/r.width)*100));
+      apres.style.clipPath='inset(0 0 0 '+pos+'%)';
+      poignee.style.left=pos+'%';
+    }
+    wrap.addEventListener('pointerdown',function(e){ enCours=true; placer(e.clientX); wrap.setPointerCapture(e.pointerId); });
+    wrap.addEventListener('pointermove',function(e){ if(enCours){ placer(e.clientX); } });
+    wrap.addEventListener('pointerup',function(){ enCours=false; });
+    wrap.addEventListener('pointercancel',function(){ enCours=false; });
+    gsap.fromTo('#ba-poignee',{left:'18%'},{left:'55%',duration:1.6,ease:'power2.inOut',
+      scrollTrigger:{trigger:'#ba-wrap',start:'top 80%',once:true},
+      onUpdate:function(){ var v=gsap.getProperty('#ba-poignee','left'); apres.style.clipPath='inset(0 0 0 '+v+')'; }});
+  })();
+
+  /* ---------- Services : la photo suit le curseur ---------- */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var fl=document.getElementById('svc-float'), fimg=document.getElementById('svc-float-img');
+    gsap.set(fl,{xPercent:-50,yPercent:-58,scale:.85});
+    var fx=gsap.quickTo(fl,'x',{duration:.55,ease:'power3'}), fy=gsap.quickTo(fl,'y',{duration:.55,ease:'power3'});
+    window.addEventListener('mousemove',function(e){ fx(e.clientX); fy(e.clientY); });
+    document.querySelectorAll('.svc-row').forEach(function(row){
+      row.addEventListener('mouseenter',function(){
+        var src=row.getAttribute('data-img');
+        if(src && fimg.getAttribute('src')!==src) fimg.setAttribute('src',src);
+        gsap.to(fl,{autoAlpha:1,scale:1,rotate:gsap.utils.random(-5,4),duration:.45,ease:'power3.out'});
+      });
+    });
+    document.getElementById('services').addEventListener('mouseleave',function(){
+      gsap.to(fl,{autoAlpha:0,scale:.85,duration:.35,ease:'power3.out'});
+    });
+  }
+
+  /* ---------- Curseur personnalisé ---------- */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var dot=document.querySelector('.cursor-dot'), ring=document.querySelector('.cursor-ring'), vue=ring.querySelector('.vue');
+    var dx=gsap.quickTo(dot,'x',{duration:.08,ease:'power2'}), dy=gsap.quickTo(dot,'y',{duration:.08,ease:'power2'});
+    var rx=gsap.quickTo(ring,'x',{duration:.38,ease:'power3'}), ry=gsap.quickTo(ring,'y',{duration:.38,ease:'power3'});
+    window.addEventListener('mousemove',function(e){ dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); });
+    document.querySelectorAll('a, button, [data-curseur]').forEach(function(el){
+      el.addEventListener('mouseenter',function(){ vue.textContent=el.getAttribute('data-curseur')||''; ring.classList.add('gros'); });
+      el.addEventListener('mouseleave',function(){ ring.classList.remove('gros'); });
+    });
+  } else {
+    document.querySelector('.cursor-dot').style.display='none';
+    document.querySelector('.cursor-ring').style.display='none';
+  }
+
+  /* ---------- Boutons magnétiques ---------- */
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.magnet').forEach(function(el){
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect();
+        gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.32,y:(e.clientY-r.top-r.height/2)*.32,duration:.4,ease:'power3.out'});
+      });
+      el.addEventListener('mouseleave',function(){ gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,0.4)'}); });
+    });
+  }
+
+  window.addEventListener('load',function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+<script>
+/* ================= HÉROS WebGL — la photo vit sous la souris ================= */
+(function(){
+  var canvas=document.getElementById('gl');
+  var gl=null;
+  try{ gl=canvas.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'}); }catch(e){}
+  if(!gl){ return; }
+  var vs='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}';
+  var fs=[
+    'precision highp float;',
+    'varying vec2 vUv;',
+    'uniform sampler2D uTex;',
+    'uniform vec2 uRes;uniform vec2 uImg;uniform vec2 uMouse;',
+    'uniform float uTime;uniform float uVel;uniform float uHover;',
+    'vec2 couv(vec2 uv){',
+    ' float rs=uRes.x/uRes.y; float ri=uImg.x/uImg.y; vec2 s;',
+    ' if(rs>ri){ s=vec2(1.0,ri/rs); } else { s=vec2(rs/ri,1.0); }',
+    ' return (uv-0.5)*s+0.5;',
+    '}',
+    'void main(){',
+    ' vec2 uv=couv(vUv);',
+    ' vec2 m=couv(uMouse);',
+    ' vec2 asp=vec2(uRes.x/uRes.y,1.0);',
+    ' float d=distance(uv*asp,m*asp);',
+    ' float onde=sin(d*20.0-uTime*2.2)*0.009*exp(-d*2.6)*uHover;',
+    ' vec2 dir=(uv-m)/(d+0.001);',
+    ' uv+=dir*onde;',
+    ' float ab=uVel*0.012+onde*1.4;',
+    ' vec3 c;',
+    ' c.r=texture2D(uTex,uv+vec2(ab,0.0)).r;',
+    ' c.g=texture2D(uTex,uv).g;',
+    ' c.b=texture2D(uTex,uv-vec2(ab,0.0)).b;',
+    ' float vig=smoothstep(1.35,0.35,distance(vUv,vec2(0.5,0.45)));',
+    ' c*=mix(0.82,1.0,vig);',
+    ' c=mix(c,c*vec3(0.92,1.04,0.94),0.35);',
+    ' gl_FragColor=vec4(c,1.0);',
+    '}'
+  ].join('\n');
+  function shader(type,src){ var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; }
+  var prog=gl.createProgram();
+  gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));
+  gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){ return; }
+  gl.useProgram(prog);
+  var buf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1, 1,-1, -1,1, 1,1]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(prog,'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var U={};
+  ['uTex','uRes','uImg','uMouse','uTime','uVel','uHover'].forEach(function(n){ U[n]=gl.getUniformLocation(prog,n); });
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  var tex=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([13,36,23,255]));
+  gl.uniform2f(U.uImg,1200,800);
+  var pret=false;
+  var img=new Image();
+  img.crossOrigin='anonymous';
+  img.onload=function(){
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    gl.uniform2f(U.uImg,img.width,img.height);
+    pret=true;
+    canvas.classList.add('pret');
+  };
+  img.src=document.getElementById('hero-img').getAttribute('src');
+  var mouse={x:0.5,y:0.5,tx:0.5,ty:0.5,vel:0,hover:0};
+  var hero=document.querySelector('.hero');
+  hero.addEventListener('mousemove',function(e){
+    var r=hero.getBoundingClientRect();
+    mouse.tx=(e.clientX-r.left)/r.width;
+    mouse.ty=1-((e.clientY-r.top)/r.height);
+  });
+  hero.addEventListener('mouseenter',function(){ mouse.hover=1; });
+  hero.addEventListener('mouseleave',function(){ mouse.hover=0; });
+  function taille(){
+    var r=hero.getBoundingClientRect();
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.max(1,Math.floor(r.width*dpr));
+    canvas.height=Math.max(1,Math.floor(r.height*dpr));
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.uniform2f(U.uRes,canvas.width,canvas.height);
+  }
+  taille();
+  window.addEventListener('resize',taille);
+  var dernier=performance.now(), dernierX=0.5;
+  function boucle(now){
+    var dt=Math.min(0.05,(now-dernier)/1000); dernier=now;
+    mouse.x+=(mouse.tx-mouse.x)*Math.min(1,dt*6);
+    mouse.y+=(mouse.ty-mouse.y)*Math.min(1,dt*6);
+    var cibleVel=Math.abs(mouse.x-dernierX)/Math.max(dt,0.001);
+    dernierX=mouse.x;
+    mouse.vel+=(Math.min(cibleVel,2)-mouse.vel)*Math.min(1,dt*4);
+    if(pret){
+      gl.uniform2f(U.uMouse,mouse.x,mouse.y);
+      gl.uniform1f(U.uTime,now/1000);
+      gl.uniform1f(U.uVel,mouse.vel*0.4);
+      gl.uniform1f(U.uHover,mouse.hover);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    }
+    requestAnimationFrame(boucle);
+  }
+  requestAnimationFrame(boucle);
+})();
+</script>
+</body>
+</html>
