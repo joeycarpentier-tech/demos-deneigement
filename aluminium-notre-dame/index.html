@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Aluminium Notre-Dame — Pliage d'aluminium et fenestration | Brossard — depuis 1976</title>
+<meta name="description" content="Aluminium Notre-Dame inc. : pliage d'aluminium et d'acier sur mesure, gouttières, portes et fenêtres, rampes et balcons à Brossard depuis 1976. RBQ 1470-5180-22. 450 676-7311.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#0a0f14; --encre:#0d141b; --panneau:#111c26; --panneau2:#15222e;
+  --acier:#7fa8c9; --acier-fonce:#4a7ba6; --acier-clair:#b9cbd9;
+  --alu:#c9ced6; --alu-sombre:#8f979f;
+  --soudure:#ff7a1a; --soudure-doux:#ffa25e;
+  --ivoire:#e8edf1; --gris:#93a3b0; --ligne:rgba(232,237,241,.13);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--nuit);color:var(--ivoire);font-family:"Inter",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--acier-fonce);color:#fff}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.display{font-family:"Anton",sans-serif;text-transform:uppercase;line-height:.95;font-weight:400}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.demo-band{background:#000;color:#9fc3e2;text-align:center;font-size:.78rem;font-weight:600;padding:7px 14px;border-bottom:1px solid var(--ligne);position:relative;z-index:80}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:200;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}10%{transform:translate(-5%,-8%)}30%{transform:translate(3%,-12%)}50%{transform:translate(8%,4%)}70%{transform:translate(-9%,6%)}90%{transform:translate(4%,10%)}}
+#loader{position:fixed;inset:0;z-index:300;background:#070b0f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#loader .mot{font-family:"Anton",sans-serif;font-size:clamp(2.4rem,8vw,5.4rem);letter-spacing:.05em;overflow:hidden;text-transform:uppercase;line-height:1}
+#loader .mot span{display:inline-block;transform:translateY(110%)}
+#loader .mot .b{color:var(--acier)}
+#loader .mot .s{color:var(--soudure)}
+#loader .sous{font-size:.8rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gris)}
+#loader .pct{font-family:"Anton",sans-serif;font-size:1.1rem;color:var(--acier);letter-spacing:.3em}
+#loader .barre{width:min(420px,70vw);height:2px;background:rgba(232,237,241,.15);overflow:hidden}
+#loader .barre i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--acier-fonce),var(--acier),var(--soudure))}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:250;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor-dot{width:8px;height:8px;background:var(--soudure)}
+.cursor-ring{width:38px;height:38px;border:1.5px solid rgba(127,168,201,.8);transition:width .25s,height .25s,background .25s;display:flex;align-items:center;justify-content:center}
+.cursor-ring.gros{width:88px;height:88px;background:rgba(127,168,201,.94)}
+.cursor-ring .vue{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0a0f14;opacity:0;transition:opacity .2s}
+.cursor-ring.gros .vue{opacity:1}
+@media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+.topbar{position:fixed;top:28px;left:0;right:0;z-index:60;mix-blend-mode:difference;color:#fff}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1360px;margin:0 auto;gap:16px}
+.topbar .mot{font-family:"Anton",sans-serif;font-size:1.15rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.topbar .mot b{color:var(--acier);font-weight:400}
+.topbar nav{display:flex;gap:26px}
+.topbar nav a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.topbar .tel{font-weight:700;font-size:.92rem;text-decoration:none;white-space:nowrap}
+@media(max-width:820px){.topbar nav{display:none}}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero .fond{position:absolute;inset:0;will-change:transform;background:
+  linear-gradient(115deg,#0a0f14 0%,#0e1822 34%,#16283a 55%,#0c1219 78%,#0a0f14 100%)}
+.hero .fond::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 4px)}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
+#gl.pret{opacity:1}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,20,.5) 0%,rgba(10,15,20,.08) 32%,rgba(10,15,20,.55) 66%,rgba(10,15,20,.97) 100%);pointer-events:none}
+.hero-side{position:absolute;top:50%;right:22px;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(232,237,241,.75);z-index:3}
+.badge-rond{position:absolute;right:34px;bottom:200px;width:128px;height:128px;z-index:4;animation:tourne 16s linear infinite;pointer-events:none}
+.badge-rond svg{width:100%;height:100%}
+.badge-rond text{font-size:10.5px;font-weight:700;letter-spacing:2.6px;fill:var(--ivoire);text-transform:uppercase}
+.badge-rond .fleche{fill:var(--soudure)}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.hero-in{position:relative;z-index:5;padding:0 28px 34px;max-width:1360px;margin:0 auto;width:100%}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tag{display:inline-block;border:1px solid var(--ligne);border-radius:999px;padding:7px 14px;font-size:.8rem;font-weight:600;letter-spacing:.04em;background:rgba(10,15,20,.45);backdrop-filter:blur(4px)}
+.tag.plein{background:var(--acier-fonce);border-color:var(--acier-fonce);color:#fff}
+.tag.soudure{border-color:rgba(255,122,26,.6);color:var(--soudure-doux)}
+.hero h1{font-size:clamp(3.4rem,11.5vw,10.5rem);letter-spacing:.01em}
+.hero h1 .ligne{display:block;overflow:hidden}
+.hero h1 .lt{display:inline-block;will-change:transform}
+.hero h1 .b{color:var(--acier)}
+.hero h1 .s{color:var(--soudure)}
+.hero-sub{max-width:640px;margin-top:18px}
+.hero-sub p{font-size:1.06rem;color:#c7d2db}
+.hero-sub p strong{color:var(--ivoire)}
+.hero-sub p em{color:var(--acier);font-style:normal}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;background:var(--acier-fonce);color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;padding:15px 26px;border-radius:999px;border:1.5px solid var(--acier-fonce);transition:background .25s,transform .25s}
+.btn:hover{background:var(--acier);border-color:var(--acier)}
+.btn.btn-ligne{background:transparent;color:var(--ivoire);border-color:rgba(232,237,241,.4)}
+.btn.btn-ligne:hover{border-color:var(--ivoire)}
+.btn.btn-soudure{background:var(--soudure);border-color:var(--soudure);color:#14090a}
+.btn.btn-soudure:hover{background:var(--soudure-doux)}
+.scroll-cue{margin-top:34px;display:flex;align-items:center;gap:12px;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gris)}
+.scroll-cue .trait{display:block;width:52px;height:1px;background:var(--acier);position:relative;overflow:hidden}
+.scroll-cue .trait::after{content:"";position:absolute;inset:0;background:var(--soudure);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+.marquee{border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);overflow:hidden;padding:18px 0;background:var(--encre)}
+.marquee .piste{display:flex;gap:0;width:max-content;white-space:nowrap}
+.marquee span{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.3rem,3vw,2.1rem);letter-spacing:.04em;padding:0 18px;color:var(--alu)}
+.marquee span i{color:var(--soudure);font-style:normal;padding-left:18px}
+.marquee span.b{color:var(--acier)}
+.manifeste{padding:120px 0 100px}
+.manifeste .sur{font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;color:var(--acier);font-weight:700;margin-bottom:22px}
+.manifeste p#manifeste-texte{font-size:clamp(1.5rem,3.4vw,2.6rem);line-height:1.35;font-weight:600;max-width:1020px}
+.manifeste p#manifeste-texte .mot{opacity:.14}
+.manifeste p#manifeste-texte .mot.acc{color:var(--acier)}
+.manifeste p#manifeste-texte .mot.sou{color:var(--soudure)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.sec-head h2{font-size:clamp(2.6rem,6vw,4.6rem)}
+.sec-head .note{max-width:420px;color:var(--gris);font-size:.98rem}
+.sec-head .note strong{color:var(--ivoire)}
+.services{padding:40px 0 90px}
+.svc-row{display:grid;grid-template-columns:64px 1fr minmax(220px,460px) 40px;gap:20px;align-items:center;padding:26px 10px;border-top:1px solid var(--ligne);text-decoration:none;transition:background .25s}
+.svc-row:last-child{border-bottom:1px solid var(--ligne)}
+.svc-row:hover{background:rgba(127,168,201,.06)}
+.svc-row .num{font-family:"Anton",sans-serif;color:var(--acier);font-size:1.05rem;letter-spacing:.06em}
+.svc-row .titre{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.4rem,2.8vw,2.1rem);line-height:1.05;transition:color .25s,transform .25s}
+.svc-row:hover .titre{color:var(--acier-clair);transform:translateX(8px)}
+.svc-row .desc{color:var(--gris);font-size:.95rem}
+.svc-row .fleche{font-size:1.4rem;color:var(--acier);text-align:right;transition:transform .25s,color .25s}
+.svc-row:hover .fleche{transform:translateX(6px);color:var(--soudure)}
+#svc-float{position:fixed;top:0;left:0;width:300px;height:210px;border-radius:14px;overflow:hidden;pointer-events:none;z-index:90;opacity:0;transform:translate(-50%,-58%) rotate(-3deg);box-shadow:0 30px 60px rgba(0,0,0,.55);background:linear-gradient(135deg,#15222e,#0d141b);border:1px solid rgba(127,168,201,.35)}
+#svc-float .cadre{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px}
+#svc-float .cadre svg{width:150px;height:96px}
+#svc-float .cadre span{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--acier);font-weight:700;text-align:center}
+.reveal{opacity:0;transform:translateY(38px)}
+.no-anim .reveal{opacity:1;transform:none}
+.no-anim .manifeste p .mot{opacity:1}
+.no-anim #svc-float{display:none}
+@media(hover:none),(pointer:coarse){#svc-float{display:none}}
+@media(max-width:820px){.svc-row{grid-template-columns:44px 1fr 30px}.svc-row .desc{display:none}}
+
+/* ---------- PLIEUSE ---------- */
+.plieuse{padding:90px 0;background:linear-gradient(180deg,var(--nuit),var(--encre) 30%,var(--nuit));border-top:1px solid var(--ligne)}
+.plieuse-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.plieuse h2{font-size:clamp(2.4rem,5vw,4rem)}
+.plieuse h2 .b{color:var(--acier)}
+.plieuse .intro{color:var(--gris);margin-top:16px;max-width:520px}
+.plieuse .intro strong{color:var(--ivoire)}
+.plieuse-outils{margin-top:28px;display:flex;flex-direction:column;gap:18px}
+.plieuse-outils label{font-size:.78rem;letter-spacing:.26em;text-transform:uppercase;color:var(--acier);font-weight:700}
+.plieuse-outils input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--acier-fonce) var(--remplissage,45%),rgba(232,237,241,.18) var(--remplissage,45%));outline:none;cursor:pointer}
+.plieuse-outils input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;background:var(--soudure);border:3px solid #14090a;box-shadow:0 0 0 2px var(--soudure);cursor:grab}
+.plieuse-outils input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--soudure);border:3px solid #14090a;box-shadow:0 0 0 2px var(--soudure);cursor:grab}
+.presets{display:flex;gap:10px;flex-wrap:wrap}
+.preset{border:1.5px solid rgba(232,237,241,.3);background:transparent;color:var(--ivoire);font:inherit;font-size:.86rem;font-weight:600;padding:9px 16px;border-radius:999px;cursor:pointer;transition:border-color .2s,background .2s}
+.preset:hover{border-color:var(--acier)}
+.preset.actif{background:var(--acier-fonce);border-color:var(--acier-fonce);color:#fff}
+.lecture{display:flex;gap:34px;flex-wrap:wrap;border-top:1px solid var(--ligne);padding-top:16px}
+.lecture div b{display:block;font-family:"Anton",sans-serif;font-size:1.7rem;font-weight:400;letter-spacing:.03em}
+.lecture div b .u{font-size:1rem;color:var(--acier)}
+.lecture div span{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gris)}
+.plieuse-visuel{background:var(--panneau);border:1px solid var(--ligne);border-radius:18px;padding:26px 22px 18px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.plieuse-visuel .etiquette{display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gris);margin-bottom:8px}
+.plieuse-visuel .etiquette b{color:var(--acier)}
+.plieuse-visuel svg{width:100%;height:auto}
+.plieuse-visuel .legende{margin-top:10px;font-size:.85rem;color:var(--gris);text-align:center}
+.plieuse-visuel .legende strong{color:var(--soudure-doux)}
+@media(max-width:900px){.plieuse-grid{grid-template-columns:1fr}}
+
+/* ---------- BANDE GÉANTE ---------- */
+.bande{overflow:hidden;padding:26px 0;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);background:var(--encre)}
+.bande .mot-geant{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(3rem,8vw,6.4rem);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(185,203,217,.4)}
+.bande .mot-geant b{color:var(--acier);-webkit-text-stroke:0;font-weight:400}
+.bande .mot-geant i{color:var(--soudure);-webkit-text-stroke:0;font-style:normal}
+
+/* ---------- CHIFFRES ---------- */
+.chiffres{padding:96px 0;transition:background-color .3s}
+.chiffres-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.chiffre .gros{font-family:"Anton",sans-serif;font-size:clamp(2.8rem,5.5vw,4.6rem);line-height:1;color:var(--ivoire)}
+.chiffre .gros em{font-style:normal;color:var(--acier)}
+.chiffre .gros .petit{font-size:.45em;letter-spacing:.04em}
+.chiffre .lbl{margin-top:12px;color:var(--gris);font-size:.95rem;max-width:260px}
+@media(max-width:900px){.chiffres-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- PREUVES ---------- */
+.preuves{padding:90px 0}
+.preuves-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.preuve{background:var(--panneau);border:1px solid var(--ligne);border-radius:16px;padding:28px 24px;transition:transform .3s,border-color .3s}
+.preuve:hover{transform:translateY(-6px);border-color:rgba(127,168,201,.55)}
+.preuve .gros{font-family:"Anton",sans-serif;font-size:clamp(2.2rem,3.6vw,3.2rem);line-height:1;color:var(--acier-clair)}
+.preuve .gros .o{color:var(--soudure)}
+.preuve .gros .u{font-size:.5em;color:var(--acier)}
+.preuve h3{margin-top:14px;font-size:1.05rem}
+.preuve p{margin-top:8px;color:var(--gris);font-size:.92rem}
+.preuve p small{color:var(--acier);font-weight:600}
+@media(max-width:1000px){.preuves-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.preuves-grid{grid-template-columns:1fr}}
+
+/* ---------- CONTACT ---------- */
+.cta{padding:100px 0 90px;background:linear-gradient(180deg,var(--nuit),#0c1620 55%,var(--nuit));border-top:1px solid var(--ligne)}
+.cta .sur{font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;color:var(--acier);font-weight:700}
+.cta h2{font-size:clamp(2.8rem,6.5vw,5rem);margin-top:14px}
+.cta h2 .b{color:var(--acier)}
+.tel-gros{display:inline-block;margin-top:22px;font-family:"Anton",sans-serif;font-size:clamp(2.2rem,6vw,4.2rem);text-decoration:none;letter-spacing:.02em;color:var(--ivoire);transition:color .25s}
+.tel-gros:hover{color:var(--acier-clair)}
+.cta .coords{display:flex;gap:34px;flex-wrap:wrap;margin-top:18px;color:var(--gris)}
+.cta .coords a{color:var(--acier-clair);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(127,168,201,.5)}
+.cta .coords b{color:var(--ivoire)}
+.form-carte{margin-top:44px;background:var(--panneau);border:1px solid var(--ligne);border-radius:18px;padding:34px 30px;max-width:860px}
+.form-carte h3{font-size:1.4rem}
+.form-carte>p{color:var(--gris);margin-top:8px;max-width:640px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.champs .plein{grid-column:1/-1}
+.champs label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acier);margin-bottom:7px}
+.champs input,.champs select{width:100%;background:#0b1219;border:1.5px solid rgba(232,237,241,.22);border-radius:10px;color:var(--ivoire);font:inherit;padding:13px 14px;outline:none}
+.champs input:focus,.champs select:focus{border-color:var(--acier)}
+.champs select option{background:#0b1219}
+.demo-note{margin-top:16px;font-size:.85rem;color:var(--gris)}
+.ok-msg{display:none;background:#0f2a1c;border:1.5px solid #35a854;color:#b9f2c6;border-radius:9px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:.93rem}
+@media(max-width:640px){.champs{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--ligne);padding:56px 0 40px;overflow:hidden}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer p{color:var(--gris);font-size:.92rem}
+footer a{color:var(--acier-clair)}
+footer .geant{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(4rem,14vw,11rem);line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(185,203,217,.16);margin-top:34px;white-space:nowrap}
+@media(max-width:820px){footer .cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="demo-band">Proposition conceptuelle — démo non officielle réalisée à titre de proposition. Ce site n'est pas le site officiel de l'entreprise.</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span class="vue">Voir</span></div>
+<div id="svc-float" aria-hidden="true"><div class="cadre" id="svc-float-cadre"></div></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="mot"><span>A</span><span>L</span><span>U</span><span>M</span><span>I</span><span>N</span><span>I</span><span>U</span><span>M</span></div>
+  <div class="mot"><span class="b">N</span><span class="b">O</span><span class="b">T</span><span class="b">R</span><span class="b">E</span><span class="b">-</span><span class="b">D</span><span class="b">A</span><span class="b">M</span><span class="b">E</span></div>
+  <div class="sous">Brossard · Depuis 1976</div>
+  <div class="barre"><i id="loader-barre"></i></div>
+  <div class="pct"><span id="loader-pct">0</span> %</div>
+</div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="mot">Aluminium <b>Notre-Dame</b></div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#plieuse">La plieuse</a>
+      <a href="#preuves">Preuves</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="tel" href="tel:+14506767311">450 676-7311</a>
+  </div>
+</div>
+
+<!-- HÉROS -->
+<header class="hero" id="accueil">
+  <div class="fond">
+    <canvas id="gl" aria-hidden="true"></canvas>
+  </div>
+  <div class="voile"></div>
+  <div class="hero-side">Pliage — Brossard — Rive-Sud</div>
+  <div class="badge-rond" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <defs><path id="cercle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+      <text><textPath href="#cercle">Depuis 1976 · Brossard · RBQ · Depuis 1976 ·</textPath></text>
+      <path class="fleche" d="M60 48v24m0 0l-8-8m8 8l8-8" stroke="#ff7a1a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,-2)"/>
+    </svg>
+  </div>
+  <div class="hero-in">
+    <div class="hero-meta">
+      <span class="tag plein">Depuis 1976</span>
+      <span class="tag">Nº 1 à Brossard · 7,7/10</span>
+      <span class="tag">RBQ 1470-5180-22</span>
+      <span class="tag soudure">Pliage sur mesure</span>
+    </div>
+    <h1 class="display" id="hero-titre" aria-label="Aluminium Notre-Dame">
+      <span class="ligne">Aluminium</span>
+      <span class="ligne"><span class="b">Notre-Dame</span></span>
+    </h1>
+    <div class="hero-sub">
+      <p><strong>Le métal plié à la mesure exacte.</strong> Pliage d'aluminium et d'acier sur mesure, gouttières, portes et fenêtres, rampes et balcons — fabriqués et installés à Brossard depuis 1976. <em>Bouge ta souris : la lumière glisse sur le métal.</em></p>
+      <div class="hero-cta">
+        <a class="btn magnet" href="#contact">Demander une soumission</a>
+        <a class="btn btn-ligne magnet" href="#services">Voir les services</a>
+      </div>
+    </div>
+    <div class="scroll-cue"><span class="trait"></span> Défiler</div>
+  </div>
+</header>
+
+<!-- MARQUISE -->
+<div class="marquee" aria-hidden="true">
+  <div class="piste" id="marquee-piste">
+    <span>Pliage sur mesure <i>///</i></span><span class="b">Gouttières <i>///</i></span><span>Portes et fenêtres <i>///</i></span><span class="b">Rampes et balcons <i>///</i></span><span>Revêtements <i>///</i></span><span class="b">Coupe-froid <i>///</i></span><span>Depuis 1976 <i>///</i></span>
+    <span>Pliage sur mesure <i>///</i></span><span class="b">Gouttières <i>///</i></span><span>Portes et fenêtres <i>///</i></span><span class="b">Rampes et balcons <i>///</i></span><span>Revêtements <i>///</i></span><span class="b">Coupe-froid <i>///</i></span><span>Depuis 1976 <i>///</i></span>
+  </div>
+</div>
+
+<!-- MANIFESTE -->
+<section class="manifeste">
+  <div class="wrap">
+    <p class="sur reveal">Le manifeste</p>
+    <p id="manifeste-texte">Une feuille. Un pli précis. Une mesure exacte. Depuis 1976, on fabrique à Brossard ce que les maisons de la Rive-Sud ont besoin — sur mesure, pas en série.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Services</h2>
+      <p class="note">Sept spécialités, un seul atelier : <strong>la feuille de métal devient la pièce qu'il vous faut.</strong> Survolez la liste — le profil suit votre curseur.</p>
+    </div>
+    <a class="svc-row reveal" href="#contact" data-curseur="Voir" data-svg="pliage">
+      <span class="num">/ 01</span>
+      <span class="titre">Pliage sur mesure</span>
+      <span class="desc">Aluminium et acier pliés à la mesure exacte de votre projet — solins, capages, fascias et pièces spéciales, fabriqués à Brossard.</span>
+      <span class="fleche">→</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Voir" data-svg="gouttiere">
+      <span class="num">/ 02</span>
+      <span class="titre">Gouttières</span>
+      <span class="desc">Installation, réparation et revêtement de gouttières — pour éloigner l'eau de la maison, saison après saison.</span>
+      <span class="fleche">→</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Voir" data-svg="fenetre">
+      <span class="num">/ 03</span>
+      <span class="titre">Portes et fenêtres</span>
+      <span class="desc">Installation, réparation, fabrication et pièces de remplacement — le coeur du métier depuis 1976.</span>
+      <span class="fleche">→</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Voir" data-svg="porte">
+      <span class="num">/ 04</span>
+      <span class="titre">Portes d'entrée</span>
+      <span class="desc">Portes d'entrée fabriquées et installées par l'équipe qui les connaît pièce par pièce.</span>
+      <span class="fleche">→</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Voir" data-svg="rampe">
+      <span class="num">/ 05</span>
+      <span class="titre">Rampes et balcons</span>
+      <span class="desc">Rampes et balcons en aluminium — solides, propres, faits pour durer dehors.</span>
+      <span class="fleche">→</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Voir" data-svg="revetement">
+      <span class="num">/ 06</span>
+      <span class="titre">Revêtements</span>
+      <span class="desc">Revêtements d'aluminium et de vinyle — une enveloppe propre qui protège la maison.</span>
+      <span class="fleche">→</span>
+    </a>
+    <a class="svc-row reveal" href="#contact" data-curseur="Voir" data-svg="coupefroid">
+      <span class="num">/ 07</span>
+      <span class="titre">Coupe-froid</span>
+      <span class="desc">Coupe-froid installé et remplacé — moins d'air froid qui entre, moins de chaleur qui sort.</span>
+      <span class="fleche">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- PLIEUSE INTERACTIVE -->
+<section class="plieuse" id="plieuse">
+  <div class="wrap plieuse-grid">
+    <div class="reveal">
+      <p class="sur" style="font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;color:var(--acier);font-weight:700;margin-bottom:14px">La plieuse</p>
+      <h2 class="display">Une feuille,<br><span class="b">cinq plis.</span></h2>
+      <p class="intro">C'est ça, le métier : une feuille d'aluminium ou d'acier entre dans l'atelier, elle en ressort <strong>pliée à la mesure exacte</strong> de votre maison. Glissez le curseur — la feuille se plie sous vos yeux.</p>
+      <div class="plieuse-outils">
+        <label for="pli-angle">Angle de pli</label>
+        <input type="range" id="pli-angle" min="0" max="75" value="45" step="1" aria-label="Angle de pli en degrés">
+        <div class="presets" id="pli-presets">
+          <button type="button" class="preset" data-angle="0">Feuille plate</button>
+          <button type="button" class="preset" data-angle="30">Solin · 30°</button>
+          <button type="button" class="preset actif" data-angle="45">Capage · 45°</button>
+          <button type="button" class="preset" data-angle="70">Profilé · 70°</button>
+        </div>
+        <div class="lecture">
+          <div><b><span id="pli-valeur">45</span><span class="u">°</span></b><span>Angle de pli</span></div>
+          <div><b id="pli-profil">Capage</b><span>Profil obtenu</span></div>
+          <div><b>5 <span class="u">plis</span></b><span>Sur une feuille</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="plieuse-visuel reveal">
+      <div class="etiquette"><span>Vue de profil — feuille pliée</span><b>Aluminium · Acier</b></div>
+      <svg id="pli-svg" viewBox="0 0 600 240" role="img" aria-label="Profil de feuille de métal pliée">
+        <defs>
+          <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#8f979f"/><stop offset=".35" stop-color="#e8edf1"/><stop offset=".55" stop-color="#b9cbd9"/><stop offset=".8" stop-color="#7fa8c9"/><stop offset="1" stop-color="#c9ced6"/>
+          </linearGradient>
+          <linearGradient id="metal-ombre" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4a7ba6" stop-opacity=".35"/><stop offset="1" stop-color="#0a0f14" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g id="pli-fond" opacity=".5"></g>
+        <path id="pli-ombre" fill="none" stroke="url(#metal-ombre)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+        <path id="pli-chemin" fill="none" stroke="url(#metal)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <g id="pli-points"></g>
+      </svg>
+      <p class="legende">Chaque pli est mesuré avant d'être fait. <strong>Sur mesure, pas en série.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- BANDE GÉANTE -->
+<div class="bande" aria-hidden="true"><span class="mot-geant" id="mot-geant">Pliage <b>·</b> Précision <b>·</b> Pliage <b>·</b> Précision <b>·</b> <i>Depuis 1976</i> <b>·</b>&nbsp;</span></div>
+
+<!-- CHIFFRES -->
+<section class="chiffres" id="chiffres">
+  <div class="wrap chiffres-grid">
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="50">0</span><em> ans</em></div><div class="lbl">d'activité à Brossard — l'entreprise est fondée en 1976</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="42">0</span><em> ans</em></div><div class="lbl">de licence RBQ ininterrompue, active depuis 1984</div></div>
+    <div class="chiffre reveal"><div class="gros"><span class="compteur" data-cible="7.7" data-decimales="1">0</span><em> / 10</em></div><div class="lbl">cote à Brossard — nº 1 des installateurs de portes et fenêtres</div></div>
+    <div class="chiffre reveal"><div class="gros">Nº <span class="compteur" data-cible="1">0</span></div><div class="lbl">à Brossard pour les portes et fenêtres, selon Le Meilleur du Québec</div></div>
+  </div>
+</section>
+
+<!-- PREUVES -->
+<section class="preuves" id="preuves">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Les preuves</h2>
+      <p class="note">Pas de slogans : <strong>ce qui est vérifiable, vérifié.</strong> Le reste — avis clients, réalisations — a sa place prévue sur le vrai site.</p>
+    </div>
+    <div class="preuves-grid">
+      <article class="preuve reveal">
+        <div class="gros">Nº <span class="o">1</span></div>
+        <h3>Portes et fenêtres à Brossard</h3>
+        <p>Premiers de leur catégorie à Brossard, cote 7,7/10. <small>Source : Le Meilleur du Québec, évaluation de novembre 2026.</small></p>
+      </article>
+      <article class="preuve reveal">
+        <div class="gros">RBQ <span class="u">1470-5180-22</span></div>
+        <h3>Licence active depuis 1984</h3>
+        <p>Licence sans restriction, sous-catégorie Portes et fenêtres. <small>Source : registre RBQ, consulté en novembre 2026.</small></p>
+      </article>
+      <article class="preuve reveal">
+        <div class="gros">8 <span class="u">avis</span></div>
+        <h3>Sur les 6 derniers mois</h3>
+        <p>Avis clients récents recueillis par Le Meilleur du Québec. <small>La maquette prévoit leur affichage sur le vrai site.</small></p>
+      </article>
+      <article class="preuve reveal">
+        <div class="gros">Expo<span class="o">Habitation</span></div>
+        <h3>Exposant au salon</h3>
+        <p>Présents à ExpoHabitation, là où les propriétaires de la Rive-Sud viennent comparer. <small>Source : liste des exposants.</small></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <p class="sur reveal">Un projet ? Une pièce à remplacer ?</p>
+    <h2 class="display reveal">Parlez à <span class="b">l'équipe</span></h2>
+    <a class="tel-gros reveal" href="tel:+14506767311">450 676-7311</a>
+    <div class="coords reveal">
+      <span><b>Siège :</b> 5261, boul. Grande-Allée, Brossard · Lun.–ven. 9 h–12 h et 13 h–17 h, sam. 9 h–12 h</span>
+      <span><b>Courriel :</b> <a href="mailto:info@al-nd.ca">info@al-nd.ca</a></span>
+      <span><b>Sans frais :</b> <a href="tel:+18885667311">1-888-566-7311</a></span>
+      <span><b>Usine-entrepôt :</b> 3870, rue Isabelle, Brossard · <a href="tel:+14506590444">450 659-0444</a> · Fermé durant l'hiver</span>
+    </div>
+    <form class="form-carte reveal" id="form-defi">
+      <h3>Demande express</h3>
+      <p>Trois champs, une minute : l'équipe vous rappelle avec une soumission claire. Siège ouvert lun.–ven. 9 h–12 h et 13 h–17 h, sam. 9 h–12 h.</p>
+      <div class="champs">
+        <div><label for="d-nom">Nom *</label><input id="d-nom" required autocomplete="name"></div>
+        <div><label for="d-tel">Téléphone *</label><input id="d-tel" required type="tel" autocomplete="tel"></div>
+        <div class="plein"><label for="d-service">Votre besoin *</label>
+          <select id="d-service" required>
+            <option value="">Choisir…</option>
+            <option>Pliage d'aluminium ou d'acier sur mesure</option>
+            <option>Gouttières — installation ou réparation</option>
+            <option>Portes et fenêtres — installation ou réparation</option>
+            <option>Porte d'entrée</option>
+            <option>Rampe ou balcon</option>
+            <option>Revêtement d'aluminium ou de vinyle</option>
+            <option>Coupe-froid</option>
+            <option>Pièce de remplacement</option>
+            <option>Autre</option>
+          </select></div>
+      </div>
+      <p class="demo-note">Démonstration — ce formulaire est une maquette : aucune demande réelle n'est transmise à l'entreprise.</p>
+      <p style="margin-top:16px"><button class="btn btn-soudure magnet" type="submit">Être rappelé</button></p>
+      <div class="ok-msg">Simulation terminée. Aucune demande n'a été transmise à l'entreprise.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><strong style="color:var(--ivoire)">Aluminium Notre-Dame inc.</strong></p>
+      <p style="margin-top:6px">5261, boul. Grande-Allée, Brossard, QC J4Z 3G6 · RBQ : 1470-5180-22</p>
+      <p style="margin-top:6px">Usine-entrepôt : 3870, rue Isabelle, Brossard, QC J4Y 2R3 — fermé durant l'hiver</p>
+    </div>
+    <div>
+      <p>Brossard et la Rive-Sud de Montréal</p>
+      <p style="margin-top:6px"><a href="tel:+14506767311">450 676-7311</a> · <a href="mailto:info@al-nd.ca">info@al-nd.ca</a></p>
+    </div>
+    <div>
+      <p>Proposition conceptuelle — démo non officielle.</p>
+      <p style="margin-top:6px">© 2026 Aluminium Notre-Dame inc.</p>
+    </div>
+  </div>
+  <div class="geant" aria-hidden="true">Notre-Dame</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+window.__defiWatchdog=setTimeout(function(){
+  if(!window.gsap){
+    document.documentElement.classList.add('no-anim');
+    var l=document.getElementById('loader'); if(l) l.style.display='none';
+    document.querySelectorAll('.compteur').forEach(function(el){
+      var v=parseFloat(el.dataset.cible), d=parseInt(el.dataset.decimales||'0',10);
+      el.textContent=(d>0)?v.toFixed(d).replace('.',','):String(Math.round(v));
+    });
+  }
+},2600);
+</script>
+<script>
+/* ================= PLIEUSE — fonctionne sans CDN ================= */
+(function(){
+  var curseur=document.getElementById('pli-angle');
+  var valeur=document.getElementById('pli-valeur');
+  var profil=document.getElementById('pli-profil');
+  var chemin=document.getElementById('pli-chemin');
+  var ombre=document.getElementById('pli-ombre');
+  var points=document.getElementById('pli-points');
+  var presets=document.getElementById('pli-presets');
+  if(!curseur||!chemin) return;
+  var LONGUEUR=104, DEPART_X=30, DEPART_Y=185;
+  function nomProfil(a){
+    if(a===0) return 'Feuille plate';
+    if(a<=20) return 'Pli léger';
+    if(a<=40) return 'Solin';
+    if(a<=55) return 'Capage';
+    return 'Profilé';
+  }
+  function majPli(angle){
+    var a=parseFloat(angle)||0;
+    var rad=a*Math.PI/180, x=DEPART_X, y=DEPART_Y, d='M '+x+' '+y, pts='';
+    var coins=[[x,y]];
+    for(var i=0;i<5;i++){
+      var dir=(i%2===0)?-rad:rad;
+      x=x+LONGUEUR*Math.cos(dir);
+      y=y+LONGUEUR*Math.sin(dir);
+      d+=' L '+x.toFixed(1)+' '+y.toFixed(1);
+      coins.push([x,y]);
+    }
+    chemin.setAttribute('d',d);
+    ombre.setAttribute('d',d);
+    ombre.setAttribute('transform','translate(0 14)');
+    var html='';
+    for(var j=0;j<coins.length;j++){
+      html+='<circle cx="'+coins[j][0].toFixed(1)+'" cy="'+coins[j][1].toFixed(1)+'" r="4.5" fill="#ff7a1a" stroke="#0a0f14" stroke-width="1.5"/>';
+    }
+    points.innerHTML=html;
+    valeur.textContent=Math.round(a);
+    profil.textContent=nomProfil(a);
+    curseur.style.setProperty('--remplissage',((a/75)*100)+'%');
+    var boutons=presets?presets.querySelectorAll('.preset'):null;
+    if(boutons){ for(var k=0;k<boutons.length;k++){ boutons[k].classList.toggle('actif',parseInt(boutons[k].dataset.angle,10)===Math.round(a)); } }
+  }
+  window.__majPli=majPli;
+  curseur.addEventListener('input',function(){ majPli(curseur.value); });
+  if(presets){ presets.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.preset'):null;
+    if(!b) return;
+    curseur.value=b.dataset.angle;
+    majPli(b.dataset.angle);
+  }); }
+  majPli(curseur.value);
+})();
+</script>
+<script>
+/* ================= FORMULAIRE DÉMO ================= */
+(function(){
+  var f=document.getElementById('form-defi');
+  if(!f) return;
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var m=this.querySelector('.ok-msg');
+    if(m) m.style.display='block';
+  });
+})();
+</script>
+<script>
+/* ================= DIAGRAMMES SVG DES SERVICES ================= */
+var SVG_SERVICES={
+  pliage:'<svg viewBox="0 0 150 96" fill="none" stroke="#b9cbd9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="10,72 40,28 70,72 100,28 130,72" stroke="#e8edf1"/><polyline points="10,72 40,28 70,72 100,28 130,72" stroke="#ff7a1a" stroke-width="1.5" stroke-dasharray="4 7" opacity=".8"/></svg><span>Pliage sur mesure</span>',
+  gouttiere:'<svg viewBox="0 0 150 96" fill="none" stroke="#b9cbd9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 22 H132 V52 Q132 72 112 72 H48 Q18 72 18 52 Z" stroke="#e8edf1"/><path d="M132 52 H142 M118 72 V90" stroke="#7fa8c9"/><path d="M30 38 H120" stroke="#ff7a1a" stroke-width="1.5"/></svg><span>Gouttières</span>',
+  fenetre:'<svg viewBox="0 0 150 96" fill="none" stroke="#b9cbd9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="10" width="106" height="76" stroke="#e8edf1"/><line x1="75" y1="10" x2="75" y2="86" stroke="#7fa8c9"/><line x1="22" y1="48" x2="128" y2="48" stroke="#7fa8c9"/><rect x="30" y="18" width="37" height="22" fill="#4a7ba6" fill-opacity=".35" stroke="none"/></svg><span>Portes et fenêtres</span>',
+  porte:'<svg viewBox="0 0 150 96" fill="none" stroke="#b9cbd9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="48" y="8" width="54" height="80" stroke="#e8edf1"/><rect x="58" y="18" width="34" height="26" stroke="#7fa8c9"/><rect x="58" y="52" width="34" height="26" stroke="#7fa8c9"/><circle cx="94" cy="48" r="3.5" fill="#ff7a1a" stroke="none"/></svg><span>Portes d\u2019entrée</span>',
+  rampe:'<svg viewBox="0 0 150 96" fill="none" stroke="#b9cbd9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="26" x2="138" y2="26" stroke="#e8edf1"/><line x1="12" y1="78" x2="138" y2="78" stroke="#7fa8c9"/><line x1="26" y1="26" x2="26" y2="78"/><line x1="50" y1="26" x2="50" y2="78"/><line x1="75" y1="26" x2="75" y2="78" stroke="#ff7a1a"/><line x1="100" y1="26" x2="100" y2="78"/><line x1="124" y1="26" x2="124" y2="78"/></svg><span>Rampes et balcons</span>',
+  revetement:'<svg viewBox="0 0 150 96" fill="none" stroke="#b9cbd9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="14" y1="18" x2="136" y2="18" stroke="#e8edf1"/><line x1="14" y1="34" x2="136" y2="34"/><line x1="14" y1="50" x2="136" y2="50" stroke="#7fa8c9"/><line x1="14" y1="66" x2="136" y2="66"/><line x1="14" y1="82" x2="136" y2="82" stroke="#ff7a1a"/></svg><span>Revêtements</span>',
+  coupefroid:'<svg viewBox="0 0 150 96" fill="none" stroke="#b9cbd9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="14" width="110" height="52" stroke="#e8edf1"/><circle cx="75" cy="78" r="11" fill="#4a7ba6" fill-opacity=".4" stroke="#7fa8c9"/><line x1="20" y1="66" x2="130" y2="66" stroke="#ff7a1a"/></svg><span>Coupe-froid</span>'
+};
+</script>
+
+<script>
+(function(){
+  if(!window.gsap){ return; }
+  clearTimeout(window.__defiWatchdog);
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- Défilement fluide (Lenis) ---------- */
+  var lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({ duration:1.25, smoothWheel:true });
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var cible=document.querySelector(a.getAttribute('href'));
+        if(cible){ e.preventDefault(); lenis.scrollTo(cible,{offset:-10}); }
+      });
+    });
+  }
+
+  /* ---------- Titre héros en lettres ---------- */
+  (function(){
+    var h1=document.getElementById('hero-titre');
+    var lignes=[
+      {texte:'Aluminium', cls:''},
+      {texte:'Notre-Dame', cls:'b'}
+    ];
+    var html='';
+    lignes.forEach(function(l){
+      html+='<span class="ligne">';
+      l.texte.split('').forEach(function(c){
+        html+='<span class="lt'+(l.cls?' '+l.cls:'')+'">'+c+'</span>';
+      });
+      html+='</span>';
+    });
+    h1.innerHTML=html;
+    gsap.set('#hero-titre .lt',{yPercent:110});
+  })();
+
+  /* ---------- Préchargeur + intro ---------- */
+  var pct={v:0};
+  gsap.timeline()
+    .to('#loader .mot span',{y:0,duration:.7,stagger:.045,ease:'power4.out'},0)
+    .to(pct,{v:100,duration:1.25,ease:'power2.inOut',onUpdate:function(){
+        document.getElementById('loader-pct').textContent=Math.round(pct.v);
+        document.getElementById('loader-barre').style.width=pct.v+'%';
+      }},0)
+    .to('#loader .mot span',{y:'-110%',duration:.5,stagger:.035,ease:'power3.in'},'+=0.1')
+    .to('#loader',{yPercent:-100,duration:.85,ease:'power4.inOut'},'-=0.25')
+    .set('#loader',{display:'none'})
+    .to('#hero-titre .lt',{yPercent:0,duration:1,stagger:.045,ease:'power4.out'},'-=0.55')
+    .from('.hero-meta .tag',{y:24,opacity:0,duration:.6,stagger:.08,ease:'power3.out'},'-=0.6')
+    .from('.hero-sub > *',{y:30,opacity:0,duration:.7,stagger:.12,ease:'power3.out'},'-=0.45')
+    .from('.badge-rond',{scale:0,opacity:0,duration:.7,ease:'back.out(1.6)'},'-=0.5')
+    .from('.topbar',{y:-30,opacity:0,duration:.6,ease:'power3.out'},'-=0.5');
+
+  /* ---------- Héros : parallaxe ---------- */
+  gsap.fromTo('.hero .fond',{scale:1.1},{scale:1,yPercent:10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#hero-titre',{yPercent:-28,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* ---------- Marquise + vélocité ---------- */
+  var piste=document.getElementById('marquee-piste');
+  var defile=gsap.to(piste,{xPercent:-50,ease:'none',duration:20,repeat:-1});
+  ScrollTrigger.create({ onUpdate:function(self){
+    var v=gsap.utils.clamp(-6,6,self.getVelocity()/-250);
+    gsap.to(defile,{timeScale:Math.abs(v)*1.6+1,duration:.3,overwrite:true});
+    gsap.to(piste,{skewX:v*1.4,duration:.3,overwrite:'auto'});
+    gsap.to('.svc-row .titre, .display',{skewX:gsap.utils.clamp(-4,4,v*0.8),duration:.3,overwrite:'auto'});
+  }});
+
+  /* ---------- Manifeste mot à mot ---------- */
+  (function(){
+    var p=document.getElementById('manifeste-texte');
+    var accents={'pli':1,'précis.':1,'mesure':1,'exacte.':1};
+    var soudure={'1976,':1};
+    p.innerHTML=p.textContent.trim().split(/\s+/).map(function(m){
+      var cls='mot';
+      if(accents[m]) cls+=' acc';
+      if(soudure[m]) cls+=' sou';
+      return '<span class="'+cls+'">'+m+'</span>';
+    }).join(' ');
+    gsap.to('#manifeste-texte .mot',{opacity:1,stagger:.06,ease:'none',
+      scrollTrigger:{trigger:'.manifeste',start:'top 75%',end:'bottom 55%',scrub:true}});
+  })();
+
+  /* ---------- Révélations ---------- */
+  gsap.utils.toArray('.reveal').forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+
+  /* ---------- Compteurs ---------- */
+  document.querySelectorAll('.compteur').forEach(function(el){
+    var cible=parseFloat(el.dataset.cible), dec=parseInt(el.dataset.decimales||'0',10), obj={v:0};
+    ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){
+      gsap.to(obj,{v:cible,duration:1.6,ease:'power2.out',onUpdate:function(){
+        el.textContent=(dec>0)?obj.v.toFixed(dec).replace('.',','):String(Math.round(obj.v));
+      }});
+    }});
+  });
+
+  /* ---------- Bande géante ---------- */
+  gsap.fromTo('#mot-geant',{xPercent:2},{xPercent:-32,ease:'none',
+    scrollTrigger:{trigger:'.bande',start:'top bottom',end:'bottom top',scrub:true}});
+
+  /* ---------- Chiffres : la section vire à l'aluminium brossé ---------- */
+  gsap.timeline({scrollTrigger:{trigger:'#chiffres',start:'top 65%',end:'bottom 95%',scrub:true}})
+    .to('#chiffres',{backgroundColor:'#b9c4cd'},0)
+    .to('#chiffres .gros',{color:'#0a0f14'},0)
+    .to('#chiffres .gros em',{color:'#4a7ba6'},0)
+    .to('#chiffres .lbl',{color:'rgba(10,15,20,0.72)'},0);
+
+  /* ---------- Plieuse : elle se plie toute seule à l'arrivée ---------- */
+  ScrollTrigger.create({trigger:'#plieuse',start:'top 70%',once:true,onEnter:function(){
+    var curseur=document.getElementById('pli-angle');
+    if(!curseur||!window.__majPli) return;
+    var obj={v:0};
+    curseur.value='0'; window.__majPli(0);
+    gsap.to(obj,{v:45,duration:1.8,ease:'power2.inOut',onUpdate:function(){
+      curseur.value=String(Math.round(obj.v));
+      window.__majPli(obj.v);
+    }});
+  }});
+
+  /* ---------- Curseur personnalisé ---------- */
+  (function(){
+    if(window.matchMedia('(hover: none)').matches) return;
+    var dot=document.querySelector('.cursor-dot'), ring=document.querySelector('.cursor-ring');
+    var rx=gsap.quickTo(ring,'x',{duration:.45,ease:'power3'}), ry=gsap.quickTo(ring,'y',{duration:.45,ease:'power3'});
+    window.addEventListener('mousemove',function(e){
+      dot.style.transform='translate('+(e.clientX-4)+'px,'+(e.clientY-4)+'px)';
+      rx(e.clientX); ry(e.clientY);
+    });
+    document.querySelectorAll('[data-curseur]').forEach(function(el){
+      el.addEventListener('mouseenter',function(){
+        ring.querySelector('.vue').textContent=el.dataset.curseur;
+        ring.classList.add('gros');
+      });
+      el.addEventListener('mouseleave',function(){ ring.classList.remove('gros'); });
+    });
+  })();
+
+  /* ---------- Aperçu SVG flottant sur les services ---------- */
+  (function(){
+    var fl=document.getElementById('svc-float'), cadre=document.getElementById('svc-float-cadre');
+    if(!fl||!cadre) return;
+    if(window.matchMedia('(hover: none)').matches) return;
+    var fx=gsap.quickTo(fl,'x',{duration:.5,ease:'power3'}), fy=gsap.quickTo(fl,'y',{duration:.5,ease:'power3'});
+    window.addEventListener('mousemove',function(e){ fx(e.clientX); fy(e.clientY); });
+    document.querySelectorAll('.svc-row').forEach(function(row){
+      row.addEventListener('mouseenter',function(){
+        var cle=row.dataset.svg;
+        if(SVG_SERVICES[cle]) cadre.innerHTML=SVG_SERVICES[cle];
+        gsap.to(fl,{opacity:1,scale:1,duration:.35,ease:'power3.out'});
+      });
+      row.addEventListener('mouseleave',function(){
+        gsap.to(fl,{opacity:0,scale:.92,duration:.3,ease:'power3.in'});
+      });
+    });
+    gsap.set(fl,{scale:.92});
+  })();
+
+  /* ---------- Boutons aimantés ---------- */
+  document.querySelectorAll('.magnet').forEach(function(b){
+    b.addEventListener('mousemove',function(e){
+      var r=b.getBoundingClientRect();
+      gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.4,ease:'power3.out'});
+    });
+    b.addEventListener('mouseleave',function(){
+      gsap.to(b,{x:0,y:0,duration:.5,ease:'elastic.out(1,.4)'});
+    });
+  });
+})();
+</script>
+
+<script>
+/* ================= HÉROS WebGL — métal brossé, reflet qui glisse ================= */
+(function(){
+  var canvas=document.getElementById('gl');
+  if(!canvas) return;
+  var gl=canvas.getContext('webgl',{antialias:false,alpha:false});
+  if(!gl){ return; }
+
+  var VS='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*0.5+0.5;gl_Position=vec4(p,0.,1.);}';
+  var FS=[
+    'precision highp float;',
+    'uniform vec2 uRes;uniform float uTime;uniform vec2 uMouse;varying vec2 vUv;',
+    'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+    'float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.0-2.0*f);',
+    ' return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}',
+    'void main(){',
+    ' vec2 uv=vUv;',
+    ' float aspect=uRes.x/uRes.y;',
+    ' float grain1=noise(vec2(uv.x*2.0,uv.y*240.0));',
+    ' float grain2=noise(vec2(uv.x*5.0+7.0,uv.y*520.0));',
+    ' float grain3=noise(vec2(uv.x*9.0+3.0,uv.y*110.0+uTime*0.02));',
+    ' vec3 base=mix(vec3(0.035,0.055,0.08),vec3(0.09,0.14,0.19),uv.y);',
+    ' base=mix(base,vec3(0.05,0.08,0.12),uv.x*0.5);',
+    ' vec3 col=base;',
+    ' col+=vec3(0.10,0.13,0.16)*grain1*0.7;',
+    ' col+=vec3(0.04,0.06,0.08)*grain2*0.8;',
+    ' col+=vec3(0.16,0.20,0.24)*grain3*0.22;',
+    ' float fold=0.0;',
+    ' for(int i=0;i<4;i++){',
+    '   float fi=float(i);',
+    '   float x=0.16+fi*0.23+0.03*sin(uTime*0.10+fi*1.7);',
+    '   float d=abs(uv.x-x);',
+    '   fold+=smoothstep(0.014,0.0,d)*0.55;',
+    '   fold-=smoothstep(0.035,0.014,d)*0.30;',
+    ' }',
+    ' col+=vec3(0.32,0.40,0.48)*fold;',
+    ' float sweepPos=fract(uTime*0.045)*1.9-0.45;',
+    ' float sweep=smoothstep(0.24,0.0,abs((uv.x+uv.y*0.42)-sweepPos));',
+    ' col+=vec3(0.42,0.52,0.62)*sweep*0.5;',
+    ' vec2 m=vec2(uMouse.x*aspect,uMouse.y);',
+    ' vec2 pp=vec2(uv.x*aspect,uv.y);',
+    ' float mg=smoothstep(0.55,0.0,distance(pp,m));',
+    ' col+=vec3(0.50,0.24,0.07)*mg*0.30;',
+    ' col+=vec3(0.22,0.30,0.38)*mg*0.30;',
+    ' float vig=smoothstep(1.25,0.35,distance(uv,vec2(0.5)));',
+    ' col*=mix(0.55,1.0,vig);',
+    ' gl_FragColor=vec4(col,1.0);',
+    '}'
+  ].join('\n');
+
+  function compile(type,src){
+    var s=gl.createShader(type);
+    gl.shaderSource(s,src);
+    gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){
+      return null;
+    }
+    return s;
+  }
+  var vs=compile(gl.VERTEX_SHADER,VS);
+  var fs=compile(gl.FRAGMENT_SHADER,FS);
+  if(!vs||!fs){ return; }
+  var prog=gl.createProgram();
+  gl.attachShader(prog,vs);
+  gl.attachShader(prog,fs);
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){ return; }
+  gl.useProgram(prog);
+
+  var buf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(prog,'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var uRes=gl.getUniformLocation(prog,'uRes');
+  var uTime=gl.getUniformLocation(prog,'uTime');
+  var uMouse=gl.getUniformLocation(prog,'uMouse');
+
+  var mouse={x:0.72,y:0.42}, cible={x:0.72,y:0.42}, visible=true, demarre=false;
+  function taille(){
+    var r=canvas.parentElement.getBoundingClientRect();
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.max(2,Math.floor(r.width*dpr));
+    canvas.height=Math.max(2,Math.floor(r.height*dpr));
+    gl.viewport(0,0,canvas.width,canvas.height);
+  }
+  taille();
+  window.addEventListener('resize',taille);
+  window.addEventListener('mousemove',function(e){
+    var r=canvas.getBoundingClientRect();
+    if(r.width>0){
+      cible.x=(e.clientX-r.left)/r.width;
+      cible.y=1-(e.clientY-r.top)/r.height;
+    }
+  });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      visible=entries[0].isIntersecting;
+    },{threshold:0}).observe(canvas);
+  }
+  document.addEventListener('visibilitychange',function(){
+    visible=!document.hidden;
+  });
+
+  var t0=performance.now();
+  function cadre(){
+    requestAnimationFrame(cadre);
+    if(!visible) return;
+    var t=(performance.now()-t0)/1000;
+    mouse.x+=(cible.x-mouse.x)*0.06;
+    mouse.y+=(cible.y-mouse.y)*0.06;
+    gl.uniform2f(uRes,canvas.width,canvas.height);
+    gl.uniform1f(uTime,t);
+    gl.uniform2f(uMouse,mouse.x,mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    if(!demarre){ demarre=true; canvas.classList.add('pret'); }
+  }
+  cadre();
+})();
+</script>
+</body>
+</html>
