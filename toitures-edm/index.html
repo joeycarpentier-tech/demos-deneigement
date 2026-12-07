@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toitures E.D.M inc. — Couvreur spécialisé à Sorel-Tracy</title>
+<meta name="description" content="Toitures E.D.M inc., couvreur spécialisé à Sorel-Tracy. Bardeaux d'asphalte, toiture de métal, toit plat, réparations et revêtement extérieur. RBQ 5828-1072-01. Estimation gratuite : 450-881-0590.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#0b0b0d;
+  --charbon:#121316;
+  --charbon2:#181a1e;
+  --ligne:#26282e;
+  --lime:#93c832;
+  --lime2:#aadd4a;
+  --mauve:#8a2f9e;
+  --mauve2:#b45cc9;
+  --blanc:#f5f5f1;
+  --gris:#a8aaae;
+  --gris2:#6e7076;
+  --radius:18px;
+  --font-d:'Archivo',sans-serif;
+  --font-b:'Inter',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--noir);color:var(--blanc);font-family:var(--font-b);font-size:17px;line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--lime);color:var(--noir)}
+h1,h2,h3,h4{font-family:var(--font-d);line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
+.wrap{width:min(1240px,92%);margin:0 auto}
+section{position:relative}
+
+/* ---------- LOADER ---------- */
+#loader{position:fixed;inset:0;z-index:2000;background:var(--noir);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .7s ease,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .l-logo{width:120px;height:120px}
+#loader .l-logo path.roof{stroke:var(--lime);stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.2s ease forwards}
+#loader .l-logo path.roof2{stroke:var(--mauve2);animation-delay:.25s}
+@keyframes draw{to{stroke-dashoffset:0}}
+#loader .l-name{font-family:var(--font-d);font-weight:900;font-size:clamp(22px,4vw,34px);letter-spacing:.14em;text-transform:uppercase}
+#loader .l-name span{color:var(--lime)}
+#loader .l-bar{width:min(320px,70vw);height:3px;background:#232428;border-radius:99px;overflow:hidden}
+#loader .l-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--mauve2));animation:load 1.5s ease forwards}
+@keyframes load{to{width:100%}}
+#loader .l-sub{color:var(--gris);font-size:13px;letter-spacing:.3em;text-transform:uppercase}
+
+/* ---------- HEADER ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:900;transition:background .35s,border-color .35s,padding .35s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(11,11,13,.92);backdrop-filter:blur(14px);border-color:var(--ligne)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:13px}
+.logo-badge{width:52px;height:52px;border-radius:50%;background:#000;border:2px solid #2c2e33;display:flex;align-items:center;justify-content:center;flex:none}
+.logo-badge svg{width:34px;height:34px}
+.logo-txt{font-family:var(--font-d);line-height:1}
+.logo-txt .l1{font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:none;color:var(--blanc)}
+.logo-txt .l2{font-weight:900;font-size:27px;letter-spacing:.02em}
+.logo-txt .l2 em{font-style:normal;color:var(--lime)}
+.logo-txt .l3{font-size:9.5px;letter-spacing:.34em;color:var(--mauve2);text-transform:uppercase;margin-top:3px;font-weight:700}
+.nav-links{display:flex;gap:34px;font-weight:600;font-size:15px}
+.nav-links a{position:relative;padding:6px 0;color:#e8e8e4}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--lime);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:15px;padding:15px 26px;border-radius:99px;border:2px solid transparent;cursor:pointer;transition:transform .25s,background .25s,color .25s,border-color .25s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-lime{background:var(--lime);color:var(--noir)}
+.btn-lime:hover{background:var(--lime2);transform:translateY(-2px)}
+.btn-ghost{border-color:#3a3c42;color:var(--blanc);background:rgba(11,11,13,.35)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn-mauve{background:var(--mauve);color:#fff}
+.btn-mauve:hover{background:var(--mauve2);transform:translateY(-2px)}
+.btn-tel svg{width:17px;height:17px}
+#burger{display:none;background:none;border:0;width:46px;height:46px;cursor:pointer;flex:none}
+#burger span{display:block;width:26px;height:2px;background:var(--blanc);margin:6px auto;transition:.3s}
+#mobileMenu{display:none;background:var(--charbon);border-bottom:1px solid var(--ligne);padding:10px 0 22px}
+#mobileMenu a{display:block;padding:13px 4%;font-family:var(--font-d);font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-top:1px solid var(--ligne)}
+#mobileMenu.open{display:block}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:150px 0 0;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:112%;object-fit:cover;object-position:center 30%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,13,.62) 0%,rgba(11,11,13,.28) 40%,rgba(11,11,13,.88) 82%,var(--noir) 100%)}
+.hero-shingles{position:absolute;left:0;right:0;bottom:0;height:120px;z-index:1;opacity:.5;background:
+  repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.55) 118px 122px),
+  repeating-linear-gradient(0deg,#1d1f23 0 26px,#26282e 26px 30px);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 65%);mask-image:linear-gradient(180deg,transparent,#000 65%)}
+.hero-inner{position:relative;z-index:2;padding-bottom:64px}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;background:rgba(11,11,13,.55);border:1px solid #3a3c42;border-radius:99px;padding:8px 18px;font-size:13.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(6px)}
+.hero-kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(147,200,50,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(147,200,50,0)}100%{box-shadow:0 0 0 0 rgba(147,200,50,0)}}
+.hero h1{font-size:clamp(44px,7.4vw,96px);font-weight:900;margin:26px 0 8px;max-width:12.5em}
+.hero h1 .lime{color:var(--lime)}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--blanc)}
+.hero-sub{font-size:clamp(17px,2vw,21px);color:#d9d9d4;max-width:36em;margin:14px 0 34px}
+.hero-sub strong{color:var(--blanc)}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.hero-note{display:flex;align-items:center;gap:12px;margin-top:30px;color:var(--gris);font-size:14.5px;font-weight:500}
+.stars{color:var(--lime);letter-spacing:3px;font-size:16px}
+.hero-note b{color:var(--blanc)}
+
+/* ---------- MARQUEE ---------- */
+.marquee{background:var(--lime);color:var(--noir);overflow:hidden;padding:15px 0;transform:rotate(-1.1deg) scale(1.02);border-top:3px solid var(--noir);border-bottom:3px solid var(--noir);position:relative;z-index:3}
+.marquee-track{display:flex;gap:0;width:max-content;animation:mq 26s linear infinite}
+.marquee-track span{font-family:var(--font-d);font-weight:900;text-transform:uppercase;font-size:19px;letter-spacing:.06em;padding:0 26px;white-space:nowrap}
+.marquee-track span i{font-style:normal;color:var(--mauve)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- SECTIONS COMMUNES ---------- */
+.sec{padding:110px 0}
+.sec-head{max-width:760px;margin-bottom:54px}
+.sec-tag{display:inline-block;font-family:var(--font-d);font-weight:800;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--lime);border:1px solid #39402a;background:#161a10;padding:7px 16px;border-radius:99px;margin-bottom:20px}
+.sec-tag.mauve{color:var(--mauve2);border-color:#3d2444;background:#1a101f}
+.sec-head h2{font-size:clamp(32px,4.6vw,56px);font-weight:900}
+.sec-head h2 .lime{color:var(--lime)}
+.sec-head h2 .mauve{color:var(--mauve2)}
+.sec-head p{color:var(--gris);margin-top:16px;font-size:18px}
+.reveal{opacity:0;transform:translateY(36px)}
+
+/* ---------- CONFIANCE ---------- */
+.confiance{padding:64px 0 8px}
+.conf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.conf-item{background:var(--charbon);border:1px solid var(--ligne);border-radius:var(--radius);padding:26px 24px;display:flex;gap:16px;align-items:flex-start;transition:border-color .3s,transform .3s}
+.conf-item:hover{border-color:var(--lime);transform:translateY(-4px)}
+.conf-item .ic{width:46px;height:46px;flex:none;border-radius:12px;background:#1b2013;display:flex;align-items:center;justify-content:center}
+.conf-item .ic svg{width:24px;height:24px;stroke:var(--lime)}
+.conf-item h3{font-size:16.5px;margin-bottom:4px}
+.conf-item p{color:var(--gris);font-size:14.5px;line-height:1.5}
+
+/* ---------- SERVICES ---------- */
+.serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.serv-card{background:var(--charbon);border:1px solid var(--ligne);border-radius:var(--radius);overflow:hidden;position:relative;transition:transform .35s,border-color .35s}
+.serv-card:hover{transform:translateY(-7px);border-color:var(--lime)}
+.serv-card .ph{height:215px;overflow:hidden;position:relative}
+.serv-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.serv-card:hover .ph img{transform:scale(1.09)}
+.serv-card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(18,19,22,.85))}
+.serv-card .num{position:absolute;top:16px;left:16px;z-index:2;font-family:var(--font-d);font-weight:900;font-size:14px;background:var(--noir);color:var(--lime);border:1px solid #39402a;padding:6px 13px;border-radius:99px;letter-spacing:.1em}
+.serv-body{padding:26px 26px 30px}
+.serv-body h3{font-size:21px;margin-bottom:10px}
+.serv-body p{color:var(--gris);font-size:15.5px}
+.serv-body .plus{margin-top:16px;font-family:var(--font-d);font-weight:800;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.serv-card::before{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,var(--lime),var(--mauve2));transition:width .5s;z-index:3}
+.serv-card:hover::before{width:100%}
+
+/* ---------- AVANT / APRÈS ---------- */
+.ba-sec{background:linear-gradient(180deg,var(--noir),#0e0f11 30%,var(--noir))}
+.ba{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--ligne);aspect-ratio:16/8.2;min-height:340px;user-select:none;touch-action:none;cursor:ew-resize}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .after-wrap{position:absolute;inset:0;overflow:hidden}
+.ba .handle{position:absolute;top:0;bottom:0;width:3px;background:var(--lime);z-index:5;transform:translateX(-50%);box-shadow:0 0 24px rgba(0,0,0,.6)}
+.ba .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--lime);color:var(--noir);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:900;font-size:19px;box-shadow:0 8px 30px rgba(0,0,0,.5);border:3px solid var(--noir)}
+.ba .tag{position:absolute;top:18px;z-index:4;font-family:var(--font-d);font-weight:900;letter-spacing:.16em;font-size:13px;padding:8px 16px;border-radius:99px;background:rgba(11,11,13,.78);border:1px solid #3a3c42;backdrop-filter:blur(4px)}
+.ba .tag.avant{left:18px;color:#ffb3b3}
+.ba .tag.apres{right:18px;color:var(--lime)}
+.ba-caption{color:var(--gris2);font-size:13.5px;margin-top:14px;text-align:center}
+
+/* ---------- GALERIE ---------- */
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gal-item{border-radius:16px;overflow:hidden;position:relative;aspect-ratio:4/3;border:1px solid var(--ligne)}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gal-item:hover img{transform:scale(1.08)}
+.gal-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 13px;background:linear-gradient(180deg,transparent,rgba(11,11,13,.88));font-family:var(--font-d);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+.gal-item.wide{grid-column:span 2}
+
+/* ---------- PROCESSUS ---------- */
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:etape}
+.proc-item{background:var(--charbon);border:1px solid var(--ligne);border-radius:var(--radius);padding:30px 26px;position:relative;overflow:hidden}
+.proc-item::after{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--lime),transparent)}
+.proc-item:nth-child(2)::after{background:linear-gradient(90deg,var(--mauve2),transparent)}
+.proc-item:nth-child(3)::after{background:linear-gradient(90deg,var(--lime),transparent)}
+.proc-item:nth-child(4)::after{background:linear-gradient(90deg,var(--mauve2),transparent)}
+.proc-item .n{font-family:var(--font-d);font-weight:900;font-size:44px;color:transparent;-webkit-text-stroke:1.5px #3d4046;line-height:1}
+.proc-item h3{font-size:18px;margin:16px 0 8px}
+.proc-item p{color:var(--gris);font-size:15px}
+
+/* ---------- CHIFFRES ---------- */
+.chiffres{background:var(--charbon);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:74px 0}
+.chif-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;text-align:center}
+.chif .val{font-family:var(--font-d);font-weight:900;font-size:clamp(40px,5vw,62px);line-height:1;color:var(--blanc)}
+.chif .val .lime{color:var(--lime)}
+.chif .lbl{color:var(--gris);font-size:14.5px;margin-top:10px;font-weight:500}
+.chif .stars{font-size:19px}
+
+/* ---------- ZONES ---------- */
+.zones-flex{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.zone-chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.zone-chips span{font-family:var(--font-d);font-weight:700;font-size:15px;padding:11px 20px;border-radius:99px;border:1px solid var(--ligne);background:var(--charbon);transition:.3s;cursor:default}
+.zone-chips span:hover{border-color:var(--lime);color:var(--lime);transform:translateY(-3px)}
+.zone-chips span.principal{background:var(--lime);color:var(--noir);border-color:var(--lime)}
+.zones-img{border-radius:22px;overflow:hidden;border:1px solid var(--ligne);position:relative}
+.zones-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.zones-img::after{content:"Sorel-Tracy, Qc";position:absolute;left:16px;bottom:16px;background:rgba(11,11,13,.8);border:1px solid #3a3c42;padding:8px 16px;border-radius:99px;font-family:var(--font-d);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(4px)}
+
+/* ---------- AVIS ---------- */
+.avis-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.avis-card{background:var(--charbon);border:1px solid var(--ligne);border-radius:22px;padding:40px;text-align:center;position:relative;overflow:hidden}
+.avis-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--lime)}
+.avis-card.mauve::before{background:var(--mauve2)}
+.avis-card .src{font-family:var(--font-d);font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:13px;color:var(--gris)}
+.avis-card .note{font-family:var(--font-d);font-weight:900;font-size:74px;line-height:1.05;margin:10px 0 2px}
+.avis-card .note small{font-size:30px;color:var(--gris)}
+.avis-card .stars{font-size:24px}
+.avis-card p{color:var(--gris);margin-top:12px;font-size:15.5px}
+
+/* ---------- CONTACT ---------- */
+.contact-sec{background:linear-gradient(180deg,var(--noir),#101208 130%)}
+.contact-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:54px;align-items:start}
+.coord{display:flex;flex-direction:column;gap:16px;margin-top:8px}
+.coord a,.coord .row{display:flex;gap:16px;align-items:center;background:var(--charbon);border:1px solid var(--ligne);border-radius:16px;padding:19px 22px;transition:border-color .3s}
+.coord a:hover{border-color:var(--lime)}
+.coord .ic{width:48px;height:48px;flex:none;border-radius:12px;background:#1b2013;display:flex;align-items:center;justify-content:center}
+.coord .ic svg{width:23px;height:23px;stroke:var(--lime)}
+.coord .ic.mauve{background:#221126}
+.coord .ic.mauve svg{stroke:var(--mauve2)}
+.coord small{display:block;color:var(--gris);font-size:13px;text-transform:uppercase;letter-spacing:.14em;font-weight:600}
+.coord strong{font-family:var(--font-d);font-size:19px;font-weight:800}
+form{background:var(--charbon);border:1px solid var(--ligne);border-radius:22px;padding:36px}
+form h3{font-size:23px;margin-bottom:6px}
+form .fsub{color:var(--gris);font-size:15px;margin-bottom:24px}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f-field{display:flex;flex-direction:column;gap:7px}
+.f-field.full{grid-column:1/-1}
+.f-field label{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.f-field input,.f-field select,.f-field textarea{background:var(--noir);border:1px solid var(--ligne);border-radius:12px;padding:14px 16px;color:var(--blanc);font-family:var(--font-b);font-size:16px;transition:border-color .25s;width:100%}
+.f-field input:focus,.f-field select:focus,.f-field textarea:focus{outline:none;border-color:var(--lime)}
+.f-field textarea{resize:vertical;min-height:110px}
+form .btn{width:100%;justify-content:center;margin-top:22px;font-size:16px;padding:17px}
+#formOk{display:none;background:#16210d;border:1px solid var(--lime);color:#dff0bd;border-radius:14px;padding:18px 20px;margin-top:20px;font-size:15.5px}
+#formOk strong{color:var(--lime2)}
+
+/* ---------- FOOTER ---------- */
+footer{background:#080809;border-top:1px solid var(--ligne);padding:64px 0 0}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:44px;padding-bottom:48px}
+.foot-grid h4{font-size:15px;letter-spacing:.16em;margin-bottom:18px;color:var(--blanc)}
+.foot-grid p,.foot-grid a{color:var(--gris);font-size:15.5px}
+.foot-grid ul{list-style:none}
+.foot-grid li{margin-bottom:10px}
+.foot-grid a:hover{color:var(--lime)}
+.foot-desc{max-width:34em;margin-top:16px}
+.foot-bottom{border-top:1px solid var(--ligne);padding:24px 0 30px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--gris2);font-size:13.5px}
+.maquette{margin-top:14px;color:var(--gris2);font-size:13px;border:1px dashed #33353b;border-radius:12px;padding:13px 16px;max-width:640px}
+
+/* ---------- BOUTON APPEL MOBILE ---------- */
+#callBar{position:fixed;left:12px;right:12px;bottom:12px;z-index:950;display:none}
+#callBar a{flex:1;justify-content:center}
+#callBar .b1{flex:1.2}
+#callBar{gap:10px}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1020px){
+  .conf-grid,.proc-grid{grid-template-columns:repeat(2,1fr)}
+  .serv-grid{grid-template-columns:repeat(2,1fr)}
+  .gal-grid{grid-template-columns:repeat(2,1fr)}
+  .chif-grid{grid-template-columns:repeat(2,1fr);gap:36px}
+  .zones-flex,.contact-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .nav-links{display:none}
+  .nav-cta .btn-tel{display:none}
+  #burger{display:block}
+  .sec{padding:74px 0}
+  .hero{padding-top:120px}
+  .conf-grid,.serv-grid,.proc-grid,.avis-grid{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  #callBar{display:flex}
+  body{padding-bottom:74px}
+  .ba{aspect-ratio:4/3.4}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <svg class="l-logo" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="47" fill="#000" stroke="#2c2e33" stroke-width="2"/>
+    <path class="roof" d="M22 56 L50 30 L78 56"/>
+    <path class="roof roof2" d="M33 56 L50 40 L67 56 L67 70 L33 70 Z"/>
+  </svg>
+  <div class="l-name">Toitures <span>edm</span></div>
+  <div class="l-bar"><i></i></div>
+  <div class="l-sub">Couvreur spécialisé</div>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#accueil" aria-label="Toitures E.D.M inc. — accueil">
+      <span class="logo-badge">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M14 54 L50 20 L86 54" fill="none" stroke="#93c832" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M30 54 L50 35 L70 54 L70 76 L30 76 Z" fill="none" stroke="#b45cc9" stroke-width="6" stroke-linejoin="round"/>
+          <rect x="45" y="60" width="10" height="16" fill="#93c832"/>
+        </svg>
+      </span>
+      <span class="logo-txt">
+        <span class="l1">Toitures</span><br>
+        <span class="l2">ed<em>m</em></span>
+        <span class="l3" style="display:block">Couvreur spécialisé</span>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#processus">Notre approche</a>
+      <a href="#zones">Zones desservies</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-lime btn-tel" href="tel:+14508810590">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        450-881-0590
+      </a>
+      <button id="burger" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#realisations">Réalisations</a>
+    <a href="#processus">Notre approche</a>
+    <a href="#zones">Zones desservies</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+14508810590" style="color:var(--lime)">Appeler : 450-881-0590</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-bg"><img id="heroImg" src="images/hero.jpg" alt="Couvreur qui pose des bardeaux d'asphalte neufs sur un toit résidentiel"></div>
+  <div class="hero-shingles"></div>
+  <div class="wrap hero-inner">
+    <span class="hero-kicker"><span class="dot"></span> Sorel-Tracy &middot; Toujours ouvert</span>
+    <h1>Un toit solide,<br>posé par des <span class="lime">spécialistes</span>.</h1>
+    <p class="hero-sub">Bardeaux, tôle ou toit plat : <strong>Toitures E.D.M inc.</strong> installe, répare et inspecte les toitures résidentielles à Sorel-Tracy et dans les environs. Travail propre, fait par un couvreur spécialisé licencié RBQ.</p>
+    <div class="hero-btns">
+      <a class="btn btn-lime" href="#contact">Demander une soumission</a>
+      <a class="btn btn-ghost" href="tel:+14508810590">450-881-0590</a>
+    </div>
+    <div class="hero-note">
+      <span class="stars" aria-hidden="true">★★★★★</span>
+      <span><b>4,8 / 5</b> sur Google &middot; 40 avis clients &middot; Estimation gratuite</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="mqTrack">
+    <span>Bardeaux d'asphalte <i>•</i></span><span>Toiture de métal <i>•</i></span><span>Toit plat <i>•</i></span><span>Réparations <i>•</i></span><span>Inspection <i>•</i></span><span>Revêtement extérieur <i>•</i></span><span>Gouttières <i>•</i></span><span>Estimation gratuite <i>•</i></span>
+  </div>
+</div>
+
+<!-- CONFIANCE -->
+<section class="confiance">
+  <div class="wrap conf-grid">
+    <div class="conf-item reveal">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <div><h3>Licencié RBQ</h3><p>Entrepreneur licencié auprès de la Régie du bâtiment du Québec : RBQ 5828-1072-01.</p></div>
+    </div>
+    <div class="conf-item reveal">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+      <div><h3>Inspection et estimation</h3><p>On monte sur le toit, on vérifie l'état réel de la couverture et on vous remet une estimation gratuite.</p></div>
+    </div>
+    <div class="conf-item reveal">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+      <div><h3>4,8 / 5 sur Google</h3><p>40 avis clients sur Google et une page Facebook active : la réputation se vérifie en deux clics.</p></div>
+    </div>
+    <div class="conf-item reveal">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+      <div><h3>Toujours ouvert</h3><p>Une infiltration, ça n'attend pas. L'entreprise affiche « toujours ouvert » : appelez, on vous répond.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Nos services</span>
+      <h2>Tout ce qui se passe <span class="lime">sur votre toit</span></h2>
+      <p>Du remplacement complet à la petite réparation qui évite le dégât d'eau, l'équipe d'E.D.M s'occupe de la couverture et de l'enveloppe de votre maison.</p>
+    </div>
+    <div class="serv-grid">
+      <article class="serv-card reveal">
+        <div class="ph"><span class="num">01</span><img src="images/chantier.jpg" alt="Pose de bardeaux d'asphalte neufs sur un toit en pente" loading="lazy"></div>
+        <div class="serv-body">
+          <h3>Bardeaux d'asphalte</h3>
+          <p>Remplacement complet ou pose neuve en bardeaux architecturaux : membrane, ventilation et solins refaits selon les règles de l'art.</p>
+          <div class="plus">Résidentiel</div>
+        </div>
+      </article>
+      <article class="serv-card reveal">
+        <div class="ph"><span class="num">02</span><img src="images/reparation.jpg" alt="Pose d'une toiture de métal par deux couvreurs" loading="lazy" style="object-position:center 68%"></div>
+        <div class="serv-body">
+          <h3>Toiture de métal</h3>
+          <p>La tôle, c'est la spécialité maison : un revêtement durable, pensé pour les hivers d'ici, qui règle la question du toit pour longtemps.</p>
+          <div class="plus">Tôle et acier</div>
+        </div>
+      </article>
+      <article class="serv-card reveal">
+        <div class="ph"><span class="num">03</span><img src="images/equipe.jpg" alt="Couvreurs au travail sur un toit plat" loading="lazy" style="object-position:center 88%"></div>
+        <div class="serv-body">
+          <h3>Toit plat</h3>
+          <p>Réfection et réparation de toits plats résidentiels et de petits bâtiments : étanchéité vérifiée, drainage corrigé, finition propre.</p>
+          <div class="plus">Étanchéité</div>
+        </div>
+      </article>
+      <article class="serv-card reveal">
+        <div class="ph"><span class="num">04</span><img src="images/install.jpg" alt="Chantier de réparation et de réfection de toiture résidentielle" loading="lazy"></div>
+        <div class="serv-body">
+          <h3>Réparations et inspection</h3>
+          <p>Bardeaux envolés, solin qui coule, infiltration localisée : on inspecte, on trouve la source et on répare avant que ça s'étende.</p>
+          <div class="plus">Infiltrations</div>
+        </div>
+      </article>
+      <article class="serv-card reveal">
+        <div class="ph"><span class="num">05</span><img src="images/moderne.jpg" alt="Maison avec revêtement extérieur et toiture en bon état" loading="lazy"></div>
+        <div class="serv-body">
+          <h3>Revêtement extérieur</h3>
+          <p>La licence de l'entreprise couvre aussi le revêtement extérieur : on termine l'enveloppe de la maison, du toit aux murs.</p>
+          <div class="plus">Enveloppe complète</div>
+        </div>
+      </article>
+      <article class="serv-card reveal">
+        <div class="ph"><span class="num">06</span><img src="images/maison.jpg" alt="Maison avec gouttières et finition de toit soignées" loading="lazy" style="object-position:center 30%"></div>
+        <div class="serv-body">
+          <h3>Gouttières et finition</h3>
+          <p>Gouttières, fascias, soffites et calfeutrage : les détails qui gardent l'eau loin de la structure et qui finissent le travail proprement.</p>
+          <div class="plus">Finition soignée</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- AVANT / APRÈS -->
+<section class="sec ba-sec" id="realisations">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag mauve">Réalisations</span>
+      <h2>De la toiture en fin de vie <span class="mauve">au toit neuf</span></h2>
+      <p>Faites glisser le curseur : à gauche, un revêtement en fin de vie; à droite, le résultat après une réfection complète en bardeaux.</p>
+    </div>
+    <div class="ba reveal" id="baBox">
+      <img src="images/maison.jpg" alt="Maison avec une toiture neuve en bardeaux après réfection">
+      <div class="after-wrap" id="baAvantWrap">
+        <img src="images/avant.jpg" alt="Toiture vieillissante en fin de vie avant réfection" id="baAvantImg">
+      </div>
+      <span class="tag avant">Avant</span>
+      <span class="tag apres">Après</span>
+      <div class="handle" id="baHandle"><div class="knob">&#8596;</div></div>
+    </div>
+    <p class="ba-caption">Glissez pour comparer. Photos d'illustration libres de droits.</p>
+
+    <div class="gal-grid" style="margin-top:44px">
+      <figure class="gal-item wide reveal"><img src="images/hero.jpg" alt="Pose de bardeaux architecturaux au cloueur pneumatique" loading="lazy"><figcaption>Pose de bardeaux</figcaption></figure>
+      <figure class="gal-item reveal"><img src="images/chantier.jpg" alt="Chantier de réfection de toiture en cours" loading="lazy"><figcaption>Réfection complète</figcaption></figure>
+      <figure class="gal-item reveal"><img src="images/reparation.jpg" alt="Couvreurs qui installent une toiture de métal" loading="lazy"><figcaption>Toiture de métal</figcaption></figure>
+      <figure class="gal-item reveal"><img src="images/maison.jpg" alt="Résultat final d'une toiture de maison" loading="lazy"><figcaption>Résultat final</figcaption></figure>
+      <figure class="gal-item reveal"><img src="images/equipe.jpg" alt="Couvreurs sur un toit plat" loading="lazy"><figcaption>Toit plat</figcaption></figure>
+      <figure class="gal-item wide reveal"><img src="images/install.jpg" alt="Chantier de réfection de toiture résidentielle en cours" loading="lazy"><figcaption>Chantier résidentiel</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSUS -->
+<section class="sec" id="processus" style="padding-top:30px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Notre approche</span>
+      <h2>Simple, du premier appel <span class="lime">au dernier clou</span></h2>
+    </div>
+    <div class="proc-grid">
+      <div class="proc-item reveal"><div class="n">01</div><h3>Vous appelez</h3><p>Un coup de fil au 450-881-0590 ou le formulaire ci-dessous : décrivez le problème ou le projet, on s'occupe du reste.</p></div>
+      <div class="proc-item reveal"><div class="n">02</div><h3>Inspection sur le toit</h3><p>On monte vérifier l'état réel de la couverture : bardeaux, solins, ventilation, signes d'infiltration. Estimation gratuite.</p></div>
+      <div class="proc-item reveal"><div class="n">03</div><h3>Les travaux</h3><p>Pose ou réparation faite par un couvreur spécialisé, avec les bons matériaux pour le type de toit et un chantier protégé.</p></div>
+      <div class="proc-item reveal"><div class="n">04</div><h3>Finition et nettoyage</h3><p>Vérification finale avec vous, ramassage complet du chantier : il ne reste que le toit neuf.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHIFFRES -->
+<section class="chiffres">
+  <div class="wrap chif-grid">
+    <div class="chif reveal"><div class="val"><span class="count" data-target="4.8" data-dec="1">0</span><span class="lime"> / 5</span></div><div class="stars">★★★★★</div><div class="lbl">Note moyenne sur Google</div></div>
+    <div class="chif reveal"><div class="val"><span class="count" data-target="40">0</span></div><div class="lbl">Avis clients sur Google</div></div>
+    <div class="chif reveal"><div class="val"><span class="count" data-target="3">0</span></div><div class="lbl">Régions desservies : Montérégie, Centre-du-Québec, Mauricie</div></div>
+    <div class="chif reveal"><div class="val"><span class="count" data-target="7">0</span><span class="lime"> j / 7</span></div><div class="lbl">« Toujours ouvert », selon la page de l'entreprise</div></div>
+  </div>
+</section>
+
+<!-- ZONES -->
+<section class="sec" id="zones">
+  <div class="wrap zones-flex">
+    <div class="reveal">
+      <span class="sec-tag">Zones desservies</span>
+      <h2 style="font-size:clamp(30px,4.2vw,50px);font-weight:900;margin-bottom:16px">Basés à Sorel-Tracy, <span class="lime">sur les toits du coin</span></h2>
+      <p style="color:var(--gris);font-size:18px;margin-bottom:26px">L'entreprise est établie à Sorel-Tracy et se déplace dans la Montérégie, le Centre-du-Québec et la Mauricie, notamment à :</p>
+      <div class="zone-chips">
+        <span class="principal">Sorel-Tracy</span>
+        <span>Berthierville</span>
+        <span>Boucherville</span>
+        <span>Lac-aux-Sables</span>
+        <span>Montérégie</span>
+        <span>Centre-du-Québec</span>
+        <span>Mauricie</span>
+      </div>
+      <p style="color:var(--gris2);font-size:14.5px;margin-top:22px">Votre ville n'est pas dans la liste? Appelez : si le toit est dans le secteur, on trouvera le moyen de passer.</p>
+    </div>
+    <div class="zones-img reveal"><img src="images/moderne.jpg" alt="Maison de la région de Sorel-Tracy avec toiture et revêtement en bon état" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="sec" id="avis" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag mauve">Avis clients</span>
+      <h2>Une réputation qui se <span class="mauve">vérifie</span></h2>
+      <p>Pas de beaux discours : les notes publiques de l'entreprise, telles qu'affichées sur Google et Facebook.</p>
+    </div>
+    <div class="avis-grid">
+      <div class="avis-card reveal">
+        <div class="src">Google</div>
+        <div class="note">4,8<small> / 5</small></div>
+        <div class="stars">★★★★★</div>
+        <p>40 avis clients sur la fiche Google de Toitures E.D.M inc. à Sorel-Tracy.</p>
+      </div>
+      <div class="avis-card mauve reveal">
+        <div class="src">Facebook</div>
+        <div class="note">169</div>
+        <div class="stars" style="color:var(--mauve2)">Abonnés</div>
+        <p>Une page active où l'entreprise montre ses chantiers et répond aux messages, en plus de ses 4 avis Facebook.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec contact-sec" id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Contact</span>
+      <h2>Demandez votre <span class="lime">soumission gratuite</span></h2>
+      <p>Par téléphone, par courriel ou avec le formulaire : décrivez votre toit, on vous rappelle pour l'inspection.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="coord reveal">
+        <a href="tel:+14508810590">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span><small>Téléphone</small><strong>450-881-0590</strong></span>
+        </a>
+        <a href="mailto:toitures.edm@outlook.com">
+          <span class="ic mauve"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+          <span><small>Courriel</small><strong>toitures.edm@outlook.com</strong></span>
+        </a>
+        <div class="row">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <span><small>Secteur</small><strong>Sorel-Tracy, Québec</strong></span>
+        </div>
+        <div class="row">
+          <span class="ic mauve"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span><small>Licence RBQ</small><strong>5828-1072-01</strong></span>
+        </div>
+      </div>
+      <form id="quoteForm" class="reveal" novalidate>
+        <h3>Parlez-nous de votre toit</h3>
+        <p class="fsub">Quelques infos, et l'équipe vous rappelle pour planifier l'inspection et l'estimation gratuite.</p>
+        <div class="f-grid">
+          <div class="f-field"><label for="fNom">Nom</label><input id="fNom" name="nom" type="text" placeholder="Votre nom" required></div>
+          <div class="f-field"><label for="fTel">Téléphone</label><input id="fTel" name="tel" type="tel" placeholder="450-000-0000" required></div>
+          <div class="f-field full"><label for="fCourriel">Courriel</label><input id="fCourriel" name="courriel" type="email" placeholder="vous@exemple.ca"></div>
+          <div class="f-field full"><label for="fType">Type de travaux</label>
+            <select id="fType" name="type">
+              <option>Remplacement de toiture — bardeaux</option>
+              <option>Toiture de métal</option>
+              <option>Toit plat</option>
+              <option>Réparation / infiltration</option>
+              <option>Inspection de toiture</option>
+              <option>Revêtement extérieur</option>
+              <option>Gouttières et finition</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="f-field full"><label for="fMsg">Votre projet</label><textarea id="fMsg" name="message" placeholder="Ex. : toit de bardeaux d'environ 15 ans, quelques bardeaux envolés du côté sud..."></textarea></div>
+        </div>
+        <button class="btn btn-lime" type="submit">Envoyer ma demande</button>
+        <div id="formOk" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#accueil">
+          <span class="logo-badge">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M14 54 L50 20 L86 54" fill="none" stroke="#93c832" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M30 54 L50 35 L70 54 L70 76 L30 76 Z" fill="none" stroke="#b45cc9" stroke-width="6" stroke-linejoin="round"/>
+              <rect x="45" y="60" width="10" height="16" fill="#93c832"/>
+            </svg>
+          </span>
+          <span class="logo-txt">
+            <span class="l1">Toitures</span><br>
+            <span class="l2">ed<em>m</em></span>
+            <span class="l3" style="display:block">Couvreur spécialisé</span>
+          </span>
+        </a>
+        <p class="foot-desc">Couvreur spécialisé à Sorel-Tracy : bardeaux, tôle, toit plat, réparations et revêtement extérieur. Estimation gratuite.</p>
+        <p class="maquette">Maquette de démonstration réalisée à titre d'aperçu. Photos d'illustration libres de droits (Pexels, Unsplash) — ce ne sont pas les photos de l'entreprise.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#realisations">Réalisations</a></li>
+          <li><a href="#processus">Notre approche</a></li>
+          <li><a href="#zones">Zones desservies</a></li>
+          <li><a href="#contact">Soumission gratuite</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Coordonnées</h4>
+        <ul>
+          <li><a href="tel:+14508810590">450-881-0590</a></li>
+          <li><a href="mailto:toitures.edm@outlook.com">toitures.edm@outlook.com</a></li>
+          <li>Sorel-Tracy, Québec</li>
+          <li>RBQ : 5828-1072-01</li>
+          <li>Toujours ouvert</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Toitures E.D.M inc. Tous droits réservés.</span>
+      <span>Couvreur spécialisé — Sorel-Tracy</span>
+    </div>
+  </div>
+</footer>
+
+<!-- BARRE D'APPEL MOBILE -->
+<div id="callBar">
+  <a class="btn btn-lime b1" href="tel:+14508810590">Appeler</a>
+  <a class="btn btn-mauve" href="#contact">Soumission</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  /* Loader */
+  var loader=document.getElementById('loader');
+  function hideLoader(){ if(loader){ loader.classList.add('done'); setTimeout(function(){ loader.style.display='none'; },800); } }
+  window.addEventListener('load',function(){ setTimeout(hideLoader,1500); });
+  setTimeout(hideLoader,3800);
+
+  /* Header */
+  var header=document.getElementById('header');
+  function onScroll(){ if(window.scrollY>40){ header.classList.add('scrolled'); } else { header.classList.remove('scrolled'); } }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* Menu mobile */
+  var burger=document.getElementById('burger'), mm=document.getElementById('mobileMenu');
+  burger.addEventListener('click',function(){ mm.classList.toggle('open'); });
+  mm.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ mm.classList.remove('open'); }); });
+
+  /* Marquee : duplication pour boucle infinie */
+  var mq=document.getElementById('mqTrack');
+  mq.innerHTML+=mq.innerHTML;
+
+  /* Parallaxe hero */
+  var heroImg=document.getElementById('heroImg');
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY;
+    if(y<window.innerHeight*1.2){ heroImg.style.transform='translateY('+(y*0.22)+'px)'; }
+  },{passive:true});
+
+  /* Révélations GSAP */
+  if(window.gsap && window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray('.reveal').forEach(function(el){
+      gsap.to(el,{opacity:1,y:0,duration:0.95,ease:'power3.out',
+        scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+    });
+    gsap.from('.hero-inner > *',{opacity:0,y:44,duration:1.05,stagger:0.13,ease:'power3.out',delay:1.55});
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.style.opacity=1; el.style.transform='none'; });
+  }
+
+  /* Compteurs */
+  var counters=document.querySelectorAll('.count');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el=en.target; io.unobserve(el);
+      var target=parseFloat(el.getAttribute('data-target'));
+      var dec=parseInt(el.getAttribute('data-dec')||'0',10);
+      var t0=null,dur=1500;
+      function step(ts){
+        if(!t0)t0=ts;
+        var p=Math.min((ts-t0)/dur,1);
+        var eased=1-Math.pow(1-p,3);
+        el.textContent=(target*eased).toFixed(dec).replace('.',',');
+        if(p<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  },{threshold:0.5});
+  counters.forEach(function(c){ io.observe(c); });
+
+  /* Avant / Après */
+  var ba=document.getElementById('baBox'),
+      wrapA=document.getElementById('baAvantWrap'),
+      handle=document.getElementById('baHandle'),
+      dragging=false;
+  function setBA(clientX){
+    var r=ba.getBoundingClientRect();
+    var p=((clientX-r.left)/r.width)*100;
+    p=Math.max(2,Math.min(98,p));
+    wrapA.style.clipPath='inset(0 '+(100-p)+'% 0 0)';
+    handle.style.left=p+'%';
+  }
+  function start(e){ dragging=true; setBA(e.touches?e.touches[0].clientX:e.clientX); }
+  function move(e){ if(!dragging) return; setBA(e.touches?e.touches[0].clientX:e.clientX); }
+  function end(){ dragging=false; }
+  ba.addEventListener('mousedown',start);
+  ba.addEventListener('touchstart',start,{passive:true});
+  window.addEventListener('mousemove',move);
+  window.addEventListener('touchmove',move,{passive:true});
+  window.addEventListener('mouseup',end);
+  window.addEventListener('touchend',end);
+  wrapA.style.clipPath='inset(0 50% 0 0)';
+  handle.style.left='50%';
+
+  /* Formulaire (simulation) */
+  var form=document.getElementById('quoteForm'), ok=document.getElementById('formOk');
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var nom=document.getElementById('fNom').value.trim();
+    var tel=document.getElementById('fTel').value.trim();
+    if(!nom || !tel){
+      ok.style.display='block';
+      ok.style.borderColor='#c95555';
+      ok.style.background='#2a1113';
+      ok.innerHTML='<strong>Petit oubli :</strong> indiquez au moins votre nom et votre téléphone pour qu\u2019on puisse vous rappeler.';
+      return;
+    }
+    ok.style.display='block';
+    ok.style.borderColor='var(--lime)';
+    ok.style.background='#16210d';
+    ok.innerHTML='<strong>Merci, '+nom.split(' ')[0]+'!</strong> Votre demande est bien notée. Un membre de l\u2019équipe vous rappelle au '+tel+' pour planifier l\u2019inspection et l\u2019estimation gratuite. (Formulaire en simulation dans cette maquette de démonstration.)';
+    form.querySelector('button[type=submit]').textContent='Demande envoyée';
+  });
+})();
+</script>
+</body>
+</html>
