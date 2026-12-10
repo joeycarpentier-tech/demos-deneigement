@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solupro Électrique — Maître électricien à Beloeil | Résidentiel, commercial, industriel, institutionnel</title>
+<meta name="description" content="Solupro Électrique à Beloeil, Rive-Sud de Montréal. Entreprise fondée par Yannick Dubois, maître électricien comptant plus de 25 ans d'expérience. Service électrique résidentiel, commercial, industriel et institutionnel.">
+<style>
+:root{
+  --marine:#04142e; --marine2:#071e42; --marine3:#0b2a57; --bleu:#155eef;
+  --eclair:#ffd60a; --ambre:#ffb703; --cyan:#38e1ff;
+  --glace:#eef4ff; --glace2:#dbe7fb; --gris:#9db4d6; --gris2:#c7d7f2;
+  --encre:#0a1d3a; --ligne:rgba(255,255,255,.13); --ligne-noire:rgba(10,29,58,.13);
+  --rayon:18px; --ombre:0 28px 64px rgba(0,0,0,.42);
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--marine);color:var(--glace);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin:0 auto}
+::selection{background:var(--eclair);color:var(--marine)}
+
+/* ===== LOADING SCREEN ===== */
+#loader{position:fixed;inset:0;z-index:400;background:radial-gradient(820px 520px at 50% 18%,#0b2a57,#04142e 72%);display:grid;place-items:center;transition:opacity .6s ease,visibility .6s;animation:loaderFailsafe .6s ease 3.4s forwards}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+.loader-boite{text-align:center;width:min(440px,88vw)}
+.loader-eclair{width:92px;height:92px;margin:0 auto 1.2rem;position:relative}
+.loader-eclair::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(56,225,255,.35);animation:anneau 1.6s ease-out infinite}
+.loader-eclair::after{content:"";position:absolute;inset:12px;border-radius:50%;border:2px dashed rgba(255,214,10,.45);animation:tourne 5s linear infinite}
+@keyframes anneau{0%{transform:scale(.82);opacity:1}100%{transform:scale(1.28);opacity:0}}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.loader-eclair svg{width:54px;height:54px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 18px rgba(255,214,10,.75));animation:pulseEclair 1s ease-in-out infinite}
+@keyframes pulseEclair{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.12)}}
+.loader-logo{font-weight:900;font-size:clamp(2.3rem,8vw,3.5rem);letter-spacing:.05em;color:#fff;line-height:1;text-transform:uppercase}
+.loader-logo span{color:var(--eclair)}
+.loader-sous{letter-spacing:.42em;text-transform:uppercase;font-size:.76rem;color:var(--gris2);margin-top:.6rem}
+.loader-circuit{display:flex;align-items:center;gap:0;width:min(340px,82vw);margin:1.9rem auto .8rem}
+.loader-circuit i{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);flex:0 0 9px}
+.loader-circuit b{flex:1;height:3px;background:linear-gradient(90deg,var(--cyan),var(--eclair),var(--ambre));background-size:200% 100%;animation:courant 1.2s linear infinite;border-radius:99px}
+@keyframes courant{to{background-position:-200% 0}}
+.loader-txt{color:var(--gris);font-size:.74rem;letter-spacing:.32em;text-transform:uppercase}
+
+/* ===== Bandeau maquette ===== */
+.bandeau-maquette{position:relative;z-index:60;background:repeating-linear-gradient(-45deg,var(--eclair) 0 18px,#e8be00 18px 36px);color:var(--marine);text-align:center;font-weight:700;font-size:.92rem;padding:.65rem 1rem}
+.bandeau-maquette span{background:rgba(4,20,46,.94);color:#fff;padding:.28rem .95rem;border-radius:999px;display:inline-block}
+
+/* ===== Navigation ===== */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(4,20,46,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne);transition:box-shadow .3s}
+header.nav.defile{box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+.logo{display:flex;align-items:center;gap:.85rem}
+.logo-mark{width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:linear-gradient(145deg,var(--eclair),var(--ambre));display:grid;place-items:center;box-shadow:0 10px 28px rgba(255,214,10,.35);clip-path:polygon(0 0,100% 0,100% 82%,82% 100%,0 100%)}
+.logo-mark svg{width:30px;height:30px}
+.logo-texte strong{display:block;font-size:1.12rem;letter-spacing:.04em;line-height:1.15;color:#fff;text-transform:uppercase}
+.logo-texte strong em{color:var(--eclair);font-style:normal}
+.logo-texte small{color:var(--gris);font-size:.76rem;letter-spacing:.18em;text-transform:uppercase}
+nav.liens{display:flex;gap:1.6rem;font-size:.95rem;font-weight:600}
+nav.liens a{color:var(--gris2);padding:.35rem 0;border-bottom:2px solid transparent;transition:.25s}
+nav.liens a:hover{color:#fff;border-color:var(--eclair)}
+.nav-actions{display:flex;align-items:center;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.55rem;font-weight:800;border-radius:999px;padding:.82rem 1.55rem;border:2px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;font-size:.98rem;font-family:inherit}
+.btn-eclair{background:linear-gradient(135deg,var(--eclair),var(--ambre));color:var(--marine);box-shadow:0 12px 32px rgba(255,183,3,.34)}
+.btn-eclair:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(255,183,3,.48)}
+.btn-contour{border-color:rgba(255,255,255,.35);color:#fff;background:transparent}
+.btn-contour:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn-tel{padding:.65rem 1.2rem}
+.burger{display:none;background:none;border:1px solid var(--ligne);border-radius:10px;width:46px;height:46px;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:#fff;margin:5px auto;transition:.3s}
+
+/* ===== Hero ===== */
+.hero{position:relative;padding:5.5rem 0 0;overflow:hidden;background:radial-gradient(920px 500px at 88% -10%,rgba(255,214,10,.20),transparent 60%),radial-gradient(780px 540px at -10% 35%,rgba(21,94,239,.38),transparent 62%),linear-gradient(180deg,#081f45,var(--marine))}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 54px,rgba(56,225,255,.05) 54px 55px),repeating-linear-gradient(90deg,transparent 0 54px,rgba(56,225,255,.05) 54px 55px);pointer-events:none}
+#electrons{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85}
+.hero-grille{display:grid;grid-template-columns:1.05fr .95fr;gap:3.2rem;align-items:center;position:relative;z-index:2}
+.surtitle{display:inline-flex;align-items:center;gap:.6rem;color:var(--eclair);font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-size:.79rem;border:1px solid rgba(255,214,10,.45);padding:.45rem 1rem;border-radius:999px;background:rgba(255,214,10,.08)}
+.surtitle::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--eclair);box-shadow:0 0 0 5px rgba(255,214,10,.18);animation:clignote 2.2s ease-in-out infinite}
+@keyframes clignote{0%,100%{box-shadow:0 0 0 4px rgba(255,214,10,.22)}50%{box-shadow:0 0 0 9px rgba(255,214,10,.05)}}
+h1{font-size:clamp(2.4rem,5.2vw,4rem);line-height:1.06;letter-spacing:-.02em;margin:1.3rem 0 1.1rem;color:#fff}
+h1 .accent{color:var(--eclair)}
+h1 .accent-cyan{color:var(--cyan)}
+.hero p.intro{color:var(--gris2);font-size:1.13rem;max-width:34rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:1rem;margin:2rem 0 2.2rem}
+.hero-points{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;border-top:1px solid var(--ligne);padding-top:1.6rem}
+.hero-points div strong{display:block;font-size:1.5rem;color:#fff;line-height:1.15}
+.hero-points div strong em{color:var(--eclair);font-style:normal}
+.hero-points div span{color:var(--gris);font-size:.88rem}
+.hero-visuel{position:relative}
+.hero-photo{border-radius:24px;overflow:hidden;box-shadow:var(--ombre);border:1px solid var(--ligne);aspect-ratio:4/4.55;position:relative}
+.hero-photo img{width:100%;height:112%;object-fit:cover;will-change:transform}
+.hero-photo::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(180deg,transparent,rgba(4,20,46,.72))}
+.carte-flottante{position:absolute;left:-1.6rem;bottom:2rem;background:rgba(7,30,66,.96);border:1px solid var(--ligne);border-left:4px solid var(--eclair);border-radius:14px;padding:1rem 1.2rem;box-shadow:var(--ombre);max-width:19.5rem;z-index:3}
+.carte-flottante strong{display:block;color:#fff}
+.carte-flottante span{color:var(--gris2);font-size:.9rem}
+.badge-lieu{position:absolute;top:1.2rem;right:1.2rem;background:#fff;color:var(--marine);border-radius:12px;padding:.6rem .95rem;font-weight:800;font-size:.92rem;box-shadow:var(--ombre);z-index:3}
+.badge-lieu small{display:block;font-weight:600;color:#5b6f92;letter-spacing:.08em;text-transform:uppercase;font-size:.66rem}
+.etiquette-photo{position:absolute;left:1rem;bottom:.85rem;z-index:3;color:rgba(255,255,255,.85);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+/* Trace de circuit animée sous le hero */
+.trace{margin-top:4rem;position:relative;z-index:2;border:1px solid var(--ligne);border-bottom:none;border-radius:16px 16px 0 0;background:rgba(7,30,66,.72);padding:1.15rem 1.4rem;overflow:hidden}
+.trace svg{width:100%;height:56px;display:block}
+.trace .fil{fill:none;stroke:rgba(56,225,255,.35);stroke-width:2.4}
+.trace .courant{fill:none;stroke:var(--eclair);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:26 320;animation:traceCourant 3.2s linear infinite;filter:drop-shadow(0 0 6px rgba(255,214,10,.8))}
+@keyframes traceCourant{to{stroke-dashoffset:-346}}
+.trace .noeud{fill:var(--marine);stroke:var(--cyan);stroke-width:2.4}
+.trace .noeud-jaune{fill:var(--eclair);stroke:#fff;stroke-width:1.6}
+
+/* ===== Bande défilante secteurs ===== */
+.bande-secteurs{background:var(--eclair);color:var(--marine);overflow:hidden;padding:.85rem 0;border-block:3px solid var(--marine)}
+.bande-piste{display:flex;gap:2.6rem;width:max-content;animation:defile 26s linear infinite;font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.92rem;white-space:nowrap}
+.bande-piste span{display:inline-flex;align-items:center;gap:2.6rem}
+.bande-piste i{width:9px;height:9px;background:var(--marine);transform:rotate(45deg);display:inline-block}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* ===== Sections génériques ===== */
+section{padding:5.5rem 0}
+.section-claire{background:var(--glace);color:var(--encre)}
+.section-sombre2{background:var(--marine2)}
+.entete{max-width:47rem;margin-bottom:3rem}
+.entete.centre{margin-left:auto;margin-right:auto;text-align:center}
+.kicker{color:var(--eclair);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem}
+.section-claire .kicker{color:#9a7600}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.14;letter-spacing:-.015em;margin:.7rem 0 .9rem}
+.entete p{color:var(--gris2);font-size:1.05rem}
+.section-claire .entete p{color:#4c6185}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal.delai1{transition-delay:.12s}.reveal.delai2{transition-delay:.24s}.reveal.delai3{transition-delay:.36s}
+.note-illustration{margin-top:1rem;color:var(--gris);font-size:.92rem;border-left:3px solid var(--eclair);padding-left:1rem}
+.section-claire .note-illustration{color:#4c6185}
+
+/* ===== Secteurs : onglets + cartes ===== */
+.onglets{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
+.onglet{font:inherit;font-weight:700;font-size:.94rem;padding:.68rem 1.25rem;border-radius:999px;border:1.5px solid var(--ligne-noire);background:#fff;color:var(--encre);cursor:pointer;transition:.25s}
+.onglet:hover{border-color:var(--ambre);transform:translateY(-1px)}
+.onglet.actif{background:var(--marine);color:#fff;border-color:var(--marine);box-shadow:0 12px 28px rgba(4,20,46,.28)}
+.onglet.actif em{color:var(--eclair);font-style:normal}
+.panneau-secteur{display:none;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center;background:#fff;border:1px solid var(--ligne-noire);border-radius:24px;padding:2.4rem;box-shadow:0 24px 52px rgba(10,29,58,.11)}
+.panneau-secteur.actif{display:grid;animation:panneauEntree .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes panneauEntree{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.panneau-secteur .photo{border-radius:18px;overflow:hidden;aspect-ratio:4/3;position:relative}
+.panneau-secteur .photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.panneau-secteur:hover .photo img{transform:scale(1.05)}
+.panneau-secteur .photo figcaption{position:absolute;left:.85rem;bottom:.7rem;background:rgba(4,20,46,.85);color:#fff;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:.3rem .7rem;border-radius:999px}
+.panneau-secteur .numero{font-weight:900;color:var(--ambre);letter-spacing:.2em;font-size:.82rem;text-transform:uppercase}
+.panneau-secteur h3{font-size:1.75rem;margin:.45rem 0 .7rem}
+.panneau-secteur p{color:#4c6185}
+.panneau-secteur ul{list-style:none;margin-top:1.2rem;display:grid;gap:.55rem}
+.panneau-secteur li{color:#2c4066;padding-left:1.6rem;position:relative}
+.panneau-secteur li::before{content:"";position:absolute;left:.15rem;top:.32em;width:9px;height:14px;background:var(--ambre);clip-path:polygon(58% 0,100% 0,38% 58%,78% 58%,18% 100%,30% 44%,0 44%)}
+.grille-secteurs{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.2rem}
+.carte-secteur{background:#fff;border:1px solid var(--ligne-noire);border-radius:var(--rayon);padding:1.7rem 1.5rem;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;cursor:pointer;text-align:left;font:inherit;color:var(--encre);width:100%}
+.carte-secteur::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--eclair),var(--ambre));transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.carte-secteur:hover,.carte-secteur.actif{transform:translateY(-5px);box-shadow:0 22px 46px rgba(10,29,58,.15)}
+.carte-secteur:hover::before,.carte-secteur.actif::before{transform:scaleX(1)}
+.icone{width:54px;height:54px;border-radius:15px;background:linear-gradient(145deg,#fff7cf,#ffe98a);display:grid;place-items:center;margin-bottom:1.1rem}
+.icone svg{width:28px;height:28px;stroke:#8f6d00;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.carte-secteur h3{font-size:1.1rem;margin-bottom:.45rem}
+.carte-secteur p{color:#4c6185;font-size:.93rem}
+.carte-secteur .voir{display:inline-block;margin-top:.9rem;font-weight:800;font-size:.85rem;color:#8f6d00}
+
+/* ===== À propos ===== */
+.propos-grille{display:grid;grid-template-columns:.95fr 1.05fr;gap:3.4rem;align-items:center}
+.propos-visuel{position:relative}
+.propos-photo{border-radius:24px;overflow:hidden;box-shadow:var(--ombre);border:1px solid var(--ligne);aspect-ratio:4/4.2;position:relative}
+.propos-photo img{width:100%;height:112%;object-fit:cover;will-change:transform}
+.propos-photo::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(180deg,transparent,rgba(4,20,46,.72))}
+.badge-ans{position:absolute;right:-1.2rem;top:1.6rem;background:linear-gradient(145deg,var(--eclair),var(--ambre));color:var(--marine);border-radius:18px;padding:1rem 1.25rem;box-shadow:var(--ombre);text-align:center;z-index:3}
+.badge-ans strong{display:block;font-size:2rem;line-height:1;font-weight:900}
+.badge-ans span{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.propos-texte h2{color:#fff}
+.propos-texte p{color:var(--gris2);margin-bottom:1.05rem;font-size:1.04rem}
+.propos-texte p strong{color:#fff}
+.faits{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.8rem}
+.fait{background:var(--marine2);border:1px solid var(--ligne);border-radius:14px;padding:1.1rem 1.2rem}
+.fait strong{display:block;color:var(--eclair);margin-bottom:.25rem}
+.fait span{color:var(--gris2);font-size:.93rem}
+
+/* ===== Processus ===== */
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;counter-reset:etape;margin-top:1.4rem}
+.etape{position:relative;padding:2.2rem 1.6rem 1.8rem;background:var(--marine2);border:1px solid var(--ligne);border-radius:var(--rayon);transition:transform .3s,border-color .3s}
+.etape:hover{transform:translateY(-5px);border-color:rgba(255,214,10,.5)}
+.etape::before{counter-increment:etape;content:"0" counter(etape);position:absolute;top:-1.1rem;left:1.4rem;background:linear-gradient(135deg,var(--eclair),var(--ambre));color:var(--marine);font-weight:900;font-size:1.05rem;padding:.35rem .9rem;border-radius:10px;box-shadow:0 10px 24px rgba(255,183,3,.35)}
+.etape h3{margin:.6rem 0 .55rem;font-size:1.15rem;color:#fff}
+.etape p{color:var(--gris2);font-size:.95rem}
+.etape:not(:last-child)::after{content:"";position:absolute;top:50%;right:-1.18rem;width:1rem;height:3px;background:repeating-linear-gradient(90deg,var(--cyan) 0 4px,transparent 4px 8px)}
+.processus-bas{margin-top:3rem;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.processus-photo{border-radius:24px;overflow:hidden;box-shadow:var(--ombre);aspect-ratio:4/3;position:relative}
+.processus-photo img{width:100%;height:100%;object-fit:cover}
+.processus-photo figcaption{position:absolute;left:.9rem;bottom:.8rem;background:rgba(4,20,46,.85);color:#fff;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:.3rem .7rem;border-radius:999px}
+.liste-verif{list-style:none;display:grid;gap:1rem;margin-top:1.4rem}
+.liste-verif li{display:flex;gap:1rem;align-items:flex-start;background:var(--marine2);border:1px solid var(--ligne);border-radius:14px;padding:1rem 1.2rem}
+.liste-verif .coche{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--eclair);display:grid;place-items:center;margin-top:.1rem}
+.liste-verif .coche svg{width:16px;height:16px;stroke:var(--marine);fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.liste-verif strong{display:block;color:#fff}
+.liste-verif span{color:var(--gris2);font-size:.95rem}
+
+/* ===== Repères / zone ===== */
+.reperes{background:radial-gradient(840px 440px at 92% 0%,rgba(255,214,10,.17),transparent 60%),var(--marine2)}
+.reperes-grille{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.carte-zone{background:var(--marine);border:1px solid var(--ligne);border-radius:24px;padding:2.2rem;position:relative;overflow:hidden}
+.carte-zone::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 44px,rgba(56,225,255,.05) 44px 45px),repeating-linear-gradient(90deg,transparent 0 44px,rgba(56,225,255,.05) 44px 45px)}
+.zone-point{position:relative;text-align:center;padding:2rem 1rem 1.3rem}
+.zone-point .pin{width:74px;height:74px;margin:0 auto 1.1rem;border-radius:50%;background:rgba(255,214,10,.14);display:grid;place-items:center;animation:pulse 2.6s ease-in-out infinite}
+.zone-point .pin svg{width:34px;height:34px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,214,10,.35)}50%{box-shadow:0 0 0 18px rgba(255,214,10,0)}}
+.zone-point strong{font-size:1.55rem;display:block;color:#fff}
+.zone-point span{color:var(--gris)}
+.pastilles{position:relative;display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;padding:0 .5rem 1rem}
+.pastilles span{border:1px solid var(--ligne);border-radius:999px;padding:.38rem .95rem;font-size:.88rem;color:var(--gris2);background:rgba(255,255,255,.04)}
+.pastilles span.principale{background:var(--eclair);color:var(--marine);font-weight:800;border-color:var(--eclair)}
+.reperes-liste{list-style:none;display:grid;gap:.95rem;margin-top:1.4rem}
+.reperes-liste li{color:var(--gris2);padding-left:1.7rem;position:relative}
+.reperes-liste li::before{content:"";position:absolute;left:.15rem;top:.3em;width:9px;height:14px;background:var(--eclair);clip-path:polygon(58% 0,100% 0,38% 58%,78% 58%,18% 100%,30% 44%,0 44%)}
+.reperes-liste strong{color:#fff}
+
+/* ===== FAQ ===== */
+.faq{max-width:52rem;margin:0 auto;display:grid;gap:.9rem}
+.faq-item{background:#fff;border:1px solid var(--ligne-noire);border-radius:16px;overflow:hidden}
+.faq-q{width:100%;font:inherit;font-weight:800;font-size:1.03rem;color:var(--encre);background:none;border:none;text-align:left;padding:1.25rem 1.5rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q .signe{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:#fff7cf;display:grid;place-items:center;transition:transform .35s}
+.faq-q .signe svg{width:16px;height:16px;stroke:#8f6d00;fill:none;stroke-width:2.6;stroke-linecap:round}
+.faq-item.ouvert .faq-q .signe{transform:rotate(45deg)}
+.faq-r{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.7,.2,1)}
+.faq-r p{padding:0 1.5rem 1.4rem;color:#4c6185}
+
+/* ===== Contact ===== */
+.contact{background:linear-gradient(180deg,var(--glace),#d7e5fb);color:var(--encre)}
+.contact-grille{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+.contact-direct{background:var(--marine);color:#fff;border-radius:24px;padding:2.4rem;box-shadow:var(--ombre)}
+.contact-direct h3{font-size:1.4rem;margin-bottom:.7rem}
+.contact-direct>p{color:var(--gris2);margin-bottom:1.4rem}
+.contact-ligne{display:flex;gap:1rem;align-items:center;padding:1rem 0;border-top:1px solid var(--ligne)}
+.contact-ligne .icone{margin:0;background:rgba(255,214,10,.16)}
+.contact-ligne .icone svg{stroke:var(--eclair)}
+.contact-ligne small{display:block;color:var(--gris);letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
+.contact-ligne strong{font-size:1.06rem}
+.contact-ligne a:hover{color:var(--eclair)}
+form{background:#fff;border:1px solid var(--ligne-noire);border-radius:24px;padding:2.4rem;box-shadow:0 24px 52px rgba(10,29,58,.11)}
+form h3{font-size:1.4rem;margin-bottom:.4rem}
+form .sous-titre{color:#4c6185;margin-bottom:1.6rem}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.champ{display:grid;gap:.4rem}
+.champ.plein{grid-column:1/-1}
+label{font-weight:700;font-size:.92rem}
+input,select,textarea{font:inherit;padding:.85rem 1rem;border:1.5px solid #c9d8f2;border-radius:12px;background:#fbfcff;color:var(--encre);width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(255,214,10,.35);border-color:var(--ambre)}
+textarea{min-height:120px;resize:vertical}
+.note-maquette{margin-top:1.2rem;background:#fff7cf;border:1px dashed var(--ambre);color:#7a5b00;border-radius:12px;padding:.85rem 1.1rem;font-size:.92rem;font-weight:700}
+form .btn{width:100%;justify-content:center;margin-top:1.4rem;font-size:1.05rem;padding:1rem}
+.message-form{display:none;margin-top:1rem;background:#eef6ee;border:1px solid #9fc49f;color:#2e5b2e;border-radius:12px;padding:.9rem 1.1rem;font-weight:600}
+.message-form.afficher{display:block}
+
+/* ===== Pied de page ===== */
+footer{background:#020d20;border-top:1px solid var(--ligne);padding:4rem 0 2rem}
+.pied-grille{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem;margin-bottom:3rem}
+footer h4{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;color:var(--eclair);margin-bottom:1.1rem}
+footer p,footer li{color:var(--gris);font-size:.96rem}
+footer ul{list-style:none;display:grid;gap:.55rem}
+footer a:hover{color:var(--eclair)}
+.pied-bas{border-top:1px solid var(--ligne);padding-top:1.6rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;color:#6d84ab;font-size:.88rem}
+.appel-mobile{display:none;position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:55;background:linear-gradient(135deg,var(--eclair),var(--ambre));color:var(--marine);font-weight:900;text-align:center;padding:1rem;border-radius:999px;box-shadow:0 18px 42px rgba(255,183,3,.45)}
+
+@media (max-width:1020px){.grille-secteurs{grid-template-columns:1fr 1fr}}
+@media (max-width:980px){
+  nav.liens{display:none;position:absolute;top:100%;left:0;right:0;background:var(--marine2);flex-direction:column;padding:1.2rem 4%;gap:1rem;border-bottom:1px solid var(--ligne)}
+  nav.liens.ouvert{display:flex}
+  .burger{display:block}
+  .nav-actions .btn-tel{display:none}
+  .hero-grille,.panneau-secteur,.propos-grille,.processus-bas,.reperes-grille,.contact-grille{grid-template-columns:1fr}
+  .etapes{grid-template-columns:1fr 1fr}
+  .pied-grille{grid-template-columns:1fr}
+  .etape::after{display:none}
+  .carte-flottante{left:1rem}
+  .badge-ans{right:1rem}
+  .appel-mobile{display:block}
+  body{padding-bottom:4.6rem}
+}
+@media (max-width:600px){
+  section{padding:3.8rem 0}
+  .grille-secteurs,.etapes,.champs,.hero-points,.faits{grid-template-columns:1fr}
+  .hero{padding-top:3.2rem}
+  form,.contact-direct,.panneau-secteur{padding:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+  #loader{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="loader-boite">
+    <div class="loader-eclair">
+      <svg viewBox="0 0 24 24" fill="#ffd60a" aria-hidden="true"><path d="M13.2 1.5 4.6 13.4h5.2L8.4 22.5l8.9-12.1h-5.4l1.3-8.9z"/></svg>
+    </div>
+    <div class="loader-logo">Solu<span>pro</span></div>
+    <div class="loader-sous">Électrique — Beloeil</div>
+    <div class="loader-circuit"><i></i><b></b><i></i></div>
+    <div class="loader-txt">Chargement</div>
+  </div>
+</div>
+
+<div class="bandeau-maquette"><span>Maquette personnalisée — aperçu préparé pour Solupro Électrique, pas le site officiel</span></div>
+
+<header class="nav" id="enteteNav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#accueil" aria-label="Solupro Électrique — retour à l'accueil">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="#04142e" aria-hidden="true"><path d="M13.2 1.5 4.6 13.4h5.2L8.4 22.5l8.9-12.1h-5.4l1.3-8.9z"/></svg>
+      </span>
+      <span class="logo-texte"><strong>Solu<em>pro</em> Électrique</strong><small>Beloeil — Rive-Sud</small></span>
+    </a>
+    <nav class="liens" id="menuLiens" aria-label="Navigation principale">
+      <a href="#secteurs">Secteurs</a>
+      <a href="#apropos">À propos</a>
+      <a href="#processus">Processus</a>
+      <a href="#reperes">Repères</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-eclair btn-tel" href="tel:+14503393739">450-339-3739</a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="accueil">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <canvas id="electrons" aria-hidden="true"></canvas>
+    <div class="wrap hero-grille">
+      <div>
+        <span class="surtitle">Maître électricien — Beloeil, Rive-Sud de Montréal</span>
+        <h1>Le courant passe, <span class="accent">en toute confiance</span>, depuis <span class="accent-cyan">plus de 25 ans</span>.</h1>
+        <p class="intro">Solupro Électrique est une entreprise établie à Beloeil, fondée par Yannick Dubois, maître électricien comptant plus de 25 ans d'expérience et membre de la Corporation des maîtres électriciens du Québec. Service électrique pour les secteurs résidentiel, commercial, industriel et institutionnel.</p>
+        <div class="hero-cta">
+          <a class="btn btn-eclair" href="#contact">Faire une demande</a>
+          <a class="btn btn-contour" href="tel:+14503393739">Appeler le 450-339-3739</a>
+        </div>
+        <div class="hero-points">
+          <div><strong><span data-compteur="25">0</span><em>+ ans</em></strong><span>D'expérience du fondateur</span></div>
+          <div><strong><span data-compteur="4">0</span> secteurs</strong><span>Résidentiel à institutionnel</span></div>
+          <div><strong>Beloeil</strong><span>Rive-Sud de Montréal</span></div>
+        </div>
+      </div>
+      <div class="hero-visuel reveal visible">
+        <div class="hero-photo">
+          <img id="heroImg" src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Électricien au travail sur une installation électrique (illustration)">
+          <span class="etiquette-photo">Photo — illustration</span>
+        </div>
+        <div class="badge-lieu"><small>Établie à</small>Beloeil</div>
+        <div class="carte-flottante">
+          <strong>Quatre secteurs desservis</strong>
+          <span>Résidentiel, commercial, industriel et institutionnel — un seul interlocuteur, de la demande à la réalisation.</span>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="trace" aria-hidden="true">
+        <svg viewBox="0 0 1100 56" preserveAspectRatio="none">
+          <path class="fil" d="M8 28 H300 L340 8 H620 L660 48 H920 L960 28 H1092"/>
+          <path class="courant" d="M8 28 H300 L340 8 H620 L660 48 H920 L960 28 H1092"/>
+          <circle class="noeud" cx="8" cy="28" r="6"/>
+          <circle class="noeud-jaune" cx="320" cy="18" r="5"/>
+          <circle class="noeud" cx="640" cy="28" r="6"/>
+          <circle class="noeud-jaune" cx="940" cy="38" r="5"/>
+          <circle class="noeud" cx="1092" cy="28" r="6"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="bande-secteurs" aria-hidden="true">
+    <div class="bande-piste" id="bandePiste">
+      <span>Résidentiel <i></i> Commercial <i></i> Industriel <i></i> Institutionnel <i></i> Beloeil — Rive-Sud <i></i> Maître électricien <i></i></span>
+      <span>Résidentiel <i></i> Commercial <i></i> Industriel <i></i> Institutionnel <i></i> Beloeil — Rive-Sud <i></i> Maître électricien <i></i></span>
+    </div>
+  </div>
+
+  <!-- ================= SECTEURS ================= -->
+  <section class="section-claire" id="secteurs">
+    <div class="wrap">
+      <div class="entete reveal">
+        <span class="kicker">Secteurs desservis</span>
+        <h2>Un service électrique, quatre milieux</h2>
+        <p>De la maison familiale au bâtiment institutionnel, Solupro Électrique adapte son intervention au milieu. Choisissez un secteur pour découvrir l'approche — photos présentées à titre d'illustration.</p>
+      </div>
+
+      <div class="onglets reveal" role="tablist" aria-label="Secteurs desservis">
+        <button class="onglet actif" role="tab" aria-selected="true" data-secteur="residentiel"><em>01</em> Résidentiel</button>
+        <button class="onglet" role="tab" aria-selected="false" data-secteur="commercial"><em>02</em> Commercial</button>
+        <button class="onglet" role="tab" aria-selected="false" data-secteur="industriel"><em>03</em> Industriel</button>
+        <button class="onglet" role="tab" aria-selected="false" data-secteur="institutionnel"><em>04</em> Institutionnel</button>
+      </div>
+
+      <article class="panneau-secteur actif reveal visible" data-panneau="residentiel">
+        <figure class="photo">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Maison résidentielle moderne (illustration)">
+          <figcaption>Illustration</figcaption>
+        </figure>
+        <div>
+          <span class="numero">Secteur 01 — Résidentiel</span>
+          <h3>Pour la maison, en toute tranquillité</h3>
+          <p>Le service électrique résidentiel s'adresse aux propriétaires qui veulent une installation fiable et un interlocuteur d'expérience, du premier appel à la fin des travaux.</p>
+          <ul>
+            <li>Service électrique pour maisons et habitations</li>
+            <li>Approche claire : on explique avant d'intervenir</li>
+            <li>Entreprise locale établie à Beloeil</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="panneau-secteur" data-panneau="commercial">
+        <figure class="photo">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Immeuble commercial (illustration)">
+          <figcaption>Illustration</figcaption>
+        </figure>
+        <div>
+          <span class="numero">Secteur 02 — Commercial</span>
+          <h3>Pour les commerces et bureaux</h3>
+          <p>Le service électrique commercial tient compte des réalités d'exploitation : des installations pensées pour le quotidien de votre entreprise, sans improvisation.</p>
+          <ul>
+            <li>Service électrique pour commerces et espaces de bureaux</li>
+            <li>Coordination adaptée à vos heures d'activité</li>
+            <li>Un maître électricien comme interlocuteur</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="panneau-secteur" data-panneau="industriel">
+        <figure class="photo">
+          <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Environnement industriel (illustration)">
+          <figcaption>Illustration</figcaption>
+        </figure>
+        <div>
+          <span class="numero">Secteur 03 — Industriel</span>
+          <h3>Pour les milieux industriels</h3>
+          <p>Le service électrique industriel exige rigueur et expérience. Solupro Électrique met plus de 25 ans de métier au service des environnements de production.</p>
+          <ul>
+            <li>Service électrique en milieu industriel</li>
+            <li>Expérience du fondateur : plus de 25 ans</li>
+            <li>Membre de la Corporation des maîtres électriciens du Québec</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="panneau-secteur" data-panneau="institutionnel">
+        <figure class="photo">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Espace institutionnel et bureaux (illustration)">
+          <figcaption>Illustration</figcaption>
+        </figure>
+        <div>
+          <span class="numero">Secteur 04 — Institutionnel</span>
+          <h3>Pour les institutions</h3>
+          <p>Le service électrique institutionnel demande fiabilité et constance. Solupro Électrique accompagne les organisations qui ne peuvent pas se permettre l'à-peu-près.</p>
+          <ul>
+            <li>Service électrique pour bâtiments institutionnels</li>
+            <li>Démarche structurée, de la demande au suivi</li>
+            <li>Basée à Beloeil, sur la Rive-Sud de Montréal</li>
+          </ul>
+        </div>
+      </article>
+
+      <p class="note-illustration reveal">Illustration générique : ces photos ne montrent pas des réalisations de Solupro Électrique. Elles servent uniquement à visualiser les quatre secteurs dans cette maquette.</p>
+
+      <div class="grille-secteurs">
+        <button class="carte-secteur actif reveal" data-secteur="residentiel">
+          <span class="icone"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M12.8 12.5 10.6 16h2l-1 3.4 3-4h-2l.2-2.9z"/></svg></span>
+          <h3>Résidentiel</h3>
+          <p>Maisons et habitations : un service électrique de proximité, expliqué simplement.</p>
+          <span class="voir">Voir le secteur</span>
+        </button>
+        <button class="carte-secteur reveal delai1" data-secteur="commercial">
+          <span class="icone"><svg viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 10h4a1 1 0 0 1 1 1v10"/><path d="M2.5 21h19"/><path d="M8 8h3M8 12h3M8 16h3"/></svg></span>
+          <h3>Commercial</h3>
+          <p>Commerces et bureaux : des installations pensées pour votre exploitation.</p>
+          <span class="voir">Voir le secteur</span>
+        </button>
+        <button class="carte-secteur reveal delai2" data-secteur="industriel">
+          <span class="icone"><svg viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V5h6v16"/><path d="M2.5 21h19"/><path d="M7 17.5h2M12 17.5h2M17 17.5h2"/></svg></span>
+          <h3>Industriel</h3>
+          <p>Milieux de production : rigueur et plus de 25 ans d'expérience du métier.</p>
+          <span class="voir">Voir le secteur</span>
+        </button>
+        <button class="carte-secteur reveal delai3" data-secteur="institutionnel">
+          <span class="icone"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8"/><path d="M3 21h18M3 18h18"/></svg></span>
+          <h3>Institutionnel</h3>
+          <p>Bâtiments institutionnels : fiabilité et démarche structurée.</p>
+          <span class="voir">Voir le secteur</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= À PROPOS ================= -->
+  <section id="apropos">
+    <div class="wrap propos-grille">
+      <div class="propos-visuel reveal">
+        <div class="propos-photo">
+          <img id="proposImg" src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Électricien travaillant sur un panneau électrique (illustration)">
+          <span class="etiquette-photo">Photo — illustration</span>
+        </div>
+        <div class="badge-ans"><strong><span data-compteur="25">0</span>+</strong><span>Années d'expérience</span></div>
+      </div>
+      <div class="propos-texte reveal delai1">
+        <span class="kicker">À propos</span>
+        <h2>Yannick Dubois, maître électricien</h2>
+        <p>Solupro Électrique a été <strong>fondée par Yannick Dubois</strong>, maître électricien comptant <strong>plus de 25 ans d'expérience</strong> dans le métier. L'entreprise est établie à <strong>Beloeil</strong>, sur la Rive-Sud de Montréal.</p>
+        <p>Yannick Dubois est <strong>membre de la Corporation des maîtres électriciens du Québec</strong>. Cette appartenance, combinée à un quart de siècle de pratique, est au cœur de la promesse de Solupro Électrique : un travail électrique fait selon les règles de l'art, pour les milieux résidentiel, commercial, industriel et institutionnel.</p>
+        <div class="faits">
+          <div class="fait"><strong>Fondateur</strong><span>Yannick Dubois, maître électricien</span></div>
+          <div class="fait"><strong>Expérience</strong><span>Plus de 25 ans dans le métier</span></div>
+          <div class="fait"><strong>Appartenance</strong><span>Corporation des maîtres électriciens du Québec</span></div>
+          <div class="fait"><strong>Base</strong><span>1300, rue Louis-Marchand, Beloeil</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESSUS ================= -->
+  <section class="section-sombre2" id="processus">
+    <div class="wrap">
+      <div class="entete reveal">
+        <span class="kicker">Processus de demande</span>
+        <h2>De votre appel à la réalisation, en quatre temps</h2>
+        <p>Une démarche simple et structurée, quel que soit votre secteur. Les heures affichées de l'entreprise : du lundi au vendredi, de 7 h à 18 h.</p>
+      </div>
+      <div class="etapes">
+        <div class="etape reveal"><h3>Premier contact</h3><p>Appelez le 450-339-3739 ou décrivez votre besoin : secteur concerné, type de bâtiment et nature de la demande.</p></div>
+        <div class="etape reveal delai1"><h3>Évaluation du besoin</h3><p>On prend le temps de comprendre votre situation et le contexte de l'intervention avant de proposer la suite.</p></div>
+        <div class="etape reveal delai2"><h3>Planification</h3><p>L'intervention est planifiée avec vous, en tenant compte de vos contraintes et des heures d'activité.</p></div>
+        <div class="etape reveal delai3"><h3>Réalisation</h3><p>Le service électrique est réalisé par une équipe dirigée par un maître électricien d'expérience.</p></div>
+      </div>
+      <div class="processus-bas">
+        <figure class="processus-photo reveal">
+          <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Lignes électriques au coucher du soleil (illustration)">
+          <figcaption>Illustration</figcaption>
+        </figure>
+        <div class="reveal delai1">
+          <span class="kicker">Pourquoi Solupro</span>
+          <h2>Des repères qui comptent</h2>
+          <ul class="liste-verif">
+            <li><span class="coche"><svg viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span><div><strong>Maître électricien</strong><span>Entreprise fondée par Yannick Dubois, membre de la Corporation des maîtres électriciens du Québec.</span></div></li>
+            <li><span class="coche"><svg viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span><div><strong>Plus de 25 ans d'expérience</strong><span>Un quart de siècle de pratique au service de vos installations.</span></div></li>
+            <li><span class="coche"><svg viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span><div><strong>Quatre secteurs</strong><span>Résidentiel, commercial, industriel et institutionnel sous un même toit.</span></div></li>
+            <li><span class="coche"><svg viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span><div><strong>Entreprise de Beloeil</strong><span>Établie sur la Rive-Sud de Montréal, au 1300, rue Louis-Marchand.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REPÈRES ================= -->
+  <section class="reperes" id="reperes">
+    <div class="wrap reperes-grille">
+      <div class="reveal">
+        <span class="kicker">Repères pratiques</span>
+        <h2>Solupro Électrique, en un coup d'œil</h2>
+        <p style="color:var(--gris2)">Tout ce qu'il faut pour nous joindre et situer l'entreprise — des faits simples, sans détour.</p>
+        <ul class="reperes-liste">
+          <li><strong>Adresse :</strong> 1300, rue Louis-Marchand, Beloeil (Québec) J3G 6S3</li>
+          <li><strong>Téléphone :</strong> <a href="tel:+14503393739" style="color:var(--eclair);font-weight:800">450-339-3739</a></li>
+          <li><strong>Heures affichées :</strong> lundi au vendredi, de 7 h à 18 h</li>
+          <li><strong>Secteurs :</strong> résidentiel, commercial, industriel, institutionnel</li>
+          <li><strong>Facebook :</strong> <a href="https://www.facebook.com/Soluproelectrique" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:700">facebook.com/Soluproelectrique</a></li>
+        </ul>
+      </div>
+      <div class="carte-zone reveal delai1">
+        <div class="zone-point">
+          <div class="pin">
+            <svg viewBox="0 0 24 24" fill="#ffd60a" aria-hidden="true"><path d="M13.2 1.5 4.6 13.4h5.2L8.4 22.5l8.9-12.1h-5.4l1.3-8.9z"/></svg>
+          </div>
+          <strong>Beloeil</strong>
+          <span>Rive-Sud de Montréal — 1300, rue Louis-Marchand</span>
+        </div>
+        <div class="pastilles">
+          <span class="principale">Résidentiel</span>
+          <span>Commercial</span>
+          <span>Industriel</span>
+          <span>Institutionnel</span>
+          <span>Lun.–ven. 7 h à 18 h</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section-claire" id="faq">
+    <div class="wrap">
+      <div class="entete centre reveal">
+        <span class="kicker">Questions fréquentes</span>
+        <h2>Avant de nous appeler</h2>
+        <p>Les réponses essentielles, basées sur les informations publiques de l'entreprise.</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">Quels secteurs Solupro Électrique dessert-elle?<span class="signe"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-r"><p>Quatre secteurs : résidentiel, commercial, industriel et institutionnel. Que ce soit pour une maison, un commerce, un milieu industriel ou un bâtiment institutionnel, vous pouvez faire votre demande au 450-339-3739.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">Qui est derrière Solupro Électrique?<span class="signe"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-r"><p>L'entreprise a été fondée par Yannick Dubois, maître électricien comptant plus de 25 ans d'expérience et membre de la Corporation des maîtres électriciens du Québec.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">Où est située l'entreprise?<span class="signe"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-r"><p>Au 1300, rue Louis-Marchand, à Beloeil (Québec) J3G 6S3, sur la Rive-Sud de Montréal.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">Quelles sont les heures d'ouverture affichées?<span class="signe"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-r"><p>Du lundi au vendredi, de 7 h à 18 h, selon les heures affichées sur la fiche de l'entreprise.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">Comment faire une demande?<span class="signe"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-r"><p>Le plus simple : appelez le 450-339-3739 pendant les heures affichées. Vous pouvez aussi suivre l'entreprise sur Facebook, à facebook.com/Soluproelectrique. Le formulaire ci-dessous fait partie de cette maquette et n'envoie rien pour le moment.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="entete reveal">
+        <span class="kicker">Contact</span>
+        <h2>Parlons de votre besoin électrique</h2>
+        <p>Un appel suffit pour démarrer. Voici les coordonnées directes de Solupro Électrique, à Beloeil.</p>
+      </div>
+      <div class="contact-grille">
+        <div class="contact-direct reveal">
+          <h3>Coordonnées directes</h3>
+          <p>Du lundi au vendredi, de 7 h à 18 h.</p>
+          <div class="contact-ligne">
+            <span class="icone"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+            <div><small>Téléphone</small><strong><a href="tel:+14503393739">450-339-3739</a></strong></div>
+          </div>
+          <div class="contact-ligne">
+            <span class="icone"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+            <div><small>Adresse</small><strong>1300, rue Louis-Marchand, Beloeil QC J3G 6S3</strong></div>
+          </div>
+          <div class="contact-ligne">
+            <span class="icone"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+            <div><small>Heures affichées</small><strong>Lundi au vendredi, 7 h à 18 h</strong></div>
+          </div>
+          <div class="contact-ligne">
+            <span class="icone"><svg viewBox="0 0 24 24"><path d="M15 4h-2.5A3.5 3.5 0 0 0 9 7.5V10H6.5v3.5H9V21h3.8v-7.5h2.7l.5-3.5h-3.2V7.8c0-.5.4-.8.9-.8H15z"/></svg></span>
+            <div><small>Facebook</small><strong><a href="https://www.facebook.com/Soluproelectrique" target="_blank" rel="noopener">facebook.com/Soluproelectrique</a></strong></div>
+          </div>
+        </div>
+
+        <form id="formulaireDemande" action="#" method="post" novalidate>
+          <h3>Demande de service</h3>
+          <p class="sous-titre">Décrivez votre besoin en quelques lignes — secteur, bâtiment et nature de la demande.</p>
+          <div class="champs">
+            <div class="champ">
+              <label for="nom">Nom complet</label>
+              <input id="nom" name="nom" type="text" autocomplete="name" placeholder="Votre nom">
+            </div>
+            <div class="champ">
+              <label for="telephone">Téléphone</label>
+              <input id="telephone" name="telephone" type="tel" autocomplete="tel" placeholder="450-000-0000">
+            </div>
+            <div class="champ">
+              <label for="secteur">Secteur</label>
+              <select id="secteur" name="secteur">
+                <option value="">Choisir un secteur</option>
+                <option>Résidentiel</option>
+                <option>Commercial</option>
+                <option>Industriel</option>
+                <option>Institutionnel</option>
+              </select>
+            </div>
+            <div class="champ">
+              <label for="ville">Ville</label>
+              <input id="ville" name="ville" type="text" autocomplete="address-level2" placeholder="Beloeil">
+            </div>
+            <div class="champ plein">
+              <label for="message">Votre demande</label>
+              <textarea id="message" name="message" placeholder="Décrivez brièvement votre besoin en service électrique."></textarea>
+            </div>
+          </div>
+          <p class="note-maquette">Formulaire d'aperçu — non fonctionnel dans cette maquette. Pour joindre Solupro Électrique, appelez le 450-339-3739.</p>
+          <button class="btn btn-eclair" type="submit">Envoyer ma demande</button>
+          <p class="message-form" id="messageForm" role="status">Aperçu seulement : aucune demande n'a été envoyée. Appelez le 450-339-3739 pour joindre Solupro Électrique.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pied-grille">
+      <div>
+        <a class="logo" href="#accueil" aria-label="Solupro Électrique — retour à l'accueil" style="margin-bottom:1.1rem">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="#04142e" aria-hidden="true"><path d="M13.2 1.5 4.6 13.4h5.2L8.4 22.5l8.9-12.1h-5.4l1.3-8.9z"/></svg>
+          </span>
+          <span class="logo-texte"><strong>Solu<em>pro</em> Électrique</strong><small>Beloeil — Rive-Sud</small></span>
+        </a>
+        <p>Entreprise fondée par Yannick Dubois, maître électricien comptant plus de 25 ans d'expérience, membre de la Corporation des maîtres électriciens du Québec. Service électrique résidentiel, commercial, industriel et institutionnel.</p>
+      </div>
+      <div>
+        <h4>Secteurs</h4>
+        <ul>
+          <li><a href="#secteurs">Résidentiel</a></li>
+          <li><a href="#secteurs">Commercial</a></li>
+          <li><a href="#secteurs">Industriel</a></li>
+          <li><a href="#secteurs">Institutionnel</a></li>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#faq">Questions fréquentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="tel:+14503393739">450-339-3739</a></li>
+          <li>1300, rue Louis-Marchand<br>Beloeil (Québec) J3G 6S3</li>
+          <li>Lundi au vendredi<br>7 h à 18 h</li>
+          <li><a href="https://www.facebook.com/Soluproelectrique" target="_blank" rel="noopener">facebook.com/Soluproelectrique</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <span>Maquette personnalisée préparée pour Solupro Électrique — pas le site officiel. Photos présentées à titre d'illustration.</span>
+      <span>Beloeil, Rive-Sud de Montréal</span>
+    </div>
+  </div>
+</footer>
+
+<a class="appel-mobile" href="tel:+14503393739">Appeler le 450-339-3739</a>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ===== Loader : disparition après ~1,6 s, failsafe CSS en secours ===== */
+  var loader = document.getElementById("loader");
+  function cacherLoader() {
+    if (loader) { loader.classList.add("done"); }
+  }
+  window.addEventListener("load", function () { setTimeout(cacherLoader, 1100); });
+  setTimeout(cacherLoader, 1900);
+
+  /* ===== Menu mobile ===== */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("menuLiens");
+  if (burger && menu) {
+    burger.addEventListener("click", function () {
+      var ouvert = menu.classList.toggle("ouvert");
+      burger.setAttribute("aria-expanded", ouvert ? "true" : "false");
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") {
+        menu.classList.remove("ouvert");
+        burger.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* ===== Ombre de l'en-tête au défilement ===== */
+  var entete = document.getElementById("enteteNav");
+  function surDefilementEntete() {
+    if (entete) { entete.classList.toggle("defile", window.scrollY > 24); }
+  }
+  window.addEventListener("scroll", surDefilementEntete, { passive: true });
+  surDefilementEntete();
+
+  /* ===== Révélation au défilement (IntersectionObserver) ===== */
+  var elementsReveal = document.querySelectorAll(".reveal:not(.visible)");
+  if ("IntersectionObserver" in window) {
+    var observateur = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (entree) {
+        if (entree.isIntersecting) {
+          entree.target.classList.add("visible");
+          observateur.unobserve(entree.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -6% 0px" });
+    elementsReveal.forEach(function (el) { observateur.observe(el); });
+  } else {
+    elementsReveal.forEach(function (el) { el.classList.add("visible"); });
+  }
+
+  /* ===== Compteurs animés (25+ ans, 4 secteurs) ===== */
+  function animerCompteur(el) {
+    var cible = parseInt(el.getAttribute("data-compteur"), 10) || 0;
+    var duree = 1400;
+    var debut = null;
+    function pas(horodatage) {
+      if (!debut) { debut = horodatage; }
+      var progression = Math.min((horodatage - debut) / duree, 1);
+      var adouci = 1 - Math.pow(1 - progression, 3);
+      el.textContent = String(Math.round(cible * adouci));
+      if (progression < 1) { requestAnimationFrame(pas); }
+      else { el.textContent = String(cible); }
+    }
+    requestAnimationFrame(pas);
+  }
+  var compteurs = document.querySelectorAll("[data-compteur]");
+  if ("IntersectionObserver" in window) {
+    var observateurCompteurs = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (entree) {
+        if (entree.isIntersecting) {
+          animerCompteur(entree.target);
+          observateurCompteurs.unobserve(entree.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    compteurs.forEach(function (el) { observateurCompteurs.observe(el); });
+  } else {
+    compteurs.forEach(animerCompteur);
+  }
+
+  /* ===== Onglets secteurs (onglets + cartes synchronisés) ===== */
+  var onglets = document.querySelectorAll(".onglet[data-secteur]");
+  var cartes = document.querySelectorAll(".carte-secteur[data-secteur]");
+  var panneaux = document.querySelectorAll(".panneau-secteur[data-panneau]");
+  function activerSecteur(nom) {
+    onglets.forEach(function (onglet) {
+      var actif = onglet.getAttribute("data-secteur") === nom;
+      onglet.classList.toggle("actif", actif);
+      onglet.setAttribute("aria-selected", actif ? "true" : "false");
+    });
+    cartes.forEach(function (carte) {
+      carte.classList.toggle("actif", carte.getAttribute("data-secteur") === nom);
+    });
+    panneaux.forEach(function (panneau) {
+      panneau.classList.toggle("actif", panneau.getAttribute("data-panneau") === nom);
+    });
+  }
+  onglets.forEach(function (onglet) {
+    onglet.addEventListener("click", function () { activerSecteur(onglet.getAttribute("data-secteur")); });
+  });
+  cartes.forEach(function (carte) {
+    carte.addEventListener("click", function () {
+      activerSecteur(carte.getAttribute("data-secteur"));
+      var cible = document.querySelector(".panneau-secteur.actif");
+      if (cible) { cible.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    });
+  });
+
+  /* ===== FAQ accordéon ===== */
+  var questions = document.querySelectorAll(".faq-q");
+  questions.forEach(function (bouton) {
+    bouton.addEventListener("click", function () {
+      var item = bouton.parentElement;
+      var reponse = item.querySelector(".faq-r");
+      var dejaOuvert = item.classList.contains("ouvert");
+      document.querySelectorAll(".faq-item.ouvert").forEach(function (autre) {
+        autre.classList.remove("ouvert");
+        autre.querySelector(".faq-r").style.maxHeight = "0px";
+        autre.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+      });
+      if (!dejaOuvert) {
+        item.classList.add("ouvert");
+        reponse.style.maxHeight = reponse.scrollHeight + "px";
+        bouton.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  /* ===== Parallaxe douce des photos hero et à propos ===== */
+  var heroImg = document.getElementById("heroImg");
+  var proposImg = document.getElementById("proposImg");
+  var mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function parallaxe() {
+    if (mouvementReduit) { return; }
+    var y = window.scrollY;
+    if (heroImg && y < 900) {
+      heroImg.style.transform = "translateY(" + Math.min(y * 0.08, 52) + "px)";
+    }
+    if (proposImg) {
+      var rect = proposImg.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        var decalage = (window.innerHeight - rect.top) * 0.045 - 26;
+        proposImg.style.transform = "translateY(" + Math.max(-30, Math.min(decalage, 30)) + "px)";
+      }
+    }
+  }
+  window.addEventListener("scroll", parallaxe, { passive: true });
+  parallaxe();
+
+  /* ===== Formulaire neutralisé (maquette) ===== */
+  var formulaire = document.getElementById("formulaireDemande");
+  var messageForm = document.getElementById("messageForm");
+  if (formulaire) {
+    formulaire.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (messageForm) { messageForm.classList.add("afficher"); }
+    });
+  }
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+  /* ===== Électrons animés dans le hero (canvas) ===== */
+  var canvas = document.getElementById("electrons");
+  if (!canvas || !canvas.getContext) { return; }
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+  var ctx = canvas.getContext("2d");
+  var particules = [];
+  var largeur = 0;
+  var hauteur = 0;
+  var souris = { x: -9999, y: -9999 };
+
+  function dimensionner() {
+    var parent = canvas.parentElement;
+    largeur = canvas.width = parent.clientWidth;
+    hauteur = canvas.height = parent.clientHeight;
+  }
+  function creerParticules() {
+    var nombre = Math.min(70, Math.floor(largeur / 18));
+    particules = [];
+    for (var i = 0; i < nombre; i++) {
+      particules.push({
+        x: Math.random() * largeur,
+        y: Math.random() * hauteur,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 2 + 1,
+        jaune: Math.random() > 0.72
+      });
+    }
+  }
+  function dessiner() {
+    ctx.clearRect(0, 0, largeur, hauteur);
+    var i, j, p, q, dx, dy, dist;
+    for (i = 0; i < particules.length; i++) {
+      p = particules[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > largeur) { p.vx *= -1; }
+      if (p.y < 0 || p.y > hauteur) { p.vy *= -1; }
+      dx = p.x - souris.x;
+      dy = p.y - souris.y;
+      dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist > 0 && dist < 110) {
+        p.x += (dx / dist) * 0.9;
+        p.y += (dy / dist) * 0.9;
+      }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.jaune ? "rgba(255,214,10,0.9)" : "rgba(56,225,255,0.75)";
+      ctx.fill();
+    }
+    for (i = 0; i < particules.length; i++) {
+      for (j = i + 1; j < particules.length; j++) {
+        p = particules[i];
+        q = particules[j];
+        dx = p.x - q.x;
+        dy = p.y - q.y;
+        dist = dx * dx + dy * dy;
+        if (dist < 12100) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = "rgba(56,225,255," + (0.16 * (1 - dist / 12100)).toFixed(3) + ")";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(dessiner);
+  }
+  canvas.parentElement.addEventListener("mousemove", function (e) {
+    var rect = canvas.getBoundingClientRect();
+    souris.x = e.clientX - rect.left;
+    souris.y = e.clientY - rect.top;
+  });
+  canvas.parentElement.addEventListener("mouseleave", function () {
+    souris.x = -9999;
+    souris.y = -9999;
+  });
+  window.addEventListener("resize", function () { dimensionner(); creerParticules(); });
+  dimensionner();
+  creerParticules();
+  dessiner();
+})();
+</script>
+
+</body>
+</html>
