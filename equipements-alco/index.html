@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Équipements Alco — Manutention agricole et industrielle | Saint-Hyacinthe</title>
+<meta name="description" content="Équipements Alco, Saint-Hyacinthe : conception, fabrication et installation d'équipements de manutention agricole et industrielle depuis 2013. Meuneries, plans de grain, usines. Projets clé en main, partout au Québec et hors province.">
+<link rel="preconnect" href="https://images.pexels.com">
+<style>
+:root{
+  --graphite:#14171b; --acier:#1e232a; --acier2:#262d36; --ligne:#333c47;
+  --orange:#f26a1b; --orange2:#ff8a3d; --ivoire:#f4f1ea; --gris:#a7b0bb; --blanc:#ffffff;
+  --rayon:16px; --ombre:0 24px 60px rgba(0,0,0,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--graphite);color:var(--ivoire);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1220px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:700;color:var(--orange2)}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#fff;font-weight:700;padding:15px 30px;border-radius:999px;border:2px solid var(--orange);transition:.25s;cursor:pointer;font-size:1rem}
+.btn:hover{background:var(--orange2);border-color:var(--orange2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ivoire);border-color:rgba(244,241,234,.45)}
+.btn.ghost:hover{border-color:var(--orange);color:var(--orange2);background:rgba(242,106,27,.08)}
+
+/* ---------- Loading ---------- */
+#loader{position:fixed;inset:0;z-index:200;background:var(--graphite);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+.loader-logo{font-size:2rem;font-weight:900;letter-spacing:.04em}
+.loader-logo span{color:var(--orange)}
+.loader-bar{width:210px;height:4px;background:var(--acier2);border-radius:99px;overflow:hidden}
+.loader-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--orange2));animation:charge 1.1s ease forwards}
+@keyframes charge{to{width:100%}}
+.loader-txt{color:var(--gris);font-size:.82rem;letter-spacing:.18em;text-transform:uppercase}
+
+/* ---------- Bandeau maquette ---------- */
+.maquet{background:linear-gradient(90deg,#8a3a08,var(--orange),#8a3a08);color:#fff;text-align:center;font-size:.82rem;font-weight:600;padding:8px 16px;letter-spacing:.03em;position:relative;z-index:60}
+
+/* ---------- Navigation ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(20,23,27,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07);transition:.3s}
+header.scrolled{box-shadow:0 12px 34px rgba(0,0,0,.5)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:13px;font-weight:900;font-size:1.28rem;letter-spacing:.02em}
+.logo-mark{width:46px;height:46px;border-radius:11px;background:linear-gradient(140deg,var(--orange),#c24e08);display:grid;place-items:center;flex:none;box-shadow:0 10px 24px rgba(242,106,27,.35)}
+.logo small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.24em;color:var(--gris);text-transform:uppercase}
+.logo b span{color:var(--orange)}
+nav.links{display:flex;gap:30px;font-weight:600;font-size:.95rem}
+nav.links a{color:var(--gris);transition:.2s;position:relative;padding:4px 0}
+nav.links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--orange);transition:.25s}
+nav.links a:hover{color:#fff}
+nav.links a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:18px}
+.nav-tel{font-weight:800;white-space:nowrap}
+.nav-tel:hover{color:var(--orange2)}
+.burger{display:none;background:none;border:1px solid var(--ligne);border-radius:10px;width:46px;height:46px;cursor:pointer;place-items:center}
+.burger svg{display:block}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:-6% 0;background:url("https://images.pexels.com/photos/2760243/pexels-photo-2760243.jpeg?auto=compress&cs=tinysrgb&w=1600") center/cover no-repeat;will-change:transform}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(16,19,23,.96) 8%,rgba(16,19,23,.78) 46%,rgba(16,19,23,.28) 78%),linear-gradient(0deg,var(--graphite) 2%,transparent 34%)}
+.hero-in{position:relative;z-index:2;padding:110px 0 130px;max-width:780px}
+.hero h1{font-size:clamp(2.5rem,6vw,4.4rem);font-weight:900;margin:20px 0 22px}
+.hero h1 em{font-style:normal;color:var(--orange2)}
+.hero p.lead{font-size:clamp(1.05rem,2vw,1.28rem);color:#d8dde3;max-width:620px;margin-bottom:36px}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:52px}
+.hero-points{display:flex;gap:14px;flex-wrap:wrap}
+.hero-points li{list-style:none;display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:9px 18px;font-size:.9rem;font-weight:600;backdrop-filter:blur(6px)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--orange);flex:none;box-shadow:0 0 0 4px rgba(242,106,27,.22)}
+.hero-badge{position:absolute;right:34px;bottom:44px;z-index:2;background:rgba(20,23,27,.82);border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--orange);border-radius:14px;padding:18px 22px;backdrop-filter:blur(10px);max-width:320px}
+.hero-badge b{display:block;font-size:1.02rem}
+.hero-badge span{color:var(--gris);font-size:.9rem}
+
+/* ---------- Bande défilante ---------- */
+.marquee{border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);background:var(--acier);overflow:hidden;padding:18px 0}
+.marquee-track{display:flex;gap:56px;width:max-content;animation:defile 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.85rem;color:var(--gris);white-space:nowrap;display:flex;align-items:center;gap:56px}
+.marquee-track span::after{content:"";width:7px;height:7px;background:var(--orange);transform:rotate(45deg);flex:none}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+section{padding:104px 0}
+.sec-head{max-width:760px;margin-bottom:56px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:900;margin:16px 0 16px}
+.sec-head p{color:var(--gris);font-size:1.08rem}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+
+/* ---------- Chiffres ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-8px}
+.stat{background:linear-gradient(160deg,var(--acier2),var(--acier));border:1px solid var(--ligne);border-radius:var(--rayon);padding:32px 26px;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--orange),transparent)}
+.stat .num{font-size:2.7rem;font-weight:900;color:#fff;line-height:1}
+.stat .num sup{font-size:1.2rem;color:var(--orange2)}
+.stat p{color:var(--gris);margin-top:10px;font-size:.95rem}
+
+/* ---------- Services ---------- */
+.services{background:linear-gradient(180deg,var(--graphite),#101318 55%,var(--graphite))}
+.serv-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.serv{grid-column:span 2;background:var(--acier);border:1px solid var(--ligne);border-radius:var(--rayon);overflow:hidden;transition:.35s;display:flex;flex-direction:column}
+.serv:nth-child(4),.serv:nth-child(5){grid-column:span 3}
+.serv:hover{transform:translateY(-7px);border-color:rgba(242,106,27,.55);box-shadow:var(--ombre)}
+.serv .ph{height:190px;overflow:hidden;position:relative}
+.serv .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.serv:hover .ph img{transform:scale(1.08)}
+.serv .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,23,27,.55),transparent 55%)}
+.serv .no{position:absolute;top:16px;left:18px;z-index:2;background:rgba(20,23,27,.85);border:1px solid rgba(255,255,255,.2);color:var(--orange2);font-weight:900;border-radius:9px;padding:4px 11px;font-size:.85rem}
+.serv .body{padding:28px 28px 32px}
+.serv h3{font-size:1.32rem;margin-bottom:11px}
+.serv p{color:var(--gris);font-size:.98rem}
+.serv ul{margin-top:16px;display:grid;gap:8px}
+.serv li{list-style:none;color:#cfd6de;font-size:.92rem;padding-left:22px;position:relative}
+.serv li::before{content:"";position:absolute;left:0;top:9px;width:11px;height:3px;background:var(--orange);border-radius:2px}
+
+/* ---------- Conception (dessin réel) ---------- */
+.spot{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.spot-media{background:linear-gradient(160deg,#f7f5f0,#e6e1d6);border-radius:22px;padding:30px;box-shadow:var(--ombre);position:relative}
+.spot-media img{width:100%}
+.spot-media figcaption{color:#4c4438;font-size:.86rem;font-weight:600;text-align:center;margin-top:16px}
+.spot h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;margin:16px 0 18px}
+.spot p{color:var(--gris);font-size:1.06rem;margin-bottom:18px}
+.checks{display:grid;gap:14px;margin:26px 0 34px}
+.checks li{list-style:none;display:flex;gap:14px;align-items:flex-start}
+.checks .ck{flex:none;width:27px;height:27px;border-radius:8px;background:rgba(242,106,27,.16);display:grid;place-items:center;margin-top:2px}
+.checks b{color:#fff}
+.checks span{color:var(--gris)}
+
+/* ---------- Réalisations par type ---------- */
+.reals{background:var(--acier);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
+.real-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.real{background:var(--graphite);border:1px solid var(--ligne);border-radius:var(--rayon);overflow:hidden;transition:.35s;display:flex;flex-direction:column}
+.real:hover{transform:translateY(-7px);box-shadow:var(--ombre);border-color:rgba(242,106,27,.5)}
+.real .ph{height:230px;overflow:hidden;position:relative}
+.real .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.real:hover .ph img{transform:scale(1.08)}
+.real .tag{position:absolute;bottom:16px;left:18px;background:var(--orange);color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;border-radius:8px;padding:6px 13px}
+.real .body{padding:30px 30px 34px;display:flex;flex-direction:column;gap:14px;flex:1}
+.real h3{font-size:1.42rem}
+.real p{color:var(--gris);font-size:.98rem}
+.real .etape{border-top:1px dashed var(--ligne);padding-top:14px;display:grid;gap:10px;margin-top:auto}
+.real .etape div{display:flex;gap:12px;font-size:.93rem}
+.real .etape b{color:var(--orange2);flex:none;min-width:76px}
+.real .etape span{color:#cfd6de}
+.note-photo{margin-top:26px;color:var(--gris);font-size:.88rem;border-left:3px solid var(--orange);padding:6px 0 6px 16px}
+
+/* ---------- Processus ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:pas}
+.step{background:linear-gradient(165deg,var(--acier2),var(--acier));border:1px solid var(--ligne);border-radius:var(--rayon);padding:34px 28px;position:relative;transition:.3s}
+.step:hover{border-color:rgba(242,106,27,.55);transform:translateY(-5px)}
+.step .n{font-size:3.1rem;font-weight:900;color:transparent;-webkit-text-stroke:2px var(--orange);line-height:1;margin-bottom:18px}
+.step h3{font-size:1.2rem;margin-bottom:10px}
+.step p{color:var(--gris);font-size:.96rem}
+.step:not(:last-child)::after{content:"";position:absolute;top:52px;right:-19px;width:18px;height:2px;background:repeating-linear-gradient(90deg,var(--orange) 0 5px,transparent 5px 10px);z-index:2}
+
+/* ---------- Marques ---------- */
+.brands{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.brand{border:1px solid var(--ligne);border-radius:var(--rayon);padding:42px 40px;background:radial-gradient(600px 260px at 15% 0%,rgba(242,106,27,.16),transparent 60%),var(--acier);transition:.3s}
+.brand:hover{border-color:rgba(242,106,27,.55)}
+.brand .bn{font-size:2rem;font-weight:900;letter-spacing:.01em}
+.brand .bn span{color:var(--orange2)}
+.brand p{color:var(--gris);margin-top:12px;max-width:460px}
+
+/* ---------- Soumission ---------- */
+.soumission{position:relative;background:url("https://images.pexels.com/photos/236722/pexels-photo-236722.jpeg?auto=compress&cs=tinysrgb&w=1600") center/cover fixed no-repeat}
+.soumission::before{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(16,19,23,.97) 30%,rgba(16,19,23,.82))}
+.soumission .wrap{position:relative;z-index:2}
+.soum-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.soum-txt h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;margin:16px 0 18px}
+.soum-txt p{color:#cfd6de;font-size:1.06rem;margin-bottom:20px}
+.soum-txt .checks span{color:#b9c2cc}
+form{background:rgba(30,35,42,.94);border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:38px;box-shadow:var(--ombre);backdrop-filter:blur(10px)}
+form h3{font-size:1.35rem;margin-bottom:6px}
+form .sous{color:var(--gris);font-size:.94rem;margin-bottom:26px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{margin-bottom:16px}
+label{display:block;font-weight:700;font-size:.88rem;margin-bottom:8px;color:#e8ecf0}
+label i{color:var(--orange2);font-style:normal}
+input,select,textarea{width:100%;background:#14181e;border:1px solid var(--ligne);border-radius:11px;color:#fff;padding:14px 16px;font:inherit;font-size:.98rem;transition:.2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(242,106,27,.22)}
+textarea{resize:vertical;min-height:104px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--ligne);background:#14181e;color:#cfd6de;border-radius:999px;padding:10px 18px;font-weight:600;font-size:.92rem;cursor:pointer;transition:.2s;font-family:inherit}
+.chip:hover{border-color:var(--orange);color:#fff}
+.chip.on{background:var(--orange);border-color:var(--orange);color:#fff}
+form .btn{width:100%;justify-content:center;margin-top:8px}
+.f-note{color:var(--gris);font-size:.85rem;text-align:center;margin-top:14px}
+.f-note a{color:var(--orange2);font-weight:700}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ccard{background:var(--acier);border:1px solid var(--ligne);border-radius:var(--rayon);padding:36px 32px;transition:.3s}
+.ccard:hover{transform:translateY(-5px);border-color:rgba(242,106,27,.55)}
+.ccard .role{text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;font-weight:800;color:var(--orange2)}
+.ccard h3{font-size:1.45rem;margin:12px 0 8px}
+.ccard p{color:var(--gris);font-size:.97rem}
+.ccard a.big{display:inline-block;margin-top:18px;font-size:1.28rem;font-weight:900;color:#fff}
+.ccard a.big:hover{color:var(--orange2)}
+.ccard a.lien{color:var(--orange2);font-weight:700;word-break:break-all}
+footer{border-top:1px solid var(--ligne);background:#0f1216;padding:54px 0 110px}
+.foot{display:flex;justify-content:space-between;gap:34px;flex-wrap:wrap;align-items:flex-start}
+.foot p{color:var(--gris);font-size:.93rem;max-width:420px;margin-top:14px}
+.foot nav{display:grid;gap:10px;font-weight:600}
+.foot nav a{color:var(--gris)}
+.foot nav a:hover{color:var(--orange2)}
+.foot-bas{margin-top:44px;padding-top:24px;border-top:1px solid rgba(255,255,255,.07);color:#79838f;font-size:.86rem;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+/* ---------- Barre mobile ---------- */
+.callbar{display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:70;gap:10px}
+.callbar a{flex:1;text-align:center;font-weight:800;border-radius:14px;padding:16px 10px;box-shadow:0 16px 38px rgba(0,0,0,.55)}
+.callbar .c1{background:var(--orange);color:#fff}
+.callbar .c2{background:#232a33;color:#fff;border:1px solid var(--ligne)}
+
+@media(max-width:1020px){
+  nav.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--acier);flex-direction:column;gap:0;padding:10px 24px 20px;border-bottom:1px solid var(--ligne)}
+  nav.links.open{display:flex}
+  nav.links a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+  .burger{display:grid}
+  .nav-tel{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .serv,.serv:nth-child(4),.serv:nth-child(5){grid-column:span 3}
+  .spot,.soum-grid{grid-template-columns:1fr;gap:42px}
+  .real-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .step:not(:last-child)::after{display:none}
+  .brands,.contact-grid{grid-template-columns:1fr}
+  .hero-badge{display:none}
+  .soumission{background-attachment:scroll}
+}
+@media(max-width:620px){
+  section{padding:72px 0}
+  .serv,.serv:nth-child(4),.serv:nth-child(5){grid-column:span 6}
+  .steps,.f-row{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr;gap:12px}
+  .stat{padding:24px 20px}.stat .num{font-size:2.1rem}
+  form{padding:28px 22px}
+  .hero-in{padding:76px 0 96px}
+  .callbar{display:flex}
+  .nav-cta .btn{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="loader-logo">ÉQUIPEMENTS <span>ALCO</span></div>
+  <div class="loader-bar"><i></i></div>
+  <div class="loader-txt">Manutention agricole et industrielle</div>
+</div>
+
+<div class="maquet">Maquette personnalisée — proposition de refonte préparée pour Équipements Alco</div>
+
+<header id="entete">
+  <div class="wrap nav">
+    <a class="logo" href="#accueil" aria-label="Équipements Alco — accueil">
+      <span class="logo-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 20v-6h6v6" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+      <b>ÉQUIPEMENTS <span>ALCO</span><small>Saint-Hyacinthe — depuis 2013</small></b>
+    </a>
+    <nav class="links" id="menu">
+      <a href="#services">Services</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#processus">Processus</a>
+      <a href="#marques">Marques</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-tel" href="tel:+14502780848">450-278-0848</a>
+      <a class="btn" href="#soumission" style="padding:12px 24px">Demander une soumission</a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#f4f1ea" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="accueil">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="wrap">
+      <div class="hero-in">
+        <span class="eyebrow">Manutention agricole et industrielle</span>
+        <h1>On conçoit, on fabrique, on installe. <em>Clé en main.</em></h1>
+        <p class="lead">Depuis 2013, Équipements Alco réalise des équipements de manutention pour les meuneries, les plans de grain et les usines — de la première esquisse jusqu'à la mise en marche, partout au Québec et hors province.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="#soumission">Décrire mon projet</a>
+          <a class="btn ghost" href="#realisations">Voir les types de projets</a>
+        </div>
+        <ul class="hero-points">
+          <li><span class="dot"></span>Meuneries</li>
+          <li><span class="dot"></span>Plans de grain</li>
+          <li><span class="dot"></span>Usines</li>
+          <li><span class="dot"></span>Gestion de projets clé en main</li>
+        </ul>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <b>Basés à Saint-Hyacinthe</b>
+      <span>5640, rue Barré, local E — on se déplace partout au Québec et hors province.</span>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>Conception</span><span>Fabrication</span><span>Installation</span><span>Gestion de projets</span><span>Meuneries</span><span>Plans de grain</span><span>Usines</span><span>RAD</span><span>Nord Drivesystems</span>
+    </div>
+  </div>
+
+  <!-- CHIFFRES -->
+  <section style="padding-bottom:20px">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat reveal"><div class="num"><span data-count="13">0</span><sup> ans</sup></div><p>D'expérience en manutention agricole et industrielle, depuis 2013.</p></div>
+        <div class="stat reveal d1"><div class="num"><span data-count="5">0</span></div><p>Pôles sous un même toit : conception, fabrication, installation, gestion de projets et vente.</p></div>
+        <div class="stat reveal d2"><div class="num"><span data-count="2">0</span></div><p>Administrateurs joignables directement — Alexandre Corbeil et Mathieu Allard.</p></div>
+        <div class="stat reveal d3"><div class="num">QC<sup> +</sup></div><p>Zone desservie : tout le Québec et hors province, à partir de Saint-Hyacinthe.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Nos services</span>
+        <h2>Un seul interlocuteur, du dessin à la mise en marche</h2>
+        <p>Pas de ping-pong entre fournisseurs : l'équipe qui conçoit votre équipement est celle qui le fabrique, l'installe et suit le projet jusqu'au bout.</p>
+      </div>
+      <div class="serv-grid">
+        <article class="serv reveal">
+          <div class="ph"><span class="no">01</span><img src="https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Deux spécialistes qui examinent des plans d'équipement industriel" loading="lazy"></div>
+          <div class="body">
+            <h3>Conception</h3>
+            <p>Chaque installation part de votre réalité : produit à déplacer, débit visé, espace disponible, contraintes du bâtiment. On dessine l'équipement autour de votre opération, pas l'inverse.</p>
+            <ul><li>Étude du besoin et du site</li><li>Dessins et plans d'implantation</li><li>Choix des composantes adaptées</li></ul>
+          </div>
+        </article>
+        <article class="serv reveal d1">
+          <div class="ph"><span class="no">02</span><img src="https://images.pexels.com/photos/22863134/pexels-photo-22863134.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Soudeur au travail sur une structure d'acier en atelier" loading="lazy"></div>
+          <div class="body">
+            <h3>Fabrication</h3>
+            <p>Équipements de manutention fabriqués sur mesure pour le milieu agricole et industriel, pensés pour durer et pour être entretenus facilement saison après saison.</p>
+            <ul><li>Fabrication sur mesure</li><li>Structures et convoyeurs</li><li>Finitions adaptées à l'usage</li></ul>
+          </div>
+        </article>
+        <article class="serv reveal d2">
+          <div class="ph"><span class="no">03</span><img src="https://images.pexels.com/photos/439416/pexels-photo-439416.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Grues et chantier d'installation d'équipements industriels" loading="lazy"></div>
+          <div class="body">
+            <h3>Installation</h3>
+            <p>Installation sur place par l'équipe qui connaît l'équipement de fond en comble — alignement, ajustements et mise en marche avant de vous remettre les clés.</p>
+            <ul><li>Installation complète sur site</li><li>Ajustements et mise en marche</li><li>Partout au Québec et hors province</li></ul>
+          </div>
+        </article>
+        <article class="serv reveal">
+          <div class="ph"><span class="no">04</span><img src="https://images.pexels.com/photos/257700/pexels-photo-257700.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Installation industrielle avec silos et structures de manutention" loading="lazy"></div>
+          <div class="body">
+            <h3>Gestion de projets clé en main</h3>
+            <p>Un projet complet à livrer sans vous noyer dans la coordination ? On prend en charge l'ensemble : planification, fabrication, livraison, installation et suivi, avec un seul point de contact du début à la fin.</p>
+            <ul><li>Planification et échéancier suivis</li><li>Coordination des intervenants</li><li>Un seul interlocuteur responsable</li></ul>
+          </div>
+        </article>
+        <article class="serv reveal d1">
+          <div class="ph"><span class="no">05</span><img src="https://images.pexels.com/photos/4481259/pexels-photo-4481259.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Manutention et entreposage d'équipements en entrepôt" loading="lazy"></div>
+          <div class="body">
+            <h3>Vente de marques spécialisées</h3>
+            <p>En plus de nos fabrications, on distribue des marques spécialisées reconnues du domaine, dont RAD et Nord Drivesystems — avec les conseils pour choisir la bonne composante du premier coup.</p>
+            <ul><li>Marques spécialisées du domaine</li><li>Conseils de sélection</li><li>Support après la vente</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPTION / DESSIN RÉEL -->
+  <section>
+    <div class="wrap spot">
+      <figure class="spot-media reveal">
+        <img src="https://www.equipementsalco.com/wp-content/uploads/2019/08/dessin-conception-alco-inc-chargement.png" alt="Dessin de conception Équipements Alco : silos, convoyeurs et système de chargement" loading="lazy">
+        <figcaption>Dessin de conception réel d'Équipements Alco — système de chargement avec silos et convoyeurs.</figcaption>
+      </figure>
+      <div class="reveal d1">
+        <span class="eyebrow">La conception d'abord</span>
+        <h2>Avant de couper l'acier, on le voit en 3D</h2>
+        <p>Chaque projet commence par un dessin détaillé de l'installation complète : silos, convoyeurs, structures et zones de chargement. Vous validez l'implantation avant la fabrication — pas de mauvaise surprise rendus sur le chantier.</p>
+        <ul class="checks">
+          <li><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#f26a1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Vous voyez le résultat avant :</b> l'implantation complète, à l'échelle de votre site.</span></li>
+          <li><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#f26a1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Les ajustements coûtent moins cher sur papier</b> que rendus en atelier ou sur le terrain.</span></li>
+          <li><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#f26a1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Un plan clair pour tout le monde :</b> votre équipe, la fabrication et l'installation parlent le même langage.</span></li>
+        </ul>
+        <a class="btn" href="#soumission">Lancer mon projet</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RÉALISATIONS PAR TYPE -->
+  <section class="reals" id="realisations">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Réalisations</span>
+        <h2>Trois terrains de jeu, une même exigence</h2>
+        <p>Voici comment se déroulent typiquement nos projets, selon le type d'installation. Chaque mandat est différent — la démarche, elle, reste la même.</p>
+      </div>
+      <div class="real-grid">
+        <article class="real reveal">
+          <div class="ph"><img src="https://images.pexels.com/photos/257700/pexels-photo-257700.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Silos et structures de manutention d'une installation de type meunerie" loading="lazy"><span class="tag">Meunerie</span></div>
+          <div class="body">
+            <h3>Équipements de meunerie</h3>
+            <p>Réception, transfert et chargement des ingrédients : les équipements doivent suivre le rythme de production sans devenir le goulot d'étranglement de l'usine.</p>
+            <div class="etape">
+              <div><b>Le défi</b><span>Déplacer les produits en vrac de façon continue, propre et sécuritaire.</span></div>
+              <div><b>Notre rôle</b><span>Conception du circuit de manutention, fabrication et installation sur place.</span></div>
+              <div><b>Le suivi</b><span>Mise en marche avec votre équipe et ajustements au besoin.</span></div>
+            </div>
+          </div>
+        </article>
+        <article class="real reveal d1">
+          <div class="ph"><img src="https://images.pexels.com/photos/2760243/pexels-photo-2760243.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Grande vis de manutention industrielle manipulée par un travailleur" loading="lazy"><span class="tag">Plan de grain</span></div>
+          <div class="body">
+            <h3>Plans de grain</h3>
+            <p>À la récolte, chaque heure compte. Les convoyeurs, vis et systèmes de chargement doivent être prêts avant la saison — et tenir le coup pendant les semaines les plus intenses.</p>
+            <div class="etape">
+              <div><b>Le défi</b><span>Recevoir, déplacer et charger le grain rapidement, au bon moment.</span></div>
+              <div><b>Notre rôle</b><span>Dessin de l'implantation, fabrication des équipements et installation complète.</span></div>
+              <div><b>Le suivi</b><span>Équipement prêt avant la saison, soutien pendant l'utilisation.</span></div>
+            </div>
+          </div>
+        </article>
+        <article class="real reveal d2">
+          <div class="ph"><img src="https://images.pexels.com/photos/236722/pexels-photo-236722.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Usine industrielle illuminée en soirée" loading="lazy"><span class="tag">Usine</span></div>
+          <div class="body">
+            <h3>Installations industrielles</h3>
+            <p>En milieu industriel, la manutention s'intègre à une chaîne existante : espace restreint, normes à respecter, production à ne pas interrompre plus que nécessaire.</p>
+            <div class="etape">
+              <div><b>Le défi</b><span>Intégrer de nouveaux équipements sans paralyser les opérations.</span></div>
+              <div><b>Notre rôle</b><span>Gestion de projet clé en main, de la conception à l'installation.</span></div>
+              <div><b>Le suivi</b><span>Un seul interlocuteur responsable jusqu'à la remise du projet.</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="note-photo reveal">Note de maquette : les photos ci-dessus sont des images d'ambiance du secteur. Sur le site final, ce sont vos vraies photos de projets — celles que vous publiez déjà sur Facebook — qui prendront cette place, avec l'histoire de chaque réalisation.</p>
+    </div>
+  </section>
+
+  <!-- PROCESSUS -->
+  <section id="processus">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Processus</span>
+        <h2>Quatre étapes, aucun angle mort</h2>
+        <p>Vous savez toujours où en est votre projet — et qui appeler si vous avez une question.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="n">01</div><h3>Discussion et visite</h3><p>On parle de votre besoin, de votre site et de votre échéance. Le formulaire ci-dessous nous donne déjà l'essentiel pour préparer l'échange.</p></div>
+        <div class="step reveal d1"><div class="n">02</div><h3>Conception et soumission</h3><p>Dessin de l'installation et proposition détaillée : vous voyez exactement ce qui sera fabriqué et installé avant de décider.</p></div>
+        <div class="step reveal d2"><div class="n">03</div><h3>Fabrication</h3><p>Les équipements sont fabriqués sur mesure selon les plans approuvés, avec les marques spécialisées choisies pour votre application.</p></div>
+        <div class="step reveal d3"><div class="n">04</div><h3>Installation et mise en marche</h3><p>Installation sur votre site, ajustements, mise en marche avec votre équipe — et on reste joignables après la remise du projet.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUES -->
+  <section id="marques" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Marques distribuées</span>
+        <h2>Des composantes reconnues, choisies pour durer</h2>
+      </div>
+      <div class="brands">
+        <div class="brand reveal"><div class="bn">RAD<span>.</span></div><p>Marque spécialisée distribuée par Équipements Alco pour compléter nos installations de manutention agricole et industrielle.</p></div>
+        <div class="brand reveal d1"><div class="bn">NORD <span>Drivesystems</span></div><p>Solutions d'entraînement distribuées par Équipements Alco, intégrées à nos équipements selon les besoins de chaque projet.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOUMISSION -->
+  <section class="soumission" id="soumission">
+    <div class="wrap soum-grid">
+      <div class="soum-txt reveal">
+        <span class="eyebrow">Demande de soumission</span>
+        <h2>Décrivez votre projet en deux minutes</h2>
+        <p>Plus on en sait dès le départ — type d'équipement, secteur, échéance — plus notre premier retour sera précis. Pas besoin d'avoir tous les détails techniques : c'est notre travail.</p>
+        <ul class="checks">
+          <li><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#f26a1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Réponse d'un administrateur,</b> pas d'un centre d'appels.</span></li>
+          <li><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#f26a1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Projets partout au Québec</b> et hors province.</span></li>
+          <li><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#f26a1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Vous préférez parler ?</b> 450-278-0848, ou Alexandre directement au 450-779-0805.</span></li>
+        </ul>
+      </div>
+      <form class="reveal d1" action="https://formsubmit.co/info@equipementsalco.com" method="POST">
+        <h3>Votre projet</h3>
+        <p class="sous">Les champs marqués d'un astérisque sont requis.</p>
+        <input type="hidden" name="_subject" value="Demande de soumission — site web Équipements Alco">
+        <input type="hidden" name="type_equipement" id="typeEquipement" value="À déterminer">
+        <div class="f">
+          <label>Type d'équipement ou de projet <i>*</i></label>
+          <div class="chips" id="chips">
+            <button type="button" class="chip">Convoyeur</button>
+            <button type="button" class="chip">Vis / élévateur</button>
+            <button type="button" class="chip">Silos et chargement</button>
+            <button type="button" class="chip">Projet clé en main</button>
+            <button type="button" class="chip">Achat d'équipement</button>
+            <button type="button" class="chip">À déterminer</button>
+          </div>
+        </div>
+        <div class="f-row">
+          <div class="f">
+            <label for="secteur">Secteur <i>*</i></label>
+            <select id="secteur" name="secteur" required>
+              <option value="">Choisir…</option>
+              <option>Meunerie</option>
+              <option>Plan de grain</option>
+              <option>Usine / industriel</option>
+              <option>Autre secteur agricole</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="f">
+            <label for="echeance">Échéance souhaitée</label>
+            <select id="echeance" name="echeance">
+              <option value="">Choisir…</option>
+              <option>Le plus tôt possible</option>
+              <option>Dans les prochains mois</option>
+              <option>Avant la prochaine saison</option>
+              <option>Projet en planification</option>
+            </select>
+          </div>
+        </div>
+        <div class="f-row">
+          <div class="f">
+            <label for="nom">Votre nom <i>*</i></label>
+            <input id="nom" name="nom" type="text" placeholder="Nom complet" required>
+          </div>
+          <div class="f">
+            <label for="entreprise">Entreprise</label>
+            <input id="entreprise" name="entreprise" type="text" placeholder="Nom de l'entreprise">
+          </div>
+        </div>
+        <div class="f-row">
+          <div class="f">
+            <label for="telephone">Téléphone <i>*</i></label>
+            <input id="telephone" name="telephone" type="tel" placeholder="450-000-0000" required>
+          </div>
+          <div class="f">
+            <label for="courriel">Courriel <i>*</i></label>
+            <input id="courriel" name="courriel" type="email" placeholder="vous@entreprise.ca" required>
+          </div>
+        </div>
+        <div class="f">
+          <label for="ville">Ville du projet</label>
+          <input id="ville" name="ville" type="text" placeholder="Ex. : Saint-Hyacinthe">
+        </div>
+        <div class="f">
+          <label for="message">Décrivez le besoin</label>
+          <textarea id="message" name="message" placeholder="Produit à déplacer, débit approximatif, équipement actuel, contraintes du bâtiment… tout ce que vous savez déjà nous aide."></textarea>
+        </div>
+        <button class="btn" type="submit">Envoyer ma demande</button>
+        <p class="f-note">Ou écrivez-nous directement : <a href="mailto:info@equipementsalco.com">info@equipementsalco.com</a></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Contact</span>
+        <h2>Parlez directement aux administrateurs</h2>
+        <p>Chez Équipements Alco, ce sont Alexandre et Mathieu qui suivent les projets. Vous savez à qui vous parlez, du premier appel à la mise en marche.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="ccard reveal">
+          <div class="role">Administrateur</div>
+          <h3>Alexandre Corbeil</h3>
+          <p>Pour discuter de votre projet d'équipement ou d'une installation complète.</p>
+          <a class="big" href="tel:+14507790805">450-779-0805</a>
+        </div>
+        <div class="ccard reveal d1">
+          <div class="role">Administrateur</div>
+          <h3>Mathieu Allard</h3>
+          <p>Pour le suivi des projets en cours et les questions techniques.</p>
+          <a class="big" href="tel:+14502780848">450-278-0848</a>
+        </div>
+        <div class="ccard reveal d2">
+          <div class="role">Atelier et bureau</div>
+          <h3>Saint-Hyacinthe</h3>
+          <p>5640, rue Barré, local E<br>Saint-Hyacinthe (Québec) J2R 1E4</p>
+          <p style="margin-top:16px"><a class="lien" href="mailto:info@equipementsalco.com">info@equipementsalco.com</a><br>
+          <a class="lien" href="https://www.facebook.com/equipementsalco" target="_blank" rel="noopener">facebook.com/equipementsalco</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#accueil">
+          <span class="logo-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 20v-6h6v6" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+          <b>ÉQUIPEMENTS <span style="color:var(--orange)">ALCO</span><small>Saint-Hyacinthe — depuis 2013</small></b>
+        </a>
+        <p>Conception, fabrication et installation d'équipements de manutention agricole et industrielle. Meuneries, plans de grain, usines — projets clé en main partout au Québec et hors province.</p>
+      </div>
+      <nav aria-label="Liens de bas de page">
+        <a href="#services">Services</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#processus">Processus</a>
+        <a href="#soumission">Demande de soumission</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <nav aria-label="Coordonnées">
+        <a href="tel:+14502780848">450-278-0848</a>
+        <a href="tel:+14507790805">Alexandre : 450-779-0805</a>
+        <a href="mailto:info@equipementsalco.com">info@equipementsalco.com</a>
+        <a href="https://www.facebook.com/equipementsalco" target="_blank" rel="noopener">Page Facebook</a>
+      </nav>
+    </div>
+    <div class="foot-bas">
+      <span>© Équipements Alco — 5640, rue Barré, local E, Saint-Hyacinthe (Québec) J2R 1E4</span>
+      <span>Maquette personnalisée — proposition de refonte</span>
+    </div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="c1" href="tel:+14502780848">Appeler Alco</a>
+  <a class="c2" href="#soumission">Soumission</a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Loading bref */
+  var loader = document.getElementById("loader");
+  function hideLoader() { if (loader) { loader.classList.add("done"); } }
+  window.addEventListener("load", function () { setTimeout(hideLoader, 450); });
+  setTimeout(hideLoader, 2200);
+
+  /* Bande défilante : dupliquer pour boucle continue */
+  var track = document.getElementById("marqueeTrack");
+  if (track) { track.innerHTML += track.innerHTML; }
+
+  /* En-tête + parallaxe hero */
+  var header = document.getElementById("entete");
+  var heroBg = document.getElementById("heroBg");
+  var ticking = false;
+  function onScroll() {
+    var y = window.scrollY || 0;
+    if (header) { header.classList.toggle("scrolled", y > 24); }
+    if (heroBg && y < window.innerHeight) {
+      heroBg.style.transform = "translateY(" + (y * 0.22) + "px)";
+    }
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  /* Menu mobile */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("menu");
+  if (burger && menu) {
+    burger.addEventListener("click", function () {
+      var open = menu.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") {
+        menu.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* Révélations au défilement */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* Compteurs animés (faits réels seulement) */
+  function animateCount(el) {
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if (isNaN(target)) { return; }
+    var start = null;
+    var duration = 1300;
+    function step(ts) {
+      if (!start) { start = ts; }
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(target * eased));
+      if (p < 1) { window.requestAnimationFrame(step); }
+    }
+    window.requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          cio.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { cio.observe(el); });
+  } else {
+    counters.forEach(animateCount);
+  }
+
+  /* Pastilles type d'équipement -> champ caché du formulaire */
+  var chips = document.querySelectorAll("#chips .chip");
+  var hidden = document.getElementById("typeEquipement");
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (c) { c.classList.remove("on"); });
+      chip.classList.add("on");
+      if (hidden) { hidden.value = chip.textContent.trim(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
