@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier ÉCO Expert — Mécanique, hybrides et véhicules électriques à Saint-Hyacinthe</title>
+<meta name="description" content="Atelier ÉCO Expert à Saint-Hyacinthe : mécanique générale, inspection, air climatisé, suspension, freins, antirouille, réparation de véhicules électriques et hybrides. 15310 avenue Saint-Louis.">
+<style>
+:root{
+  --graphite:#10151a; --graphite2:#171e25; --graphite3:#202a33; --panneau:#1b242e;
+  --lime:#a8e63a; --lime2:#7fc51f; --lime-doux:#d7f7a8; --cyan:#35d3e8;
+  --blanc:#f4f6ef; --blanc2:#e9ede2; --gris:#aeb9b2; --gris2:#7d8a86;
+  --ligne:rgba(244,246,239,.14); --ligne-noire:rgba(16,21,26,.14);
+  --rayon:22px; --ombre:0 30px 70px rgba(0,0,0,.45);
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-titre:"Arial Black","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--graphite);color:var(--blanc);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin:0 auto}
+::selection{background:var(--lime);color:#14200a}
+h1,h2,h3{line-height:1.08}
+.eyebrow{color:var(--lime);font-size:.74rem;font-weight:800;letter-spacing:.32em;text-transform:uppercase;display:flex;align-items:center;gap:.8rem}
+.eyebrow::before{content:"";width:38px;height:2px;background:linear-gradient(90deg,var(--lime),var(--cyan))}
+.section{padding:6.2rem 0;position:relative}
+.section h2{font-family:var(--font-titre);font-size:clamp(2rem,4.6vw,3.4rem);letter-spacing:-.01em;text-transform:uppercase;margin:.9rem 0 1rem}
+.section h2 em{font-style:normal;color:var(--lime)}
+.lead{color:var(--gris);font-size:1.08rem;max-width:720px}
+
+/* ===== LOADER : batterie qui charge + circuit ===== */
+#loader{position:fixed;inset:0;z-index:500;background:radial-gradient(820px 500px at 50% 28%,#22303b,var(--graphite) 72%);display:grid;place-items:center;transition:opacity .6s ease,visibility .6s;animation:loaderFailsafe .7s ease 3.4s forwards}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+.loader-inner{text-align:center;padding:1rem;width:min(420px,90vw)}
+.loader-circuit{width:100%;height:54px;margin-bottom:8px}
+.loader-circuit path{stroke-dasharray:520;stroke-dashoffset:520;animation:circuitTrace 1.5s ease forwards}
+@keyframes circuitTrace{to{stroke-dashoffset:0}}
+.loader-batterie{width:230px;height:86px;margin:0 auto 26px;border:3px solid rgba(244,246,239,.55);border-radius:16px;position:relative;padding:9px;display:flex;gap:7px}
+.loader-batterie::after{content:"";position:absolute;right:-19px;top:50%;transform:translateY(-50%);width:12px;height:38px;border-radius:0 7px 7px 0;background:rgba(244,246,239,.55)}
+.loader-batterie i{flex:1;border-radius:8px;background:linear-gradient(180deg,var(--lime-doux),var(--lime) 55%,var(--lime2));box-shadow:0 0 22px rgba(168,230,58,.55);transform:scaleY(.12);transform-origin:bottom;opacity:.25;animation:celluleCharge .55s cubic-bezier(.2,.9,.3,1.3) forwards}
+.loader-batterie i:nth-child(1){animation-delay:.08s}
+.loader-batterie i:nth-child(2){animation-delay:.28s}
+.loader-batterie i:nth-child(3){animation-delay:.48s}
+.loader-batterie i:nth-child(4){animation-delay:.68s;background:linear-gradient(180deg,#a5f3fc,var(--cyan) 55%,#0e9bb5);box-shadow:0 0 22px rgba(53,211,232,.55)}
+@keyframes celluleCharge{to{transform:scaleY(1);opacity:1}}
+.loader-bolt{position:absolute;inset:0;display:grid;place-items:center}
+.loader-bolt svg{width:40px;height:40px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6));animation:boltPulse 1s ease-in-out infinite alternate}
+@keyframes boltPulse{from{transform:scale(1)}to{transform:scale(1.14)}}
+.loader-logo{font-family:var(--font-titre);font-size:clamp(1.9rem,6vw,3rem);text-transform:uppercase;letter-spacing:.01em}
+.loader-logo span{color:var(--lime)}
+.loader-txt{color:var(--gris);font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;margin-top:10px}
+.loader-barre{height:5px;border-radius:99px;background:rgba(244,246,239,.14);margin-top:26px;overflow:hidden}
+.loader-barre b{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--cyan));transform-origin:left;transform:scaleX(0);animation:barreCharge 1.55s ease .1s forwards}
+@keyframes barreCharge{to{transform:scaleX(1)}}
+
+/* ===== Bandeau maquette ===== */
+.bandeau-maquette{position:relative;z-index:60;background:repeating-linear-gradient(-45deg,var(--lime2) 0 18px,#5f9416 18px 36px);color:#fff;text-align:center;font-weight:700;font-size:.92rem;padding:.65rem 1rem}
+.bandeau-maquette span{background:rgba(16,21,26,.92);padding:.28rem .95rem;border-radius:999px;display:inline-block}
+
+/* ===== Navigation ===== */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(16,21,26,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.85rem}
+.logo-mark{width:54px;height:54px;flex:0 0 54px;border-radius:15px;background:linear-gradient(150deg,var(--graphite3),var(--graphite2));border:1px solid rgba(168,230,58,.55);display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.04)}
+.logo-mark svg{width:32px;height:32px}
+.logo-texte strong{display:block;font-family:var(--font-titre);font-size:1.08rem;line-height:1.12;text-transform:uppercase}
+.logo-texte strong span{color:var(--lime)}
+.logo-texte small{color:var(--gris);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
+nav.liens{display:flex;gap:1.5rem;font-size:.95rem;font-weight:600}
+nav.liens a{color:var(--gris);padding:.35rem 0;border-bottom:2px solid transparent;transition:.25s}
+nav.liens a:hover{color:#fff;border-color:var(--lime)}
+.btn{display:inline-flex;align-items:center;gap:.55rem;font-weight:800;border-radius:999px;padding:.82rem 1.55rem;border:2px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s;font-size:.98rem;font-family:var(--font)}
+.btn-lime{background:linear-gradient(135deg,var(--lime-doux),var(--lime) 55%,var(--lime2));color:#17260a;box-shadow:0 14px 34px rgba(168,230,58,.32)}
+.btn-lime:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(168,230,58,.44)}
+.btn-contour{border-color:rgba(244,246,239,.4);color:var(--blanc);background:transparent}
+.btn-contour:hover{border-color:var(--lime);color:var(--lime-doux)}
+.btn-tel{padding:.62rem 1.2rem}
+.burger{display:none;background:none;border:1px solid var(--ligne);border-radius:12px;color:var(--blanc);width:46px;height:46px;cursor:pointer;font-size:1.2rem}
+.menu-mobile{display:none;padding:0 0 1rem}
+.menu-mobile a{display:block;padding:.7rem .2rem;border-top:1px solid var(--ligne);font-weight:600;color:var(--gris)}
+.menu-mobile.ouvert{display:block}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;padding:5.2rem 0 0;background:radial-gradient(900px 560px at 82% -10%,rgba(168,230,58,.16),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(53,211,232,.1),transparent 60%),linear-gradient(180deg,var(--graphite2),var(--graphite))}
+.hero-grille{position:absolute;inset:0;background-image:linear-gradient(rgba(244,246,239,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(244,246,239,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(900px 620px at 50% 20%,#000 30%,transparent 78%);pointer-events:none}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:3.2rem;align-items:center;padding-bottom:4.4rem}
+.hero-badge{display:inline-flex;align-items:center;gap:.6rem;border:1px solid rgba(168,230,58,.5);background:rgba(168,230,58,.1);color:var(--lime-doux);border-radius:999px;padding:.42rem 1rem;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hero-badge i{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(168,230,58,.6);animation:pulseDot 1.8s infinite}
+@keyframes pulseDot{70%{box-shadow:0 0 0 10px rgba(168,230,58,0)}100%{box-shadow:0 0 0 0 rgba(168,230,58,0)}}
+.hero h1{font-family:var(--font-titre);font-size:clamp(2.5rem,5.6vw,4.4rem);text-transform:uppercase;margin:1.2rem 0 1.1rem;letter-spacing:-.01em}
+.hero h1 .lime{color:var(--lime)}
+.hero h1 .contour-texte{color:transparent;-webkit-text-stroke:2px rgba(244,246,239,.75)}
+.hero p.sous{color:var(--gris);font-size:1.13rem;max-width:560px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.hero-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:2.1rem}
+.chip{border:1px solid var(--ligne);background:rgba(244,246,239,.05);border-radius:999px;padding:.4rem .95rem;font-size:.86rem;font-weight:600;color:var(--blanc2);transition:.25s}
+.chip:hover{border-color:var(--lime);color:var(--lime-doux);transform:translateY(-2px)}
+.hero-visuel{position:relative}
+.hero-photo{border-radius:28px;overflow:hidden;border:1px solid var(--ligne);box-shadow:var(--ombre);position:relative}
+.hero-photo img{width:100%;height:520px;object-fit:cover;transform:scale(1.12);will-change:transform}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 45%,rgba(16,21,26,.72))}
+.photo-tag{position:absolute;left:16px;bottom:14px;z-index:2;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,246,239,.85);background:rgba(16,21,26,.55);padding:.3rem .7rem;border-radius:99px;backdrop-filter:blur(6px)}
+.carte-jauge{position:absolute;left:-34px;bottom:38px;width:248px;background:rgba(23,30,37,.94);border:1px solid rgba(168,230,58,.45);border-radius:20px;padding:1.05rem 1.15rem;box-shadow:var(--ombre);backdrop-filter:blur(10px)}
+.carte-jauge h3{font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gris);margin-bottom:.35rem}
+.jauge-svg{width:100%;height:auto}
+.jauge-valeur{text-align:center;font-family:var(--font-titre);font-size:1.25rem;color:var(--lime);margin-top:-.4rem}
+.jauge-sous{text-align:center;color:var(--gris);font-size:.8rem}
+.carte-adresse{position:absolute;right:-14px;top:26px;background:rgba(23,30,37,.94);border:1px solid var(--ligne);border-radius:18px;padding:.95rem 1.1rem;box-shadow:var(--ombre);max-width:250px}
+.carte-adresse strong{display:block;color:var(--lime-doux);font-size:.92rem}
+.carte-adresse span{color:var(--gris);font-size:.88rem;line-height:1.45;display:block}
+.marquee{border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);background:rgba(168,230,58,.06);overflow:hidden;padding:.85rem 0;position:relative}
+.marquee-piste{display:flex;gap:2.6rem;width:max-content;animation:marqueeDefile 30s linear infinite;font-family:var(--font-titre);text-transform:uppercase;font-size:.95rem;letter-spacing:.08em;color:var(--blanc2);white-space:nowrap}
+.marquee-piste b{color:var(--lime);font-weight:400}
+@keyframes marqueeDefile{to{transform:translateX(-50%)}}
+
+/* ===== Révélation ===== */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.25,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal.delai1{transition-delay:.1s}.reveal.delai2{transition-delay:.2s}.reveal.delai3{transition-delay:.3s}
+
+/* ===== Sélecteur véhicule ===== */
+.selecteur{background:linear-gradient(180deg,var(--graphite),var(--graphite2))}
+.vehicule-choix{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2.4rem 0 1.6rem}
+.vehicule-btn{background:var(--panneau);border:2px solid var(--ligne);border-radius:var(--rayon);padding:1.5rem 1.3rem;text-align:left;color:var(--blanc);cursor:pointer;font-family:var(--font);transition:.3s;position:relative;overflow:hidden}
+.vehicule-btn::before{content:"";position:absolute;inset:auto -30% -70% -30%;height:120px;background:radial-gradient(closest-side,rgba(168,230,58,.35),transparent);opacity:0;transition:.35s}
+.vehicule-btn:hover{transform:translateY(-4px);border-color:rgba(168,230,58,.6)}
+.vehicule-btn.actif{border-color:var(--lime);background:linear-gradient(160deg,#24331c,var(--panneau) 70%);box-shadow:0 22px 48px rgba(0,0,0,.4)}
+.vehicule-btn.actif::before{opacity:1}
+.vehicule-btn svg{width:44px;height:44px;margin-bottom:.8rem;position:relative}
+.vehicule-btn strong{display:block;font-family:var(--font-titre);text-transform:uppercase;font-size:1.12rem;position:relative}
+.vehicule-btn span{color:var(--gris);font-size:.93rem;position:relative;display:block;margin-top:.3rem}
+.vehicule-resultat{border:1px solid rgba(168,230,58,.45);background:rgba(168,230,58,.07);border-radius:var(--rayon);padding:1.7rem 1.8rem;display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:center}
+.vehicule-resultat .pastille{width:74px;height:74px;border-radius:20px;background:linear-gradient(145deg,var(--lime),var(--lime2));display:grid;place-items:center;box-shadow:0 16px 36px rgba(168,230,58,.35)}
+.vehicule-resultat .pastille svg{width:40px;height:40px}
+.vehicule-resultat h3{font-family:var(--font-titre);text-transform:uppercase;font-size:1.3rem;margin-bottom:.35rem}
+.vehicule-resultat p{color:var(--gris)}
+.vehicule-resultat .mini-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.mini-chip{background:rgba(16,21,26,.55);border:1px solid rgba(168,230,58,.5);color:var(--lime-doux);border-radius:99px;padding:.32rem .85rem;font-size:.84rem;font-weight:700}
+
+/* ===== Services ===== */
+.services-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2.6rem}
+.service-carte{background:var(--panneau);border:1px solid var(--ligne);border-radius:var(--rayon);padding:1.7rem 1.55rem;transition:.35s;position:relative;overflow:hidden}
+.service-carte::after{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,var(--lime),var(--cyan));transition:width .45s ease}
+.service-carte:hover{transform:translateY(-6px);border-color:rgba(168,230,58,.55);box-shadow:0 26px 52px rgba(0,0,0,.42)}
+.service-carte:hover::after{width:100%}
+.service-carte.mis-en-avant{border-color:var(--lime);background:linear-gradient(165deg,#26351d,var(--panneau) 72%)}
+.service-carte .badge-avant{display:none;position:absolute;top:14px;right:14px;background:var(--lime);color:#17260a;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:99px;padding:.26rem .7rem}
+.service-carte.mis-en-avant .badge-avant{display:block}
+.service-icone{width:60px;height:60px;border-radius:17px;background:rgba(168,230,58,.12);border:1px solid rgba(168,230,58,.4);display:grid;place-items:center;margin-bottom:1.05rem}
+.service-icone svg{width:32px;height:32px}
+.service-carte h3{font-family:var(--font-titre);text-transform:uppercase;font-size:1.06rem;margin-bottom:.5rem;padding-right:2rem}
+.service-carte p{color:var(--gris);font-size:.96rem}
+.service-carte ul{list-style:none;margin-top:.9rem;display:grid;gap:.4rem}
+.service-carte li{color:var(--blanc2);font-size:.92rem;padding-left:1.35rem;position:relative}
+.service-carte li::before{content:"";position:absolute;left:0;top:.52em;width:8px;height:8px;border-radius:2px;background:var(--lime);transform:rotate(45deg)}
+.onglets{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.8rem}
+.onglet{background:transparent;border:1.5px solid var(--ligne);color:var(--gris);border-radius:999px;padding:.6rem 1.3rem;font-weight:700;cursor:pointer;font-family:var(--font);font-size:.95rem;transition:.25s}
+.onglet:hover{color:#fff;border-color:var(--lime)}
+.onglet.actif{background:var(--lime);color:#17260a;border-color:var(--lime)}
+.panneau-onglet{margin-top:1.2rem;border:1px solid var(--ligne);border-radius:var(--rayon);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;background:var(--panneau)}
+.panneau-onglet .panneau-photo{position:relative;min-height:320px}
+.panneau-onglet .panneau-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panneau-texte{padding:2.2rem}
+.panneau-texte h3{font-family:var(--font-titre);text-transform:uppercase;font-size:1.5rem;margin-bottom:.7rem}
+.panneau-texte p{color:var(--gris)}
+.panneau-texte ul{list-style:none;margin-top:1.1rem;display:grid;gap:.55rem}
+.panneau-texte li{padding-left:1.5rem;position:relative;color:var(--blanc2)}
+.panneau-texte li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:2px;background:var(--cyan);transform:rotate(45deg)}
+
+/* ===== Électrique / hybride ===== */
+.electrique{background:radial-gradient(900px 540px at 88% 0%,rgba(53,211,232,.14),transparent 60%),radial-gradient(760px 520px at 0% 90%,rgba(168,230,58,.13),transparent 60%),var(--graphite2);overflow:hidden}
+.elec-grille{display:grid;grid-template-columns:1fr 1fr;gap:3.2rem;align-items:center}
+.elec-photo{position:relative;border-radius:28px;overflow:hidden;border:1px solid rgba(53,211,232,.4);box-shadow:var(--ombre)}
+.elec-photo img{width:100%;height:540px;object-fit:cover;transform:scale(1.14);will-change:transform}
+.elec-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(210deg,transparent 42%,rgba(16,21,26,.78))}
+.charge-barre{position:absolute;left:20px;right:20px;bottom:52px;z-index:2;background:rgba(16,21,26,.72);border:1px solid rgba(53,211,232,.45);border-radius:16px;padding:.9rem 1.05rem;backdrop-filter:blur(8px)}
+.charge-barre .charge-haut{display:flex;justify-content:space-between;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);margin-bottom:.5rem}
+.charge-barre .charge-haut b{color:var(--cyan)}
+.charge-piste{height:12px;border-radius:99px;background:rgba(244,246,239,.14);overflow:hidden}
+.charge-remplissage{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--lime),var(--cyan));box-shadow:0 0 18px rgba(53,211,232,.7);transition:width 1.8s cubic-bezier(.2,.8,.25,1)}
+.elec-points{display:grid;gap:1rem;margin-top:2rem}
+.elec-point{display:flex;gap:1.05rem;background:rgba(244,246,239,.045);border:1px solid var(--ligne);border-radius:18px;padding:1.15rem 1.25rem;transition:.3s}
+.elec-point:hover{border-color:rgba(53,211,232,.6);transform:translateX(6px)}
+.elec-point .num{flex:0 0 44px;width:44px;height:44px;border-radius:13px;background:rgba(53,211,232,.14);border:1px solid rgba(53,211,232,.5);display:grid;place-items:center;font-family:var(--font-titre);color:var(--cyan)}
+.elec-point h3{font-size:1.04rem;margin-bottom:.25rem}
+.elec-point p{color:var(--gris);font-size:.95rem}
+
+/* ===== Symptômes interactifs ===== */
+.symptomes-grille{display:grid;grid-template-columns:1.05fr .95fr;gap:2.6rem;align-items:start;margin-top:2.4rem}
+.symptome-liste{display:grid;gap:.7rem}
+.symptome-btn{text-align:left;background:var(--panneau);border:1.5px solid var(--ligne);color:var(--blanc);border-radius:16px;padding:1rem 1.2rem;cursor:pointer;font-family:var(--font);font-size:1rem;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:.25s}
+.symptome-btn small{display:block;color:var(--gris);font-weight:400;font-size:.88rem;margin-top:.15rem}
+.symptome-btn .fleche{color:var(--lime);font-family:var(--font-titre);transition:.25s}
+.symptome-btn:hover{border-color:rgba(168,230,58,.6);transform:translateX(5px)}
+.symptome-btn.actif{border-color:var(--lime);background:linear-gradient(150deg,#26351d,var(--panneau) 75%)}
+.symptome-btn.actif .fleche{transform:rotate(90deg)}
+.diagnostic{background:linear-gradient(165deg,var(--graphite3),var(--panneau));border:1px solid rgba(168,230,58,.45);border-radius:var(--rayon);padding:2rem;position:sticky;top:104px;box-shadow:var(--ombre)}
+.diagnostic .eyebrow{margin-bottom:.7rem}
+.diagnostic h3{font-family:var(--font-titre);text-transform:uppercase;font-size:1.45rem;margin-bottom:.6rem}
+.diagnostic p{color:var(--gris)}
+.diagnostic .diag-service{margin-top:1.2rem;background:rgba(168,230,58,.1);border:1px dashed rgba(168,230,58,.6);border-radius:14px;padding:.95rem 1.1rem;color:var(--lime-doux);font-weight:700}
+.diagnostic .diag-note{font-size:.85rem;color:var(--gris2);margin-top:1rem}
+
+/* ===== Processus ===== */
+.processus{background:var(--blanc);color:var(--graphite)}
+.processus .lead{color:#4c5850}
+.processus h2 em{color:var(--lime2)}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-top:2.8rem;counter-reset:etape}
+.etape{background:#fff;border:1px solid var(--ligne-noire);border-radius:var(--rayon);padding:1.8rem 1.5rem;position:relative;transition:.3s;overflow:hidden}
+.etape:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(16,21,26,.14);border-color:rgba(127,197,31,.7)}
+.etape .etape-num{font-family:var(--font-titre);font-size:3.1rem;color:transparent;-webkit-text-stroke:2px var(--lime2);line-height:1;margin-bottom:1rem}
+.etape h3{font-family:var(--font-titre);text-transform:uppercase;font-size:1.02rem;margin-bottom:.5rem}
+.etape p{color:#4c5850;font-size:.95rem}
+.etape::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:linear-gradient(90deg,var(--lime),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.etape:hover::after{transform:scaleX(1)}
+
+/* ===== Galerie ===== */
+.galerie-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.6rem}
+.galerie-item{border-radius:20px;overflow:hidden;position:relative;border:1px solid var(--ligne);cursor:pointer;background:var(--panneau)}
+.galerie-item img{width:100%;height:250px;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.25,1)}
+.galerie-item:hover img{transform:scale(1.09)}
+.galerie-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem 1rem .85rem;background:linear-gradient(180deg,transparent,rgba(16,21,26,.9));font-weight:700;font-size:.95rem}
+.galerie-item figcaption small{display:block;color:var(--gris);font-weight:400;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+
+/* ===== FAQ ===== */
+.faq-liste{max-width:860px;margin:2.6rem auto 0;display:grid;gap:.8rem}
+.faq-item{border:1px solid var(--ligne);border-radius:18px;background:var(--panneau);overflow:hidden;transition:border-color .3s}
+.faq-item.ouvert{border-color:rgba(168,230,58,.6)}
+.faq-question{width:100%;background:none;border:none;color:var(--blanc);font-family:var(--font);font-size:1.05rem;font-weight:700;text-align:left;padding:1.2rem 1.4rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-question .signe{flex:0 0 34px;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(168,230,58,.6);color:var(--lime);display:grid;place-items:center;font-size:1.2rem;transition:.35s}
+.faq-item.ouvert .signe{transform:rotate(45deg);background:var(--lime);color:#17260a}
+.faq-reponse{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-reponse p{padding:0 1.4rem 1.3rem;color:var(--gris)}
+
+/* ===== Contact ===== */
+.contact{background:radial-gradient(820px 520px at 10% 0%,rgba(168,230,58,.14),transparent 60%),var(--graphite2)}
+.contact-grille{display:grid;grid-template-columns:.92fr 1.08fr;gap:3rem;margin-top:2.6rem;align-items:start}
+.contact-carte{background:var(--panneau);border:1px solid var(--ligne);border-radius:var(--rayon);padding:1.6rem;margin-bottom:1rem;display:flex;gap:1.1rem;align-items:flex-start;transition:.3s}
+.contact-carte:hover{border-color:rgba(168,230,58,.6);transform:translateX(5px)}
+.contact-carte .icone{flex:0 0 52px;width:52px;height:52px;border-radius:15px;background:rgba(168,230,58,.12);border:1px solid rgba(168,230,58,.45);display:grid;place-items:center}
+.contact-carte .icone svg{width:26px;height:26px}
+.contact-carte h3{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gris);margin-bottom:.3rem}
+.contact-carte p,.contact-carte a.valeur{font-size:1.08rem;font-weight:700;color:var(--blanc)}
+.contact-carte a.valeur:hover{color:var(--lime-doux)}
+.contact-carte small{color:var(--gris);display:block;margin-top:.2rem}
+form.rdv{background:linear-gradient(165deg,var(--graphite3),var(--panneau));border:1px solid rgba(168,230,58,.4);border-radius:var(--rayon);padding:2.1rem;box-shadow:var(--ombre)}
+form.rdv h3{font-family:var(--font-titre);text-transform:uppercase;font-size:1.4rem;margin-bottom:.4rem}
+form.rdv .form-sous{color:var(--gris);font-size:.95rem;margin-bottom:1.5rem}
+.champ{margin-bottom:1.05rem}
+.champ label{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}
+.champ input,.champ select,.champ textarea{width:100%;background:rgba(16,21,26,.65);border:1.5px solid var(--ligne);border-radius:13px;color:var(--blanc);padding:.85rem 1rem;font-family:var(--font);font-size:1rem;transition:border-color .25s}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--lime)}
+.champ textarea{min-height:104px;resize:vertical}
+.form-rangee{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-note{font-size:.86rem;color:var(--gris2);margin-top:1rem;text-align:center}
+.form-confirm{display:none;margin-top:1.1rem;background:rgba(168,230,58,.12);border:1px solid rgba(168,230,58,.6);color:var(--lime-doux);border-radius:14px;padding:1rem 1.15rem;font-weight:600}
+.form-confirm.visible{display:block}
+
+/* ===== Pied de page ===== */
+footer{background:#0b0f13;border-top:1px solid var(--ligne);padding:3.6rem 0 2rem}
+.pied-grille{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2.6rem}
+footer h3{font-family:var(--font-titre);text-transform:uppercase;font-size:1rem;margin-bottom:1rem}
+footer p,footer li{color:var(--gris);font-size:.95rem}
+footer ul{list-style:none;display:grid;gap:.5rem}
+footer a:hover{color:var(--lime-doux)}
+.pied-bas{margin-top:2.8rem;padding-top:1.4rem;border-top:1px solid var(--ligne);display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;color:var(--gris2);font-size:.86rem}
+.appel-flottant{position:fixed;right:18px;bottom:18px;z-index:70;display:none;box-shadow:0 18px 42px rgba(0,0,0,.5)}
+
+/* ===== Responsive ===== */
+@media(max-width:1020px){
+  .hero-inner,.elec-grille,.contact-grille,.symptomes-grille{grid-template-columns:1fr}
+  .services-grille{grid-template-columns:repeat(2,1fr)}
+  .service-carte{grid-column:auto !important}
+  .etapes{grid-template-columns:repeat(2,1fr)}
+  .galerie-grille{grid-template-columns:repeat(2,1fr)}
+  .carte-jauge{left:14px}
+  .carte-adresse{right:14px}
+  .diagnostic{position:static}
+  nav.liens{display:none}
+  .burger{display:block}
+  .nav-tel{display:none}
+}
+@media(max-width:640px){
+  .section{padding:4.2rem 0}
+  .vehicule-choix,.services-grille,.etapes,.form-rangee,.pied-grille{grid-template-columns:1fr}
+  .panneau-onglet{grid-template-columns:1fr}
+  .panneau-onglet .panneau-photo{min-height:220px}
+  .hero-photo img{height:380px}
+  .elec-photo img{height:420px}
+  .carte-jauge{width:210px;bottom:16px}
+  .carte-adresse{display:none}
+  .vehicule-resultat{grid-template-columns:1fr}
+  .galerie-grille{grid-template-columns:1fr}
+  .appel-flottant{display:inline-flex}
+  .logo-texte small{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <svg class="loader-circuit" viewBox="0 0 420 54" fill="none" aria-hidden="true">
+      <path d="M6 44 H120 L150 14 H270 L300 44 H414" stroke="#a8e63a" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="6" cy="44" r="5" fill="#35d3e8"/><circle cx="210" cy="14" r="5" fill="#a8e63a"/><circle cx="414" cy="44" r="5" fill="#35d3e8"/>
+    </svg>
+    <div class="loader-batterie">
+      <i></i><i></i><i></i><i></i>
+      <div class="loader-bolt">
+        <svg viewBox="0 0 24 24" fill="#10151a" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+      </div>
+    </div>
+    <div class="loader-logo">Atelier <span>ÉCO</span> Expert</div>
+    <div class="loader-txt">Saint-Hyacinthe — charge en cours</div>
+    <div class="loader-barre"><b></b></div>
+  </div>
+</div>
+
+<div class="bandeau-maquette"><span>Maquette de démonstration — aperçu du futur site d'Atelier ÉCO Expert</span></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#accueil" aria-label="Atelier ÉCO Expert — accueil">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z" fill="#a8e63a"/></svg></span>
+      <span class="logo-texte"><strong>Atelier <span>ÉCO</span> Expert</strong><small>Mécanique · Hybride · Électrique</small></span>
+    </a>
+    <nav class="liens" aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#electrique">Électrique et hybride</a>
+      <a href="#symptomes">Symptômes</a>
+      <a href="#processus">Rendez-vous</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex;gap:.7rem;align-items:center">
+      <a class="btn btn-lime btn-tel nav-tel" href="tel:+14507737917">450-773-7917</a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">&#9776;</button>
+    </div>
+  </div>
+  <div class="wrap menu-mobile" id="menuMobile">
+    <a href="#services">Services</a>
+    <a href="#electrique">Électrique et hybride</a>
+    <a href="#symptomes">Symptômes</a>
+    <a href="#processus">Rendez-vous</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+14507737917">Appeler : 450-773-7917</a>
+  </div>
+</header>
+
+<main id="accueil">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grille" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="hero-badge"><i></i> Atelier de réparation automobile — Saint-Hyacinthe</span>
+      <h1>Votre véhicule,<br><span class="lime">branché</span> sur<br><span class="contour-texte">l'expertise.</span></h1>
+      <p class="sous">Mécanique générale, inspection, air climatisé, suspension, freins et antirouille — avec une spécialité qui fait la différence : la réparation de véhicules <strong style="color:var(--blanc)">électriques et hybrides</strong>, ici même à Saint-Hyacinthe.</p>
+      <div class="hero-cta">
+        <a class="btn btn-lime" href="tel:+14507737917">Appeler l'atelier</a>
+        <a class="btn btn-contour" href="#vehicule">Mon véhicule, mes services</a>
+      </div>
+      <div class="hero-chips" aria-label="Services offerts">
+        <span class="chip">Mécanique générale</span>
+        <span class="chip">Inspection</span>
+        <span class="chip">Air climatisé</span>
+        <span class="chip">Suspension</span>
+        <span class="chip">Freins</span>
+        <span class="chip">Antirouille</span>
+        <span class="chip">Électrique et hybride</span>
+      </div>
+    </div>
+    <div class="hero-visuel reveal">
+      <div class="hero-photo">
+        <img id="heroImg" src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Mécanicien au travail sous un véhicule levé dans un atelier (illustration)">
+        <span class="photo-tag">Photo d'illustration</span>
+      </div>
+      <div class="carte-adresse">
+        <strong>15310 avenue Saint-Louis</strong>
+        <span>Saint-Hyacinthe, QC J2T 3E4</span>
+      </div>
+      <div class="carte-jauge" aria-hidden="true">
+        <h3>Jauge ÉCO Expert</h3>
+        <svg class="jauge-svg" viewBox="0 0 220 128">
+          <path d="M20 112 A92 92 0 0 1 200 112" fill="none" stroke="rgba(244,246,239,.16)" stroke-width="13" stroke-linecap="round"/>
+          <path id="jaugeArc" d="M20 112 A92 92 0 0 1 200 112" fill="none" stroke="#a8e63a" stroke-width="13" stroke-linecap="round" stroke-dasharray="290" stroke-dashoffset="290"/>
+          <g id="jaugeAiguille" style="transform-origin:110px 112px;transform:rotate(-82deg);transition:transform 1.9s cubic-bezier(.2,.85,.3,1.15)">
+            <line x1="110" y1="112" x2="110" y2="42" stroke="#f4f6ef" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <circle cx="110" cy="112" r="11" fill="#35d3e8"/>
+          <text x="24" y="126" fill="#aeb9b2" font-size="11">ESSENCE</text>
+          <text x="158" y="126" fill="#aeb9b2" font-size="11">ÉLECTRIQUE</text>
+        </svg>
+        <div class="jauge-valeur">Essence à électrique</div>
+        <div class="jauge-sous">Un seul atelier, toutes les motorisations</div>
+      </div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-piste" id="marqueePiste">
+      <span>Mécanique générale <b>//</b></span><span>Inspection <b>//</b></span><span>Air climatisé <b>//</b></span><span>Suspension <b>//</b></span><span>Freins <b>//</b></span><span>Antirouille <b>//</b></span><span>Véhicules électriques <b>//</b></span><span>Véhicules hybrides <b>//</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- SÉLECTEUR VÉHICULE -->
+<section class="section selecteur" id="vehicule">
+  <div class="wrap">
+    <p class="eyebrow reveal">Mon véhicule</p>
+    <h2 class="reveal">Essence, hybride ou <em>électrique</em> ?</h2>
+    <p class="lead reveal">Choisissez votre motorisation : les services les plus pertinents pour votre véhicule sont mis en avant dans la section suivante. Aucun prix affiché — chaque véhicule mérite un diagnostic avant un chiffre.</p>
+    <div class="vehicule-choix" role="tablist" aria-label="Type de véhicule">
+      <button class="vehicule-btn" data-vehicule="essence" role="tab" aria-selected="false">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#a8e63a" stroke-width="3" aria-hidden="true"><path d="M10 38V14a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v24"/><path d="M6 38h28M30 20l6 6v8a4 4 0 0 0 8 0V22l-6-6"/><rect x="15" y="15" width="10" height="9" rx="2"/></svg>
+        <strong>Essence</strong>
+        <span>Moteur thermique classique, entretien et réparations du quotidien.</span>
+      </button>
+      <button class="vehicule-btn" data-vehicule="hybride" role="tab" aria-selected="false">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#a8e63a" stroke-width="3" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M26 12 16 27h7l-2 9 11-15h-7l1-9z" fill="#a8e63a" stroke="none"/></svg>
+        <strong>Hybride</strong>
+        <span>Le meilleur des deux mondes — et un entretien qui demande les deux expertises.</span>
+      </button>
+      <button class="vehicule-btn actif" data-vehicule="electrique" role="tab" aria-selected="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#35d3e8" stroke-width="3" aria-hidden="true"><rect x="5" y="15" width="32" height="19" rx="5"/><path d="M41 21v7M12 21v7M19 21v7"/><path d="M29 18l-6 8h4l-2 6 7-8h-4l1-6z" fill="#35d3e8" stroke="none"/></svg>
+        <strong>Électrique</strong>
+        <span>Réparation de véhicules électriques, notre spécialité ÉCO.</span>
+      </button>
+    </div>
+    <div class="vehicule-resultat reveal" id="vehiculeResultat" aria-live="polite">
+      <div class="pastille"><svg viewBox="0 0 24 24" fill="#17260a" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></div>
+      <div>
+        <h3 id="vehiculeTitre">Véhicule électrique : bienvenue chez les spécialistes</h3>
+        <p id="vehiculeTexte">Votre véhicule électrique demande un atelier qui connaît ses systèmes haute tension, son freinage régénératif et sa climatisation. C'est exactement la spécialité d'Atelier ÉCO Expert, en plus de la mécanique générale, des freins, de la suspension et de l'antirouille.</p>
+        <div class="mini-chips" id="vehiculeChips"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services" style="padding-top:2rem">
+  <div class="wrap">
+    <p class="eyebrow reveal">Nos services</p>
+    <h2 class="reveal">Tout l'entretien,<br>sous <em>un même toit</em></h2>
+    <p class="lead reveal">Les services annoncés par l'atelier, du diagnostic à la réparation. Les cartes encadrées en vert correspondent à la motorisation choisie plus haut.</p>
+    <div class="services-grille" id="servicesGrille">
+      <article class="service-carte reveal" data-tags="essence hybride electrique">
+        <span class="badge-avant">Pour votre véhicule</span>
+        <div class="service-icone"><svg viewBox="0 0 48 48" fill="none" stroke="#a8e63a" stroke-width="3" aria-hidden="true"><circle cx="24" cy="24" r="7"/><path d="M24 6v7M24 35v7M6 24h7M35 24h7M11 11l5 5M32 32l5 5M37 11l-5 5M16 32l-5 5"/></svg></div>
+        <h3>Mécanique générale</h3>
+        <p>Diagnostic et réparation des systèmes mécaniques de votre véhicule, quelle que soit sa motorisation.</p>
+        <ul><li>Diagnostic de problèmes mécaniques</li><li>Entretien et réparations courantes</li><li>Conseils avant les gros travaux</li></ul>
+      </article>
+      <article class="service-carte reveal delai1" data-tags="essence hybride electrique">
+        <span class="badge-avant">Pour votre véhicule</span>
+        <div class="service-icone"><svg viewBox="0 0 48 48" fill="none" stroke="#a8e63a" stroke-width="3" aria-hidden="true"><rect x="11" y="7" width="26" height="34" rx="4"/><path d="M18 17l4 4 8-9M18 30h12M18 36h8"/></svg></div>
+        <h3>Inspection</h3>
+        <p>Un portrait clair de l'état de votre véhicule pour décider en connaissance de cause.</p>
+        <ul><li>Vérification des points de sécurité</li><li>État général avant un achat ou un voyage</li><li>Priorités expliquées simplement</li></ul>
+      </article>
+      <article class="service-carte reveal delai2" data-tags="essence hybride electrique">
+        <span class="badge-avant">Pour votre véhicule</span>
+        <div class="service-icone"><svg viewBox="0 0 48 48" fill="none" stroke="#35d3e8" stroke-width="3" aria-hidden="true"><path d="M24 6v36M10 13l28 22M38 13L10 35M24 6l-5 6M24 6l5 6M24 42l-5-6M24 42l5-6"/></svg></div>
+        <h3>Air climatisé</h3>
+        <p>Un habitacle frais l'été — et, sur les véhicules électriques et hybrides, un système lié au refroidissement de la batterie.</p>
+        <ul><li>Diagnostic de climatisation</li><li>Recherche de fuites</li><li>Remise en fonction du système</li></ul>
+      </article>
+      <article class="service-carte reveal" data-tags="essence hybride electrique">
+        <span class="badge-avant">Pour votre véhicule</span>
+        <div class="service-icone"><svg viewBox="0 0 48 48" fill="none" stroke="#a8e63a" stroke-width="3" aria-hidden="true"><path d="M14 6c8 5-8 9 0 14s-8 9 0 14M34 6c8 5-8 9 0 14s-8 9 0 14M8 42h32"/></svg></div>
+        <h3>Suspension</h3>
+        <p>Confort, tenue de route et usure régulière : la suspension travaille fort sur nos routes.</p>
+        <ul><li>Amortisseurs et composantes</li><li>Bruits et cognements diagnostiqués</li><li>Stabilité et confort retrouvés</li></ul>
+      </article>
+      <article class="service-carte reveal delai1" data-tags="essence hybride electrique">
+        <span class="badge-avant">Pour votre véhicule</span>
+        <div class="service-icone"><svg viewBox="0 0 48 48" fill="none" stroke="#a8e63a" stroke-width="3" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="6"/><circle cx="24" cy="13" r="2.4" fill="#a8e63a"/><circle cx="34" cy="29" r="2.4" fill="#a8e63a"/><circle cx="14" cy="29" r="2.4" fill="#a8e63a"/></svg></div>
+        <h3>Freins</h3>
+        <p>Le système de sécurité numéro un — y compris le freinage régénératif des hybrides et électriques.</p>
+        <ul><li>Inspection du système de freinage</li><li>Composantes usées remplacées</li><li>Pédale ferme, freinage droit</li></ul>
+      </article>
+      <article class="service-carte reveal delai2" data-tags="essence hybride electrique">
+        <span class="badge-avant">Pour votre véhicule</span>
+        <div class="service-icone"><svg viewBox="0 0 48 48" fill="none" stroke="#35d3e8" stroke-width="3" aria-hidden="true"><path d="M24 5l15 6v12c0 10-6.5 16.5-15 20C15.5 39.5 9 33 9 23V11l15-6z"/><path d="M17 24l5 5 9-10"/></svg></div>
+        <h3>Antirouille</h3>
+        <p>Protéger la carrosserie et le dessous du véhicule contre le sel et l'humidité de nos hivers.</p>
+        <ul><li>Traitement protecteur</li><li>Zones vulnérables ciblées</li><li>Longévité du véhicule préservée</li></ul>
+      </article>
+      <article class="service-carte reveal" data-tags="hybride electrique" style="grid-column:span 3">
+        <span class="badge-avant">Pour votre véhicule</span>
+        <div class="service-icone"><svg viewBox="0 0 48 48" fill="none" stroke="#35d3e8" stroke-width="3" aria-hidden="true"><rect x="5" y="15" width="32" height="19" rx="5"/><path d="M41 21v7M12 21v7M19 21v7"/><path d="M29 18l-6 8h4l-2 6 7-8h-4l1-6z" fill="#35d3e8" stroke="none"/></svg></div>
+        <h3>Réparation de véhicules électriques et hybrides</h3>
+        <p>La spécialité qui donne son nom à l'atelier. Systèmes haute tension, motorisation électrique et composantes propres aux hybrides : votre véhicule branché est entre de bonnes mains, sans devoir retourner chez le concessionnaire pour chaque entretien.</p>
+        <ul><li>Diagnostic des systèmes électriques et hybrides</li><li>Entretien adapté aux véhicules branchés</li><li>Mécanique générale aussi offerte sur place</li></ul>
+      </article>
+    </div>
+
+    <div class="onglets reveal" role="tablist" aria-label="Détails des services">
+      <button class="onglet actif" data-onglet="0" role="tab" aria-selected="true">Mécanique et inspection</button>
+      <button class="onglet" data-onglet="1" role="tab" aria-selected="false">Freins et suspension</button>
+      <button class="onglet" data-onglet="2" role="tab" aria-selected="false">Climatisation et antirouille</button>
+      <button class="onglet" data-onglet="3" role="tab" aria-selected="false">Électrique et hybride</button>
+    </div>
+    <div class="panneau-onglet reveal" aria-live="polite">
+      <div class="panneau-photo">
+        <img id="ongletImg" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="Compartiment moteur inspecté de près (illustration)">
+        <span class="photo-tag">Photo d'illustration</span>
+      </div>
+      <div class="panneau-texte">
+        <h3 id="ongletTitre">Mécanique générale et inspection</h3>
+        <p id="ongletTexte">Le point de départ de tout bon entretien : comprendre l'état réel du véhicule. L'inspection dresse le portrait, la mécanique générale règle ce qui doit l'être — dans l'ordre des priorités, expliqué clairement.</p>
+        <ul id="ongletListe"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉLECTRIQUE / HYBRIDE -->
+<section class="section electrique" id="electrique">
+  <div class="wrap elec-grille">
+    <div class="elec-photo reveal">
+      <img id="elecImg" src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Véhicule électrique branché à une borne de recharge (illustration)">
+      <div class="charge-barre" aria-hidden="true">
+        <div class="charge-haut"><span>Expertise branchée</span><b id="chargePct">0 %</b></div>
+        <div class="charge-piste"><div class="charge-remplissage" id="chargeRemplissage"></div></div>
+      </div>
+      <span class="photo-tag">Photo d'illustration</span>
+    </div>
+    <div>
+      <p class="eyebrow reveal">La spécialité ÉCO</p>
+      <h2 class="reveal">Électrique et hybride,<br><em>sans détour</em></h2>
+      <p class="lead reveal">Beaucoup d'ateliers hésitent devant un véhicule branché. Ici, c'est le cœur du métier : la réparation de véhicules électriques et hybrides fait partie des services annoncés de l'atelier, au même titre que la mécanique générale.</p>
+      <div class="elec-points">
+        <div class="elec-point reveal"><div class="num">01</div><div><h3>Un atelier, toutes motorisations</h3><p>Le véhicule électrique de la maison et la voiture à essence familiale peuvent être entretenus à la même adresse, sur l'avenue Saint-Louis.</p></div></div>
+        <div class="elec-point reveal delai1"><div class="num">02</div><div><h3>Les systèmes propres aux branchés</h3><p>Freinage régénératif, climatisation liée à la batterie, composantes haute tension : des systèmes qui demandent une approche différente du thermique.</p></div></div>
+        <div class="elec-point reveal delai2"><div class="num">03</div><div><h3>L'entretien complet sur place</h3><p>Freins, suspension, inspection, air climatisé, antirouille : pas besoin de multiplier les rendez-vous ailleurs pour le reste du véhicule.</p></div></div>
+      </div>
+      <div class="hero-cta reveal">
+        <a class="btn btn-lime" href="tel:+14507737917">Parler à l'atelier</a>
+        <a class="btn btn-contour" href="#contact">Préparer ma demande</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYMPTÔMES -->
+<section class="section" id="symptomes">
+  <div class="wrap">
+    <p class="eyebrow reveal">Diagnostic guidé</p>
+    <h2 class="reveal">Quelque chose<br>ne <em>tourne pas rond</em> ?</h2>
+    <p class="lead reveal">Choisissez ce que vous remarquez : on vous indique le service de l'atelier le plus susceptible d'y répondre. C'est un point de départ, pas un diagnostic — seul un examen du véhicule peut confirmer la cause.</p>
+    <div class="symptomes-grille">
+      <div class="symptome-liste reveal" id="symptomeListe">
+        <button class="symptome-btn actif" data-symptome="0"><span>Un bruit quand je freine<small>Grincement, frottement ou pédale molle</small></span><span class="fleche">&gt;</span></button>
+        <button class="symptome-btn" data-symptome="1"><span>Le véhicule cogne sur les bosses<small>Rebonds, instabilité ou bruits de suspension</small></span><span class="fleche">&gt;</span></button>
+        <button class="symptome-btn" data-symptome="2"><span>L'air climatisé ne refroidit plus<small>Air tiède, odeurs ou buée persistante</small></span><span class="fleche">&gt;</span></button>
+        <button class="symptome-btn" data-symptome="3"><span>Un voyant allumé au tableau de bord<small>Hybride ou électrique : message ou perte de puissance</small></span><span class="fleche">&gt;</span></button>
+        <button class="symptome-btn" data-symptome="4"><span>Je prépare l'hiver<small>Protection contre le sel et la corrosion</small></span><span class="fleche">&gt;</span></button>
+        <button class="symptome-btn" data-symptome="5"><span>Je veux un portrait complet<small>Avant un achat, un voyage ou un gros entretien</small></span><span class="fleche">&gt;</span></button>
+      </div>
+      <aside class="diagnostic reveal delai1" aria-live="polite">
+        <p class="eyebrow">Service suggéré</p>
+        <h3 id="diagTitre">Freins</h3>
+        <p id="diagTexte">Un bruit au freinage mérite une vérification rapide : l'usure des composantes de freinage ne s'améliore jamais toute seule, et c'est le système de sécurité principal du véhicule.</p>
+        <div class="diag-service" id="diagService">À demander à l'atelier : inspection et réparation des freins</div>
+        <p class="diag-note">Suggestion à titre indicatif seulement. Appelez l'atelier au 450-773-7917 pour décrire votre situation et prendre rendez-vous.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSUS -->
+<section class="section processus" id="processus">
+  <div class="wrap">
+    <p class="eyebrow reveal">Rendez-vous</p>
+    <h2 class="reveal">Simple, du premier<br>appel à la <em>reprise</em></h2>
+    <p class="lead reveal">Quatre étapes, sans surprise : on écoute, on inspecte, on explique, on répare.</p>
+    <div class="etapes">
+      <article class="etape reveal"><div class="etape-num">01</div><h3>Vous appelez</h3><p>Au 450-773-7917, décrivez votre véhicule et ce que vous remarquez. On fixe un moment qui vous convient.</p></article>
+      <article class="etape reveal delai1"><div class="etape-num">02</div><h3>On inspecte</h3><p>Le véhicule est examiné à l'atelier, au 15310 avenue Saint-Louis à Saint-Hyacinthe, pour confirmer la cause réelle.</p></article>
+      <article class="etape reveal delai2"><div class="etape-num">03</div><h3>On vous explique</h3><p>Les travaux recommandés vous sont présentés clairement, par ordre de priorité, avant de commencer.</p></article>
+      <article class="etape reveal delai3"><div class="etape-num">04</div><h3>Vous repartez</h3><p>Réparation faite, véhicule prêt à reprendre la route — essence, hybride ou électrique.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="section" id="galerie" style="padding-top:2rem">
+  <div class="wrap">
+    <p class="eyebrow reveal">En images</p>
+    <h2 class="reveal">L'univers de <em>l'atelier</em></h2>
+    <p class="lead reveal">Photos d'illustration de l'univers mécanique et électrique — les vraies photos de l'atelier prendront leur place sur le site final.</p>
+    <div class="galerie-grille">
+      <figure class="galerie-item reveal"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&amp;w=1000&amp;auto=format&amp;fit=crop" alt="Mécanicien sous un véhicule levé (illustration)" loading="lazy"><figcaption>Mécanique générale<small>Illustration</small></figcaption></figure>
+      <figure class="galerie-item reveal delai1"><img src="https://images.unsplash.com/photo-1617704548623-340376564e68?q=80&amp;w=1000&amp;auto=format&amp;fit=crop" alt="Recharge d'un véhicule électrique (illustration)" loading="lazy"><figcaption>Électrique et hybride<small>Illustration</small></figcaption></figure>
+      <figure class="galerie-item reveal delai2"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?q=80&amp;w=1000&amp;auto=format&amp;fit=crop" alt="Moteur inspecté de près (illustration)" loading="lazy"><figcaption>Inspection et diagnostic<small>Illustration</small></figcaption></figure>
+      <figure class="galerie-item reveal delai3"><img src="https://images.unsplash.com/photo-1493238792000-8113da705763?q=80&amp;w=1000&amp;auto=format&amp;fit=crop" alt="Poste de conduite d'un véhicule moderne (illustration)" loading="lazy"><figcaption>Prêt à reprendre la route<small>Illustration</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" style="padding-top:1rem">
+  <div class="wrap">
+    <p class="eyebrow reveal" style="justify-content:center">Questions fréquentes</p>
+    <h2 class="reveal" style="text-align:center">Avant de <em>passer nous voir</em></h2>
+    <div class="faq-liste">
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Réparez-vous vraiment les véhicules électriques et hybrides ?<span class="signe">+</span></button>
+        <div class="faq-reponse"><p>Oui — la réparation de véhicules électriques et hybrides fait partie des services annoncés d'Atelier ÉCO Expert, en plus de la mécanique générale, de l'inspection, de l'air climatisé, de la suspension, des freins et de l'antirouille.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Où est situé l'atelier ?<span class="signe">+</span></button>
+        <div class="faq-reponse"><p>Au 15310 avenue Saint-Louis, à Saint-Hyacinthe (QC J2T 3E4). Vous pouvez aussi suivre l'atelier sur sa page Facebook, Atelier ÉCO Expert.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Comment prendre rendez-vous ?<span class="signe">+</span></button>
+        <div class="faq-reponse"><p>Le plus simple : appelez l'atelier au 450-773-7917 en décrivant votre véhicule et le service souhaité. Le formulaire de cette page est un aperçu de maquette et ne transmet pas encore de demandes.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Mon véhicule à essence est-il aussi bienvenu ?<span class="signe">+</span></button>
+        <div class="faq-reponse"><p>Bien sûr. L'atelier offre la mécanique générale complète : inspection, freins, suspension, air climatisé et antirouille, pour les véhicules à essence comme pour les hybrides et les électriques.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Pourquoi aucun prix n'est-il affiché ?<span class="signe">+</span></button>
+        <div class="faq-reponse"><p>Parce qu'un même symptôme peut avoir plusieurs causes. L'atelier préfère inspecter le véhicule et vous expliquer les travaux recommandés avant de chiffrer quoi que ce soit — c'est plus honnête pour tout le monde.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow reveal">Contact</p>
+    <h2 class="reveal">Parlez à <em>l'atelier</em></h2>
+    <p class="lead reveal">Un bruit, un voyant, un entretien à planifier ? Voici comment joindre Atelier ÉCO Expert à Saint-Hyacinthe.</p>
+    <div class="contact-grille">
+      <div>
+        <div class="contact-carte reveal">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="#a8e63a" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+          <div><h3>Téléphone</h3><a class="valeur" href="tel:+14507737917">450-773-7917</a><small>Le moyen le plus rapide de prendre rendez-vous.</small></div>
+        </div>
+        <div class="contact-carte reveal delai1">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="#a8e63a" stroke-width="2" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <div><h3>Adresse</h3><p>15310 avenue Saint-Louis</p><small>Saint-Hyacinthe, QC J2T 3E4</small></div>
+        </div>
+        <div class="contact-carte reveal delai2">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="#a8e63a" aria-hidden="true"><path d="M14 8h3V4.5h-3c-2.2 0-4 1.8-4 4V11H7v3.5h3V21h3.5v-6.5h3l.5-3.5h-3.5V8.7c0-.4.3-.7.5-.7z"/></svg></div>
+          <div><h3>Facebook</h3><a class="valeur" href="https://www.facebook.com/atelierECOexpert/" target="_blank" rel="noopener">Atelier ÉCO Expert</a><small>La vitrine actuelle de l'atelier — suivez ses publications.</small></div>
+        </div>
+        <div class="contact-carte reveal delai3">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="#35d3e8" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></div>
+          <div><h3>Services</h3><p style="font-size:1rem;line-height:1.55">Mécanique générale · Inspection · Air climatisé · Suspension · Freins · Antirouille · Électrique et hybride</p></div>
+        </div>
+      </div>
+      <form class="rdv reveal delai1" id="formRdv" action="#" method="post" novalidate>
+        <h3>Préparer ma demande</h3>
+        <p class="form-sous">Décrivez votre besoin : ce résumé vous servira lors de votre appel à l'atelier.</p>
+        <div class="form-rangee">
+          <div class="champ"><label for="nom">Votre nom</label><input id="nom" name="nom" type="text" autocomplete="name" placeholder="Ex. : Marie Tremblay"></div>
+          <div class="champ"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="Ex. : 450-555-0123"></div>
+        </div>
+        <div class="form-rangee">
+          <div class="champ"><label for="motorisation">Motorisation</label>
+            <select id="motorisation" name="motorisation">
+              <option value="Électrique">Électrique</option>
+              <option value="Hybride">Hybride</option>
+              <option value="Essence">Essence</option>
+            </select>
+          </div>
+          <div class="champ"><label for="service">Service souhaité</label>
+            <select id="service" name="service">
+              <option>Réparation électrique / hybride</option>
+              <option>Mécanique générale</option>
+              <option>Inspection</option>
+              <option>Air climatisé</option>
+              <option>Suspension</option>
+              <option>Freins</option>
+              <option>Antirouille</option>
+              <option>Je ne sais pas encore</option>
+            </select>
+          </div>
+        </div>
+        <div class="champ"><label for="vehiculeChamp">Votre véhicule</label><input id="vehiculeChamp" name="vehicule" type="text" placeholder="Ex. : marque, modèle, année"></div>
+        <div class="champ"><label for="message">Ce que vous remarquez</label><textarea id="message" name="message" placeholder="Décrivez le bruit, le voyant ou l'entretien à planifier..."></textarea></div>
+        <button class="btn btn-lime" type="submit" style="width:100%;justify-content:center">Préparer mon résumé d'appel</button>
+        <div class="form-confirm" id="formConfirm" aria-live="polite"></div>
+        <p class="form-note">Formulaire d'aperçu — non fonctionnel dans cette maquette. Aucune information n'est transmise; pour un rendez-vous, appelez le 450-773-7917.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pied-grille">
+      <div>
+        <a class="logo" href="#accueil" style="margin-bottom:1rem">
+          <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z" fill="#a8e63a"/></svg></span>
+          <span class="logo-texte"><strong>Atelier <span>ÉCO</span> Expert</strong><small>Saint-Hyacinthe</small></span>
+        </a>
+        <p>Atelier de réparation automobile à Saint-Hyacinthe : mécanique générale et réparation de véhicules électriques et hybrides.</p>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#services">Mécanique générale</a></li>
+          <li><a href="#services">Inspection</a></li>
+          <li><a href="#services">Air climatisé</a></li>
+          <li><a href="#services">Suspension et freins</a></li>
+          <li><a href="#services">Antirouille</a></li>
+          <li><a href="#electrique">Électrique et hybride</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Nous joindre</h3>
+        <ul>
+          <li><a href="tel:+14507737917">450-773-7917</a></li>
+          <li>15310 avenue Saint-Louis<br>Saint-Hyacinthe, QC J2T 3E4</li>
+          <li><a href="https://www.facebook.com/atelierECOexpert/" target="_blank" rel="noopener">Page Facebook de l'atelier</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <span>Atelier ÉCO Expert — Saint-Hyacinthe. Maquette de démonstration, photos d'illustration.</span>
+      <span>Mécanique · Hybride · Électrique</span>
+    </div>
+  </div>
+</footer>
+
+<a class="btn btn-lime appel-flottant" href="tel:+14507737917">Appeler l'atelier</a>
+
+<script>
+(function(){
+  "use strict";
+  /* Loader : sortie après l'animation, failsafe CSS en secours */
+  var loader = document.getElementById("loader");
+  function fermerLoader(){ if(loader){ loader.classList.add("done"); } }
+  window.addEventListener("load", function(){ setTimeout(fermerLoader, 1450); });
+  setTimeout(fermerLoader, 2600);
+
+  /* Menu mobile */
+  var burger = document.getElementById("burger");
+  var menuMobile = document.getElementById("menuMobile");
+  if(burger && menuMobile){
+    burger.addEventListener("click", function(){
+      var ouvert = menuMobile.classList.toggle("ouvert");
+      burger.setAttribute("aria-expanded", ouvert ? "true" : "false");
+    });
+    var liensMobile = menuMobile.querySelectorAll("a");
+    for(var i = 0; i < liensMobile.length; i++){
+      liensMobile[i].addEventListener("click", function(){
+        menuMobile.classList.remove("ouvert");
+        burger.setAttribute("aria-expanded", "false");
+      });
+    }
+  }
+
+  /* Marquee : duplication pour boucle continue */
+  var piste = document.getElementById("marqueePiste");
+  if(piste){ piste.innerHTML = piste.innerHTML + piste.innerHTML; }
+
+  /* Révélation au défilement */
+  var elements = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var observateur = new IntersectionObserver(function(entrees){
+      entrees.forEach(function(entree){
+        if(entree.isIntersecting){
+          entree.target.classList.add("visible");
+          observateur.unobserve(entree.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    elements.forEach(function(el){ observateur.observe(el); });
+  } else {
+    elements.forEach(function(el){ el.classList.add("visible"); });
+  }
+
+  /* Jauge hero : aiguille et arc animés à l'arrivée */
+  var aiguille = document.getElementById("jaugeAiguille");
+  var arc = document.getElementById("jaugeArc");
+  setTimeout(function(){
+    if(aiguille){ aiguille.style.transform = "rotate(58deg)"; }
+    if(arc){
+      arc.style.transition = "stroke-dashoffset 1.9s cubic-bezier(.2,.85,.3,1)";
+      arc.style.strokeDashoffset = "52";
+    }
+  }, 1750);
+
+  /* Parallaxe douce sur les grandes photos */
+  var heroImg = document.getElementById("heroImg");
+  var elecImg = document.getElementById("elecImg");
+  var parallaxeActive = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function parallaxe(){
+    if(!parallaxeActive){ return; }
+    var y = window.scrollY || window.pageYOffset;
+    if(heroImg){ heroImg.style.transform = "scale(1.12) translateY(" + Math.min(y * 0.06, 42) + "px)"; }
+    if(elecImg){
+      var rect = elecImg.getBoundingClientRect();
+      var centre = rect.top + rect.height / 2 - window.innerHeight / 2;
+      elecImg.style.transform = "scale(1.14) translateY(" + Math.max(-38, Math.min(38, centre * -0.05)) + "px)";
+    }
+  }
+  window.addEventListener("scroll", parallaxe, { passive: true });
+  parallaxe();
+
+  /* Barre de charge électrique animée à l'écran */
+  var remplissage = document.getElementById("chargeRemplissage");
+  var pct = document.getElementById("chargePct");
+  function lancerCharge(){
+    if(!remplissage){ return; }
+    remplissage.style.width = "100%";
+    if(pct){
+      var debut = null;
+      function etape(ts){
+        if(!debut){ debut = ts; }
+        var progres = Math.min((ts - debut) / 1800, 1);
+        pct.textContent = Math.round(progres * 100) + " %";
+        if(progres < 1){ window.requestAnimationFrame(etape); }
+      }
+      window.requestAnimationFrame(etape);
+    }
+  }
+  if(remplissage && "IntersectionObserver" in window){
+    var obsCharge = new IntersectionObserver(function(entrees){
+      entrees.forEach(function(entree){
+        if(entree.isIntersecting){ lancerCharge(); obsCharge.disconnect(); }
+      });
+    }, { threshold: 0.4 });
+    obsCharge.observe(remplissage);
+  } else if(remplissage){
+    lancerCharge();
+  }
+
+  /* Sélecteur de véhicule : adapte les services mis en avant */
+  var donneesVehicule = {
+    essence: {
+      titre: "Véhicule à essence : la mécanique complète",
+      texte: "Mécanique générale, inspection, freins, suspension, air climatisé et antirouille : tout l'entretien de votre véhicule à essence se fait ici, à Saint-Hyacinthe.",
+      chips: ["Mécanique générale", "Inspection", "Freins", "Suspension", "Air climatisé", "Antirouille"]
+    },
+    hybride: {
+      titre: "Véhicule hybride : les deux expertises réunies",
+      texte: "Un hybride combine moteur thermique et motorisation électrique. Atelier ÉCO Expert réunit les deux : réparation de véhicules hybrides et mécanique générale complète sous un même toit.",
+      chips: ["Réparation hybride", "Mécanique générale", "Freins régénératifs", "Air climatisé", "Inspection", "Antirouille"]
+    },
+    electrique: {
+      titre: "Véhicule électrique : bienvenue chez les spécialistes",
+      texte: "Votre véhicule électrique demande un atelier qui connaît ses systèmes haute tension, son freinage régénératif et sa climatisation. C'est exactement la spécialité d'Atelier ÉCO Expert, en plus de la mécanique générale, des freins, de la suspension et de l'antirouille.",
+      chips: ["Réparation électrique", "Freins", "Suspension", "Air climatisé", "Inspection", "Antirouille"]
+    }
+  };
+  var boutonsVehicule = document.querySelectorAll(".vehicule-btn");
+  var titreVehicule = document.getElementById("vehiculeTitre");
+  var texteVehicule = document.getElementById("vehiculeTexte");
+  var chipsVehicule = document.getElementById("vehiculeChips");
+  var cartesServices = document.querySelectorAll(".service-carte");
+  function choisirVehicule(cle){
+    var donnees = donneesVehicule[cle];
+    if(!donnees){ return; }
+    boutonsVehicule.forEach(function(btn){
+      var actif = btn.getAttribute("data-vehicule") === cle;
+      btn.classList.toggle("actif", actif);
+      btn.setAttribute("aria-selected", actif ? "true" : "false");
+    });
+    if(titreVehicule){ titreVehicule.textContent = donnees.titre; }
+    if(texteVehicule){ texteVehicule.textContent = donnees.texte; }
+    if(chipsVehicule){
+      chipsVehicule.innerHTML = "";
+      donnees.chips.forEach(function(chip){
+        var span = document.createElement("span");
+        span.className = "mini-chip";
+        span.textContent = chip;
+        chipsVehicule.appendChild(span);
+      });
+    }
+    cartesServices.forEach(function(carte){
+      var tags = (carte.getAttribute("data-tags") || "").split(" ");
+      var pertinent = tags.indexOf(cle) !== -1;
+      var specialite = tags.length === 2;
+      carte.classList.toggle("mis-en-avant", pertinent && (specialite || cle === "essence" ? pertinent : specialite));
+      if(cle === "essence"){ carte.classList.toggle("mis-en-avant", pertinent); }
+      if(cle !== "essence"){ carte.classList.toggle("mis-en-avant", pertinent && specialite); }
+    });
+    var selectMotorisation = document.getElementById("motorisation");
+    if(selectMotorisation){
+      selectMotorisation.value = cle === "electrique" ? "Électrique" : (cle === "hybride" ? "Hybride" : "Essence");
+    }
+  }
+  boutonsVehicule.forEach(function(btn){
+    btn.addEventListener("click", function(){ choisirVehicule(btn.getAttribute("data-vehicule")); });
+  });
+  choisirVehicule("electrique");
+
+  /* Onglets services */
+  var ongletsData = [
+    {
+      titre: "Mécanique générale et inspection",
+      texte: "Le point de départ de tout bon entretien : comprendre l'état réel du véhicule. L'inspection dresse le portrait, la mécanique générale règle ce qui doit l'être — dans l'ordre des priorités, expliqué clairement.",
+      liste: ["Diagnostic des problèmes mécaniques", "Inspection des points de sécurité", "Priorités présentées avant les travaux"],
+      img: "https://images.unsplash.com/photo-1487754180451-c456f719a1fc?q=80&w=1400&auto=format&fit=crop",
+      alt: "Compartiment moteur inspecté de près (illustration)"
+    },
+    {
+      titre: "Freins et suspension",
+      texte: "Freiner droit et rouler confortablement : deux systèmes qui travaillent ensemble à chaque trajet. Bruits, vibrations ou pédale molle sont des signaux à prendre au sérieux.",
+      liste: ["Inspection complète du freinage", "Amortisseurs et composantes de suspension", "Bruits et cognements diagnostiqués"],
+      img: "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=1400&auto=format&fit=crop",
+      alt: "Mécanicien au travail sous un véhicule levé (illustration)"
+    },
+    {
+      titre: "Air climatisé et antirouille",
+      texte: "Le confort l'été, la protection l'hiver. La climatisation garde l'habitacle frais — et aide au refroidissement des batteries sur les véhicules branchés — pendant que l'antirouille protège contre le sel.",
+      liste: ["Diagnostic et remise en fonction de la climatisation", "Recherche de fuites du système", "Traitement antirouille des zones vulnérables"],
+      img: "https://images.unsplash.com/photo-1493238792000-8113da705763?q=80&w=1400&auto=format&fit=crop",
+      alt: "Poste de conduite d'un véhicule moderne (illustration)"
+    },
+    {
+      titre: "Électrique et hybride",
+      texte: "La spécialité ÉCO Expert : la réparation de véhicules électriques et hybrides, offerte à Saint-Hyacinthe en plus de tous les services de mécanique générale.",
+      liste: ["Diagnostic des systèmes électriques et hybrides", "Entretien adapté aux véhicules branchés", "Freins, suspension et inspection sur place"],
+      img: "https://images.unsplash.com/photo-1617704548623-340376564e68?q=80&w=1400&auto=format&fit=crop",
+      alt: "Recharge d'un véhicule électrique (illustration)"
+    }
+  ];
+  var boutonsOnglets = document.querySelectorAll(".onglet");
+  var ongletTitre = document.getElementById("ongletTitre");
+  var ongletTexte = document.getElementById("ongletTexte");
+  var ongletListe = document.getElementById("ongletListe");
+  var ongletImg = document.getElementById("ongletImg");
+  function afficherOnglet(index){
+    var donnees = ongletsData[index];
+    if(!donnees){ return; }
+    boutonsOnglets.forEach(function(btn, i){
+      btn.classList.toggle("actif", i === index);
+      btn.setAttribute("aria-selected", i === index ? "true" : "false");
+    });
+    if(ongletTitre){ ongletTitre.textContent = donnees.titre; }
+    if(ongletTexte){ ongletTexte.textContent = donnees.texte; }
+    if(ongletImg){ ongletImg.src = donnees.img; ongletImg.alt = donnees.alt; }
+    if(ongletListe){
+      ongletListe.innerHTML = "";
+      donnees.liste.forEach(function(item){
+        var li = document.createElement("li");
+        li.textContent = item;
+        ongletListe.appendChild(li);
+      });
+    }
+  }
+  boutonsOnglets.forEach(function(btn){
+    btn.addEventListener("click", function(){ afficherOnglet(parseInt(btn.getAttribute("data-onglet"), 10)); });
+  });
+  afficherOnglet(0);
+
+  /* Symptômes interactifs */
+  var symptomesData = [
+    { titre: "Freins", texte: "Un bruit au freinage mérite une vérification rapide : l'usure des composantes de freinage ne s'améliore jamais toute seule, et c'est le système de sécurité principal du véhicule.", service: "À demander à l'atelier : inspection et réparation des freins" },
+    { titre: "Suspension", texte: "Cognements sur les bosses, rebonds ou sensation de flottement : la suspension ne joue plus son rôle, ce qui affecte le confort, la tenue de route et l'usure du véhicule.", service: "À demander à l'atelier : diagnostic de la suspension" },
+    { titre: "Air climatisé", texte: "Air tiède ou buée qui persiste : le système de climatisation a besoin d'un diagnostic. Sur un véhicule électrique ou hybride, il participe aussi au refroidissement de la batterie.", service: "À demander à l'atelier : diagnostic de l'air climatisé" },
+    { titre: "Électrique et hybride", texte: "Un voyant ou un message lié au système hybride ou électrique demande un atelier qui connaît ces véhicules. C'est la spécialité d'Atelier ÉCO Expert.", service: "À demander à l'atelier : diagnostic électrique / hybride" },
+    { titre: "Antirouille", texte: "Le sel et l'humidité attaquent la carrosserie et le dessous du véhicule chaque hiver. Un traitement antirouille protège les zones vulnérables et prolonge la vie du véhicule.", service: "À demander à l'atelier : traitement antirouille" },
+    { titre: "Inspection", texte: "Avant un achat, un long voyage ou un gros entretien, une inspection donne un portrait clair de l'état du véhicule et des priorités à prévoir.", service: "À demander à l'atelier : inspection complète" }
+  ];
+  var boutonsSymptomes = document.querySelectorAll(".symptome-btn");
+  var diagTitre = document.getElementById("diagTitre");
+  var diagTexte = document.getElementById("diagTexte");
+  var diagService = document.getElementById("diagService");
+  boutonsSymptomes.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var index = parseInt(btn.getAttribute("data-symptome"), 10);
+      var donnees = symptomesData[index];
+      if(!donnees){ return; }
+      boutonsSymptomes.forEach(function(b){ b.classList.remove("actif"); });
+      btn.classList.add("actif");
+      if(diagTitre){ diagTitre.textContent = donnees.titre; }
+      if(diagTexte){ diagTexte.textContent = donnees.texte; }
+      if(diagService){ diagService.textContent = donnees.service; }
+    });
+  });
+
+  /* FAQ accordéon */
+  var faqItems = document.querySelectorAll(".faq-item");
+  faqItems.forEach(function(item){
+    var question = item.querySelector(".faq-question");
+    var reponse = item.querySelector(".faq-reponse");
+    if(!question || !reponse){ return; }
+    question.addEventListener("click", function(){
+      var dejaOuvert = item.classList.contains("ouvert");
+      faqItems.forEach(function(autre){
+        autre.classList.remove("ouvert");
+        var q = autre.querySelector(".faq-question");
+        var r = autre.querySelector(".faq-reponse");
+        if(q){ q.setAttribute("aria-expanded", "false"); }
+        if(r){ r.style.maxHeight = "0px"; }
+      });
+      if(!dejaOuvert){
+        item.classList.add("ouvert");
+        question.setAttribute("aria-expanded", "true");
+        reponse.style.maxHeight = reponse.scrollHeight + "px";
+      }
+    });
+  });
+
+  /* Formulaire neutralisé : résumé d'appel seulement, rien n'est transmis */
+  var formulaire = document.getElementById("formRdv");
+  var confirmation = document.getElementById("formConfirm");
+  if(formulaire){
+    formulaire.addEventListener("submit", function(evenement){
+      evenement.preventDefault();
+      var nom = document.getElementById("nom").value.trim();
+      var motorisation = document.getElementById("motorisation").value;
+      var service = document.getElementById("service").value;
+      var vehicule = document.getElementById("vehiculeChamp").value.trim();
+      var message = document.getElementById("message").value.trim();
+      var resume = "Résumé à mentionner lors de votre appel au 450-773-7917 : ";
+      resume += (nom ? nom + " — " : "") + "véhicule " + motorisation.toLowerCase();
+      if(vehicule){ resume += " (" + vehicule + ")"; }
+      resume += ", service souhaité : " + service.toLowerCase() + ".";
+      if(message){ resume += " Détails : " + message; }
+      if(confirmation){
+        confirmation.textContent = resume;
+        confirmation.classList.add("visible");
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
