@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Groupe Shefford — Transport et Excavation</title>
+<meta name="description" content="Groupe Shefford - Transport et Excavation : excavation résidentielle et de fondation, mini-excavation, entrée de cour et stationnement, travaux de roche et murets, traitement des eaux usées, vente de matériaux en vrac et transport.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+--ardoise:#22282c;--ardoise2:#2d353b;--ardoise3:#3a454d;--ocre:#c98a2d;--ocre2:#e0aa4e;--terre:#8a5a33;--terre2:#6e4525;
+--creme:#f3ede1;--creme2:#e9dfcd;--sable:#d8c7a8;--texte:#2b2f31;--muted:#6b6f6d;--ligne:rgba(34,40,44,.14);
+--radius:20px;--ombre:0 24px 60px rgba(34,40,44,.18);--ombre2:0 10px 30px rgba(34,40,44,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--texte);background:var(--creme);overflow-x:hidden;line-height:1.6}
+h1,h2,h3,h4,.sans{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--ocre);color:#fff}
+
+/* ---------- LOADER : strates de sol qui se remplissent ---------- */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--ardoise);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;transition:opacity .7s ease,visibility .7s;animation:loaderFailsafe .8s ease 3.4s forwards}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+.loader-nom{font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:var(--creme);font-size:clamp(1.5rem,4.5vw,2.6rem);font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:0 1rem}
+.loader-nom span{color:var(--ocre2)}
+.loader-sous{color:var(--sable);font-family:'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase;font-size:.72rem;text-align:center}
+.strates{width:min(420px,80vw);display:flex;flex-direction:column;gap:5px}
+.strate{height:14px;border-radius:3px;transform-origin:left;transform:scaleX(0);animation:strateFill 1.5s cubic-bezier(.65,0,.25,1) forwards}
+.strate:nth-child(1){background:linear-gradient(90deg,#4a5a42,#66785a);animation-delay:.05s}
+.strate:nth-child(2){background:linear-gradient(90deg,var(--terre2),var(--terre));animation-delay:.22s}
+.strate:nth-child(3){background:linear-gradient(90deg,#9a6a35,var(--ocre));animation-delay:.39s}
+.strate:nth-child(4){background:linear-gradient(90deg,var(--ardoise3),#57666f);animation-delay:.56s}
+.strate:nth-child(5){background:linear-gradient(90deg,#171c1f,#333d44);animation-delay:.73s}
+@keyframes strateFill{to{transform:scaleX(1)}}
+.loader-barre{width:min(420px,80vw);height:3px;background:rgba(243,237,225,.18);border-radius:99px;overflow:hidden}
+.loader-barre i{display:block;height:100%;width:0;background:var(--ocre2);animation:barreFill 1.5s cubic-bezier(.65,0,.25,1) forwards}
+@keyframes barreFill{to{width:100%}}
+
+/* ---------- HEADER ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:900;transition:background .4s,box-shadow .4s,padding .4s;padding:1.1rem 0}
+header.scrolled{background:rgba(34,40,44,.94);backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(0,0,0,.25);padding:.65rem 0}
+.nav{max-width:1240px;margin:0 auto;padding:0 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:flex;align-items:center;gap:.8rem;color:#fff}
+.logo-mark{width:46px;height:46px;border-radius:11px;overflow:hidden;display:flex;flex-direction:column;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.logo-mark i{flex:1}
+.logo-mark i:nth-child(1){background:#5c6e50}.logo-mark i:nth-child(2){background:var(--terre)}
+.logo-mark i:nth-child(3){background:var(--ocre)}.logo-mark i:nth-child(4){background:var(--ardoise3)}
+.logo-txt{font-family:'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.15}
+.logo-txt b{display:block;font-size:1.02rem;letter-spacing:.08em;text-transform:uppercase}
+.logo-txt small{letter-spacing:.3em;text-transform:uppercase;font-size:.6rem;color:var(--sable)}
+.nav-links{display:flex;gap:1.9rem;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:.86rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+.nav-links a{position:relative;padding:.3rem 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--ocre2);transition:width .35s}
+.nav-links a:hover::after{width:100%}
+.nav-tel{background:var(--ocre);color:#fff;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;padding:.68rem 1.25rem;border-radius:99px;font-size:.9rem;transition:transform .25s,background .25s;white-space:nowrap}
+.nav-tel:hover{background:var(--terre);transform:translateY(-2px)}
+.burger{display:none;background:none;border:0;cursor:pointer;flex-direction:column;gap:6px;padding:.5rem}
+.burger i{display:block;width:27px;height:3px;background:#fff;border-radius:3px;transition:.3s}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--ardoise)}
+.hero-bg{position:absolute;inset:-12% 0;background:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1900&q=80&auto=format&fit=crop') center/cover;will-change:transform}
+.hero-voile{position:absolute;inset:0;background:linear-gradient(100deg,rgba(24,29,33,.92) 0%,rgba(34,40,44,.78) 46%,rgba(110,69,37,.45) 100%)}
+.hero-strates{position:absolute;left:0;right:0;bottom:0;height:120px;pointer-events:none}
+.hero-strates i{position:absolute;left:0;right:0;display:block}
+.hero-strates i:nth-child(1){bottom:78px;height:14px;background:rgba(92,110,80,.55);clip-path:polygon(0 60%,18% 20%,42% 70%,66% 25%,86% 65%,100% 30%,100% 100%,0 100%)}
+.hero-strates i:nth-child(2){bottom:48px;height:18px;background:rgba(138,90,51,.65);clip-path:polygon(0 40%,22% 80%,45% 30%,70% 75%,100% 35%,100% 100%,0 100%)}
+.hero-strates i:nth-child(3){bottom:20px;height:20px;background:rgba(201,138,45,.7);clip-path:polygon(0 70%,25% 25%,52% 65%,78% 20%,100% 60%,100% 100%,0 100%)}
+.hero-strates i:nth-child(4){bottom:0;height:22px;background:var(--creme);clip-path:polygon(0 55%,30% 15%,58% 60%,82% 20%,100% 50%,100% 100%,0 100%)}
+.hero-inner{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:9rem 1.4rem 10rem;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:.6rem;border:1px solid rgba(224,170,78,.55);color:var(--ocre2);font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:.5rem 1.1rem;border-radius:99px;background:rgba(34,40,44,.45);backdrop-filter:blur(6px)}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--ocre2);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.55);opacity:.5}}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.02;font-weight:800;letter-spacing:-.015em;margin:1.5rem 0 1.3rem;max-width:13ch}
+.hero h1 .ocre{color:var(--ocre2)}
+.hero h1 .souligne{position:relative;white-space:nowrap}
+.hero h1 .souligne::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.14em;background:linear-gradient(90deg,var(--terre),var(--ocre));border-radius:99px;transform-origin:left;animation:souligneIn 1.2s .9s cubic-bezier(.65,0,.25,1) both}
+@keyframes souligneIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero p{font-size:clamp(1.05rem,2vw,1.3rem);color:rgba(243,237,225,.92);max-width:56ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.4rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:.98rem;padding:1rem 1.9rem;border-radius:99px;transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer;border:0}
+.btn-ocre{background:linear-gradient(135deg,var(--ocre2),var(--ocre));color:#241a0c;box-shadow:0 14px 34px rgba(201,138,45,.4)}
+.btn-ocre:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(201,138,45,.5)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.16);transform:translateY(-3px)}
+.hero-cartes{display:flex;flex-wrap:wrap;gap:1rem;margin-top:3.2rem}
+.hero-carte{background:rgba(243,237,225,.1);border:1px solid rgba(243,237,225,.22);backdrop-filter:blur(10px);border-radius:16px;padding:1rem 1.4rem;min-width:190px}
+.hero-carte b{font-family:'Segoe UI',Helvetica,Arial,sans-serif;display:block;font-size:1.02rem;color:#fff}
+.hero-carte span{font-size:.88rem;color:rgba(243,237,225,.8)}
+
+/* ---------- MARQUEE ---------- */
+.marquee{background:var(--ardoise);color:var(--creme);overflow:hidden;padding:1.05rem 0;border-top:4px solid var(--ocre)}
+.marquee-piste{display:flex;gap:3.2rem;width:max-content;animation:defile 34s linear infinite;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.84rem;white-space:nowrap}
+.marquee-piste span{display:flex;align-items:center;gap:3.2rem}
+.marquee-piste em{color:var(--ocre2);font-style:normal}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* ---------- SECTIONS ---------- */
+.section{padding:6.5rem 1.4rem;position:relative}
+.wrap{max-width:1240px;margin:0 auto}
+.surtitle{font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:var(--terre);font-weight:800;letter-spacing:.34em;text-transform:uppercase;font-size:.76rem;display:flex;align-items:center;gap:.9rem}
+.surtitle::before{content:"";width:44px;height:3px;background:linear-gradient(90deg,var(--terre),var(--ocre));border-radius:99px}
+h2{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.08;font-weight:800;letter-spacing:-.015em;margin:1rem 0 1.1rem;color:var(--ardoise)}
+h2 em{font-style:normal;color:var(--ocre)}
+.lead{font-size:1.13rem;color:#4c5150;max-width:68ch}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .85s ease,transform .85s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+
+/* services */
+.services-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3.4rem}
+.service{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--ombre2);border:1px solid var(--ligne);transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s;display:flex;flex-direction:column}
+.service:hover{transform:translateY(-9px);box-shadow:var(--ombre)}
+.service-img{height:205px;overflow:hidden;position:relative}
+.service-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.service:hover .service-img img{transform:scale(1.09)}
+.service-img::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#5c6e50 0 25%,var(--terre) 25% 52%,var(--ocre) 52% 78%,var(--ardoise3) 78%)}
+.service-corps{padding:1.7rem 1.7rem 1.9rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.service-num{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-weight:800;color:var(--sable);letter-spacing:.2em;font-size:.78rem}
+.service h3{font-size:1.32rem;color:var(--ardoise);line-height:1.25}
+.service p{color:#555b59;font-size:.99rem;flex:1}
+.service ul{list-style:none;display:flex;flex-direction:column;gap:.4rem;font-size:.93rem;color:#4c5150}
+.service li{padding-left:1.35rem;position:relative}
+.service li::before{content:"";position:absolute;left:0;top:.52em;width:9px;height:9px;border-radius:2px;background:var(--ocre);transform:rotate(45deg)}
+
+/* bandeau photo parallaxe */
+.bandeau{position:relative;height:460px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+.bandeau-bg{position:absolute;inset:-18% 0;background:url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1900&q=80&auto=format&fit=crop') center/cover;will-change:transform}
+.bandeau::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(34,40,44,.55),rgba(110,69,37,.55))}
+.bandeau blockquote{position:relative;z-index:2;font-size:clamp(1.6rem,4vw,2.7rem);font-style:italic;max-width:24ch;line-height:1.3;padding:0 1.4rem;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.bandeau blockquote b{color:var(--ocre2);font-style:normal}
+
+/* avant / après */
+.avant-apres{background:var(--ardoise);color:var(--creme)}
+.avant-apres h2{color:#fff}
+.avant-apres .lead{color:rgba(243,237,225,.82)}
+.avant-apres .surtitle{color:var(--ocre2)}
+.compareur{position:relative;margin-top:3.2rem;border-radius:24px;overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.45);aspect-ratio:16/8.2;user-select:none;touch-action:none;background:#111}
+.compareur img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.comp-avant{filter:grayscale(.75) brightness(.72) sepia(.35)}
+.comp-apres-wrap{position:absolute;inset:0;overflow:hidden;width:54%}
+.comp-apres-wrap img{width:100vw;max-width:none}
+.comp-ligne{position:absolute;top:0;bottom:0;left:54%;width:4px;background:var(--ocre2);transform:translateX(-2px);z-index:5;box-shadow:0 0 24px rgba(0,0,0,.55)}
+.comp-poignee{position:absolute;top:50%;left:54%;transform:translate(-50%,-50%);z-index:6;width:58px;height:58px;border-radius:50%;background:var(--ocre);color:#241a0c;display:flex;align-items:center;justify-content:center;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-weight:800;font-size:1.15rem;box-shadow:0 12px 30px rgba(0,0,0,.45);cursor:ew-resize;border:3px solid #fff}
+.comp-etiquette{position:absolute;top:1.1rem;z-index:5;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;background:rgba(34,40,44,.78);color:#fff;padding:.45rem .95rem;border-radius:99px;backdrop-filter:blur(6px)}
+.comp-etiquette.gauche{left:1.1rem}.comp-etiquette.droite{right:1.1rem;background:rgba(201,138,45,.9);color:#241a0c}
+.comp-note{margin-top:1.1rem;font-size:.92rem;color:rgba(243,237,225,.72);font-style:italic}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div>
+    <div class="loader-nom">Groupe <span>Shefford</span></div>
+    <div class="loader-sous">Transport et Excavation</div>
+  </div>
+  <div class="strates"><i class="strate"></i><i class="strate"></i><i class="strate"></i><i class="strate"></i><i class="strate"></i></div>
+  <div class="loader-barre"><i></i></div>
+</div>
+
+<header id="entete">
+  <div class="nav">
+    <a class="logo" href="#accueil">
+      <span class="logo-mark"><i></i><i></i><i></i><i></i></span>
+      <span class="logo-txt"><b>Groupe Shefford</b><small>Transport · Excavation</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#processus">Processus</a>
+      <a href="#materiaux">Matériaux</a>
+      <a href="#faq">Questions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-tel" href="tel:+14507760758">450-776-0758</a>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<section class="hero" id="accueil">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-voile"></div>
+  <div class="hero-inner">
+    <span class="hero-badge reveal visible"><i></i> Transport et excavation</span>
+    <h1>On creuse, on transporte, <span class="souligne">on livre</span> <span class="ocre">le terrain prêt.</span></h1>
+    <p>Excavation résidentielle et de fondation, mini-excavation, entrées de cour, travaux de roche et murets, traitement des eaux usées, matériaux en vrac et transport : Groupe Shefford prend votre projet du premier coup de pelle jusqu'à la surface nivelée.</p>
+    <div class="hero-actions">
+      <a class="btn btn-ocre" href="#contact">Demander une soumission</a>
+      <a class="btn btn-ghost" href="tel:+14507760758">Appeler le 450-776-0758</a>
+    </div>
+    <div class="hero-cartes">
+      <div class="hero-carte"><b>Excavation complète</b><span>Fondations, mini-excavation, nivellement</span></div>
+      <div class="hero-carte"><b>Matériaux en vrac</b><span>Vente et livraison sur votre terrain</span></div>
+      <div class="hero-carte"><b>Transport</b><span>Déplacement de matériaux et d'équipement</span></div>
+    </div>
+  </div>
+  <div class="hero-strates"><i></i><i></i><i></i><i></i></div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-piste" id="marqueePiste">
+    <span>Excavation résidentielle <em>◆</em> Fondations <em>◆</em> Mini-excavation <em>◆</em> Entrées de cour <em>◆</em> Roche et murets <em>◆</em> Eaux usées <em>◆</em> Matériaux en vrac <em>◆</em> Transport <em>◆</em></span>
+  </div>
+</div>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <p class="surtitle reveal">Nos services</p>
+    <h2 class="reveal">Chaque couche du terrain, <em>travaillée dans l'ordre</em></h2>
+    <p class="lead reveal d1">De la terre végétale jusqu'à la roche, nos services couvrent l'ensemble des travaux de sol d'un projet résidentiel : creuser, préparer, drainer, niveler, livrer les matériaux et transporter ce qui doit sortir du terrain.</p>
+    <div class="services-grille">
+      <article class="service reveal">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1100&q=80&auto=format&fit=crop" alt="Chantier d'excavation avec machinerie" loading="lazy"></div>
+        <div class="service-corps">
+          <span class="service-num">01 — EXCAVATION</span>
+          <h3>Excavation résidentielle et de fondation</h3>
+          <p>Creusage de fondations et préparation de terrain pour constructions neuves, agrandissements et rénovations majeures.</p>
+          <ul><li>Fondations et semelles</li><li>Préparation de terrain à bâtir</li><li>Remblai et nivellement final</li></ul>
+        </div>
+      </article>
+      <article class="service reveal d1">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1100&q=80&auto=format&fit=crop" alt="Travaux de construction sur un terrain résidentiel" loading="lazy"></div>
+        <div class="service-corps">
+          <span class="service-num">02 — MINI-EXCAVATION</span>
+          <h3>Mini-excavation</h3>
+          <p>Équipement compact pour les cours arrière, les accès restreints et les travaux près des bâtiments existants.</p>
+          <ul><li>Accès étroits et cours clôturées</li><li>Travaux près des fondations</li><li>Creusage précis, dommages limités</li></ul>
+        </div>
+      </article>
+      <article class="service reveal d2">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1100&q=80&auto=format&fit=crop" alt="Terrain nivelé prêt à recevoir une entrée de cour" loading="lazy"></div>
+        <div class="service-corps">
+          <span class="service-num">03 — ENTRÉES</span>
+          <h3>Entrée de cour et stationnement</h3>
+          <p>Excavation, fondation granulaire et nivellement pour des entrées de cour et stationnements qui tiennent dans le temps.</p>
+          <ul><li>Décaissage et base granulaire</li><li>Pentes et drainage de surface</li><li>Élargissement d'entrées existantes</li></ul>
+        </div>
+      </article>
+      <article class="service reveal">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1100&q=80&auto=format&fit=crop" alt="Relief rocheux et aménagement de terrain en pente" loading="lazy"></div>
+        <div class="service-corps">
+          <span class="service-num">04 — ROCHE ET MURETS</span>
+          <h3>Travaux de roche et murets</h3>
+          <p>Gestion de la roche sur le terrain et construction de murets pour retenir, structurer et embellir les dénivelés.</p>
+          <ul><li>Murets de soutènement</li><li>Enrochement et stabilisation</li><li>Aménagement de terrains en pente</li></ul>
+        </div>
+      </article>
+      <article class="service reveal d1">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1100&q=80&auto=format&fit=crop" alt="Terrain boisé où s'installe un système de traitement des eaux usées" loading="lazy"></div>
+        <div class="service-corps">
+          <span class="service-num">05 — EAUX USÉES</span>
+          <h3>Traitement des eaux usées</h3>
+          <p>Travaux d'excavation liés aux installations de traitement des eaux usées résidentielles, du creusage au remblai.</p>
+          <ul><li>Excavation pour installations septiques</li><li>Tranchées et raccordements</li><li>Remise en état du terrain</li></ul>
+        </div>
+      </article>
+      <article class="service reveal d2">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1100&q=80&auto=format&fit=crop" alt="Matériaux en vrac prêts à être livrés" loading="lazy"></div>
+        <div class="service-corps">
+          <span class="service-num">06 — MATÉRIAUX ET TRANSPORT</span>
+          <h3>Vente de matériaux en vrac et transport</h3>
+          <p>Matériaux en vrac vendus et livrés directement sur votre terrain, plus le transport de matériaux et d'équipement.</p>
+          <ul><li>Matériaux en vrac livrés sur place</li><li>Transport de matériaux</li><li>Évacuation des déblais</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="bandeau">
+  <div class="bandeau-bg" id="bandeauBg"></div>
+  <blockquote>« Un terrain bien préparé, c'est <b>la moitié du projet</b> déjà réussie. »</blockquote>
+</div>
+
+<section class="section avant-apres" id="avant-apres">
+  <div class="wrap">
+    <p class="surtitle reveal">Avant / après</p>
+    <h2 class="reveal">Glissez pour voir <em>le terrain se transformer</em></h2>
+    <p class="lead reveal d1">Du terrain brut à la surface nivelée et prête à construire : c'est exactement le genre de transformation que l'excavation et le nivellement apportent à un projet.</p>
+    <div class="compareur reveal d1" id="compareur">
+      <img class="comp-avant" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1800&q=80&auto=format&fit=crop" alt="Terrain avant les travaux, image illustrative">
+      <div class="comp-apres-wrap" id="compApres">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1800&q=80&auto=format&fit=crop" alt="Terrain après nivellement, image illustrative" id="compApresImg">
+      </div>
+      <span class="comp-etiquette gauche">Après</span>
+      <span class="comp-etiquette droite">Avant</span>
+      <div class="comp-ligne" id="compLigne"></div>
+      <div class="comp-poignee" id="compPoignee">⇔</div>
+    </div>
+    <p class="comp-note">Comparateur illustratif : les images servent à démontrer l'effet visuel du nivellement et ne représentent pas un chantier réel de Groupe Shefford.</p>
+  </div>
+</section>
+
+<style>
+/* processus */
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:1.4rem;margin-top:3.4rem;counter-reset:etape}
+.etape{background:#fff;border:1px solid var(--ligne);border-radius:var(--radius);padding:2rem 1.6rem;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.etape:hover{transform:translateY(-7px);box-shadow:var(--ombre2)}
+.etape::before{counter-increment:etape;content:counter(etape,decimal-leading-zero);font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-weight:800;font-size:3.4rem;color:var(--creme2);position:absolute;top:.4rem;right:1rem;line-height:1}
+.etape::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(90deg,#5c6e50,var(--terre),var(--ocre),var(--ardoise3))}
+.etape h3{font-size:1.14rem;color:var(--ardoise);margin-bottom:.6rem;position:relative}
+.etape p{color:#555b59;font-size:.95rem;position:relative}
+
+/* materiaux */
+.materiaux{background:linear-gradient(160deg,var(--ardoise) 0%,var(--ardoise2) 60%,var(--terre2) 130%);color:var(--creme)}
+.materiaux h2{color:#fff}.materiaux .lead{color:rgba(243,237,225,.85)}.materiaux .surtitle{color:var(--ocre2)}
+.mat-grille{display:grid;grid-template-columns:1.05fr .95fr;gap:3.2rem;align-items:center;margin-top:1rem}
+.mat-photo{border-radius:24px;overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.45);position:relative}
+.mat-photo img{width:100%;height:520px;object-fit:cover;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.mat-photo:hover img{transform:scale(1.06)}
+.mat-photo figcaption{position:absolute;left:1.1rem;bottom:1.1rem;background:rgba(34,40,44,.82);backdrop-filter:blur(8px);color:#fff;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:.85rem;font-weight:600;padding:.6rem 1.1rem;border-radius:99px}
+.mat-liste{display:flex;flex-direction:column;gap:1.15rem;margin-top:2rem}
+.mat-item{display:flex;gap:1.1rem;background:rgba(243,237,225,.07);border:1px solid rgba(243,237,225,.16);border-radius:16px;padding:1.25rem 1.4rem;transition:background .3s,transform .3s}
+.mat-item:hover{background:rgba(243,237,225,.13);transform:translateX(6px)}
+.mat-item .pastille{flex:none;width:44px;height:44px;border-radius:12px;background:linear-gradient(140deg,var(--ocre2),var(--terre));display:flex;align-items:center;justify-content:center;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-weight:800;color:#241a0c}
+.mat-item h3{font-size:1.08rem;color:#fff;margin-bottom:.25rem}
+.mat-item p{color:rgba(243,237,225,.82);font-size:.95rem}
+
+/* galerie strates */
+.galerie{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:1rem;margin-top:3.2rem}
+.galerie figure{border-radius:18px;overflow:hidden;position:relative}
+.galerie figure.grand{grid-column:span 2;grid-row:span 2}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.galerie figure:hover img{transform:scale(1.08)}
+.galerie figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem 1.2rem .9rem;background:linear-gradient(transparent,rgba(24,29,33,.85));color:#fff;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:.92rem;opacity:0;transform:translateY(8px);transition:.4s}
+.galerie figure:hover figcaption{opacity:1;transform:none}
+
+/* pourquoi */
+.pourquoi-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.5rem;margin-top:3.2rem}
+.atout{border-top:5px solid var(--ocre);background:#fff;border-radius:0 0 var(--radius) var(--radius);padding:1.9rem 1.7rem;box-shadow:var(--ombre2)}
+.atout:nth-child(2){border-top-color:var(--terre)}
+.atout:nth-child(3){border-top-color:#5c6e50}
+.atout:nth-child(4){border-top-color:var(--ardoise3)}
+.atout h3{color:var(--ardoise);font-size:1.18rem;margin-bottom:.6rem}
+.atout p{color:#555b59;font-size:.97rem}
+
+/* zones */
+.zones{background:var(--creme2)}
+.zone-carte{background:#fff;border-radius:24px;box-shadow:var(--ombre2);padding:2.6rem;display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center;margin-top:3rem}
+.zone-carte h3{font-size:1.5rem;color:var(--ardoise);margin-bottom:.8rem}
+.zone-carte p{color:#4c5150}
+.zone-visuel{border-radius:18px;overflow:hidden;min-height:280px;background:linear-gradient(180deg,#aebfa3 0 22%,#c9a86a 22% 42%,var(--terre) 42% 62%,var(--ardoise3) 62% 82%,var(--ardoise) 82%);position:relative}
+.zone-visuel span{position:absolute;left:1.2rem;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:rgba(255,255,255,.92);text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.zone-visuel span:nth-child(1){top:8%}.zone-visuel span:nth-child(2){top:29%}.zone-visuel span:nth-child(3){top:49%}
+.zone-visuel span:nth-child(4){top:69%}.zone-visuel span:nth-child(5){top:89%}
+
+/* faq */
+.faq-liste{max-width:840px;margin:3rem auto 0;display:flex;flex-direction:column;gap:1rem}
+.faq{background:#fff;border:1px solid var(--ligne);border-radius:16px;overflow:hidden}
+.faq button{width:100%;background:none;border:0;cursor:pointer;text-align:left;padding:1.35rem 1.6rem;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:1.04rem;color:var(--ardoise);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq button .signe{flex:none;width:32px;height:32px;border-radius:50%;background:var(--creme2);color:var(--terre);display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:transform .35s,background .35s}
+.faq.ouvert button .signe{transform:rotate(45deg);background:var(--ocre);color:#fff}
+.faq-reponse{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.22,1,.36,1)}
+.faq-reponse p{padding:0 1.6rem 1.5rem;color:#4c5150}
+
+/* contact / formulaire */
+.contact{background:var(--ardoise);color:var(--creme)}
+.contact h2{color:#fff}.contact .lead{color:rgba(243,237,225,.85)}.contact .surtitle{color:var(--ocre2)}
+.contact-grille{display:grid;grid-template-columns:.92fr 1.08fr;gap:3.4rem;margin-top:3rem;align-items:start}
+.contact-bloc{display:flex;flex-direction:column;gap:1.2rem}
+.contact-carte{background:rgba(243,237,225,.07);border:1px solid rgba(243,237,225,.16);border-radius:18px;padding:1.6rem 1.8rem}
+.contact-carte small{font-family:'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;font-size:.7rem;color:var(--ocre2);font-weight:800}
+.contact-carte .gros{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:800;color:#fff;display:block;margin-top:.4rem}
+.contact-carte p{color:rgba(243,237,225,.82);margin-top:.4rem}
+form{background:#fff;border-radius:24px;padding:2.4rem;color:var(--texte);box-shadow:0 34px 80px rgba(0,0,0,.4)}
+form h3{font-size:1.45rem;color:var(--ardoise);margin-bottom:.4rem}
+form .form-sous{color:#6b6f6d;font-size:.95rem;margin-bottom:1.6rem}
+.champ{margin-bottom:1.15rem}
+.champ label{display:block;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:.86rem;letter-spacing:.04em;color:var(--ardoise);margin-bottom:.45rem}
+.champ input,.champ select,.champ textarea{width:100%;border:1.5px solid var(--ligne);border-radius:12px;padding:.9rem 1.05rem;font:inherit;font-size:.98rem;background:var(--creme);transition:border-color .25s,box-shadow .25s;color:var(--texte)}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:0;border-color:var(--ocre);box-shadow:0 0 0 4px rgba(201,138,45,.18);background:#fff}
+.deux-col{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem}
+.form-note{background:#f7ecd4;border:1px dashed var(--ocre);color:#6e5216;border-radius:12px;padding:.95rem 1.15rem;font-size:.92rem;margin:1.2rem 0}
+.form-merci{display:none;background:#e7efe0;border:1px solid #9db98d;color:#33502a;border-radius:12px;padding:1rem 1.2rem;margin-top:1.2rem;font-weight:600}
+form .btn{width:100%;justify-content:center}
+
+/* footer */
+footer{background:#171c1f;color:rgba(243,237,225,.78);padding:3.6rem 1.4rem 2.2rem}
+.footer-wrap{max-width:1240px;margin:0 auto}
+.footer-haut{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2.4rem;padding-bottom:2.4rem;border-bottom:1px solid rgba(243,237,225,.14)}
+.footer-haut h4{color:#fff;font-size:1rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem}
+.footer-haut ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;font-size:.95rem}
+.footer-haut a:hover{color:var(--ocre2)}
+.footer-bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-top:1.8rem;font-size:.88rem}
+.maquette-note{max-width:1240px;margin:1.6rem auto 0;background:rgba(201,138,45,.13);border:1px dashed rgba(224,170,78,.55);border-radius:12px;padding:1rem 1.3rem;font-size:.9rem;color:var(--sable)}
+.retour-haut{position:fixed;right:1.4rem;bottom:1.4rem;z-index:800;width:52px;height:52px;border-radius:50%;background:var(--ocre);color:#241a0c;border:0;cursor:pointer;font-size:1.25rem;font-weight:800;box-shadow:0 14px 34px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(14px);transition:.4s}
+.retour-haut.visible{opacity:1;visibility:visible;transform:none}
+
+@media(max-width:960px){
+.mat-grille,.contact-grille,.zone-carte{grid-template-columns:1fr}
+.galerie{grid-template-columns:repeat(2,1fr)}
+.nav-links{position:fixed;inset:0;background:rgba(34,40,44,.97);flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;font-size:1.15rem;opacity:0;visibility:hidden;transition:.4s}
+.nav-links.ouvert{opacity:1;visibility:visible}
+.burger{display:flex;z-index:1001}
+.nav-tel{display:none}
+.compareur{aspect-ratio:4/3.4}
+.deux-col{grid-template-columns:1fr}
+.section{padding:4.4rem 1.2rem}
+form{padding:1.7rem}
+}
+@media(prefers-reduced-motion:reduce){
+*{animation-duration:.01ms !important;transition-duration:.01ms !important}
+.reveal{opacity:1;transform:none}
+}
+</style>
+
+<section class="section" id="processus">
+  <div class="wrap">
+    <p class="surtitle reveal">Processus</p>
+    <h2 class="reveal">Du premier appel <em>au terrain nivelé</em></h2>
+    <p class="lead reveal d1">Un projet d'excavation bien mené suit des étapes claires. Voici comment se déroule typiquement un mandat, de la demande initiale jusqu'à la remise du terrain.</p>
+    <div class="etapes">
+      <article class="etape reveal"><h3>Demande et discussion</h3><p>Vous décrivez votre projet par téléphone : type de travaux, accès au terrain, échéancier souhaité.</p></article>
+      <article class="etape reveal d1"><h3>Évaluation du terrain</h3><p>Lecture du sol, des pentes, de la roche présente et des accès pour la machinerie et les camions.</p></article>
+      <article class="etape reveal d2"><h3>Soumission détaillée</h3><p>Les travaux, les matériaux et le transport sont présentés clairement avant le début du chantier.</p></article>
+      <article class="etape reveal d3"><h3>Excavation et transport</h3><p>Creusage, évacuation des déblais, livraison des matériaux en vrac et mise en place des bases.</p></article>
+      <article class="etape reveal"><h3>Nivellement final</h3><p>Remblai, compaction et nivellement : le terrain est laissé propre et prêt pour l'étape suivante.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section materiaux" id="materiaux">
+  <div class="wrap">
+    <p class="surtitle reveal">Matériaux et transport</p>
+    <h2 class="reveal">Le vrac livré, <em>les déblais évacués</em></h2>
+    <div class="mat-grille">
+      <figure class="mat-photo reveal">
+        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1400&q=80&auto=format&fit=crop" alt="Suivi de chantier et coordination des livraisons de matériaux" loading="lazy">
+        <figcaption>Vente de matériaux en vrac et transport</figcaption>
+      </figure>
+      <div>
+        <p class="lead reveal">Parce que l'excavation et le transport vont de pair, Groupe Shefford vend des matériaux en vrac et assure leur livraison, en plus de transporter matériaux et équipement selon les besoins du chantier.</p>
+        <div class="mat-liste">
+          <div class="mat-item reveal"><span class="pastille">V</span><div><h3>Matériaux en vrac</h3><p>Commandez vos matériaux en vrac et faites-les livrer directement à l'endroit où ils seront utilisés.</p></div></div>
+          <div class="mat-item reveal d1"><span class="pastille">T</span><div><h3>Transport</h3><p>Déplacement de matériaux et d'équipement entre le terrain, les fournisseurs et les sites de disposition.</p></div></div>
+          <div class="mat-item reveal d2"><span class="pastille">D</span><div><h3>Évacuation des déblais</h3><p>La terre et la roche excavées sont chargées et sorties du terrain au fur et à mesure des travaux.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="galerie">
+  <div class="wrap">
+    <p class="surtitle reveal">En images</p>
+    <h2 class="reveal">La terre, la roche, <em>la machine</em></h2>
+    <p class="lead reveal d1">Un aperçu visuel de l'univers des travaux de sol : terrains à préparer, reliefs à apprivoiser et chantiers en mouvement.</p>
+    <div class="galerie">
+      <figure class="grand reveal"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80&auto=format&fit=crop" alt="Machinerie sur un chantier de construction" loading="lazy"><figcaption>Chantiers d'excavation</figcaption></figure>
+      <figure class="reveal d1"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1100&q=80&auto=format&fit=crop" alt="Relief et pentes naturelles" loading="lazy"><figcaption>Roche et dénivelés</figcaption></figure>
+      <figure class="reveal d2"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1100&q=80&auto=format&fit=crop" alt="Grand terrain nivelé" loading="lazy"><figcaption>Terrains nivelés</figcaption></figure>
+      <figure class="reveal d1"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1100&q=80&auto=format&fit=crop" alt="Terrain boisé à aménager" loading="lazy"><figcaption>Aménagement de terrains</figcaption></figure>
+      <figure class="reveal d2"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1100&q=80&auto=format&fit=crop" alt="Équipe au travail sur un chantier" loading="lazy"><figcaption>Travaux résidentiels</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pourquoi" style="padding-top:1rem">
+  <div class="wrap">
+    <p class="surtitle reveal">Pourquoi Groupe Shefford</p>
+    <h2 class="reveal">Un seul interlocuteur, <em>du creusage à la livraison</em></h2>
+    <div class="pourquoi-grille">
+      <article class="atout reveal"><h3>Services regroupés</h3><p>Excavation, matériaux en vrac et transport sous le même toit : moins de coordination, un chantier qui avance sans attendre les autres.</p></article>
+      <article class="atout reveal d1"><h3>Adapté aux accès restreints</h3><p>La mini-excavation permet de travailler dans les cours arrière et près des bâtiments sans tout démolir autour.</p></article>
+      <article class="atout reveal d2"><h3>Terrain laissé propre</h3><p>Évacuation des déblais et nivellement final font partie du mandat : vous récupérez un terrain prêt pour la suite.</p></article>
+      <article class="atout reveal d3"><h3>Contact direct</h3><p>Un numéro, une conversation : appelez le 450-776-0758 pour discuter de votre projet et de votre secteur.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section zones" id="zones">
+  <div class="wrap">
+    <p class="surtitle reveal">Secteur desservi</p>
+    <h2 class="reveal">Votre terrain est-il <em>dans notre secteur ?</em></h2>
+    <div class="zone-carte reveal">
+      <div>
+        <h3>Contactez-nous pour confirmer votre secteur</h3>
+        <p>La disponibilité varie selon la nature des travaux, l'accès au terrain et la période de l'année. Le moyen le plus simple de vérifier : un appel au <a href="tel:+14507760758" style="font-weight:700;color:var(--terre)">450-776-0758</a> avec une courte description de votre projet. On vous confirmera si votre secteur est desservi et quelles sont les prochaines étapes.</p>
+        <p style="margin-top:1rem">Préparez, si vous les avez : le type de travaux envisagé, les dimensions approximatives et l'état de l'accès pour la machinerie.</p>
+      </div>
+      <div class="zone-visuel" aria-hidden="true">
+        <span>Surface</span><span>Terre</span><span>Gravier</span><span>Roche</span><span>Fondation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.explorateur{background:linear-gradient(180deg,var(--creme) 0%,var(--creme2) 100%)}
+.onglets{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2.8rem}
+.onglet{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:.9rem;padding:.75rem 1.35rem;border-radius:99px;border:1.5px solid var(--ligne);background:#fff;color:var(--ardoise);cursor:pointer;transition:.3s}
+.onglet:hover{border-color:var(--ocre);transform:translateY(-2px)}
+.onglet.actif{background:linear-gradient(135deg,var(--ocre2),var(--ocre));border-color:transparent;color:#241a0c;box-shadow:0 12px 28px rgba(201,138,45,.38)}
+.panneau{margin-top:1.8rem;background:#fff;border-radius:24px;box-shadow:var(--ombre2);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;min-height:380px}
+.panneau-img{position:relative;overflow:hidden;min-height:300px}
+.panneau-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .55s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.panneau-img::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#5c6e50 0 25%,var(--terre) 25% 52%,var(--ocre) 52% 78%,var(--ardoise3) 78%)}
+.panneau-corps{padding:2.6rem;display:flex;flex-direction:column;justify-content:center;gap:1rem}
+.panneau-corps .surtitle{font-size:.7rem}
+.panneau-corps h3{font-size:1.85rem;color:var(--ardoise);line-height:1.15}
+.panneau-corps p{color:#4c5150}
+.panneau-corps ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;color:#4c5150}
+.panneau-corps li{padding-left:1.4rem;position:relative}
+.panneau-corps li::before{content:"";position:absolute;left:0;top:.52em;width:9px;height:9px;border-radius:2px;background:var(--ocre);transform:rotate(45deg)}
+.panneau-corps .btn{align-self:flex-start;margin-top:.6rem}
+.panneau.fade .panneau-corps,.panneau.fade .panneau-img img{opacity:.25}
+.panneau-corps{transition:opacity .3s ease}
+@media(max-width:860px){.panneau{grid-template-columns:1fr}.panneau-corps{padding:1.9rem}}
+</style>
+<section class="section explorateur" id="explorateur">
+  <div class="wrap">
+    <p class="surtitle reveal">Explorer les travaux</p>
+    <h2 class="reveal">Choisissez un service, <em>voyez ce qu'il comprend</em></h2>
+    <p class="lead reveal d1">Chaque type de travaux a ses propres étapes. Parcourez les services pour préparer votre appel et décrire votre projet avec les bons mots.</p>
+    <div class="onglets reveal d1" id="onglets" role="tablist"></div>
+    <div class="panneau reveal d2" id="panneau">
+      <div class="panneau-img"><img id="panneauImg" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400&q=80&auto=format&fit=crop" alt="Illustration du service sélectionné"></div>
+      <div class="panneau-corps">
+        <p class="surtitle" id="panneauSurtitle">Excavation</p>
+        <h3 id="panneauTitre">Excavation résidentielle et de fondation</h3>
+        <p id="panneauTexte"></p>
+        <ul id="panneauListe"></ul>
+        <a class="btn btn-ocre" href="tel:+14507760758">Discuter de ce projet : 450-776-0758</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  "use strict";
+  var donnees = [
+    {onglet:"Fondations", surtitle:"Excavation", titre:"Excavation résidentielle et de fondation",
+     texte:"Le point de départ de toute construction : creuser à la bonne profondeur, gérer les déblais et préparer une assise stable pour les semelles et les murs de fondation.",
+     points:["Creusage de fondations et de semelles","Préparation du terrain à bâtir","Remblai et nivellement autour du bâtiment"],
+     img:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400&q=80&auto=format&fit=crop"},
+    {onglet:"Mini-excavation", surtitle:"Accès restreints", titre:"Mini-excavation",
+     texte:"Quand la cour est clôturée, l'accès étroit ou le bâtiment tout près, l'équipement compact permet de creuser précisément sans endommager ce qui doit rester en place.",
+     points:["Cours arrière et accès étroits","Travaux près des fondations existantes","Creusage précis, remise en état soignée"],
+     img:"https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1400&q=80&auto=format&fit=crop"},
+    {onglet:"Entrées de cour", surtitle:"Entrées et stationnements", titre:"Entrée de cour et stationnement",
+     texte:"Une entrée qui dure commence sous la surface : décaissage, base granulaire bien compactée et pentes pensées pour que l'eau s'évacue au lieu de s'accumuler.",
+     points:["Décaissage et fondation granulaire","Pentes et drainage de surface","Élargissement d'entrées existantes"],
+     img:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1400&q=80&auto=format&fit=crop"},
+    {onglet:"Roche et murets", surtitle:"Relief et soutènement", titre:"Travaux de roche et murets",
+     texte:"La roche et les dénivelés peuvent devenir un atout : murets de soutènement, enrochement et stabilisation transforment une pente contraignante en terrain utilisable.",
+     points:["Murets de soutènement","Enrochement et stabilisation des pentes","Aménagement de terrains en dénivelé"],
+     img:"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1400&q=80&auto=format&fit=crop"},
+    {onglet:"Eaux usées", surtitle:"Installations septiques", titre:"Traitement des eaux usées",
+     texte:"Les installations de traitement des eaux usées demandent un creusage rigoureux : tranchées, mise en place et remblai sont réalisés en respectant l'ordre des étapes du chantier.",
+     points:["Excavation pour installations septiques","Tranchées et raccordements","Remblai et remise en état du terrain"],
+     img:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1400&q=80&auto=format&fit=crop"},
+    {onglet:"Vrac et transport", surtitle:"Matériaux et transport", titre:"Vente de matériaux en vrac et transport",
+     texte:"Matériaux livrés là où ils seront utilisés, déblais évacués au fil des travaux : le transport est intégré au chantier plutôt que laissé au hasard des disponibilités.",
+     points:["Matériaux en vrac vendus et livrés","Transport de matériaux et d'équipement","Évacuation des déblais d'excavation"],
+     img:"https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1400&q=80&auto=format&fit=crop"}
+  ];
+  var onglets = document.getElementById('onglets');
+  var panneau = document.getElementById('panneau');
+  if(!onglets || !panneau){ return; }
+  var img = document.getElementById('panneauImg');
+  var surtitle = document.getElementById('panneauSurtitle');
+  var titre = document.getElementById('panneauTitre');
+  var texte = document.getElementById('panneauTexte');
+  var liste = document.getElementById('panneauListe');
+  function afficher(index){
+    var d = donnees[index];
+    panneau.classList.add('fade');
+    setTimeout(function(){
+      img.src = d.img;
+      surtitle.textContent = d.surtitle;
+      titre.textContent = d.titre;
+      texte.textContent = d.texte;
+      liste.innerHTML = '';
+      d.points.forEach(function(point){
+        var li = document.createElement('li');
+        li.textContent = point;
+        liste.appendChild(li);
+      });
+      panneau.classList.remove('fade');
+    }, 220);
+    var boutons = onglets.querySelectorAll('.onglet');
+    boutons.forEach(function(b, i){ b.classList.toggle('actif', i === index); });
+  }
+  donnees.forEach(function(d, index){
+    var bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.className = 'onglet' + (index === 0 ? ' actif' : '');
+    bouton.textContent = d.onglet;
+    bouton.setAttribute('role', 'tab');
+    bouton.addEventListener('click', function(){ afficher(index); });
+    onglets.appendChild(bouton);
+  });
+  /* Remplissage initial sans transition */
+  var d0 = donnees[0];
+  texte.textContent = d0.texte;
+  d0.points.forEach(function(point){
+    var li = document.createElement('li');
+    li.textContent = point;
+    liste.appendChild(li);
+  });
+})();
+</script>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <p class="surtitle reveal" style="justify-content:center">Questions fréquentes</p>
+    <h2 class="reveal" style="text-align:center">Avant de <em>creuser</em></h2>
+    <div class="faq-liste">
+      <div class="faq reveal"><button type="button">Quels types de travaux réalisez-vous ?<span class="signe">+</span></button>
+        <div class="faq-reponse"><p>Excavation résidentielle et de fondation, mini-excavation, entrées de cour et stationnements, travaux de roche et murets, traitement des eaux usées, vente de matériaux en vrac et transport.</p></div></div>
+      <div class="faq reveal"><button type="button">Mon accès est étroit, est-ce un problème ?<span class="signe">+</span></button>
+        <div class="faq-reponse"><p>Pas nécessairement : la mini-excavation est justement pensée pour les cours arrière et les accès restreints. Décrivez votre accès lors de l'appel, on évaluera la faisabilité.</p></div></div>
+      <div class="faq reveal"><button type="button">Pouvez-vous livrer des matériaux en vrac ?<span class="signe">+</span></button>
+        <div class="faq-reponse"><p>Oui, la vente de matériaux en vrac et leur transport font partie des services offerts. Appelez pour discuter du matériau, de la quantité et du lieu de livraison.</p></div></div>
+      <div class="faq reveal"><button type="button">Que faites-vous de la terre excavée ?<span class="signe">+</span></button>
+        <div class="faq-reponse"><p>Les déblais peuvent être chargés et évacués par transport, ou réutilisés sur le terrain pour le remblai et le nivellement lorsque c'est approprié.</p></div></div>
+      <div class="faq reveal"><button type="button">Comment obtenir une soumission ?<span class="signe">+</span></button>
+        <div class="faq-reponse"><p>Appelez le 450-776-0758 avec une description de votre projet. On confirmera votre secteur et les prochaines étapes pour évaluer les travaux.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <p class="surtitle reveal">Contact</p>
+    <h2 class="reveal">Parlons de <em>votre terrain</em></h2>
+    <p class="lead reveal d1">Un projet de fondation, une entrée de cour à refaire, des matériaux à livrer ? Décrivez-nous les travaux et on vous revient avec les prochaines étapes.</p>
+    <div class="contact-grille">
+      <div class="contact-bloc">
+        <div class="contact-carte reveal">
+          <small>Téléphone</small>
+          <a class="gros" href="tel:+14507760758">450-776-0758</a>
+          <p>Le moyen le plus rapide de confirmer votre secteur et de discuter de votre projet.</p>
+        </div>
+        <div class="contact-carte reveal d1">
+          <small>Services</small>
+          <p>Excavation résidentielle et de fondation · Mini-excavation · Entrée de cour et stationnement · Roche et murets · Traitement des eaux usées · Matériaux en vrac · Transport</p>
+        </div>
+        <div class="contact-carte reveal d2">
+          <small>Secteur</small>
+          <p>Contactez-nous pour confirmer votre secteur avant de planifier les travaux.</p>
+        </div>
+      </div>
+      <form id="formSoumission" action="#" method="post" novalidate>
+        <h3>Demande de soumission</h3>
+        <p class="form-sous">Décrivez vos travaux en quelques lignes.</p>
+        <div class="deux-col">
+          <div class="champ"><label for="nom">Nom complet</label><input id="nom" name="nom" type="text" placeholder="Votre nom" autocomplete="name"></div>
+          <div class="champ"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" placeholder="450-000-0000" autocomplete="tel"></div>
+        </div>
+        <div class="champ"><label for="service">Type de travaux</label>
+          <select id="service" name="service">
+            <option>Excavation résidentielle et de fondation</option>
+            <option>Mini-excavation</option>
+            <option>Entrée de cour et stationnement</option>
+            <option>Travaux de roche et murets</option>
+            <option>Traitement des eaux usées</option>
+            <option>Vente de matériaux en vrac</option>
+            <option>Transport</option>
+            <option>Autre projet</option>
+          </select>
+        </div>
+        <div class="champ"><label for="message">Description du projet</label>
+          <textarea id="message" name="message" rows="5" placeholder="Dimensions, accès au terrain, échéancier souhaité..."></textarea>
+        </div>
+        <div class="form-note">Maquette de présentation — ce formulaire ne transmet aucune demande. Pour joindre Groupe Shefford, appelez le 450-776-0758.</div>
+        <button class="btn btn-ocre" type="submit">Envoyer ma demande</button>
+        <div class="form-merci" id="formMerci">Merci ! Ceci est une maquette : aucune demande n'a été transmise. Pour un vrai projet, appelez le 450-776-0758.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-wrap">
+    <div class="footer-haut">
+      <div>
+        <a class="logo" href="#accueil" style="margin-bottom:1rem">
+          <span class="logo-mark"><i></i><i></i><i></i><i></i></span>
+          <span class="logo-txt"><b>Groupe Shefford</b><small>Transport · Excavation</small></span>
+        </a>
+        <p style="max-width:34ch;margin-top:1rem">Excavation, matériaux en vrac et transport pour vos projets résidentiels.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Excavation et fondations</a></li>
+          <li><a href="#services">Mini-excavation</a></li>
+          <li><a href="#services">Entrées de cour</a></li>
+          <li><a href="#services">Roche et murets</a></li>
+          <li><a href="#materiaux">Matériaux et transport</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#processus">Processus</a></li>
+          <li><a href="#avant-apres">Avant / après</a></li>
+          <li><a href="#faq">Questions fréquentes</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+14507760758">450-776-0758</a></li>
+          <li>Contactez-nous pour confirmer votre secteur</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bas">
+      <span>Groupe Shefford - Transport et Excavation</span>
+      <span>Excavation · Matériaux en vrac · Transport</span>
+    </div>
+    <div class="maquette-note">Maquette de présentation réalisée à titre de démonstration. Les images sont illustratives et le formulaire ne transmet aucune demande. Pour joindre l'entreprise, appelez le 450-776-0758.</div>
+  </div>
+</footer>
+
+<button class="retour-haut" id="retourHaut" aria-label="Retour en haut">↑</button>
+
+<script>
+(function(){
+  "use strict";
+  /* Loader : disparition propre après l'animation des strates */
+  var loader = document.getElementById('loader');
+  function fermerLoader(){ if(loader){ loader.classList.add('done'); } }
+  window.addEventListener('load', function(){ setTimeout(fermerLoader, 1550); });
+  setTimeout(fermerLoader, 2600);
+
+  /* En-tête au défilement + bouton retour */
+  var entete = document.getElementById('entete');
+  var retour = document.getElementById('retourHaut');
+  var heroBg = document.getElementById('heroBg');
+  var bandeauBg = document.getElementById('bandeauBg');
+  var ticking = false;
+  function surDefilement(){
+    var y = window.scrollY || window.pageYOffset;
+    if(entete){ entete.classList.toggle('scrolled', y > 40); }
+    if(retour){ retour.classList.toggle('visible', y > 700); }
+    if(heroBg && y < window.innerHeight * 1.2){
+      heroBg.style.transform = 'translateY(' + (y * 0.32) + 'px) scale(1.06)';
+    }
+    if(bandeauBg){
+      var r = bandeauBg.parentElement.getBoundingClientRect();
+      if(r.bottom > 0 && r.top < window.innerHeight){
+        var progression = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+        bandeauBg.style.transform = 'translateY(' + ((progression - 0.5) * 90) + 'px)';
+      }
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; window.requestAnimationFrame(surDefilement); }
+  }, {passive:true});
+  surDefilement();
+  if(retour){ retour.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); }); }
+
+  /* Menu mobile */
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  if(burger && navLinks){
+    burger.addEventListener('click', function(){ navLinks.classList.toggle('ouvert'); });
+    var liens = navLinks.querySelectorAll('a');
+    for(var i = 0; i < liens.length; i++){
+      liens[i].addEventListener('click', function(){ navLinks.classList.remove('ouvert'); });
+    }
+  }
+
+  /* Révélation à l'entrée dans l'écran */
+  var elements = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var observateur = new IntersectionObserver(function(entrees){
+      entrees.forEach(function(entree){
+        if(entree.isIntersecting){
+          entree.target.classList.add('visible');
+          observateur.unobserve(entree.target);
+        }
+      });
+    }, {threshold: 0.14, rootMargin: '0px 0px -40px 0px'});
+    elements.forEach(function(el){ observateur.observe(el); });
+  } else {
+    elements.forEach(function(el){ el.classList.add('visible'); });
+  }
+
+  /* Marquee : duplication pour boucle continue */
+  var piste = document.getElementById('marqueePiste');
+  if(piste){ piste.innerHTML = piste.innerHTML + piste.innerHTML; }
+
+  /* Comparateur avant / après illustratif */
+  var compareur = document.getElementById('compareur');
+  var compApres = document.getElementById('compApres');
+  var compApresImg = document.getElementById('compApresImg');
+  var compLigne = document.getElementById('compLigne');
+  var compPoignee = document.getElementById('compPoignee');
+  function ajusterCompareur(){
+    if(compareur && compApresImg){
+      compApresImg.style.width = compareur.clientWidth + 'px';
+      compApresImg.style.height = compareur.clientHeight + 'px';
+    }
+  }
+  function positionnerCompareur(clientX){
+    if(!compareur){ return; }
+    var rect = compareur.getBoundingClientRect();
+    var pct = ((clientX - rect.left) / rect.width) * 100;
+    pct = Math.max(4, Math.min(96, pct));
+    compApres.style.width = pct + '%';
+    compLigne.style.left = pct + '%';
+    compPoignee.style.left = pct + '%';
+  }
+  if(compareur){
+    var glisse = false;
+    compareur.addEventListener('pointerdown', function(e){
+      glisse = true;
+      compareur.setPointerCapture(e.pointerId);
+      positionnerCompareur(e.clientX);
+    });
+    compareur.addEventListener('pointermove', function(e){
+      if(glisse){ positionnerCompareur(e.clientX); }
+    });
+    compareur.addEventListener('pointerup', function(){ glisse = false; });
+    compareur.addEventListener('pointercancel', function(){ glisse = false; });
+    window.addEventListener('resize', ajusterCompareur);
+    ajusterCompareur();
+    setTimeout(ajusterCompareur, 600);
+  }
+
+  /* FAQ accordéon */
+  var faqs = document.querySelectorAll('.faq');
+  faqs.forEach(function(faq){
+    var bouton = faq.querySelector('button');
+    var reponse = faq.querySelector('.faq-reponse');
+    bouton.addEventListener('click', function(){
+      var dejaOuvert = faq.classList.contains('ouvert');
+      faqs.forEach(function(autre){
+        autre.classList.remove('ouvert');
+        autre.querySelector('.faq-reponse').style.maxHeight = '0px';
+      });
+      if(!dejaOuvert){
+        faq.classList.add('ouvert');
+        reponse.style.maxHeight = reponse.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* Formulaire neutralisé (maquette) */
+  var form = document.getElementById('formSoumission');
+  var merci = document.getElementById('formMerci');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(merci){ merci.style.display = 'block'; }
+    });
+  }
+})();
+</script>
+</body>
+</html>
