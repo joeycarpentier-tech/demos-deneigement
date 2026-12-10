@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Services Paysagers Harbö — Tonte, nettoyage saisonnier, haies et arbustes</title>
+<meta name="description" content="Les Services Paysagers Harbö : tonte de pelouse, nettoyage de printemps et d'automne, taille et entretien de haies et arbustes. Téléphone 438-308-0594, courriel paysageharbo@gmail.com.">
+<style>
+:root{
+  --mousse:#2e4a32; --mousse2:#1e3524; --mousse3:#16281b;
+  --sauge:#8fae94; --sauge2:#b9cdb4; --sauge3:#dce8d8;
+  --creme:#f7f2e4; --creme2:#efe6d0; --papier:#fffdf6;
+  --terre:#c96f4a; --terre2:#a95535; --terre-clair:#e8a582;
+  --encre:#22301f; --gris:#5d6d5a; --ligne:rgba(46,74,50,.16); --ligne-claire:rgba(247,242,228,.18);
+  --rayon:20px; --ombre:0 30px 70px rgba(22,40,27,.28); --ombre-douce:0 16px 40px rgba(22,40,27,.14);
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--creme);color:var(--encre);line-height:1.68;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin:0 auto}
+::selection{background:var(--terre);color:#fff}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;font-weight:700}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;letter-spacing:.34em;text-transform:uppercase;font-size:.74rem;font-weight:800;color:var(--terre2)}
+.eyebrow::before{content:"";width:38px;height:2px;background:var(--terre);border-radius:99px}
+.eyebrow.claire{color:var(--terre-clair)}
+.section{padding:6.2rem 0;position:relative}
+.section-tete{max-width:760px;margin-bottom:3rem}
+.section-tete h2{font-size:clamp(2rem,4.6vw,3.2rem);color:var(--mousse2);margin:.8rem 0 1rem}
+.section-tete h2 em{font-style:italic;color:var(--terre2)}
+.section-tete p{color:var(--gris);font-size:1.07rem}
+.section.sombre{background:var(--mousse3);color:var(--creme)}
+.section.sombre .section-tete h2{color:var(--creme)}
+.section.sombre .section-tete h2 em{color:var(--terre-clair)}
+.section.sombre .section-tete p{color:var(--sauge2)}
+#loader{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:radial-gradient(900px 560px at 50% 12%,#35583c,#16281b 74%);transition:opacity .65s ease,visibility .65s;animation:loaderFailsafe .6s ease 3.6s forwards}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+.loader-boite{text-align:center;width:min(460px,88vw);position:relative}
+.loader-feuille{width:118px;height:118px;margin:0 auto 1.3rem;position:relative}
+.loader-feuille::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(143,174,148,.35);animation:anneauFeuille 1.7s ease-out infinite}
+.loader-feuille::after{content:"";position:absolute;inset:13px;border-radius:50%;border:2px dashed rgba(201,111,74,.5);animation:tourneLent 6s linear infinite}
+@keyframes anneauFeuille{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.3);opacity:0}}
+@keyframes tourneLent{to{transform:rotate(360deg)}}
+.loader-feuille svg{width:66px;height:66px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
+.loader-feuille .feuille-forme{transform-origin:50% 92%;animation:deploie 1.25s cubic-bezier(.34,1.56,.64,1) both}
+.loader-feuille .nervure{stroke-dasharray:120;stroke-dashoffset:120;animation:nervureTrace 1.1s ease .35s forwards}
+@keyframes deploie{0%{transform:scale(.15) rotate(-38deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes nervureTrace{to{stroke-dashoffset:0}}
+.loader-logo{font-family:var(--serif);font-weight:700;font-size:clamp(2.6rem,9vw,4rem);letter-spacing:.04em;color:var(--creme);line-height:1}
+.loader-logo span{color:var(--terre-clair)}
+.loader-sous{letter-spacing:.44em;text-transform:uppercase;font-size:.74rem;color:var(--sauge2);margin-top:.7rem}
+.loader-tonte{width:min(360px,84vw);margin:2rem auto .9rem;position:relative;height:26px}
+.loader-tonte .bande{position:absolute;left:0;right:0;top:8px;height:10px;border-radius:99px;background:repeating-linear-gradient(90deg,rgba(143,174,148,.55) 0 22px,rgba(143,174,148,.22) 22px 44px);overflow:hidden}
+.loader-tonte .bande i{position:absolute;inset:0;background:linear-gradient(90deg,var(--sauge),var(--terre-clair));transform-origin:left;transform:scaleX(0);animation:ligneTonte 1.5s ease-in-out .15s forwards}
+@keyframes ligneTonte{to{transform:scaleX(1)}}
+.loader-tonte .lame{position:absolute;top:0;left:0;width:26px;height:26px;animation:lameAvance 1.5s ease-in-out .15s forwards}
+@keyframes lameAvance{to{left:calc(100% - 26px)}}
+.loader-txt{color:var(--sauge);font-size:.72rem;letter-spacing:.34em;text-transform:uppercase}
+.bandeau-maquette{position:relative;z-index:60;background:repeating-linear-gradient(-45deg,var(--terre) 0 18px,var(--terre2) 18px 36px);color:#fff;text-align:center;font-weight:700;font-size:.92rem;padding:.65rem 1rem}
+.bandeau-maquette span{background:rgba(22,40,27,.94);color:var(--creme);padding:.3rem 1rem;border-radius:999px;display:inline-block}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(247,242,228,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne);transition:box-shadow .3s}
+header.nav.defile{box-shadow:0 18px 44px rgba(22,40,27,.16)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{display:flex;align-items:center;gap:.85rem}
+.logo-mark{width:54px;height:54px;flex:0 0 54px;border-radius:50% 6px 50% 6px;background:linear-gradient(145deg,var(--sauge),var(--mousse));display:grid;place-items:center;box-shadow:0 12px 28px rgba(46,74,50,.35);transform:rotate(-4deg);transition:transform .35s}
+.logo:hover .logo-mark{transform:rotate(6deg) scale(1.05)}
+.logo-mark svg{width:30px;height:30px}
+.logo-texte strong{display:block;font-family:var(--serif);font-size:1.14rem;letter-spacing:.02em;line-height:1.15;color:var(--mousse2)}
+.logo-texte strong em{color:var(--terre2);font-style:italic}
+.logo-texte small{color:var(--gris);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+nav.liens{display:flex;gap:1.7rem;font-size:.96rem;font-weight:600}
+nav.liens a{color:var(--mousse);padding:.35rem 0;border-bottom:2px solid transparent;transition:.25s}
+nav.liens a:hover{color:var(--terre2);border-color:var(--terre)}
+.nav-actions{display:flex;align-items:center;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.55rem;font-weight:800;border-radius:999px;padding:.84rem 1.6rem;border:2px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s,color .2s;font-size:.98rem;font-family:inherit;text-align:center;justify-content:center}
+.btn-terre{background:linear-gradient(135deg,var(--terre),var(--terre2));color:#fff;box-shadow:0 14px 34px rgba(201,111,74,.4)}
+.btn-terre:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(201,111,74,.5)}
+.btn-mousse{background:var(--mousse);color:var(--creme);box-shadow:0 14px 34px rgba(46,74,50,.35)}
+.btn-mousse:hover{transform:translateY(-2px);background:var(--mousse2)}
+.btn-contour{border-color:rgba(247,242,228,.5);color:var(--creme);background:rgba(22,40,27,.25)}
+.btn-contour:hover{border-color:var(--terre-clair);color:var(--terre-clair)}
+.btn-contour-fonce{border-color:var(--mousse);color:var(--mousse);background:transparent}
+.btn-contour-fonce:hover{background:var(--mousse);color:var(--creme)}
+.btn-tel{padding:.66rem 1.25rem}
+.burger{display:none;background:none;border:1px solid var(--ligne);border-radius:10px;width:46px;height:46px;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:var(--mousse);margin:5px auto;transition:.3s}
+.menu-mobile{display:none;padding:0 0 1.2rem}
+.menu-mobile a{display:block;padding:.75rem .2rem;font-weight:700;color:var(--mousse);border-bottom:1px solid var(--ligne)}
+.menu-mobile.ouvert{display:block}
+.hero{position:relative;background:var(--mousse3);color:var(--creme);overflow:hidden}
+.hero-fond{position:absolute;inset:-12% 0;background:url("https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;will-change:transform}
+.hero-fond::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(22,40,27,.94) 8%,rgba(22,40,27,.78) 46%,rgba(22,40,27,.34) 78%),linear-gradient(0deg,rgba(22,40,27,.9),transparent 42%)}
+.hero-ondes{position:absolute;left:0;right:0;bottom:-6px;width:100%;height:150px;z-index:3;pointer-events:none}
+.hero-inner{position:relative;z-index:4;padding:6.4rem 0 9.5rem;max-width:1180px}
+.hero-puce{display:inline-flex;align-items:center;gap:.55rem;background:rgba(247,242,228,.12);border:1px solid rgba(247,242,228,.32);border-radius:999px;padding:.45rem 1.05rem;font-size:.86rem;font-weight:700;letter-spacing:.04em;backdrop-filter:blur(6px)}
+.hero-puce i{width:9px;height:9px;border-radius:50%;background:var(--terre-clair);box-shadow:0 0 0 0 rgba(232,165,130,.7);animation:pulsePuce 2s infinite}
+@keyframes pulsePuce{0%{box-shadow:0 0 0 0 rgba(232,165,130,.65)}70%{box-shadow:0 0 0 11px rgba(232,165,130,0)}100%{box-shadow:0 0 0 0 rgba(232,165,130,0)}}
+.hero h1{font-size:clamp(2.7rem,6.4vw,5rem);max-width:13.5ch;margin:1.5rem 0 1.3rem;color:var(--creme)}
+.hero h1 em{font-style:italic;color:var(--terre-clair)}
+.hero h1 .souligne{position:relative;white-space:nowrap}
+.hero h1 .souligne svg{position:absolute;left:0;right:0;bottom:-.14em;width:100%;height:.32em}
+.hero h1 .souligne path{stroke:var(--sauge);stroke-width:7;fill:none;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:souligneTrace 1.2s ease 1.5s forwards}
+@keyframes souligneTrace{to{stroke-dashoffset:0}}
+.hero-sous{font-size:clamp(1.05rem,2vw,1.28rem);color:var(--sauge3);max-width:56ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.4rem}
+.hero-chiffres{display:flex;flex-wrap:wrap;gap:2.6rem;margin-top:3.6rem;padding-top:2.2rem;border-top:1px solid var(--ligne-claire);max-width:760px}
+.hero-chiffres div strong{display:block;font-family:var(--serif);font-size:2.1rem;color:#fff;line-height:1}
+.hero-chiffres div strong span{color:var(--terre-clair)}
+.hero-chiffres div small{color:var(--sauge2);font-size:.86rem;letter-spacing:.06em}
+.hero-carte{position:absolute;z-index:5;right:max(4%,calc((100% - 1180px)/2));bottom:7.2rem;width:300px;background:rgba(255,253,246,.97);color:var(--encre);border-radius:var(--rayon);padding:1.5rem;box-shadow:var(--ombre);transform:rotate(2deg)}
+.hero-carte h3{font-size:1.22rem;color:var(--mousse2);margin-bottom:.5rem}
+.hero-carte p{font-size:.94rem;color:var(--gris)}
+.hero-carte ul{list-style:none;margin:.9rem 0 1.1rem}
+.hero-carte li{padding:.42rem 0 .42rem 1.7rem;position:relative;font-weight:600;font-size:.95rem;border-bottom:1px dashed var(--ligne)}
+.hero-carte li:last-child{border-bottom:none}
+.hero-carte li::before{content:"";position:absolute;left:0;top:.72rem;width:16px;height:10px;border-radius:50% 2px 50% 2px;background:var(--sauge);transform:rotate(-24deg)}
+.hero-carte .btn{width:100%}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .85s ease,transform .85s cubic-bezier(.22,.8,.3,1)}
+.reveal.gauche{transform:translateX(-44px)}
+.reveal.droite{transform:translateX(44px)}
+.reveal.zoom{transform:scale(.93)}
+.reveal.visible{opacity:1;transform:none}
+.reveal.delai1{transition-delay:.12s}.reveal.delai2{transition-delay:.24s}.reveal.delai3{transition-delay:.36s}
+.services-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.service{background:var(--papier);border:1px solid var(--ligne);border-radius:var(--rayon);overflow:hidden;box-shadow:var(--ombre-douce);transition:transform .35s,box-shadow .35s;display:flex;flex-direction:column}
+.service:hover{transform:translateY(-9px);box-shadow:var(--ombre)}
+.service-photo{position:relative;height:230px;overflow:hidden}
+.service-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,.8,.3,1)}
+.service:hover .service-photo img{transform:scale(1.09)}
+.service-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(22,40,27,.55),transparent 55%)}
+.service-saison{position:absolute;z-index:2;left:1.1rem;bottom:1rem;background:rgba(247,242,228,.94);color:var(--mousse2);font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:.42rem .9rem;border-radius:999px}
+.service-num{position:absolute;z-index:2;right:1.1rem;top:1rem;font-family:var(--serif);font-style:italic;font-size:1.5rem;color:rgba(255,255,255,.92);text-shadow:0 4px 16px rgba(0,0,0,.5)}
+.service-corps{padding:1.9rem 1.9rem 2.1rem;display:flex;flex-direction:column;flex:1}
+.service-icone{width:58px;height:58px;border-radius:50% 8px 50% 8px;background:linear-gradient(145deg,var(--sauge3),var(--sauge2));display:grid;place-items:center;margin:-3.6rem 0 1.2rem;position:relative;z-index:3;border:4px solid var(--papier);box-shadow:var(--ombre-douce)}
+.service-icone svg{width:28px;height:28px}
+.service h3{font-size:1.5rem;color:var(--mousse2);margin-bottom:.65rem}
+.service p{color:var(--gris);font-size:.99rem}
+.service ul{list-style:none;margin:1.15rem 0 1.5rem}
+.service li{padding:.4rem 0 .4rem 1.65rem;position:relative;font-size:.95rem;font-weight:600;color:var(--mousse)}
+.service li::before{content:"";position:absolute;left:.1rem;top:.78rem;width:14px;height:9px;border-radius:50% 2px 50% 2px;background:var(--terre);transform:rotate(-24deg)}
+.service .lien-service{margin-top:auto;font-weight:800;color:var(--terre2);display:inline-flex;gap:.45rem;align-items:center}
+.service .lien-service:hover{gap:.8rem}
+.service .lien-service{transition:gap .25s}
+.saisons{background:linear-gradient(180deg,var(--creme) 0%,var(--sauge3) 55%,var(--creme) 100%)}
+.saison-onglets{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:2.2rem}
+.saison-onglet{font-family:inherit;font-weight:800;font-size:1rem;cursor:pointer;border:2px solid var(--mousse);background:transparent;color:var(--mousse);border-radius:999px;padding:.8rem 1.9rem;transition:.3s;display:inline-flex;align-items:center;gap:.6rem}
+.saison-onglet svg{width:19px;height:19px}
+.saison-onglet:hover{transform:translateY(-2px)}
+.saison-onglet.actif{background:var(--mousse);color:var(--creme);box-shadow:0 16px 36px rgba(46,74,50,.35)}
+.saison-onglet.actif.terre{background:var(--terre2);border-color:var(--terre2);box-shadow:0 16px 36px rgba(169,85,53,.38)}
+.saison-panneau{display:grid;grid-template-columns:1.05fr .95fr;gap:0;background:var(--papier);border-radius:26px;overflow:hidden;box-shadow:var(--ombre);border:1px solid var(--ligne)}
+.saison-photo{position:relative;min-height:440px;overflow:hidden}
+.saison-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s ease,transform 1.2s ease}
+.saison-photo img.actif{opacity:1;transform:scale(1)}
+.saison-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,rgba(255,253,246,.35))}
+.saison-badge{position:absolute;z-index:3;left:1.4rem;top:1.4rem;background:rgba(22,40,27,.88);color:var(--creme);border-radius:14px;padding:.8rem 1.1rem;backdrop-filter:blur(6px)}
+.saison-badge small{display:block;letter-spacing:.26em;text-transform:uppercase;font-size:.68rem;color:var(--terre-clair);font-weight:800}
+.saison-badge strong{font-family:var(--serif);font-size:1.35rem}
+.saison-texte{padding:2.8rem 2.8rem 2.6rem;position:relative}
+.saison-texte h3{font-size:clamp(1.7rem,3vw,2.3rem);color:var(--mousse2);margin-bottom:.9rem}
+.saison-texte h3 em{color:var(--terre2);font-style:italic}
+.saison-texte>p{color:var(--gris);font-size:1.03rem}
+.saison-liste{list-style:none;margin:1.6rem 0}
+.saison-liste li{display:flex;gap:1rem;padding:.85rem 0;border-bottom:1px dashed var(--ligne);align-items:flex-start}
+.saison-liste li:last-child{border-bottom:none}
+.saison-liste .coche{flex:0 0 30px;width:30px;height:30px;border-radius:50% 6px 50% 6px;background:var(--sauge3);display:grid;place-items:center;margin-top:.1rem}
+.saison-liste .coche svg{width:15px;height:15px}
+.saison-liste strong{display:block;color:var(--mousse2)}
+.saison-liste span{color:var(--gris);font-size:.94rem}
+.saison-fondu{animation:saisonFondu .55s ease both}
+@keyframes saisonFondu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.saison-note{margin-top:1.4rem;background:var(--creme2);border-left:4px solid var(--terre);border-radius:0 12px 12px 0;padding:.95rem 1.2rem;font-size:.95rem;color:var(--mousse2)}
+</style>
+.avant-apres-grille{display:grid;grid-template-columns:.92fr 1.08fr;gap:3.4rem;align-items:center}
+.aa-cadre{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--ombre);aspect-ratio:4/3;user-select:none;touch-action:none;background:var(--mousse2)}
+.aa-cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.aa-avant{filter:saturate(.42) brightness(.72) contrast(.92)}
+.aa-apres-conteneur{position:absolute;inset:0;overflow:hidden;width:50%}
+.aa-apres-conteneur img{width:100%;height:100%;max-width:none}
+.aa-poignee{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--creme);transform:translateX(-50%);z-index:5;box-shadow:0 0 22px rgba(0,0,0,.5)}
+.aa-poignee span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--terre);color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.4);cursor:ew-resize}
+.aa-poignee svg{width:26px;height:26px}
+.aa-etiquette{position:absolute;z-index:4;top:1.1rem;background:rgba(22,40,27,.85);color:var(--creme);font-weight:800;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;padding:.45rem 1rem;border-radius:999px;backdrop-filter:blur(5px)}
+.aa-etiquette.gauche{left:1.1rem}
+.aa-etiquette.droite{right:1.1rem;background:rgba(169,85,53,.92)}
+.aa-illustratif{margin-top:1rem;font-size:.88rem;color:var(--sauge2);display:flex;gap:.55rem;align-items:flex-start}
+.aa-illustratif svg{flex:0 0 17px;width:17px;height:17px;margin-top:.2rem}
+.aa-points{list-style:none;margin-top:1.8rem}
+.aa-points li{display:flex;gap:1.1rem;padding:1.05rem 0;border-bottom:1px solid var(--ligne-claire);align-items:flex-start}
+.aa-points li:last-child{border-bottom:none}
+.aa-points .num{font-family:var(--serif);font-style:italic;font-size:1.6rem;color:var(--terre-clair);line-height:1;flex:0 0 2.2rem}
+.aa-points strong{display:block;color:var(--creme);font-size:1.05rem}
+.aa-points span{color:var(--sauge2);font-size:.96rem}
+.galerie-grille{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:215px;gap:1.1rem}
+.galerie-grille figure{position:relative;border-radius:18px;overflow:hidden;cursor:pointer}
+.galerie-grille figure.grand{grid-column:span 2;grid-row:span 2}
+.galerie-grille figure.large{grid-column:span 2}
+.galerie-grille img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,.8,.3,1)}
+.galerie-grille figure:hover img{transform:scale(1.08)}
+.galerie-grille figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 1.2rem 1rem;background:linear-gradient(0deg,rgba(22,40,27,.88),transparent);color:var(--creme);font-weight:700;font-size:.95rem;opacity:0;transform:translateY(10px);transition:.4s}
+.galerie-grille figure:hover figcaption{opacity:1;transform:none}
+.galerie-grille figcaption small{display:block;font-weight:600;color:var(--sauge2);font-size:.82rem}
+.lightbox{position:fixed;inset:0;z-index:300;background:rgba(14,26,17,.94);display:none;place-items:center;padding:2rem}
+.lightbox.ouverte{display:grid}
+.lightbox img{max-width:min(1080px,94vw);max-height:82vh;border-radius:18px;box-shadow:var(--ombre)}
+.lightbox figcaption{color:var(--creme);text-align:center;margin-top:1rem;font-weight:700}
+.lightbox-fermer{position:absolute;top:1.4rem;right:1.6rem;width:50px;height:50px;border-radius:50%;border:2px solid rgba(247,242,228,.5);background:transparent;color:var(--creme);font-size:1.4rem;cursor:pointer;line-height:1}
+.lightbox-fermer:hover{background:var(--terre);border-color:var(--terre)}
+.processus{background:var(--mousse2);color:var(--creme);overflow:hidden}
+.processus::before{content:"";position:absolute;inset:0;background:radial-gradient(760px 420px at 88% -6%,rgba(201,111,74,.28),transparent 62%),radial-gradient(680px 460px at -8% 108%,rgba(143,174,148,.26),transparent 62%)}
+.processus .wrap{position:relative;z-index:2}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;counter-reset:etape}
+.etape{background:rgba(247,242,228,.06);border:1px solid var(--ligne-claire);border-radius:var(--rayon);padding:2.1rem 1.8rem;position:relative;transition:transform .35s,background .35s}
+.etape:hover{transform:translateY(-7px);background:rgba(247,242,228,.1)}
+.etape::before{counter-increment:etape;content:"0" counter(etape);font-family:var(--serif);font-style:italic;font-size:2.6rem;color:transparent;-webkit-text-stroke:1.5px var(--terre-clair);display:block;line-height:1;margin-bottom:1.1rem}
+.etape h3{font-size:1.3rem;color:var(--creme);margin-bottom:.6rem}
+.etape p{color:var(--sauge2);font-size:.96rem}
+.etape .etape-icone{position:absolute;top:1.9rem;right:1.7rem;width:44px;height:44px;border-radius:50% 7px 50% 7px;background:rgba(201,111,74,.22);display:grid;place-items:center}
+.etape .etape-icone svg{width:22px;height:22px}
+.calendrier{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.mois-bloc{background:var(--papier);border:1px solid var(--ligne);border-radius:var(--rayon);padding:2rem;box-shadow:var(--ombre-douce);position:relative;overflow:hidden}
+.mois-bloc::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--sauge),var(--mousse))}
+.mois-bloc.ete::before{background:linear-gradient(90deg,var(--terre-clair),var(--terre))}
+.mois-bloc.automne::before{background:linear-gradient(90deg,var(--terre),var(--terre2))}
+.mois-bloc h3{font-size:1.45rem;color:var(--mousse2);display:flex;align-items:center;gap:.7rem;margin-bottom:.4rem}
+.mois-bloc h3 svg{width:26px;height:26px}
+.mois-bloc>p{color:var(--gris);font-size:.95rem;margin-bottom:1.2rem}
+.mois-bloc ul{list-style:none}
+.mois-bloc li{padding:.55rem 0 .55rem 1.65rem;position:relative;font-weight:600;font-size:.96rem;color:var(--mousse);border-bottom:1px dashed var(--ligne)}
+.mois-bloc li:last-child{border-bottom:none}
+.mois-bloc li::before{content:"";position:absolute;left:.1rem;top:.92rem;width:14px;height:9px;border-radius:50% 2px 50% 2px;background:var(--sauge);transform:rotate(-24deg)}
+.mois-bloc.ete li::before{background:var(--terre)}
+.mois-bloc.automne li::before{background:var(--terre2)}
+.apropos-grille{display:grid;grid-template-columns:1fr 1fr;gap:3.6rem;align-items:center}
+.apropos-photos{position:relative;padding-bottom:3.2rem}
+.apropos-photos .photo-principale{border-radius:26px;box-shadow:var(--ombre);aspect-ratio:4/4.6;object-fit:cover;width:82%}
+.apropos-photos .photo-secondaire{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;border:7px solid var(--creme);box-shadow:var(--ombre)}
+.apropos-badge{position:absolute;left:-.6rem;top:2rem;background:var(--mousse);color:var(--creme);border-radius:16px;padding:1rem 1.3rem;box-shadow:var(--ombre);transform:rotate(-3deg)}
+.apropos-badge strong{display:block;font-family:var(--serif);font-size:1.7rem;line-height:1;color:#fff}
+.apropos-badge small{color:var(--sauge2);font-size:.8rem;letter-spacing:.05em}
+.apropos-texte h2{font-size:clamp(2rem,4.4vw,3.1rem);color:var(--mousse2);margin:.8rem 0 1.1rem}
+.apropos-texte h2 em{color:var(--terre2);font-style:italic}
+.apropos-texte>p{color:var(--gris);font-size:1.05rem;margin-bottom:1.1rem}
+.valeurs{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin:1.9rem 0 2.2rem}
+.valeur{background:var(--papier);border:1px solid var(--ligne);border-radius:16px;padding:1.3rem 1.4rem;transition:transform .3s,box-shadow .3s}
+.valeur:hover{transform:translateY(-5px);box-shadow:var(--ombre-douce)}
+.valeur svg{width:27px;height:27px;margin-bottom:.65rem}
+.valeur strong{display:block;color:var(--mousse2);margin-bottom:.3rem}
+.valeur span{color:var(--gris);font-size:.92rem}
+.faq-liste{max-width:860px;margin:0 auto}
+.faq-item{background:var(--papier);border:1px solid var(--ligne);border-radius:16px;margin-bottom:1rem;overflow:hidden;transition:box-shadow .3s}
+.faq-item.ouvert{box-shadow:var(--ombre-douce);border-color:var(--sauge)}
+.faq-question{width:100%;background:none;border:none;font-family:inherit;text-align:left;cursor:pointer;padding:1.35rem 1.6rem;display:flex;justify-content:space-between;align-items:center;gap:1.2rem;font-weight:800;font-size:1.04rem;color:var(--mousse2)}
+.faq-question .plus{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--sauge3);display:grid;place-items:center;transition:transform .35s,background .35s}
+.faq-question .plus svg{width:16px;height:16px}
+.faq-item.ouvert .plus{transform:rotate(45deg);background:var(--terre)}
+.faq-item.ouvert .plus svg path{stroke:#fff}
+.faq-reponse{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-reponse p{padding:0 1.6rem 1.5rem;color:var(--gris)}
+.cta{position:relative;border-radius:30px;overflow:hidden;padding:4.4rem 3.6rem;color:var(--creme);box-shadow:var(--ombre)}
+.cta-fond{position:absolute;inset:-14% 0;background:url("https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;will-change:transform}
+.cta-fond::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(22,40,27,.94),rgba(30,53,36,.78) 55%,rgba(30,53,36,.45))}
+.cta-contenu{position:relative;z-index:2;max-width:640px}
+.cta h2{font-size:clamp(2rem,4.6vw,3.3rem);margin:.8rem 0 1rem}
+.cta h2 em{color:var(--terre-clair);font-style:italic}
+.cta p{color:var(--sauge3);font-size:1.08rem}
+.cta-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem}
+.contact-grille{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.4rem;align-items:start}
+.contact-carte{background:var(--mousse3);color:var(--creme);border-radius:26px;padding:2.6rem;box-shadow:var(--ombre);position:relative;overflow:hidden}
+.contact-carte::after{content:"";position:absolute;right:-70px;bottom:-70px;width:230px;height:230px;border-radius:50%;border:2px dashed rgba(143,174,148,.4)}
+.contact-carte h3{font-size:1.7rem;margin-bottom:.7rem}
+.contact-carte>p{color:var(--sauge2);margin-bottom:2rem}
+.contact-ligne{display:flex;gap:1.1rem;align-items:center;padding:1.1rem 0;border-top:1px solid var(--ligne-claire);position:relative;z-index:2}
+.contact-ligne .icone{flex:0 0 50px;width:50px;height:50px;border-radius:50% 8px 50% 8px;background:rgba(201,111,74,.25);display:grid;place-items:center}
+.contact-ligne .icone svg{width:23px;height:23px}
+.contact-ligne small{display:block;letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;color:var(--terre-clair);font-weight:800}
+.contact-ligne a,.contact-ligne strong{font-size:1.13rem;font-weight:800;color:#fff;word-break:break-all}
+.contact-ligne a:hover{color:var(--terre-clair)}
+.contact-services{margin-top:1.8rem;position:relative;z-index:2}
+.contact-services small{letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;color:var(--terre-clair);font-weight:800}
+.contact-puces{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.8rem}
+.contact-puces span{background:rgba(247,242,228,.1);border:1px solid var(--ligne-claire);border-radius:999px;padding:.42rem 1rem;font-size:.88rem;font-weight:700}
+form.demande{background:var(--papier);border:1px solid var(--ligne);border-radius:26px;padding:2.6rem;box-shadow:var(--ombre-douce)}
+form.demande h3{font-size:1.65rem;color:var(--mousse2);margin-bottom:.5rem}
+form.demande>p{color:var(--gris);margin-bottom:1.8rem}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem}
+.champ{display:flex;flex-direction:column;gap:.45rem}
+.champ.plein{grid-column:1/-1}
+.champ label{font-weight:800;font-size:.9rem;color:var(--mousse2)}
+.champ input,.champ select,.champ textarea{font-family:inherit;font-size:1rem;padding:.9rem 1.05rem;border:2px solid var(--ligne);border-radius:13px;background:var(--creme);color:var(--encre);transition:border-color .25s,box-shadow .25s;width:100%}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--sauge);box-shadow:0 0 0 4px rgba(143,174,148,.28)}
+.champ textarea{min-height:128px;resize:vertical}
+.apercu-note{margin-top:1.3rem;background:var(--creme2);border:1px dashed var(--terre);border-radius:13px;padding:.95rem 1.2rem;font-size:.92rem;color:var(--terre2);font-weight:700;text-align:center}
+.form-confirmation{display:none;margin-top:1.3rem;background:var(--sauge3);border:1px solid var(--sauge);border-radius:13px;padding:1.1rem 1.3rem;color:var(--mousse2);font-weight:700;text-align:center}
+.form-confirmation.visible{display:block;animation:saisonFondu .5s ease both}
+form.demande .btn{width:100%;margin-top:1.5rem;padding:1.05rem}
+footer{background:var(--mousse3);color:var(--sauge2);padding:4.6rem 0 2.2rem;position:relative;overflow:hidden}
+footer .ondes-haut{position:absolute;top:0;left:0;right:0;width:100%;height:70px;transform:rotate(180deg)}
+.footer-grille{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:3rem;padding-top:1.6rem}
+.footer-logo{display:flex;align-items:center;gap:.85rem;margin-bottom:1.1rem}
+.footer-logo .logo-texte strong{color:var(--creme)}
+.footer-logo .logo-texte small{color:var(--sauge)}
+footer p{font-size:.97rem;max-width:42ch}
+footer h4{color:var(--creme);font-size:1rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.1rem}
+footer ul{list-style:none}
+footer li{margin-bottom:.65rem}
+footer li a:hover{color:var(--terre-clair)}
+.footer-bas{margin-top:3.2rem;padding-top:1.6rem;border-top:1px solid var(--ligne-claire);display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;font-size:.88rem;color:var(--sauge)}
+.retour-haut{position:fixed;right:1.4rem;bottom:1.4rem;z-index:90;width:54px;height:54px;border-radius:50% 10px 50% 10px;border:none;background:var(--terre);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 16px 38px rgba(169,85,53,.45);opacity:0;visibility:hidden;transform:translateY(16px);transition:.35s}
+.retour-haut.visible{opacity:1;visibility:visible;transform:none}
+.retour-haut svg{width:24px;height:24px}
+.appel-mobile{display:none}
+@media(max-width:1020px){
+  .hero-carte{display:none}
+  .services-grille,.calendrier{grid-template-columns:1fr 1fr}
+  .etapes{grid-template-columns:1fr 1fr}
+  .saison-panneau,.avant-apres-grille,.apropos-grille,.contact-grille{grid-template-columns:1fr}
+  .saison-photo{min-height:320px}
+  .galerie-grille{grid-template-columns:repeat(2,1fr)}
+  .footer-grille{grid-template-columns:1fr 1fr}
+  nav.liens{display:none}
+  .burger{display:block}
+}
+@media(max-width:640px){
+  .section{padding:4.2rem 0}
+  .services-grille,.calendrier,.etapes,.valeurs,.champs{grid-template-columns:1fr}
+  .hero-inner{padding:4.4rem 0 8rem}
+  .hero-chiffres{gap:1.7rem}
+  .nav-actions .btn-tel{display:none}
+  .saison-texte{padding:2rem 1.5rem}
+  .cta{padding:3rem 1.6rem}
+  form.demande,.contact-carte{padding:1.9rem 1.5rem}
+  .galerie-grille{grid-auto-rows:170px}
+  .footer-grille{grid-template-columns:1fr}
+  .appel-mobile{display:flex;position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:95;gap:.7rem}
+  .appel-mobile a{flex:1;justify-content:center;box-shadow:var(--ombre)}
+  .retour-haut{bottom:5.6rem}
+  body{padding-bottom:4.6rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="loader" role="status" aria-label="Chargement">
+  <div class="loader-boite">
+    <div class="loader-feuille" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <path class="feuille-forme" d="M52 8C34 10 16 20 12 38c-2.4 10.6 2 18 2 18s7.4 4.4 18 2C50 54 60 36 62 18c.6-5.4-.4-9.4-1.6-11.4C58 8.4 55 7.8 52 8Z" fill="#8fae94" transform="translate(-5 0)"/>
+        <path class="nervure" d="M14 54C24 40 38 26 54 14" stroke="#f7f2e4" stroke-width="3" stroke-linecap="round"/>
+        <path d="M14 54c-2 3-3.4 5.4-4 8" stroke="#c96f4a" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="loader-logo">Harb<span>ö</span></div>
+    <div class="loader-sous">Services paysagers</div>
+    <div class="loader-tonte" aria-hidden="true">
+      <div class="bande"><i></i></div>
+      <svg class="lame" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#e8a582" stroke-width="2.4" stroke-dasharray="4 3.4"/><circle cx="12" cy="12" r="2.6" fill="#e8a582"/></svg>
+    </div>
+    <div class="loader-txt">On prépare le terrain</div>
+  </div>
+</div>
+<div class="bandeau-maquette"><span>Maquette de démonstration préparée pour Les Services Paysagers Harbö — aperçu seulement</span></div>
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#accueil" aria-label="Les Services Paysagers Harbö — accueil">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M52 8C34 10 16 20 12 38c-2.4 10.6 2 18 2 18s7.4 4.4 18 2C50 54 60 36 62 18c.6-5.4-.4-9.4-1.6-11.4C58 8.4 55 7.8 52 8Z" fill="#f7f2e4" transform="translate(-5 0)"/><path d="M14 54C24 40 38 26 54 14" stroke="#2e4a32" stroke-width="3.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="logo-texte"><strong>Services Paysagers <em>Harbö</em></strong><small>Tonte · Nettoyage · Haies</small></span>
+    </a>
+    <nav class="liens" aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#saisons">Par saison</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#apropos">À propos</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-terre btn-tel" href="tel:+14383080594">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        438-308-0594
+      </a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="wrap menu-mobile" id="menuMobile">
+    <a href="#services">Services</a>
+    <a href="#saisons">Par saison</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#apropos">À propos</a>
+    <a href="#faq">Questions</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+14383080594">Appeler le 438-308-0594</a>
+  </div>
+</header>
+<main id="accueil">
+<section class="hero">
+  <div class="hero-fond" id="heroFond" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <span class="hero-puce"><i></i> Tonte · Nettoyage saisonnier · Haies et arbustes</span>
+    <h1>Un terrain <em>soigné</em>, du premier <span class="souligne">brin d'herbe<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C70 6 180 4 296 13"/></svg></span> à la dernière feuille.</h1>
+    <p class="hero-sous">Les Services Paysagers Harbö prennent soin de votre pelouse et de vos plantations au fil des saisons : tonte de pelouse, nettoyage de printemps et d'automne, taille et entretien de haies et d'arbustes.</p>
+    <div class="hero-actions">
+      <a class="btn btn-terre" href="#contact">Demander une soumission</a>
+      <a class="btn btn-contour" href="#services">Découvrir les services</a>
+    </div>
+    <div class="hero-chiffres">
+      <div><strong data-compteur="3">0</strong><small>services d'entretien affichés</small></div>
+      <div><strong><span data-compteur="129">0</span></strong><small>abonnés sur Facebook</small></div>
+      <div><strong data-compteur="3">0</strong><small>saisons d'entretien couvertes</small></div>
+    </div>
+  </div>
+  <aside class="hero-carte" aria-label="Services en un coup d'œil">
+    <h3>L'entretien, sans y penser</h3>
+    <p>Trois services, un seul appel :</p>
+    <ul>
+      <li>Tonte de pelouse</li>
+      <li>Nettoyage printemps / automne</li>
+      <li>Haies et arbustes</li>
+    </ul>
+    <a class="btn btn-mousse" href="tel:+14383080594">438-308-0594</a>
+  </aside>
+  <svg class="hero-ondes" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 92C240 40 420 128 720 88c300-40 480 34 720-14v76H0Z" fill="rgba(143,174,148,.35)"/>
+    <path d="M0 116c260-52 460 30 760-12 280-39 470 26 680-16v62H0Z" fill="#f7f2e4"/>
+  </svg>
+</section>
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-tete reveal">
+      <span class="eyebrow">Nos services</span>
+      <h2>Trois services, <em>une pelouse impeccable</em> toute la saison</h2>
+      <p>Les services affichés par Les Services Paysagers Harbö couvrent l'essentiel de l'entretien extérieur : la pelouse, le grand nettoyage aux changements de saison, et la forme de vos haies et arbustes.</p>
+    </div>
+    <div class="services-grille">
+      <article class="service reveal">
+        <div class="service-photo">
+          <img src="https://images.unsplash.com/photo-1617576683096-00fc8eecb3af?auto=format&fit=crop&w=1000&q=80" alt="Pelouse fraîchement tondue avec bandes régulières" loading="lazy">
+          <span class="service-num">01</span>
+          <span class="service-saison">Printemps à automne</span>
+        </div>
+        <div class="service-corps">
+          <span class="service-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20c1-6 3-11 8-15-1 6-3 11-8 15Zm8 0c0-7 2-13 8-17 0 7-2 13-8 17Z" stroke="#2e4a32" stroke-width="1.9" stroke-linejoin="round"/><path d="M3 21h18" stroke="#c96f4a" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <h3>Tonte de pelouse</h3>
+          <p>Une coupe régulière et nette qui garde votre terrain propre et accueillant semaine après semaine, du réveil du printemps jusqu'aux dernières pousses de l'automne.</p>
+          <ul>
+            <li>Coupe régulière selon la pousse</li>
+            <li>Contours et bordures soignés</li>
+            <li>Terrain laissé propre après le passage</li>
+          </ul>
+          <a class="lien-service" href="#contact">Demander ce service <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="service reveal delai1">
+        <div class="service-photo">
+          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=80" alt="Entretien de plantes et de massifs au jardin" loading="lazy">
+          <span class="service-num">02</span>
+          <span class="service-saison">Printemps et automne</span>
+        </div>
+        <div class="service-corps">
+          <span class="service-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19 4C12 5 6 9 5 15c-.5 3 .6 5 .6 5s2 1.1 5 .6C16.6 19.4 20.4 12.6 21 6c.1-1-.2-1.8-.7-2.2C19.8 4 19.4 3.9 19 4Z" stroke="#2e4a32" stroke-width="1.9" stroke-linejoin="round"/><path d="M6 19c3-4.5 7-8.5 12-12" stroke="#c96f4a" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <h3>Nettoyage de printemps et d'automne</h3>
+          <p>Le grand ménage du terrain aux deux moments qui comptent : on repart la saison du bon pied au printemps, et on prépare le terrain à l'hiver à l'automne.</p>
+          <ul>
+            <li>Ramassage des feuilles et débris</li>
+            <li>Platebandes et abords dégagés</li>
+            <li>Terrain prêt pour la saison qui vient</li>
+          </ul>
+          <a class="lien-service" href="#contact">Demander ce service <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="service reveal delai2">
+        <div class="service-photo">
+          <img src="https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=1000&q=80" alt="Haies vertes taillées avec précision" loading="lazy">
+          <span class="service-num">03</span>
+          <span class="service-saison">En saison</span>
+        </div>
+        <div class="service-corps">
+          <span class="service-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="7" r="3" stroke="#2e4a32" stroke-width="1.9"/><circle cx="6" cy="17" r="3" stroke="#2e4a32" stroke-width="1.9"/><path d="M8.4 9.2 20 19M8.4 14.8 20 5" stroke="#c96f4a" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <h3>Taille et entretien de haies et arbustes</h3>
+          <p>Des haies droites, des arbustes en forme et des plantations qui gardent leur allure. La taille régulière protège la santé de vos végétaux et la ligne de votre terrain.</p>
+          <ul>
+            <li>Taille de formation et d'entretien</li>
+            <li>Haies et arbustes de toutes formes</li>
+            <li>Résidus ramassés après la taille</li>
+          </ul>
+          <a class="lien-service" href="#contact">Demander ce service <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section saisons" id="saisons">
+  <div class="wrap">
+    <div class="section-tete reveal">
+      <span class="eyebrow">Le rythme des saisons</span>
+      <h2>Quoi faire, <em>et quand</em> le faire</h2>
+      <p>Choisissez une saison pour voir comment les services Harbö s'y appliquent, du dégel du printemps aux dernières feuilles de l'automne.</p>
+    </div>
+    <div class="saison-onglets reveal" role="tablist" aria-label="Choisir une saison">
+      <button class="saison-onglet actif" role="tab" aria-selected="true" data-saison="printemps">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21v-8m0 0c0-4 3-7 8-7 0 5-3 8-8 7Zm0 2c0-4-3-7-8-7 0 5 3 8 8 7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        Printemps
+      </button>
+      <button class="saison-onglet terre" role="tab" aria-selected="false" data-saison="ete">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.4" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Été
+      </button>
+      <button class="saison-onglet terre" role="tab" aria-selected="false" data-saison="automne">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 4C12 5 6 9 5 15c-.5 3 .6 5 .6 5s2 1.1 5 .6C16.6 19.4 20.4 12.6 21 6c.1-1-.2-1.8-.7-2.2C19.8 4 19.4 3.9 19 4ZM6 19c3-4.5 7-8.5 12-12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        Automne
+      </button>
+    </div>
+    <div class="saison-panneau reveal zoom">
+      <div class="saison-photo">
+        <img data-photo="printemps" class="actif" src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1200&q=80" alt="Jardin au printemps, jeunes pousses et outils d'entretien">
+        <img data-photo="ete" src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1200&q=80" alt="Pelouse verte et dense en plein été" loading="lazy">
+        <img data-photo="automne" src="https://images.unsplash.com/photo-1507371341162-763b5e419408?auto=format&fit=crop&w=1200&q=80" alt="Feuilles d'automne sur un terrain" loading="lazy">
+        <div class="saison-badge"><small id="saisonBadgePetit">Saison</small><strong id="saisonBadgeGrand">Printemps</strong></div>
+      </div>
+      <div class="saison-texte" id="saisonTexte" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+<section class="section sombre" id="transformation">
+  <div class="wrap avant-apres-grille">
+    <div class="reveal gauche">
+      <span class="eyebrow claire">La différence Harbö</span>
+      <h2 style="font-size:clamp(2rem,4.6vw,3.2rem);margin:.8rem 0 1rem">Glissez pour voir <em style="color:var(--terre-clair)">le terrain respirer</em></h2>
+      <p style="color:var(--sauge2);font-size:1.06rem">Un terrain négligé devient vite un terrain fier : pelouse tondue net, abords dégagés, haies remises en forme. Faites glisser le curseur pour comparer.</p>
+      <ul class="aa-points">
+        <li><span class="num">1</span><div><strong>On regarde le terrain</strong><span>L'état de la pelouse, des haies et des abords guide le travail à faire.</span></div></li>
+        <li><span class="num">2</span><div><strong>On entretient au bon moment</strong><span>Tonte, nettoyage ou taille selon la saison et la pousse.</span></div></li>
+        <li><span class="num">3</span><div><strong>On laisse les lieux propres</strong><span>Le terrain est dégagé et net quand le travail est terminé.</span></div></li>
+      </ul>
+    </div>
+    <div class="reveal droite">
+      <div class="aa-cadre" id="aaCadre">
+        <img class="aa-avant" src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1200&q=80" alt="Terrain avant entretien, image illustrative">
+        <div class="aa-apres-conteneur" id="aaApres">
+          <img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1200&q=80" alt="Terrain après entretien, image illustrative">
+        </div>
+        <span class="aa-etiquette gauche">Avant</span>
+        <span class="aa-etiquette droite">Après</span>
+        <div class="aa-poignee" id="aaPoignee">
+          <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8.5 7 4 12l4.5 5M15.5 7 20 12l-4.5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </div>
+      <p class="aa-illustratif">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" stroke="#e8a582" stroke-width="2"/><path d="M12 11v5.4M12 7.6v.2" stroke="#e8a582" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>Comparaison illustrative réalisée à partir d'une même photo d'ambiance — il ne s'agit pas d'un chantier réel de l'entreprise.</span>
+      </p>
+    </div>
+  </div>
+</section>
+<section class="section" id="galerie">
+  <div class="wrap">
+    <div class="section-tete reveal">
+      <span class="eyebrow">Galerie d'ambiance</span>
+      <h2>Le genre de terrain <em>qu'on aime laisser</em> derrière nous</h2>
+      <p>Pelouse dense, haies nettes, massifs respirants. Cliquez pour agrandir.</p>
+    </div>
+    <div class="galerie-grille">
+      <figure class="grand reveal" data-legende="Pelouse dense et régulière">
+        <img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1200&q=80" alt="Pelouse dense et régulière" loading="lazy">
+        <figcaption>Pelouse dense et régulière<small>Tonte de pelouse</small></figcaption>
+      </figure>
+      <figure class="reveal delai1" data-legende="Massifs entretenus">
+        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=800&q=80" alt="Massifs de plantes entretenus" loading="lazy">
+        <figcaption>Massifs entretenus<small>Nettoyage saisonnier</small></figcaption>
+      </figure>
+      <figure class="reveal delai2" data-legende="Haies taillées net">
+        <img src="https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=800&q=80" alt="Haies taillées net" loading="lazy">
+        <figcaption>Haies taillées net<small>Taille de haies</small></figcaption>
+      </figure>
+      <figure class="large reveal delai1" data-legende="Jardin lumineux en saison">
+        <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1200&q=80" alt="Jardin lumineux en saison" loading="lazy">
+        <figcaption>Jardin lumineux en saison<small>Entretien au fil des mois</small></figcaption>
+      </figure>
+      <figure class="reveal" data-legende="Jeunes pousses du printemps">
+        <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=800&q=80" alt="Jeunes pousses du printemps" loading="lazy">
+        <figcaption>Jeunes pousses du printemps<small>Nettoyage de printemps</small></figcaption>
+      </figure>
+      <figure class="reveal delai1" data-legende="Feuilles d'automne ramassées">
+        <img src="https://images.unsplash.com/photo-1507371341162-763b5e419408?auto=format&fit=crop&w=800&q=80" alt="Feuilles d'automne sur le sol" loading="lazy">
+        <figcaption>Feuilles d'automne<small>Nettoyage d'automne</small></figcaption>
+      </figure>
+      <figure class="large reveal delai2" data-legende="Bandes de tonte régulières">
+        <img src="https://images.unsplash.com/photo-1617576683096-00fc8eecb3af?auto=format&fit=crop&w=1200&q=80" alt="Bandes de tonte régulières sur une pelouse" loading="lazy">
+        <figcaption>Bandes de tonte régulières<small>Tonte de pelouse</small></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Photo agrandie">
+  <button class="lightbox-fermer" id="lightboxFermer" aria-label="Fermer">×</button>
+  <figure>
+    <img id="lightboxImg" src="" alt="">
+    <figcaption id="lightboxLegende"></figcaption>
+  </figure>
+</div>
+<section class="section processus" id="processus">
+  <div class="wrap">
+    <div class="section-tete reveal">
+      <span class="eyebrow claire">Comment ça se passe</span>
+      <h2 style="color:var(--creme)">Simple comme <em style="color:var(--terre-clair)">un appel</em></h2>
+      <p style="color:var(--sauge2)">De la première demande au terrain impeccable, quatre étapes sans détour.</p>
+    </div>
+    <div class="etapes">
+      <article class="etape reveal">
+        <span class="etape-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="#e8a582" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <h3>Vous nous écrivez ou appelez</h3>
+        <p>Au 438-308-0594 ou à paysageharbo@gmail.com, dites-nous ce que votre terrain demande : tonte, nettoyage ou taille.</p>
+      </article>
+      <article class="etape reveal delai1">
+        <span class="etape-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20c1-6 3-11 8-15-1 6-3 11-8 15Zm8 0c0-7 2-13 8-17 0 7-2 13-8 17Z" stroke="#e8a582" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <h3>On évalue le terrain</h3>
+        <p>La superficie, l'état de la pelouse et des haies, la saison : on cerne le travail réel avant de s'engager.</p>
+      </article>
+      <article class="etape reveal delai2">
+        <span class="etape-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="#e8a582" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="#e8a582" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <h3>On planifie les passages</h3>
+        <p>Un passage unique ou un entretien suivi selon la pousse et la saison — le rythme s'ajuste à votre terrain.</p>
+      </article>
+      <article class="etape reveal delai3">
+        <span class="etape-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5L19.5 7" stroke="#e8a582" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Vous profitez du terrain</h3>
+        <p>Pelouse nette, haies en forme, abords dégagés : il ne reste qu'à en profiter, saison après saison.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section" id="calendrier">
+  <div class="wrap">
+    <div class="section-tete reveal">
+      <span class="eyebrow">Calendrier d'entretien</span>
+      <h2>Les bons gestes, <em>au bon moment</em></h2>
+      <p>Un aperçu du rythme d'entretien couvert par les services Harbö, du dégel aux dernières feuilles.</p>
+    </div>
+    <div class="calendrier">
+      <article class="mois-bloc reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21v-8m0 0c0-4 3-7 8-7 0 5-3 8-8 7Zm0 2c0-4-3-7-8-7 0 5 3 8 8 7Z" stroke="#2e4a32" stroke-width="2" stroke-linejoin="round"/></svg>Printemps</h3>
+        <p>Le terrain se réveille : on enlève ce que l'hiver a laissé et on relance la pelouse.</p>
+        <ul>
+          <li>Nettoyage de printemps complet</li>
+          <li>Ramassage des débris accumulés</li>
+          <li>Premières tontes de la saison</li>
+          <li>Regard sur l'état des haies et arbustes</li>
+        </ul>
+      </article>
+      <article class="mois-bloc ete reveal delai1">
+        <h3><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.4" stroke="#a95535" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19" stroke="#a95535" stroke-width="2" stroke-linecap="round"/></svg>Été</h3>
+        <p>La pousse est à son fort : la régularité fait toute la différence.</p>
+        <ul>
+          <li>Tonte régulière de la pelouse</li>
+          <li>Contours et bordures entretenus</li>
+          <li>Taille d'entretien des haies</li>
+          <li>Arbustes gardés en forme</li>
+        </ul>
+      </article>
+      <article class="mois-bloc automne reveal delai2">
+        <h3><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 4C12 5 6 9 5 15c-.5 3 .6 5 .6 5s2 1.1 5 .6C16.6 19.4 20.4 12.6 21 6c.1-1-.2-1.8-.7-2.2C19.8 4 19.4 3.9 19 4ZM6 19c3-4.5 7-8.5 12-12" stroke="#a95535" stroke-width="2" stroke-linejoin="round"/></svg>Automne</h3>
+        <p>Les feuilles tombent : on dégage le terrain et on le prépare à l'hiver.</p>
+        <ul>
+          <li>Nettoyage d'automne complet</li>
+          <li>Ramassage des feuilles mortes</li>
+          <li>Dernières tontes de la saison</li>
+          <li>Dernière taille des haies et arbustes</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section" id="apropos" style="background:linear-gradient(180deg,var(--creme),var(--sauge3) 140%)">
+  <div class="wrap apropos-grille">
+    <div class="apropos-photos reveal gauche">
+      <img class="photo-principale" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=80" alt="Entretien soigné de plantes et de massifs" loading="lazy">
+      <img class="photo-secondaire" src="https://images.unsplash.com/photo-1617576683096-00fc8eecb3af?auto=format&fit=crop&w=800&q=80" alt="Pelouse tondue en bandes régulières" loading="lazy">
+      <div class="apropos-badge"><strong>129</strong><small>abonnés sur Facebook</small></div>
+    </div>
+    <div class="apropos-texte reveal droite">
+      <span class="eyebrow">À propos</span>
+      <h2>Les Services Paysagers <em>Harbö</em></h2>
+      <p>Les Services Paysagers Harbö offrent l'entretien extérieur essentiel : tonte de pelouse, nettoyage de printemps et d'automne, taille et entretien de haies et d'arbustes. Une entreprise de proximité, joignable directement par téléphone ou courriel.</p>
+      <p>Pas de détour, pas de catalogue interminable : trois services clairs, offerts au rythme des saisons, pour garder votre terrain propre et fier du printemps à l'automne.</p>
+      <div class="valeurs">
+        <div class="valeur">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 4C12 5 6 9 5 15c-.5 3 .6 5 .6 5s2 1.1 5 .6C16.6 19.4 20.4 12.6 21 6c.1-1-.2-1.8-.7-2.2C19.8 4 19.4 3.9 19 4Z" stroke="#2e4a32" stroke-width="1.9" stroke-linejoin="round"/><path d="M6 19c3-4.5 7-8.5 12-12" stroke="#c96f4a" stroke-width="2" stroke-linecap="round"/></svg>
+          <strong>Au rythme des saisons</strong>
+          <span>Printemps, été, automne : chaque passage répond au besoin du moment.</span>
+        </div>
+        <div class="valeur">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="7" r="3" stroke="#2e4a32" stroke-width="1.9"/><circle cx="6" cy="17" r="3" stroke="#2e4a32" stroke-width="1.9"/><path d="M8.4 9.2 20 19M8.4 14.8 20 5" stroke="#c96f4a" stroke-width="2" stroke-linecap="round"/></svg>
+          <strong>Travail soigné</strong>
+          <span>Coupes nettes, haies droites, terrain laissé propre après chaque passage.</span>
+        </div>
+        <div class="valeur">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="#2e4a32" stroke-width="1.9" stroke-linejoin="round"/></svg>
+          <strong>Contact direct</strong>
+          <span>Un numéro, un courriel : vous parlez à l'entreprise, sans intermédiaire.</span>
+        </div>
+        <div class="valeur">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="#2e4a32" stroke-width="1.9"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="#c96f4a" stroke-width="2" stroke-linecap="round"/></svg>
+          <strong>Entretien suivi</strong>
+          <span>Passage unique ou suivi de saison, selon ce que votre terrain demande.</span>
+        </div>
+      </div>
+      <a class="btn btn-mousse" href="#contact">Parler de votre terrain</a>
+    </div>
+  </div>
+</section>
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-tete reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+      <span class="eyebrow" style="justify-content:center">Questions fréquentes</span>
+      <h2>Ce qu'on nous demande <em>le plus souvent</em></h2>
+      <p>Les réponses aux questions qui reviennent avant un premier passage.</p>
+    </div>
+    <div class="faq-liste">
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Quels services offrez-vous exactement ?
+          <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#2e4a32" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-reponse"><p>Trois services : la tonte de pelouse, le nettoyage de printemps et d'automne, ainsi que la taille et l'entretien de haies et d'arbustes. C'est l'ensemble de l'offre affichée par Les Services Paysagers Harbö.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Puis-je demander un seul passage ou un entretien suivi ?
+          <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#2e4a32" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-reponse"><p>Les deux sont possibles à discuter : un nettoyage de saison ponctuel, une taille de haies, ou une tonte régulière tout au long de la saison. Appelez au 438-308-0594 pour en parler selon votre terrain.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Quand faut-il réserver le nettoyage de printemps ou d'automne ?
+          <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#2e4a32" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-reponse"><p>Dès que la saison approche : les périodes de nettoyage sont les plus demandées de l'année. Un appel ou un courriel à paysageharbo@gmail.com suffit pour réserver votre passage.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Que comprend la taille de haies et d'arbustes ?
+          <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#2e4a32" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-reponse"><p>La taille et l'entretien de vos haies et arbustes pour leur garder une forme nette et une bonne santé, avec le ramassage des résidus après le travail.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Comment obtenir une soumission ?
+          <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#2e4a32" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-reponse"><p>Appelez au 438-308-0594 ou écrivez à paysageharbo@gmail.com en décrivant votre terrain et le service souhaité. Vous pouvez aussi utiliser le formulaire ci-dessous à titre d'aperçu.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:1rem">
+  <div class="wrap">
+    <div class="cta reveal zoom">
+      <div class="cta-fond" id="ctaFond" aria-hidden="true"></div>
+      <div class="cta-contenu">
+        <span class="eyebrow claire">Votre terrain vous attend</span>
+        <h2>Prêt pour une pelouse <em>dont on est fier</em> ?</h2>
+        <p>Tonte, nettoyage de saison ou taille de haies : un appel suffit pour mettre votre terrain à l'horaire.</p>
+        <div class="cta-actions">
+          <a class="btn btn-terre" href="tel:+14383080594">Appeler le 438-308-0594</a>
+          <a class="btn btn-contour" href="mailto:paysageharbo@gmail.com">paysageharbo@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="contact" style="padding-top:2rem">
+  <div class="wrap">
+    <div class="section-tete reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>Parlons de <em>votre terrain</em></h2>
+      <p>Appelez, écrivez, ou laissez vos coordonnées dans le formulaire d'aperçu ci-dessous.</p>
+    </div>
+    <div class="contact-grille">
+      <aside class="contact-carte reveal gauche">
+        <h3>Les Services Paysagers Harbö</h3>
+        <p>Tonte de pelouse, nettoyage de printemps et d'automne, taille et entretien de haies et d'arbustes.</p>
+        <div class="contact-ligne">
+          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="#e8a582" stroke-width="2" stroke-linejoin="round"/></svg></span>
+          <div><small>Téléphone</small><a href="tel:+14383080594">438-308-0594</a></div>
+        </div>
+        <div class="contact-ligne">
+          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="18" height="13" rx="2.5" stroke="#e8a582" stroke-width="2"/><path d="m4 7 8 6 8-6" stroke="#e8a582" stroke-width="2" stroke-linejoin="round"/></svg></span>
+          <div><small>Courriel</small><a href="mailto:paysageharbo@gmail.com">paysageharbo@gmail.com</a></div>
+        </div>
+        <div class="contact-ligne">
+          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19 4C12 5 6 9 5 15c-.5 3 .6 5 .6 5s2 1.1 5 .6C16.6 19.4 20.4 12.6 21 6c.1-1-.2-1.8-.7-2.2C19.8 4 19.4 3.9 19 4Z" stroke="#e8a582" stroke-width="2" stroke-linejoin="round"/></svg></span>
+          <div><small>Sur Facebook</small><strong>129 abonnés</strong></div>
+        </div>
+        <div class="contact-services">
+          <small>Services affichés</small>
+          <div class="contact-puces">
+            <span>Tonte de pelouse</span>
+            <span>Nettoyage printemps / automne</span>
+            <span>Haies et arbustes</span>
+          </div>
+        </div>
+      </aside>
+      <form class="demande reveal droite" id="formDemande" action="#" method="post" novalidate>
+        <h3>Demande de soumission</h3>
+        <p>Décrivez votre terrain et le service souhaité — on vous revient par téléphone ou courriel.</p>
+        <div class="champs">
+          <div class="champ">
+            <label for="nom">Nom complet</label>
+            <input id="nom" name="nom" type="text" placeholder="Votre nom" autocomplete="name">
+          </div>
+          <div class="champ">
+            <label for="telephone">Téléphone</label>
+            <input id="telephone" name="telephone" type="tel" placeholder="514-000-0000" autocomplete="tel">
+          </div>
+          <div class="champ">
+            <label for="courriel">Courriel</label>
+            <input id="courriel" name="courriel" type="email" placeholder="vous@exemple.ca" autocomplete="email">
+          </div>
+          <div class="champ">
+            <label for="service">Service souhaité</label>
+            <select id="service" name="service">
+              <option>Tonte de pelouse</option>
+              <option>Nettoyage de printemps</option>
+              <option>Nettoyage d'automne</option>
+              <option>Taille et entretien de haies et arbustes</option>
+              <option>Plusieurs services</option>
+            </select>
+          </div>
+          <div class="champ plein">
+            <label for="message">Votre terrain, en quelques mots</label>
+            <textarea id="message" name="message" placeholder="Ex. : pelouse avant et arrière, une haie de cèdres sur le côté, quelques arbustes devant la maison..."></textarea>
+          </div>
+        </div>
+        <button class="btn btn-terre" type="submit">Envoyer ma demande</button>
+        <p class="apercu-note">Aperçu — formulaire de démonstration, aucune demande n'est transmise</p>
+        <p class="form-confirmation" id="formConfirmation" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <svg class="ondes-haut" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 55c260-45 460 26 760-10 280-34 470 22 680-14v59H0Z" fill="#f7f2e4"/>
+  </svg>
+  <div class="wrap">
+    <div class="footer-grille">
+      <div>
+        <div class="footer-logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none"><path d="M52 8C34 10 16 20 12 38c-2.4 10.6 2 18 2 18s7.4 4.4 18 2C50 54 60 36 62 18c.6-5.4-.4-9.4-1.6-11.4C58 8.4 55 7.8 52 8Z" fill="#f7f2e4" transform="translate(-5 0)"/><path d="M14 54C24 40 38 26 54 14" stroke="#2e4a32" stroke-width="3.4" stroke-linecap="round"/></svg>
+          </span>
+          <span class="logo-texte"><strong>Services Paysagers <em>Harbö</em></strong><small>Tonte · Nettoyage · Haies</small></span>
+        </div>
+        <p>Tonte de pelouse, nettoyage de printemps et d'automne, taille et entretien de haies et d'arbustes — au rythme des saisons.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Tonte de pelouse</a></li>
+          <li><a href="#services">Nettoyage printemps / automne</a></li>
+          <li><a href="#services">Haies et arbustes</a></li>
+          <li><a href="#saisons">Entretien par saison</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+14383080594">438-308-0594</a></li>
+          <li><a href="mailto:paysageharbo@gmail.com">paysageharbo@gmail.com</a></li>
+          <li><a href="#contact">Demande de soumission</a></li>
+          <li><a href="#faq">Questions fréquentes</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bas">
+      <span>© <span id="annee"></span> Les Services Paysagers Harbö — Maquette de démonstration</span>
+      <span>Photos d'ambiance : Unsplash</span>
+    </div>
+  </div>
+</footer>
+<button class="retour-haut" id="retourHaut" aria-label="Retour en haut">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div class="appel-mobile">
+  <a class="btn btn-terre" href="tel:+14383080594">Appeler Harbö</a>
+  <a class="btn btn-mousse" href="#contact">Soumission</a>
+</div>
+<script>
+(function(){
+  "use strict";
+  var loader = document.getElementById("loader");
+  function fermerLoader(){
+    if(loader && !loader.classList.contains("done")){
+      loader.classList.add("done");
+      setTimeout(function(){ if(loader.parentNode){ loader.parentNode.removeChild(loader); } }, 800);
+    }
+  }
+  window.addEventListener("load", function(){ setTimeout(fermerLoader, 1150); });
+  setTimeout(fermerLoader, 2600); 
+  document.getElementById("annee").textContent = new Date().getFullYear();
+  var nav = document.getElementById("nav");
+  var retourHaut = document.getElementById("retourHaut");
+  function surDefilement(){
+    var y = window.scrollY || window.pageYOffset;
+    nav.classList.toggle("defile", y > 12);
+    retourHaut.classList.toggle("visible", y > 640);
+  }
+  window.addEventListener("scroll", surDefilement, {passive:true});
+  surDefilement();
+  retourHaut.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+  var burger = document.getElementById("burger");
+  var menuMobile = document.getElementById("menuMobile");
+  burger.addEventListener("click", function(){
+    var ouvert = menuMobile.classList.toggle("ouvert");
+    burger.setAttribute("aria-expanded", ouvert ? "true" : "false");
+  });
+  menuMobile.querySelectorAll("a").forEach(function(lien){
+    lien.addEventListener("click", function(){
+      menuMobile.classList.remove("ouvert");
+      burger.setAttribute("aria-expanded", "false");
+    });
+  });
+  var heroFond = document.getElementById("heroFond");
+  var ctaFond = document.getElementById("ctaFond");
+  var parallaxeEnCours = false;
+  function parallaxe(){
+    var y = window.scrollY || window.pageYOffset;
+    if(heroFond && y < window.innerHeight * 1.2){
+      heroFond.style.transform = "translateY(" + (y * 0.28) + "px)";
+    }
+    if(ctaFond){
+      var rect = ctaFond.parentElement.getBoundingClientRect();
+      if(rect.bottom > 0 && rect.top < window.innerHeight){
+        var progression = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+        ctaFond.style.transform = "translateY(" + ((progression - 0.5) * 56) + "px)";
+      }
+    }
+    parallaxeEnCours = false;
+  }
+  window.addEventListener("scroll", function(){
+    if(!parallaxeEnCours){ parallaxeEnCours = true; requestAnimationFrame(parallaxe); }
+  }, {passive:true});
+  parallaxe();
+  var observateur = new IntersectionObserver(function(entrees){
+    entrees.forEach(function(entree){
+      if(entree.isIntersecting){
+        entree.target.classList.add("visible");
+        observateur.unobserve(entree.target);
+      }
+    });
+  }, {threshold: 0.14, rootMargin: "0px 0px -40px 0px"});
+  document.querySelectorAll(".reveal").forEach(function(el){ observateur.observe(el); });
+  function animerCompteur(el){
+    var cible = parseInt(el.getAttribute("data-compteur"), 10) || 0;
+    var duree = 1400, debut = null;
+    function pas(horodatage){
+      if(!debut){ debut = horodatage; }
+      var progression = Math.min((horodatage - debut) / duree, 1);
+      var adouci = 1 - Math.pow(1 - progression, 3);
+      el.textContent = Math.round(cible * adouci);
+      if(progression < 1){ requestAnimationFrame(pas); }
+    }
+    requestAnimationFrame(pas);
+  }
+  var observateurCompteurs = new IntersectionObserver(function(entrees){
+    entrees.forEach(function(entree){
+      if(entree.isIntersecting){
+        animerCompteur(entree.target);
+        observateurCompteurs.unobserve(entree.target);
+      }
+    });
+  }, {threshold: 0.5});
+  document.querySelectorAll("[data-compteur]").forEach(function(el){ observateurCompteurs.observe(el); });
+  var SAISONS = {
+    printemps: {
+      badge: "Printemps",
+      titre: "Le grand <em>réveil</em> du terrain",
+      intro: "Après l'hiver, le terrain a besoin d'un vrai ménage avant de repartir. Le nettoyage de printemps enlève les débris accumulés et prépare la pelouse à une belle saison.",
+      points: [
+        ["Nettoyage de printemps", "Ramassage des feuilles et débris laissés par l'hiver, platebandes et abords dégagés."],
+        ["Premières tontes", "La tonte reprend dès que la pousse le permet, pour une pelouse régulière dès le départ."],
+        ["Haies et arbustes", "On regarde l'état des plantations et on planifie les tailles de la saison."]
+      ],
+      note: "Le printemps est la période la plus demandée : réservez votre nettoyage tôt au 438-308-0594."
+    },
+    ete: {
+      badge: "Été",
+      titre: "La pelouse à <em>son meilleur</em>",
+      intro: "En plein été, c'est la régularité qui fait la différence : une tonte suivie et des haies gardées en forme donnent au terrain son allure la plus soignée.",
+      points: [
+        ["Tonte régulière", "Une coupe suivie selon la pousse, avec contours et bordures soignés à chaque passage."],
+        ["Taille d'entretien", "Les haies et arbustes sont taillés pour garder leur forme pendant la forte pousse."],
+        ["Terrain toujours propre", "Après chaque passage, les lieux sont laissés nets et dégagés."]
+      ],
+      note: "Un entretien suivi pendant l'été évite les rattrapages de fin de saison."
+    },
+    automne: {
+      badge: "Automne",
+      titre: "On prépare le terrain <em>à l'hiver</em>",
+      intro: "Les feuilles tombent et la pousse ralentit : le nettoyage d'automne dégage le terrain et le laisse en bon état avant la neige.",
+      points: [
+        ["Nettoyage d'automne", "Ramassage des feuilles mortes et des débris, abords et platebandes dégagés."],
+        ["Dernières tontes", "La tonte se poursuit jusqu'à la fin de la pousse pour une pelouse nette avant l'hiver."],
+        ["Dernière taille", "Haies et arbustes reçoivent leur dernière taille de la saison."]
+      ],
+      note: "Un terrain dégagé à l'automne repart plus vite et plus beau au printemps suivant."
+    }
+  };
+  var saisonTexte = document.getElementById("saisonTexte");
+  var saisonBadgeGrand = document.getElementById("saisonBadgeGrand");
+  function afficherSaison(cle){
+    var s = SAISONS[cle];
+    if(!s){ return; }
+    var coche = '<span class="coche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5L19.5 7" stroke="#2e4a32" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    var html = "<h3>" + s.titre + "</h3><p>" + s.intro + "</p><ul class='saison-liste'>";
+    s.points.forEach(function(point){
+      html += "<li>" + coche + "<div><strong>" + point[0] + "</strong><span>" + point[1] + "</span></div></li>";
+    });
+    html += "</ul><p class='saison-note'>" + s.note + "</p>";
+    html += "<p style='margin-top:1.6rem'><a class='btn btn-terre' href='#contact'>Demander ce service</a></p>";
+    saisonTexte.innerHTML = html;
+    saisonTexte.classList.remove("saison-fondu");
+    void saisonTexte.offsetWidth;
+    saisonTexte.classList.add("saison-fondu");
+    saisonBadgeGrand.textContent = s.badge;
+    document.querySelectorAll(".saison-photo img").forEach(function(img){
+      img.classList.toggle("actif", img.getAttribute("data-photo") === cle);
+    });
+    document.querySelectorAll(".saison-onglet").forEach(function(onglet){
+      var actif = onglet.getAttribute("data-saison") === cle;
+      onglet.classList.toggle("actif", actif);
+      onglet.setAttribute("aria-selected", actif ? "true" : "false");
+    });
+  }
+  document.querySelectorAll(".saison-onglet").forEach(function(onglet){
+    onglet.addEventListener("click", function(){ afficherSaison(onglet.getAttribute("data-saison")); });
+  });
+  afficherSaison("printemps");
+  var aaCadre = document.getElementById("aaCadre");
+  var aaApres = document.getElementById("aaApres");
+  var aaPoignee = document.getElementById("aaPoignee");
+  function positionnerAA(clientX){
+    var rect = aaCadre.getBoundingClientRect();
+    var ratio = (clientX - rect.left) / rect.width;
+    ratio = Math.max(0.04, Math.min(0.96, ratio));
+    aaApres.style.width = (ratio * 100) + "%";
+    aaPoignee.style.left = (ratio * 100) + "%";
+    var img = aaApres.querySelector("img");
+    if(img){ img.style.width = rect.width + "px"; }
+  }
+  function ajusterAA(){
+    var rect = aaCadre.getBoundingClientRect();
+    var img = aaApres.querySelector("img");
+    if(img){ img.style.width = rect.width + "px"; }
+  }
+  var aaGlisse = false;
+  aaCadre.addEventListener("pointerdown", function(e){
+    aaGlisse = true;
+    aaCadre.setPointerCapture(e.pointerId);
+    positionnerAA(e.clientX);
+  });
+  aaCadre.addEventListener("pointermove", function(e){
+    if(aaGlisse){ positionnerAA(e.clientX); }
+  });
+  ["pointerup", "pointercancel"].forEach(function(evt){
+    aaCadre.addEventListener(evt, function(){ aaGlisse = false; });
+  });
+  window.addEventListener("resize", ajusterAA);
+  ajusterAA();
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImg = document.getElementById("lightboxImg");
+  var lightboxLegende = document.getElementById("lightboxLegende");
+  document.querySelectorAll(".galerie-grille figure").forEach(function(figure){
+    figure.addEventListener("click", function(){
+      var img = figure.querySelector("img");
+      lightboxImg.src = img.src.replace("w=800", "w=1400").replace("w=1200", "w=1400");
+      lightboxImg.alt = img.alt;
+      lightboxLegende.textContent = figure.getAttribute("data-legende") || img.alt;
+      lightbox.classList.add("ouverte");
+      document.body.style.overflow = "hidden";
+    });
+  });
+  function fermerLightbox(){
+    lightbox.classList.remove("ouverte");
+    document.body.style.overflow = "";
+  }
+  document.getElementById("lightboxFermer").addEventListener("click", fermerLightbox);
+  lightbox.addEventListener("click", function(e){ if(e.target === lightbox){ fermerLightbox(); } });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ fermerLightbox(); } });
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var bouton = item.querySelector(".faq-question");
+    var reponse = item.querySelector(".faq-reponse");
+    bouton.addEventListener("click", function(){
+      var dejaOuvert = item.classList.contains("ouvert");
+      document.querySelectorAll(".faq-item.ouvert").forEach(function(autre){
+        autre.classList.remove("ouvert");
+        autre.querySelector(".faq-reponse").style.maxHeight = "0px";
+        autre.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+      });
+      if(!dejaOuvert){
+        item.classList.add("ouvert");
+        reponse.style.maxHeight = reponse.scrollHeight + "px";
+        bouton.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+  var form = document.getElementById("formDemande");
+  var confirmation = document.getElementById("formConfirmation");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var nom = document.getElementById("nom").value.trim();
+    var service = document.getElementById("service").value;
+    confirmation.textContent = nom
+      ? "Merci " + nom + " ! Aperçu seulement : aucune demande n'a été transmise. Pour joindre Harbö, appelez le 438-308-0594 ou écrivez à paysageharbo@gmail.com (service visé : " + service + ")."
+      : "Aperçu seulement : aucune demande n'a été transmise. Pour joindre Harbö, appelez le 438-308-0594 ou écrivez à paysageharbo@gmail.com.";
+    confirmation.classList.add("visible");
+    confirmation.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+})();
+</script>
+</body>
+</html>
