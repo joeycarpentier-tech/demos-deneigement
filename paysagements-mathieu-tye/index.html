@@ -252,9 +252,9 @@ footer a:hover{color:var(--sand);text-decoration:underline}
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
-</style>
+/* LOADING SCREEN (standard Joey) */ #loader{position:fixed;inset:0;z-index:400;background:#0f2a1e;display:grid;place-items:center;transition:opacity .6s ease,visibility .6s} #loader.done{opacity:0;visibility:hidden;pointer-events:none} .loader-tige{width:min(320px,80vw);height:4px;margin:0 auto 26px;border-radius:99px;background:rgba(232,220,196,.18);overflow:hidden} .loader-tige i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2e6b4a,#5a9a6e,#c98a3d);animation:tige 1.3s ease both} @keyframes tige{to{width:100%}} .loader-logo{font-family:Georgia,serif;font-size:clamp(1.7rem,5.5vw,2.7rem);color:#e8dcc4;text-align:center;line-height:1.15} .loader-logo span{color:#c98a3d;font-style:italic} .loader-txt{text-align:center;color:#5a9a6e;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;margin-top:12px} </style>
 </head>
-<body>
+<body><div id="loader" aria-hidden="true"><div><div class="loader-tige"><i></i></div><div class="loader-logo">Les Paysagements<br><span>Mathieu Tye</span></div><div class="loader-txt">Chargement</div></div></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <div class="banner"><strong>Maquette personnalisée</strong> — aperçu préparé pour Les Paysagements Mathieu Tye</div>
@@ -790,5 +790,5 @@ footer a:hover{color:var(--sand);text-decoration:underline}
   });
 })();
 </script>
-</body>
+<script>(function(){var l=document.getElementById('loader');if(!l)return;var done=false;function hide(){if(done)return;done=true;l.classList.add('done');setTimeout(function(){l.remove();},700);}window.addEventListener('load',function(){setTimeout(hide,900);});setTimeout(hide,2600);})();</script></body>
 </html>
