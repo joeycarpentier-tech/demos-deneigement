@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clôture S.T. — Installation, fabrication et réparation de clôtures à Varennes</title>
+<meta name="description" content="Clôture S.T. à Varennes : installation de clôtures Frost, hybrides, en bois et ornementales, fabrication sur mesure en bois, réparation, rampes en aluminium et en acier, déneigement manuel. Rayon de 50 km autour de Varennes, Rive-Sud de Montréal.">
+<style>
+:root{
+  --foret:#173d2c; --foret2:#0f2c1f; --foret3:#1f4d37; --mousse:#3e7a55; --sauge:#9db8a4;
+  --bois:#b07a45; --bois2:#8a5a30; --bois-clair:#d9b285;
+  --creme:#f7f2e7; --creme2:#efe5d2; --sable:#e3d5ba;
+  --encre:#1c2a22; --gris:#5d6f63; --gris-clair:#c9d4ca;
+  --ligne:rgba(247,242,231,.16); --ligne-noire:rgba(28,42,34,.14);
+  --rayon:20px; --ombre:0 26px 60px rgba(15,44,31,.32);
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-titre:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--foret2);color:var(--creme);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin:0 auto}
+::selection{background:var(--bois);color:#fff}
+h1,h2,h3{font-family:var(--font-titre);font-weight:700}
+
+/* ================= LOADING SCREEN — lattes de clôture ================= */
+#loader{position:fixed;inset:0;z-index:500;background:radial-gradient(760px 460px at 50% 30%,#1f4d37,#0f2c1f 72%);display:grid;place-items:center;transition:opacity .6s ease,visibility .6s;animation:loaderFailsafe .7s ease 3.4s forwards}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+.loader-inner{text-align:center;padding:1rem}
+.loader-lattes{display:flex;gap:7px;justify-content:center;align-items:flex-end;height:104px;margin-bottom:26px}
+.loader-lattes i{display:block;width:20px;height:104px;border-radius:10px 10px 3px 3px;background:linear-gradient(180deg,var(--bois-clair),var(--bois) 55%,var(--bois2));box-shadow:inset -4px 0 0 rgba(0,0,0,.18),0 12px 24px rgba(0,0,0,.35);transform:translateY(118px);animation:latteMonte .85s cubic-bezier(.2,.9,.3,1.25) forwards}
+.loader-lattes i:nth-child(1){animation-delay:.02s;height:88px}
+.loader-lattes i:nth-child(2){animation-delay:.1s}
+.loader-lattes i:nth-child(3){animation-delay:.18s;height:94px}
+.loader-lattes i:nth-child(4){animation-delay:.26s;background:linear-gradient(180deg,#5d9a72,var(--mousse) 55%,var(--foret3))}
+.loader-lattes i:nth-child(5){animation-delay:.34s;height:94px}
+.loader-lattes i:nth-child(6){animation-delay:.42s}
+.loader-lattes i:nth-child(7){animation-delay:.5s;height:88px}
+@keyframes latteMonte{to{transform:translateY(0)}}
+.loader-rail{width:212px;height:8px;margin:-58px auto 34px;border-radius:99px;background:rgba(247,242,231,.22);position:relative;overflow:hidden}
+.loader-rail b{position:absolute;inset:0;background:linear-gradient(90deg,var(--bois-clair),var(--bois));transform-origin:left;transform:scaleX(0);animation:railCharge 1.5s ease .15s forwards}
+@keyframes railCharge{to{transform:scaleX(1)}}
+.loader-logo{font-family:var(--font-titre);font-weight:700;font-size:clamp(2rem,6vw,3.2rem);letter-spacing:.01em;color:var(--creme)}
+.loader-logo span{color:var(--bois-clair)}
+.loader-txt{color:var(--sauge);font-size:.74rem;letter-spacing:.34em;text-transform:uppercase;margin-top:10px}
+
+/* ================= Bandeau maquette ================= */
+.bandeau-maquette{position:relative;z-index:60;background:repeating-linear-gradient(-45deg,var(--bois) 0 18px,var(--bois2) 18px 36px);color:#fff;text-align:center;font-weight:700;font-size:.92rem;padding:.65rem 1rem}
+.bandeau-maquette span{background:rgba(15,44,31,.9);padding:.28rem .95rem;border-radius:999px;display:inline-block}
+
+/* ================= Navigation ================= */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(15,44,31,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{display:flex;align-items:center;gap:.85rem}
+.logo-mark{width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:linear-gradient(160deg,var(--foret3),var(--foret2));border:1px solid rgba(217,178,133,.5);display:grid;place-items:center;box-shadow:0 12px 26px rgba(0,0,0,.35)}
+.logo-mark svg{width:34px;height:34px}
+.logo-texte strong{display:block;font-family:var(--font-titre);font-size:1.18rem;line-height:1.12}
+.logo-texte small{color:var(--sauge);font-size:.74rem;letter-spacing:.15em;text-transform:uppercase}
+nav.liens{display:flex;gap:1.5rem;font-size:.95rem;font-weight:600}
+nav.liens a{color:var(--gris-clair);padding:.35rem 0;border-bottom:2px solid transparent;transition:.25s}
+nav.liens a:hover{color:#fff;border-color:var(--bois-clair)}
+.nav-actions{display:flex;align-items:center;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.55rem;font-weight:700;border-radius:999px;padding:.8rem 1.5rem;border:2px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;font-size:.98rem;font-family:var(--font)}
+.btn-bois{background:linear-gradient(135deg,var(--bois-clair),var(--bois));color:#2c1c0d;box-shadow:0 12px 30px rgba(176,122,69,.38)}
+.btn-bois:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(176,122,69,.48)}
+.btn-contour{border-color:rgba(247,242,231,.4);color:var(--creme);background:transparent}
+.btn-contour:hover{border-color:var(--bois-clair);color:var(--bois-clair)}
+.btn-foret{background:var(--foret);color:var(--creme)}
+.btn-foret:hover{background:var(--foret3);transform:translateY(-2px)}
+.btn-tel{padding:.62rem 1.2rem}
+.burger{display:none;background:none;border:1px solid var(--ligne);border-radius:10px;width:46px;height:46px;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:var(--creme);margin:5px auto;transition:.3s}
+
+/* ================= Hero ================= */
+.hero{position:relative;padding:5.2rem 0 0;overflow:hidden;background:
+  radial-gradient(900px 500px at 88% -12%,rgba(176,122,69,.3),transparent 60%),
+  radial-gradient(720px 520px at -12% 28%,rgba(62,122,85,.35),transparent 62%),
+  linear-gradient(180deg,#143626,var(--foret2))}
+.hero-grille{display:grid;grid-template-columns:1.04fr .96fr;gap:3.2rem;align-items:center;position:relative;z-index:2}
+.surtitle{display:inline-flex;align-items:center;gap:.6rem;color:var(--bois-clair);font-weight:700;letter-spacing:.15em;text-transform:uppercase;font-size:.79rem;border:1px solid rgba(217,178,133,.45);padding:.45rem 1rem;border-radius:999px;background:rgba(176,122,69,.1)}
+.surtitle::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bois-clair);box-shadow:0 0 0 5px rgba(217,178,133,.16)}
+h1{font-size:clamp(2.45rem,5.2vw,4.05rem);line-height:1.07;letter-spacing:-.01em;margin:1.3rem 0 1.1rem}
+h1 .accent{color:var(--bois-clair);font-style:italic}
+.hero p.intro{color:var(--gris-clair);font-size:1.13rem;max-width:34.5rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:1rem;margin:2rem 0 2.2rem}
+.hero-points{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;border-top:1px solid var(--ligne);padding-top:1.6rem}
+.hero-points div strong{display:block;font-family:var(--font-titre);font-size:1.5rem;color:#fff;line-height:1.1}
+.hero-points div span{color:var(--sauge);font-size:.88rem}
+.hero-visuel{position:relative}
+.hero-photo{border-radius:26px;overflow:hidden;box-shadow:var(--ombre);border:1px solid var(--ligne);aspect-ratio:4/4.5}
+.hero-photo img{width:100%;height:112%;object-fit:cover;will-change:transform}
+.carte-flottante{position:absolute;left:-1.7rem;bottom:2rem;background:rgba(247,242,231,.97);color:var(--encre);border-left:5px solid var(--bois);border-radius:14px;padding:1rem 1.2rem;box-shadow:var(--ombre);max-width:19.5rem}
+.carte-flottante strong{display:block;font-family:var(--font-titre)}
+.carte-flottante span{color:var(--gris);font-size:.9rem}
+.badge-rayon{position:absolute;top:1.2rem;right:1.2rem;background:var(--foret);color:var(--creme);border:1px solid rgba(217,178,133,.55);border-radius:12px;padding:.6rem .95rem;font-weight:800;font-size:.92rem;box-shadow:var(--ombre)}
+.badge-rayon small{display:block;font-weight:600;color:var(--sauge);letter-spacing:.09em;text-transform:uppercase;font-size:.64rem}
+
+/* Rangée de lattes décoratives */
+.lattes-deco{display:flex;gap:6px;align-items:flex-end;margin-top:4.2rem;position:relative;z-index:2;height:56px;overflow:hidden}
+.lattes-deco i{flex:1;display:block;border-radius:8px 8px 0 0;background:linear-gradient(180deg,rgba(217,178,133,.55),rgba(138,90,48,.25));transform:translateY(60px);transition:transform .9s cubic-bezier(.2,.8,.25,1)}
+.lattes-deco.visible i{transform:translateY(0)}
+.lattes-deco i:nth-child(odd){height:56px}
+.lattes-deco i:nth-child(even){height:44px;background:linear-gradient(180deg,rgba(157,184,164,.5),rgba(62,122,85,.22))}
+
+/* ================= Sections génériques ================= */
+section{padding:5.5rem 0}
+.section-claire{background:var(--creme);color:var(--encre)}
+.section-creme2{background:var(--creme2);color:var(--encre)}
+.section-sombre{background:var(--foret)}
+.entete{max-width:45rem;margin-bottom:3rem}
+.entete.centre{margin-left:auto;margin-right:auto;text-align:center}
+.kicker{color:var(--bois);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem}
+.section-sombre .kicker,.zone .kicker{color:var(--bois-clair)}
+h2{font-size:clamp(1.95rem,3.6vw,2.75rem);line-height:1.14;margin:.7rem 0 .9rem}
+.entete p{color:var(--gris);font-size:1.05rem}
+.section-sombre .entete p,.zone .entete p{color:var(--gris-clair)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal.delai1{transition-delay:.12s}.reveal.delai2{transition-delay:.24s}.reveal.delai3{transition-delay:.36s}
+
+/* ================= Types de clôtures ================= */
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.type-carte{background:linear-gradient(180deg,var(--foret3),var(--foret));border:1px solid var(--ligne);border-radius:var(--rayon);padding:1.8rem 1.55rem;transition:transform .3s,border-color .3s;position:relative;overflow:hidden}
+.type-carte:hover{border-color:rgba(217,178,133,.6);transform:translateY(-6px)}
+.type-carte h3{font-size:1.28rem;margin-bottom:.55rem;color:#fff}
+.type-carte p{color:var(--gris-clair);font-size:.95rem}
+.type-carte .etiquette{display:inline-block;background:rgba(176,122,69,.22);color:var(--bois-clair);font-weight:800;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .75rem;border-radius:999px;margin-bottom:1rem}
+.dessin{height:96px;border-radius:12px;margin-bottom:1.3rem;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(247,242,231,.14),rgba(247,242,231,.04));border:1px solid rgba(247,242,231,.12)}
+.dessin-bois{background:repeating-linear-gradient(90deg,var(--bois) 0 16px,var(--bois2) 16px 19px,transparent 19px 23px),linear-gradient(180deg,#2a5a40,#173d2c)}
+.dessin-bois::before,.dessin-bois::after{content:"";position:absolute;left:0;right:0;height:9px;background:rgba(60,38,18,.65)}
+.dessin-bois::before{top:20px}.dessin-bois::after{bottom:20px}
+.dessin-frost{background:
+  repeating-linear-gradient(45deg,rgba(201,212,202,.85) 0 2px,transparent 2px 15px),
+  repeating-linear-gradient(-45deg,rgba(201,212,202,.85) 0 2px,transparent 2px 15px),
+  linear-gradient(180deg,#2a5a40,#173d2c)}
+.dessin-frost::before{content:"";position:absolute;top:0;bottom:0;left:14px;width:7px;background:#aebdb2;border-radius:3px;box-shadow:120px 0 0 #aebdb2}
+.dessin-ornementale{background:repeating-linear-gradient(90deg,#101a13 0 5px,transparent 5px 24px),linear-gradient(180deg,#33503f,#1c3a2a)}
+.dessin-ornementale::before{content:"";position:absolute;left:0;right:0;top:26px;height:6px;background:#101a13;box-shadow:0 40px 0 #101a13}
+.dessin-ornementale::after{content:"";position:absolute;inset:6px 0 auto 0;height:12px;background:radial-gradient(circle at 12px 8px,#101a13 4px,transparent 5px);background-size:24px 12px;background-repeat:repeat-x}
+.dessin-hybride{background:
+  repeating-linear-gradient(90deg,var(--bois) 0 30px,transparent 30px 38px),
+  repeating-linear-gradient(45deg,rgba(201,212,202,.6) 0 2px,transparent 2px 13px),
+  linear-gradient(180deg,#2a5a40,#173d2c)}
+.note-types{margin-top:1.9rem;color:var(--gris-clair);font-size:.97rem;border-left:3px solid var(--bois);padding-left:1.1rem;max-width:54rem}
+.note-types a{color:var(--bois-clair);font-weight:700}
+
+/* ================= Services ================= */
+.grille-services{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.carte-service{background:#fffdf8;border:1px solid var(--ligne-noire);border-radius:var(--rayon);padding:2rem 1.8rem;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.carte-service::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--mousse),var(--bois));transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.carte-service:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(15,44,31,.15)}
+.carte-service:hover::before{transform:scaleX(1)}
+.icone{width:58px;height:58px;border-radius:16px;background:linear-gradient(145deg,#e7efe4,#d9e6d5);display:grid;place-items:center;margin-bottom:1.2rem}
+.icone svg{width:30px;height:30px;stroke:var(--foret3);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.carte-service h3{font-size:1.3rem;margin-bottom:.55rem}
+.carte-service p{color:var(--gris);font-size:.98rem}
+.carte-service ul{list-style:none;margin-top:1rem;display:grid;gap:.45rem}
+.carte-service li{color:#3d4f42;font-size:.94rem;padding-left:1.4rem;position:relative}
+.carte-service li::before{content:"";position:absolute;left:0;top:.42em;width:8px;height:14px;border-radius:4px 4px 1px 1px;background:var(--bois)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.4rem}
+.duo-carte{border-radius:var(--rayon);overflow:hidden;position:relative;min-height:330px;display:flex;align-items:flex-end;color:#fff}
+.duo-carte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.duo-carte:hover img{transform:scale(1.06)}
+.duo-carte::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,44,31,.04),rgba(15,44,31,.9) 80%)}
+.duo-texte{position:relative;z-index:2;padding:2rem}
+.duo-texte .etiquette{display:inline-block;background:var(--bois);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:.32rem .8rem;border-radius:999px;margin-bottom:.8rem}
+.duo-texte h3{font-size:1.6rem;margin-bottom:.5rem}
+.duo-texte p{color:#e2eadf;max-width:27rem}
+.mention-illustration{font-size:.8rem;color:var(--sauge);margin-top:.7rem;font-style:italic}
+
+/* ================= Galerie filtrée ================= */
+.filtres{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:2rem}
+.filtre-btn{font:inherit;font-weight:700;font-size:.94rem;padding:.62rem 1.25rem;border-radius:999px;border:2px solid var(--ligne-noire);background:#fffdf8;color:var(--foret);cursor:pointer;transition:.25s}
+.filtre-btn:hover{border-color:var(--mousse)}
+.filtre-btn.actif{background:var(--foret);color:var(--creme);border-color:var(--foret)}
+.galerie{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.galerie figure{border-radius:16px;overflow:hidden;position:relative;background:var(--foret);aspect-ratio:4/3.1;box-shadow:0 14px 34px rgba(15,44,31,.18);transition:opacity .4s,transform .4s}
+.galerie figure.masque{display:none}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.galerie figure:hover img{transform:scale(1.07)}
+.galerie figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1rem .9rem;background:linear-gradient(180deg,transparent,rgba(15,44,31,.92));color:var(--creme);font-size:.9rem;font-weight:600}
+.galerie figcaption small{display:block;color:var(--sauge);font-weight:500;font-size:.78rem;font-style:italic}
+.galerie figcaption .pastille{display:inline-block;background:var(--bois);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;padding:.2rem .6rem;border-radius:999px;margin-bottom:.45rem}
+
+/* ================= Estimateur de longueur ================= */
+.estimateur{background:linear-gradient(160deg,var(--foret3),var(--foret2));border:1px solid var(--ligne);border-radius:26px;padding:2.6rem;box-shadow:var(--ombre);display:grid;grid-template-columns:1.05fr .95fr;gap:2.8rem}
+.estimateur h3{font-size:1.65rem;color:#fff;margin-bottom:.6rem}
+.estimateur .intro-est{color:var(--gris-clair);margin-bottom:1.8rem}
+.est-champ{margin-bottom:1.5rem}
+.est-champ label{display:block;font-weight:700;color:var(--bois-clair);margin-bottom:.6rem;font-size:.95rem}
+.choix-types{display:flex;flex-wrap:wrap;gap:.6rem}
+.choix-type{font:inherit;font-weight:700;font-size:.92rem;padding:.58rem 1.1rem;border-radius:999px;border:2px solid rgba(247,242,231,.35);background:transparent;color:var(--creme);cursor:pointer;transition:.25s}
+.choix-type:hover{border-color:var(--bois-clair)}
+.choix-type.actif{background:var(--bois);border-color:var(--bois);color:#fff}
+.longueur-ligne{display:flex;align-items:center;gap:1.1rem}
+.longueur-ligne output{font-family:var(--font-titre);font-size:1.7rem;color:#fff;min-width:8.2rem}
+.longueur-ligne output small{font-size:.9rem;color:var(--sauge)}
+input[type="range"]{flex:1;accent-color:var(--bois);height:6px;cursor:pointer}
+.est-options{display:flex;flex-wrap:wrap;gap:.7rem 1.6rem}
+.est-options label{display:flex;align-items:center;gap:.55rem;color:var(--creme);font-weight:600;cursor:pointer}
+.est-options input{width:19px;height:19px;accent-color:var(--bois);cursor:pointer}
+.apercu-cloture{background:linear-gradient(180deg,#cfe0d2 0 62%,#7fa884 62% 100%);border-radius:18px;min-height:230px;position:relative;overflow:hidden;border:1px solid rgba(247,242,231,.25)}
+.apercu-cloture .soleil{position:absolute;top:22px;right:28px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#ffe9bd,#f2c979);box-shadow:0 0 34px rgba(242,201,121,.8)}
+.apercu-lattes{position:absolute;left:6%;right:6%;bottom:21%;height:118px;display:flex;gap:3px;align-items:flex-end;transition:.4s}
+.apercu-lattes i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--bois-clair),var(--bois2));height:100%;transition:.4s}
+.apercu-cloture.type-frost .apercu-lattes{background:repeating-linear-gradient(45deg,rgba(90,110,98,.9) 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,rgba(90,110,98,.9) 0 2px,transparent 2px 14px);border-top:5px solid #6d8272;border-bottom:3px solid #6d8272}
+.apercu-cloture.type-frost .apercu-lattes i{background:transparent}
+.apercu-cloture.type-ornementale .apercu-lattes i{background:linear-gradient(180deg,#22342a,#101a13);border-radius:8px 8px 0 0;flex:0 0 7px;margin:0 auto}
+.apercu-cloture.type-hybride .apercu-lattes i:nth-child(odd){background:linear-gradient(180deg,#3c4f42,#22342a)}
+.resume-est{background:rgba(247,242,231,.08);border:1px dashed rgba(217,178,133,.55);border-radius:16px;padding:1.3rem 1.4rem;margin-top:1.4rem}
+.resume-est strong{display:block;color:var(--bois-clair);letter-spacing:.1em;text-transform:uppercase;font-size:.74rem;margin-bottom:.5rem}
+.resume-est p{color:var(--creme);font-size:1rem}
+.resume-est .note-est{color:var(--sauge);font-size:.87rem;margin-top:.6rem}
+
+/* ================= Déneigement ================= */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.split-photo{border-radius:24px;overflow:hidden;box-shadow:var(--ombre);aspect-ratio:4/3.4;position:relative}
+.split-photo img{width:100%;height:100%;object-fit:cover}
+.split-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.8rem 1.1rem .8rem;background:linear-gradient(180deg,transparent,rgba(15,44,31,.88));color:var(--gris-clair);font-size:.8rem;font-style:italic}
+.liste-verif{list-style:none;display:grid;gap:1rem;margin-top:1.6rem}
+.liste-verif li{display:flex;gap:1rem;align-items:flex-start;background:#fffdf8;border:1px solid var(--ligne-noire);border-radius:14px;padding:1rem 1.2rem}
+.liste-verif .coche{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--mousse);display:grid;place-items:center;margin-top:.1rem}
+.liste-verif .coche svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.liste-verif strong{display:block;color:var(--encre)}
+.liste-verif span{color:var(--gris);font-size:.95rem}
+
+/* ================= Processus ================= */
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;counter-reset:etape;margin-top:1.2rem}
+.etape{position:relative;padding:2.2rem 1.6rem 1.8rem;background:linear-gradient(180deg,var(--foret3),var(--foret));border:1px solid var(--ligne);border-radius:var(--rayon)}
+.etape::before{counter-increment:etape;content:"0" counter(etape);position:absolute;top:-1.1rem;left:1.4rem;background:linear-gradient(135deg,var(--bois-clair),var(--bois));color:#2c1c0d;font-weight:900;font-size:1.05rem;padding:.35rem .9rem;border-radius:10px;box-shadow:0 10px 24px rgba(176,122,69,.4)}
+.etape h3{margin:.6rem 0 .55rem;font-size:1.25rem;color:#fff}
+.etape p{color:var(--gris-clair);font-size:.95rem}
+.etape:not(:last-child)::after{content:"";position:absolute;top:50%;right:-1.15rem;width:1rem;height:2px;background:repeating-linear-gradient(90deg,var(--bois-clair) 0 4px,transparent 4px 8px)}
+
+/* ================= Zone ================= */
+.zone{background:radial-gradient(820px 430px at 92% 0%,rgba(176,122,69,.24),transparent 60%),var(--foret)}
+.zone-grille{display:grid;grid-template-columns:1.08fr .92fr;gap:3rem;align-items:center}
+.zone-carte{background:var(--foret2);border:1px solid var(--ligne);border-radius:24px;padding:2.2rem;position:relative;overflow:hidden;display:grid;place-items:center;min-height:350px}
+.zone-carte::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(0deg,transparent 0 44px,rgba(247,242,231,.05) 44px 45px),
+  repeating-linear-gradient(90deg,transparent 0 44px,rgba(247,242,231,.05) 44px 45px)}
+.zone-anneaux{grid-area:1/1;position:relative;width:260px;height:260px;display:grid;place-items:center}
+.zone-anneaux i{position:absolute;border:2px dashed rgba(217,178,133,.5);border-radius:50%;animation:anneau 4.5s ease-in-out infinite}
+.zone-anneaux i:nth-child(1){width:110px;height:110px}
+.zone-anneaux i:nth-child(2){width:180px;height:180px;animation-delay:.7s;border-color:rgba(157,184,164,.45)}
+.zone-anneaux i:nth-child(3){width:245px;height:245px;animation-delay:1.4s;border-color:rgba(247,242,231,.28)}
+@keyframes anneau{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.05);opacity:.45}}
+.zone-point{grid-area:1/1;position:relative;text-align:center}
+.zone-point .pin{width:72px;height:72px;margin:0 auto .9rem;border-radius:50%;background:rgba(176,122,69,.2);display:grid;place-items:center;animation:pulse 2.6s ease-in-out infinite}
+.zone-point .pin svg{width:35px;height:35px;stroke:var(--bois-clair);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(176,122,69,.4)}50%{box-shadow:0 0 0 18px rgba(176,122,69,0)}}
+.zone-point strong{font-family:var(--font-titre);font-size:1.55rem;display:block;color:#fff}
+.zone-point span{color:var(--sauge)}
+.zone-liste{list-style:none;display:grid;gap:.9rem;margin-top:1.4rem}
+.zone-liste li{color:var(--gris-clair);padding-left:1.6rem;position:relative}
+.zone-liste li::before{content:"";position:absolute;left:0;top:.42em;width:8px;height:14px;border-radius:4px 4px 1px 1px;background:var(--bois)}
+
+/* ================= FAQ ================= */
+.faq{max-width:52rem;margin:0 auto;display:grid;gap:1rem}
+.faq-item{background:#fffdf8;border:1px solid var(--ligne-noire);border-radius:16px;overflow:hidden}
+.faq-question{width:100%;text-align:left;font:inherit;font-weight:700;font-size:1.04rem;color:var(--encre);background:none;border:none;padding:1.25rem 1.5rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-question .signe{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--creme2);display:grid;place-items:center;font-size:1.25rem;color:var(--bois2);transition:transform .35s}
+.faq-item.ouvert .signe{transform:rotate(45deg)}
+.faq-reponse{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-reponse p{padding:0 1.5rem 1.35rem;color:var(--gris)}
+
+/* ================= Contact ================= */
+.contact{background:linear-gradient(180deg,var(--creme),var(--creme2));color:var(--encre)}
+.contact-grille{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+.contact-direct{background:var(--foret2);color:var(--creme);border-radius:24px;padding:2.4rem;box-shadow:var(--ombre)}
+.contact-direct h3{font-size:1.55rem;margin-bottom:.7rem;color:#fff}
+.contact-direct>p{color:var(--gris-clair);margin-bottom:1.6rem}
+.contact-ligne{display:flex;gap:1rem;align-items:center;padding:1rem 0;border-top:1px solid var(--ligne)}
+.contact-ligne .icone{margin:0;background:rgba(176,122,69,.18)}
+.contact-ligne .icone svg{stroke:var(--bois-clair)}
+.contact-ligne small{display:block;color:var(--sauge);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+.contact-ligne strong{font-size:1.06rem}
+.contact-ligne a:hover{color:var(--bois-clair)}
+form{background:#fffdf8;border:1px solid var(--ligne-noire);border-radius:24px;padding:2.4rem;box-shadow:0 24px 50px rgba(15,44,31,.12)}
+form h3{font-size:1.55rem;margin-bottom:.4rem}
+form .sous-titre{color:var(--gris);margin-bottom:1.6rem}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.champ{display:grid;gap:.4rem}
+.champ.plein{grid-column:1/-1}
+.champ label{font-weight:700;font-size:.92rem}
+input[type="text"],input[type="tel"],input[type="email"],select,textarea{font:inherit;padding:.85rem 1rem;border:1.5px solid #d8d2c2;border-radius:12px;background:#fbf8f0;color:var(--encre);width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(62,122,85,.28);border-color:var(--mousse)}
+textarea{min-height:118px;resize:vertical}
+.note-maquette{margin-top:1.2rem;background:#f6ecda;border:1px dashed var(--bois);color:#7a4e1e;border-radius:12px;padding:.85rem 1.1rem;font-size:.92rem;font-weight:600}
+form .btn{width:100%;justify-content:center;margin-top:1.4rem;font-size:1.05rem;padding:1rem}
+.message-form{display:none;margin-top:1rem;background:#e9f2e7;border:1px solid #a9c6a4;color:#2e5b34;border-radius:12px;padding:.9rem 1.1rem;font-weight:600}
+.message-form.afficher{display:block}
+
+/* ================= Pied de page ================= */
+footer{background:#0a2117;border-top:1px solid var(--ligne);padding:4rem 0 2rem}
+.pied-grille{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem;margin-bottom:3rem}
+footer h4{font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bois-clair);margin-bottom:1.1rem}
+footer p,footer li{color:var(--sauge);font-size:.96rem}
+footer ul{list-style:none;display:grid;gap:.55rem}
+footer a:hover{color:var(--bois-clair)}
+.pied-bas{border-top:1px solid var(--ligne);padding-top:1.6rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;color:#7d9484;font-size:.88rem}
+.appel-mobile{display:none;position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:55;background:linear-gradient(135deg,var(--bois-clair),var(--bois));color:#2c1c0d;font-weight:800;text-align:center;padding:1rem;border-radius:999px;box-shadow:0 18px 40px rgba(176,122,69,.5)}
+
+@media (max-width:980px){
+  nav.liens{display:none;position:absolute;top:100%;left:0;right:0;background:var(--foret);flex-direction:column;padding:1.2rem 4%;gap:1rem;border-bottom:1px solid var(--ligne)}
+  nav.liens.ouvert{display:flex}
+  .burger{display:block}
+  .nav-actions .btn-tel{display:none}
+  .hero-grille,.split,.zone-grille,.contact-grille,.estimateur{grid-template-columns:1fr}
+  .grille-services,.types,.etapes{grid-template-columns:1fr 1fr}
+  .galerie{grid-template-columns:1fr 1fr}
+  .duo,.pied-grille{grid-template-columns:1fr}
+  .etape::after{display:none}
+  .carte-flottante{left:1rem}
+  .appel-mobile{display:block}
+  body{padding-bottom:4.6rem}
+}
+@media (max-width:600px){
+  section{padding:3.8rem 0}
+  .grille-services,.types,.etapes,.champs,.hero-points{grid-template-columns:1fr}
+  .galerie{grid-template-columns:1fr}
+  .hero{padding-top:3.2rem}
+  form,.contact-direct,.estimateur{padding:1.6rem}
+  .longueur-ligne{flex-direction:column;align-items:stretch}
+  .longueur-ligne output{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .lattes-deco i{transform:none}
+  #loader{display:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <div class="loader-lattes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="loader-rail"><b></b></div>
+    <div class="loader-logo">Clôture <span>S.T.</span></div>
+    <div class="loader-txt">Varennes — Rive-Sud</div>
+  </div>
+</div>
+
+<div class="bandeau-maquette"><span>Maquette personnalisée — aperçu préparé pour Clôture S.T., ce n'est pas le site officiel</span></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#accueil" aria-label="Clôture S.T. — retour à l'accueil">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#d9b285" stroke-width="3" stroke-linecap="round">
+          <path d="M8 42V14l4-5 4 5v28"/><path d="M20 42V14l4-5 4 5v28"/><path d="M32 42V14l4-5 4 5v28"/>
+          <path d="M5 24h38M5 34h38" stroke="#9db8a4"/>
+        </svg>
+      </span>
+      <span class="logo-texte"><strong>Clôture S.T.</strong><small>Varennes — Rive-Sud</small></span>
+    </a>
+    <nav class="liens" id="menuLiens" aria-label="Navigation principale">
+      <a href="#types">Types de clôtures</a>
+      <a href="#services">Services</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#deneigement">Déneigement</a>
+      <a href="#zone">Zone desservie</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-bois btn-tel" href="tel:+15146554508">514-655-4508</a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="accueil">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap hero-grille">
+      <div>
+        <span class="surtitle">Clôtures — installation, fabrication, réparation</span>
+        <h1>Une cour bien délimitée, une clôture <span class="accent">pensée pour durer</span>.</h1>
+        <p class="intro">Basée à Varennes, Clôture S.T. installe des clôtures Frost, hybrides, en bois et ornementales, fabrique des clôtures en bois sur mesure et répare les clôtures de tous types — dans un rayon de 50 km autour de Varennes, sur la Rive-Sud de Montréal.</p>
+        <div class="hero-cta">
+          <a class="btn btn-bois" href="#contact">Demander une soumission</a>
+          <a class="btn btn-contour" href="tel:+15146554508">Appeler le 514-655-4508</a>
+        </div>
+        <div class="hero-points">
+          <div><strong><span data-compteur="12">0</span> ans</strong><span>D'expérience, selon l'entreprise</span></div>
+          <div><strong><span data-compteur="50">0</span> km</strong><span>De rayon autour de Varennes</span></div>
+          <div><strong>4 types</strong><span>Frost, hybride, bois, ornementale</span></div>
+        </div>
+      </div>
+      <div class="hero-visuel reveal visible">
+        <div class="hero-photo">
+          <img id="heroImg" src="https://images.unsplash.com/photo-1558036117-15d82a90b9b1?w=1400&q=80&auto=format&fit=crop" alt="Maison en bois avec grande cour gazonnée en fin de journée — illustration">
+        </div>
+        <div class="badge-rayon"><small>Basée à</small>Varennes</div>
+        <div class="carte-flottante">
+          <strong>Installation, sur mesure, réparation</strong>
+          <span>Clôtures de tous types, rampes en aluminium et en acier, et déneigement manuel en saison froide.</span>
+        </div>
+      </div>
+    </div>
+    <div class="wrap lattes-deco" id="lattesDeco" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+
+  <!-- ================= TYPES DE CLÔTURES ================= -->
+  <section class="section-sombre" id="types">
+    <div class="wrap">
+      <div class="entete reveal">
+        <span class="kicker">Types de clôtures</span>
+        <h2>Quatre façons de délimiter votre terrain</h2>
+        <p>Intimité, sécurité, allure ou budget d'entretien : chaque type de clôture répond à un besoin différent. Voici les quatre familles que Clôture S.T. installe — le choix final se fait avec vous, selon votre terrain et votre usage.</p>
+      </div>
+      <div class="types">
+        <article class="type-carte reveal">
+          <div class="dessin dessin-frost" aria-hidden="true"></div>
+          <span class="etiquette">Mailles de chaîne</span>
+          <h3>Clôture Frost</h3>
+          <p>La classique en mailles de chaîne : elle délimite clairement le terrain tout en gardant la vue dégagée. Un choix fréquent pour les cours, les animaux et les grands terrains.</p>
+        </article>
+        <article class="type-carte reveal delai1">
+          <div class="dessin dessin-bois" aria-hidden="true"></div>
+          <span class="etiquette">Sur mesure possible</span>
+          <h3>Clôture en bois</h3>
+          <p>Chaleur naturelle et intimité. Clôture S.T. fabrique aussi des clôtures en bois sur mesure, adaptées aux dimensions et à l'allure de votre cour.</p>
+        </article>
+        <article class="type-carte reveal delai2">
+          <div class="dessin dessin-ornementale" aria-hidden="true"></div>
+          <span class="etiquette">Allure soignée</span>
+          <h3>Clôture ornementale</h3>
+          <p>Des barreaux verticaux au fini soigné qui délimitent sans fermer la vue — souvent choisie en façade et autour des piscines et terrasses.</p>
+        </article>
+        <article class="type-carte reveal delai3">
+          <div class="dessin dessin-hybride" aria-hidden="true"></div>
+          <span class="etiquette">Le meilleur des deux</span>
+          <h3>Clôture hybride</h3>
+          <p>Une combinaison de matériaux qui marie l'allure du bois à la structure d'une clôture plus technique, selon la configuration de votre terrain.</p>
+        </article>
+      </div>
+      <p class="note-types reveal">Vous hésitez entre deux types ? Appelez au <a href="tel:+15146554508">514-655-4508</a> : on regarde ensemble ce qui convient à votre terrain, à votre besoin d'intimité et à l'usage de votre cour avant de décider quoi que ce soit.</p>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="section-claire" id="services">
+    <div class="wrap">
+      <div class="entete reveal">
+        <span class="kicker">Nos services</span>
+        <h2>De la clôture neuve à la réparation, un seul interlocuteur</h2>
+        <p>Installation, fabrication sur mesure, réparation et rampes : voici ce que Clôture S.T. prend en charge pour les propriétés de Varennes et des environs.</p>
+      </div>
+
+      <div class="grille-services">
+        <article class="carte-service reveal">
+          <div class="icone"><svg viewBox="0 0 24 24"><path d="M4 21V8l2-2.5L8 8v13"/><path d="M10 21V8l2-2.5L14 8v13"/><path d="M16 21V8l2-2.5L20 8v13"/><path d="M2.5 12.5h19M2.5 17h19"/></svg></div>
+          <h3>Installation de clôtures</h3>
+          <p>Pose complète de votre nouvelle clôture — Frost, hybride, bois ou ornementale — alignée et solidement ancrée, du premier poteau à la dernière section.</p>
+          <ul><li>Clôtures Frost (mailles de chaîne)</li><li>Clôtures hybrides et ornementales</li><li>Clôtures en bois</li></ul>
+        </article>
+
+        <article class="carte-service reveal delai1">
+          <div class="icone"><svg viewBox="0 0 24 24"><path d="M3 17l9-9 4 4-9 9H3v-4z"/><path d="M14 6l2-2 4 4-2 2"/><path d="M13 19h8"/></svg></div>
+          <h3>Fabrication sur mesure en bois</h3>
+          <p>Une cour aux dimensions particulières, une pente, un coin à contourner ? Les clôtures en bois sont fabriquées sur mesure pour s'ajuster à votre terrain réel.</p>
+          <ul><li>Dimensions adaptées à votre cour</li><li>Allure pensée pour votre propriété</li><li>Fabrication et installation par la même équipe</li></ul>
+        </article>
+
+        <article class="carte-service reveal delai2">
+          <div class="icone"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div>
+          <h3>Réparation de clôtures</h3>
+          <p>Section affaissée, poteau penché, mailles endommagées ou lattes brisées : réparation de clôtures de tous types pour redonner à l'ensemble sa solidité.</p>
+          <ul><li>Tous types de clôtures</li><li>Sections et poteaux endommagés</li><li>Remise en état après l'hiver</li></ul>
+        </article>
+
+        <article class="carte-service reveal">
+          <div class="icone"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 20V10M10 20V10M15 20V10M20 20V10"/><path d="M3.5 10h17"/></svg></div>
+          <h3>Rampes en aluminium et en acier</h3>
+          <p>Des rampes solides et soignées pour vos escaliers, balcons et terrasses, en aluminium ou en acier selon l'usage et l'allure recherchée.</p>
+          <ul><li>Rampes en aluminium</li><li>Rampes en acier</li><li>Escaliers, balcons et terrasses</li></ul>
+        </article>
+
+        <article class="carte-service reveal delai1">
+          <div class="icone"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 6.5l14 11M19 6.5l-14 11"/><path d="M12 3l-2.5 3M12 3l2.5 3M12 21l-2.5-3M12 21l2.5-3"/></svg></div>
+          <h3>Déneigement manuel</h3>
+          <p>En saison froide, déneigement manuel sans machinerie lourde : trottoirs, escaliers et balcons dégagés à la pelle, en résidentiel et en condos.</p>
+          <ul><li>Trottoirs, escaliers, balcons</li><li>Sans machinerie lourde</li><li>Résidentiel et condos</li></ul>
+        </article>
+
+        <article class="carte-service reveal delai2">
+          <div class="icone"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <h3>Service local, Rive-Sud</h3>
+          <p>Entreprise basée à Varennes, active dans un rayon de 50 km sur la Rive-Sud de Montréal, avec 12 ans d'expérience annoncés par l'entreprise.</p>
+          <ul><li>Basée à Varennes</li><li>Rayon de 50 km</li><li>12 ans d'expérience</li></ul>
+        </article>
+      </div>
+
+      <div class="duo">
+        <article class="duo-carte reveal">
+          <img src="https://images.unsplash.com/photo-1598902108854-10e335adac99?w=1400&q=80&auto=format&fit=crop" alt="Jardin verdoyant et ombragé — illustration">
+          <div class="duo-texte">
+            <span class="etiquette">Votre cour</span>
+            <h3>Un terrain qui vous ressemble</h3>
+            <p>Intimité pour la terrasse, sécurité pour les enfants et les animaux, ou simplement une limite claire entre voisins : la bonne clôture change l'usage de la cour au quotidien.</p>
+            <p class="mention-illustration">Photo d'illustration — ambiance de cour, pas une réalisation de l'entreprise.</p>
+          </div>
+        </article>
+        <article class="duo-carte reveal delai1">
+          <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=1400&q=80&auto=format&fit=crop" alt="Allée de jardin bordée de fleurs et de haies — illustration">
+          <div class="duo-texte">
+            <span class="etiquette">Sur mesure</span>
+            <h3>Le bois, fabriqué pour votre terrain</h3>
+            <p>Quand les sections standard ne conviennent pas, la fabrication sur mesure en bois permet de suivre les vraies dimensions et les angles de votre propriété.</p>
+            <p class="mention-illustration">Photo d'illustration — ambiance de jardin, pas une réalisation de l'entreprise.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALERIE ================= -->
+  <section class="section-creme2" id="galerie">
+    <div class="wrap">
+      <div class="entete reveal">
+        <span class="kicker">Galerie d'inspiration</span>
+        <h2>Des ambiances de cour, par type de clôture</h2>
+        <p>Filtrez par type pour imaginer le rendu chez vous. Ce sont des photos d'illustration d'ambiances extérieures — pas des réalisations de Clôture S.T. — en attendant les photos de ses propres chantiers.</p>
+      </div>
+
+      <div class="filtres reveal" role="group" aria-label="Filtrer la galerie par type de clôture">
+        <button class="filtre-btn actif" type="button" data-filtre="tout">Tout</button>
+        <button class="filtre-btn" type="button" data-filtre="frost">Frost</button>
+        <button class="filtre-btn" type="button" data-filtre="bois">Bois</button>
+        <button class="filtre-btn" type="button" data-filtre="ornementale">Ornementale</button>
+        <button class="filtre-btn" type="button" data-filtre="hybride">Hybride</button>
+      </div>
+
+      <div class="galerie" id="galerieGrille">
+        <figure data-type="frost" class="reveal">
+          <img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=1000&q=80&auto=format&fit=crop" alt="Maison avec grande cour gazonnée — illustration" loading="lazy">
+          <figcaption><span class="pastille">Frost</span>Grand terrain, vue dégagée<small>Illustration — ambiance de cour</small></figcaption>
+        </figure>
+        <figure data-type="bois" class="reveal delai1">
+          <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1000&q=80&auto=format&fit=crop" alt="Chalet en bois entouré d'arbres en soirée — illustration" loading="lazy">
+          <figcaption><span class="pastille">Bois</span>Chaleur du bois, intimité<small>Illustration — ambiance de cour</small></figcaption>
+        </figure>
+        <figure data-type="ornementale" class="reveal delai2">
+          <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1000&q=80&auto=format&fit=crop" alt="Maison blanche avec galerie et pelouse soignée — illustration" loading="lazy">
+          <figcaption><span class="pastille">Ornementale</span>Façade soignée, lignes nettes<small>Illustration — ambiance de cour</small></figcaption>
+        </figure>
+        <figure data-type="hybride" class="reveal delai3">
+          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1000&q=80&auto=format&fit=crop" alt="Intérieur lumineux ouvert sur l'extérieur — illustration" loading="lazy">
+          <figcaption><span class="pastille">Hybride</span>Ouverture sur la cour<small>Illustration — ambiance de cour</small></figcaption>
+        </figure>
+        <figure data-type="frost" class="reveal">
+          <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1000&q=80&auto=format&fit=crop" alt="Maison moderne avec cour avant aménagée — illustration" loading="lazy">
+          <figcaption><span class="pastille">Frost</span>Délimiter sans fermer<small>Illustration — ambiance de cour</small></figcaption>
+        </figure>
+        <figure data-type="bois" class="reveal delai1">
+          <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?w=1000&q=80&auto=format&fit=crop" alt="Maison en bois au bout d'une allée bordée d'arbres — illustration" loading="lazy">
+          <figcaption><span class="pastille">Bois</span>Allée bordée de verdure<small>Illustration — ambiance de cour</small></figcaption>
+        </figure>
+        <figure data-type="ornementale" class="reveal delai2">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1000&q=80&auto=format&fit=crop" alt="Maison moderne avec piscine et terrasse — illustration" loading="lazy">
+          <figcaption><span class="pastille">Ornementale</span>Autour de la piscine<small>Illustration — ambiance de cour</small></figcaption>
+        </figure>
+        <figure data-type="hybride" class="reveal delai3">
+          <img src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?w=1000&q=80&auto=format&fit=crop" alt="Potager surélevé dans une cour verdoyante — illustration" loading="lazy">
+          <figcaption><span class="pastille">Hybride</span>Cour vivante et pratique<small>Illustration — ambiance de cour</small></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ESTIMATEUR ================= -->
+  <section class="section-sombre" id="estimateur">
+    <div class="wrap">
+      <div class="entete reveal">
+        <span class="kicker">Préparez votre demande</span>
+        <h2>Décrivez votre projet en quelques gestes</h2>
+        <p>Choisissez un type de clôture, indiquez la longueur approximative et les options souhaitées : vous obtenez un résumé clair à transmettre lors de votre appel ou de votre demande de soumission.</p>
+      </div>
+
+      <div class="estimateur reveal">
+        <div>
+          <h3>Votre projet de clôture</h3>
+          <p class="intro-est">Aucun engagement : ce résumé sert simplement à structurer votre demande. La soumission se fait ensuite avec l'entreprise, selon votre terrain réel.</p>
+
+          <div class="est-champ">
+            <label id="labelType">Type de clôture</label>
+            <div class="choix-types" role="group" aria-labelledby="labelType">
+              <button class="choix-type actif" type="button" data-type="bois" data-nom="en bois">Bois</button>
+              <button class="choix-type" type="button" data-type="frost" data-nom="Frost (mailles de chaîne)">Frost</button>
+              <button class="choix-type" type="button" data-type="ornementale" data-nom="ornementale">Ornementale</button>
+              <button class="choix-type" type="button" data-type="hybride" data-nom="hybride">Hybride</button>
+            </div>
+          </div>
+
+          <div class="est-champ">
+            <label for="longueur">Longueur approximative</label>
+            <div class="longueur-ligne">
+              <output id="longueurAffichage" for="longueur">60 <small>pieds linéaires</small></output>
+              <input type="range" id="longueur" min="10" max="300" step="5" value="60">
+            </div>
+          </div>
+
+          <div class="est-champ">
+            <label>Options à mentionner</label>
+            <div class="est-options">
+              <label><input type="checkbox" id="optPorte"> Une porte d'accès</label>
+              <label><input type="checkbox" id="optRemplacement"> Remplacement d'une clôture existante</label>
+              <label><input type="checkbox" id="optRampe"> Rampe aussi à prévoir</label>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="apercu-cloture" id="apercuCloture" aria-hidden="true">
+            <span class="soleil"></span>
+            <div class="apercu-lattes" id="apercuLattes"></div>
+          </div>
+          <div class="resume-est" aria-live="polite">
+            <strong>Résumé de votre demande</strong>
+            <p id="resumeTexte">Clôture en bois, environ 60 pieds linéaires.</p>
+            <p class="note-est">Transmettez ce résumé au 514-655-4508 ou dans le formulaire ci-dessous. La longueur exacte se confirme sur place.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DÉNEIGEMENT ================= -->
+  <section class="section-claire" id="deneigement">
+    <div class="wrap split">
+      <figure class="split-photo reveal">
+        <img src="https://images.unsplash.com/photo-1477601263568-180e2c6d046e?w=1400&q=80&auto=format&fit=crop" alt="Allée enneigée bordée d'une rampe en hiver — illustration" loading="lazy">
+        <figcaption>Photo d'illustration — ambiance hivernale, pas une réalisation de l'entreprise.</figcaption>
+      </figure>
+      <div>
+        <div class="entete reveal" style="margin-bottom:0">
+          <span class="kicker">Service hivernal</span>
+          <h2>Déneigement manuel, sans machinerie lourde</h2>
+          <p>Quand la neige arrive, Clôture S.T. dégage à la pelle les endroits où la machinerie ne passe pas — ou ne devrait pas passer : trottoirs, escaliers et balcons, en résidentiel comme en condos.</p>
+        </div>
+        <ul class="liste-verif">
+          <li class="reveal"><span class="coche"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span><div><strong>Trottoirs et accès piétons</strong><span>Des passages dégagés pour circuler en sécurité dès le matin.</span></div></li>
+          <li class="reveal delai1"><span class="coche"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span><div><strong>Escaliers et balcons</strong><span>Les surfaces délicates déneigées à la main, sans machinerie lourde.</span></div></li>
+          <li class="reveal delai2"><span class="coche"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span><div><strong>Résidentiel et condos</strong><span>Un service adapté aux maisons comme aux immeubles en copropriété.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESSUS ================= -->
+  <section class="section-sombre" id="processus">
+    <div class="wrap">
+      <div class="entete centre reveal">
+        <span class="kicker">Comment ça se passe</span>
+        <h2>Quatre étapes, sans complication</h2>
+        <p>Que ce soit pour une installation, une fabrication sur mesure ou une réparation, le déroulement reste simple et transparent du début à la fin.</p>
+      </div>
+      <div class="etapes">
+        <article class="etape reveal"><h3>Premier appel</h3><p>Vous décrivez votre projet au 514-655-4508 : type de clôture souhaité, longueur approximative et ville, dans le rayon de Varennes.</p></article>
+        <article class="etape reveal delai1"><h3>Évaluation sur place</h3><p>On regarde votre terrain, les mesures réelles et les contraintes du lot pour proposer le type de clôture adapté.</p></article>
+        <article class="etape reveal delai2"><h3>Installation ou réparation</h3><p>Pose de la nouvelle clôture, fabrication sur mesure en bois au besoin, ou réparation de l'existante, avec soin des lieux.</p></article>
+        <article class="etape reveal delai3"><h3>Vérification finale</h3><p>Contrôle de l'alignement, de la solidité des poteaux et du bon fonctionnement des accès avant de repartir.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ZONE ================= -->
+  <section class="zone" id="zone">
+    <div class="wrap zone-grille">
+      <div class="reveal">
+        <span class="kicker">Zone desservie</span>
+        <h2>Basée à Varennes, active dans un rayon de 50 km</h2>
+        <p style="color:var(--gris-clair)">Clôture S.T. dessert Varennes et les environs, sur la Rive-Sud de Montréal, pour l'installation, la fabrication, la réparation de clôtures, les rampes et le déneigement manuel.</p>
+        <ul class="zone-liste">
+          <li>Varennes et les environs, rayon de 50 km</li>
+          <li>Rive-Sud de Montréal</li>
+          <li>Propriétés résidentielles et condos pour le déneigement manuel</li>
+          <li>Un doute sur votre secteur ? Un appel au 514-655-4508 suffit pour confirmer.</li>
+        </ul>
+      </div>
+      <div class="zone-carte reveal delai1">
+        <div class="zone-anneaux" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="zone-point">
+          <span class="pin"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <strong>Varennes</strong>
+          <span>rayon de 50 km — Rive-Sud de Montréal</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section-creme2" id="faq">
+    <div class="wrap">
+      <div class="entete centre reveal">
+        <span class="kicker">Questions fréquentes</span>
+        <h2>Avant de nous appeler</h2>
+        <p>Les réponses aux questions qui reviennent le plus souvent. Pour le reste, un appel au 514-655-4508 reste le plus simple.</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false">Quels types de clôtures installez-vous ?<span class="signe" aria-hidden="true">+</span></button>
+          <div class="faq-reponse"><p>Clôture S.T. installe des clôtures Frost (mailles de chaîne), hybrides, en bois et ornementales. Les clôtures en bois peuvent aussi être fabriquées sur mesure pour s'ajuster aux dimensions de votre terrain.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false">Réparez-vous une clôture déjà en place ?<span class="signe" aria-hidden="true">+</span></button>
+          <div class="faq-reponse"><p>Oui, la réparation de clôtures de tous types fait partie des services offerts. Décrivez le problème au téléphone — section affaissée, poteau penché, lattes ou mailles endommagées — et on verra ce qui peut être remis en état.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false">Dans quel secteur vous déplacez-vous ?<span class="signe" aria-hidden="true">+</span></button>
+          <div class="faq-reponse"><p>L'entreprise est basée à Varennes et se déplace dans un rayon de 50 km autour de Varennes, sur la Rive-Sud de Montréal. Si vous êtes près de la limite du rayon, appelez pour confirmer.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false">Faites-vous aussi les rampes ?<span class="signe" aria-hidden="true">+</span></button>
+          <div class="faq-reponse"><p>Oui, des rampes en aluminium et en acier sont offertes, par exemple pour des escaliers, des balcons et des terrasses. Mentionnez-le lors de votre demande pour qu'on l'évalue en même temps que votre clôture.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false">Que comprend le déneigement manuel ?<span class="signe" aria-hidden="true">+</span></button>
+          <div class="faq-reponse"><p>Le déneigement se fait à la main, sans machinerie lourde : trottoirs, escaliers et balcons, autant en résidentiel qu'en condos. C'est le service à demander pour les accès piétons et les surfaces délicates.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false">Comment obtenir une soumission ?<span class="signe" aria-hidden="true">+</span></button>
+          <div class="faq-reponse"><p>Appelez au 514-655-4508 avec votre type de clôture souhaité, la longueur approximative et votre ville. L'outil de résumé ci-dessus peut vous aider à préparer ces informations avant l'appel.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="entete reveal">
+        <span class="kicker">Soumission</span>
+        <h2>Parlez-nous de votre projet</h2>
+        <p>Installation d'une clôture neuve, fabrication sur mesure en bois, réparation, rampe ou déneigement manuel : décrivez votre besoin et l'entreprise vous reviendra avec la marche à suivre.</p>
+      </div>
+      <div class="contact-grille">
+        <aside class="contact-direct reveal">
+          <h3>Contact direct</h3>
+          <p>Le plus rapide reste l'appel téléphonique. Vous pouvez aussi suivre l'entreprise sur Facebook pour voir ses plus récentes nouvelles.</p>
+          <div class="contact-ligne">
+            <div class="icone"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+            <div><small>Téléphone</small><strong><a href="tel:+15146554508">514-655-4508</a></strong></div>
+          </div>
+          <div class="contact-ligne">
+            <div class="icone"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5H14a2 2 0 0 0-2 2v7"/><path d="M10 13h4.5"/></svg></div>
+            <div><small>Facebook</small><strong><a href="https://facebook.com/people/Cl%C3%B4ture-ST/100039524712752/" target="_blank" rel="noopener">Clôture S.T. sur Facebook</a></strong></div>
+          </div>
+          <div class="contact-ligne">
+            <div class="icone"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+            <div><small>Secteur</small><strong>Varennes — rayon de 50 km, Rive-Sud</strong></div>
+          </div>
+          <div class="contact-ligne">
+            <div class="icone"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+            <div><small>Expérience</small><strong>12 ans d'expérience</strong></div>
+          </div>
+        </aside>
+
+        <form id="formSoumission" action="#" method="post" novalidate>
+          <h3>Demande de soumission</h3>
+          <p class="sous-titre">Quelques informations suffisent pour bien comprendre votre besoin.</p>
+          <div class="champs">
+            <div class="champ"><label for="nom">Nom complet</label><input id="nom" name="nom" type="text" autocomplete="name" placeholder="Votre nom"></div>
+            <div class="champ"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="450-000-0000"></div>
+            <div class="champ"><label for="ville">Ville</label><input id="ville" name="ville" type="text" autocomplete="address-level2" placeholder="Varennes"></div>
+            <div class="champ"><label for="longueurForm">Longueur approximative (pieds)</label><input id="longueurForm" name="longueur" type="text" inputmode="numeric" placeholder="Ex. : 60"></div>
+            <div class="champ plein"><label for="service">Service recherché</label>
+              <select id="service" name="service">
+                <option>Installation d'une clôture Frost (mailles de chaîne)</option>
+                <option>Installation d'une clôture en bois</option>
+                <option>Fabrication sur mesure d'une clôture en bois</option>
+                <option>Installation d'une clôture ornementale</option>
+                <option>Installation d'une clôture hybride</option>
+                <option>Réparation d'une clôture</option>
+                <option>Rampe en aluminium ou en acier</option>
+                <option>Déneigement manuel</option>
+                <option>Autre demande</option>
+              </select>
+            </div>
+            <div class="champ plein"><label for="message">Décrivez votre besoin</label><textarea id="message" name="message" placeholder="Ex. : clôture en bois d'environ 60 pieds à l'arrière, avec une porte d'accès..."></textarea></div>
+          </div>
+          <p class="note-maquette">Formulaire d'aperçu — non fonctionnel dans cette maquette. Pour joindre Clôture S.T., appelez le 514-655-4508.</p>
+          <button class="btn btn-bois" type="submit">Envoyer ma demande</button>
+          <p class="message-form" id="messageForm" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pied-grille">
+      <div>
+        <a class="logo" href="#accueil" style="margin-bottom:1.1rem">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#d9b285" stroke-width="3" stroke-linecap="round">
+              <path d="M8 42V14l4-5 4 5v28"/><path d="M20 42V14l4-5 4 5v28"/><path d="M32 42V14l4-5 4 5v28"/>
+              <path d="M5 24h38M5 34h38" stroke="#9db8a4"/>
+            </svg>
+          </span>
+          <span class="logo-texte"><strong>Clôture S.T.</strong><small>Varennes — Rive-Sud</small></span>
+        </a>
+        <p>Installation de clôtures Frost, hybrides, en bois et ornementales, fabrication sur mesure en bois, réparation de clôtures de tous types, rampes en aluminium et en acier, déneigement manuel. Varennes et rayon de 50 km, Rive-Sud de Montréal.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#types">Clôtures Frost</a></li>
+          <li><a href="#types">Clôtures en bois et sur mesure</a></li>
+          <li><a href="#types">Clôtures ornementales</a></li>
+          <li><a href="#types">Clôtures hybrides</a></li>
+          <li><a href="#services">Réparation de clôtures</a></li>
+          <li><a href="#services">Rampes aluminium et acier</a></li>
+          <li><a href="#deneigement">Déneigement manuel</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Téléphone : <a href="tel:+15146554508">514-655-4508</a></li>
+          <li>Facebook : <a href="https://facebook.com/people/Cl%C3%B4ture-ST/100039524712752/" target="_blank" rel="noopener">Clôture S.T.</a></li>
+          <li>Varennes — rayon de 50 km</li>
+          <li>Rive-Sud de Montréal</li>
+          <li>12 ans d'expérience</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <span>© <span id="annee"></span> Clôture S.T. — Varennes.</span>
+      <span>Maquette personnalisée — aperçu préparé pour Clôture S.T., ce n'est pas le site officiel.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="appel-mobile" href="tel:+15146554508">Appeler le 514-655-4508</a>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Année courante */
+  var annee = document.getElementById("annee");
+  if (annee) { annee.textContent = String(new Date().getFullYear()); }
+
+  /* Menu mobile */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("menuLiens");
+  if (burger && menu) {
+    burger.addEventListener("click", function () {
+      var ouvert = menu.classList.toggle("ouvert");
+      burger.setAttribute("aria-expanded", ouvert ? "true" : "false");
+      burger.setAttribute("aria-label", ouvert ? "Fermer le menu" : "Ouvrir le menu");
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target && e.target.tagName === "A") {
+        menu.classList.remove("ouvert");
+        burger.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* Révélation au défilement + lattes décoratives */
+  var elements = document.querySelectorAll(".reveal, .lattes-deco");
+  if ("IntersectionObserver" in window) {
+    var observateur = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (entree) {
+        if (entree.isIntersecting) {
+          entree.target.classList.add("visible");
+          observateur.unobserve(entree.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    elements.forEach(function (el) { observateur.observe(el); });
+  } else {
+    elements.forEach(function (el) { el.classList.add("visible"); });
+  }
+
+  /* Compteurs animés (12 ans, 50 km) */
+  var compteurs = document.querySelectorAll("[data-compteur]");
+  function animerCompteur(el) {
+    var cible = parseInt(el.getAttribute("data-compteur"), 10) || 0;
+    var debut = null;
+    function pas(ts) {
+      if (!debut) { debut = ts; }
+      var progression = Math.min((ts - debut) / 1300, 1);
+      el.textContent = String(Math.round(cible * progression));
+      if (progression < 1) { requestAnimationFrame(pas); }
+    }
+    requestAnimationFrame(pas);
+  }
+  if ("IntersectionObserver" in window) {
+    var obsCompteurs = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (entree) {
+        if (entree.isIntersecting) {
+          animerCompteur(entree.target);
+          obsCompteurs.unobserve(entree.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    compteurs.forEach(function (el) { obsCompteurs.observe(el); });
+  } else {
+    compteurs.forEach(function (el) { el.textContent = el.getAttribute("data-compteur"); });
+  }
+
+  /* Parallaxe douce sur la photo du héros */
+  var heroImg = document.getElementById("heroImg");
+  var parallaxeActive = false;
+  function majParallaxe() {
+    parallaxeActive = false;
+    if (!heroImg) { return; }
+    var y = window.scrollY || window.pageYOffset || 0;
+    if (y < 900) {
+      heroImg.style.transform = "translateY(" + Math.round(y * -0.06) + "px) scale(1.05)";
+    }
+  }
+  window.addEventListener("scroll", function () {
+    if (!parallaxeActive) {
+      parallaxeActive = true;
+      requestAnimationFrame(majParallaxe);
+    }
+  }, { passive: true });
+  majParallaxe();
+
+  /* Filtres de la galerie */
+  var boutonsFiltre = document.querySelectorAll(".filtre-btn");
+  var figures = document.querySelectorAll("#galerieGrille figure");
+  boutonsFiltre.forEach(function (bouton) {
+    bouton.addEventListener("click", function () {
+      boutonsFiltre.forEach(function (b) { b.classList.remove("actif"); });
+      bouton.classList.add("actif");
+      var filtre = bouton.getAttribute("data-filtre");
+      figures.forEach(function (figure) {
+        var visible = filtre === "tout" || figure.getAttribute("data-type") === filtre;
+        figure.classList.toggle("masque", !visible);
+        if (visible) { figure.classList.add("visible"); }
+      });
+    });
+  });
+
+  /* Estimateur de longueur — résumé de demande, sans prix */
+  var boutonsType = document.querySelectorAll(".choix-type");
+  var curseur = document.getElementById("longueur");
+  var affichage = document.getElementById("longueurAffichage");
+  var resume = document.getElementById("resumeTexte");
+  var apercu = document.getElementById("apercuCloture");
+  var lattes = document.getElementById("apercuLattes");
+  var optPorte = document.getElementById("optPorte");
+  var optRemplacement = document.getElementById("optRemplacement");
+  var optRampe = document.getElementById("optRampe");
+  var typeChoisi = "bois";
+  var nomType = "en bois";
+
+  function dessinerLattes(longueur) {
+    if (!lattes) { return; }
+    var nombre = Math.max(8, Math.min(42, Math.round(longueur / 7)));
+    var html = "";
+    for (var i = 0; i < nombre; i++) { html += "<i></i>"; }
+    lattes.innerHTML = html;
+  }
+
+  function majResume() {
+    if (!curseur || !resume) { return; }
+    var longueur = parseInt(curseur.value, 10) || 0;
+    if (affichage) {
+      affichage.innerHTML = longueur + " <small>pieds linéaires</small>";
+    }
+    var options = [];
+    if (optPorte && optPorte.checked) { options.push("avec une porte d'accès"); }
+    if (optRemplacement && optRemplacement.checked) { options.push("en remplacement d'une clôture existante"); }
+    if (optRampe && optRampe.checked) { options.push("rampe aussi à prévoir"); }
+    var texte = "Clôture " + nomType + ", environ " + longueur + " pieds linéaires";
+    if (options.length) { texte += ", " + options.join(", "); }
+    texte += ".";
+    resume.textContent = texte;
+    dessinerLattes(longueur);
+    var champForm = document.getElementById("longueurForm");
+    if (champForm && !champForm.value) { champForm.placeholder = "Ex. : " + longueur; }
+  }
+
+  boutonsType.forEach(function (bouton) {
+    bouton.addEventListener("click", function () {
+      boutonsType.forEach(function (b) { b.classList.remove("actif"); });
+      bouton.classList.add("actif");
+      typeChoisi = bouton.getAttribute("data-type");
+      nomType = bouton.getAttribute("data-nom");
+      if (apercu) {
+        apercu.className = "apercu-cloture type-" + typeChoisi;
+      }
+      majResume();
+    });
+  });
+  if (curseur) { curseur.addEventListener("input", majResume); }
+  [optPorte, optRemplacement, optRampe].forEach(function (opt) {
+    if (opt) { opt.addEventListener("change", majResume); }
+  });
+  majResume();
+
+  /* FAQ accordéon */
+  var questions = document.querySelectorAll(".faq-question");
+  questions.forEach(function (question) {
+    question.addEventListener("click", function () {
+      var item = question.parentElement;
+      var reponse = item.querySelector(".faq-reponse");
+      var dejaOuvert = item.classList.contains("ouvert");
+      document.querySelectorAll(".faq-item.ouvert").forEach(function (autre) {
+        autre.classList.remove("ouvert");
+        autre.querySelector(".faq-reponse").style.maxHeight = "0px";
+        autre.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+      });
+      if (!dejaOuvert) {
+        item.classList.add("ouvert");
+        reponse.style.maxHeight = reponse.scrollHeight + "px";
+        question.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  /* Formulaire neutralisé : aperçu de maquette, aucune transmission */
+  var form = document.getElementById("formSoumission");
+  var message = document.getElementById("messageForm");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (message) {
+        message.textContent = "Formulaire d'aperçu — non fonctionnel dans cette maquette. Pour joindre Clôture S.T., appelez le 514-655-4508.";
+        message.classList.add("afficher");
+      }
+    });
+  }
+})();
+</script>
+<script>
+(function () {
+  var loader = document.getElementById("loader");
+  if (!loader) { return; }
+  var termine = false;
+  function cacher() {
+    if (termine) { return; }
+    termine = true;
+    loader.classList.add("done");
+    setTimeout(function () { if (loader.parentNode) { loader.parentNode.removeChild(loader); } }, 700);
+  }
+  window.addEventListener("load", function () { setTimeout(cacher, 1100); });
+  setTimeout(cacher, 2600);
+})();
+</script>
+</body>
+</html>
