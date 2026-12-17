@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rénovation Simon Théroux — Portes et fenêtres clé en main | Sainte-Victoire-de-Sorel</title>
+<meta name="description" content="Rénovation Simon Théroux : remplacement de portes et fenêtres, service clé en main à Sainte-Victoire-de-Sorel (secteur Sorel-Tracy).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;650;750&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#0e2a33;--nuit2:#143a46;--vitre:#7fc4c9;--vitre2:#a8dde0;--bois:#c49a6c;--bois2:#e0bd8f;--blanc:#f7f5ef;--blanc2:#efe9dc;--texte:#1d2b2f;--muted:#5d6d70;--ligne:rgba(14,42,51,.14);--ombre:0 30px 70px -28px rgba(14,42,51,.5);--max:1240px;--titre:"Sora","Helvetica Neue",Arial,sans-serif;--sans:"Inter","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--sans);color:var(--texte);background:var(--blanc);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+.bandeau{position:relative;z-index:60;background:var(--nuit);color:#d7e8e9;text-align:center;font-size:.82rem;padding:.55rem 1rem}
+.bandeau strong{color:var(--vitre2)}
+/* LOADER : fenetre dont les carreaux s'illuminent */
+#loader{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,var(--nuit),#081c23);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.7rem;transition:opacity .65s ease,visibility .65s;animation:loaderFailsafe .6s ease 3.2s forwards}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+.fenetre-loader{width:150px;height:190px;border:5px solid var(--bois);border-radius:6px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px;background:var(--bois);overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.carreau{background:#12333d;position:relative;overflow:hidden}
+.carreau::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(168,221,224,.85) 50%,transparent 70%);transform:translateX(-120%);animation:reflet 1.15s ease forwards}
+.carreau:nth-child(1)::after{animation-delay:.1s}.carreau:nth-child(2)::after{animation-delay:.3s}
+.carreau:nth-child(3)::after{animation-delay:.5s}.carreau:nth-child(4)::after{animation-delay:.7s}
+@keyframes reflet{to{transform:translateX(120%)}}
+.loader-nom{font-family:var(--titre);font-size:1.45rem;color:#fff;text-align:center;letter-spacing:.02em}
+.loader-nom small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--vitre);margin-top:.45rem}
+.loader-barre{width:170px;height:2px;background:rgba(255,255,255,.16);border-radius:2px;overflow:hidden}
+.loader-barre i{display:block;height:100%;width:0;background:var(--vitre);animation:remplir 1.5s ease forwards}
+@keyframes remplir{to{width:100%}}
+header{position:sticky;top:0;z-index:50;background:rgba(247,245,239,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--ligne);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 12px 34px -18px rgba(14,42,51,.35)}
+.nav{max-width:var(--max);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1.4rem}
+.logo{display:flex;align-items:center;gap:.8rem}
+.logo-mark{width:44px;height:44px;border:3px solid var(--bois);border-radius:5px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:var(--bois);overflow:hidden;flex:none}
+.logo-mark i{background:var(--nuit2)}
+.logo-mark i:nth-child(2){background:var(--vitre)}
+.logo b{font-family:var(--titre);font-size:1.08rem;display:block;line-height:1.15}
+.logo span{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.nav-links{display:flex;gap:1.7rem;font-size:.92rem;font-weight:500}
+.nav-links a{position:relative;padding:.2rem 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--bois);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:.55rem;background:var(--nuit);color:#fff;font-weight:600;padding:.85rem 1.55rem;border-radius:12px;border:2px solid var(--nuit);transition:transform .25s,background .25s,color .25s;cursor:pointer;font-size:.98rem}
+.btn:hover{background:transparent;color:var(--nuit);transform:translateY(-2px)}
+.btn.bois{background:var(--bois);border-color:var(--bois);color:#241708}
+.btn.bois:hover{background:transparent;color:var(--bois)}
+.btn.contour{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.contour:hover{background:#fff;color:var(--nuit)}
+.btn.petit{padding:.6rem 1.15rem;font-size:.9rem;border-radius:10px}
+section{padding:6.2rem 1.4rem}
+.wrap{max-width:var(--max);margin:auto}
+.surtitre{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:#9a743f;font-weight:700;display:flex;align-items:center;gap:.8rem}
+.surtitre::before{content:"";width:42px;height:2px;background:var(--bois)}
+h1,h2,h3{font-family:var(--titre);line-height:1.12;font-weight:650;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.3vw,3.2rem);margin:.9rem 0 1.1rem}
+h2 em{font-style:normal;color:#2e7d86;position:relative}
+.lead{font-size:1.13rem;color:var(--muted);max-width:62ch}
+/* hero plein ecran vitre */
+.hero{padding:0;position:relative;color:#fff;overflow:hidden;background:var(--nuit)}
+.hero-img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;opacity:.55}
+.hero-voile{position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,28,35,.94) 30%,rgba(14,42,51,.55) 65%,rgba(14,42,51,.18))}
+.hero-contenu{position:relative;z-index:2;max-width:var(--max);margin:auto;padding:7rem 1.4rem 6.4rem}
+.hero .surtitre{color:var(--vitre2)}.hero .surtitre::before{background:var(--vitre)}
+.hero h1{font-size:clamp(2.6rem,6vw,4.8rem);max-width:13ch;margin:1.1rem 0 1.3rem}
+.hero h1 .clair{color:var(--vitre2)}
+.hero p{color:#cfe0e1;font-size:1.15rem;max-width:56ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.2rem}
+.hero-bande{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.16);background:rgba(8,28,35,.55);backdrop-filter:blur(10px)}
+.hero-bande-in{max-width:var(--max);margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:1.5rem 1.4rem}
+.hero-bande b{font-family:var(--titre);display:block;color:#fff;font-size:1.02rem}
+.hero-bande span{color:#a9c4c6;font-size:.9rem}
+/* avant apres */
+.ba{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--ombre);aspect-ratio:16/8.2;background:#dfe7e7}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .avant-img{filter:grayscale(.8) brightness(.8) contrast(.95)}
+.ba .apres-wrap{position:absolute;inset:0}
+.ba-etiquette{position:absolute;top:1.1rem;z-index:4;background:rgba(14,42,51,.88);color:#fff;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;padding:.45rem .9rem;border-radius:8px}
+.ba-etiquette.g{left:1.1rem}.ba-etiquette.d{right:1.1rem;background:#2e7d86}
+.ba-handle{position:absolute;top:0;bottom:0;width:3px;background:#fff;z-index:5;transform:translateX(-50%);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.ba-handle::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:12px;background:#fff;color:var(--nuit);display:grid;place-items:center;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6;margin:0}
+.note-illustratif{font-size:.86rem;color:var(--muted);margin-top:.9rem;font-style:italic}
+/* services cartes inclinables */
+.services{background:var(--blanc2)}
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.6rem}
+.carte{background:#fff;border:1px solid var(--ligne);border-radius:18px;overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.carte:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:var(--ombre)}
+.carte .imgw{overflow:hidden;height:235px;position:relative}
+.carte .imgw::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-130%);transition:transform .9s ease}
+.carte:hover .imgw::after{transform:translateX(130%)}
+.carte img{height:100%;width:100%;object-fit:cover;transition:transform .8s}
+.carte:hover img{transform:scale(1.08)}
+.carte-corps{padding:1.5rem 1.6rem 1.7rem}
+.carte h3{font-size:1.32rem;margin-bottom:.55rem}
+.carte p{color:var(--muted);font-size:.97rem}
+.carte .tag{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#9a743f;font-weight:700}
+/* cle en main onglets */
+.cle{background:var(--nuit);color:#dcebee}
+.cle .lead{color:#a9c4c6}.cle h2 em{color:var(--vitre2)}
+.onglets{display:flex;flex-wrap:wrap;gap:.6rem;margin:2.4rem 0 1.6rem}
+.onglet{background:transparent;color:#c7dcdd;border:1px solid rgba(168,221,224,.35);padding:.65rem 1.25rem;border-radius:10px;cursor:pointer;font-family:var(--sans);font-size:.94rem;font-weight:600;transition:all .25s}
+.onglet:hover{border-color:var(--vitre);color:#fff}
+.onglet.actif{background:var(--vitre);border-color:var(--vitre);color:var(--nuit)}
+.panneau{display:none;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.panneau.actif{display:grid;animation:panneauIn .55s ease}
+@keyframes panneauIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.panneau img{border-radius:18px;height:425px;width:100%;object-fit:cover;border:1px solid rgba(168,221,224,.3)}
+.panneau h3{font-size:2rem;margin-bottom:1rem;color:#fff}
+.panneau p{color:#b9d0d2}
+.panneau ul{list-style:none;margin-top:1.3rem;display:grid;gap:.65rem}
+.panneau li{padding-left:1.8rem;position:relative;color:#e2efef}
+.panneau li::before{content:"";position:absolute;left:0;top:.34em;width:11px;height:11px;border:2px solid var(--bois2);border-radius:2px}
+/* galerie */
+.grille-galerie{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:205px;gap:1rem;margin-top:2.6rem}
+.grille-galerie figure{border-radius:16px;overflow:hidden;position:relative;cursor:zoom-in}
+.grille-galerie figure.grand{grid-column:span 2;grid-row:span 2}
+.grille-galerie img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.grille-galerie figure:hover img{transform:scale(1.07)}
+.grille-galerie figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem 1.1rem .9rem;background:linear-gradient(transparent,rgba(14,42,51,.85));color:#fff;font-family:var(--titre);font-size:.98rem}
+/* processus vertical */
+.etapes{margin-top:2.8rem;display:grid;gap:0;max-width:820px}
+.etape{display:grid;grid-template-columns:74px 1fr;gap:1.6rem;padding:1.7rem 0;border-bottom:1px solid var(--ligne);position:relative}
+.etape-num{width:58px;height:58px;border-radius:14px;background:var(--nuit);color:var(--vitre2);font-family:var(--titre);font-size:1.25rem;display:grid;place-items:center;transform:rotate(-4deg)}
+.etape h3{font-size:1.28rem;margin-bottom:.45rem}
+.etape p{color:var(--muted)}
+/* infos pratiques */
+.infos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.6rem}
+.info{border:1px solid var(--ligne);background:#fff;border-radius:18px;padding:1.7rem}
+.info .tag{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#9a743f;font-weight:700}
+.info b{font-family:var(--titre);font-size:1.45rem;display:block;margin:.6rem 0 .4rem}
+.info p{color:var(--muted);font-size:.96rem}
+.deux-col{display:grid;grid-template-columns:1fr 1fr;gap:3.4rem;align-items:start}
+.faq-item{border-bottom:1px solid var(--ligne)}
+.faq-q{width:100%;background:none;border:0;text-align:left;font-family:var(--titre);font-size:1.1rem;padding:1.25rem 2rem 1.25rem 0;cursor:pointer;position:relative;color:var(--texte)}
+.faq-q::after{content:"+";position:absolute;right:.2rem;top:50%;transform:translateY(-50%);font-size:1.5rem;color:#2e7d86;transition:transform .3s}
+.faq-item.ouvert .faq-q::after{transform:translateY(-50%) rotate(45deg)}
+.faq-r{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-item.ouvert .faq-r{max-height:260px}
+.faq-r p{padding:0 0 1.3rem;color:var(--muted)}
+.form-carte{background:#fff;border:1px solid var(--ligne);border-radius:22px;padding:2.4rem;box-shadow:var(--ombre)}
+.form-carte h3{font-size:1.65rem;margin-bottom:.6rem}
+.form-carte p{color:var(--muted);font-size:.96rem}
+.champ{margin-top:1.15rem}
+.champ label{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem;font-weight:600}
+.champ input,.champ select,.champ textarea{width:100%;padding:.85rem 1rem;border-radius:11px;border:1px solid var(--ligne);background:var(--blanc);color:var(--texte);font-family:var(--sans);font-size:1rem}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:2px solid var(--vitre);outline-offset:1px}
+.apercu-note{margin-top:1.2rem;background:rgba(127,196,201,.14);border:1px dashed #2e7d86;border-radius:11px;padding:.9rem 1.05rem;font-size:.9rem;color:#1d4a52}
+.form-carte .btn{width:100%;justify-content:center;margin-top:1.4rem}
+footer{background:#081c23;color:#93adb0;padding:3.4rem 1.4rem 2.2rem}
+.pied{max-width:var(--max);margin:auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.4rem}
+footer b{color:#fff;font-family:var(--titre);font-size:1.12rem}
+footer a:hover{color:var(--vitre2)}
+.pied-bas{max-width:var(--max);margin:2.4rem auto 0;border-top:1px solid rgba(255,255,255,.12);padding-top:1.4rem;font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.appel-flottant{position:fixed;right:1.1rem;bottom:1.1rem;z-index:55;box-shadow:0 16px 36px -12px rgba(0,0,0,.45)}
+#lightbox{position:fixed;inset:0;background:rgba(6,22,28,.93);z-index:120;display:none;place-items:center;padding:2rem}
+#lightbox.ouvert{display:grid}
+#lightbox img{max-height:78vh;border-radius:14px}
+#lightboxCap{color:#dcebee;text-align:center;margin-top:1rem;font-family:var(--titre)}
+#lightboxClose{position:absolute;top:1.2rem;right:1.4rem;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.8,.2,1)}
+.reveal.gauche{transform:translateX(-44px)}.reveal.droite{transform:translateX(44px)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:960px){.panneau,.deux-col{grid-template-columns:1fr}.cartes,.infos{grid-template-columns:1fr 1fr}.grille-galerie{grid-template-columns:1fr 1fr}.nav-links{display:none}.hero-bande-in{grid-template-columns:1fr}.pied{grid-template-columns:1fr}}
+@media(max-width:600px){.cartes,.infos{grid-template-columns:1fr}section{padding:4.2rem 1.1rem}.ba{aspect-ratio:4/3.4}.etape{grid-template-columns:58px 1fr;gap:1rem}}
+@media(max-width:600px){.nav{padding:.6rem .8rem;gap:.5rem}.logo{gap:.5rem;min-width:0;flex:1}.logo-mark{width:32px;height:32px;border-width:2px}.logo b{font-size:.8rem;white-space:normal;line-height:1.15}.logo>span>span{display:none}.btn.petit{padding:.5rem .65rem;font-size:.8rem;white-space:nowrap;flex:none}.grille-galerie{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* sections supplementaires Theroux */
+.signes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:2.6rem}
+.signe{border:1px solid var(--ligne);background:#fff;border-radius:18px;padding:1.7rem;transition:transform .35s,box-shadow .35s;position:relative;overflow:hidden}
+.signe::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--vitre),var(--bois))}
+.signe:hover{transform:translateY(-6px);box-shadow:var(--ombre)}
+.signe b{font-family:var(--titre);font-size:1.18rem;display:block;margin-bottom:.55rem}
+.signe p{color:var(--muted);font-size:.96rem}
+.tableau{width:100%;border-collapse:collapse;margin-top:2.2rem;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 18px 44px -26px rgba(14,42,51,.4)}
+.tableau th,.tableau td{padding:1.05rem 1.25rem;text-align:left;border-bottom:1px solid var(--ligne);font-size:.97rem;vertical-align:top}
+.tableau th{background:var(--nuit);color:#fff;font-family:var(--titre);font-weight:600}
+.tableau tr:last-child td{border-bottom:0}
+.tableau td:first-child{font-weight:600}
+.entretien{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.6rem}
+.moment{border-radius:18px;padding:1.6rem;background:var(--blanc2);border:1px solid var(--ligne);transition:transform .35s,background .35s}
+.moment:hover{transform:translateY(-6px) rotate(.5deg);background:#fff}
+.moment b{font-family:var(--titre);font-size:1.22rem;color:#2e7d86;display:block;margin-bottom:.6rem}
+.moment p{color:var(--muted);font-size:.95rem}
+.zone-bande{background:linear-gradient(120deg,var(--nuit),var(--nuit2));color:#dcebee;border-radius:22px;padding:3rem;display:grid;grid-template-columns:1.2fr .8fr;gap:2.4rem;align-items:center}
+.zone-bande h2{color:#fff;margin-top:0}
+.zone-bande p{color:#a9c4c6}
+.zone-bande img{border-radius:16px;height:320px;width:100%;object-fit:cover}
+@media(max-width:960px){.signes,.entretien{grid-template-columns:1fr 1fr}.zone-bande{grid-template-columns:1fr;padding:2rem}}
+@media(max-width:600px){.signes,.entretien{grid-template-columns:1fr}.tableau th,.tableau td{padding:.8rem}}
+
+.checklist-section{background:#fff}
+.checklist{display:grid;gap:.8rem}
+.check-item{display:flex;gap:1rem;align-items:flex-start;background:var(--blanc);border:1px solid var(--ligne);border-radius:14px;padding:1.1rem 1.25rem;cursor:pointer;transition:transform .3s,border-color .3s,box-shadow .3s}
+.check-item:hover{transform:translateX(6px);border-color:#2e7d86}
+.check-item input{width:22px;height:22px;accent-color:#2e7d86;margin-top:.2rem;flex:none;cursor:pointer}
+.check-item b{font-family:var(--titre);font-size:1.08rem;display:block}
+.check-item small{color:var(--muted);font-size:.92rem}
+.check-item:has(input:checked){border-color:#2e7d86;box-shadow:0 14px 30px -20px rgba(46,125,134,.55)}
+.progress-wrap{height:10px;background:rgba(14,42,51,.12);border-radius:999px;overflow:hidden;margin-top:2rem}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#2e7d86,var(--vitre));border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.progress-label{margin-top:.8rem;color:var(--muted);font-size:.95rem;font-style:italic}
+</style>
+</head>
+<body>
+<div class="bandeau">Maquette personnalisée — proposition de refonte préparée pour Rénovation Simon Théroux. Site de démonstration non officiel.</div>
+
+<div id="loader" aria-hidden="true">
+  <div class="fenetre-loader"><span class="carreau"></span><span class="carreau"></span><span class="carreau"></span><span class="carreau"></span></div>
+  <div class="loader-nom">Rénovation Simon Théroux<small>Portes et fenêtres clé en main</small></div>
+  <div class="loader-barre"><i></i></div>
+</div>
+
+<header id="siteHeader"><div class="nav">
+  <a class="logo" href="#accueil"><span class="logo-mark"><i></i><i></i><i></i><i></i></span><span><b>Rénovation Simon Théroux</b><span>Sainte-Victoire-de-Sorel</span></span></a>
+  <nav class="nav-links"><a href="#transformation">Transformation</a><a href="#services">Services</a><a href="#cle-en-main">Clé en main</a><a href="#realisations">Inspirations</a><a href="#faq">Questions</a></nav>
+  <a class="btn petit" href="tel:+14508806350">450-880-6350</a>
+</div></header>
+
+<main id="accueil">
+<section class="hero">
+  <img class="hero-img" data-parallax="0.05" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1900&auto=format&fit=crop" alt="Photo illustrative — maison lumineuse avec grandes fenêtres">
+  <div class="hero-voile"></div>
+  <div class="hero-contenu">
+    <p class="surtitre">Portes et fenêtres · Sainte-Victoire-de-Sorel</p>
+    <h1>De nouvelles fenêtres, <span class="clair">une maison qui respire.</span></h1>
+    <p>Rénovation Simon Théroux remplace vos portes et fenêtres en service clé en main, dans le secteur de Sorel-Tracy. Vos projets méritent une vitrine à leur hauteur : voici à quoi elle pourrait ressembler.</p>
+    <div class="hero-cta"><a class="btn bois" href="#soumission">Demander une soumission</a><a class="btn contour" href="#services">Voir les services</a></div>
+  </div>
+  <div class="hero-bande"><div class="hero-bande-in">
+    <div><b>Clé en main</b><span>Portes et fenêtres, de bout en bout</span></div>
+    <div><b>Clé en main</b><span>Un seul interlocuteur</span></div>
+    <div><b>Sainte-Victoire-de-Sorel</b><span>Secteur Sorel-Tracy</span></div>
+  </div></div>
+</section>
+
+<section id="transformation"><div class="wrap">
+  <p class="surtitre reveal">Avant / après</p>
+  <h2 class="reveal">Glissez pour voir <em>la lumière revenir.</em></h2>
+  <p class="lead reveal">Un comparateur pour imaginer l'effet de nouvelles portes et fenêtres sur une façade. Vos vraies réalisations prendraient ici toute la place.</p>
+  <div class="ba reveal" style="margin-top:2.4rem">
+    <img class="avant-img" src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=1600&auto=format&fit=crop" alt="Photo illustrative — façade avant transformation">
+    <div class="apres-wrap" id="baAfter"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=1600&auto=format&fit=crop" alt="Photo illustrative — façade après transformation"></div>
+    <span class="ba-etiquette g">Avant</span><span class="ba-etiquette d">Après</span>
+    <div class="ba-handle" id="baHandle"></div>
+    <input type="range" id="baRange" min="4" max="96" value="52" aria-label="Comparer avant et après (illustratif)">
+  </div>
+  <p class="note-illustratif">Comparateur illustratif : photos d'inspiration, pas des réalisations de Rénovation Simon Théroux.</p>
+</div></section>
+
+<section class="services" id="services"><div class="wrap">
+  <p class="surtitre reveal">Services</p>
+  <h2 class="reveal">Portes, fenêtres, <em>et la tranquillité</em> qui vient avec.</h2>
+  <p class="lead reveal">Remplacement de portes et fenêtres, installation et rénovation, en service clé en main.</p>
+  <div class="cartes"><article class="carte reveal"><div class="imgw"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=900&auto=format&fit=crop" alt="Photo illustrative — portes" loading="lazy"></div><div class="carte-corps"><span class="tag">Remplacement</span><h3>Portes</h3><p>Remplacement de portes, pris en charge de bout en bout dans le service clé en main.</p></div></article><article class="carte reveal"><div class="imgw"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=900&auto=format&fit=crop" alt="Photo illustrative — fenêtres" loading="lazy"></div><div class="carte-corps"><span class="tag">Remplacement</span><h3>Fenêtres</h3><p>Remplacement et installation de fenêtres pour redonner lumière et confort à la maison.</p></div></article><article class="carte reveal"><div class="imgw"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=900&auto=format&fit=crop" alt="Photo illustrative — clé en main" loading="lazy"></div><div class="carte-corps"><span class="tag">Rénovation</span><h3>Clé en main</h3><p>Un seul interlocuteur, du premier appel à la finition : c'est l'esprit du service clé en main.</p></div></article></div>
+</div></section>
+
+<section class="cle" id="cle-en-main"><div class="wrap">
+  <p class="surtitre reveal" style="color:var(--vitre2)">Le clé en main, en détail</p>
+  <h2 class="reveal">Un projet, <em>un interlocuteur.</em></h2>
+  <p class="lead reveal">Choisissez un volet pour voir ce qu'il comprend.</p>
+  <div class="onglets reveal" role="tablist"><button class="onglet actif" data-tab="portes" aria-selected="true">Portes</button><button class="onglet" data-tab="fenetres" aria-selected="false">Fenêtres</button><button class="onglet" data-tab="reno" aria-selected="false">Rénovation</button></div>
+  <div class="panneau actif" data-panel="portes"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=1200&auto=format&fit=crop" alt="Photo illustrative — vos portes, remplacées sans casse-tête" loading="lazy"><div><h3>Vos portes, remplacées sans casse-tête</h3><p>Le remplacement de portes fait partie du service clé en main : on s'occupe du projet pour que vous n'ayez qu'à profiter du résultat.</p><ul><li>Remplacement de portes</li><li>Service clé en main</li><li>Entrepreneur en rénovation</li></ul><p style="margin-top:1.4rem"><a class="btn bois petit" href="#soumission">Demander une soumission</a></p></div></div><div class="panneau" data-panel="fenetres"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1200&auto=format&fit=crop" alt="Photo illustrative — des fenêtres qui changent la pièce" loading="lazy"><div><h3>Des fenêtres qui changent la pièce</h3><p>Installation et remplacement de fenêtres : plus de lumière, un intérieur qui respire, une façade qui se redresse.</p><ul><li>Installation de fenêtres</li><li>Remplacement de fenêtres</li><li>Service clé en main</li></ul><p style="margin-top:1.4rem"><a class="btn bois petit" href="#soumission">Demander une soumission</a></p></div></div><div class="panneau" data-panel="reno"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=1200&auto=format&fit=crop" alt="Photo illustrative — la rénovation, un interlocuteur" loading="lazy"><div><h3>La rénovation, un interlocuteur</h3><p>Catégories rénovation et entrepreneur : un projet mené par la même personne, du début à la fin.</p><ul><li>Rénovation résidentielle</li><li>Un seul interlocuteur</li><li>Suivi de projet personnalisé</li></ul><p style="margin-top:1.4rem"><a class="btn bois petit" href="#soumission">Demander une soumission</a></p></div></div>
+</div></section>
+
+<section id="realisations"><div class="wrap">
+  <p class="surtitre reveal">Inspirations</p>
+  <h2 class="reveal">La vitrine que <em>vos chantiers</em> méritent.</h2>
+  <p class="lead reveal">Cliquez une image pour l'agrandir. Dans la version finale, ce sont vos photos de projets qui parleraient, avant et après.</p>
+  <div class="grille-galerie reveal"><figure class="grand" data-zoom="Façade et fenêtres — inspiration (photo illustrative)"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1100&auto=format&fit=crop" alt="Photo illustrative — façade et fenêtres — inspiration" loading="lazy"><figcaption>Façade et fenêtres — inspiration</figcaption></figure><figure class="" data-zoom="Lumière intérieure — inspiration (photo illustrative)"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1100&auto=format&fit=crop" alt="Photo illustrative — lumière intérieure — inspiration" loading="lazy"><figcaption>Lumière intérieure — inspiration</figcaption></figure><figure class="" data-zoom="Salon lumineux — inspiration (photo illustrative)"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1100&auto=format&fit=crop" alt="Photo illustrative — salon lumineux — inspiration" loading="lazy"><figcaption>Salon lumineux — inspiration</figcaption></figure><figure class="" data-zoom="Intérieur rénové — inspiration (photo illustrative)"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1100&auto=format&fit=crop" alt="Photo illustrative — intérieur rénové — inspiration" loading="lazy"><figcaption>Intérieur rénové — inspiration</figcaption></figure><figure class="" data-zoom="Maison et entrée — inspiration (photo illustrative)"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=1100&auto=format&fit=crop" alt="Photo illustrative — maison et entrée — inspiration" loading="lazy"><figcaption>Maison et entrée — inspiration</figcaption></figure><figure class="" data-zoom="Résidence — inspiration (photo illustrative)"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=1100&auto=format&fit=crop" alt="Photo illustrative — résidence — inspiration" loading="lazy"><figcaption>Résidence — inspiration</figcaption></figure><figure class="" data-zoom="Détail extérieur — inspiration (photo illustrative)"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=1100&auto=format&fit=crop" alt="Photo illustrative — détail extérieur — inspiration" loading="lazy"><figcaption>Détail extérieur — inspiration</figcaption></figure></div>
+  <p class="note-illustratif">Galerie illustrative : photos d'inspiration libres de droits, pas des réalisations de Rénovation Simon Théroux.</p>
+</div></section>
+
+<section style="background:var(--blanc2)"><div class="wrap">
+  <p class="surtitre reveal">Déroulement</p>
+  <h2 class="reveal">Du premier appel <em>à la dernière finition.</em></h2>
+  <div class="etapes">
+    <div class="etape reveal"><span class="etape-num">1</span><div><h3>Premier appel</h3><p>Vous décrivez le projet : portes, fenêtres ou rénovation. On prend le temps de comprendre le besoin.</p></div></div>
+    <div class="etape reveal"><span class="etape-num">2</span><div><h3>Soumission claire</h3><p>Une proposition qui explique ce qui sera fait, dans l'esprit clé en main : pas de zones grises.</p></div></div>
+    <div class="etape reveal"><span class="etape-num">3</span><div><h3>Remplacement et installation</h3><p>Les travaux sont réalisés avec soin, du début à la fin.</p></div></div>
+    <div class="etape reveal"><span class="etape-num">4</span><div><h3>Vous profitez du résultat</h3><p>Une maison plus lumineuse, des portes et fenêtres neuves, sans avoir eu à coordonner le chantier.</p></div></div>
+  </div>
+  <div class="infos">
+    <div class="info reveal"><span class="tag">Services</span><b>Portes et fenêtres</b><p>Remplacement et installation, service clé en main.</p></div>
+    <div class="info reveal"><span class="tag">Secteur</span><b>Sainte-Victoire-de-Sorel</b><p>Basé à Sainte-Victoire-de-Sorel, dans le secteur de Sorel-Tracy.</p></div>
+    <div class="info reveal"><span class="tag">Contact</span><b>450-880-6350</b><p>Appelez pour discuter de votre projet.</p></div>
+  </div>
+</div></section>
+
+
+<section><div class="wrap">
+  <p class="surtitre reveal">Signes à surveiller</p>
+  <h2 class="reveal">Quand vos portes et fenêtres <em>demandent de l'aide.</em></h2>
+  <p class="lead reveal">Quelques signes courants qui indiquent qu'un remplacement vaut la peine d'être discuté. Un appel suffit pour en parler avec l'entrepreneur.</p>
+  <div class="signes">
+    <article class="signe reveal"><b>Courants d'air</b><p>Si l'air passe autour des cadres, l'étanchéité n'y est plus. Le confort des pièces en prend un coup, saison après saison.</p></article>
+    <article class="signe reveal"><b>Condensation répétée</b><p>Une buée persistante entre les vitres signale souvent que le vitrage a fait son temps.</p></article>
+    <article class="signe reveal"><b>Ouverture difficile</b><p>Une fenêtre qui force ou une porte qui accroche, c'est le quotidien qui devient désagréable.</p></article>
+    <article class="signe reveal"><b>Cadres fatigués</b><p>Bois ramolli, joints ouverts ou finition qui s'effrite : la structure autour de l'ouverture mérite un oeil d'entrepreneur.</p></article>
+    <article class="signe reveal"><b>Bruit extérieur</b><p>Si la rue s'entend comme si la fenêtre était ouverte, le remplacement change l'ambiance de la maison.</p></article>
+    <article class="signe reveal"><b>Façade défraîchie</b><p>De nouvelles portes et fenêtres redonnent une allure nette à toute la façade, en un seul projet clé en main.</p></article>
+  </div>
+
+  <h2 class="reveal" style="margin-top:4.5rem">Portes ou fenêtres : <em>par où commencer ?</em></h2>
+  <table class="tableau reveal">
+    <tr><th>Projet</th><th>Ce que ça change</th><th>Service</th></tr>
+    <tr><td>Remplacement de fenêtres</td><td>Lumière, confort et allure de la façade</td><td>Installation et remplacement, clé en main</td></tr>
+    <tr><td>Remplacement de portes</td><td>Entrée plus accueillante et fonctionnelle</td><td>Remplacement pris en charge de bout en bout</td></tr>
+    <tr><td>Portes et fenêtres ensemble</td><td>Une façade cohérente, un seul chantier</td><td>Un interlocuteur pour l'ensemble du projet</td></tr>
+    <tr><td>Rénovation plus large</td><td>Le projet s'inscrit dans une rénovation complète</td><td>Service clé en main</td></tr>
+  </table>
+</div></section>
+
+<section style="background:var(--blanc2)"><div class="wrap">
+  <p class="surtitre reveal">Après l'installation</p>
+  <h2 class="reveal">Des ouvertures neuves, <em>à entretenir simplement.</em></h2>
+  <div class="entretien">
+    <article class="moment reveal"><b>Printemps</b><p>Ouvrez grand, vérifiez les mécanismes et nettoyez les rails et cadres après l'hiver.</p></article>
+    <article class="moment reveal"><b>Été</b><p>Profitez de la lumière et de l'aération. Un coup d'oeil aux joints extérieurs suffit.</p></article>
+    <article class="moment reveal"><b>Automne</b><p>Inspectez les coupe-froid et les seuils avant la saison froide.</p></article>
+    <article class="moment reveal"><b>Hiver</b><p>Surveillez la condensation intérieure et gardez les mécanismes libres de glace.</p></article>
+  </div>
+  <div class="zone-bande reveal" style="margin-top:3.4rem">
+    <div>
+      <p class="surtitre" style="color:var(--vitre2)">Secteur</p>
+      <h2>Sainte-Victoire-de-Sorel, secteur Sorel-Tracy</h2>
+      <p>Rénovation Simon Théroux est basée à Sainte-Victoire-de-Sorel. Pour un projet de portes et fenêtres clé en main dans le secteur, appelez-nous pour en discuter.</p>
+      <p style="margin-top:1.6rem"><a class="btn bois" href="tel:+14508806350">450-880-6350</a></p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=1100&auto=format&fit=crop" alt="Photo illustrative — résidence" loading="lazy">
+  </div>
+</div></section>
+
+
+<section class="checklist-section"><div class="wrap deux-col">
+  <div class="reveal gauche">
+    <p class="surtitre">Avant la soumission</p>
+    <h2>Préparez votre appel, <em>ouverture par ouverture.</em></h2>
+    <p class="lead">Cinq éléments simples à rassembler avant l'appel. Plus le projet est clair, plus la soumission clé en main est précise.</p>
+    <div class="progress-wrap" aria-hidden="true"><div class="progress-bar" id="checkProgress"></div></div>
+    <p class="progress-label" id="checkLabel">Cochez ce qui s'applique à votre projet.</p>
+    <p style="margin-top:1.6rem"><a class="btn bois " href="tel:+14508806350">Appeler Rénovation Simon Théroux</a></p>
+  </div>
+  <div class="checklist reveal droite"><label class="check-item"><input type="checkbox" class="check-box"><span><b>Portes, fenêtres ou les deux</b><small>Le périmètre du remplacement envisagé.</small></span></label><label class="check-item"><input type="checkbox" class="check-box"><span><b>Nombre d'ouvertures</b><small>Un compte approximatif suffit pour démarrer la discussion.</small></span></label><label class="check-item"><input type="checkbox" class="check-box"><span><b>Signes observés</b><small>Courants d'air, condensation, ouverture difficile, cadres fatigués.</small></span></label><label class="check-item"><input type="checkbox" class="check-box"><span><b>Style souhaité</b><small>Le rendu que vous imaginez pour la façade et l'intérieur.</small></span></label><label class="check-item"><input type="checkbox" class="check-box"><span><b>Échéancier visé</b><small>Le moment où vous aimeriez profiter du résultat.</small></span></label></div>
+</div></section>
+<section id="faq"><div class="wrap deux-col">
+  <div class="reveal gauche">
+    <p class="surtitre">Questions fréquentes</p>
+    <h2>Avant de <em>nous appeler</em></h2>
+    <div class="faq-item"><button class="faq-q" type="button">Que comprend le service clé en main ?</button><div class="faq-r"><p>Le remplacement de portes et de fenêtres pris en charge de bout en bout, avec un seul interlocuteur pour votre projet de rénovation.</p></div></div><div class="faq-item"><button class="faq-q" type="button">Où êtes-vous situés ?</button><div class="faq-r"><p>À Sainte-Victoire-de-Sorel, dans le secteur de Sorel-Tracy. Appelez-nous pour discuter de votre projet.</p></div></div><div class="faq-item"><button class="faq-q" type="button">Comment vous joindre ?</button><div class="faq-r"><p>Au 450-880-6350, ou via le formulaire de soumission ci-dessous.</p></div></div>
+  </div>
+  <div class="form-carte reveal droite" id="soumission">
+    <h3>Demander une soumission</h3>
+    <p>Décrivez votre projet en quelques lignes. Pour nous parler dès maintenant : <a href="tel:+14508806350" style="font-weight:600">450-880-6350</a>.</p>
+    <form id="formDemo" action="#" method="post" novalidate>
+      <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" type="text" autocomplete="name" placeholder="Votre nom"></div>
+      <div class="champ"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="Votre numéro"></div>
+      <div class="champ"><label for="type">Type de projet</label><select id="type" name="type"><option>Remplacement de fenêtres</option><option>Remplacement de portes</option><option>Portes et fenêtres</option><option>Rénovation</option></select></div>
+      <div class="champ"><label for="msg">Votre projet</label><textarea id="msg" name="msg" rows="4" placeholder="Nombre de fenêtres, type de porte, échéancier..."></textarea></div>
+      <button class="btn" type="submit">Envoyer ma demande</button>
+      <p class="apercu-note" id="formNote" hidden>Aperçu seulement : ce formulaire de démonstration ne transmet rien. Dans la version finale, votre demande arriverait directement chez Rénovation Simon Théroux.</p>
+      <p class="apercu-note">Formulaire en aperçu : aucune transmission réelle sur cette maquette.</p>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="pied">
+  <div><b>Rénovation Simon Théroux</b><p style="margin-top:.7rem">Remplacement de portes et fenêtres, service clé en main à Sainte-Victoire-de-Sorel, secteur Sorel-Tracy.</p></div>
+  <div><b>Services</b><p style="margin-top:.7rem">Remplacement de portes<br>Remplacement de fenêtres<br>Installation de fenêtres<br>Rénovation clé en main</p></div>
+  <div><b>Nous joindre</b><p style="margin-top:.7rem"><a href="tel:+14508806350">450-880-6350</a><br>Sainte-Victoire-de-Sorel<br>Secteur Sorel-Tracy</p></div>
+</div>
+<div class="pied-bas"><span>© <span id="annee">2026</span> Rénovation Simon Théroux — maquette de démonstration non officielle.</span><span>Photos illustratives libres de droits.</span></div>
+</footer>
+
+<a class="btn bois appel-flottant" href="tel:+14508806350">Appeler</a>
+<div id="lightbox" role="dialog" aria-label="Image agrandie"><button id="lightboxClose" aria-label="Fermer">×</button><div><img id="lightboxImg" src="" alt=""><p id="lightboxCap"></p></div></div>
+<script>
+(function(){
+  var loader=document.getElementById('loader');
+  function hideLoader(){ if(!loader) return; loader.classList.add('done'); setTimeout(function(){ loader.style.display='none'; },700); }
+  window.addEventListener('load',function(){ setTimeout(hideLoader,900); });
+  setTimeout(hideLoader,2400); /* failsafe si JS lent ou image bloquee */
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  /* comparateur avant/apres */
+  var range=document.getElementById('baRange'), after=document.getElementById('baAfter'), handle=document.getElementById('baHandle');
+  function setBA(v){ if(after) after.style.clipPath='inset(0 0 0 '+v+'%)'; if(handle) handle.style.left=v+'%'; }
+  if(range){ range.addEventListener('input',function(){ setBA(range.value); }); setBA(range.value); }
+  /* onglets services */
+  var tabs=document.querySelectorAll('[data-tab]'), panels=document.querySelectorAll('[data-panel]');
+  tabs.forEach(function(t){ t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.classList.remove('actif'); x.setAttribute('aria-selected','false');});
+    panels.forEach(function(p){p.classList.remove('actif');});
+    t.classList.add('actif'); t.setAttribute('aria-selected','true');
+    var p=document.querySelector('[data-panel="'+t.getAttribute('data-tab')+'"]'); if(p) p.classList.add('actif');
+  });});
+  /* faq */
+  document.querySelectorAll('.faq-q').forEach(function(q){ q.addEventListener('click',function(){
+    var item=q.parentElement, open=item.classList.contains('ouvert');
+    document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('ouvert');});
+    if(!open) item.classList.add('ouvert');
+  });});
+  /* galerie: clic = agrandir dans une visionneuse simple */
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lightboxImg'), lbCap=document.getElementById('lightboxCap');
+  document.querySelectorAll('[data-zoom]').forEach(function(fig){ fig.addEventListener('click',function(){
+    var im=fig.querySelector('img'); if(!im||!lb) return;
+    lbImg.src=im.src; lbImg.alt=im.alt; lbCap.textContent=fig.getAttribute('data-zoom'); lb.classList.add('ouvert'); document.body.style.overflow='hidden';
+  });});
+  function closeLB(){ if(lb){lb.classList.remove('ouvert'); document.body.style.overflow='';} }
+  if(lb){ lb.addEventListener('click',function(e){ if(e.target===lb||e.target.id==='lightboxClose') closeLB(); }); }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeLB(); });
+  /* parallaxe douce */
+  var px=document.querySelectorAll('[data-parallax]');
+  var ticking=false;
+  function onScroll(){ if(ticking) return; ticking=true; requestAnimationFrame(function(){
+    var y=window.scrollY||0;
+    px.forEach(function(el){ var f=parseFloat(el.getAttribute('data-parallax'))||0.08; el.style.transform='translateY('+(y*f)+'px)'; });
+    var hd=document.getElementById('siteHeader'); if(hd) hd.classList.toggle('scrolled',y>40);
+    ticking=false;
+  });}
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  /* formulaire neutralise */
+  var form=document.getElementById('formDemo');
+  if(form){ form.addEventListener('submit',function(e){ e.preventDefault();
+    var note=document.getElementById('formNote'); if(note){ note.hidden=false; note.scrollIntoView({behavior:'smooth',block:'center'}); }
+  });}
+  /* compteur anime (valeur reelle seulement) */
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target=parseInt(el.getAttribute('data-count'),10), started=false;
+    var cio=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting&&!started){ started=true;
+      var t0=null; function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/1400,1); el.textContent=Math.round(target*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step); cio.disconnect();
+    }}); },{threshold:.5});
+    cio.observe(el);
+  });
+  /* annee pied de page */
+  var yr=document.getElementById('annee'); if(yr) yr.textContent=new Date().getFullYear();
+})();
+</script>
+
+<script>
+(function(){
+  var boxes=document.querySelectorAll('.check-box');
+  var bar=document.getElementById('checkProgress');
+  var label=document.getElementById('checkLabel');
+  function maj(){
+    var n=0; boxes.forEach(function(b){ if(b.checked) n++; });
+    var pct=boxes.length?Math.round(n/boxes.length*100):0;
+    if(bar) bar.style.width=pct+'%';
+    if(label){
+      if(n===0) label.textContent="Cochez ce qui s'applique à votre projet.";
+      else if(n<boxes.length) label.textContent=n+" élément(s) coché(s) : de quoi nourrir un premier appel bien préparé.";
+      else label.textContent="Tout est coché : votre projet est prêt à être discuté en détail.";
+    }
+  }
+  boxes.forEach(function(b){ b.addEventListener('change',maj); });
+  maj();
+})();
+</script>
+</body>
+</html>
