@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KJ Conteneurs — Vente de conteneurs neufs et usagés en Estrie, livraison 7 jours sur 7 partout au Québec</title>
+<meta name="description" content="KJ Conteneurs, la référence en Estrie : vente de conteneurs maritimes neufs et usagés, dont le 40 pieds High Cube multi-portes (4 portes latérales). Livraison 7 jours sur 7 partout au Québec. 873-682-5954.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --petrole:#052730; --petrole2:#083845; --petrole3:#0b4a5a;
+  --turquoise:#0e8a96; --turquoise2:#17b6c4; --jaune:#f2b705; --jaune2:#ffcf3d;
+  --sable:#f3efe4; --sable2:#faf7ee; --encre:#10222a; --gris:#5d6f76;
+  --ligne:rgba(16,34,42,.13); --ligne-claire:rgba(243,239,228,.18);
+  --rayon:16px; --ombre:0 26px 60px rgba(4,32,40,.24);
+  --font-titre:"Barlow Condensed",system-ui,sans-serif;
+  --font-texte:"Barlow",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-texte);color:var(--encre);background:var(--sable2);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--jaune);color:var(--petrole)}
+h1,h2,h3,h4{font-family:var(--font-titre);line-height:1.02;letter-spacing:.01em;text-transform:uppercase}
+.conteneur{width:min(1240px,92%);margin:0 auto}
+.mono{font-family:var(--font-mono)}
+.corruge{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.055) 0 10px,rgba(0,0,0,.10) 10px 20px)}
+
+/* ================= LOADER : les portes du conteneur s'ouvrent ================= */
+#loader{position:fixed;inset:0;z-index:3000;background:var(--petrole);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;color:var(--sable);
+  animation:loaderFailsafe .6s ease 2.8s forwards}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#loader.sortie{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility .55s}
+.loader-boite{position:relative;width:min(340px,78vw);height:150px;perspective:900px}
+.loader-caisse{position:absolute;inset:0;border:3px solid var(--turquoise2);border-radius:8px;overflow:hidden;background:var(--petrole2)}
+.loader-caisse::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 12px,rgba(0,0,0,.16) 12px 24px)}
+.loader-kj{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-titre);font-weight:800;font-size:4.6rem;letter-spacing:.08em;color:var(--jaune);
+  opacity:0;transform:scale(.82);animation:loaderKJ .7s cubic-bezier(.2,1.4,.4,1) .75s forwards}
+@keyframes loaderKJ{to{opacity:1;transform:scale(1)}}
+.loader-porte{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(180deg,var(--turquoise),var(--petrole3));z-index:2;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.09) 0 9px,rgba(0,0,0,.18) 9px 18px),linear-gradient(180deg,var(--turquoise),var(--petrole3))}
+.loader-porte.gauche{left:0;transform-origin:left center;animation:porteG 1s cubic-bezier(.7,0,.3,1) .45s forwards}
+.loader-porte.droite{right:0;transform-origin:right center;animation:porteD 1s cubic-bezier(.7,0,.3,1) .45s forwards}
+@keyframes porteG{to{transform:rotateY(-104deg)}}
+@keyframes porteD{to{transform:rotateY(104deg)}}
+.loader-porte::after{content:"";position:absolute;top:12%;bottom:12%;width:5px;border-radius:3px;background:var(--jaune)}
+.loader-porte.gauche::after{right:12px}
+.loader-porte.droite::after{left:12px}
+.loader-nom{font-family:var(--font-titre);font-weight:700;font-size:clamp(1.6rem,5vw,2.4rem);letter-spacing:.22em;text-transform:uppercase;text-align:center}
+.loader-nom span{color:var(--jaune)}
+.loader-sous{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(243,239,228,.65);text-align:center;margin-top:-18px}
+.loader-barre{width:min(340px,78vw);height:6px;border-radius:99px;background:rgba(243,239,228,.16);overflow:hidden}
+.loader-barre i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--turquoise2),var(--jaune));animation:loaderRempli 1.7s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes loaderRempli{to{width:100%}}
+
+/* ================= BANDEAU MAQUETTE + HEADER ================= */
+.bandeau-maquette{background:var(--jaune);color:var(--petrole);text-align:center;font-family:var(--font-mono);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:7px 12px;position:relative;z-index:60}
+header{position:sticky;top:0;z-index:50;background:rgba(5,39,48,.94);backdrop-filter:blur(12px);color:var(--sable);border-bottom:1px solid var(--ligne-claire);transition:box-shadow .3s}
+header.ombre{box-shadow:0 14px 40px rgba(4,32,40,.35)}
+.header-in{display:flex;align-items:center;gap:22px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:13px;flex-shrink:0}
+.logo-boite{width:52px;height:52px;border-radius:10px;background:linear-gradient(150deg,var(--turquoise),var(--petrole3));border:2px solid var(--turquoise2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  font-family:var(--font-titre);font-weight:800;font-size:1.45rem;color:var(--jaune);letter-spacing:.04em}
+.logo-boite::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 5px,rgba(0,0,0,.22) 5px 10px)}
+.logo-txt{line-height:1.05}
+.logo-txt b{font-family:var(--font-titre);font-weight:800;font-size:1.55rem;letter-spacing:.1em;text-transform:uppercase;display:block}
+.logo-txt b span{color:var(--jaune)}
+.logo-txt small{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(243,239,228,.66)}
+nav.principal{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:.95rem}
+nav.principal a{position:relative;padding:4px 0;color:rgba(243,239,228,.88)}
+nav.principal a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--jaune);border-radius:2px;transition:width .3s}
+nav.principal a:hover{color:#fff}
+nav.principal a:hover::after{width:100%}
+.header-tel{display:flex;align-items:center;gap:10px;background:var(--jaune);color:var(--petrole);font-weight:700;padding:11px 18px;border-radius:99px;white-space:nowrap;transition:transform .25s,background .25s}
+.header-tel:hover{background:var(--jaune2);transform:translateY(-2px)}
+.header-tel svg{width:17px;height:17px;flex-shrink:0}
+.burger{display:none;margin-left:auto;background:none;border:2px solid var(--ligne-claire);border-radius:10px;width:46px;height:46px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger i{display:block;width:20px;height:2.5px;background:var(--sable);border-radius:2px;transition:.3s}
+.burger.ouvert i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger.ouvert i:nth-child(2){opacity:0}
+.burger.ouvert i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+nav.mobile{display:none;flex-direction:column;gap:4px;padding:8px 4% 20px;border-top:1px solid var(--ligne-claire)}
+nav.mobile a{padding:12px 8px;font-family:var(--font-titre);font-size:1.35rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid rgba(243,239,228,.08)}
+nav.mobile .header-tel{justify-content:center;margin-top:14px;font-family:var(--font-texte);font-size:1rem;text-transform:none;letter-spacing:0}
+nav.mobile.visible{display:flex}
+
+/* ================= HERO ================= */
+.hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;color:var(--sable);overflow:hidden;background:var(--petrole)}
+.hero-photo{position:absolute;inset:-12% 0;background:url("https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=2000&q=80&auto=format&fit=crop") center/cover no-repeat;will-change:transform;transform:scale(1.06)}
+.hero-voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,39,48,.42) 0%,rgba(5,39,48,.28) 38%,rgba(5,39,48,.93) 88%),linear-gradient(90deg,rgba(5,39,48,.72) 0%,rgba(5,39,48,0) 62%)}
+.hero-in{position:relative;z-index:2;width:min(1240px,92%);margin:0 auto;padding:150px 0 0}
+.hero-etiquette{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:.74rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--petrole);background:var(--jaune);padding:8px 16px;border-radius:99px}
+.hero-etiquette i{width:8px;height:8px;border-radius:50%;background:var(--petrole);animation:clignote 1.6s ease-in-out infinite}
+@keyframes clignote{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{font-size:clamp(3.1rem,8.4vw,7rem);font-weight:800;margin:24px 0 18px;max-width:12ch}
+.hero h1 .surligne{color:var(--jaune);position:relative;white-space:nowrap}
+.hero p.accroche{font-size:clamp(1.05rem,2vw,1.3rem);max-width:56ch;color:rgba(243,239,228,.92)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 54px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:1.02rem;padding:16px 28px;border-radius:99px;transition:transform .25s,background .25s,color .25s,border-color .25s;cursor:pointer;border:2px solid transparent}
+.btn svg{width:18px;height:18px}
+.btn-jaune{background:var(--jaune);color:var(--petrole)}
+.btn-jaune:hover{background:var(--jaune2);transform:translateY(-3px)}
+.btn-contour{border-color:rgba(243,239,228,.55);color:var(--sable)}
+.btn-contour:hover{border-color:var(--jaune);color:var(--jaune);transform:translateY(-3px)}
+.btn-petrole{background:var(--petrole);color:var(--sable)}
+.btn-petrole:hover{background:var(--petrole3);transform:translateY(-3px)}
+.hero-stats{position:relative;z-index:2;border-top:1px solid var(--ligne-claire);background:rgba(5,39,48,.55);backdrop-filter:blur(8px)}
+.hero-stats-in{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:26px 22px;border-left:1px solid var(--ligne-claire)}
+.stat:first-child{border-left:none;padding-left:0}
+.stat .chiffre{font-family:var(--font-titre);font-weight:800;font-size:clamp(2.1rem,4.4vw,3.2rem);color:var(--jaune);line-height:1;display:flex;align-items:baseline;gap:4px}
+.stat .chiffre small{font-size:.52em;color:var(--turquoise2)}
+.stat p{font-size:.9rem;color:rgba(243,239,228,.82);margin-top:6px;max-width:26ch}
+
+/* ================= MARQUEE ================= */
+.marquee{background:var(--turquoise);color:#fff;overflow:hidden;padding:13px 0;transform:rotate(-.6deg) scale(1.02);margin:-8px 0 0;position:relative;z-index:3;box-shadow:0 16px 34px rgba(4,32,40,.22)}
+.marquee-piste{display:flex;gap:0;width:max-content;animation:marqueeDefile 30s linear infinite}
+.marquee:hover .marquee-piste{animation-play-state:paused}
+.marquee span{font-family:var(--font-titre);font-weight:700;font-size:1.3rem;letter-spacing:.14em;text-transform:uppercase;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.marquee span::after{content:"";width:9px;height:9px;background:var(--jaune);transform:rotate(45deg);flex-shrink:0}
+@keyframes marqueeDefile{to{transform:translateX(-50%)}}
+
+/* ================= SECTIONS COMMUNES ================= */
+section{padding:104px 0}
+.sur-titre{display:inline-flex;align-items:center;gap:12px;font-family:var(--font-mono);font-size:.74rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--turquoise)}
+.sur-titre::before{content:"";width:38px;height:3px;background:var(--jaune);border-radius:2px}
+h2.titre-section{font-size:clamp(2.4rem,5.4vw,4rem);font-weight:800;margin:16px 0 16px;max-width:20ch}
+h2.titre-section em{font-style:normal;color:var(--turquoise)}
+.intro-section{font-size:1.1rem;color:var(--gris);max-width:64ch}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+.entree-hero>*{opacity:0;transform:translateY(36px)}
+body.charge .entree-hero>*{animation:heroEntre .9s cubic-bezier(.2,.8,.3,1) forwards}
+body.charge .entree-hero>*:nth-child(1){animation-delay:.05s}
+body.charge .entree-hero>*:nth-child(2){animation-delay:.18s}
+body.charge .entree-hero>*:nth-child(3){animation-delay:.32s}
+body.charge .entree-hero>*:nth-child(4){animation-delay:.46s}
+@keyframes heroEntre{to{opacity:1;transform:none}}
+
+/* ================= VEDETTE MULTI-PORTES ================= */
+.vedette{background:var(--petrole);color:var(--sable);position:relative;overflow:hidden}
+.vedette::before{content:"40'";position:absolute;right:-30px;top:-70px;font-family:var(--font-titre);font-weight:800;font-size:26rem;line-height:1;color:rgba(255,255,255,.045);pointer-events:none}
+.vedette-grille{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;position:relative}
+.vedette .sur-titre{color:var(--turquoise2)}
+.vedette h2{color:var(--sable)}
+.vedette h2 em{color:var(--jaune)}
+.vedette p{color:rgba(243,239,228,.86);font-size:1.08rem;max-width:58ch}
+.vedette-liste{list-style:none;margin:30px 0 36px;display:grid;gap:14px}
+.vedette-liste li{display:flex;gap:14px;align-items:flex-start;font-size:1.02rem}
+.vedette-liste .coche{flex-shrink:0;width:26px;height:26px;border-radius:8px;background:var(--jaune);color:var(--petrole);display:flex;align-items:center;justify-content:center;margin-top:2px}
+.vedette-liste .coche svg{width:15px;height:15px}
+.vedette-photo{position:relative}
+.vedette-photo img{width:100%;height:560px;object-fit:cover;border-radius:22px;box-shadow:var(--ombre)}
+.vedette-badge{position:absolute;left:-24px;bottom:34px;background:var(--jaune);color:var(--petrole);border-radius:16px;padding:18px 22px;box-shadow:var(--ombre);max-width:280px;animation:flotte 5s ease-in-out infinite}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.vedette-badge b{font-family:var(--font-titre);font-size:1.7rem;font-weight:800;text-transform:uppercase;display:block;line-height:1.05}
+.vedette-badge span{font-size:.92rem;font-weight:600}
+.schema-portes{margin-top:38px;background:rgba(255,255,255,.05);border:1px solid var(--ligne-claire);border-radius:18px;padding:24px}
+.schema-portes h3{font-size:1.25rem;letter-spacing:.08em;margin-bottom:16px;color:var(--turquoise2)}
+.schema-boite{display:flex;gap:6px}
+.schema-segment{flex:1;height:74px;border:2px solid var(--turquoise2);border-radius:8px;position:relative;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 7px,rgba(0,0,0,.16) 7px 14px);transition:background .3s,transform .3s;cursor:pointer}
+.schema-segment:hover,.schema-segment.actif{background-color:rgba(242,183,5,.28);transform:translateY(-4px)}
+.schema-segment i{position:absolute;inset:auto 0 8px;text-align:center;font-style:normal;font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;color:var(--jaune)}
+.schema-note{font-size:.9rem;color:rgba(243,239,228,.75);margin-top:14px;min-height:2.6em}
+
+/* ================= FORMATS ================= */
+.formats-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:52px}
+.carte-format{background:#fff;border:1px solid var(--ligne);border-radius:20px;overflow:hidden;cursor:pointer;transition:transform .35s,box-shadow .35s,border-color .35s;position:relative;text-align:left;font-family:inherit}
+.carte-format:hover{transform:translateY(-8px);box-shadow:var(--ombre)}
+.carte-format.actif{border-color:var(--turquoise);box-shadow:0 0 0 3px rgba(14,138,150,.25),var(--ombre)}
+.carte-format .photo{height:190px;overflow:hidden;position:relative}
+.carte-format .photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.3,1)}
+.carte-format:hover .photo img{transform:scale(1.09)}
+.carte-format .taille{position:absolute;top:14px;left:14px;background:var(--petrole);color:var(--jaune);font-family:var(--font-titre);font-weight:800;font-size:1.5rem;padding:4px 14px;border-radius:10px;letter-spacing:.05em}
+.carte-format .corps{padding:22px}
+.carte-format h3{font-size:1.55rem;font-weight:700}
+.carte-format p{color:var(--gris);font-size:.96rem;margin-top:6px}
+.carte-format .voir{margin-top:16px;font-weight:700;color:var(--turquoise);display:inline-flex;gap:8px;align-items:center;font-size:.95rem}
+.carte-format .voir svg{width:16px;height:16px;transition:transform .3s}
+.carte-format:hover .voir svg{transform:translateX(4px)}
+.detail-format{margin-top:26px;background:var(--petrole);color:var(--sable);border-radius:22px;padding:38px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;position:relative;overflow:hidden}
+.detail-format h3{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800}
+.detail-format h3 span{color:var(--jaune)}
+.detail-format p{color:rgba(243,239,228,.86);margin-top:10px;max-width:54ch}
+.detail-mesures{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.mesure{background:rgba(255,255,255,.06);border:1px solid var(--ligne-claire);border-radius:14px;padding:16px}
+.mesure small{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--turquoise2);display:block}
+.mesure b{font-family:var(--font-titre);font-size:1.7rem;font-weight:700}
+.barre-longueur{margin-top:8px}
+.barre-longueur .piste{height:16px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
+.barre-longueur .remplissage{height:100%;width:0;border-radius:6px;background:repeating-linear-gradient(90deg,var(--turquoise2) 0 12px,var(--turquoise) 12px 24px);transition:width 1s cubic-bezier(.2,.8,.3,1)}
+.barre-longueur p{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,239,228,.65);margin-top:10px}
+.note-prudence{font-size:.86rem;color:var(--gris);margin-top:18px;font-style:italic}
+</style>
+</head>
+<body>
+<style>
+/* ================= SERVICES ================= */
+.services{background:linear-gradient(180deg,var(--sable) 0%,var(--sable2) 100%)}
+.services-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.carte-service{background:#fff;border:1px solid var(--ligne);border-radius:20px;padding:34px 30px;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.carte-service::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,var(--turquoise) 0 16px,var(--petrole3) 16px 32px);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.carte-service:hover{transform:translateY(-8px);box-shadow:var(--ombre)}
+.carte-service:hover::before{transform:scaleX(1)}
+.carte-service .icone{width:62px;height:62px;border-radius:16px;background:var(--petrole);color:var(--jaune);display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+.carte-service .icone svg{width:30px;height:30px}
+.carte-service h3{font-size:1.7rem;font-weight:700;margin-bottom:10px}
+.carte-service p{color:var(--gris);font-size:.99rem}
+.carte-service .num{position:absolute;top:22px;right:26px;font-family:var(--font-titre);font-weight:800;font-size:2.6rem;color:rgba(14,138,150,.13);line-height:1}
+
+/* ================= BANDE PHOTO PARALLAXE ================= */
+.bande-photo{position:relative;height:62vh;min-height:440px;overflow:hidden;display:flex;align-items:center;color:var(--sable)}
+.bande-photo .fond{position:absolute;inset:-18% 0;background:url("https://images.unsplash.com/photo-1605745341112-85968b19335b?w=2000&q=80&auto=format&fit=crop") center/cover no-repeat;will-change:transform}
+.bande-photo .voile{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,39,48,.88) 0%,rgba(5,39,48,.45) 55%,rgba(5,39,48,.12) 100%)}
+.bande-photo .contenu{position:relative;z-index:2}
+.bande-photo h2{font-size:clamp(2.4rem,5.6vw,4.2rem);font-weight:800;max-width:16ch}
+.bande-photo h2 em{font-style:normal;color:var(--jaune)}
+.bande-photo p{margin-top:16px;font-size:1.12rem;max-width:52ch;color:rgba(243,239,228,.92)}
+
+/* ================= PROCESSUS ================= */
+.processus-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px;position:relative}
+.processus-grille::before{content:"";position:absolute;top:37px;left:6%;right:6%;height:3px;background:repeating-linear-gradient(90deg,var(--turquoise) 0 12px,transparent 12px 22px);opacity:.5}
+.etape{text-align:left;position:relative;padding:0 6px}
+.etape .pastille{width:74px;height:74px;border-radius:20px;background:var(--petrole);color:var(--jaune);font-family:var(--font-titre);font-weight:800;font-size:2rem;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;box-shadow:0 16px 34px rgba(4,32,40,.25);transition:transform .35s,background .35s}
+.etape:hover .pastille{transform:rotate(-6deg) scale(1.08);background:var(--turquoise)}
+.etape h3{font-size:1.55rem;font-weight:700;margin:22px 0 8px}
+.etape p{color:var(--gris);font-size:.97rem}
+
+/* ================= USAGES ================= */
+.usages{background:var(--petrole);color:var(--sable);position:relative;overflow:hidden}
+.usages .sur-titre{color:var(--turquoise2)}
+.usages h2 em{color:var(--jaune)}
+.usages .intro-section{color:rgba(243,239,228,.78)}
+.usages-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:50px}
+.carte-usage{position:relative;border-radius:18px;overflow:hidden;height:340px;cursor:pointer}
+.carte-usage img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.3,1)}
+.carte-usage:hover img{transform:scale(1.1)}
+.carte-usage .voile{position:absolute;inset:0;background:linear-gradient(180deg,transparent 34%,rgba(5,39,48,.92) 100%);transition:background .4s}
+.carte-usage .txt{position:absolute;left:0;right:0;bottom:0;padding:24px;transform:translateY(34px);transition:transform .45s cubic-bezier(.2,.8,.3,1)}
+.carte-usage:hover .txt{transform:none}
+.carte-usage h3{font-size:1.65rem;font-weight:700}
+.carte-usage p{font-size:.93rem;color:rgba(243,239,228,.86);opacity:0;transition:opacity .45s}
+.carte-usage:hover p{opacity:1}
+
+/* ================= ZONES ================= */
+.zones-grille{display:grid;grid-template-columns:.95fr 1.05fr;gap:60px;align-items:center}
+.zones-photo{position:relative}
+.zones-photo img{width:100%;height:540px;object-fit:cover;border-radius:22px;box-shadow:var(--ombre)}
+.zones-carte{position:absolute;right:-20px;top:34px;background:#fff;border-radius:16px;padding:20px 24px;box-shadow:var(--ombre);max-width:300px}
+.zones-carte b{font-family:var(--font-titre);font-size:1.5rem;font-weight:800;text-transform:uppercase;display:block;line-height:1.1}
+.zones-carte span{font-size:.92rem;color:var(--gris)}
+.zone-liste{display:grid;gap:16px;margin-top:34px}
+.zone-item{display:flex;gap:18px;background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:22px 24px;transition:transform .3s,border-color .3s}
+.zone-item:hover{transform:translateX(8px);border-color:var(--turquoise)}
+.zone-item .point{flex-shrink:0;width:48px;height:48px;border-radius:14px;background:rgba(14,138,150,.12);color:var(--turquoise);display:flex;align-items:center;justify-content:center}
+.zone-item .point svg{width:24px;height:24px}
+.zone-item h3{font-size:1.45rem;font-weight:700}
+.zone-item p{color:var(--gris);font-size:.96rem}
+.etiquette-bientot{display:inline-block;background:var(--jaune);color:var(--petrole);font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:4px 10px;border-radius:99px;margin-left:10px;vertical-align:middle}
+
+/* ================= FAQ ================= */
+.faq{background:var(--sable)}
+.faq-grille{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.faq-item{background:#fff;border:1px solid var(--ligne);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.faq-question{width:100%;background:none;border:none;font-family:var(--font-titre);font-size:1.4rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;text-align:left;padding:22px 26px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;color:var(--encre)}
+.faq-question .plus{flex-shrink:0;width:34px;height:34px;border-radius:10px;background:var(--petrole);color:var(--jaune);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-family:var(--font-texte);transition:transform .35s}
+.faq-item.ouvert .plus{transform:rotate(45deg)}
+.faq-reponse{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.8,.3,1)}
+.faq-reponse p{padding:0 26px 24px;color:var(--gris)}
+
+/* ================= FORMULAIRE ================= */
+.contact{background:var(--petrole);color:var(--sable);position:relative;overflow:hidden}
+.contact::after{content:"KJ";position:absolute;left:-40px;bottom:-130px;font-family:var(--font-titre);font-weight:800;font-size:24rem;line-height:1;color:rgba(255,255,255,.04);pointer-events:none}
+.contact-grille{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;position:relative;z-index:2}
+.contact .sur-titre{color:var(--turquoise2)}
+.contact h2 em{color:var(--jaune)}
+.contact p.intro{color:rgba(243,239,228,.85);font-size:1.08rem;max-width:50ch}
+.contact-coordonnees{margin-top:38px;display:grid;gap:16px}
+.coord{display:flex;gap:16px;align-items:center}
+.coord .icone{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--ligne-claire);color:var(--jaune);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.coord .icone svg{width:24px;height:24px}
+.coord small{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--turquoise2);display:block}
+.coord b{font-size:1.18rem}
+.coord a:hover{color:var(--jaune)}
+form.demande{background:#fff;color:var(--encre);border-radius:22px;padding:38px;box-shadow:var(--ombre)}
+form.demande h3{font-size:2rem;font-weight:800;margin-bottom:6px}
+form.demande>p{color:var(--gris);font-size:.97rem;margin-bottom:26px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.champ{display:flex;flex-direction:column;gap:7px}
+.champ.plein{grid-column:1/-1}
+.champ label{font-weight:700;font-size:.9rem}
+.champ input,.champ select,.champ textarea{font-family:inherit;font-size:1rem;padding:13px 15px;border:2px solid var(--ligne);border-radius:12px;background:var(--sable2);transition:border-color .25s,box-shadow .25s;width:100%}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--turquoise);box-shadow:0 0 0 4px rgba(14,138,150,.15)}
+.champ textarea{resize:vertical;min-height:104px}
+form.demande .btn{width:100%;justify-content:center;margin-top:22px}
+.form-note{font-size:.84rem;color:var(--gris);text-align:center;margin-top:14px}
+.form-succes{display:none;background:rgba(14,138,150,.1);border:2px solid var(--turquoise);color:var(--petrole2);border-radius:14px;padding:18px 20px;margin-top:20px;font-weight:600}
+.form-succes.visible{display:block;animation:heroEntre .5s ease}
+
+/* ================= FOOTER ================= */
+footer{background:#041d24;color:rgba(243,239,228,.78);padding:70px 0 0}
+.footer-grille{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;padding-bottom:50px}
+footer h4{font-size:1.3rem;color:var(--sable);letter-spacing:.1em;margin-bottom:18px}
+footer ul{list-style:none;display:grid;gap:10px}
+footer a:hover{color:var(--jaune)}
+.footer-logo{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.footer-bas{border-top:1px solid rgba(243,239,228,.12);padding:22px 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:.88rem}
+.retour-haut{position:fixed;right:22px;bottom:22px;z-index:40;width:52px;height:52px;border-radius:16px;background:var(--jaune);color:var(--petrole);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--ombre);opacity:0;visibility:hidden;transform:translateY(16px);transition:.35s}
+.retour-haut.visible{opacity:1;visibility:visible;transform:none}
+.retour-haut svg{width:22px;height:22px}
+.appel-mobile{display:none}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:1080px){
+  nav.principal{display:none}
+  .burger{display:flex}
+  .header-tel.desktop{display:none}
+  .vedette-grille,.zones-grille,.faq-grille,.contact-grille{grid-template-columns:1fr;gap:44px}
+  .formats-grille,.usages-grille{grid-template-columns:repeat(2,1fr)}
+  .services-grille{grid-template-columns:repeat(2,1fr)}
+  .processus-grille{grid-template-columns:repeat(2,1fr);gap:38px 22px}
+  .processus-grille::before{display:none}
+  .detail-format{grid-template-columns:1fr}
+  .vedette-badge{left:16px}
+  .zones-carte{right:16px}
+}
+@media(max-width:640px){
+  section{padding:72px 0}
+  .hero{min-height:88svh}
+  .hero-in{padding-top:96px}
+  .hero-stats-in{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:20px 16px;border-top:1px solid var(--ligne-claire)}
+  .stat:nth-child(odd){border-left:none;padding-left:0}
+  .formats-grille,.usages-grille,.services-grille,.processus-grille{grid-template-columns:1fr}
+  .carte-usage{height:280px}
+  .carte-usage .txt{transform:none}
+  .carte-usage p{opacity:1}
+  .champs{grid-template-columns:1fr}
+  form.demande{padding:28px 22px}
+  .detail-format{padding:28px 22px}
+  .detail-mesures{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .mesure b{font-size:1.25rem}
+  .vedette-photo img,.zones-photo img{height:380px}
+  .footer-grille{grid-template-columns:1fr;gap:36px}
+  .logo-txt b{font-size:1.3rem}
+  .appel-mobile{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:45;background:var(--jaune);color:var(--petrole);font-weight:800;font-size:1.08rem;padding:16px;border-radius:16px;align-items:center;justify-content:center;gap:10px;box-shadow:0 18px 40px rgba(4,32,40,.4)}
+  .appel-mobile svg{width:20px;height:20px}
+  .retour-haut{bottom:92px}
+  body{padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal,.entree-hero>*{opacity:1;transform:none}
+}
+</style>
+
+<!-- ================= LOADER ================= -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-boite">
+    <div class="loader-caisse"></div>
+    <div class="loader-kj">KJ</div>
+    <div class="loader-porte gauche"></div>
+    <div class="loader-porte droite"></div>
+  </div>
+  <div>
+    <div class="loader-nom">KJ <span>Conteneurs</span></div>
+    <div class="loader-sous">La référence en Estrie</div>
+  </div>
+  <div class="loader-barre"><i></i></div>
+</div>
+
+<div class="bandeau-maquette">Maquette personnalisée — aperçu du futur site de KJ Conteneurs</div>
+
+<header id="entete">
+  <div class="conteneur header-in">
+    <a class="logo" href="#accueil" aria-label="KJ Conteneurs — retour à l'accueil">
+      <span class="logo-boite">KJ</span>
+      <span class="logo-txt"><b>KJ <span>Conteneurs</span></b><small>La référence en Estrie</small></span>
+    </a>
+    <nav class="principal" aria-label="Navigation principale">
+      <a href="#multi-portes">Multi-portes</a>
+      <a href="#formats">Formats</a>
+      <a href="#services">Services</a>
+      <a href="#processus">Comment ça marche</a>
+      <a href="#zones">Zones desservies</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="header-tel desktop" href="tel:+18736825954">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+      873-682-5954
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+  <nav class="mobile" id="navMobile" aria-label="Navigation mobile">
+    <a href="#multi-portes">Multi-portes</a>
+    <a href="#formats">Formats</a>
+    <a href="#services">Services</a>
+    <a href="#processus">Comment ça marche</a>
+    <a href="#zones">Zones desservies</a>
+    <a href="#faq">Questions</a>
+    <a href="#demande">Demande de livraison</a>
+    <a class="header-tel" href="tel:+18736825954">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+      Appeler le 873-682-5954
+    </a>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="accueil">
+  <div class="hero-photo" id="heroPhoto"></div>
+  <div class="hero-voile"></div>
+  <div style="width:100%">
+    <div class="hero-in entree-hero">
+      <span class="hero-etiquette"><i></i> Livraison 7 jours sur 7 — partout au Québec</span>
+      <h1>Des conteneurs solides, <span class="surligne">livrés chez vous.</span></h1>
+      <p class="accroche">KJ Conteneurs, la référence en Estrie pour la vente de conteneurs maritimes neufs et usagés — dont le 40 pieds High Cube multi-portes avec 4 portes latérales. Une demande particulière? On trouve la solution adaptée.</p>
+      <div class="hero-actions">
+        <a class="btn btn-jaune" href="#demande">Demander une livraison
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-contour" href="#formats">Voir les formats</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="conteneur hero-stats-in">
+        <div class="stat"><div class="chiffre"><span data-compteur="7">0</span><small>/7 jours</small></div><p>Livraison offerte sept jours sur sept</p></div>
+        <div class="stat"><div class="chiffre"><span data-compteur="40">0</span><small>pieds HC</small></div><p>High Cube multi-portes en vedette</p></div>
+        <div class="stat"><div class="chiffre"><span data-compteur="4">0</span><small>portes</small></div><p>Portes latérales pour un accès partout</p></div>
+        <div class="stat"><div class="chiffre"><span data-compteur="100">0</span><small>% Québec</small></div><p>Livraison partout dans la province</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-piste" id="marqueePiste">
+    <span>Conteneurs neufs</span><span>Conteneurs usagés</span><span>40' High Cube multi-portes</span><span>Livraison 7 jours sur 7</span><span>Partout au Québec</span><span>La référence en Estrie</span>
+  </div>
+</div>
+
+<!-- ================= VEDETTE MULTI-PORTES ================= -->
+<section class="vedette corruge" id="multi-portes">
+  <div class="conteneur vedette-grille">
+    <div class="reveal">
+      <span class="sur-titre">Le modèle en vedette</span>
+      <h2 class="titre-section">40 pieds High Cube <em>multi-portes</em></h2>
+      <p>Pourquoi se limiter à une seule ouverture au bout? Avec ses <strong>4 portes latérales</strong>, ce conteneur s'ouvre sur toute sa longueur : vous accédez à ce que vous voulez, quand vous le voulez, sans tout déplacer. Le format High Cube ajoute de la hauteur intérieure pour le matériel volumineux.</p>
+      <ul class="vedette-liste">
+        <li><span class="coche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>4 portes latérales</strong> — un accès direct à chaque section du conteneur</span></li>
+        <li><span class="coche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Hauteur High Cube</strong> — plus d'espace vertical que le format standard</span></li>
+        <li><span class="coche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Idéal pour organiser</strong> — outils, matériaux, inventaire, chaque chose à sa porte</span></li>
+        <li><span class="coche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Livré 7 jours sur 7</strong> — partout au Québec, au moment qui vous convient</span></li>
+      </ul>
+      <a class="btn btn-jaune" href="#demande">Je veux ce modèle
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <div class="schema-portes">
+        <h3>Survolez les sections — 4 accès latéraux</h3>
+        <div class="schema-boite" id="schemaBoite">
+          <div class="schema-segment" data-note="Porte latérale 1 : accédez au premier quart du conteneur sans toucher au reste."><i>Porte 1</i></div>
+          <div class="schema-segment" data-note="Porte latérale 2 : parfait pour le matériel qu'on sort souvent, toujours à portée de main."><i>Porte 2</i></div>
+          <div class="schema-segment" data-note="Porte latérale 3 : organisez par catégorie — une porte par type d'équipement."><i>Porte 3</i></div>
+          <div class="schema-segment" data-note="Porte latérale 4 : le fond du conteneur devient aussi accessible que l'entrée."><i>Porte 4</i></div>
+        </div>
+        <p class="schema-note" id="schemaNote">Chaque section s'ouvre indépendamment : fini le casse-tête de tout vider pour atteindre le fond.</p>
+      </div>
+    </div>
+    <div class="vedette-photo reveal d1">
+      <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=1400&q=80&auto=format&fit=crop" alt="Conteneur maritime en acier ondulé" loading="lazy">
+      <div class="vedette-badge"><b>4 portes latérales</b><span>Un accès partout, sans tout déplacer.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FORMATS ================= -->
+<section id="formats">
+  <div class="conteneur">
+    <span class="sur-titre reveal">Nos formats</span>
+    <h2 class="titre-section reveal">Un conteneur pour <em>chaque besoin</em></h2>
+    <p class="intro-section reveal d1">Neufs ou usagés, les conteneurs maritimes sont faits pour durer : structure d'acier, portes étanches, plancher robuste. Cliquez sur un format pour voir ses dimensions usuelles — la disponibilité exacte se confirme avec nous, selon l'inventaire du moment.</p>
+
+    <div class="formats-grille">
+      <button type="button" class="carte-format reveal" data-format="vingt">
+        <span class="photo"><img src="https://images.unsplash.com/photo-1494412651409-8963ce7935a7?w=1000&q=80&auto=format&fit=crop" alt="Conteneurs maritimes empilés" loading="lazy"><span class="taille">20'</span></span>
+        <span class="corps" style="display:block">
+          <h3>20 pieds</h3>
+          <p>Le format compact : facile à placer sur un terrain, un chantier ou derrière un commerce.</p>
+          <span class="voir">Voir les dimensions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </button>
+      <button type="button" class="carte-format reveal d1" data-format="quarante">
+        <span class="photo"><img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1000&q=80&auto=format&fit=crop" alt="Conteneurs maritimes dans un terminal" loading="lazy"><span class="taille">40'</span></span>
+        <span class="corps" style="display:block">
+          <h3>40 pieds</h3>
+          <p>Le grand classique : le double d'espace pour l'entreposage, l'atelier ou l'inventaire.</p>
+          <span class="voir">Voir les dimensions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </button>
+      <button type="button" class="carte-format reveal d2" data-format="highcube">
+        <span class="photo"><img src="https://images.unsplash.com/photo-1571086291540-b137111fa1c7?w=1000&q=80&auto=format&fit=crop" alt="Conteneurs maritimes colorés" loading="lazy"><span class="taille">40' HC</span></span>
+        <span class="corps" style="display:block">
+          <h3>40 pieds High Cube</h3>
+          <p>La même longueur, plus de hauteur : pensé pour le matériel volumineux et les étagères.</p>
+          <span class="voir">Voir les dimensions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </button>
+      <button type="button" class="carte-format actif reveal d3" data-format="multiportes">
+        <span class="photo"><img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=1000&q=80&auto=format&fit=crop" alt="Conteneur maritime à portes latérales" loading="lazy"><span class="taille">40' HC</span></span>
+        <span class="corps" style="display:block">
+          <h3>40' HC multi-portes</h3>
+          <p>Notre vedette : 4 portes latérales pour accéder à chaque section en tout temps.</p>
+          <span class="voir">Voir les dimensions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </button>
+    </div>
+
+    <div class="detail-format corruge reveal" id="detailFormat">
+      <div>
+        <h3 id="detailTitre">40 pieds High Cube <span>multi-portes</span></h3>
+        <p id="detailTexte">Quatre portes latérales sur toute la longueur, plus la hauteur High Cube : le conteneur le plus pratique de la gamme pour organiser, trier et accéder à tout, en tout temps.</p>
+        <div class="detail-mesures">
+          <div class="mesure"><small>Longueur usuelle</small><b id="detailLongueur">12,2 m</b></div>
+          <div class="mesure"><small>Largeur usuelle</small><b id="detailLargeur">2,44 m</b></div>
+          <div class="mesure"><small>Hauteur usuelle</small><b id="detailHauteur">2,90 m</b></div>
+        </div>
+      </div>
+      <div class="barre-longueur">
+        <div class="piste"><div class="remplissage" id="detailBarre"></div></div>
+        <p id="detailBarreNote">Longueur relative — 40 pieds</p>
+        <a class="btn btn-jaune" href="#demande" style="margin-top:26px">Demander ce format
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+    <p class="note-prudence reveal">Dimensions usuelles du marché, présentées à titre indicatif. Les formats, l'état (neuf ou usagé) et la disponibilité se confirment au moment de votre demande — appelez-nous au 873-682-5954.</p>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services">
+  <div class="conteneur">
+    <span class="sur-titre reveal">Ce qu'on fait</span>
+    <h2 class="titre-section reveal">Vente, livraison et <em>solutions sur mesure</em></h2>
+    <p class="intro-section reveal d1">De l'Estrie à partout au Québec, KJ Conteneurs vous accompagne du choix du format jusqu'au dépôt du conteneur à l'endroit prévu.</p>
+    <div class="services-grille">
+      <article class="carte-service reveal">
+        <span class="num">01</span>
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
+        <h3>Conteneurs neufs</h3>
+        <p>Un conteneur neuf, propre et prêt à servir pendant des années : entreposage, atelier, projet d'aménagement — partez sur une base impeccable.</p>
+      </article>
+      <article class="carte-service reveal d1">
+        <span class="num">02</span>
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div>
+        <h3>Conteneurs usagés</h3>
+        <p>La solidité du maritime en version usagée : un choix sensé pour le chantier, la ferme ou l'entreposage saisonnier.</p>
+      </article>
+      <article class="carte-service reveal d2">
+        <span class="num">03</span>
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7.5 4v16M12 4v16M16.5 4v16"/></svg></div>
+        <h3>Multi-portes 40' HC</h3>
+        <p>Le 40 pieds High Cube avec 4 portes latérales : l'accès partout, l'organisation facile, zéro compromis.</p>
+      </article>
+      <article class="carte-service reveal">
+        <span class="num">04</span>
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h13v9H1zM14 11h4l3 3v3h-7z"/><circle cx="6" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg></div>
+        <h3>Livraison 7 jours sur 7</h3>
+        <p>On livre partout au Québec, sept jours sur sept. Vous choisissez le moment, on s'occupe de déposer le conteneur au bon endroit.</p>
+      </article>
+      <article class="carte-service reveal d1">
+        <span class="num">05</span>
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <h3>Demandes particulières</h3>
+        <p>Un besoin qui sort de l'ordinaire? KJ Conteneurs propose des solutions adaptées aux demandes particulières — parlez-nous de votre projet.</p>
+      </article>
+      <article class="carte-service reveal d2">
+        <span class="num">06</span>
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>Bientôt à Port-Cartier</h3>
+        <p>Un nouveau point de service ouvre bientôt à Port-Cartier pour mieux desservir la Côte-Nord. Restez à l'affût.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BANDE PARALLAXE ================= -->
+<div class="bande-photo">
+  <div class="fond" id="bandeFond"></div>
+  <div class="voile"></div>
+  <div class="conteneur contenu reveal">
+    <span class="sur-titre" style="color:var(--turquoise2)">Partout au Québec</span>
+    <h2>Vous êtes loin de l'Estrie? <em>On se rend quand même.</em></h2>
+    <p>La livraison se fait sept jours sur sept, partout au Québec. Dites-nous où le conteneur doit aller, et on planifie le reste avec vous.</p>
+    <a class="btn btn-jaune" href="tel:+18736825954" style="margin-top:30px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+      873-682-5954
+    </a>
+  </div>
+</div>
+
+<!-- ================= PROCESSUS ================= -->
+<section id="processus">
+  <div class="conteneur">
+    <span class="sur-titre reveal">Comment ça marche</span>
+    <h2 class="titre-section reveal">De l'appel au dépôt, <em>en 4 étapes</em></h2>
+    <div class="processus-grille">
+      <div class="etape reveal"><div class="pastille">1</div><h3>Vous nous appelez</h3><p>Au 873-682-5954, ou via le formulaire ci-dessous. Dites-nous ce que vous voulez entreposer ou réaliser.</p></div>
+      <div class="etape reveal d1"><div class="pastille">2</div><h3>On choisit le format</h3><p>Neuf ou usagé, 20 ou 40 pieds, High Cube ou multi-portes : on vous guide selon votre terrain et votre usage.</p></div>
+      <div class="etape reveal d2"><div class="pastille">3</div><h3>On planifie la livraison</h3><p>Livraison 7 jours sur 7, partout au Québec. On convient ensemble du jour et de l'endroit exact du dépôt.</p></div>
+      <div class="etape reveal d3"><div class="pastille">4</div><h3>Le conteneur est chez vous</h3><p>Déposé à l'endroit prévu, prêt à remplir. Une demande particulière en cours de route? On s'adapte.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= USAGES ================= -->
+<section class="usages corruge" id="usages">
+  <div class="conteneur">
+    <span class="sur-titre reveal">Idées d'utilisation</span>
+    <h2 class="titre-section reveal">Un conteneur, <em>mille projets</em></h2>
+    <p class="intro-section reveal d1">Survolez les cartes : voici quelques-uns des usages les plus courants d'un conteneur maritime. Le vôtre est différent? C'est exactement le genre de demande particulière qu'on aime.</p>
+    <div class="usages-grille">
+      <article class="carte-usage reveal">
+        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1000&q=80&auto=format&fit=crop" alt="Entrepôt et manutention de marchandises" loading="lazy">
+        <div class="voile"></div>
+        <div class="txt"><h3>Entreposage</h3><p>Inventaire, saisonnier, déménagement : un espace sec et verrouillable, chez vous.</p></div>
+      </article>
+      <article class="carte-usage reveal d1">
+        <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1000&q=80&auto=format&fit=crop" alt="Allées d'entreposage industriel" loading="lazy">
+        <div class="voile"></div>
+        <div class="txt"><h3>Chantier et outils</h3><p>Gardez l'équipement à portée de main, en sécurité, directement sur le site des travaux.</p></div>
+      </article>
+      <article class="carte-usage reveal d2">
+        <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1000&q=80&auto=format&fit=crop" alt="Camion de transport sur la route" loading="lazy">
+        <div class="voile"></div>
+        <div class="txt"><h3>Agricole et commercial</h3><p>Matériel, récoltes, stock : de l'espace supplémentaire sans construire de bâtiment.</p></div>
+      </article>
+      <article class="carte-usage reveal d3">
+        <img src="https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?w=1000&q=80&auto=format&fit=crop" alt="Préparation et expédition de colis" loading="lazy">
+        <div class="voile"></div>
+        <div class="txt"><h3>Projets d'aménagement</h3><p>Atelier, remise, espace de travail : la structure d'acier se prête à bien des transformations.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ZONES ================= -->
+<section id="zones">
+  <div class="conteneur zones-grille">
+    <div class="zones-photo reveal">
+      <img src="https://images.unsplash.com/photo-1494412685616-a5d310fbb07d?w=1400&q=80&auto=format&fit=crop" alt="Terminal de conteneurs au crépuscule" loading="lazy">
+      <div class="zones-carte"><b>7 jours sur 7</b><span>Livraison partout au Québec, le jour qui vous convient.</span></div>
+    </div>
+    <div class="reveal d1">
+      <span class="sur-titre">Zones desservies</span>
+      <h2 class="titre-section">Ancrés en Estrie, <em>livrés partout</em></h2>
+      <p class="intro-section">KJ Conteneurs est la référence en Estrie — et la route ne nous fait pas peur : la livraison couvre l'ensemble du Québec, sept jours sur sept.</p>
+      <div class="zone-liste">
+        <div class="zone-item">
+          <span class="point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><h3>Estrie</h3><p>Notre base, notre terrain de jeu : c'est ici que KJ Conteneurs s'est bâti sa réputation de référence.</p></div>
+        </div>
+        <div class="zone-item">
+          <span class="point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></span>
+          <div><h3>Partout au Québec</h3><p>Peu importe la région, on livre votre conteneur 7 jours sur 7. Appelez-nous pour planifier votre livraison.</p></div>
+        </div>
+        <div class="zone-item">
+          <span class="point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span>
+          <div><h3>Port-Cartier <span class="etiquette-bientot">Ouverture prochaine</span></h3><p>Un nouveau point de service s'en vient à Port-Cartier pour servir la Côte-Nord de plus près.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <div class="conteneur faq-grille">
+    <div class="reveal">
+      <span class="sur-titre">Questions fréquentes</span>
+      <h2 class="titre-section">Avant de <em>nous appeler</em></h2>
+      <p class="intro-section">Les réponses courtes aux questions qu'on entend le plus souvent. Pour le reste, un appel au <a href="tel:+18736825954" style="color:var(--turquoise);font-weight:700">873-682-5954</a> règle tout.</p>
+    </div>
+    <div class="reveal d1">
+      <div class="faq-item">
+        <button type="button" class="faq-question">Neuf ou usagé, lequel choisir?<span class="plus">+</span></button>
+        <div class="faq-reponse"><p>Le neuf offre un état impeccable pour les projets à long terme et l'aménagement. L'usagé donne la même structure d'acier robuste à un investissement moindre, parfait pour l'entreposage et le chantier. On vous conseille selon votre usage — sans pression.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question">Qu'est-ce que le multi-portes change?<span class="plus">+</span></button>
+        <div class="faq-reponse"><p>Le 40 pieds High Cube multi-portes compte 4 portes latérales en plus de l'accès habituel : chaque section du conteneur s'ouvre indépendamment. Vous organisez par catégorie et vous atteignez tout, sans rien déplacer.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question">Livrez-vous dans ma région?<span class="plus">+</span></button>
+        <div class="faq-reponse"><p>Oui : la livraison se fait partout au Québec, 7 jours sur 7. Notre base est en Estrie, et un point de service ouvre bientôt à Port-Cartier. Appelez-nous avec votre municipalité et on planifie la livraison avec vous.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question">J'ai une demande particulière, c'est possible?<span class="plus">+</span></button>
+        <div class="faq-reponse"><p>C'est justement une de nos spécialités : KJ Conteneurs propose des solutions adaptées aux demandes particulières. Décrivez-nous votre projet au téléphone ou dans le formulaire, et on regarde ce qui peut se faire.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question">Comment obtenir une soumission?<span class="plus">+</span></button>
+        <div class="faq-reponse"><p>La soumission dépend du format, de l'état (neuf ou usagé) et du lieu de livraison. Un appel au 873-682-5954 ou une demande via le formulaire, et on vous revient avec les détails pour votre situation précise.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEMANDE / CONTACT ================= -->
+<section class="contact corruge" id="demande">
+  <div class="conteneur contact-grille">
+    <div class="reveal">
+      <span class="sur-titre">Demande de livraison</span>
+      <h2 class="titre-section">Parlons de <em>votre conteneur</em></h2>
+      <p class="intro">Dites-nous le format qui vous intéresse et la municipalité de livraison. On vous rappelle pour confirmer la disponibilité et planifier le dépôt — 7 jours sur 7, partout au Québec.</p>
+      <div class="contact-coordonnees">
+        <div class="coord">
+          <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg></span>
+          <div><small>Téléphone</small><b><a href="tel:+18736825954">873-682-5954</a></b></div>
+        </div>
+        <div class="coord">
+          <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><small>Base d'opérations</small><b>Estrie — livraison partout au Québec</b></div>
+        </div>
+        <div class="coord">
+          <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+          <div><small>Livraison</small><b>7 jours sur 7</b></div>
+        </div>
+        <div class="coord">
+          <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span>
+          <div><small>Bientôt</small><b>Point de service à Port-Cartier</b></div>
+        </div>
+      </div>
+    </div>
+    <form class="demande reveal d1" id="formDemande" novalidate>
+      <h3>Demande de livraison</h3>
+      <p>Remplissez le formulaire et on vous rappelle pour la suite.</p>
+      <div class="champs">
+        <div class="champ"><label for="fNom">Nom complet</label><input id="fNom" name="nom" type="text" placeholder="Votre nom" autocomplete="name" required></div>
+        <div class="champ"><label for="fTel">Téléphone</label><input id="fTel" name="telephone" type="tel" placeholder="000-000-0000" autocomplete="tel" required></div>
+        <div class="champ"><label for="fFormat">Format souhaité</label>
+          <select id="fFormat" name="format">
+            <option>40' High Cube multi-portes (4 portes latérales)</option>
+            <option>40' High Cube</option>
+            <option>40 pieds</option>
+            <option>20 pieds</option>
+            <option>Je ne sais pas encore — conseillez-moi</option>
+          </select>
+        </div>
+        <div class="champ"><label for="fEtat">Neuf ou usagé</label>
+          <select id="fEtat" name="etat">
+            <option>Peu importe — selon disponibilité</option>
+            <option>Neuf</option>
+            <option>Usagé</option>
+          </select>
+        </div>
+        <div class="champ plein"><label for="fVille">Municipalité de livraison</label><input id="fVille" name="ville" type="text" placeholder="Ex. : Sherbrooke, Drummondville, Port-Cartier..."></div>
+        <div class="champ plein"><label for="fMessage">Votre projet ou demande particulière</label><textarea id="fMessage" name="message" placeholder="Entreposage, chantier, aménagement... racontez-nous."></textarea></div>
+      </div>
+      <button type="submit" class="btn btn-jaune">Envoyer ma demande
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7z"/><path d="M22 2 11 13"/></svg>
+      </button>
+      <div class="form-succes" id="formSucces" role="status"></div>
+      <p class="form-note">Formulaire de démonstration — pour une réponse immédiate, appelez le 873-682-5954.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="conteneur">
+    <div class="footer-grille">
+      <div>
+        <div class="footer-logo">
+          <span class="logo-boite">KJ</span>
+          <span class="logo-txt"><b>KJ <span>Conteneurs</span></b><small>La référence en Estrie</small></span>
+        </div>
+        <p>Vente de conteneurs maritimes neufs et usagés, dont le 40 pieds High Cube multi-portes. Livraison 7 jours sur 7 partout au Québec. Ouverture prochaine d'un point de service à Port-Cartier.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#multi-portes">Le multi-portes</a></li>
+          <li><a href="#formats">Formats</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#processus">Comment ça marche</a></li>
+          <li><a href="#zones">Zones desservies</a></li>
+          <li><a href="#demande">Demande de livraison</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+18736825954">873-682-5954</a></li>
+          <li>Estrie, Québec</li>
+          <li>Livraison 7 jours sur 7</li>
+          <li>Partout au Québec</li>
+          <li>Bientôt : Port-Cartier</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bas">
+      <span>© <span id="annee"></span> KJ Conteneurs — Maquette personnalisée, présentée à titre d'aperçu.</span>
+      <span>Conteneurs neufs et usagés · Livraison partout au Québec</span>
+    </div>
+  </div>
+</footer>
+
+<a class="appel-mobile" href="tel:+18736825954">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+  Appeler le 873-682-5954
+</a>
+<button class="retour-haut" id="retourHaut" aria-label="Retour en haut de la page">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Loader : sortie après l'ouverture des portes ---------- */
+  var loader = document.getElementById("loader");
+  function fermerLoader(){
+    if(!loader || loader.classList.contains("sortie")) return;
+    loader.classList.add("sortie");
+    document.body.classList.add("charge");
+    setTimeout(function(){ if(loader.parentNode) loader.parentNode.removeChild(loader); }, 700);
+  }
+  window.addEventListener("load", function(){ setTimeout(fermerLoader, 1500); });
+  setTimeout(fermerLoader, 2400); /* failsafe JS, en plus du failsafe CSS */
+
+  /* ---------- Année du pied de page ---------- */
+  var annee = document.getElementById("annee");
+  if(annee) annee.textContent = new Date().getFullYear();
+
+  /* ---------- Menu mobile ---------- */
+  var burger = document.getElementById("burger");
+  var navMobile = document.getElementById("navMobile");
+  if(burger && navMobile){
+    burger.addEventListener("click", function(){
+      var ouvert = navMobile.classList.toggle("visible");
+      burger.classList.toggle("ouvert", ouvert);
+      burger.setAttribute("aria-expanded", ouvert ? "true" : "false");
+    });
+    navMobile.querySelectorAll("a").forEach(function(lien){
+      lien.addEventListener("click", function(){
+        navMobile.classList.remove("visible");
+        burger.classList.remove("ouvert");
+        burger.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  /* ---------- Marquee : duplication pour boucle sans couture ---------- */
+  var piste = document.getElementById("marqueePiste");
+  if(piste) piste.innerHTML += piste.innerHTML;
+
+  /* ---------- Révélation au défilement ---------- */
+  var elementsReveal = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var observateur = new IntersectionObserver(function(entrees){
+      entrees.forEach(function(entree){
+        if(entree.isIntersecting){
+          entree.target.classList.add("visible");
+          observateur.unobserve(entree.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    elementsReveal.forEach(function(el){ observateur.observe(el); });
+  } else {
+    elementsReveal.forEach(function(el){ el.classList.add("visible"); });
+  }
+
+  /* ---------- Compteurs animés du hero ---------- */
+  function animerCompteur(el){
+    var cible = parseInt(el.getAttribute("data-compteur"), 10) || 0;
+    var duree = 1500, debut = null;
+    function pas(horodatage){
+      if(!debut) debut = horodatage;
+      var progression = Math.min((horodatage - debut) / duree, 1);
+      var adouci = 1 - Math.pow(1 - progression, 3);
+      el.textContent = Math.round(cible * adouci);
+      if(progression < 1) requestAnimationFrame(pas);
+    }
+    requestAnimationFrame(pas);
+  }
+  var compteurs = document.querySelectorAll("[data-compteur]");
+  if("IntersectionObserver" in window){
+    var obsCompteurs = new IntersectionObserver(function(entrees){
+      entrees.forEach(function(entree){
+        if(entree.isIntersecting){
+          animerCompteur(entree.target);
+          obsCompteurs.unobserve(entree.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    compteurs.forEach(function(el){ obsCompteurs.observe(el); });
+  } else {
+    compteurs.forEach(animerCompteur);
+  }
+
+  /* ---------- Parallaxe hero + bande photo, ombre header, retour haut ---------- */
+  var heroPhoto = document.getElementById("heroPhoto");
+  var bandeFond = document.getElementById("bandeFond");
+  var entete = document.getElementById("entete");
+  var retourHaut = document.getElementById("retourHaut");
+  var enAttente = false;
+  function surDefilement(){
+    var y = window.scrollY || window.pageYOffset;
+    if(heroPhoto && y < window.innerHeight * 1.2){
+      heroPhoto.style.transform = "scale(1.06) translateY(" + (y * 0.28) + "px)";
+    }
+    if(bandeFond){
+      var rect = bandeFond.parentElement.getBoundingClientRect();
+      if(rect.bottom > 0 && rect.top < window.innerHeight){
+        var ecart = (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.14;
+        bandeFond.style.transform = "translateY(" + ecart + "px)";
+      }
+    }
+    if(entete) entete.classList.toggle("ombre", y > 30);
+    if(retourHaut) retourHaut.classList.toggle("visible", y > 700);
+    enAttente = false;
+  }
+  window.addEventListener("scroll", function(){
+    if(!enAttente){ enAttente = true; requestAnimationFrame(surDefilement); }
+  }, { passive: true });
+  surDefilement();
+  if(retourHaut){
+    retourHaut.addEventListener("click", function(){
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  /* ---------- Schéma des 4 portes latérales ---------- */
+  var schemaNote = document.getElementById("schemaNote");
+  var noteDefaut = schemaNote ? schemaNote.textContent : "";
+  document.querySelectorAll(".schema-segment").forEach(function(segment){
+    function activer(){
+      document.querySelectorAll(".schema-segment").forEach(function(s){ s.classList.remove("actif"); });
+      segment.classList.add("actif");
+      if(schemaNote) schemaNote.textContent = segment.getAttribute("data-note");
+    }
+    segment.addEventListener("mouseenter", activer);
+    segment.addEventListener("click", activer);
+  });
+  var schemaBoite = document.getElementById("schemaBoite");
+  if(schemaBoite){
+    schemaBoite.addEventListener("mouseleave", function(){
+      document.querySelectorAll(".schema-segment").forEach(function(s){ s.classList.remove("actif"); });
+      if(schemaNote) schemaNote.textContent = noteDefaut;
+    });
+  }
+
+  /* ---------- Sélecteur de formats ---------- */
+  var FORMATS = {
+    vingt: {
+      titre: "20 pieds <span>compact</span>",
+      texte: "Le format passe-partout : il se glisse sur un terrain résidentiel, derrière un commerce ou sur un chantier, tout en offrant un vrai espace d'entreposage verrouillable.",
+      longueur: "6,1 m", largeur: "2,44 m", hauteur: "2,59 m",
+      barre: "50%", barreNote: "Longueur relative — 20 pieds"
+    },
+    quarante: {
+      titre: "40 pieds <span>classique</span>",
+      texte: "Le double du 20 pieds : le choix des entreprises et des gros projets d'entreposage, d'atelier ou d'inventaire.",
+      longueur: "12,2 m", largeur: "2,44 m", hauteur: "2,59 m",
+      barre: "100%", barreNote: "Longueur relative — 40 pieds"
+    },
+    highcube: {
+      titre: "40 pieds <span>High Cube</span>",
+      texte: "La longueur du 40 pieds avec une hauteur bonifiée : idéal pour les étagères, le matériel volumineux et les projets d'aménagement qui demandent de l'air.",
+      longueur: "12,2 m", largeur: "2,44 m", hauteur: "2,90 m",
+      barre: "100%", barreNote: "Longueur relative — 40 pieds, hauteur bonifiée"
+    },
+    multiportes: {
+      titre: "40 pieds High Cube <span>multi-portes</span>",
+      texte: "Quatre portes latérales sur toute la longueur, plus la hauteur High Cube : le conteneur le plus pratique de la gamme pour organiser, trier et accéder à tout, en tout temps.",
+      longueur: "12,2 m", largeur: "2,44 m", hauteur: "2,90 m",
+      barre: "100%", barreNote: "Longueur relative — 40 pieds, 4 portes latérales"
+    }
+  };
+  var detailTitre = document.getElementById("detailTitre");
+  var detailTexte = document.getElementById("detailTexte");
+  var detailLongueur = document.getElementById("detailLongueur");
+  var detailLargeur = document.getElementById("detailLargeur");
+  var detailHauteur = document.getElementById("detailHauteur");
+  var detailBarre = document.getElementById("detailBarre");
+  var detailBarreNote = document.getElementById("detailBarreNote");
+  function afficherFormat(cle){
+    var f = FORMATS[cle];
+    if(!f) return;
+    detailTitre.innerHTML = f.titre;
+    detailTexte.textContent = f.texte;
+    detailLongueur.textContent = f.longueur;
+    detailLargeur.textContent = f.largeur;
+    detailHauteur.textContent = f.hauteur;
+    detailBarreNote.textContent = f.barreNote;
+    detailBarre.style.width = "0";
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ detailBarre.style.width = f.barre; });
+    });
+  }
+  document.querySelectorAll(".carte-format").forEach(function(carte){
+    carte.addEventListener("click", function(){
+      document.querySelectorAll(".carte-format").forEach(function(c){ c.classList.remove("actif"); });
+      carte.classList.add("actif");
+      afficherFormat(carte.getAttribute("data-format"));
+    });
+  });
+  if(detailBarre){
+    var obsBarre = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entrees){
+      entrees.forEach(function(entree){
+        if(entree.isIntersecting){
+          afficherFormat("multiportes");
+          obsBarre.disconnect();
+        }
+      });
+    }, { threshold: 0.3 }) : null;
+    if(obsBarre) obsBarre.observe(detailBarre); else afficherFormat("multiportes");
+  }
+
+  /* ---------- FAQ accordéon ---------- */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var question = item.querySelector(".faq-question");
+    var reponse = item.querySelector(".faq-reponse");
+    question.addEventListener("click", function(){
+      var etaitOuvert = item.classList.contains("ouvert");
+      document.querySelectorAll(".faq-item.ouvert").forEach(function(autre){
+        autre.classList.remove("ouvert");
+        autre.querySelector(".faq-reponse").style.maxHeight = "0";
+      });
+      if(!etaitOuvert){
+        item.classList.add("ouvert");
+        reponse.style.maxHeight = reponse.scrollHeight + "px";
+      }
+    });
+  });
+
+  /* ---------- Formulaire de demande (maquette) ---------- */
+  var formulaire = document.getElementById("formDemande");
+  if(formulaire){
+    formulaire.addEventListener("submit", function(evenement){
+      evenement.preventDefault();
+      var nom = document.getElementById("fNom").value.trim();
+      var tel = document.getElementById("fTel").value.trim();
+      var format = document.getElementById("fFormat").value;
+      var ville = document.getElementById("fVille").value.trim();
+      var succes = document.getElementById("formSucces");
+      if(!nom || !tel){
+        succes.textContent = "Il manque votre nom ou votre numéro de téléphone — ajoutez-les et renvoyez la demande.";
+        succes.classList.add("visible");
+        return;
+      }
+      var prenom = nom.split(" ")[0];
+      succes.textContent = "Merci " + prenom + "! Votre demande pour un conteneur " + format +
+        (ville ? ", à livrer à " + ville : "") +
+        ", est bien notée. Dans la version finale du site, elle partirait directement chez KJ Conteneurs — en attendant, appelez le 873-682-5954 pour une réponse immédiate.";
+      succes.classList.add("visible");
+      formulaire.reset();
+      succes.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
+})();
+</script>
+</body>
+</html>
