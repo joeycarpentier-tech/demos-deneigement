@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J. Claude Quintal — Climatisation et chauffage à Granby depuis 1958</title>
+<meta name="description" content="J. Claude Quintal, climatisation et chauffage à Granby depuis 1958 : réparation toutes marques, thermopompes, climatiseurs sans conduit, humidificateurs et échangeurs d'air. (450) 378-4241.">
+<style>
+
+:root{--nuit:#0d2438;--nuit2:#081826;--glacier:#3d8fc4;--glacier2:#8fc7e8;--glace:#e8f3fa;--glace2:#d4e8f4;
+--ambre:#e08a2e;--ambre2:#f4b25e;--papier:#ffffff;--encre:#16283a;--gris:#54687c;
+--ligne:rgba(13,36,56,.15);--ligne-claire:rgba(232,243,250,.2);--rayon:20px;
+--ombre:0 28px 64px rgba(8,24,38,.32);--ombre-douce:0 14px 36px rgba(8,24,38,.15);
+--font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--glace);color:var(--encre);line-height:1.68;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin:0 auto}::selection{background:var(--ambre);color:#fff}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;font-weight:700}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--glacier),var(--ambre));z-index:300}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;letter-spacing:.32em;text-transform:uppercase;font-size:.74rem;font-weight:800;color:var(--glacier)}
+.eyebrow::before{content:"";width:38px;height:2px;background:linear-gradient(90deg,var(--glacier),var(--ambre));border-radius:99px}
+.eyebrow.claire{color:var(--glacier2)}
+.section{padding:6rem 0;position:relative}
+.section-tete{max-width:780px;margin-bottom:2.8rem}
+.section-tete h2{font-size:clamp(2rem,4.6vw,3.15rem);color:var(--nuit);margin:.8rem 0 1rem}
+.section-tete h2 em{font-style:italic;color:var(--ambre)}
+.section-tete p{color:var(--gris);font-size:1.06rem}
+.section.sombre{background:linear-gradient(155deg,var(--nuit),var(--nuit2));color:var(--glace)}
+.section.sombre .section-tete h2{color:var(--glace)}.section.sombre .section-tete h2 em{color:var(--ambre2)}
+.section.sombre .section-tete p{color:var(--glacier2)}
+.section.teinte{background:var(--glace2)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.9,.3,1)}
+.reveal.visible{opacity:1;transform:none}
+/* loader : flux d'air chaud / froid */
+#loader{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:radial-gradient(900px 560px at 18% 8%,#1d4d73,var(--nuit2) 62%),radial-gradient(700px 500px at 88% 95%,rgba(224,138,46,.35),transparent 60%);transition:opacity .65s ease,visibility .65s;animation:loaderFailsafe .6s ease 3.2s forwards}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+.loader-boite{text-align:center;width:min(500px,90vw)}
+.flux{width:min(380px,86vw);margin:0 auto 1.4rem}
+.flux path{fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:fluxTrace 1.5s ease-in-out forwards}
+.flux .froid{stroke:var(--glacier2);stroke-width:7}
+.flux .chaud{stroke:var(--ambre2);stroke-width:7;animation-delay:.18s}
+.flux .mixte{stroke:#ffffff;stroke-width:4;opacity:.75;animation-delay:.36s}
+@keyframes fluxTrace{to{stroke-dashoffset:0}}
+.flux circle{opacity:0;animation:pointAir .5s ease forwards}
+@keyframes pointAir{to{opacity:1}}
+.loader-logo{font-family:var(--serif);font-weight:700;font-size:clamp(2.1rem,7.5vw,3.3rem);color:var(--glace);line-height:1.05}
+.loader-logo span{color:var(--ambre2)}
+.loader-sous{letter-spacing:.4em;text-transform:uppercase;font-size:.72rem;color:var(--glacier2);margin-top:.7rem}
+.loader-barre{width:min(340px,80vw);height:8px;margin:1.8rem auto .9rem;border-radius:99px;background:rgba(232,243,250,.16);overflow:hidden}
+.loader-barre i{display:block;height:100%;background:linear-gradient(90deg,var(--glacier2),var(--ambre2));transform-origin:left;transform:scaleX(0);animation:barreCharge 1.5s ease-in-out .1s forwards}
+@keyframes barreCharge{to{transform:scaleX(1)}}
+.loader-txt{color:var(--glacier2);font-size:.72rem;letter-spacing:.32em;text-transform:uppercase}
+.bandeau-maquette{position:relative;z-index:60;background:repeating-linear-gradient(-45deg,var(--nuit) 0 18px,var(--nuit2) 18px 36px);color:#fff;text-align:center;font-weight:700;font-size:.92rem;padding:.65rem 1rem}
+.bandeau-maquette span{background:rgba(8,24,38,.94);color:var(--glace);padding:.3rem 1rem;border-radius:999px;display:inline-block}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(232,243,250,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne);transition:box-shadow .3s}
+header.nav.defile{box-shadow:0 18px 44px rgba(8,24,38,.16)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.85rem}
+.logo-mark{width:54px;height:54px;flex:0 0 54px;border-radius:50%;background:conic-gradient(from 210deg,var(--glacier) 0 50%,var(--ambre) 50% 100%);display:grid;place-items:center;box-shadow:0 12px 28px rgba(8,24,38,.35);transition:transform .5s}
+.logo:hover .logo-mark{transform:rotate(180deg)}
+.logo-mark i{width:22px;height:22px;border-radius:50%;background:var(--glace);display:block}
+.logo-texte strong{display:block;font-family:var(--serif);font-size:1.14rem;color:var(--nuit);line-height:1.15}
+.logo-texte small{letter-spacing:.24em;text-transform:uppercase;font-size:.64rem;color:var(--ambre);font-weight:800}
+#nav-liens{display:flex;align-items:center;gap:1.5rem;font-weight:600}
+#nav-liens a{position:relative;padding:.3rem 0}
+#nav-liens a:not(.nav-cta)::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--glacier),var(--ambre));transition:width .3s}
+#nav-liens a:not(.nav-cta):hover::after{width:100%}
+.nav-cta{background:var(--nuit);color:var(--glace)!important;padding:.62rem 1.15rem!important;border-radius:999px;transition:background .3s,transform .3s}
+.nav-cta:hover{background:var(--ambre);transform:translateY(-2px)}
+#burger{display:none;background:none;border:0;cursor:pointer;padding:.5rem}
+#burger span{display:block;width:26px;height:3px;background:var(--nuit);margin:5px 0;border-radius:99px}
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;color:#fff;overflow:hidden}
+.hero-media{position:absolute;inset:0}.hero-media img{width:100%;height:112%;object-fit:cover;transform:scale(1.08);will-change:transform}
+.hero-voile{position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,24,38,.9) 8%,rgba(8,24,38,.58) 52%,rgba(8,24,38,.2))}
+.hero-inner{position:relative;padding:6rem 0 5rem;max-width:1180px}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.7rem);max-width:14ch;margin:1.1rem 0 1.3rem}
+.hero h1 em{font-style:italic;color:var(--ambre2)}
+.hero h1 .froid-mot{color:var(--glacier2)}
+.hero-lead{font-size:1.18rem;max-width:56ch;color:#eaf4fb}
+.hero-actions{display:flex;flex-wrap:wrap;gap:1rem;margin:2.2rem 0 2.4rem}
+.btn{display:inline-block;padding:.95rem 1.7rem;border-radius:999px;font-weight:800;transition:transform .3s,background .3s,color .3s;cursor:pointer;border:0;font-size:1rem;font-family:var(--font)}
+.btn-plein{background:linear-gradient(135deg,var(--ambre),#c46f1c);color:#fff;box-shadow:0 16px 36px rgba(8,24,38,.42)}
+.btn-plein:hover{transform:translateY(-3px)}
+.btn-contour{border:2px solid rgba(255,255,255,.75);color:#fff;background:rgba(255,255,255,.06)}
+.btn-contour:hover{background:#fff;color:var(--nuit);transform:translateY(-3px)}
+.btn-large{width:100%;text-align:center}
+.hero-points{display:flex;flex-wrap:wrap;gap:.7rem;list-style:none}
+.hero-points li{background:rgba(8,24,38,.62);border:1px solid rgba(143,199,232,.45);padding:.5rem 1rem;border-radius:999px;font-weight:700;font-size:.92rem;backdrop-filter:blur(6px)}
+.bande-stats{background:var(--nuit);color:var(--glace);padding:2.6rem 0}
+.stats-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;text-align:center}
+.stat strong{display:block;font-family:var(--serif);font-size:clamp(1.9rem,4vw,2.8rem);color:var(--ambre2)}
+.stat span{color:var(--glacier2);font-size:.94rem}
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.carte{background:var(--papier);border:1px solid var(--ligne);border-radius:var(--rayon);padding:2rem 1.8rem;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.carte::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--glacier),var(--ambre));transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.carte:hover{transform:translateY(-8px);box-shadow:var(--ombre-douce)}
+.carte:hover::before{transform:scaleX(1)}
+.carte-num{font-family:var(--serif);font-size:2.4rem;color:var(--glacier2);line-height:1;margin-bottom:.9rem}
+.carte h3{font-size:1.32rem;color:var(--nuit);margin-bottom:.6rem}
+.carte p{color:var(--gris)}
+.carte-tag{display:inline-block;margin-top:1.1rem;background:var(--glace2);color:var(--nuit);font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .8rem;border-radius:999px}
+.onglets{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.8rem}
+.onglet{background:rgba(232,243,250,.08);color:var(--glace);border:1px solid var(--ligne-claire);padding:.75rem 1.4rem;border-radius:999px;font-weight:800;cursor:pointer;font-family:var(--font);font-size:.98rem;transition:all .3s}
+.onglet:hover{border-color:var(--glacier2)}
+.onglet.actif{background:var(--glace);color:var(--nuit)}
+.panneau{display:none;grid-template-columns:1.05fr 1fr;gap:2.6rem;align-items:center}
+.panneau.actif{display:grid;animation:panneauEntre .55s ease both}
+@keyframes panneauEntre{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.panneau-media{border-radius:var(--rayon);overflow:hidden;box-shadow:var(--ombre)}
+.panneau-media img{width:100%;height:420px;object-fit:cover;transition:transform .8s}
+.panneau-media:hover img{transform:scale(1.05)}
+.panneau-texte h3{font-size:1.9rem;margin-bottom:.9rem;color:var(--glace)}
+.panneau-texte p{color:var(--glacier2)}
+.panneau-texte ul{list-style:none;margin-top:1.2rem;display:grid;gap:.6rem}
+.panneau-texte li{padding-left:1.7rem;position:relative;color:var(--glace)}
+.panneau-texte li::before{content:"";position:absolute;left:0;top:.42em;width:13px;height:13px;border-radius:50%;background:conic-gradient(from 210deg,var(--glacier2) 0 50%,var(--ambre2) 50% 100%)}
+.filtres{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.8rem}
+.filtre{background:var(--papier);border:1px solid var(--ligne);color:var(--nuit);padding:.65rem 1.25rem;border-radius:999px;font-weight:800;cursor:pointer;font-family:var(--font);transition:all .3s}
+.filtre.actif,.filtre:hover{background:var(--nuit);color:var(--glace)}
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.galerie-item{position:relative;border-radius:var(--rayon);overflow:hidden;box-shadow:var(--ombre-douce)}
+.galerie-item img{width:100%;height:300px;object-fit:cover;transition:transform .8s}
+.galerie-item:hover img{transform:scale(1.07)}
+.galerie-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.6rem 1.3rem 1.1rem;background:linear-gradient(transparent,rgba(8,24,38,.9));color:#fff}
+.galerie-item figcaption strong{display:block;font-family:var(--serif);font-size:1.15rem}
+.galerie-item figcaption span{font-size:.9rem;color:var(--glacier2)}
+.etapes{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.etape{background:var(--papier);border-radius:var(--rayon);padding:2rem 1.6rem;border:1px solid var(--ligne);transition:transform .35s,box-shadow .35s}
+.etape:hover{transform:translateY(-6px);box-shadow:var(--ombre-douce)}
+.etape-num{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:conic-gradient(from 210deg,var(--glacier) 0 50%,var(--ambre) 50% 100%);color:#fff;font-family:var(--serif);font-size:1.4rem;margin-bottom:1.1rem;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.etape h3{color:var(--nuit);margin-bottom:.5rem}.etape p{color:var(--gris)}
+.encadre{margin-top:2.6rem;background:linear-gradient(130deg,var(--nuit),var(--nuit2));color:var(--glace);border-radius:calc(var(--rayon) + 6px);padding:2.6rem;display:grid;grid-template-columns:auto 1fr auto;gap:2rem;align-items:center;box-shadow:var(--ombre)}
+.encadre-chiffre{font-family:var(--serif);font-size:clamp(2.6rem,6vw,4.2rem);color:var(--ambre2);line-height:1}
+.encadre h3{font-size:1.5rem;margin-bottom:.4rem}.encadre p{color:var(--glacier2)}
+.faq-wrap{max-width:880px}
+.faq-item{background:var(--papier);border:1px solid var(--ligne);border-radius:14px;margin-bottom:.9rem;overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:none;border:0;cursor:pointer;text-align:left;padding:1.25rem 1.5rem;font-family:var(--font);font-weight:800;font-size:1.04rem;color:var(--nuit)}
+.faq-plus{font-size:1.5rem;color:var(--ambre);transition:transform .35s;flex:0 0 auto}
+.faq-item.ouvert .faq-plus{transform:rotate(45deg)}
+.faq-r{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-item.ouvert .faq-r{max-height:260px}
+.faq-r p{padding:0 1.5rem 1.4rem;color:var(--gris)}
+.contact h2{font-size:clamp(2rem,4.6vw,3.1rem);margin:.8rem 0 1rem}
+.contact-lead{color:var(--glacier2);max-width:52ch}
+.contact-grille{display:grid;grid-template-columns:1fr 1fr;gap:3.2rem;align-items:start}
+.coordonnees{list-style:none;margin-top:2rem;display:grid;gap:1.1rem}
+.coordonnees li{border-top:1px solid var(--ligne-claire);padding-top:1rem}
+.coordonnees span{display:block;letter-spacing:.28em;text-transform:uppercase;font-size:.7rem;font-weight:800;color:var(--glacier2)}
+.coordonnees a,.coordonnees strong{font-family:var(--serif);font-size:1.35rem;color:var(--glace)}
+.coordonnees a:hover{color:var(--ambre2)}
+.formulaire{background:var(--papier);color:var(--encre);border-radius:calc(var(--rayon) + 4px);padding:2.2rem;box-shadow:var(--ombre);display:grid;gap:1.05rem}
+.formulaire h3{font-size:1.45rem;color:var(--nuit)}
+.formulaire label{display:grid;gap:.4rem;font-weight:700;font-size:.94rem;color:var(--nuit)}
+.formulaire input,.formulaire select,.formulaire textarea{font-family:var(--font);font-size:1rem;padding:.85rem 1rem;border:1.5px solid var(--ligne);border-radius:12px;background:#fff;color:var(--encre);width:100%}
+.formulaire input:focus,.formulaire select:focus,.formulaire textarea:focus{outline:2px solid var(--glacier);border-color:transparent}
+.form-msg{background:var(--glace2);border:1px solid var(--glacier2);border-radius:12px;padding:1rem 1.1rem;font-weight:700;color:var(--nuit)}
+footer{background:var(--nuit2);color:var(--glacier2);padding:2.6rem 0 6.5rem}
+.pied{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.pied strong{font-family:var(--serif);color:var(--glace);font-size:1.15rem}
+.pied-demo{max-width:52ch;font-size:.9rem}
+.appel-flottant{position:fixed;right:1.1rem;bottom:1.1rem;z-index:90;background:linear-gradient(135deg,var(--ambre),#c46f1c);color:#fff;font-weight:800;padding:.9rem 1.4rem;border-radius:999px;box-shadow:0 18px 40px rgba(8,24,38,.45);transition:transform .3s}
+.appel-flottant:hover{transform:translateY(-3px)}
+
+.marquee{overflow:hidden;padding:1.1rem 0;border-bottom:1px solid var(--ligne)}
+.marquee-piste{display:flex;gap:2.6rem;width:max-content;animation:defile 30s linear infinite;font-family:var(--serif);font-size:1.25rem;white-space:nowrap}
+.marquee:hover .marquee-piste{animation-play-state:paused}
+@keyframes defile{to{transform:translateX(-50%)}}
+.comparateur{position:relative;border-radius:var(--rayon);overflow:hidden;box-shadow:var(--ombre);margin-top:2.4rem;aspect-ratio:16/7;min-height:300px}
+.comparateur img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.comparateur .apres{clip-path:inset(0 0 0 50%)}
+.comparateur .ligne-curseur{position:absolute;top:0;bottom:0;left:50%;width:4px;background:#fff;transform:translateX(-50%);box-shadow:0 0 18px rgba(0,0,0,.5);pointer-events:none}
+.comparateur .poignee{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#fff;color:#16283a;display:grid;place-items:center;font-weight:900;box-shadow:0 10px 26px rgba(0,0,0,.4);pointer-events:none}
+.comparateur input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.comparateur .etiq{position:absolute;top:1rem;padding:.35rem .9rem;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-weight:800;font-size:.85rem;pointer-events:none}
+.comparateur .etiq.g{left:1rem}.comparateur .etiq.d{right:1rem}
+.comp-legende{color:var(--gris);font-size:.92rem;margin-top:.8rem}
+
+@media(max-width:960px){.cartes{grid-template-columns:repeat(2,1fr)}.etapes{grid-template-columns:repeat(2,1fr)}
+.galerie{grid-template-columns:repeat(2,1fr)}.panneau{grid-template-columns:1fr}.contact-grille{grid-template-columns:1fr}
+.stats-grille{grid-template-columns:repeat(2,1fr)}.encadre{grid-template-columns:1fr}}
+@media(max-width:680px){.section{padding:4.2rem 0}.cartes,.etapes,.galerie{grid-template-columns:1fr}
+#burger{display:block}#nav-liens{display:none;position:absolute;top:100%;left:0;right:0;background:var(--glace);flex-direction:column;align-items:flex-start;padding:1.2rem 4%;gap:1rem;border-bottom:1px solid var(--ligne);box-shadow:var(--ombre-douce)}
+#nav-liens.ouvert{display:flex}.hero{min-height:78vh}.panneau-media img{height:280px}
+.logo-texte strong{font-size:1rem}.appel-flottant{left:1.1rem;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<div id="loader" role="status" aria-label="Chargement">
+  <div class="loader-boite">
+    <svg class="flux" viewBox="0 0 380 120" aria-hidden="true">
+   <path class="froid" d="M10 30 C 90 6, 150 54, 230 30 S 340 10, 370 28"/>
+   <path class="mixte" d="M10 62 C 90 38, 150 86, 230 62 S 340 42, 370 60"/>
+   <path class="chaud" d="M10 94 C 90 70, 150 118, 230 94 S 340 74, 370 92"/>
+   <circle cx="370" cy="28" r="7" fill="#8fc7e8" style="animation-delay:1.25s"/>
+   <circle cx="370" cy="92" r="7" fill="#f4b25e" style="animation-delay:1.45s"/></svg>
+    <div class="loader-logo">J. Claude <span>Quintal</span></div>
+    <div class="loader-sous">Climatisation · Chauffage · Granby</div>
+    <div class="loader-barre"><i></i></div>
+    <div class="loader-txt">Depuis 1958</div>
+  </div>
+</div>
+<div class="bandeau-maquette"><span>Maquette personnalisée — proposition de refonte préparée pour J. Claude Quintal climatisation & chauffage. Site de démonstration non officiel.</span></div>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#accueil"><span class="logo-mark" aria-hidden="true"><i></i></span><span class="logo-texte"><strong>J. Claude Quintal</strong><small>Climatisation & chauffage</small></span></a>
+    <button id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav id="nav-liens" aria-label="Navigation principale">
+      <a href="#services">Services</a><a href="#univers">Confort</a><a href="#galerie">Galerie</a><a href="#processus">Processus</a><a href="#faq">Questions</a>
+      <a class="nav-cta" href="tel:+14503784241">(450) 378-4241</a>
+    </nav>
+  </div>
+</header>
+<main id="accueil">
+<section class="hero">
+  <div class="hero-media"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80" alt="Maison résidentielle confortable à la tombée du jour"></div>
+  <div class="hero-voile"></div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow claire reveal visible">Granby · Depuis 1958</p>
+    <h1>Le <span class="froid-mot">froid</span> l’été, le <em>chaud</em> l’hiver</h1>
+    <p class="hero-lead">Depuis 1958, J. Claude Quintal s'occupe du confort des maisons de Granby : réparation toutes marques en climatisation et chauffage, thermopompes, climatiseurs sans conduit, humidificateurs et échangeurs d'air. Vente, service et installation sous un même toit.</p>
+    <div class="hero-actions">
+      <a class="btn btn-plein" href="#contact">Demander un service</a>
+      <a class="btn btn-contour" href="#services">Découvrir les services</a>
+    </div>
+    <ul class="hero-points"><li>Depuis 1958</li><li>Réparation toutes marques</li><li>Vente · Service · Installation</li><li>Granby</li></ul>
+  </div>
+</section>
+<section class="bande-stats"><div class="wrap stats-grille"><div class="stat reveal"><strong><span data-count="1958">1958</span></strong><span>année de fondation</span></div>
+<div class="stat reveal"><strong><span data-count="3">3</span></strong><span>volets : vente, service, installation</span></div>
+<div class="stat reveal"><strong><span data-count="5">5</span></strong><span>familles d’équipements et services</span></div>
+<div class="stat reveal"><strong><span data-count="1">1</span></strong><span>adresse à Granby, rue Principale</span></div></div></section>
+<div class="marquee" aria-hidden="true"><div class="marquee-piste"><span>Depuis 1958</span><span aria-hidden="true">·</span><span>Réparation toutes marques</span><span aria-hidden="true">·</span><span>Thermopompes</span><span aria-hidden="true">·</span><span>Climatiseurs sans conduit</span><span aria-hidden="true">·</span><span>Humidificateurs</span><span aria-hidden="true">·</span><span>Échangeurs d'air</span><span aria-hidden="true">·</span><span>Vente</span><span aria-hidden="true">·</span><span>Service</span><span aria-hidden="true">·</span><span>Installation</span><span aria-hidden="true">·</span><span>Depuis 1958</span><span aria-hidden="true">·</span><span>Réparation toutes marques</span><span aria-hidden="true">·</span><span>Thermopompes</span><span aria-hidden="true">·</span><span>Climatiseurs sans conduit</span><span aria-hidden="true">·</span><span>Humidificateurs</span><span aria-hidden="true">·</span><span>Échangeurs d'air</span><span aria-hidden="true">·</span><span>Vente</span><span aria-hidden="true">·</span><span>Service</span><span aria-hidden="true">·</span><span>Installation</span><span aria-hidden="true">·</span></div></div>
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-tete reveal"><p class="eyebrow">Nos services</p><h2>Votre confort, <em>en toutes saisons</em></h2><p>Climatisation, chauffage et qualité de l'air intérieur : une seule équipe à Granby pour vendre, installer et réparer vos équipements.</p></div>
+    <div class="cartes"><article class="carte reveal" style="transition-delay:0ms"><div class="carte-num">01</div><h3>Réparation toutes marques</h3><p>Réparation d'équipements de climatisation et de chauffage, toutes marques. Quand le système fait des siennes, on diagnostique et on répare.</p><span class="carte-tag">Climatisation · Chauffage</span></article>
+<article class="carte reveal" style="transition-delay:70ms"><div class="carte-num">02</div><h3>Thermopompes</h3><p>Thermopompes de plusieurs grandes marques, en vente, service et installation, pour chauffer et climatiser avec le même appareil.</p><span class="carte-tag">Chaud et froid</span></article>
+<article class="carte reveal" style="transition-delay:140ms"><div class="carte-num">03</div><h3>Climatiseurs sans conduit</h3><p>Climatiseurs sans conduit de plusieurs grandes marques : une solution de climatisation qui s'installe sans réseau de conduits.</p><span class="carte-tag">Sans conduit</span></article>
+<article class="carte reveal" style="transition-delay:210ms"><div class="carte-num">04</div><h3>Humidificateurs</h3><p>Humidificateurs pour un air intérieur plus confortable pendant la saison de chauffage, en vente, service et installation.</p><span class="carte-tag">Air intérieur</span></article>
+<article class="carte reveal" style="transition-delay:280ms"><div class="carte-num">05</div><h3>Échangeurs d'air</h3><p>Échangeurs d'air pour renouveler l'air de la maison tout en gardant le confort, en vente, service et installation.</p><span class="carte-tag">Ventilation</span></article>
+<article class="carte reveal" style="transition-delay:350ms"><div class="carte-num">06</div><h3>Vente, service, installation</h3><p>Le cycle complet au même endroit : choix de l'équipement, installation par l'équipe et service après-vente à Granby.</p><span class="carte-tag">Tout sous un toit</span></article></div>
+  </div>
+</section>
+<section class="section sombre" id="univers">
+  <div class="wrap">
+    <div class="section-tete reveal"><p class="eyebrow claire">Deux saisons, un même confort</p><h2>Froid l’été, chaud l’hiver, <em>air sain toute l’année</em></h2><p>Le confort d'une maison ne se joue pas sur un seul appareil. Voici comment les équipements se complètent, saison après saison.</p></div>
+    <div class="onglets reveal" role="tablist"><button type="button" class="onglet actif" data-tab-group="univers" data-tab-btn="froid" aria-selected="true">Climatisation</button>
+<button type="button" class="onglet" data-tab-group="univers" data-tab-btn="chaud" aria-selected="false">Chauffage</button>
+<button type="button" class="onglet" data-tab-group="univers" data-tab-btn="air" aria-selected="false">Air intérieur</button></div>
+    <div class="panneaux reveal"><div class="panneau actif" data-tab-panel="univers" data-tab-key="froid">
+          <div class="panneau-media"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80" alt="Salon lumineux et frais" loading="lazy"></div>
+          <div class="panneau-texte"><h3>Rester au frais, sans y penser</h3><p>Thermopompes et climatiseurs sans conduit de plusieurs grandes marques, installés et entretenus par l'équipe de Granby. Et si votre appareil actuel rend l'âme, la réparation toutes marques fait aussi partie du service.</p>
+          <ul><li>Thermopompes : vente, service, installation</li><li>Climatiseurs sans conduit, plusieurs grandes marques</li><li>Réparation de climatisation, toutes marques</li></ul></div></div>
+<div class="panneau" data-tab-panel="univers" data-tab-key="chaud">
+          <div class="panneau-media"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80" alt="Intérieur chaleureux en hiver" loading="lazy"></div>
+          <div class="panneau-texte"><h3>Passer l'hiver au chaud</h3><p>Le chauffage, c'est le cœur du confort québécois. Réparation toutes marques, thermopompes qui prennent le relais en mi-saison et service complet, de la vente à l'installation.</p>
+          <ul><li>Réparation de chauffage, toutes marques</li><li>Thermopompes pour chauffer et climatiser</li><li>Vente, service et installation à Granby</li></ul></div></div>
+<div class="panneau" data-tab-panel="univers" data-tab-key="air">
+          <div class="panneau-media"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80" alt="Pièce de vie aérée et confortable" loading="lazy"></div>
+          <div class="panneau-texte"><h3>L'air qu'on respire à la maison</h3><p>Humidificateurs et échangeurs d'air travaillent en arrière-plan : un taux d'humidité mieux équilibré en hiver et un air renouvelé toute l'année, pour un confort qui se ressent plus qu'il ne se voit.</p>
+          <ul><li>Humidificateurs : vente, service, installation</li><li>Échangeurs d'air pour renouveler l'air intérieur</li><li>Conseils selon votre maison et vos équipements</li></ul></div></div></div>
+  </div>
+</section>
+<section class="section" id="galerie">
+  <div class="wrap">
+    <div class="section-tete reveal"><p class="eyebrow">Galerie d'inspiration</p><h2>Des maisons bien <em>dans leur saison</em></h2><p>Photos d'illustration montrant les types de projets et d'ambiances possibles. Elles ne représentent pas des réalisations de l'entreprise.</p></div>
+    <div class="filtres reveal"><button type="button" class="filtre actif" data-filter="tout">Tout</button>
+<button type="button" class="filtre" data-filter="maison">Maison</button>
+<button type="button" class="filtre" data-filter="interieur">Intérieur</button>
+<button type="button" class="filtre" data-filter="technique">Technique</button></div>
+    <div class="galerie"><figure class="galerie-item reveal" data-cat="maison"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=80" alt="Maison résidentielle" loading="lazy">
+        <figcaption><strong>Maison familiale</strong><span>Type de projet : confort résidentiel</span></figcaption></figure>
+<figure class="galerie-item reveal" data-cat="interieur"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=80" alt="Salon lumineux" loading="lazy">
+        <figcaption><strong>Salon au frais</strong><span>Type de projet : climatisation</span></figcaption></figure>
+<figure class="galerie-item reveal" data-cat="interieur"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=80" alt="Pièce de vie chaleureuse" loading="lazy">
+        <figcaption><strong>Intérieur chaleureux</strong><span>Type de projet : chauffage</span></figcaption></figure>
+<figure class="galerie-item reveal" data-cat="maison"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1100&q=80" alt="Grande maison et terrain" loading="lazy">
+        <figcaption><strong>Résidence et terrain</strong><span>Type de projet : thermopompe</span></figcaption></figure>
+<figure class="galerie-item reveal" data-cat="interieur"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1100&q=80" alt="Coin lecture confortable" loading="lazy">
+        <figcaption><strong>Air intérieur sain</strong><span>Type de projet : échangeur d'air</span></figcaption></figure>
+<figure class="galerie-item reveal" data-cat="technique"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1100&q=80" alt="Technicien au travail" loading="lazy">
+        <figcaption><strong>Service technique</strong><span>Type de projet : réparation et entretien</span></figcaption></figure>
+<figure class="galerie-item reveal" data-cat="maison"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1100&q=80" alt="Maison de banlieue" loading="lazy">
+        <figcaption><strong>Maison de quartier</strong><span>Type de projet : climatisation sans conduit</span></figcaption></figure>
+<figure class="galerie-item reveal" data-cat="interieur"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1100&q=80" alt="Cuisine et aire ouverte" loading="lazy">
+        <figcaption><strong>Aire de vie ouverte</strong><span>Type de projet : confort quatre saisons</span></figcaption></figure>
+<figure class="galerie-item reveal" data-cat="maison"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1100&q=80" alt="Maison éclairée en soirée" loading="lazy">
+        <figcaption><strong>Soirée à la maison</strong><span>Type de projet : chauffage et climatisation</span></figcaption></figure></div>
+  </div>
+<div class="comparateur reveal">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=80" alt="Image d'illustration, premier état" loading="lazy">
+      <img class="apres" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=80" alt="Image d'illustration, second état" loading="lazy">
+      <span class="etiq g">Chauffage — illustration</span><span class="etiq d">Climatisation — illustration</span>
+      <div class="ligne-curseur"></div><div class="poignee" aria-hidden="true">&lt;&gt;</div>
+      <input type="range" id="comp-range" min="0" max="100" value="50" aria-label="Comparer les deux images d'illustration">
+    </div>
+    <p class="comp-legende">Comparateur d'ambiance chaud / froid à titre d'illustration seulement : déplacez le curseur. Les images ne montrent pas une installation de l'entreprise.</p>
+  </div>
+</section>
+<section class="section teinte" id="processus">
+  <div class="wrap">
+    <div class="section-tete reveal"><p class="eyebrow">Comment ça se passe</p><h2>Simple, comme <em>depuis 1958</em></h2><p>Pas de détour : on écoute le problème ou le projet, on propose l'équipement ou la réparation qui convient, et on s'occupe du reste.</p></div>
+    <ol class="etapes"><li class="etape reveal" style="transition-delay:0ms"><span class="etape-num">1</span><h3>Vous nous appelez</h3><p>Au (450) 378-4241, ou par courriel à info@jclaudequintal.ca. Décrivez le problème ou le projet.</p></li>
+<li class="etape reveal" style="transition-delay:90ms"><span class="etape-num">2</span><h3>Diagnostic et conseils</h3><p>Réparation toutes marques ou choix d'un nouvel équipement parmi plusieurs grandes marques.</p></li>
+<li class="etape reveal" style="transition-delay:180ms"><span class="etape-num">3</span><h3>Vente et installation</h3><p>Installation par l'équipe, pour les thermopompes, climatiseurs sans conduit, humidificateurs et échangeurs d'air.</p></li>
+<li class="etape reveal" style="transition-delay:270ms"><span class="etape-num">4</span><h3>Service après-vente</h3><p>Le service continue après l'installation : la même adresse, rue Principale à Granby, depuis 1958.</p></li></ol>
+    <div class="encadre reveal"><div class="encadre-chiffre">1958</div>
+   <div><h3>À Granby depuis 1958</h3><p>Des générations de maisons chauffées et climatisées à partir de la rue Principale. Vente, service et installation : tout se fait au même endroit.</p></div>
+   <a class="btn btn-plein" href="#contact">Nous joindre</a></div>
+  </div>
+</section>
+<section class="section" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="section-tete reveal"><p class="eyebrow">Questions fréquentes</p><h2>Avant de nous appeler</h2><p>Les réponses essentielles, sans détour. Pour le reste, un appel suffit.</p></div>
+    <div class="faq reveal"><div class="faq-item"><button type="button" class="faq-q">Réparez-vous toutes les marques ?<span class="faq-plus" aria-hidden="true">+</span></button><div class="faq-r"><p>Oui. J. Claude Quintal fait la réparation toutes marques, autant en climatisation qu'en chauffage.</p></div></div>
+<div class="faq-item"><button type="button" class="faq-q">Quels équipements vendez-vous et installez-vous ?<span class="faq-plus" aria-hidden="true">+</span></button><div class="faq-r"><p>Thermopompes et climatiseurs sans conduit de plusieurs grandes marques, humidificateurs et échangeurs d'air — en vente, service et installation.</p></div></div>
+<div class="faq-item"><button type="button" class="faq-q">Depuis quand l'entreprise existe-t-elle ?<span class="faq-plus" aria-hidden="true">+</span></button><div class="faq-r"><p>L'entreprise a été fondée en 1958 et elle est située au 384 rue Principale, à Granby.</p></div></div>
+<div class="faq-item"><button type="button" class="faq-q">Comment vous joindre ?<span class="faq-plus" aria-hidden="true">+</span></button><div class="faq-r"><p>Par téléphone au (450) 378-4241 ou par courriel à info@jclaudequintal.ca.</p></div></div></div>
+  </div>
+</section>
+<section class="section sombre contact" id="contact">
+  <div class="wrap contact-grille">
+    <div class="reveal">
+      <p class="eyebrow claire">Nous joindre</p>
+      <h2>Parlons de votre confort</h2>
+      <p class="contact-lead">Un appareil à réparer, une thermopompe à installer, une question sur l'air de la maison ? Appelez-nous ou écrivez-nous.</p>
+      <ul class="coordonnees">
+        <li><span>Téléphone</span><a href="tel:+14503784241">(450) 378-4241</a></li>
+        <li><span>Courriel</span><a href="mailto:info@jclaudequintal.ca">info@jclaudequintal.ca</a></li>
+        <li><span>Adresse</span><strong>384 rue Principale, Granby</strong></li>
+        
+      </ul>
+    </div>
+    <form id="form-demande" class="formulaire reveal" novalidate>
+      <h3>Demande de service</h3>
+      <label>Nom complet<input type="text" name="nom" autocomplete="name" placeholder="Votre nom"></label>
+      <label>Téléphone<input type="tel" name="telephone" autocomplete="tel" placeholder="450 000-0000"></label>
+      <label>Type de demande<select name="type"><option>Réparation — climatisation</option>
+<option>Réparation — chauffage</option>
+<option>Thermopompe</option>
+<option>Climatiseur sans conduit</option>
+<option>Humidificateur</option>
+<option>Échangeur d’air</option>
+<option>Autre demande</option></select></label>
+      <label>Message<textarea name="message" rows="4" placeholder="Décrivez votre appareil, le problème ou votre projet…"></textarea></label>
+      <button type="submit" class="btn btn-plein btn-large">Envoyer la demande</button>
+      <p id="form-msg" class="form-msg" hidden>Formulaire de démonstration — aucune information n'est transmise. Pour joindre l'entreprise, composez le (450) 378-4241.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap pied">
+    <div><strong>J. Claude Quintal climatisation & chauffage</strong><p>384 rue Principale, Granby · <a href="tel:+14503784241">(450) 378-4241</a></p></div>
+    <p class="pied-demo">Maquette de démonstration non officielle, préparée à titre de proposition de refonte. Les photos sont des images d'illustration. © <span id="annee"></span></p>
+  </div>
+</footer>
+<a class="appel-flottant" href="tel:+14503784241">Appeler le (450) 378-4241</a>
+<script>
+
+(function(){
+  "use strict";
+  var loader=document.getElementById('loader');
+  function hideLoader(){ if(loader){ loader.classList.add('done'); setTimeout(function(){loader.style.display='none';},750);} }
+  window.addEventListener('load',function(){ setTimeout(hideLoader,1250); });
+  setTimeout(hideLoader,2600);
+  var nav=document.querySelector('header.nav');
+  window.addEventListener('scroll',function(){
+    if(nav){ nav.classList.toggle('defile',window.scrollY>24); }
+    var heroImg=document.querySelector('.hero-media img');
+    if(heroImg && window.scrollY<window.innerHeight){
+      heroImg.style.transform='translateY('+(window.scrollY*0.16)+'px) scale(1.08)';
+    }
+    var bar=document.getElementById('progress');
+    if(bar){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight;
+      bar.style.width=(max>0?(window.scrollY/max*100):0)+'%'; }
+  },{passive:true});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} });
+  },{threshold:0.14});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  // counters
+  var cio=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return; cio.unobserve(e.target);
+      var el=e.target, target=parseInt(el.getAttribute('data-count'),10), t0=null;
+      function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/1400,1);
+        el.textContent=Math.round(target*(1-Math.pow(1-p,3))).toLocaleString('fr-CA');
+        if(p<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  },{threshold:0.4});
+  document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+  // tabs
+  document.querySelectorAll('[data-tab-btn]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var group=btn.getAttribute('data-tab-group'), key=btn.getAttribute('data-tab-btn');
+      document.querySelectorAll('[data-tab-group="'+group+'"][data-tab-btn]').forEach(function(b){
+        b.classList.toggle('actif',b===btn); b.setAttribute('aria-selected',b===btn?'true':'false'); });
+      document.querySelectorAll('[data-tab-panel="'+group+'"]').forEach(function(p){
+        p.classList.toggle('actif',p.getAttribute('data-tab-key')===key); });
+    });
+  });
+  // gallery filter
+  document.querySelectorAll('[data-filter]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('[data-filter]').forEach(function(b){b.classList.toggle('actif',b===btn);});
+      var f=btn.getAttribute('data-filter');
+      document.querySelectorAll('.galerie-item').forEach(function(item){
+        var show=(f==='tout'||item.getAttribute('data-cat')===f);
+        item.style.display=show?'':'none';
+        if(show){ item.classList.remove('visible'); requestAnimationFrame(function(){item.classList.add('visible');}); }
+      });
+    });
+  });
+  // faq
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement, open=item.classList.contains('ouvert');
+      document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('ouvert');});
+      if(!open) item.classList.add('ouvert');
+    });
+  });
+  // form neutralise
+  var form=document.getElementById('form-demande');
+  if(form){ form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var msg=document.getElementById('form-msg');
+    if(msg){ msg.hidden=false; msg.scrollIntoView({behavior:'smooth',block:'center'}); }
+  });}
+  // mobile menu
+  var burger=document.getElementById('burger'), liens=document.getElementById('nav-liens');
+  if(burger&&liens){ burger.addEventListener('click',function(){
+    var open=liens.classList.toggle('ouvert');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  liens.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){liens.classList.remove('ouvert');});});}
+  var annee=document.getElementById('annee');
+  if(annee) annee.textContent=new Date().getFullYear();
+})();
+
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var range=document.getElementById('comp-range');
+  if(!range) return;
+  var apres=document.querySelector('.comparateur .apres');
+  var ligne=document.querySelector('.comparateur .ligne-curseur');
+  var poignee=document.querySelector('.comparateur .poignee');
+  function maj(){
+    var v=range.value;
+    apres.style.clipPath='inset(0 0 0 '+v+'%)';
+    ligne.style.left=v+'%'; poignee.style.left=v+'%';
+  }
+  range.addEventListener('input',maj); maj();
+})();
+</script>
+</body>
+</html>
