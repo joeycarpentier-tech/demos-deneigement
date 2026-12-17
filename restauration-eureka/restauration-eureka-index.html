@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restauration Eurêka Inc. — Cuisines et armoires sur mesure à Granby</title>
+<meta name="description" content="Restauration Eurêka Inc. à Granby : conception, fabrication et installation de cuisines neuves sur mesure, armoires sur mesure, rafraîchissement de cuisine, salle de bain, meubles et tables. 233, rue Mailloux, Granby — 450 777-4164.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{
+--noyer:#3b2416; --noyer-2:#54331d; --noyer-3:#2a180d;
+--creme:#f7f0e3; --creme-2:#efe4d0; --papier:#fbf7ee;
+--laiton:#b08a4f; --laiton-2:#c9a468; --sauge:#7d8b74; --sauge-2:#5f6f57;
+--encre:#2b2118; --muted:#6f6152; --ligne:rgba(59,36,22,.16);
+--ombre:0 24px 60px rgba(42,24,13,.18); --ombre-2:0 10px 30px rgba(42,24,13,.12);
+--r:20px; --max:1220px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--papier);color:var(--encre);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;line-height:1.12;font-weight:600}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--laiton)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:.98rem;transition:transform .25s ease,box-shadow .25s ease,background .25s ease;cursor:pointer;border:1px solid transparent;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-laiton{background:linear-gradient(135deg,var(--laiton-2),var(--laiton));color:#fff;box-shadow:0 12px 28px rgba(176,138,79,.38)}
+.btn-noyer{background:var(--noyer);color:var(--creme)}
+.btn-ghost{background:rgba(247,240,227,.1);color:var(--creme);border-color:rgba(247,240,227,.45);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(247,240,227,.22)}
+.btn-ligne{background:transparent;color:var(--noyer);border-color:var(--noyer)}
+.btn-ligne:hover{background:var(--noyer);color:var(--creme)}
+section{padding:96px 0}
+.sec-head{max-width:760px;margin-bottom:52px}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3.1rem);margin:14px 0 16px;color:var(--noyer)}
+.sec-head p{color:var(--muted);font-size:1.06rem}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+#loader{position:fixed;inset:0;z-index:9999;background:radial-gradient(1100px 620px at 50% 38%,#4a2c18 0%,var(--noyer-3) 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:var(--creme);animation:loaderFailsafe .7s ease 2.4s forwards}
+#loader.done{opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden}}
+.cabinet{position:relative;width:196px;height:150px;border:2px solid rgba(201,164,104,.75);border-radius:8px;background:linear-gradient(180deg,rgba(247,240,227,.05),rgba(247,240,227,0));box-shadow:inset 0 0 0 6px rgba(42,24,13,.55),0 30px 60px rgba(0,0,0,.4);overflow:hidden}
+.cabinet .shelf{position:absolute;left:0;right:0;height:2px;background:rgba(201,164,104,.55)}
+.cabinet .shelf.s1{top:49px}.cabinet .shelf.s2{top:99px}
+.cabinet .door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(160deg,#5d3a20,#3b2416);transition:none;z-index:3}
+.cabinet .door.left{left:0;border-right:1px solid rgba(201,164,104,.8);transform-origin:left center;animation:doorL 1.5s cubic-bezier(.6,.05,.2,1) .25s forwards}
+.cabinet .door.right{right:0;border-left:1px solid rgba(201,164,104,.8);transform-origin:right center;animation:doorR 1.5s cubic-bezier(.6,.05,.2,1) .25s forwards}
+@keyframes doorL{0%{transform:perspective(700px) rotateY(0)}55%{transform:perspective(700px) rotateY(-72deg)}100%{transform:perspective(700px) rotateY(-88deg);opacity:.25}}
+@keyframes doorR{0%{transform:perspective(700px) rotateY(0)}55%{transform:perspective(700px) rotateY(72deg)}100%{transform:perspective(700px) rotateY(88deg);opacity:.25}}
+.cabinet .knob{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;background:var(--laiton-2);box-shadow:0 0 0 2px rgba(42,24,13,.6)}
+.cabinet .door.left .knob{right:12px}.cabinet .door.right .knob{left:12px}
+.cabinet .drawer{position:absolute;left:14px;right:14px;height:34px;border:1.5px solid rgba(201,164,104,.75);border-radius:4px;background:rgba(247,240,227,.06);z-index:2}
+.cabinet .drawer.d-a{top:8px;animation:drawerOut 1.5s cubic-bezier(.6,.05,.2,1) .45s forwards}
+.cabinet .drawer.d-b{top:58px;animation:drawerOut 1.5s cubic-bezier(.6,.05,.2,1) .62s forwards}
+.cabinet .drawer.d-c{top:108px;animation:drawerOut 1.5s cubic-bezier(.6,.05,.2,1) .79s forwards}
+@keyframes drawerOut{0%{transform:translateY(0) scaleY(1)}100%{transform:translateY(5px) scaleY(1.06);background:rgba(201,164,104,.18)}}
+.cabinet .drawer::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:5px;border-radius:99px;background:var(--laiton-2);transform:translate(-50%,-50%)}
+.loader-mono{font-family:'Fraunces',Georgia,serif;font-size:3.4rem;line-height:1;color:var(--laiton-2);animation:monoIn 1.2s ease .55s both}
+@keyframes monoIn{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+.loader-name{letter-spacing:.34em;text-transform:uppercase;font-size:.78rem;font-weight:600;text-align:center;padding:0 18px;animation:monoIn 1.2s ease .8s both}
+.loader-bar{width:210px;height:2px;background:rgba(247,240,227,.18);border-radius:99px;overflow:hidden}
+.loader-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sauge),var(--laiton-2));animation:barFill 1.7s cubic-bezier(.6,.05,.2,1) .15s forwards}
+@keyframes barFill{to{width:100%}}
+header{position:fixed;top:0;left:0;right:0;z-index:900;transition:background .35s ease,box-shadow .35s ease,padding .35s ease;padding:18px 0}
+header.scrolled{background:rgba(251,247,238,.94);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(42,24,13,.1);padding:10px 0}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand-mark{flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:linear-gradient(150deg,var(--noyer-2),var(--noyer-3));color:var(--laiton-2);display:grid;place-items:center;font-family:'Fraunces',Georgia,serif;font-size:1.55rem;border:1px solid rgba(201,164,104,.55);box-shadow:var(--ombre-2)}
+.brand-txt{line-height:1.18;min-width:0}
+.brand-txt strong{display:block;font-family:'Fraunces',Georgia,serif;font-size:1.18rem;color:var(--creme);white-space:nowrap;transition:color .35s}
+.brand-txt span{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,240,227,.82);white-space:nowrap;transition:color .35s}
+header.scrolled .brand-txt strong{color:var(--noyer)}
+header.scrolled .brand-txt span{color:var(--muted)}
+nav.main{display:flex;gap:30px;font-size:.94rem;font-weight:500}
+nav.main a{color:var(--creme);position:relative;padding:4px 0;transition:color .35s}
+header.scrolled nav.main a{color:var(--encre)}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--laiton);transition:width .3s ease}
+nav.main a:hover::after{width:100%}
+.head-tel{flex:0 0 auto;padding:12px 20px;font-size:.95rem}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--creme);overflow:hidden;background:var(--noyer-3)}
+.hero-bg{position:absolute;inset:-6% 0;background:url('https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1900&q=80') center/cover no-repeat;will-change:transform;animation:heroZoom 9s ease-out both}
+@keyframes heroZoom{from{transform:scale(1.09)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,24,13,.55) 0%,rgba(42,24,13,.12) 34%,rgba(42,24,13,.38) 62%,rgba(42,24,13,.9) 100%)}
+.hero-in{position:relative;z-index:2;width:100%;padding:170px 0 74px}
+.hero .eyebrow{color:var(--laiton-2)}
+.hero h1{font-size:clamp(2.7rem,6.6vw,5.1rem);max-width:13ch;margin:18px 0 22px;text-shadow:0 6px 34px rgba(0,0,0,.4)}
+.hero h1 em{font-style:italic;color:var(--laiton-2)}
+.hero p.lead{max-width:640px;font-size:clamp(1.02rem,1.7vw,1.2rem);color:rgba(247,240,227,.92)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
+.hero-meta span{display:inline-flex;align-items:center;gap:9px;padding:10px 17px;border-radius:999px;background:rgba(42,24,13,.48);border:1px solid rgba(247,240,227,.28);backdrop-filter:blur(8px);font-size:.9rem;font-weight:500}
+.hero-meta i{width:7px;height:7px;border-radius:50%;background:var(--laiton-2);flex:0 0 auto}
+.scroll-hint{position:absolute;right:34px;bottom:34px;z-index:2;writing-mode:vertical-rl;letter-spacing:.3em;text-transform:uppercase;font-size:.68rem;color:rgba(247,240,227,.75)}
+.scroll-hint::after{content:"";display:block;width:1px;height:52px;background:linear-gradient(180deg,var(--laiton-2),transparent);margin:12px auto 0;animation:hintDrop 2.2s ease-in-out infinite}
+@keyframes hintDrop{0%,100%{transform:scaleY(.55);transform-origin:top}50%{transform:scaleY(1)}}
+.marquee{background:var(--noyer);color:var(--creme);overflow:hidden;padding:18px 0;border-top:1px solid rgba(201,164,104,.4);border-bottom:1px solid rgba(201,164,104,.4)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marqueeMove 34s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-family:'Fraunces',Georgia,serif;font-size:1.08rem;white-space:nowrap}
+.marquee-track b{color:var(--laiton-2);font-weight:400}
+@keyframes marqueeMove{to{transform:translateX(-50%)}}
+.services{background:linear-gradient(180deg,var(--papier),var(--creme) 55%,var(--papier))}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{background:#fff;border:1px solid var(--ligne);border-radius:var(--r);padding:34px 30px;position:relative;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
+.svc::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--sauge),var(--laiton));transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.svc:hover{transform:translateY(-7px);box-shadow:var(--ombre)}
+.svc:hover::before{transform:scaleX(1)}
+.svc .num{font-family:'Fraunces',Georgia,serif;font-size:.95rem;color:var(--laiton);letter-spacing:.18em}
+.svc h3{font-size:1.42rem;color:var(--noyer);margin:12px 0 12px}
+.svc p{color:var(--muted);font-size:.98rem}
+.svc ul{list-style:none;margin-top:18px;display:grid;gap:8px;font-size:.93rem}
+.svc li{display:flex;gap:10px;align-items:baseline}
+.svc li::before{content:"";flex:0 0 auto;width:14px;height:2px;background:var(--laiton);transform:translateY(-4px)}
+.svc.featured{background:linear-gradient(160deg,var(--noyer-2),var(--noyer-3));color:var(--creme);border-color:transparent}
+.svc.featured h3{color:var(--creme)}.svc.featured p{color:rgba(247,240,227,.82)}
+.svc.featured .num{color:var(--laiton-2)}</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+<div class="cabinet">
+<div class="shelf s1"></div><div class="shelf s2"></div>
+<div class="drawer d-a"></div><div class="drawer d-b"></div><div class="drawer d-c"></div>
+<div class="door left"><span class="knob"></span></div>
+<div class="door right"><span class="knob"></span></div>
+</div>
+<div class="loader-mono">E</div>
+<div class="loader-name">Restauration Eurêka Inc.</div>
+<div class="loader-bar"><i></i></div>
+</div>
+<header id="siteHeader">
+<div class="wrap head-in">
+<a class="brand" href="#accueil" aria-label="Restauration Eurêka Inc. — accueil">
+<span class="brand-mark">E</span>
+<span class="brand-txt"><strong>Restauration Eurêka Inc.</strong><span>Ébénisterie sur mesure · Granby</span></span>
+</a>
+<nav class="main" aria-label="Navigation principale">
+<a href="#services">Services</a>
+<a href="#transformation">Transformation</a>
+<a href="#styles">Styles</a>
+<a href="#processus">Processus</a>
+<a href="#galerie">Galerie</a>
+<a href="#soumission">Soumission</a>
+</nav>
+<a class="btn btn-laiton head-tel" href="tel:+14507774164">450-777-4164</a>
+</div>
+</header>
+<main id="accueil">
+<section class="hero" style="padding:0">
+<div class="hero-bg" id="heroBg"></div>
+<div class="wrap hero-in">
+<p class="eyebrow">Conception · Fabrication · Installation</p>
+<h1>La cuisine pensée pour votre maison, <em>fabriquée sur mesure.</em></h1>
+<p class="lead">Restauration Eurêka Inc., à Granby, conçoit, fabrique et installe des cuisines neuves sur mesure et des armoires pensées au millimètre — du premier croquis jusqu'à la dernière poignée posée.</p>
+<div class="hero-cta">
+<a class="btn btn-laiton" href="#soumission">Préparer ma demande de soumission</a>
+<a class="btn btn-ghost" href="tel:+14507774164">Appeler le 450 777-4164</a>
+</div>
+<div class="hero-meta">
+<span><i></i>233, rue Mailloux, Granby</span>
+<span><i></i>Cuisines neuves sur mesure</span>
+<span><i></i>Armoires, salle de bain, meubles</span>
+</div>
+</div>
+<div class="scroll-hint">Défiler</div>
+</section>
+<div class="marquee" aria-hidden="true">
+<div class="marquee-track" id="marqueeTrack">
+<span>Cuisines neuves sur mesure <b>·</b></span><span>Armoires sur mesure <b>·</b></span><span>Rafraîchissement de cuisine <b>·</b></span><span>Salle de bain <b>·</b></span><span>Meubles et tables <b>·</b></span><span>Conception, fabrication, installation <b>·</b></span>
+</div>
+</div>
+<section class="services" id="services">
+<div class="wrap">
+<div class="sec-head reveal">
+<p class="eyebrow">Ce que nous fabriquons</p>
+<h2>Un seul atelier, du plan à l'installation</h2>
+<p>Chaque projet part de vos mesures, de vos habitudes et de la lumière de la pièce. La conception, la fabrication et l'installation sont réunies sous un même toit, à Granby, pour que rien ne se perde entre le dessin et le résultat.</p>
+</div>
+<div class="svc-grid">
+<article class="svc featured reveal">
+<p class="num">01</p>
+<h3>Cuisines neuves sur mesure</h3>
+<p>Une cuisine entièrement nouvelle, dessinée pour votre espace : circulation, rangement, zones de préparation et de cuisson pensées ensemble, puis fabriquées et installées par la même équipe.</p>
+<ul><li>Conception selon vos mesures</li><li>Fabrication des caissons et des portes</li><li>Installation complète sur place</li></ul>
+</article>
+<article class="svc reveal d1">
+<p class="num">02</p>
+<h3>Armoires sur mesure</h3>
+<p>Des armoires qui utilisent chaque centimètre : coins perdus, hauteurs atypiques, rangements spécialisés. Le sur mesure règle ce que les formats standards laissent en plan.</p>
+<ul><li>Rangements adaptés à vos objets</li><li>Finitions et quincaillerie au choix</li><li>Ajouts à une cuisine existante</li></ul>
+</article>
+<article class="svc reveal d2">
+<p class="num">03</p>
+<h3>Rafraîchissement de cuisine</h3>
+<p>Votre cuisine fonctionne, mais son allure a vieilli? Un rafraîchissement ciblé peut transformer la pièce sans tout recommencer à zéro.</p>
+<ul><li>Changement de portes et de façades</li><li>Nouvelles poignées et finitions</li><li>Ajout d'éléments de rangement</li></ul>
+</article>
+<article class="svc reveal">
+<p class="num">04</p>
+<h3>Salle de bain</h3>
+<p>Vanités et rangements sur mesure pour la salle de bain : des meubles dimensionnés pour la pièce, pensés pour le quotidien et l'humidité du lieu.</p>
+<ul><li>Vanités sur mesure</li><li>Armoires et lingeries intégrées</li><li>Finitions coordonnées à la pièce</li></ul>
+</article>
+<article class="svc reveal d1">
+<p class="num">05</p>
+<h3>Meubles et tables</h3>
+<p>Au-delà de la cuisine, l'atelier fabrique aussi des meubles et des tables sur mesure, dans le même esprit : des proportions justes et une finition soignée.</p>
+<ul><li>Tables dimensionnées pour votre espace</li><li>Meubles de rangement sur mesure</li><li>Pièces assorties à votre cuisine</li></ul>
+</article>
+<article class="svc reveal d2">
+<p class="num">06</p>
+<h3>Projets présentés jusqu'à 200 km</h3>
+<p>Sur sa page Facebook, l'entreprise présente des cuisines sur mesure réalisées dans un rayon pouvant aller jusqu'à 200 km. Parlez-nous de votre projet, où qu'il soit, et nous verrons ensemble ce qui est possible.</p>
+<ul><li>Projets résidentiels sur mesure</li><li>Discussion du projet par téléphone</li><li>Suivi de la conception à l'installation</li></ul>
+</article>
+</div>
+</div>
+</section>
+<style>.transform{background:linear-gradient(165deg,var(--noyer-3),var(--noyer) 58%,#4a2c18);color:var(--creme)}
+.transform .sec-head h2{color:var(--creme)}
+.transform .sec-head p{color:rgba(247,240,227,.8)}
+.ba-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:44px;align-items:center}
+.ba{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.45);aspect-ratio:16/10;background:#1d1108;touch-action:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.ba .ba-before{filter:saturate(.42) brightness(.72) contrast(.92)}
+.ba .ba-after{clip-path:inset(0 0 0 var(--split,52%))}
+.ba .ba-line{position:absolute;top:0;bottom:0;left:var(--split,52%);width:3px;background:var(--laiton-2);transform:translateX(-50%);box-shadow:0 0 24px rgba(0,0,0,.55);z-index:3}
+.ba .ba-knob{position:absolute;top:50%;left:var(--split,52%);transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--creme);color:var(--noyer);display:grid;place-items:center;font-weight:700;font-size:.95rem;letter-spacing:.06em;box-shadow:0 12px 30px rgba(0,0,0,.45);z-index:4;border:2px solid var(--laiton)}
+.ba .ba-tag{position:absolute;top:18px;z-index:3;padding:7px 15px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(42,24,13,.68);color:var(--creme);backdrop-filter:blur(6px)}
+.ba .tag-before{left:18px}.ba .tag-after{right:18px;background:rgba(176,138,79,.88)}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+.ba-note{margin-top:16px;font-size:.88rem;color:rgba(247,240,227,.66)}
+.ba-side h3{font-size:1.7rem;margin-bottom:14px;color:var(--creme)}
+.ba-side p{color:rgba(247,240,227,.82);margin-bottom:16px}
+.ba-points{list-style:none;display:grid;gap:13px;margin:22px 0 28px}
+.ba-points li{display:flex;gap:13px;align-items:flex-start;color:rgba(247,240,227,.92)}
+.ba-points b{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:rgba(125,139,116,.32);border:1px solid var(--sauge);display:grid;place-items:center;font-size:.8rem;color:#dfe7d8;margin-top:1px}
+.styles-sec{background:var(--creme)}
+.style-tabs{display:flex;flex-wrap:wrap;gap:11px;margin-bottom:34px}
+.style-tab{padding:13px 24px;border-radius:999px;border:1.5px solid var(--ligne);background:#fff;font-family:inherit;font-weight:600;font-size:.96rem;color:var(--noyer);cursor:pointer;transition:all .28s ease}
+.style-tab:hover{border-color:var(--laiton);transform:translateY(-2px)}
+.style-tab.active{background:var(--noyer);color:var(--creme);border-color:var(--noyer);box-shadow:var(--ombre-2)}
+.style-panel{display:grid;grid-template-columns:1.25fr .9fr;gap:0;background:#fff;border-radius:28px;overflow:hidden;box-shadow:var(--ombre);border:1px solid var(--ligne)}
+.style-photo{position:relative;min-height:460px;overflow:hidden}
+.style-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s ease,transform 1.1s ease}
+.style-photo img.show{opacity:1;transform:scale(1)}
+.style-photo .style-badge{position:absolute;left:22px;bottom:22px;z-index:2;padding:9px 17px;border-radius:999px;background:rgba(42,24,13,.72);color:var(--creme);font-size:.85rem;font-weight:600;backdrop-filter:blur(6px)}
+.style-body{padding:46px 44px;display:flex;flex-direction:column;justify-content:center}
+.style-body h3{font-size:2rem;color:var(--noyer);margin-bottom:14px}
+.style-body p{color:var(--muted)}
+.swatches{display:flex;gap:12px;margin:26px 0 8px}
+.swatch{width:52px;text-align:center}
+.swatch i{display:block;width:52px;height:52px;border-radius:15px;border:1px solid rgba(59,36,22,.18);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.swatch span{display:block;margin-top:7px;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;line-height:1.3}
+.style-tags{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 30px}
+.style-tags span{padding:7px 14px;border-radius:999px;background:var(--creme);border:1px solid var(--ligne);font-size:.85rem;font-weight:500;color:var(--noyer-2)}
+.fade-swap{animation:fadeSwap .55s ease both}
+@keyframes fadeSwap{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.process{background:var(--papier)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
+.step{position:relative;padding:38px 28px 32px;background:#fff;border:1px solid var(--ligne);border-radius:var(--r);transition:transform .35s ease,box-shadow .35s ease}
+.step:hover{transform:translateY(-6px);box-shadow:var(--ombre)}
+.step .step-num{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-family:'Fraunces',Georgia,serif;font-size:1.5rem;color:var(--creme);background:linear-gradient(150deg,var(--sauge),var(--sauge-2));margin-bottom:22px;box-shadow:0 12px 26px rgba(95,111,87,.35)}
+.step:nth-child(2) .step-num{background:linear-gradient(150deg,var(--laiton-2),var(--laiton));box-shadow:0 12px 26px rgba(176,138,79,.35)}
+.step:nth-child(3) .step-num{background:linear-gradient(150deg,var(--noyer-2),var(--noyer-3));box-shadow:0 12px 26px rgba(59,36,22,.35)}
+.step:nth-child(4) .step-num{background:linear-gradient(150deg,#8a6a45,#5d3a20);box-shadow:0 12px 26px rgba(93,58,32,.35)}
+.step h3{font-size:1.32rem;color:var(--noyer);margin-bottom:10px}
+.step p{color:var(--muted);font-size:.96rem}
+.step::after{content:"";position:absolute;top:66px;right:-19px;width:16px;height:2px;background:repeating-linear-gradient(90deg,var(--laiton) 0 4px,transparent 4px 8px)}
+.step:last-child::after{display:none}
+.galerie{background:linear-gradient(180deg,var(--papier),var(--creme-2))}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:16px}
+.gal{position:relative;border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:var(--ombre-2)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.gal:hover img{transform:scale(1.08)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 17px;color:var(--creme);font-family:'Fraunces',Georgia,serif;font-size:1.12rem;background:linear-gradient(180deg,transparent,rgba(42,24,13,.86));opacity:0;transform:translateY(10px);transition:all .45s ease}
+.gal:hover figcaption,.gal:focus-visible figcaption{opacity:1;transform:none}
+.gal.tall{grid-row:span 2}.gal.wide{grid-column:span 2}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;margin-top:84px}
+.split .split-photo{border-radius:26px;overflow:hidden;box-shadow:var(--ombre);aspect-ratio:4/3}
+.split .split-photo img{width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
+.split .split-photo:hover img{transform:scale(1.05)}
+.split h3{font-size:clamp(1.7rem,3vw,2.3rem);color:var(--noyer);margin:12px 0 16px}
+.split p{color:var(--muted);margin-bottom:15px}
+.split .btn{margin-top:12px}
+.soumission{background:linear-gradient(160deg,var(--noyer-3),var(--noyer) 60%,#4a2c18);color:var(--creme)}
+.soumission .sec-head h2{color:var(--creme)}
+.soumission .sec-head p{color:rgba(247,240,227,.82)}
+.form-card{background:var(--papier);color:var(--encre);border-radius:28px;box-shadow:0 40px 90px rgba(0,0,0,.4);overflow:hidden;display:grid;grid-template-columns:1.5fr .9fr}
+.form-main{padding:46px 46px 40px}
+.progress{display:flex;gap:8px;margin-bottom:14px}
+.progress i{flex:1;height:5px;border-radius:99px;background:var(--creme-2);transition:background .4s ease}
+.progress i.on{background:linear-gradient(90deg,var(--sauge),var(--laiton))}
+.step-label{font-size:.82rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--laiton);margin-bottom:8px}
+.form-step{display:none}
+.form-step.active{display:block;animation:fadeSwap .5s ease both}
+.form-step h3{font-size:1.65rem;color:var(--noyer);margin-bottom:8px}
+.form-step>p{color:var(--muted);margin-bottom:26px;font-size:.98rem}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:600;font-size:.9rem;color:var(--noyer)}
+.field input,.field select,.field textarea{font-family:inherit;font-size:1rem;padding:14px 16px;border:1.5px solid var(--ligne);border-radius:14px;background:#fff;color:var(--encre);width:100%;transition:border-color .25s,box-shadow .25s}
+.field textarea{resize:vertical;min-height:96px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--laiton);box-shadow:0 0 0 4px rgba(176,138,79,.18)}
+.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.choice{padding:19px 15px;border:1.5px solid var(--ligne);border-radius:16px;background:#fff;cursor:pointer;text-align:left;font-family:inherit;transition:all .25s ease}
+.choice strong{display:block;font-size:.99rem;color:var(--noyer);margin-bottom:4px}
+.choice span{font-size:.85rem;color:var(--muted);line-height:1.45;display:block}
+.choice:hover{border-color:var(--laiton);transform:translateY(-2px)}
+.choice.sel{border-color:var(--laiton);background:var(--creme);box-shadow:0 0 0 3px rgba(176,138,79,.22)}
+.form-nav{display:flex;justify-content:space-between;gap:14px;margin-top:34px;flex-wrap:wrap}
+.form-side{background:linear-gradient(170deg,var(--creme),var(--creme-2));padding:46px 38px;border-left:1px solid var(--ligne);display:flex;flex-direction:column}
+.form-side h3{font-size:1.4rem;color:var(--noyer);margin-bottom:16px}
+.recap{list-style:none;display:grid;gap:13px;font-size:.95rem;flex:1}
+.recap li{display:flex;justify-content:space-between;gap:16px;padding-bottom:11px;border-bottom:1px dashed var(--ligne)}
+.recap li span:first-child{color:var(--muted)}
+.recap li span:last-child{font-weight:600;color:var(--noyer);text-align:right}
+.maquettes-note{margin-top:24px;padding:16px 18px;border-radius:14px;background:rgba(125,139,116,.16);border:1px solid rgba(125,139,116,.45);font-size:.88rem;color:var(--sauge-2)}
+.form-done{text-align:center;padding:22px 6px}
+.form-done .done-mark{width:76px;height:76px;margin:0 auto 22px;border-radius:50%;background:linear-gradient(150deg,var(--sauge),var(--sauge-2));color:#fff;display:grid;place-items:center;font-family:'Fraunces',Georgia,serif;font-size:2rem;box-shadow:0 16px 34px rgba(95,111,87,.4)}
+.faq{background:var(--papier)}
+.faq-list{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.faq-item{background:#fff;border:1px solid var(--ligne);border-radius:18px;overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 26px;background:none;border:none;font-family:inherit;font-size:1.05rem;font-weight:600;color:var(--noyer);cursor:pointer;text-align:left}
+.faq-q .plus{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--creme);display:grid;place-items:center;font-size:1.25rem;color:var(--laiton);transition:transform .35s ease}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.7,.2,1)}
+.faq-a p{padding:0 26px 24px;color:var(--muted)}
+.contact{background:var(--creme)}
+.contact-card{display:grid;grid-template-columns:1.15fr .85fr;border-radius:30px;overflow:hidden;box-shadow:var(--ombre);background:var(--noyer);color:var(--creme)}
+.contact-photo{min-height:420px}
+.contact-photo img{width:100%;height:100%;object-fit:cover}
+.contact-body{padding:54px 50px;display:flex;flex-direction:column;justify-content:center}
+.contact-body h2{font-size:clamp(1.9rem,3.4vw,2.6rem);margin:12px 0 16px}
+.contact-body p{color:rgba(247,240,227,.85)}
+.contact-lines{display:grid;gap:16px;margin:30px 0 34px}
+.contact-lines div{display:flex;gap:15px;align-items:flex-start}
+.contact-lines b{flex:0 0 auto;width:42px;height:42px;border-radius:13px;background:rgba(201,164,104,.18);border:1px solid rgba(201,164,104,.5);display:grid;place-items:center;color:var(--laiton-2);font-family:'Fraunces',Georgia,serif}
+.contact-lines strong{display:block;font-size:1.05rem}
+.contact-lines span{color:rgba(247,240,227,.75);font-size:.93rem}
+.contact-cta{display:flex;flex-wrap:wrap;gap:13px}
+footer{background:var(--noyer-3);color:rgba(247,240,227,.78);padding:58px 0 34px}
+.foot-grid{display:flex;justify-content:space-between;gap:38px;flex-wrap:wrap;padding-bottom:36px;border-bottom:1px solid rgba(247,240,227,.14)}
+.foot-brand{max-width:380px}
+.foot-brand strong{font-family:'Fraunces',Georgia,serif;font-size:1.45rem;color:var(--creme);display:block;margin-bottom:10px}
+.foot-col h4{color:var(--creme);font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px}
+.foot-col ul{list-style:none;display:grid;gap:10px;font-size:.95rem}
+.foot-col a:hover{color:var(--laiton-2)}
+.foot-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:26px;font-size:.87rem;color:rgba(247,240,227,.55)}
+.call-bar{display:none}
+@media(max-width:1020px){
+nav.main{display:none}
+.svc-grid{grid-template-columns:1fr 1fr}
+.steps{grid-template-columns:1fr 1fr}
+.step::after{display:none}
+.ba-grid,.style-panel,.split,.contact-card,.form-card{grid-template-columns:1fr}
+.style-photo{min-height:340px}
+.form-side{border-left:none;border-top:1px solid var(--ligne)}
+.gal-grid{grid-template-columns:1fr 1fr;grid-auto-rows:210px}
+.scroll-hint{display:none}
+}
+@media(max-width:640px){
+section{padding:68px 0}
+.wrap{padding:0 17px}
+header{padding:12px 0}
+.brand{gap:9px}
+.brand-mark{width:34px;height:34px;font-size:1.1rem;border-radius:9px}
+.brand-txt strong{font-size:.82rem;white-space:nowrap;line-height:1.15}
+.brand-txt span{display:none}
+.head-tel{padding:9px 11px;font-size:.82rem;white-space:nowrap}
+.hero-in{padding:140px 0 96px}
+.hero-cta .btn{width:100%;justify-content:center}
+.svc-grid,.steps,.field-grid,.choice-grid{grid-template-columns:1fr}
+.form-main{padding:34px 24px 30px}
+.form-side{padding:32px 24px}
+.style-body{padding:34px 26px}
+.contact-body{padding:40px 27px}
+.contact-photo{min-height:260px}
+.gal-grid{grid-auto-rows:180px;gap:12px}
+.gal.wide{grid-column:span 2}
+.form-nav .btn{flex:1;justify-content:center}
+.call-bar{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:850;gap:10px}
+.call-bar a{flex:1;justify-content:center;box-shadow:0 16px 38px rgba(42,24,13,.4)}
+body{padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+.reveal{opacity:1;transform:none}
+}</style>
+<section class="transform" id="transformation">
+<div class="wrap">
+<div class="sec-head reveal">
+<p class="eyebrow">Avant / après</p>
+<h2>Glissez, et imaginez votre pièce transformée</h2>
+<p>Un rafraîchissement bien pensé ou une cuisine neuve sur mesure change la lumière, le rangement et le plaisir de cuisiner. Déplacez le curseur pour voir la différence que font des armoires dessinées pour l'espace.</p>
+</div>
+<div class="ba-grid">
+<div class="reveal">
+<div class="ba" id="baBox" style="--split:52%">
+<img class="ba-before" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1500&q=80" alt="Cuisine avant transformation, image d'ambiance">
+<img class="ba-after" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1500&q=80" alt="Cuisine après transformation, image d'ambiance">
+<span class="ba-tag tag-before">Avant</span>
+<span class="ba-tag tag-after">Après</span>
+<span class="ba-line"></span>
+<span class="ba-knob">&lt;&gt;</span>
+<input type="range" id="baRange" min="2" max="98" value="52" aria-label="Comparer avant et après">
+</div>
+<p class="ba-note">Images d'ambiance à titre d'inspiration. Pour voir des réalisations de l'entreprise, visitez sa page Facebook.</p>
+</div>
+<div class="ba-side reveal d1">
+<h3>Ce qu'un projet sur mesure change, concrètement</h3>
+<p>Le sur mesure ne sert pas qu'à l'allure : il sert à la façon dont vous vivez dans la pièce, chaque jour.</p>
+<ul class="ba-points">
+<li><b>1</b><span>Des rangements dimensionnés pour vos plats, vos appareils et vos habitudes.</span></li>
+<li><b>2</b><span>Une circulation fluide entre l'évier, la cuisson et la préparation.</span></li>
+<li><b>3</b><span>Des matériaux et des finitions choisis pour durer et s'harmoniser à la maison.</span></li>
+<li><b>4</b><span>Une installation faite par l'équipe qui a conçu et fabriqué l'ensemble.</span></li>
+</ul>
+<a class="btn btn-laiton" href="#styles">Explorer les styles</a>
+</div>
+</div>
+</div>
+</section>
+<section class="styles-sec" id="styles">
+<div class="wrap">
+<div class="sec-head reveal">
+<p class="eyebrow">Sélecteur de style</p>
+<h2>Quelle ambiance pour votre cuisine?</h2>
+<p>Touchez un style pour voir l'ambiance, les teintes et les matériaux qui l'accompagnent. C'est un point de départ : votre projet sera ensuite dessiné selon vos goûts et votre espace.</p>
+</div>
+<div class="style-tabs reveal" role="tablist" aria-label="Styles de cuisine">
+<button class="style-tab active" data-style="noyer" type="button">Noyer chaleureux</button>
+<button class="style-tab" data-style="creme" type="button">Crème intemporelle</button>
+<button class="style-tab" data-style="sauge" type="button">Vert sauge</button>
+<button class="style-tab" data-style="moderne" type="button">Moderne épurée</button>
+</div>
+<div class="style-panel reveal">
+<div class="style-photo">
+<img id="styleImgNoyer" class="show" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1500&q=80" alt="Cuisine aux tons de noyer, image d'ambiance">
+<img id="styleImgCreme" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1500&q=80" alt="Cuisine crème lumineuse, image d'ambiance">
+<img id="styleImgSauge" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1500&q=80" alt="Intérieur aux accents vert sauge, image d'ambiance">
+<img id="styleImgModerne" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1500&q=80" alt="Cuisine moderne épurée, image d'ambiance">
+<span class="style-badge" id="styleBadge">Ambiance : noyer chaleureux</span>
+</div>
+<div class="style-body" id="styleBody">
+<p class="eyebrow" id="styleKicker">Style 01</p>
+<h3 id="styleTitle">Noyer chaleureux</h3>
+<p id="styleDesc">Le bois foncé apporte de la profondeur et une chaleur naturelle. Associé à des comptoirs clairs et à une quincaillerie laiton, il donne une cuisine riche, accueillante, qui traverse bien les années.</p>
+<div class="swatches" id="styleSwatches"></div>
+<div class="style-tags" id="styleTags"></div>
+<div>
+<button class="btn btn-noyer" id="styleChoose" type="button">Choisir ce style pour ma demande</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="process" id="processus">
+<div class="wrap">
+<div class="sec-head reveal">
+<p class="eyebrow">Le processus</p>
+<h2>De la première discussion à la dernière poignée</h2>
+<p>Un projet de cuisine sur mesure se déroule en étapes claires. Vous savez toujours où en est votre projet, et qui s'en occupe.</p>
+</div>
+<div class="steps">
+<article class="step reveal">
+<div class="step-num">1</div>
+<h3>Discussion et mesures</h3>
+<p>On parle de vos besoins, de votre espace et de vos goûts. Les dimensions de la pièce guident ensuite tout le dessin.</p>
+</article>
+<article class="step reveal d1">
+<div class="step-num">2</div>
+<h3>Conception</h3>
+<p>La cuisine est dessinée sur mesure : disposition des armoires, rangements, matériaux, finitions et quincaillerie.</p>
+</article>
+<article class="step reveal d2">
+<div class="step-num">3</div>
+<h3>Fabrication</h3>
+<p>Les caissons, les portes et les éléments sur mesure sont fabriqués à l'atelier, à Granby, selon le plan approuvé.</p>
+</article>
+<article class="step reveal d3">
+<div class="step-num">4</div>
+<h3>Installation</h3>
+<p>L'équipe installe l'ensemble chez vous et ajuste chaque détail sur place, jusqu'à la finition finale.</p>
+</article>
+</div>
+</div>
+</section>
+<section class="galerie" id="galerie">
+<div class="wrap">
+<div class="sec-head reveal">
+<p class="eyebrow">Inspiration</p>
+<h2>Des idées pour nourrir votre projet</h2>
+<p>Quelques ambiances qui montrent ce que le sur mesure permet : des lignes nettes, des matériaux nobles et des rangements qui disparaissent dans l'architecture de la pièce.</p>
+</div>
+<div class="gal-grid reveal">
+<figure class="gal tall" tabindex="0">
+<img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1100&q=80" alt="Cuisine lumineuse avec îlot, image d'ambiance" loading="lazy">
+<figcaption>Îlot central et lumière naturelle</figcaption>
+</figure>
+<figure class="gal wide" tabindex="0">
+<img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1400&q=80" alt="Cuisine en bois chaleureuse, image d'ambiance" loading="lazy">
+<figcaption>Bois chaleureux, lignes franches</figcaption>
+</figure>
+<figure class="gal" tabindex="0">
+<img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1100&q=80" alt="Séjour aux tons sauge, image d'ambiance" loading="lazy">
+<figcaption>Accents vert sauge</figcaption>
+</figure>
+<figure class="gal" tabindex="0">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=80" alt="Intérieur crème et bois clair, image d'ambiance" loading="lazy">
+<figcaption>Crème et bois clair</figcaption>
+</figure>
+<figure class="gal wide" tabindex="0">
+<img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=80" alt="Cuisine moderne ouverte, image d'ambiance" loading="lazy">
+<figcaption>Ouverture sur la pièce de vie</figcaption>
+</figure>
+</div>
+<div class="split">
+<div class="split-photo reveal">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1300&q=80" alt="Meuble et rangements sur mesure, image d'ambiance" loading="lazy">
+</div>
+<div class="reveal d1">
+<p class="eyebrow">Salle de bain, meubles et tables</p>
+<h3>Le sur mesure ne s'arrête pas à la cuisine</h3>
+<p>Vanité de salle de bain dimensionnée pour une pièce étroite, table pensée pour recevoir toute la famille, meuble de rangement qui épouse un mur atypique : l'atelier applique le même soin aux autres pièces de la maison.</p>
+<p>Parlez-nous de la pièce qui vous résiste — c'est souvent là que le sur mesure fait la plus grande différence.</p>
+<a class="btn btn-ligne" href="tel:+14507774164">Discuter de mon projet : 450 777-4164</a>
+</div>
+</div>
+<div class="split">
+<div class="reveal">
+<p class="eyebrow">Réalisations récentes</p>
+<h3>Suivez les projets sur Facebook</h3>
+<p>En novembre 2026, Restauration Eurêka Inc. présentait sur sa page Facebook des cuisines sur mesure, avec des projets présentés jusqu'à 200 km. C'est le meilleur endroit pour voir le travail récent de l'entreprise et l'évolution des chantiers.</p>
+<p>Vous y trouverez l'inspiration — et ensuite, un coup de fil suffit pour parler de votre propre projet.</p>
+<a class="btn btn-noyer" href="https://www.facebook.com/restauration.eureka" target="_blank" rel="noopener">Voir la page Facebook</a>
+</div>
+<div class="split-photo reveal d1">
+<img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1300&q=80" alt="Intérieur harmonieux aux tons naturels, image d'ambiance" loading="lazy">
+</div>
+</div>
+</div>
+</section>
+<section class="soumission" id="soumission">
+<div class="wrap">
+<div class="sec-head reveal">
+<p class="eyebrow">Demande de soumission guidée</p>
+<h2>Préparez votre projet en trois étapes</h2>
+<p>Répondez à quelques questions simples : le type de projet, les dimensions approximatives, le style qui vous attire et votre échéancier. Vous obtiendrez un résumé clair à transmettre à l'entreprise.</p>
+</div>
+<div class="form-card reveal">
+<div class="form-main">
+<div class="progress" aria-hidden="true"><i id="prog1" class="on"></i><i id="prog2"></i><i id="prog3"></i></div>
+<p class="step-label" id="stepLabel">Étape 1 sur 3 — Votre projet</p>
+<div class="form-step active" data-step="1">
+<h3>Quel projet avez-vous en tête?</h3>
+<p>Choisissez ce qui se rapproche le plus de votre besoin. Vous pourrez préciser ensuite.</p>
+<div class="choice-grid" id="projectChoices">
+<button class="choice sel" type="button" data-value="Cuisine neuve sur mesure"><strong>Cuisine neuve</strong><span>Conception, fabrication et installation complètes</span></button>
+<button class="choice" type="button" data-value="Armoires sur mesure"><strong>Armoires</strong><span>Ajouts ou remplacement d'armoires</span></button>
+<button class="choice" type="button" data-value="Rafraîchissement de cuisine"><strong>Rafraîchissement</strong><span>Portes, façades et finitions renouvelées</span></button>
+<button class="choice" type="button" data-value="Salle de bain"><strong>Salle de bain</strong><span>Vanité et rangements sur mesure</span></button>
+<button class="choice" type="button" data-value="Meuble ou table"><strong>Meuble / table</strong><span>Pièce sur mesure pour la maison</span></button>
+<button class="choice" type="button" data-value="Autre projet"><strong>Autre</strong><span>Décrivez-le à la dernière étape</span></button>
+</div>
+</div>
+<div class="form-step" data-step="2">
+<h3>Les dimensions et le style</h3>
+<p>Des mesures approximatives suffisent pour commencer la discussion. Mesurez la longueur des murs concernés, en pieds ou en pouces.</p>
+<div class="field-grid">
+<div class="field">
+<label for="dimLongueur">Longueur approximative</label>
+<input id="dimLongueur" type="text" inputmode="decimal" placeholder="Ex. : 12 pi">
+</div>
+<div class="field">
+<label for="dimLargeur">Largeur approximative</label>
+<input id="dimLargeur" type="text" inputmode="decimal" placeholder="Ex. : 10 pi">
+</div>
+<div class="field">
+<label for="styleSelect">Style souhaité</label>
+<select id="styleSelect">
+<option>Noyer chaleureux</option>
+<option>Crème intemporelle</option>
+<option>Vert sauge</option>
+<option>Moderne épurée</option>
+<option>À déterminer ensemble</option>
+</select>
+</div>
+<div class="field">
+<label for="ville">Ville du projet</label>
+<input id="ville" type="text" placeholder="Ex. : Granby">
+</div>
+</div>
+</div>
+<div class="form-step" data-step="3">
+<h3>Votre échéancier et vos coordonnées</h3>
+<p>Indiquez le moment visé pour les travaux et la meilleure façon de vous joindre.</p>
+<div class="field-grid">
+<div class="field full">
+<label for="echeancier">Échéancier souhaité</label>
+<select id="echeancier">
+<option>Le plus tôt possible</option>
+<option>Dans les prochains mois</option>
+<option>Plus tard cette année</option>
+<option>Je magasine et je compare</option>
+</select>
+</div>
+<div class="field">
+<label for="nom">Votre nom</label>
+<input id="nom" type="text" autocomplete="name" placeholder="Nom complet">
+</div>
+<div class="field">
+<label for="telClient">Votre téléphone</label>
+<input id="telClient" type="tel" autocomplete="tel" placeholder="450 000-0000">
+</div>
+<div class="field full">
+<label for="details">Détails du projet</label>
+<textarea id="details" placeholder="Parlez-nous de la pièce, de ce qui fonctionne mal aujourd'hui, des matériaux que vous aimez..."></textarea>
+</div>
+</div>
+</div>
+<div class="form-step" data-step="4">
+<div class="form-done">
+<div class="done-mark">E</div>
+<h3>Votre résumé est prêt</h3>
+<p>Le résumé de votre demande apparaît à côté. Pour la transmettre, appelez l'entreprise au <strong>450 777-4164</strong> ou écrivez-lui sur sa page Facebook — vous aurez déjà toutes les informations en main.</p>
+<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px">
+<a class="btn btn-laiton" href="tel:+14507774164">Appeler le 450 777-4164</a>
+<a class="btn btn-ligne" href="https://www.facebook.com/restauration.eureka" target="_blank" rel="noopener">Page Facebook</a>
+</div>
+</div>
+</div>
+<div class="form-nav">
+<button class="btn btn-ligne" id="btnPrev" type="button" style="visibility:hidden">Retour</button>
+<button class="btn btn-noyer" id="btnNext" type="button">Continuer</button>
+</div>
+</div>
+<aside class="form-side" aria-label="Résumé de la demande">
+<h3>Résumé de votre demande</h3>
+<ul class="recap">
+<li><span>Projet</span><span id="recapProjet">Cuisine neuve sur mesure</span></li>
+<li><span>Dimensions</span><span id="recapDims">À préciser</span></li>
+<li><span>Style</span><span id="recapStyle">Noyer chaleureux</span></li>
+<li><span>Ville</span><span id="recapVille">À préciser</span></li>
+<li><span>Échéancier</span><span id="recapEcheance">Le plus tôt possible</span></li>
+<li><span>Nom</span><span id="recapNom">À préciser</span></li>
+</ul>
+<p class="maquettes-note">Note : cette page est une maquette de présentation. Le formulaire prépare votre résumé, mais ne transmet rien automatiquement — l'appel ou le message Facebook reste le moyen de joindre l'entreprise.</p>
+</aside>
+</div>
+</div>
+</section>
+<section class="faq" id="faq">
+<div class="wrap">
+<div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+<p class="eyebrow">Questions fréquentes</p>
+<h2>Avant de nous appeler</h2>
+<p>Les réponses aux questions qui reviennent le plus souvent au début d'un projet.</p>
+</div>
+<div class="faq-list reveal">
+<div class="faq-item">
+<button class="faq-q" type="button">Faites-vous seulement des cuisines neuves?<span class="plus">+</span></button>
+<div class="faq-a"><p>Non. En plus de la conception, de la fabrication et de l'installation de cuisines neuves sur mesure, l'entreprise réalise des armoires sur mesure, du rafraîchissement de cuisine, des projets de salle de bain ainsi que des meubles et des tables.</p></div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">Mon projet n'est pas à Granby, pouvez-vous le faire?<span class="plus">+</span></button>
+<div class="faq-a"><p>L'atelier est situé au 233, rue Mailloux, à Granby. Sur sa page Facebook, l'entreprise présente des cuisines sur mesure avec des projets présentés jusqu'à 200 km. Appelez au 450 777-4164 pour discuter de votre secteur et de votre projet.</p></div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">Que dois-je préparer avant le premier appel?<span class="plus">+</span></button>
+<div class="faq-a"><p>Les dimensions approximatives de la pièce, quelques photos de l'espace actuel et une idée du style que vous aimez suffisent amplement pour amorcer la discussion. Le formulaire guidé ci-dessus vous aide à rassembler ces informations.</p></div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">Où puis-je voir des réalisations récentes?<span class="plus">+</span></button>
+<div class="faq-a"><p>Sur la page Facebook de l'entreprise, facebook.com/restauration.eureka, où des cuisines sur mesure ont notamment été présentées en novembre 2026.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section class="contact" id="contact">
+<div class="wrap">
+<div class="contact-card reveal">
+<div class="contact-photo">
+<img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1400&q=80" alt="Cuisine sur mesure lumineuse, image d'ambiance" loading="lazy">
+</div>
+<div class="contact-body">
+<p class="eyebrow" style="color:var(--laiton-2)">Parlons de votre projet</p>
+<h2>Votre cuisine sur mesure commence par une conversation</h2>
+<p>Que ce soit une cuisine neuve, des armoires, un rafraîchissement, une salle de bain ou un meuble, racontez-nous votre projet — nous vous dirons comment l'atelier peut le réaliser.</p>
+<div class="contact-lines">
+<div><b>E</b><div><strong>Restauration Eurêka Inc.</strong><span>233, rue Mailloux, Granby</span></div></div>
+<div><b>T</b><div><strong><a href="tel:+14507774164">450 777-4164</a></strong><span>Appelez pour discuter de votre projet</span></div></div>
+<div><b>f</b><div><strong><a href="https://www.facebook.com/restauration.eureka" target="_blank" rel="noopener">facebook.com/restauration.eureka</a></strong><span>Réalisations et projets récents</span></div></div>
+</div>
+<div class="contact-cta">
+<a class="btn btn-laiton" href="tel:+14507774164">450-777-4164</a>
+<a class="btn btn-ghost" href="#soumission">Préparer ma demande</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand">
+<strong>Restauration Eurêka Inc.</strong>
+<p>Conception, fabrication et installation de cuisines neuves sur mesure à Granby. Armoires sur mesure, rafraîchissement de cuisine, salle de bain, meubles et tables.</p>
+</div>
+<div class="foot-col">
+<h4>Services</h4>
+<ul>
+<li><a href="#services">Cuisines neuves sur mesure</a></li>
+<li><a href="#services">Armoires sur mesure</a></li>
+<li><a href="#services">Rafraîchissement de cuisine</a></li>
+<li><a href="#services">Salle de bain, meubles et tables</a></li>
+</ul>
+</div>
+<div class="foot-col">
+<h4>Explorer</h4>
+<ul>
+<li><a href="#transformation">Avant / après</a></li>
+<li><a href="#styles">Sélecteur de style</a></li>
+<li><a href="#processus">Le processus</a></li>
+<li><a href="#soumission">Demande de soumission</a></li>
+</ul>
+</div>
+<div class="foot-col">
+<h4>Contact</h4>
+<ul>
+<li>233, rue Mailloux, Granby</li>
+<li><a href="tel:+14507774164">450 777-4164</a></li>
+<li><a href="https://www.facebook.com/restauration.eureka" target="_blank" rel="noopener">Page Facebook</a></li>
+</ul>
+</div>
+</div>
+<div class="foot-bottom">
+<span>Restauration Eurêka Inc. — Granby</span>
+<span>Maquette de présentation — images d'ambiance à titre d'inspiration</span>
+</div>
+</div>
+</footer>
+<div class="call-bar">
+<a class="btn btn-laiton" href="tel:+14507774164">450-777-4164</a>
+<a class="btn btn-noyer" href="#soumission">Soumission</a>
+</div>
+<script>(function(){
+"use strict";
+var loader = document.getElementById('loader');
+function hideLoader(){ if(loader){ loader.classList.add('done'); } }
+window.addEventListener('load', function(){ setTimeout(hideLoader, 1500); });
+setTimeout(hideLoader, 2300);
+var header = document.getElementById('siteHeader');
+var heroBg = document.getElementById('heroBg');
+var ticking = false;
+function onScroll(){
+var y = window.scrollY || window.pageYOffset;
+if(header){ header.classList.toggle('scrolled', y > 60); }
+if(heroBg && y < window.innerHeight){ heroBg.style.transform = 'translateY(' + (y * 0.22) + 'px)'; }
+ticking = false;
+}
+window.addEventListener('scroll', function(){
+if(!ticking){ ticking = true; window.requestAnimationFrame(onScroll); }
+}, {passive:true});
+onScroll();
+var track = document.getElementById('marqueeTrack');
+if(track){ track.innerHTML += track.innerHTML; }
+var revealEls = document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+var io = new IntersectionObserver(function(entries){
+entries.forEach(function(entry){
+if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+});
+}, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+revealEls.forEach(function(el){ io.observe(el); });
+} else {
+revealEls.forEach(function(el){ el.classList.add('in'); });
+}
+var baBox = document.getElementById('baBox');
+var baRange = document.getElementById('baRange');
+if(baBox && baRange){
+var setSplit = function(v){ baBox.style.setProperty('--split', v + '%'); };
+baRange.addEventListener('input', function(){ setSplit(baRange.value); });
+setSplit(baRange.value);
+}
+var STYLES = {
+noyer:{kicker:'Style 01', title:'Noyer chaleureux', img:'styleImgNoyer',
+desc:'Le bois foncé apporte de la profondeur et une chaleur naturelle. Associé à des comptoirs clairs et à une quincaillerie laiton, il donne une cuisine riche, accueillante, qui traverse bien les années.',
+swatches:[['#3b2416','Noyer'],['#f7f0e3','Crème'],['#b08a4f','Laiton'],['#7d8b74','Sauge']],
+tags:['Portes en bois','Quincaillerie laiton','Comptoirs clairs','Ambiance chaleureuse']},
+creme:{kicker:'Style 02', title:'Crème intemporelle', img:'styleImgCreme',
+desc:'Des armoires crème qui captent la lumière et agrandissent visuellement la pièce. Un classique lumineux, facile à harmoniser avec le bois clair, la pierre et les métaux doux.',
+swatches:[['#f7f0e3','Crème'],['#d9c3a3','Bois clair'],['#b08a4f','Laiton'],['#ffffff','Blanc pur']],
+tags:['Grande luminosité','Style intemporel','Bois clair','Détails laiton']},
+sauge:{kicker:'Style 03', title:'Vert sauge', img:'styleImgSauge',
+desc:'Un vert doux et apaisant, inspiré de la nature, qui se marie magnifiquement au bois et au laiton. Une couleur de caractère qui reste douce au quotidien — à doser en armoires basses ou sur l\'ensemble.',
+swatches:[['#7d8b74','Sauge'],['#5f6f57','Sauge foncé'],['#f7f0e3','Crème'],['#b08a4f','Laiton']],
+tags:['Couleur apaisante','Accord bois naturel','Caractère doux','Quincaillerie laiton']},
+moderne:{kicker:'Style 04', title:'Moderne épurée', img:'styleImgModerne',
+desc:'Des lignes nettes, des façades lisses et un rangement qui disparaît dans l\'architecture. L\'épure met en valeur les matériaux et laisse la pièce respirer.',
+swatches:[['#2b2118','Encre'],['#efe4d0','Sable'],['#8a8a86','Gris doux'],['#b08a4f','Laiton']],
+tags:['Façades lisses','Lignes nettes','Rangement intégré','Esprit minimal']}
+};
+var currentStyle = 'noyer';
+var tabs = document.querySelectorAll('.style-tab');
+var styleBody = document.getElementById('styleBody');
+function renderStyle(key){
+var s = STYLES[key]; if(!s){ return; }
+currentStyle = key;
+tabs.forEach(function(t){ t.classList.toggle('active', t.getAttribute('data-style') === key); });
+['styleImgNoyer','styleImgCreme','styleImgSauge','styleImgModerne'].forEach(function(id){
+var im = document.getElementById(id);
+if(im){ im.classList.toggle('show', id === s.img); }
+});
+document.getElementById('styleBadge').textContent = 'Ambiance : ' + s.title.toLowerCase();
+document.getElementById('styleKicker').textContent = s.kicker;
+document.getElementById('styleTitle').textContent = s.title;
+document.getElementById('styleDesc').textContent = s.desc;
+document.getElementById('styleSwatches').innerHTML = s.swatches.map(function(sw){
+return '<div class="swatch"><i style="background:' + sw[0] + '"></i><span>' + sw[1] + '</span></div>';
+}).join('');
+document.getElementById('styleTags').innerHTML = s.tags.map(function(t){
+return '<span>' + t + '</span>';
+}).join('');
+if(styleBody){ styleBody.classList.remove('fade-swap'); void styleBody.offsetWidth; styleBody.classList.add('fade-swap'); }
+}
+tabs.forEach(function(t){
+t.addEventListener('click', function(){ renderStyle(t.getAttribute('data-style')); });
+});
+renderStyle('noyer');
+var step = 1, totalSteps = 3;
+var labels = {1:'Étape 1 sur 3 — Votre projet', 2:'Étape 2 sur 3 — Dimensions et style', 3:'Étape 3 sur 3 — Échéancier et coordonnées', 4:'Résumé prêt'};
+var btnPrev = document.getElementById('btnPrev');
+var btnNext = document.getElementById('btnNext');
+function showStep(n){
+step = n;
+document.querySelectorAll('.form-step').forEach(function(el){
+el.classList.toggle('active', parseInt(el.getAttribute('data-step'), 10) === n);
+});
+for(var i = 1; i <= 3; i++){
+var p = document.getElementById('prog' + i);
+if(p){ p.classList.toggle('on', i <= Math.min(n, 3)); }
+}
+document.getElementById('stepLabel').textContent = labels[n] || '';
+btnPrev.style.visibility = (n > 1 && n <= 3) ? 'visible' : 'hidden';
+btnNext.textContent = (n === 3) ? 'Voir mon résumé' : 'Continuer';
+btnNext.style.display = (n === 4) ? 'none' : '';
+updateRecap();
+}
+btnNext.addEventListener('click', function(){ if(step < 4){ showStep(step + 1); } });
+btnPrev.addEventListener('click', function(){ if(step > 1){ showStep(step - 1); } });
+var projet = 'Cuisine neuve sur mesure';
+document.querySelectorAll('#projectChoices .choice').forEach(function(c){
+c.addEventListener('click', function(){
+document.querySelectorAll('#projectChoices .choice').forEach(function(x){ x.classList.remove('sel'); });
+c.classList.add('sel');
+projet = c.getAttribute('data-value');
+updateRecap();
+});
+});
+var styleSelect = document.getElementById('styleSelect');
+var chooseBtn = document.getElementById('styleChoose');
+if(chooseBtn){
+chooseBtn.addEventListener('click', function(){
+var title = STYLES[currentStyle].title;
+if(styleSelect){ styleSelect.value = title; }
+updateRecap();
+document.getElementById('soumission').scrollIntoView({behavior:'smooth'});
+});
+}
+function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function updateRecap(){
+document.getElementById('recapProjet').textContent = projet;
+var L = val('dimLongueur'), W = val('dimLargeur');
+document.getElementById('recapDims').textContent = (L || W) ? ((L || '?') + ' × ' + (W || '?')) : 'À préciser';
+document.getElementById('recapStyle').textContent = styleSelect ? styleSelect.value : 'À préciser';
+document.getElementById('recapVille').textContent = val('ville') || 'À préciser';
+var ech = document.getElementById('echeancier');
+document.getElementById('recapEcheance').textContent = ech ? ech.value : 'À préciser';
+document.getElementById('recapNom').textContent = val('nom') || 'À préciser';
+}
+['dimLongueur','dimLargeur','ville','nom','telClient','details'].forEach(function(id){
+var el = document.getElementById(id);
+if(el){ el.addEventListener('input', updateRecap); }
+});
+if(styleSelect){ styleSelect.addEventListener('change', updateRecap); }
+var echEl = document.getElementById('echeancier');
+if(echEl){ echEl.addEventListener('change', updateRecap); }
+showStep(1);
+document.querySelectorAll('.faq-item').forEach(function(item){
+var q = item.querySelector('.faq-q');
+var a = item.querySelector('.faq-a');
+q.addEventListener('click', function(){
+var isOpen = item.classList.contains('open');
+document.querySelectorAll('.faq-item.open').forEach(function(o){
+o.classList.remove('open');
+o.querySelector('.faq-a').style.maxHeight = '0px';
+});
+if(!isOpen){
+item.classList.add('open');
+a.style.maxHeight = a.scrollHeight + 'px';
+}
+});
+});
+})();</script>
+</body>
+</html>
