@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bellavance et fils — Pavé uni, murets et aménagement paysager à Montréal et sur la Rive-Sud</title>
+<meta name="description" content="Bellavance et fils : installation, réparation et remise à neuf de pavé uni, murets, tourbe, patios et aménagement paysager à Montréal et sur la Rive-Sud. Soumissions pour la saison 2027 dès janvier. 514-757-2335.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--anthracite:#23272b;--anthracite-2:#2e3338;--pierre:#8a8175;--pierre-claire:#c9beb0;--sable:#e9e1d3;--sable-2:#f4efe5;--creme:#faf7f0;--vert:#3f5d45;--vert-fonce:#2c4433;--vert-vif:#5c8563;--terre:#a9714b;--texte:#2b2e30;--muet:#6b6a64;--ligne:#ddd3c2;--ombre:0 24px 60px rgba(35,39,43,.16);--ombre-douce:0 10px 34px rgba(35,39,43,.10);--rayon:20px;--max:1180px;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--texte);background:var(--creme);line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;line-height:1.12;letter-spacing:-.01em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+section{position:relative}
+#loader{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#202428 0%,#2c3136 55%,#23272b 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;animation:loaderFailsafe .7s ease 3.4s forwards}
+#loader.done{opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden}}
+.pave-grid{display:grid;grid-template-columns:repeat(6,34px);grid-auto-rows:22px;gap:5px;transform:perspective(520px) rotateX(38deg) rotateZ(-4deg)}
+.pave-grid span{border-radius:4px;background:linear-gradient(145deg,#9b9182,#6f675a);opacity:0;transform:translateY(-26px) scale(.82);box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.28);animation:pavePose .55s cubic-bezier(.2,.9,.3,1.25) forwards}
+.pave-grid span:nth-child(3n){background:linear-gradient(145deg,#b3a68f,#857a67)}
+.pave-grid span:nth-child(4n){background:linear-gradient(145deg,#7d7668,#575046)}
+.pave-grid span:nth-child(7n){background:linear-gradient(145deg,#c4b59b,#978a71)}
+@keyframes pavePose{to{opacity:1;transform:translateY(0) scale(1)}}
+.loader-nom{font-family:'Fraunces',serif;font-size:clamp(1.5rem,4.5vw,2.3rem);font-weight:800;color:var(--sable);text-align:center;padding:0 18px}
+.loader-nom em{font-style:normal;color:var(--pierre-claire)}
+.loader-sous{color:#a9a294;font-size:.82rem;letter-spacing:.32em;text-transform:uppercase;text-align:center;padding:0 18px}
+.loader-barre{width:min(280px,70vw);height:3px;background:rgba(233,225,211,.18);border-radius:99px;overflow:hidden}
+.loader-barre i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vert-vif),var(--pierre-claire));border-radius:99px;animation:loaderFill 1.7s ease forwards}
+@keyframes loaderFill{to{width:100%}}
+header{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .35s,box-shadow .35s,padding .35s;padding:14px 0}
+header.scrolled{background:rgba(250,247,240,.94);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(35,39,43,.10);padding:9px 0}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:nowrap}
+.logo{display:flex;align-items:center;gap:11px;min-width:0;flex:1 1 auto}
+.logo-marque{flex:0 0 auto;width:42px;height:42px;border-radius:11px;background:var(--anthracite);display:grid;place-items:center;box-shadow:var(--ombre-douce)}
+.logo-marque svg{width:26px;height:26px}
+.logo-texte{min-width:0;line-height:1.15}
+.logo-nom{font-family:'Fraunces',serif;font-weight:800;font-size:1.12rem;color:#fff;white-space:nowrap;transition:color .35s}
+.logo-sous{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.78);white-space:nowrap;transition:color .35s}
+header.scrolled .logo-nom{color:var(--anthracite)}
+header.scrolled .logo-sous{color:var(--muet)}
+nav.principal{display:flex;gap:26px;font-weight:600;font-size:.92rem;color:#fff}
+nav.principal a{position:relative;padding:4px 0;transition:color .35s}
+nav.principal a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--terre);transition:width .3s}
+nav.principal a:hover::after{width:100%}
+header.scrolled nav.principal{color:var(--anthracite)}
+.btn-tel{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;background:var(--vert);color:#fff;font-weight:700;padding:11px 18px;border-radius:99px;white-space:nowrap;box-shadow:0 10px 26px rgba(44,68,51,.35);transition:transform .25s,background .25s}
+.btn-tel:hover{background:var(--vert-fonce);transform:translateY(-2px)}
+.btn-tel svg{width:16px;height:16px;flex:0 0 auto}
+.hero{min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--anthracite)}
+.hero-bg{position:absolute;inset:-12% 0;background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;will-change:transform}
+.hero-voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,27,30,.52) 0%,rgba(24,27,30,.18) 38%,rgba(24,27,30,.72) 78%,rgba(24,27,30,.92) 100%)}
+.hero-in{position:relative;z-index:2;width:100%;padding:150px 0 58px}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(250,247,240,.14);border:1px solid rgba(250,247,240,.35);backdrop-filter:blur(8px);padding:8px 16px;border-radius:99px;font-size:.82rem;font-weight:600;letter-spacing:.04em}
+.hero-badge .point{width:8px;height:8px;border-radius:50%;background:#9fd3a8;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(159,211,168,.55)}50%{box-shadow:0 0 0 7px rgba(159,211,168,0)}}
+.hero h1{font-size:clamp(2.5rem,6.4vw,4.6rem);font-weight:800;max-width:14ch;margin:22px 0 18px;text-wrap:balance}
+.hero h1 .accent{color:var(--pierre-claire);font-style:italic;font-weight:650}
+.hero p.lead{font-size:clamp(1.02rem,2vw,1.22rem);max-width:58ch;color:rgba(255,255,255,.9)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;padding:15px 28px;border-radius:99px;transition:transform .25s,box-shadow .25s,background .25s;font-size:1rem}
+.btn-plein{background:var(--sable);color:var(--anthracite);box-shadow:0 14px 34px rgba(0,0,0,.30)}
+.btn-plein:hover{transform:translateY(-3px);background:#fff}
+.btn-contour{border:1.5px solid rgba(255,255,255,.65);color:#fff;backdrop-filter:blur(6px)}
+.btn-contour:hover{background:rgba(255,255,255,.14);transform:translateY(-3px)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.22);border-radius:18px;overflow:hidden;margin-top:52px;backdrop-filter:blur(10px)}
+.hero-stats div{background:rgba(24,27,30,.42);padding:20px 22px}
+.hero-stats strong{display:block;font-family:'Fraunces',serif;font-size:1.28rem;font-weight:800;color:#fff}
+.hero-stats span{font-size:.84rem;color:rgba(255,255,255,.78)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .85s cubic-bezier(.2,.7,.3,1),transform .85s cubic-bezier(.2,.7,.3,1)}
+.reveal.gauche{transform:translateX(-42px)}
+.reveal.droite{transform:translateX(42px)}
+.reveal.zoom{transform:scale(.94)}
+.reveal.visible{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+.section{padding:104px 0}
+.sur-titre{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--terre)}
+.sur-titre::before{content:"";width:34px;height:2px;background:var(--terre)}
+.section h2{font-size:clamp(1.95rem,4.2vw,3rem);font-weight:800;color:var(--anthracite);margin:14px 0 16px;max-width:22ch;text-wrap:balance}
+.section h2 em{font-style:italic;color:var(--vert);font-weight:650}
+.intro{max-width:66ch;color:var(--muet);font-size:1.06rem}
+.entete{margin-bottom:52px}
+.entete.centre{text-align:center}
+.entete.centre h2,.entete.centre .intro{margin-left:auto;margin-right:auto}
+.entete.centre .sur-titre::after{content:"";width:34px;height:2px;background:var(--terre)}
+.bandeau{background:linear-gradient(120deg,var(--vert-fonce),var(--vert) 60%,var(--vert-vif));color:#fff;overflow:hidden}
+.bandeau-in{display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;padding:34px 0}
+.bandeau h2{font-size:clamp(1.4rem,3vw,2rem);font-weight:800}
+.bandeau p{color:rgba(255,255,255,.86);max-width:62ch;margin-top:6px}
+.bandeau .btn{background:#fff;color:var(--vert-fonce);flex:0 0 auto}
+.bandeau .btn:hover{transform:translateY(-3px)}
+.apropos{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.apropos-photos{position:relative}
+.apropos-photos .grande{border-radius:26px;overflow:hidden;box-shadow:var(--ombre);aspect-ratio:4/4.6}
+.apropos-photos .grande img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.3,1)}
+.apropos-photos:hover .grande img{transform:scale(1.06)}
+.apropos-photos .petite{position:absolute;right:-26px;bottom:44px;width:52%;border-radius:20px;overflow:hidden;border:7px solid var(--creme);box-shadow:var(--ombre);aspect-ratio:4/3}
+.apropos-photos .petite img{width:100%;height:100%;object-fit:cover}
+.carte-flottante{position:absolute;left:-24px;top:38px;background:#fff;border-radius:18px;box-shadow:var(--ombre);padding:18px 22px;max-width:250px;animation:flotte 5.5s ease-in-out infinite}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.carte-flottante strong{font-family:'Fraunces',serif;font-size:1.05rem;color:var(--anthracite);display:block;line-height:1.3}
+.carte-flottante span{font-size:.86rem;color:var(--muet)}
+.apropos-texte p{color:var(--muet);margin-bottom:16px;font-size:1.04rem}
+.apropos-texte p strong{color:var(--anthracite)}
+.points-forts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.point-fort{display:flex;gap:13px;background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:18px;transition:transform .3s,box-shadow .3s}
+.point-fort:hover{transform:translateY(-4px);box-shadow:var(--ombre-douce)}
+.point-fort .icone{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:var(--sable-2);display:grid;place-items:center}
+.point-fort .icone svg{width:22px;height:22px;stroke:var(--vert)}
+.point-fort strong{display:block;color:var(--anthracite);font-size:.98rem;line-height:1.35}
+.point-fort span{font-size:.88rem;color:var(--muet);line-height:1.5}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+<div class="pave-grid" id="paveGrid"></div>
+<div>
+<div class="loader-nom">Bellavance <em>et fils</em></div>
+<div class="loader-sous" style="margin-top:8px">Pavé uni &middot; Aménagement paysager</div>
+</div>
+<div class="loader-barre"><i></i></div>
+</div>
+<header id="header">
+<div class="wrap header-in">
+<a class="logo" href="#accueil" aria-label="Bellavance et fils — retour à l'accueil">
+<span class="logo-marque" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="8" height="5" rx="1.2" fill="#c9beb0"/><rect x="13" y="4" width="8" height="5" rx="1.2" fill="#8a8175"/><rect x="3" y="11" width="8" height="5" rx="1.2" fill="#5c8563"/><rect x="13" y="11" width="8" height="5" rx="1.2" fill="#c9beb0"/><rect x="8" y="18" width="8" height="3.4" rx="1.2" fill="#a9714b"/></svg>
+</span>
+<span class="logo-texte">
+<span class="logo-nom">Bellavance et fils</span><br>
+<span class="logo-sous">Pavé uni &middot; Paysager</span>
+</span>
+</a>
+<nav class="principal" aria-label="Navigation principale">
+<a href="#services">Services</a>
+<a href="#avant-apres">Avant / Après</a>
+<a href="#processus">Processus</a>
+<a href="#calculateur">Calculateur</a>
+<a href="#contact">Contact</a>
+</nav>
+<a class="btn-tel" href="tel:+15147572335">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+514-757-2335
+</a>
+</div>
+</header>
+<section class="hero" id="accueil">
+<div class="hero-bg" id="heroBg"></div>
+<div class="hero-voile"></div>
+<div class="wrap hero-in">
+<span class="hero-badge reveal visible"><span class="point"></span>Soumissions pour la saison 2027 — dès janvier</span>
+<h1>Un pavé uni posé pour durer, <span class="accent">une cour qui se remarque.</span></h1>
+<p class="lead">Bellavance et fils installe, répare et remet à neuf le pavé uni, les murets et les aménagements paysagers à Montréal et sur la Rive-Sud. Entrées, terrasses, patios et cours complètes — préparés comme il faut, dès la fondation.</p>
+<div class="hero-cta">
+<a class="btn btn-plein" href="#contact">Demander ma soumission 2027
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</a>
+<a class="btn btn-contour" href="#avant-apres">Voir l'avant / après</a>
+</div>
+<div class="hero-stats">
+<div><strong>Montréal</strong><span>et la Rive-Sud desservis</span></div>
+<div><strong>Pavé uni</strong><span>installation et remise à neuf</span></div>
+<div><strong>Murets</strong><span>et murs de soutènement</span></div>
+<div><strong>Saison 2027</strong><span>soumissions dès janvier</span></div>
+</div>
+</div>
+</section>
+<section class="bandeau">
+<div class="wrap bandeau-in">
+<div class="reveal gauche">
+<h2>Réservez votre place pour la saison 2027</h2>
+<p>Les soumissions pour la saison 2027 ouvrent dès janvier. Un projet d'entrée, de terrasse ou de cour complète en tête ? C'est le moment de le planifier, avant que le calendrier du printemps se remplisse.</p>
+</div>
+<a class="btn reveal droite" href="tel:+15147572335">Appeler le 514-757-2335</a>
+</div>
+</section>
+<section class="section" id="apropos">
+<div class="wrap apropos">
+<div class="apropos-photos reveal gauche">
+<div class="grande"><img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?q=80&w=1400&auto=format&fit=crop" alt="Jardin aménagé avec allée et plantations"></div>
+<div class="petite"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=900&auto=format&fit=crop" alt="Plantation et entretien d'un aménagement paysager"></div>
+<div class="carte-flottante">
+<strong>Montréal et Rive-Sud</strong>
+<span>Basés à Montréal, on se déplace pour vos projets des deux côtés du fleuve.</span>
+</div>
+</div>
+<div class="apropos-texte reveal droite">
+<span class="sur-titre">L'entreprise</span>
+<h2>Le pavé uni, c'est notre métier — <em>du sol à la finition</em></h2>
+<p><strong>Bellavance et fils</strong> se spécialise dans le pavé uni et l'aménagement paysager résidentiel à Montréal et sur la Rive-Sud. Installation neuve, réparation d'un pavé affaissé, remise à neuf complète ou renivellement : on reprend le travail à la base pour que le résultat tienne saison après saison.</p>
+<p>Autour du pavé, on complète le terrain : <strong>murets et murs de soutènement, tourbe, patios en bois ou en composite, plantation, excavation et préparation de terrain</strong>. Un seul interlocuteur, du premier coup de pelle à la dernière bordure.</p>
+<div class="points-forts">
+<div class="point-fort">
+<span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg></span>
+<div><strong>Préparation du sol</strong><span>Excavation, nivellement et fondation soignés avant la pose.</span></div>
+</div>
+<div class="point-fort">
+<span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span>
+<div><strong>Réparation et remise à neuf</strong><span>Pavé affaissé ou joints fatigués : on redonne vie à l'existant.</span></div>
+</div>
+<div class="point-fort">
+<span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+<div><strong>Planification à l'avance</strong><span>Soumissions de la saison 2027 ouvertes dès janvier.</span></div>
+</div>
+<div class="point-fort">
+<span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+<div><strong>Deux rives desservies</strong><span>Montréal et la Rive-Sud, pour les projets petits et grands.</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<style>
+.services{background:linear-gradient(180deg,var(--sable-2),var(--creme))}
+.grille-services{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.carte-service{background:#fff;border:1px solid var(--ligne);border-radius:var(--rayon);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s}
+.carte-service:hover{transform:translateY(-8px);box-shadow:var(--ombre)}
+.carte-service .photo{aspect-ratio:16/10;overflow:hidden;position:relative}
+.carte-service .photo img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.3,1)}
+.carte-service:hover .photo img{transform:scale(1.09)}
+.carte-service .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(24,27,30,.38))}
+.carte-service .numero{position:absolute;left:16px;bottom:12px;z-index:2;color:#fff;font-family:'Fraunces',serif;font-weight:800;font-size:.95rem;letter-spacing:.14em}
+.carte-service .corps{padding:24px 24px 26px;display:flex;flex-direction:column;gap:9px;flex:1}
+.carte-service h3{font-size:1.28rem;font-weight:800;color:var(--anthracite)}
+.carte-service p{color:var(--muet);font-size:.95rem;flex:1}
+.carte-service ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.carte-service li{font-size:.78rem;font-weight:600;background:var(--sable-2);color:var(--vert-fonce);border:1px solid var(--ligne);padding:4px 11px;border-radius:99px}
+.carte-service.sans-photo .corps{padding-top:28px}
+.carte-service .pastille{width:52px;height:52px;border-radius:15px;background:linear-gradient(140deg,var(--anthracite),var(--anthracite-2));display:grid;place-items:center;margin-bottom:6px}
+.carte-service .pastille svg{width:27px;height:27px;stroke:var(--pierre-claire)}
+.avant-apres{background:var(--anthracite);color:#fff;overflow:hidden}
+.avant-apres::before{content:"";position:absolute;inset:0;opacity:.07;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 54px),repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 86px)}
+.avant-apres .wrap{position:relative;z-index:2}
+.avant-apres h2{color:#fff}
+.avant-apres h2 em{color:var(--pierre-claire)}
+.avant-apres .intro{color:rgba(255,255,255,.72)}
+.comparateur{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.45);aspect-ratio:16/8.2;user-select:none;touch-action:none;background:#111}
+.comparateur img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.comparateur .apres-img{clip-path:inset(0 0 0 var(--pos,52%))}
+.comparateur .avant-img{filter:saturate(.45) brightness(.72) contrast(.94)}
+.comparateur .etiquette{position:absolute;top:18px;z-index:4;background:rgba(24,27,30,.72);backdrop-filter:blur(6px);color:#fff;font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:7px 15px;border-radius:99px}
+.comparateur .etiquette.gauche{left:18px}
+.comparateur .etiquette.droite{right:18px;background:rgba(44,68,51,.85)}
+.comparateur .poignee{position:absolute;top:0;bottom:0;left:var(--pos,52%);width:3px;background:#fff;z-index:5;transform:translateX(-50%);box-shadow:0 0 22px rgba(0,0,0,.55)}
+.comparateur .poignee .bouton{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.4);cursor:ew-resize}
+.comparateur .poignee .bouton svg{width:26px;height:26px;stroke:var(--anthracite)}
+.comparateur input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6;margin:0}
+.aa-legende{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:20px;color:rgba(255,255,255,.72);font-size:.92rem}
+.aa-legende strong{color:#fff}
+.aa-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.aa-mini div{border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:20px 22px;background:rgba(255,255,255,.04)}
+.aa-mini strong{display:block;font-family:'Fraunces',serif;font-size:1.08rem;color:var(--sable);margin-bottom:5px}
+.aa-mini span{font-size:.9rem;color:rgba(255,255,255,.7)}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:etape}
+.etape{position:relative;background:#fff;border:1px solid var(--ligne);border-radius:var(--rayon);padding:34px 26px 28px;transition:transform .35s,box-shadow .35s}
+.etape:hover{transform:translateY(-7px);box-shadow:var(--ombre-douce)}
+.etape::before{counter-increment:etape;content:"0" counter(etape);font-family:'Fraunces',serif;font-size:3.1rem;font-weight:800;color:transparent;-webkit-text-stroke:1.6px var(--pierre-claire);line-height:1;display:block;margin-bottom:18px}
+.etape::after{content:"";position:absolute;top:52px;right:-17px;width:12px;height:12px;border-top:2.5px solid var(--terre);border-right:2.5px solid var(--terre);transform:rotate(45deg);z-index:2}
+.etape:last-child::after{display:none}
+.etape h3{font-size:1.18rem;font-weight:800;color:var(--anthracite);margin-bottom:9px}
+.etape p{color:var(--muet);font-size:.94rem}
+.etape .tag{display:inline-block;margin-top:15px;font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--vert);background:#eef3ec;padding:5px 12px;border-radius:99px}
+.galerie{background:var(--sable-2)}
+.grille-galerie{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:16px}
+.grille-galerie figure{border-radius:18px;overflow:hidden;position:relative;cursor:pointer}
+.grille-galerie figure.large{grid-column:span 2}
+.grille-galerie figure.haute{grid-row:span 2}
+.grille-galerie img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.3,1)}
+.grille-galerie figure:hover img{transform:scale(1.08)}
+.grille-galerie figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;color:#fff;font-weight:700;font-size:.94rem;background:linear-gradient(180deg,transparent,rgba(24,27,30,.78));opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.grille-galerie figure:hover figcaption{opacity:1;transform:none}
+.galerie-note{margin-top:18px;color:var(--muet);font-size:.88rem;text-align:center}
+</style>
+<section class="section services" id="services">
+<div class="wrap">
+<div class="entete centre reveal">
+<span class="sur-titre">Nos services</span>
+<h2>Du pavé uni à la cour complète, <em>un seul entrepreneur</em></h2>
+<p class="intro">Installation neuve, réparation, remise à neuf et tous les travaux qui entourent le pavé : murets, tourbe, patios, plantation et préparation de terrain, à Montréal et sur la Rive-Sud.</p>
+</div>
+<div class="grille-services">
+<article class="carte-service reveal">
+<div class="photo"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop" alt="Entrée et allée en pavé uni devant une résidence"><span class="numero">01</span></div>
+<div class="corps">
+<h3>Installation de pavé uni</h3>
+<p>Entrées de garage, allées, terrasses et contours de piscine posés sur une fondation préparée comme il faut : excavation, nivellement, compaction et bordures de retenue.</p>
+<ul><li>Entrées</li><li>Allées</li><li>Terrasses</li><li>Contours de piscine</li></ul>
+</div>
+</article>
+<article class="carte-service reveal d1">
+<div class="photo"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200&auto=format&fit=crop" alt="Terrasse aménagée attenante à la maison"><span class="numero">02</span></div>
+<div class="corps">
+<h3>Réparation et remise à neuf</h3>
+<p>Pavé affaissé, ornières dans l'entrée, joints dégarnis ou surface fatiguée : on relève, on renivelle et on remet la surface à neuf sans tout recommencer quand c'est possible.</p>
+<ul><li>Renivellement</li><li>Rehaussement</li><li>Remise à neuf</li></ul>
+</div>
+</article>
+<article class="carte-service reveal d2">
+<div class="photo"><img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?q=80&w=1200&auto=format&fit=crop" alt="Muret et aménagement paysager en pierre"><span class="numero">03</span></div>
+<div class="corps">
+<h3>Murets et murs de soutènement</h3>
+<p>Murets décoratifs, murs de soutènement et bordures qui structurent le terrain, retiennent la terre et donnent du caractère à la cour comme à la façade.</p>
+<ul><li>Soutènement</li><li>Bordures</li><li>Platebandes surélevées</li></ul>
+</div>
+</article>
+<article class="carte-service reveal">
+<div class="photo"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=1200&auto=format&fit=crop" alt="Plantation et tourbe dans un jardin résidentiel"><span class="numero">04</span></div>
+<div class="corps">
+<h3>Tourbe et aménagement paysager</h3>
+<p>Pose de tourbe, plantation d'arbustes et de vivaces, platebandes et finition des abords pour une cour verte et propre dès la première saison.</p>
+<ul><li>Tourbe</li><li>Plantation</li><li>Platebandes</li></ul>
+</div>
+</article>
+<article class="carte-service sans-photo reveal d1">
+<div class="corps">
+<span class="pastille"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-4h4v4M10 20v-7h4v7M15 20v-4h4v4"/><path d="M4 12l5-6 4 4 3-3 4 5"/></svg></span>
+<h3>Excavation et préparation de terrain</h3>
+<p>Excavation, nivellement et préparation du terrain avant les travaux : la base solide sur laquelle tout le reste repose, que ce soit pour du pavé, un patio ou de la tourbe.</p>
+<ul><li>Excavation</li><li>Nivellement</li><li>Préparation</li></ul>
+</div>
+</article>
+<article class="carte-service sans-photo reveal d2">
+<div class="corps">
+<span class="pastille"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5 18v3M19 18v3M3 13h18M3 8h18"/><path d="M7 8v5M12 8v5M17 8v5"/></svg></span>
+<h3>Patios bois et composite</h3>
+<p>Patios et terrasses en bois ou en composite qui prolongent la maison vers la cour, pensés pour s'agencer au pavé et au reste de l'aménagement.</p>
+<ul><li>Bois</li><li>Composite</li><li>Terrasses</li></ul>
+</div>
+</article>
+<article class="carte-service sans-photo reveal">
+<div class="corps">
+<span class="pastille"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+<h3>Nettoyage haute pression</h3>
+<p>Nettoyage haute pression des surfaces en pavé pour enlever la saleté incrustée, les mousses et les taches avant la remise à neuf ou le resablage.</p>
+<ul><li>Pavé uni</li><li>Entrées</li><li>Terrasses</li></ul>
+</div>
+</article>
+<article class="carte-service sans-photo reveal d1">
+<div class="corps">
+<span class="pastille"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="8" height="6" rx="1"/><rect x="13" y="5" width="8" height="6" rx="1"/><rect x="3" y="13" width="8" height="6" rx="1"/><rect x="13" y="13" width="8" height="6" rx="1"/></svg></span>
+<h3>Sablage polymérique</h3>
+<p>Resablage des joints au sable polymérique pour stabiliser le pavé, limiter les mauvaises herbes entre les joints et redonner un fini net à la surface.</p>
+<ul><li>Joints</li><li>Stabilisation</li><li>Finition</li></ul>
+</div>
+</article>
+<article class="carte-service sans-photo reveal d2">
+<div class="corps">
+<span class="pastille"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3.2-6-6.6-6-10a6 6 0 0 1 12 0c0 3.4-2 6.8-6 10z"/><path d="M12 21V11M12 11c-2 0-3.4-1.4-3.4-3.4C10.6 7.6 12 9 12 11zM12 11c2 0 3.4-1.4 3.4-3.4C13.4 7.6 12 9 12 11z"/></svg></span>
+<h3>Plantation et finition</h3>
+<p>Plantation, paillis et touches de finition qui relient le pavé, les murets et le vert en un ensemble cohérent, prêt à profiter dès l'été.</p>
+<ul><li>Arbustes</li><li>Vivaces</li><li>Paillis</li></ul>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="section avant-apres" id="avant-apres">
+<div class="wrap">
+<div class="entete reveal">
+<span class="sur-titre">Remise à neuf</span>
+<h2>Glissez pour voir <em>la différence</em></h2>
+<p class="intro">Un pavé affaissé et des joints fatigués ne veulent pas toujours dire tout arracher. Renivellement, nettoyage haute pression et sablage polymérique peuvent transformer une entrée ou une terrasse existante. Déplacez le curseur pour comparer.</p>
+</div>
+<div class="comparateur reveal zoom" id="comparateur" style="--pos:52%">
+<img class="avant-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1800&auto=format&fit=crop" alt="Entrée en pavé avant la remise à neuf">
+<img class="apres-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1800&auto=format&fit=crop" alt="Entrée en pavé après la remise à neuf">
+<span class="etiquette gauche">Avant</span>
+<span class="etiquette droite">Après</span>
+<div class="poignee"><span class="bouton"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span></div>
+<input type="range" id="curseurAA" min="2" max="98" value="52" aria-label="Curseur de comparaison avant et après">
+</div>
+<div class="aa-legende">
+<span><strong>Illustration :</strong> l'effet d'une remise à neuf complète sur une surface existante.</span>
+<span>Renivellement &middot; Nettoyage &middot; Sablage polymérique</span>
+</div>
+<div class="aa-mini">
+<div class="reveal"><strong>On relève ce qui a bougé</strong><span>Les sections affaissées sont relevées et renivelées pour retrouver une surface plane et sécuritaire.</span></div>
+<div class="reveal d1"><strong>On nettoie en profondeur</strong><span>Le nettoyage haute pression enlève la saleté incrustée et prépare la surface au resablage.</span></div>
+<div class="reveal d2"><strong>On resable les joints</strong><span>Le sable polymérique stabilise le pavé et donne un fini propre, net et durable.</span></div>
+</div>
+</div>
+</section>
+<section class="section" id="processus">
+<div class="wrap">
+<div class="entete centre reveal">
+<span class="sur-titre">Comment ça se passe</span>
+<h2>Quatre étapes, <em>sans surprises</em></h2>
+<p class="intro">De la première visite à la finition, voici le déroulement type d'un projet de pavé uni ou d'aménagement paysager avec Bellavance et fils.</p>
+</div>
+<div class="etapes">
+<article class="etape reveal">
+<h3>Visite et soumission</h3>
+<p>On se déplace à Montréal ou sur la Rive-Sud pour voir le terrain, écouter votre projet et préparer une soumission claire. Pour la saison 2027, les soumissions ouvrent dès janvier.</p>
+<span class="tag">Dès janvier 2027</span>
+</article>
+<article class="etape reveal d1">
+<h3>Préparation du terrain</h3>
+<p>Excavation, nivellement et mise en place de la fondation. C'est l'étape invisible qui décide si le pavé restera beau et stable pendant des années.</p>
+<span class="tag">La base d'abord</span>
+</article>
+<article class="etape reveal d2">
+<h3>Pose et construction</h3>
+<p>Pose du pavé uni, construction des murets, patio, tourbe et plantation selon le plan convenu, avec bordures de retenue et finitions soignées.</p>
+<span class="tag">Travail soigné</span>
+</article>
+<article class="etape reveal d3">
+<h3>Finition et entretien</h3>
+<p>Sablage polymérique des joints, nettoyage final et conseils d'entretien pour garder la surface belle saison après saison.</p>
+<span class="tag">Prêt à profiter</span>
+</article>
+</div>
+</div>
+</section>
+<section class="section galerie" id="galerie">
+<div class="wrap">
+<div class="entete reveal">
+<span class="sur-titre">Inspiration</span>
+<h2>Des idées pour <em>votre cour</em></h2>
+<p class="intro">Entrées, terrasses, allées et jardins : voici le genre d'ambiances qu'un aménagement en pavé uni, murets et plantation peut créer chez vous.</p>
+</div>
+<div class="grille-galerie">
+<figure class="large haute reveal"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop" alt="Façade résidentielle avec entrée aménagée" loading="lazy"><figcaption>Entrée et allée en pavé uni</figcaption></figure>
+<figure class="reveal d1"><img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?q=80&w=1000&auto=format&fit=crop" alt="Jardin aménagé avec allée de pierre" loading="lazy"><figcaption>Allée et platebandes</figcaption></figure>
+<figure class="reveal d2"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=1000&auto=format&fit=crop" alt="Plantation dans un aménagement paysager" loading="lazy"><figcaption>Plantation et tourbe</figcaption></figure>
+<figure class="reveal d1"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1000&auto=format&fit=crop" alt="Terrasse extérieure attenante à la maison" loading="lazy"><figcaption>Terrasse et patio</figcaption></figure>
+</div>
+<p class="galerie-note">Photos d'ambiance à titre d'inspiration.</p>
+</div>
+</section>
+<style>
+.calculateur-grille{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.calc-carte{background:#fff;border:1px solid var(--ligne);border-radius:26px;box-shadow:var(--ombre);padding:36px}
+.calc-carte h3{font-size:1.4rem;font-weight:800;color:var(--anthracite);margin-bottom:6px}
+.calc-carte>p{color:var(--muet);font-size:.94rem;margin-bottom:26px}
+.champ{margin-bottom:22px}
+.champ label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;color:var(--anthracite);font-size:.95rem;margin-bottom:10px}
+.champ label output{font-family:'Fraunces',serif;font-size:1.15rem;color:var(--vert)}
+.champ input[type=range]{width:100%;accent-color:var(--vert);height:28px;cursor:pointer}
+.champ select,.champ input[type=text],.champ input[type=tel],.champ input[type=email],.champ textarea{width:100%;font:inherit;color:var(--texte);background:var(--creme);border:1.5px solid var(--ligne);border-radius:13px;padding:13px 15px;transition:border-color .25s,box-shadow .25s}
+.champ select:focus,.champ input:focus,.champ textarea:focus{outline:none;border-color:var(--vert-vif);box-shadow:0 0 0 4px rgba(92,133,99,.16)}
+.calc-resultats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:8px}
+.calc-resultats div{background:linear-gradient(150deg,var(--anthracite),var(--anthracite-2));border-radius:16px;padding:19px 14px;text-align:center;color:#fff}
+.calc-resultats strong{display:block;font-family:'Fraunces',serif;font-size:1.5rem;font-weight:800;line-height:1.1}
+.calc-resultats span{font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.calc-note{margin-top:18px;font-size:.86rem;color:var(--muet);background:var(--sable-2);border:1px dashed var(--pierre-claire);border-radius:13px;padding:13px 16px}
+.calc-texte p{color:var(--muet);margin-bottom:16px;font-size:1.04rem}
+.calc-texte p strong{color:var(--anthracite)}
+.liste-verif{list-style:none;display:grid;gap:13px;margin-top:24px}
+.liste-verif li{display:flex;gap:12px;align-items:flex-start;color:var(--texte);font-size:.99rem}
+.liste-verif svg{flex:0 0 auto;width:23px;height:23px;stroke:var(--vert);margin-top:2px}
+.zone{background:linear-gradient(160deg,var(--vert-fonce),var(--vert) 70%);color:#fff;overflow:hidden}
+.zone::before{content:"";position:absolute;inset:0;opacity:.08;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 58px),repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 92px)}
+.zone .wrap{position:relative;z-index:2}
+.zone h2{color:#fff}.zone h2 em{color:var(--pierre-claire)}
+.zone .intro{color:rgba(255,255,255,.8)}
+.zone-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
+.zone-carte{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);backdrop-filter:blur(6px);border-radius:20px;padding:30px 28px;transition:transform .35s,background .35s}
+.zone-carte:hover{transform:translateY(-6px);background:rgba(255,255,255,.11)}
+.zone-carte .icone{width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;margin-bottom:17px}
+.zone-carte .icone svg{width:26px;height:26px;stroke:var(--sable)}
+.zone-carte h3{font-size:1.25rem;font-weight:800;margin-bottom:8px}
+.zone-carte p{color:rgba(255,255,255,.78);font-size:.95rem}
+.contact-grille{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:start}
+.contact-info p{color:var(--muet);margin-bottom:26px;font-size:1.04rem}
+.coordonnees{display:grid;gap:15px}
+.coordonnee{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--ligne);border-radius:17px;padding:19px 21px;transition:transform .3s,box-shadow .3s}
+a.coordonnee:hover{transform:translateY(-3px);box-shadow:var(--ombre-douce)}
+.coordonnee .icone{flex:0 0 auto;width:48px;height:48px;border-radius:14px;background:var(--sable-2);display:grid;place-items:center}
+.coordonnee .icone svg{width:24px;height:24px;stroke:var(--vert)}
+.coordonnee small{display:block;font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muet)}
+.coordonnee strong{font-size:1.06rem;color:var(--anthracite);line-height:1.4}
+.formulaire{background:#fff;border:1px solid var(--ligne);border-radius:26px;box-shadow:var(--ombre);padding:38px}
+.formulaire h3{font-size:1.45rem;font-weight:800;color:var(--anthracite);margin-bottom:6px}
+.formulaire>p{color:var(--muet);font-size:.95rem;margin-bottom:26px}
+.form-grille{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.form-grille .plein{grid-column:1/-1}
+.champ label.simple{display:block;margin-bottom:8px}
+.btn-envoyer{width:100%;justify-content:center;background:var(--vert);color:#fff;border:none;cursor:pointer;font:inherit}
+.btn-envoyer:hover{background:var(--vert-fonce);transform:translateY(-2px)}
+.form-note{margin-top:15px;font-size:.85rem;color:var(--muet);text-align:center}
+.form-confirmation{display:none;margin-top:18px;background:#eef3ec;border:1px solid #cfe0cd;color:var(--vert-fonce);border-radius:14px;padding:16px 18px;font-size:.95rem}
+.form-confirmation.visible{display:block;animation:apparait .5s ease}
+@keyframes apparait{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+footer{background:var(--anthracite);color:rgba(255,255,255,.78);padding:70px 0 0}
+.footer-grille{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;padding-bottom:52px}
+footer .logo-nom{color:#fff}
+footer .logo-sous{color:rgba(255,255,255,.6)}
+.footer-desc{margin-top:18px;font-size:.95rem;max-width:42ch}
+footer h4{font-family:'Fraunces',serif;color:#fff;font-size:1.08rem;margin-bottom:17px}
+.footer-liens{list-style:none;display:grid;gap:10px;font-size:.95rem}
+.footer-liens a{transition:color .25s,padding-left .25s}
+.footer-liens a:hover{color:var(--pierre-claire);padding-left:5px}
+.footer-bas{border-top:1px solid rgba(255,255,255,.13);padding:24px 0 96px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.86rem;color:rgba(255,255,255,.55)}
+.barre-appel{display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:90;gap:10px}
+.barre-appel a{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;padding:16px 12px;border-radius:99px;box-shadow:0 16px 38px rgba(24,27,30,.35);white-space:nowrap}
+.barre-appel .appel{background:var(--vert);color:#fff}
+.barre-appel .soumission{background:#fff;color:var(--anthracite);border:1.5px solid var(--ligne)}
+.barre-appel svg{width:18px;height:18px;flex:0 0 auto}
+@media(max-width:1020px){nav.principal{display:none}
+.grille-services{grid-template-columns:repeat(2,1fr)}
+.etapes{grid-template-columns:repeat(2,1fr)}
+.etape::after{display:none}
+.apropos,.calculateur-grille,.contact-grille{grid-template-columns:1fr;gap:48px}
+.apropos-photos{max-width:560px}
+.zone-grille{grid-template-columns:1fr}
+.footer-grille{grid-template-columns:1fr 1fr}
+.hero-stats{grid-template-columns:repeat(2,1fr)}
+.grille-galerie{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.section{padding:72px 0}
+.wrap{padding:0 17px}
+header{padding:10px 0}
+.header-in{gap:9px;flex-wrap:nowrap}
+.logo{gap:8px;flex:1 1 auto;min-width:0}
+.logo-marque{width:34px;height:34px;border-radius:9px}
+.logo-marque svg{width:21px;height:21px}
+.logo-nom{font-size:.94rem;white-space:nowrap}
+.logo-sous{display:none}
+.btn-tel{flex:0 0 auto;padding:9px 13px;font-size:.86rem;gap:6px;white-space:nowrap}
+.btn-tel svg{width:14px;height:14px}
+.hero-in{padding:118px 0 44px}
+.hero h1{font-size:2.35rem}
+.hero-cta .btn{width:100%;justify-content:center}
+.hero-stats div{padding:15px 16px}
+.hero-stats strong{font-size:1.05rem}
+.bandeau-in{flex-direction:column;align-items:flex-start}
+.bandeau .btn{width:100%;justify-content:center}
+.points-forts{grid-template-columns:1fr}
+.apropos-photos .petite{right:0}
+.carte-flottante{left:10px;top:14px;max-width:215px;padding:14px 17px}
+.grille-services,.etapes{grid-template-columns:1fr}
+.comparateur{aspect-ratio:4/4.6}
+.aa-mini{grid-template-columns:1fr}
+.grille-galerie{grid-auto-rows:165px}
+.calc-carte,.formulaire{padding:27px 22px}
+.calc-resultats{grid-template-columns:repeat(3,1fr);gap:9px}
+.calc-resultats strong{font-size:1.12rem}
+.calc-resultats span{font-size:.64rem}
+.form-grille{grid-template-columns:1fr}
+.footer-grille{grid-template-columns:1fr;gap:36px}
+.barre-appel{display:flex}
+.pave-grid{grid-template-columns:repeat(6,27px);grid-auto-rows:18px;gap:4px}}
+@media(max-width:380px){.logo-nom{font-size:.84rem}
+.btn-tel{font-size:.8rem;padding:8px 11px}
+.logo-marque{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+html{scroll-behavior:auto}
+.reveal{opacity:1;transform:none}}
+</style>
+<section class="section" id="calculateur">
+<div class="wrap calculateur-grille">
+<div class="calc-texte reveal gauche">
+<span class="sur-titre">Estimez votre projet</span>
+<h2>Quelle superficie <em>prévoir ?</em></h2>
+<p>Mesurez la longueur et la largeur approximatives de la surface à couvrir — entrée, terrasse ou allée — et déplacez les curseurs. Vous obtiendrez la superficie en pieds carrés et en mètres carrés, ainsi que le périmètre à border.</p>
+<p><strong>C'est un point de départ, pas une soumission.</strong> La forme réelle du terrain, l'état du sol, les pentes et le choix des matériaux influencent le travail. La visite sur place sert justement à tout confirmer.</p>
+<ul class="liste-verif">
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mesurez au sol, en pieds, d'un bord à l'autre de la surface visée.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Pour une forme en L, additionnez les superficies de chaque rectangle.</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Notez le résultat et mentionnez-le lors de votre demande de soumission.</li>
+</ul>
+</div>
+<div class="calc-carte reveal droite">
+<h3>Calculateur de superficie</h3>
+<p>Pour une surface rectangulaire en pavé uni, patio ou tourbe.</p>
+<div class="champ">
+<label for="calcLongueur">Longueur <output id="sortieLongueur">24 pi</output></label>
+<input type="range" id="calcLongueur" min="4" max="80" value="24" step="1">
+</div>
+<div class="champ">
+<label for="calcLargeur">Largeur <output id="sortieLargeur">12 pi</output></label>
+<input type="range" id="calcLargeur" min="3" max="60" value="12" step="1">
+</div>
+<div class="champ">
+<label class="simple" for="calcType">Type de projet</label>
+<select id="calcType">
+<option value="pave">Pavé uni — entrée ou allée</option>
+<option value="terrasse">Pavé uni — terrasse</option>
+<option value="patio">Patio bois ou composite</option>
+<option value="tourbe">Tourbe et aménagement</option>
+<option value="remise">Remise à neuf d'un pavé existant</option>
+</select>
+</div>
+<div class="calc-resultats" aria-live="polite">
+<div><strong id="resPi2">288</strong><span>Pieds carrés</span></div>
+<div><strong id="resM2">26,8</strong><span>Mètres carrés</span></div>
+<div><strong id="resPerimetre">72 pi</strong><span>Périmètre</span></div>
+</div>
+<p class="calc-note" id="calcConseil">Pour une entrée en pavé uni, fondation et bordures de retenue font la durée de vie.</p>
+</div>
+</div>
+</section>
+<section class="section zone" id="zone">
+<div class="wrap">
+<div class="entete reveal">
+<span class="sur-titre" style="color:var(--pierre-claire)">Zone desservie</span>
+<h2>Montréal <em>et la Rive-Sud</em></h2>
+<p class="intro">Basés à Montréal, nous réalisons des projets de pavé uni et d'aménagement paysager des deux côtés du fleuve. Appelez-nous pour confirmer que votre secteur est couvert pour la saison 2027.</p>
+</div>
+<div class="zone-grille">
+<article class="zone-carte reveal">
+<span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l6-4v17M10 21V11l7-3v13M3 21h18"/><path d="M7 9h.01M7 13h.01M7 17h.01M13.5 12h.01M13.5 16h.01"/></svg></span>
+<h3>Montréal</h3>
+<p>Entrées, allées, terrasses et cours de ville, y compris les accès serrés.</p>
+</article>
+<article class="zone-carte reveal d1">
+<span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c3-1.6 6-1.6 9 0s6 1.6 9 0M3 21c3-1.6 6-1.6 9 0s6 1.6 9 0"/><path d="M5 15V6l7-3 7 3v9"/></svg></span>
+<h3>Rive-Sud</h3>
+<p>Cours complètes, patios, murets et tourbe, du premier coup de pelle à la finition.</p>
+</article>
+<article class="zone-carte reveal d2">
+<span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+<h3>Saison 2027</h3>
+<p>Soumissions dès janvier : réservez votre visite tôt pour sécuriser votre place.</p>
+</article>
+</div>
+</div>
+</section>
+<section class="section" id="contact">
+<div class="wrap contact-grille">
+<div class="contact-info reveal gauche">
+<span class="sur-titre">Contact</span>
+<h2>Parlons de <em>votre projet</em></h2>
+<p>Un projet de pavé uni, de muret, de patio ou de cour complète pour la saison 2027 ? Appelez-nous, écrivez-nous sur Facebook ou remplissez le formulaire : on vous revient pour planifier la visite et la soumission.</p>
+<div class="coordonnees">
+<a class="coordonnee" href="tel:+15147572335">
+<span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+<span><small>Téléphone</small><strong>514-757-2335</strong></span>
+</a>
+<a class="coordonnee" href="https://www.facebook.com/EntreprisesBellavance" target="_blank" rel="noopener">
+<span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></span>
+<span><small>Facebook</small><strong>facebook.com/EntreprisesBellavance</strong></span>
+</a>
+<div class="coordonnee">
+<span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+<span><small>Zone desservie</small><strong>Montréal et Rive-Sud</strong></span>
+</div>
+<div class="coordonnee">
+<span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+<span><small>Soumissions</small><strong>Saison 2027 — dès janvier</strong></span>
+</div>
+</div>
+</div>
+<form class="formulaire reveal droite" id="formSoumission" novalidate>
+<h3>Demande de soumission — saison 2027</h3>
+<p>Décrivez votre projet en quelques mots. On vous contactera pour planifier la visite sur place.</p>
+<div class="form-grille">
+<div class="champ">
+<label class="simple" for="fNom">Nom complet</label>
+<input type="text" id="fNom" name="nom" placeholder="Votre nom" autocomplete="name" required>
+</div>
+<div class="champ">
+<label class="simple" for="fTel">Téléphone</label>
+<input type="tel" id="fTel" name="telephone" placeholder="514-000-0000" autocomplete="tel" required>
+</div>
+<div class="champ plein">
+<label class="simple" for="fCourriel">Courriel</label>
+<input type="email" id="fCourriel" name="courriel" placeholder="vous@exemple.ca" autocomplete="email">
+</div>
+<div class="champ">
+<label class="simple" for="fVille">Ville / secteur</label>
+<input type="text" id="fVille" name="ville" placeholder="Montréal, Longueuil…">
+</div>
+<div class="champ">
+<label class="simple" for="fProjet">Type de projet</label>
+<select id="fProjet" name="projet">
+<option>Installation de pavé uni</option>
+<option>Réparation / remise à neuf de pavé</option>
+<option>Muret ou mur de soutènement</option>
+<option>Tourbe et aménagement paysager</option>
+<option>Patio bois ou composite</option>
+<option>Excavation / préparation de terrain</option>
+<option>Nettoyage et sablage polymérique</option>
+<option>Autre projet</option>
+</select>
+</div>
+<div class="champ plein">
+<label class="simple" for="fMessage">Décrivez votre projet</label>
+<textarea id="fMessage" name="message" rows="4" placeholder="Ex. : refaire l'entrée en pavé uni, environ 24 pi sur 12 pi, plus un petit muret le long de l'allée…"></textarea>
+</div>
+</div>
+<button type="submit" class="btn btn-envoyer">Envoyer ma demande
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
+</button>
+<p class="form-note">Maquette de démonstration : ce formulaire n'envoie rien pour le moment. Pour nous joindre tout de suite, appelez le 514-757-2335.</p>
+<div class="form-confirmation" id="formConfirmation" role="status"></div>
+</form>
+</div>
+</section>
+<footer>
+<div class="wrap">
+<div class="footer-grille">
+<div>
+<a class="logo" href="#accueil">
+<span class="logo-marque" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="8" height="5" rx="1.2" fill="#c9beb0"/><rect x="13" y="4" width="8" height="5" rx="1.2" fill="#8a8175"/><rect x="3" y="11" width="8" height="5" rx="1.2" fill="#5c8563"/><rect x="13" y="11" width="8" height="5" rx="1.2" fill="#c9beb0"/><rect x="8" y="18" width="8" height="3.4" rx="1.2" fill="#a9714b"/></svg>
+</span>
+<span class="logo-texte">
+<span class="logo-nom">Bellavance et fils</span><br>
+<span class="logo-sous">Pavé uni &middot; Paysager</span>
+</span>
+</a>
+<p class="footer-desc">Pavé uni, murets, tourbe, patios et aménagement paysager à Montréal et sur la Rive-Sud.</p>
+</div>
+<div>
+<h4>Services</h4>
+<ul class="footer-liens">
+<li><a href="#services">Installation de pavé uni</a></li>
+<li><a href="#services">Réparation et remise à neuf</a></li>
+<li><a href="#services">Murets et soutènement</a></li>
+<li><a href="#services">Tourbe et plantation</a></li>
+<li><a href="#services">Patios bois et composite</a></li>
+<li><a href="#services">Nettoyage et sablage polymérique</a></li>
+</ul>
+</div>
+<div>
+<h4>Nous joindre</h4>
+<ul class="footer-liens">
+<li><a href="tel:+15147572335">514-757-2335</a></li>
+<li><a href="https://www.facebook.com/EntreprisesBellavance" target="_blank" rel="noopener">Page Facebook</a></li>
+<li><a href="#zone">Montréal et Rive-Sud</a></li>
+<li><a href="#contact">Soumission saison 2027</a></li>
+<li><a href="#calculateur">Calculateur de superficie</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bas">
+<span>&copy; <span id="annee"></span> Bellavance et fils — Pavé uni et aménagement paysager.</span>
+<span>Maquette de démonstration</span>
+</div>
+</div>
+</footer>
+<div class="barre-appel">
+<a class="appel" href="tel:+15147572335">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+514-757-2335
+</a>
+<a class="soumission" href="#contact">Soumission 2027</a>
+</div>
+<script>
+(function () {
+'use strict';
+var grille = document.getElementById('paveGrid');
+var totalPaves = 30;
+for (var i = 0; i < totalPaves; i++) {
+var pave = document.createElement('span');
+var rangee = Math.floor(i / 6);
+var colonne = i % 6;
+pave.style.animationDelay = ((rangee + colonne) * 0.09) + 's';
+grille.appendChild(pave);
+}
+var loader = document.getElementById('loader');
+function fermerLoader() {
+if (loader && !loader.classList.contains('done')) {
+loader.classList.add('done');
+setTimeout(function () { if (loader.parentNode) loader.parentNode.removeChild(loader); }, 750);
+}
+}
+window.addEventListener('load', function () { setTimeout(fermerLoader, 1250); });
+setTimeout(fermerLoader, 2400);
+var header = document.getElementById('header');
+var heroBg = document.getElementById('heroBg');
+var ticking = false;
+function surDefilement() {
+var y = window.scrollY || window.pageYOffset;
+if (header) header.classList.toggle('scrolled', y > 40);
+if (heroBg && y < window.innerHeight * 1.2) {
+heroBg.style.transform = 'translateY(' + (y * 0.28) + 'px) scale(1.06)';
+}
+ticking = false;
+}
+window.addEventListener('scroll', function () {
+if (!ticking) { ticking = true; window.requestAnimationFrame(surDefilement); }
+}, { passive: true });
+surDefilement();
+var elements = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+var observateur = new IntersectionObserver(function (entrees) {
+entrees.forEach(function (entree) {
+if (entree.isIntersecting) {
+entree.target.classList.add('visible');
+observateur.unobserve(entree.target);
+}
+});
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+elements.forEach(function (el) { observateur.observe(el); });
+} else {
+elements.forEach(function (el) { el.classList.add('visible'); });
+}
+var comparateur = document.getElementById('comparateur');
+var curseur = document.getElementById('curseurAA');
+if (comparateur && curseur) {
+var majComparateur = function () {
+comparateur.style.setProperty('--pos', curseur.value + '%');
+};
+curseur.addEventListener('input', majComparateur);
+majComparateur();
+if ('IntersectionObserver' in window) {
+var dejaAnime = false;
+var obsAA = new IntersectionObserver(function (entrees) {
+if (entrees[0].isIntersecting && !dejaAnime) {
+dejaAnime = true;
+var debut = null;
+var animer = function (t) {
+if (!debut) debut = t;
+var p = Math.min((t - debut) / 1600, 1);
+var valeur = 52 + Math.sin(p * Math.PI * 2) * 16 * (1 - p);
+curseur.value = valeur;
+majComparateur();
+if (p < 1) window.requestAnimationFrame(animer);
+else { curseur.value = 52; majComparateur(); }
+};
+window.requestAnimationFrame(animer);
+obsAA.disconnect();
+}
+}, { threshold: 0.35 });
+obsAA.observe(comparateur);
+}
+}
+var longueur = document.getElementById('calcLongueur');
+var largeur = document.getElementById('calcLargeur');
+var type = document.getElementById('calcType');
+var conseils = {
+pave: "Pour une entrée en pavé uni, fondation et bordures de retenue font la durée de vie.",
+terrasse: "Pour une terrasse, pensez à la pente d'écoulement et aux murets ou platebandes autour.",
+patio: "Pour un patio, structure de support et hauteur à la porte patio se planifient d'avance.",
+tourbe: "Pour la tourbe, préparation et nivellement du sol décident de la reprise du gazon.",
+remise: "Pour une remise à neuf : relevage, renivellement, nettoyage, puis sablage des joints."
+};
+function formaterNombre(n, decimales) {
+return n.toFixed(decimales).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+}
+function majCalculateur() {
+if (!longueur || !largeur) return;
+var L = parseFloat(longueur.value);
+var l = parseFloat(largeur.value);
+var pi2 = L * l;
+var m2 = pi2 * 0.092903;
+var perimetre = 2 * (L + l);
+document.getElementById('sortieLongueur').textContent = L + ' pi';
+document.getElementById('sortieLargeur').textContent = l + ' pi';
+document.getElementById('resPi2').textContent = formaterNombre(pi2, 0);
+document.getElementById('resM2').textContent = formaterNombre(m2, 1);
+document.getElementById('resPerimetre').textContent = perimetre + ' pi';
+if (type && conseils[type.value]) {
+document.getElementById('calcConseil').textContent = conseils[type.value];
+}
+}
+if (longueur && largeur) {
+longueur.addEventListener('input', majCalculateur);
+largeur.addEventListener('input', majCalculateur);
+if (type) type.addEventListener('change', majCalculateur);
+majCalculateur();
+}
+var formulaire = document.getElementById('formSoumission');
+if (formulaire) {
+formulaire.addEventListener('submit', function (e) {
+e.preventDefault();
+var nom = document.getElementById('fNom').value.trim();
+var tel = document.getElementById('fTel').value.trim();
+var confirmation = document.getElementById('formConfirmation');
+if (!nom || !tel) {
+confirmation.textContent = 'Veuillez indiquer au moins votre nom et votre numéro de téléphone pour que nous puissions vous rappeler.';
+confirmation.classList.add('visible');
+return;
+}
+confirmation.textContent = 'Merci ' + nom.split(' ')[0] + ' ! Votre demande pour la saison 2027 est notée dans cette maquette. Pour joindre Bellavance et fils dès maintenant, appelez le 514-757-2335 ou écrivez-nous sur Facebook.';
+confirmation.classList.add('visible');
+formulaire.reset();
+});
+}
+var annee = document.getElementById('annee');
+if (annee) annee.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
