@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portes de Garage Harvey &amp; Gaudreau inc. — Delson, Rive-Sud et Montréal</title>
+<meta name="description" content="Entreprise familiale depuis plus de 50 ans à Delson. Vente, installation et réparation de portes de garage, ouvre-portes LiftMaster et Doorlec, unités mobiles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#171b1e; --ink2:#20262b; --panel:#262e34; --panel2:#2e383f;
+  --paper:#f4f1ea; --paper2:#ebe5d8; --line:rgba(23,27,30,.14); --line-l:rgba(244,241,234,.16);
+  --copper:#c47b3a; --copper2:#e09a55; --copper-d:#9c5c25;
+  --sage:#7d8b7a; --muted:#5d666d; --muted-l:#aeb6ba;
+  --r:18px; --shadow:0 24px 60px rgba(10,14,17,.22);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.disp{font-family:'Archivo',sans-serif;line-height:1.04;letter-spacing:-.02em}
+.serif{font-family:'Fraunces',serif;font-weight:500;letter-spacing:-.01em}
+.wrap{width:min(1240px,92%);margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:'Archivo';font-weight:700;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--copper-d)}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--copper)}
+.eyebrow.light{color:var(--copper2)}
+.sec{padding:clamp(4.5rem,9vw,7.5rem) 0}
+.sec-head{max-width:760px;margin-bottom:clamp(2.2rem,5vw,3.6rem)}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:850;margin:.9rem 0 1rem}
+.sec-head p{color:var(--muted);font-size:1.05rem;max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:'Archivo';font-weight:700;font-size:.92rem;padding:.95rem 1.7rem;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .35s var(--ease),background .3s,color .3s,border-color .3s;white-space:nowrap}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-copper{background:var(--copper);color:#fff}
+.btn-copper:hover{background:var(--copper-d);transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(244,241,234,.45);color:var(--paper);background:rgba(23,27,30,.25);backdrop-filter:blur(6px)}
+.btn-ghost:hover{border-color:var(--paper);transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:var(--panel2);transform:translateY(-2px)}
+.btn-line{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-line:hover{border-color:var(--ink);transform:translateY(-2px)}
+
+/* ---------- LOADER : porte sectionnelle qui se lève ---------- */
+#loader{position:fixed;inset:0;z-index:200;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;animation:loaderFailsafe .7s ease 2.6s forwards}
+#loader.done{opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden}}
+.door-frame{width:min(340px,78vw);aspect-ratio:4/3.1;border:3px solid rgba(244,241,234,.28);border-radius:6px 6px 0 0;overflow:hidden;position:relative;background:#101417;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.door-frame::after{content:"";position:absolute;inset:auto 0 0 0;height:26%;background:linear-gradient(180deg,transparent,rgba(196,123,58,.35));opacity:0;animation:doorGlow .8s ease 1.15s forwards}
+@keyframes doorGlow{to{opacity:1}}
+.door-panels{position:absolute;inset:0;display:flex;flex-direction:column;animation:doorLift 1.25s var(--ease) .45s forwards}
+@keyframes doorLift{to{transform:translateY(-102%)}}
+.door-panel{flex:1;background:linear-gradient(180deg,#333d44,#242c32 55%,#1d2429);border-bottom:2px solid #11161a;position:relative}
+.door-panel::before{content:"";position:absolute;inset:14% 6%;border:1.5px solid rgba(244,241,234,.14);border-radius:4px;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent)}
+.door-panel.windows::before{inset:20% 6%;background:repeating-linear-gradient(90deg,rgba(224,154,85,.55) 0 15%,rgba(244,241,234,.08) 15% 17.5%);border-color:rgba(224,154,85,.35)}
+.door-panel .handle{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);width:44px;height:7px;border-radius:99px;background:#0f1417;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.loader-name{text-align:center;color:var(--paper);animation:loaderName .9s var(--ease) .15s both}
+@keyframes loaderName{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.loader-name .l1{font-family:'Archivo';font-weight:900;font-size:clamp(1.35rem,4.5vw,1.9rem);letter-spacing:.01em}
+.loader-name .l1 em{font-style:normal;color:var(--copper2)}
+.loader-name .l2{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted-l);margin-top:.45rem}
+.loader-bar{width:min(340px,78vw);height:3px;background:rgba(244,241,234,.14);border-radius:99px;overflow:hidden}
+.loader-bar i{display:block;height:100%;width:0;background:var(--copper);animation:loaderBar 1.7s var(--ease) .1s forwards}
+@keyframes loaderBar{to{width:100%}}
+
+/* ---------- Bandeau maquette + header ---------- */
+.maquette{background:var(--ink);color:var(--muted-l);font-size:.74rem;letter-spacing:.06em;text-align:center;padding:.5rem 1rem;position:relative;z-index:60}
+.maquette strong{color:var(--copper2);font-weight:600}
+header{position:sticky;top:0;z-index:55;background:rgba(244,241,234,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 12px 34px rgba(23,27,30,.12)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{display:flex;align-items:center;gap:.8rem;min-width:0}
+.logo-mark{width:46px;height:46px;flex:none;border-radius:10px;background:var(--ink);display:grid;place-items:center;overflow:hidden}
+.logo-mark svg{width:30px;height:30px}
+.logo-txt{line-height:1.12;min-width:0}
+.logo-txt b{font-family:'Archivo';font-weight:900;font-size:1.02rem;display:block;white-space:nowrap}
+.logo-txt b em{font-style:normal;color:var(--copper-d)}
+.logo-txt span{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.nav-links{display:flex;gap:1.9rem;font-family:'Archivo';font-weight:600;font-size:.88rem}
+.nav-links a{position:relative;padding:.3rem 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--copper);transition:width .35s var(--ease)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:.8rem}
+.nav-phone{display:flex;flex-direction:column;line-height:1.15;text-align:right}
+.nav-phone small{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.nav-phone a{font-family:'Archivo';font-weight:850;font-size:1.02rem}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger i{display:block;width:20px;height:2px;background:var(--ink);transition:.3s}
+.mobile-menu{display:none;border-top:1px solid var(--line);padding:1rem 0 1.3rem}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;font-family:'Archivo';font-weight:700;font-size:1.05rem;padding:.65rem 0;border-bottom:1px solid var(--line)}
+.mobile-menu .mm-phones{margin-top:1rem;display:grid;gap:.6rem}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:calc(100svh - 118px);display:flex;align-items:flex-end;color:var(--paper);overflow:hidden;background:var(--ink)}
+.hero-bg{position:absolute;inset:-12% 0;background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2000&auto=format&fit=crop') center/cover;will-change:transform;transform:scale(1.06)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,20,23,.42) 0%,rgba(16,20,23,.08) 34%,rgba(16,20,23,.55) 68%,rgba(16,20,23,.94) 100%),linear-gradient(90deg,rgba(16,20,23,.72),transparent 62%);z-index:1}
+.hero-inner{position:relative;z-index:2;padding:clamp(3rem,8vh,5.5rem) 0 clamp(2.2rem,5vh,3.4rem);width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:.55rem;border:1px solid rgba(244,241,234,.35);background:rgba(16,20,23,.4);backdrop-filter:blur(8px);border-radius:999px;padding:.45rem 1rem;font-size:.78rem;font-weight:600;letter-spacing:.04em}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--copper2);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(224,154,85,.55)}50%{box-shadow:0 0 0 7px rgba(224,154,85,0)}}
+.hero h1{font-size:clamp(2.7rem,7.2vw,5.6rem);font-weight:900;max-width:13ch;margin:1.4rem 0 1.2rem}
+.hero h1 .serif{font-weight:500;color:var(--copper2)}
+.hero-sub{max-width:56ch;color:#d8dcd9;font-size:clamp(1rem,1.6vw,1.14rem)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:1.2rem 2.6rem;margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid var(--line-l)}
+.hero-meta div b{font-family:'Archivo';font-size:1.45rem;font-weight:850;display:block;line-height:1.1}
+.hero-meta div span{font-size:.78rem;color:var(--muted-l);letter-spacing:.05em}
+.hero-anim>*{opacity:0;transform:translateY(28px);animation:heroUp .95s var(--ease) forwards}
+.hero-anim>*:nth-child(1){animation-delay:1.55s}.hero-anim>*:nth-child(2){animation-delay:1.68s}
+.hero-anim>*:nth-child(3){animation-delay:1.82s}.hero-anim>*:nth-child(4){animation-delay:1.96s}
+.hero-anim>*:nth-child(5){animation-delay:2.1s}
+@keyframes heroUp{to{opacity:1;transform:none}}
+
+/* ---------- Marquee marques ---------- */
+.marquee{background:var(--ink);color:var(--paper);overflow:hidden;padding:1.15rem 0;border-top:1px solid var(--line-l)}
+.marquee-track{display:flex;gap:3.4rem;width:max-content;animation:marq 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.marquee span{font-family:'Archivo';font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.92rem;display:flex;align-items:center;gap:3.4rem;white-space:nowrap}
+.marquee span::after{content:"";width:7px;height:7px;background:var(--copper);transform:rotate(45deg);flex:none}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){.reveal,.hero-anim>*{opacity:1;transform:none;animation:none}#loader{display:none}.marquee-track{animation:none}}
+
+/* ---------- Intro / héritage ---------- */
+.heritage{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2.2rem,6vw,5rem);align-items:center}
+.heritage h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:850;margin:.9rem 0 1.1rem}
+.heritage h2 .serif{color:var(--copper-d)}
+.heritage p{color:var(--muted);margin-bottom:1rem;max-width:58ch}
+.heritage-points{display:grid;gap:0;margin-top:1.6rem;border-top:1px solid var(--line)}
+.heritage-points div{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.heritage-points svg{width:22px;height:22px;flex:none;color:var(--copper-d);margin-top:.15rem}
+.heritage-points b{font-family:'Archivo';display:block}
+.heritage-points span{color:var(--muted);font-size:.94rem}
+.heritage-media{position:relative}
+.heritage-media .main-img{border-radius:var(--r);aspect-ratio:4/4.6;object-fit:cover;width:100%;box-shadow:var(--shadow)}
+.heritage-media .float-img{position:absolute;left:-9%;bottom:8%;width:52%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:6px solid var(--paper);box-shadow:var(--shadow)}
+.heritage-badge{position:absolute;top:6%;right:-4%;background:var(--ink);color:var(--paper);border-radius:16px;padding:1.1rem 1.3rem;box-shadow:var(--shadow);text-align:center}
+.heritage-badge b{font-family:'Archivo';font-size:1.9rem;font-weight:900;color:var(--copper2);display:block;line-height:1}
+.heritage-badge span{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-l)}
+
+/* ---------- Services ---------- */
+.services{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.services::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 118px,rgba(244,241,234,.045) 118px 120px);pointer-events:none}
+.services .sec-head p{color:var(--muted-l)}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;position:relative}
+.svc{border:1px solid var(--line-l);border-radius:var(--r);overflow:hidden;background:var(--ink2);transition:transform .5s var(--ease),border-color .4s}
+.svc:hover{transform:translateY(-6px);border-color:rgba(224,154,85,.5)}
+.svc-img{aspect-ratio:16/8.5;overflow:hidden;position:relative}
+.svc-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.svc:hover .svc-img img{transform:scale(1.07)}
+.svc-num{position:absolute;top:1rem;left:1rem;background:rgba(16,20,23,.72);backdrop-filter:blur(6px);color:var(--copper2);font-family:'Archivo';font-weight:850;font-size:.8rem;letter-spacing:.16em;padding:.4rem .8rem;border-radius:999px}
+.svc-body{padding:1.7rem 1.8rem 1.9rem}
+.svc-body h3{font-size:1.45rem;font-weight:800;margin-bottom:.6rem}
+.svc-body p{color:var(--muted-l);font-size:.97rem;margin-bottom:1.1rem}
+.svc-body ul{list-style:none;display:grid;gap:.5rem}
+.svc-body li{display:flex;gap:.6rem;font-size:.93rem;color:#d8dcd9;align-items:flex-start}
+.svc-body li svg{width:17px;height:17px;flex:none;color:var(--copper2);margin-top:.2rem}
+
+/* ---------- Configurateur porte ---------- */
+.config{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2.2rem,6vw,4.5rem);align-items:start}
+.door-stage{background:linear-gradient(180deg,#dfe4e2,#c9d1cd);border-radius:var(--r);padding:clamp(1.2rem,3vw,2.2rem);box-shadow:inset 0 0 0 1px var(--line)}
+.door-scene{background:linear-gradient(180deg,#eef0ec 0%,#e3e7e1 62%,#b9beb4 62.2%,#a8aea2 100%);border-radius:12px;padding:7% 9% 0;overflow:hidden}
+.house-frame{border:10px solid #f7f5ef;border-bottom:none;border-radius:8px 8px 0 0;background:#11161a;box-shadow:0 18px 40px rgba(23,27,30,.25)}
+.css-door{display:flex;flex-direction:column;aspect-ratio:16/10.5;transition:filter .4s}
+.css-door .p{flex:1;border-bottom:3px solid rgba(0,0,0,.4);position:relative;transition:background .5s}
+.css-door .p:last-child{border-bottom:none}
+.css-door[data-color="anthracite"] .p{background:linear-gradient(180deg,#39434b,#272f36)}
+.css-door[data-color="blanc"] .p{background:linear-gradient(180deg,#fbfaf6,#e7e3d8)}
+.css-door[data-color="bois"] .p{background:linear-gradient(180deg,#a06a3c,#7d5028)}
+.css-door[data-color="sauge"] .p{background:linear-gradient(180deg,#8b9a86,#6d7d68)}
+.css-door[data-color="noir"] .p{background:linear-gradient(180deg,#26292c,#141618)}
+.css-door[data-style="panneaux"] .p::before{content:"";position:absolute;inset:16% 4%;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 14px),rgba(0,0,0,.28) calc(25% - 14px) 25%);border:2px solid rgba(0,0,0,.22);border-radius:4px;box-shadow:inset 0 2px 0 rgba(255,255,255,.14)}
+.css-door[data-style="lignes"] .p::before{content:"";position:absolute;inset:24% 0;background:repeating-linear-gradient(180deg,transparent 0 9px,rgba(0,0,0,.22) 9px 11px)}
+.css-door[data-style="carriage"] .p::before{content:"";position:absolute;inset:14% 4%;background:linear-gradient(90deg,transparent calc(50% - 2px),rgba(0,0,0,.35) calc(50% - 2px) calc(50% + 2px),transparent calc(50% + 2px)),repeating-linear-gradient(90deg,transparent 0 calc(25% - 12px),rgba(0,0,0,.2) calc(25% - 12px) 25%);border:2px solid rgba(0,0,0,.22);border-radius:4px}
+.css-door .win{position:absolute;inset:18% 5%;display:none;gap:4%}
+.css-door.has-windows .p:first-child .win{display:flex}
+.css-door .win i{flex:1;background:linear-gradient(160deg,#cfe0e4,#7e97a0 60%,#5c747e);border:3px solid rgba(0,0,0,.45);border-radius:3px}
+.css-door .grip{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);width:52px;height:8px;border-radius:99px;background:rgba(0,0,0,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.driveway{height:34px;background:repeating-linear-gradient(90deg,#9aa094 0 90px,#8d9287 90px 92px);margin:0 -9%}
+.door-caption{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:1.1rem;font-family:'Archivo';font-weight:700;font-size:.92rem}
+.door-caption span{color:var(--muted);font-family:'Inter';font-weight:500;font-size:.85rem;text-align:right}
+.config-panel h3{font-size:1.25rem;font-weight:800;margin:1.8rem 0 .8rem}
+.config-panel h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{font-family:'Archivo';font-weight:600;font-size:.88rem;padding:.6rem 1.1rem;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:.3s;display:inline-flex;align-items:center;gap:.5rem}
+.chip:hover{border-color:var(--ink)}
+.chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.swatch{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.25);flex:none}
+.config-note{margin-top:1.8rem;background:var(--paper2);border-left:3px solid var(--copper);border-radius:0 12px 12px 0;padding:1rem 1.2rem;font-size:.93rem;color:var(--muted)}
+.config-cta{margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:.8rem}
+</style>
+</head>
+<body>
+<style>
+/* ---------- Galerie styles ---------- */
+.gallery{background:var(--paper2)}
+.gal-tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.gal-item{border-radius:var(--r);overflow:hidden;position:relative;cursor:pointer;aspect-ratio:4/3.4;background:var(--ink)}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),opacity .5s}
+.gal-item:hover img{transform:scale(1.08)}
+.gal-item figcaption{position:absolute;inset:auto 0 0 0;padding:2.4rem 1.3rem 1.15rem;background:linear-gradient(180deg,transparent,rgba(16,20,23,.88));color:var(--paper)}
+.gal-item figcaption b{font-family:'Archivo';font-size:1.05rem;display:block}
+.gal-item figcaption span{font-size:.83rem;color:var(--muted-l)}
+.gal-item.hide{display:none}
+.lightbox{position:fixed;inset:0;z-index:120;background:rgba(12,16,19,.94);display:none;place-items:center;padding:4vw}
+.lightbox.open{display:grid}
+.lightbox img{max-height:82vh;border-radius:14px;box-shadow:var(--shadow)}
+.lightbox figcaption{color:var(--paper);text-align:center;margin-top:1rem;font-family:'Archivo';font-weight:700}
+.lb-close{position:absolute;top:1.2rem;right:1.2rem;width:48px;height:48px;border-radius:50%;border:1px solid rgba(244,241,234,.4);background:transparent;color:var(--paper);font-size:1.3rem;cursor:pointer}
+
+/* ---------- Marques ---------- */
+.brands-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.brand{border:1px solid var(--line);border-radius:var(--r);padding:1.9rem 1.8rem;background:#fff;transition:transform .45s var(--ease),box-shadow .45s}
+.brand:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.brand .b-tag{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--copper-d);font-weight:700;font-family:'Archivo'}
+.brand h3{font-size:1.7rem;font-weight:900;margin:.5rem 0 .55rem}
+.brand p{color:var(--muted);font-size:.94rem}
+
+/* ---------- Unités mobiles ---------- */
+.mobile-unit{position:relative;border-radius:calc(var(--r) + 6px);overflow:hidden;color:var(--paper);min-height:520px;display:flex;align-items:flex-end}
+.mobile-unit>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mobile-unit::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,20,23,.9) 0%,rgba(16,20,23,.62) 52%,rgba(16,20,23,.12) 100%);z-index:1}
+.mu-inner{position:relative;z-index:2;padding:clamp(2rem,5vw,3.6rem);max-width:640px}
+.mu-inner h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:850;margin:.9rem 0 1rem}
+.mu-inner p{color:#d8dcd9;margin-bottom:1.4rem}
+.mu-list{list-style:none;display:grid;gap:.65rem;margin-bottom:1.9rem}
+.mu-list li{display:flex;gap:.65rem;align-items:flex-start;font-size:.96rem}
+.mu-list svg{width:19px;height:19px;flex:none;color:var(--copper2);margin-top:.15rem}
+
+/* ---------- Processus estimation ---------- */
+.process{background:var(--ink);color:var(--paper)}
+.process .sec-head p{color:var(--muted-l)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:step}
+.step{border:1px solid var(--line-l);border-radius:var(--r);padding:1.8rem 1.6rem;background:var(--ink2);position:relative;overflow:hidden}
+.step::after{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--copper);transition:width 1s var(--ease)}
+.step.in::after{width:100%}
+.step .s-num{font-family:'Fraunces',serif;font-size:2.6rem;color:var(--copper2);line-height:1}
+.step h3{font-size:1.12rem;font-weight:800;margin:.9rem 0 .55rem}
+.step p{color:var(--muted-l);font-size:.92rem}
+.step .s-photo{margin-top:1.1rem;border:1.5px dashed rgba(224,154,85,.55);border-radius:12px;padding:.85rem 1rem;font-size:.85rem;color:#e8d9c8;display:flex;gap:.6rem;align-items:flex-start}
+.step .s-photo svg{width:19px;height:19px;flex:none;color:var(--copper2)}
+
+/* ---------- FAQ ---------- */
+.faq-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2.2rem,6vw,4.5rem);align-items:start}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:left;padding:1.35rem 0;font-family:'Archivo';font-weight:750;font-size:1.05rem;color:var(--ink)}
+.faq-q .fx{width:34px;height:34px;flex:none;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:.4s var(--ease);font-weight:400;font-size:1.15rem}
+.faq-item.open .fx{transform:rotate(45deg);background:var(--copper);border-color:var(--copper);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .55s var(--ease)}
+.faq-a p{padding:0 0 1.4rem;color:var(--muted);max-width:62ch}
+
+/* ---------- Formulaire / contact ---------- */
+.contact{background:linear-gradient(180deg,var(--paper) 0%,var(--paper2) 100%)}
+.contact-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(2.2rem,6vw,4.5rem);align-items:start}
+.contact-card{background:var(--ink);color:var(--paper);border-radius:var(--r);padding:clamp(1.8rem,4vw,2.6rem);box-shadow:var(--shadow)}
+.contact-card h3{font-size:1.5rem;font-weight:850;margin-bottom:.5rem}
+.contact-card>p{color:var(--muted-l);font-size:.95rem;margin-bottom:1.6rem}
+.c-line{display:flex;gap:1rem;padding:1.05rem 0;border-top:1px solid var(--line-l);align-items:flex-start}
+.c-line svg{width:21px;height:21px;flex:none;color:var(--copper2);margin-top:.15rem}
+.c-line small{display:block;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted-l)}
+.c-line b,.c-line a{font-family:'Archivo';font-weight:750;font-size:1.05rem}
+.c-line a:hover{color:var(--copper2)}
+.c-line span{color:var(--muted-l);font-size:.9rem;display:block}
+form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(1.8rem,4vw,2.6rem);box-shadow:0 18px 44px rgba(23,27,30,.08)}
+form h3{font-size:1.5rem;font-weight:850;margin-bottom:.4rem}
+form>p{color:var(--muted);font-size:.94rem;margin-bottom:1.6rem}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.f-group{margin-bottom:1.05rem}
+label{display:block;font-family:'Archivo';font-weight:700;font-size:.8rem;letter-spacing:.05em;margin-bottom:.45rem}
+input,select,textarea{width:100%;font-family:'Inter';font-size:.96rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);transition:border-color .3s,box-shadow .3s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(196,123,58,.18)}
+textarea{resize:vertical;min-height:104px}
+.upload{border:1.5px dashed rgba(196,123,58,.6);border-radius:12px;padding:1.15rem;text-align:center;cursor:pointer;background:rgba(196,123,58,.05);transition:.3s}
+.upload:hover{background:rgba(196,123,58,.1)}
+.upload svg{width:26px;height:26px;color:var(--copper-d);margin:0 auto .4rem}
+.upload b{font-family:'Archivo';font-size:.92rem;display:block}
+.upload span{font-size:.82rem;color:var(--muted)}
+.upload img{max-height:150px;margin:.7rem auto 0;border-radius:10px}
+.form-note{font-size:.8rem;color:var(--muted);margin-top:1rem;text-align:center}
+.form-success{display:none;background:#eef3ec;border:1px solid #b9cdb2;color:#33502e;border-radius:12px;padding:1rem 1.2rem;font-size:.93rem;margin-top:1.1rem}
+.form-success.show{display:block}
+
+/* ---------- Footer ---------- */
+footer{background:var(--ink);color:var(--muted-l);padding:3.6rem 0 2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.4rem;padding-bottom:2.4rem;border-bottom:1px solid var(--line-l)}
+.foot-grid h4{font-family:'Archivo';color:var(--paper);font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:1rem}
+.foot-grid a{display:block;padding:.32rem 0;font-size:.94rem}
+.foot-grid a:hover{color:var(--copper2)}
+.foot-brand b{font-family:'Archivo';color:var(--paper);font-size:1.25rem;font-weight:900}
+.foot-brand b em{font-style:normal;color:var(--copper2)}
+.foot-brand p{font-size:.93rem;margin-top:.7rem;max-width:38ch}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;padding-top:1.6rem;font-size:.82rem}
+.call-bar{display:none}
+
+@media(max-width:1020px){
+  .nav-links{display:none}
+  .svc-grid,.config,.heritage,.faq-wrap,.contact-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .gal-grid,.brands-grid{grid-template-columns:repeat(2,1fr)}
+  .heritage-media .main-img{aspect-ratio:4/3.2}
+  .heritage-media .float-img{left:4%}
+  .heritage-badge{right:4%}
+}
+@media(max-width:640px){
+  .nav-phone{display:none}
+  .nav-cta .btn{display:none}
+  .burger{display:flex}
+  .logo-txt b{font-size:.92rem}
+  .hero{min-height:calc(100svh - 104px)}
+  .gal-grid,.brands-grid,.steps,.f-row{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-meta{gap:1rem 1.6rem}
+  .call-bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--ink);border-top:1px solid var(--line-l)}
+  .call-bar a{padding:.95rem .5rem;text-align:center;font-family:'Archivo';font-weight:800;font-size:.88rem;color:var(--paper)}
+  .call-bar a:first-child{background:var(--copper)}
+  body{padding-bottom:52px}
+}
+</style>
+
+<!-- LOADER -->
+<div id="loader" role="status" aria-label="Chargement">
+  <div class="door-frame" aria-hidden="true">
+    <div class="door-panels">
+      <div class="door-panel windows"></div>
+      <div class="door-panel"></div>
+      <div class="door-panel"></div>
+      <div class="door-panel"><span class="handle"></span></div>
+    </div>
+  </div>
+  <div class="loader-name">
+    <div class="l1">Harvey <em>&amp;</em> Gaudreau</div>
+    <div class="l2">Portes de garage · Delson</div>
+  </div>
+  <div class="loader-bar" aria-hidden="true"><i></i></div>
+</div>
+
+<div class="maquette"><strong>Maquette personnalisée</strong> — aperçu préparé pour Portes de Garage Harvey &amp; Gaudreau inc. · Contenu à valider ensemble avant publication</div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#accueil" aria-label="Harvey et Gaudreau, accueil">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="8" width="36" height="32" rx="2" stroke="#e09a55" stroke-width="3"/><path d="M6 16h36M6 24h36M6 32h36" stroke="#f4f1ea" stroke-width="2.4"/><rect x="20" y="34.5" width="8" height="3" rx="1.5" fill="#e09a55"/></svg>
+      </span>
+      <span class="logo-txt"><b>Harvey <em>&amp;</em> Gaudreau</b><span>Portes de garage · Delson</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#services">Services</a><a href="#styles">Styles</a><a href="#marques">Marques</a>
+      <a href="#estimation">Estimation</a><a href="#faq">Questions</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <div class="nav-phone"><small>Rive-Sud</small><a href="tel:+14506323999">450-632-3999</a></div>
+      <a class="btn btn-copper" href="#estimation">Demander une estimation</a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="wrap mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a><a href="#styles">Styles de portes</a><a href="#marques">Marques</a>
+    <a href="#estimation">Estimation</a><a href="#faq">Questions fréquentes</a><a href="#contact">Contact</a>
+    <div class="mm-phones">
+      <a class="btn btn-copper" href="tel:+14506323999">Appeler — Rive-Sud : 450-632-3999</a>
+      <a class="btn btn-dark" href="tel:+15146421558">Appeler — Montréal : 514-642-1558</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-anim">
+      <span class="hero-badge"><i></i> Entreprise familiale depuis plus de 50 ans · Delson</span>
+      <h1>La porte qui change <span class="serif">toute la façade.</span></h1>
+      <p class="hero-sub">Vente, installation et réparation de portes de garage sur la Rive-Sud et à Montréal. Des marques reconnues, des unités mobiles qui se déplacent chez vous, et un savoir-faire familial transmis depuis plus d'un demi-siècle.</p>
+      <div class="hero-cta">
+        <a class="btn btn-copper" href="#estimation">Commencer mon estimation
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="tel:+14506323999">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+          450-632-3999</a>
+      </div>
+      <div class="hero-meta">
+        <div><b><span data-count="50">0</span> ans +</b><span>d'expérience familiale</span></div>
+        <div><b>4 marques</b><span>de portes : Cedo, Garex, Garaga, Lynx</span></div>
+        <div><b>Unités mobiles</b><span>service à domicile</span></div>
+        <div><b>2 numéros</b><span>Rive-Sud et Montréal</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack">
+  <span>Cedo</span><span>Garex</span><span>Garaga</span><span>Lynx</span><span>LiftMaster</span><span>Doorlec</span><span>Vente</span><span>Installation</span><span>Réparation</span><span>Unités mobiles</span>
+</div></div>
+
+<!-- HÉRITAGE -->
+<section class="sec">
+  <div class="wrap heritage">
+    <div class="reveal">
+      <span class="eyebrow">Depuis plus de 50 ans</span>
+      <h2>Une entreprise familiale, <span class="serif">un métier maîtrisé.</span></h2>
+      <p>Portes de Garage Harvey &amp; Gaudreau inc. sert les propriétaires de la Rive-Sud et de Montréal depuis plus de 50 ans, à partir de Delson. Une porte de garage, c'est à la fois la plus grande pièce mobile de la maison et un élément majeur de la façade : elle mérite d'être choisie, installée et entretenue par des gens dont c'est le métier, génération après génération.</p>
+      <p>Que ce soit pour remplacer une porte fatiguée, équiper une construction neuve ou remettre un mécanisme en marche, l'équipe vous guide vers la bonne porte et le bon ouvre-porte, puis s'occupe de l'installation et du service par la suite.</p>
+      <div class="heritage-points">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>
+          <div><b>Basée à Delson</b><span>20, rue Industrielle, suite 120 — au cœur de la Rive-Sud.</span></div></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <div><b>Entreprise familiale</b><span>Plus de 50 ans de service auprès des propriétaires d'ici.</span></div></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <div><b>Unités mobiles</b><span>Le service se déplace chez vous, sur la Rive-Sud et à Montréal.</span></div></div>
+      </div>
+    </div>
+    <div class="heritage-media reveal d1">
+      <img class="main-img" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1400&auto=format&fit=crop" alt="Maison résidentielle avec porte de garage" loading="lazy">
+      <img class="float-img" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=900&auto=format&fit=crop" alt="Façade de maison en soirée" loading="lazy">
+      <div class="heritage-badge"><b>50 +</b><span>années d'expérience</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow light">Nos services</span>
+      <h2>Vente, installation, réparation — <span class="serif" style="color:var(--copper2)">tout sous un même toit.</span></h2>
+      <p>De la sélection de la porte à son entretien au fil des ans, un seul interlocuteur qui connaît votre installation.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <div class="svc-img"><img src="https://images.unsplash.com/photo-1605146769289-440113cc3d00?q=80&w=1400&auto=format&fit=crop" alt="Maison avec porte de garage moderne" loading="lazy"><span class="svc-num">01 · VENTE</span></div>
+        <div class="svc-body"><h3>Vente de portes de garage</h3>
+          <p>Des portes des marques Cedo, Garex, Garaga et Lynx, dans une variété de styles, de couleurs et de configurations de fenêtres pour s'harmoniser à votre façade.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Styles classiques, contemporains et carriage house</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Choix de fenêtres, de couleurs et de finis</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Conseils selon l'usage : garage simple, double, chauffé ou non</li>
+          </ul></div>
+      </article>
+      <article class="svc reveal d1">
+        <div class="svc-img"><img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?q=80&w=1400&auto=format&fit=crop" alt="Façade résidentielle avec garage" loading="lazy"><span class="svc-num">02 · INSTALLATION</span></div>
+        <div class="svc-body"><h3>Installation professionnelle</h3>
+          <p>Une porte bien installée, c'est une porte qui s'ouvre en douceur, qui scelle bien et qui dure. L'installation est réalisée par l'équipe Harvey &amp; Gaudreau, à domicile.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Remplacement de porte existante ou construction neuve</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Ajustement des rails, ressorts et coupe-froid</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Vérification du bon fonctionnement avant de quitter</li>
+          </ul></div>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-img"><img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?q=80&w=1400&auto=format&fit=crop" alt="Maison éclairée en soirée" loading="lazy"><span class="svc-num">03 · RÉPARATION</span></div>
+        <div class="svc-body"><h3>Réparation et entretien</h3>
+          <p>Ressort brisé, câble usé, porte qui force ou qui ne ferme plus : les unités mobiles se déplacent chez vous pour diagnostiquer et réparer.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Ressorts, câbles, roulettes et charnières</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Porte désalignée, bruyante ou difficile à manœuvrer</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Entretien préventif pour prolonger la vie de l'installation</li>
+          </ul></div>
+      </article>
+      <article class="svc reveal d1">
+        <div class="svc-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1400&auto=format&fit=crop" alt="Maison haut de gamme avec garage" loading="lazy"><span class="svc-num">04 · OUVRE-PORTES</span></div>
+        <div class="svc-body"><h3>Ouvre-portes LiftMaster et Doorlec</h3>
+          <p>Le moteur fait toute la différence au quotidien : ouverture silencieuse, télécommandes et options connectées selon le modèle choisi.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Vente et installation d'ouvre-portes</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Remplacement d'un moteur en fin de vie</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Réglage des capteurs de sécurité et des limites d'ouverture</li>
+          </ul></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIGURATEUR -->
+<section class="sec" id="styles">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Visualisez votre porte</span>
+      <h2>Essayez les styles, <span class="serif" style="color:var(--copper-d)">trouvez votre façade.</span></h2>
+      <p>Un aperçu interactif pour explorer les grandes familles de styles et de couleurs. Le choix final se fait avec l'équipe, selon les modèles offerts par Cedo, Garex, Garaga et Lynx.</p>
+    </div>
+    <div class="config">
+      <div class="door-stage reveal">
+        <div class="door-scene">
+          <div class="house-frame">
+            <div class="css-door has-windows" id="cssDoor" data-style="panneaux" data-color="anthracite" aria-label="Aperçu de porte de garage">
+              <div class="p"><div class="win"><i></i><i></i><i></i><i></i></div></div>
+              <div class="p"></div><div class="p"></div>
+              <div class="p"><span class="grip"></span></div>
+            </div>
+          </div>
+          <div class="driveway" aria-hidden="true"></div>
+        </div>
+        <div class="door-caption"><div id="doorCaption">Panneaux classiques · Anthracite · Fenêtres</div><span>Aperçu indicatif, à valider en magasin</span></div>
+      </div>
+      <div class="config-panel reveal d1">
+        <h3>Style de panneaux</h3>
+        <div class="chips" data-group="style">
+          <button class="chip active" data-val="panneaux" data-label="Panneaux classiques">Panneaux classiques</button>
+          <button class="chip" data-val="lignes" data-label="Lignes horizontales">Lignes horizontales</button>
+          <button class="chip" data-val="carriage" data-label="Carriage house">Carriage house</button>
+        </div>
+        <h3>Couleur</h3>
+        <div class="chips" data-group="color">
+          <button class="chip active" data-val="anthracite" data-label="Anthracite"><span class="swatch" style="background:#2e363d"></span>Anthracite</button>
+          <button class="chip" data-val="blanc" data-label="Blanc"><span class="swatch" style="background:#f4f1ea"></span>Blanc</button>
+          <button class="chip" data-val="bois" data-label="Fini bois"><span class="swatch" style="background:#8a5a30"></span>Fini bois</button>
+          <button class="chip" data-val="sauge" data-label="Sauge"><span class="swatch" style="background:#7d8b7a"></span>Sauge</button>
+          <button class="chip" data-val="noir" data-label="Noir"><span class="swatch" style="background:#17191b"></span>Noir</button>
+        </div>
+        <h3>Fenêtres</h3>
+        <div class="chips" data-group="windows">
+          <button class="chip active" data-val="oui" data-label="Fenêtres">Avec fenêtres</button>
+          <button class="chip" data-val="non" data-label="Sans fenêtres">Sans fenêtres</button>
+        </div>
+        <div class="config-note">Vous avez une préférence en tête ? Mentionnez-la dans votre demande d'estimation : l'équipe vous proposera les modèles correspondants parmi les marques offertes.</div>
+        <div class="config-cta">
+          <a class="btn btn-copper" href="#estimation">Demander une estimation avec ce style</a>
+          <a class="btn btn-line" href="#galerie">Voir la galerie</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="sec gallery" id="galerie">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Galerie d'inspiration</span>
+      <h2>Des façades qui <span class="serif" style="color:var(--copper-d)">commencent par la porte.</span></h2>
+      <p>Explorez les ambiances : contemporaine, classique ou champêtre. Cliquez sur une image pour l'agrandir.</p>
+    </div>
+    <div class="gal-tabs reveal" id="galTabs">
+      <button class="chip active" data-filter="tout">Tout</button>
+      <button class="chip" data-filter="contemporain">Contemporain</button>
+      <button class="chip" data-filter="classique">Classique</button>
+      <button class="chip" data-filter="soiree">En soirée</button>
+    </div>
+    <div class="gal-grid" id="galGrid">
+      <figure class="gal-item reveal" data-cat="contemporain"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop" alt="Maison contemporaine" loading="lazy"><figcaption><b>Contemporain épuré</b><span>Lignes droites, tons neutres</span></figcaption></figure>
+      <figure class="gal-item reveal d1" data-cat="classique"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=1200&auto=format&fit=crop" alt="Maison classique avec garage" loading="lazy"><figcaption><b>Classique familial</b><span>Panneaux et fenêtres en rangée</span></figcaption></figure>
+      <figure class="gal-item reveal d2" data-cat="soiree"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=1200&auto=format&fit=crop" alt="Maison en soirée" loading="lazy"><figcaption><b>Accueil en soirée</b><span>La façade éclairée, porte fermée en douceur</span></figcaption></figure>
+      <figure class="gal-item reveal" data-cat="contemporain"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop" alt="Résidence moderne" loading="lazy"><figcaption><b>Architecture moderne</b><span>Contraste marqué avec la façade</span></figcaption></figure>
+      <figure class="gal-item reveal d1" data-cat="classique"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80&w=1200&auto=format&fit=crop" alt="Maison blanche classique" loading="lazy"><figcaption><b>Blanc intemporel</b><span>Un fini qui traverse les modes</span></figcaption></figure>
+      <figure class="gal-item reveal d2" data-cat="classique"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=1200&auto=format&fit=crop" alt="Maison de banlieue" loading="lazy"><figcaption><b>Banlieue soignée</b><span>Harmonie avec le revêtement</span></figcaption></figure>
+      <figure class="gal-item reveal" data-cat="soiree"><img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?q=80&w=1200&auto=format&fit=crop" alt="Maison éclairée la nuit" loading="lazy"><figcaption><b>Retour à la maison</b><span>Ouvre-porte fiable, soir après soir</span></figcaption></figure>
+      <figure class="gal-item reveal d1" data-cat="contemporain"><img src="https://images.unsplash.com/photo-1605146769289-440113cc3d00?q=80&w=1200&auto=format&fit=crop" alt="Façade contemporaine" loading="lazy"><figcaption><b>Tons terreux</b><span>Chaleur et caractère</span></figcaption></figure>
+      <figure class="gal-item reveal d2" data-cat="soiree"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop" alt="Résidence haut de gamme au crépuscule" loading="lazy"><figcaption><b>Crépuscule</b><span>La porte comme pièce maîtresse</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Image agrandie">
+  <button class="lb-close" id="lbClose" aria-label="Fermer">×</button>
+  <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+</div>
+
+<!-- MARQUES -->
+<section class="sec" id="marques">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Marques offertes</span>
+      <h2>Des fabricants reconnus, <span class="serif" style="color:var(--copper-d)">choisis avec soin.</span></h2>
+      <p>Harvey &amp; Gaudreau distribue et installe les portes Cedo, Garex, Garaga et Lynx, ainsi que les ouvre-portes LiftMaster et Doorlec.</p>
+    </div>
+    <div class="brands-grid">
+      <div class="brand reveal"><span class="b-tag">Portes de garage</span><h3>Cedo</h3><p>Des portes pensées pour le climat d'ici, dans une gamme de styles résidentiels.</p></div>
+      <div class="brand reveal d1"><span class="b-tag">Portes de garage</span><h3>Garex</h3><p>Une marque québécoise bien établie, offerte en plusieurs configurations et finis.</p></div>
+      <div class="brand reveal d2"><span class="b-tag">Portes de garage</span><h3>Garaga</h3><p>Un fabricant canadien reconnu pour la variété de ses modèles et de ses couleurs.</p></div>
+      <div class="brand reveal"><span class="b-tag">Portes de garage</span><h3>Lynx</h3><p>Des modèles qui complètent l'offre, du classique au contemporain.</p></div>
+      <div class="brand reveal d1"><span class="b-tag">Ouvre-portes</span><h3>LiftMaster</h3><p>Des ouvre-portes réputés pour leur fiabilité et leurs options de connectivité.</p></div>
+      <div class="brand reveal d2"><span class="b-tag">Ouvre-portes</span><h3>Doorlec</h3><p>Des ouvre-portes et accessoires pour compléter ou moderniser votre installation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- UNITÉS MOBILES -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="mobile-unit reveal">
+      <img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?q=80&w=1800&auto=format&fit=crop" alt="Maison résidentielle avec allée et garage" loading="lazy">
+      <div class="mu-inner">
+        <span class="eyebrow light">Unités mobiles</span>
+        <h2>On se déplace chez vous, <span class="serif" style="color:var(--copper2)">sur la Rive-Sud et à Montréal.</span></h2>
+        <p>Pas besoin de démonter quoi que ce soit ni de vous déplacer : les unités mobiles Harvey &amp; Gaudreau viennent à domicile pour l'installation, la réparation et l'entretien de votre porte et de votre ouvre-porte.</p>
+        <ul class="mu-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Diagnostic sur place de la porte et du mécanisme</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Réparations de ressorts, câbles, roulettes et ouvre-portes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Deux numéros pour nous joindre : Rive-Sud et Montréal</li>
+        </ul>
+        <div style="display:flex;flex-wrap:wrap;gap:.8rem">
+          <a class="btn btn-copper" href="tel:+14506323999">Rive-Sud : 450-632-3999</a>
+          <a class="btn btn-ghost" href="tel:+15146421558">Montréal : 514-642-1558</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSUS ESTIMATION -->
+<section class="sec process" id="estimation">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow light">Estimation structurée</span>
+      <h2>Une demande claire, <span class="serif" style="color:var(--copper2)">une réponse précise.</span></h2>
+      <p>Pour vous répondre efficacement dès le premier échange, voici comment préparer votre demande — photo et type de service à l'appui.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="s-num">1</div><h3>Choisissez le type de service</h3>
+        <p>Remplacement de porte, nouvelle installation, réparation ou ouvre-porte : indiquez ce dont vous avez besoin dans le formulaire ci-dessous.</p></div>
+      <div class="step reveal d1"><div class="s-num">2</div><h3>Photographiez votre garage</h3>
+        <p>Une photo de la façade et, si possible, une de l'intérieur du garage aident l'équipe à comprendre votre installation actuelle.</p>
+        <div class="s-photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Joignez votre photo directement dans le formulaire de demande.</span></div></div>
+      <div class="step reveal d2"><div class="s-num">3</div><h3>Échange avec l'équipe</h3>
+        <p>Harvey &amp; Gaudreau vous recontacte pour préciser les mesures, le style souhaité et les options parmi les marques offertes.</p></div>
+      <div class="step reveal d3"><div class="s-num">4</div><h3>Installation ou réparation</h3>
+        <p>Le rendez-vous est planifié et les unités mobiles se déplacent chez vous pour réaliser le travail.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="reveal">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2 style="font-size:clamp(2rem,4.4vw,3.1rem);font-weight:850;margin:.9rem 0 1rem">Avant de nous appeler, <span class="serif" style="color:var(--copper-d)">l'essentiel.</span></h2>
+      <p style="color:var(--muted);max-width:48ch;margin-bottom:1.8rem">Une autre question ? L'équipe répond au 450-632-3999 (Rive-Sud) et au 514-642-1558 (Montréal), ou par courriel à info@harveygaudreau.com.</p>
+      <a class="btn btn-dark" href="#contact">Faire une demande</a>
+    </div>
+    <div class="reveal d1" id="faqList">
+      <div class="faq-item"><button class="faq-q">Quelles marques de portes offrez-vous ?<span class="fx">+</span></button>
+        <div class="faq-a"><p>Nous distribuons et installons les portes de garage Cedo, Garex, Garaga et Lynx. Pour les ouvre-portes, nous offrons LiftMaster et Doorlec. L'équipe vous aide à choisir le modèle adapté à votre façade et à votre usage.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Est-ce que vous vous déplacez à domicile ?<span class="fx">+</span></button>
+        <div class="faq-a"><p>Oui. Nos unités mobiles se déplacent chez vous sur la Rive-Sud et à Montréal pour l'installation, la réparation et l'entretien des portes de garage et des ouvre-portes.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Ma porte ne s'ouvre plus. Que faire ?<span class="fx">+</span></button>
+        <div class="faq-a"><p>Évitez de forcer le mécanisme, surtout si un ressort semble brisé : une porte de garage est lourde et les ressorts sont sous forte tension. Appelez-nous au 450-632-3999 (Rive-Sud) ou au 514-642-1558 (Montréal) et décrivez le problème ; une photo jointe à votre demande peut aussi aider au diagnostic.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Comment demander une estimation ?<span class="fx">+</span></button>
+        <div class="faq-a"><p>Remplissez le formulaire ci-dessous en précisant le type de service (remplacement, installation, réparation, ouvre-porte) et joignez une photo de votre garage si possible. Vous pouvez aussi nous appeler directement ou écrire à info@harveygaudreau.com.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Où êtes-vous situés ?<span class="fx">+</span></button>
+        <div class="faq-a"><p>Notre entreprise familiale est située au 20, rue Industrielle, suite 120, à Delson (J5B 1V8), sur la Rive-Sud de Montréal. Nous servons la Rive-Sud et Montréal depuis plus de 50 ans.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Pouvez-vous remplacer seulement l'ouvre-porte ?<span class="fx">+</span></button>
+        <div class="faq-a"><p>Oui, nous vendons et installons des ouvre-portes LiftMaster et Doorlec, que ce soit pour équiper une porte existante en bon état ou en même temps qu'un remplacement complet.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / FORMULAIRE -->
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Demande d'estimation</span>
+      <h2>Parlez-nous de <span class="serif" style="color:var(--copper-d)">votre garage.</span></h2>
+      <p>Décrivez votre projet, joignez une photo si vous en avez une, et l'équipe Harvey &amp; Gaudreau vous recontactera.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <h3>Harvey &amp; Gaudreau inc.</h3>
+        <p>Entreprise familiale depuis plus de 50 ans — vente, installation et réparation de portes de garage.</p>
+        <div class="c-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><small>Adresse</small><b>20, rue Industrielle, suite 120</b><span>Delson (Québec) J5B 1V8</span></div></div>
+        <div class="c-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+          <div><small>Rive-Sud</small><a href="tel:+14506323999">450-632-3999</a><small style="margin-top:.5rem">Montréal</small><a href="tel:+15146421558">514-642-1558</a></div></div>
+        <div class="c-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
+          <div><small>Courriel</small><a href="mailto:info@harveygaudreau.com">info@harveygaudreau.com</a></div></div>
+        <div class="c-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <div><small>Service à domicile</small><b>Unités mobiles</b><span>Rive-Sud et Montréal</span></div></div>
+      </div>
+
+      <form id="estimateForm" class="reveal d1" novalidate>
+        <h3>Votre demande</h3>
+        <p>Quelques informations suffisent pour démarrer. Le champ photo est facultatif, mais il aide beaucoup.</p>
+        <div class="f-row">
+          <div class="f-group"><label for="fName">Nom complet</label><input id="fName" name="nom" type="text" placeholder="Votre nom" autocomplete="name"></div>
+          <div class="f-group"><label for="fPhone">Téléphone</label><input id="fPhone" name="telephone" type="tel" placeholder="450-000-0000" autocomplete="tel"></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label for="fEmail">Courriel</label><input id="fEmail" name="courriel" type="email" placeholder="vous@exemple.ca" autocomplete="email"></div>
+          <div class="f-group"><label for="fCity">Ville</label><input id="fCity" name="ville" type="text" placeholder="Delson, Candiac, Brossard…"></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label for="fService">Type de service</label>
+            <select id="fService" name="service">
+              <option value="">Sélectionnez…</option>
+              <option>Remplacement de porte de garage</option>
+              <option>Nouvelle installation (construction neuve)</option>
+              <option>Réparation (ressort, câble, mécanisme)</option>
+              <option>Ouvre-porte (LiftMaster / Doorlec)</option>
+              <option>Entretien</option>
+              <option>Autre demande</option>
+            </select></div>
+          <div class="f-group"><label for="fStyle">Style envisagé (facultatif)</label>
+            <select id="fStyle" name="style">
+              <option value="">À déterminer avec l'équipe</option>
+              <option>Panneaux classiques</option>
+              <option>Lignes horizontales contemporaines</option>
+              <option>Carriage house</option>
+              <option>Avec fenêtres</option>
+              <option>Sans fenêtres</option>
+            </select></div>
+        </div>
+        <div class="f-group"><label>Photo de votre garage (facultatif)</label>
+          <div class="upload" id="uploadBox" role="button" tabindex="0" aria-label="Joindre une photo de votre garage">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <b id="uploadLabel">Joindre une photo</b>
+            <span>Façade ou intérieur du garage — aide l'équipe à préparer votre estimation</span>
+            <img id="uploadPreview" alt="Aperçu de la photo jointe" style="display:none">
+          </div>
+          <input id="fPhoto" name="photo" type="file" accept="image/*" hidden>
+        </div>
+        <div class="f-group"><label for="fMsg">Décrivez votre projet</label>
+          <textarea id="fMsg" name="message" placeholder="Ex. : porte double à remplacer, garage chauffé, je souhaite des fenêtres…"></textarea></div>
+        <button class="btn btn-copper" type="submit" style="width:100%;justify-content:center">Envoyer ma demande d'estimation</button>
+        <div class="form-success" id="formSuccess">Merci ! Ceci est une maquette de démonstration : le formulaire n'envoie rien pour le moment. Dans la version finale, votre demande serait transmise directement à l'équipe Harvey &amp; Gaudreau.</div>
+        <p class="form-note">Maquette personnalisée — formulaire de démonstration, aucune donnée n'est transmise.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand"><b>Harvey <em>&amp;</em> Gaudreau</b>
+        <p>Portes de Garage Harvey &amp; Gaudreau inc. — entreprise familiale depuis plus de 50 ans. Vente, installation et réparation de portes de garage, unités mobiles.</p></div>
+      <div><h4>Navigation</h4>
+        <a href="#services">Services</a><a href="#styles">Styles de portes</a><a href="#marques">Marques</a>
+        <a href="#estimation">Estimation</a><a href="#faq">Questions fréquentes</a></div>
+      <div><h4>Contact</h4>
+        <a href="tel:+14506323999">Rive-Sud : 450-632-3999</a>
+        <a href="tel:+15146421558">Montréal : 514-642-1558</a>
+        <a href="mailto:info@harveygaudreau.com">info@harveygaudreau.com</a>
+        <a href="#contact">20, rue Industrielle, suite 120, Delson J5B 1V8</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Portes de Garage Harvey &amp; Gaudreau inc. — Delson, Québec</span>
+      <span>Maquette personnalisée — contenu à valider avant publication</span>
+    </div>
+  </div>
+</footer>
+
+<div class="call-bar">
+  <a href="tel:+14506323999">Appeler · Rive-Sud</a>
+  <a href="#estimation">Estimation</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* Loader : la porte se lève, puis le voile disparaît (failsafe CSS en secours) */
+  var loader = document.getElementById('loader');
+  function hideLoader(){ if(loader) loader.classList.add('done'); }
+  window.addEventListener('load', function(){ setTimeout(hideLoader, 1750); });
+  setTimeout(hideLoader, 2400);
+
+  /* Année */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* Header */
+  var header = document.getElementById('header');
+  window.addEventListener('scroll', function(){
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  }, {passive:true});
+
+  /* Menu mobile */
+  var burger = document.getElementById('burger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function(){
+    var open = mobileMenu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ mobileMenu.classList.remove('open'); });
+  });
+
+  /* Parallaxe hero */
+  var heroBg = document.getElementById('heroBg');
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(ticking) return; ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY;
+      if(y < window.innerHeight * 1.2){
+        heroBg.style.transform = 'scale(1.06) translateY(' + (y * 0.28) + 'px)';
+      }
+      ticking = false;
+    });
+  }, {passive:true});
+
+  /* Reveal au scroll */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal, .step').forEach(function(el){ io.observe(el); });
+
+  /* Compteurs */
+  var counters = document.querySelectorAll('[data-count]');
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      var target = parseInt(e.target.getAttribute('data-count'), 10);
+      var start = null;
+      function stepFn(ts){
+        if(!start) start = ts;
+        var p = Math.min((ts - start) / 1400, 1);
+        e.target.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if(p < 1) requestAnimationFrame(stepFn);
+      }
+      requestAnimationFrame(stepFn);
+    });
+  }, {threshold: 0.6});
+  counters.forEach(function(c){ cio.observe(c); });
+
+  /* Marquee : duplication pour boucle fluide */
+  var track = document.getElementById('marqueeTrack');
+  track.innerHTML += track.innerHTML;
+
+  /* Configurateur de porte */
+  var door = document.getElementById('cssDoor');
+  var caption = document.getElementById('doorCaption');
+  var state = {style:'Panneaux classiques', color:'Anthracite', windows:'Fenêtres'};
+  function updateCaption(){
+    caption.textContent = state.style + ' · ' + state.color + ' · ' + state.windows;
+  }
+  document.querySelectorAll('.config-panel .chips').forEach(function(group){
+    var kind = group.getAttribute('data-group');
+    group.querySelectorAll('.chip').forEach(function(chip){
+      chip.addEventListener('click', function(){
+        group.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+        chip.classList.add('active');
+        var val = chip.getAttribute('data-val');
+        var label = chip.getAttribute('data-label');
+        if(kind === 'style'){ door.setAttribute('data-style', val); state.style = label; }
+        if(kind === 'color'){ door.setAttribute('data-color', val); state.color = label; }
+        if(kind === 'windows'){
+          door.classList.toggle('has-windows', val === 'oui');
+          state.windows = label;
+        }
+        updateCaption();
+        /* Pré-remplir le style dans le formulaire */
+        var sel = document.getElementById('fStyle');
+        if(sel && kind === 'style'){
+          for(var i = 0; i < sel.options.length; i++){
+            if(sel.options[i].text.indexOf(label.split(' ')[0]) === 0){ sel.selectedIndex = i; break; }
+          }
+        }
+      });
+    });
+  });
+
+  /* Galerie : filtres + lightbox */
+  var galTabs = document.getElementById('galTabs');
+  var galItems = document.querySelectorAll('.gal-item');
+  galTabs.querySelectorAll('.chip').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      galTabs.querySelectorAll('.chip').forEach(function(t){ t.classList.remove('active'); });
+      tab.classList.add('active');
+      var f = tab.getAttribute('data-filter');
+      galItems.forEach(function(item){
+        var show = (f === 'tout' || item.getAttribute('data-cat') === f);
+        item.classList.toggle('hide', !show);
+        if(show){ item.classList.add('in'); }
+      });
+    });
+  });
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  galItems.forEach(function(item){
+    item.addEventListener('click', function(){
+      var img = item.querySelector('img');
+      lbImg.src = img.src.replace('w=1200', 'w=1800');
+      lbImg.alt = img.alt;
+      lbCap.textContent = item.querySelector('figcaption b').textContent;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLb(){ lightbox.classList.remove('open'); document.body.style.overflow = ''; }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lightbox.addEventListener('click', function(e){ if(e.target === lightbox) closeLb(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLb(); });
+
+  /* FAQ accordéon */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    var ans = item.querySelector('.faq-a');
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('.faq-a').style.maxHeight = '0px';
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* Upload photo : aperçu local seulement */
+  var uploadBox = document.getElementById('uploadBox');
+  var fileInput = document.getElementById('fPhoto');
+  var preview = document.getElementById('uploadPreview');
+  var uploadLabel = document.getElementById('uploadLabel');
+  function openPicker(){ fileInput.click(); }
+  uploadBox.addEventListener('click', openPicker);
+  uploadBox.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openPicker(); }
+  });
+  fileInput.addEventListener('change', function(){
+    var file = fileInput.files && fileInput.files[0];
+    if(!file) return;
+    uploadLabel.textContent = file.name;
+    var reader = new FileReader();
+    reader.onload = function(ev){
+      preview.src = ev.target.result;
+      preview.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  });
+
+  /* Formulaire maquette : aucun envoi réel */
+  var form = document.getElementById('estimateForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var success = document.getElementById('formSuccess');
+    success.classList.add('show');
+    success.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
