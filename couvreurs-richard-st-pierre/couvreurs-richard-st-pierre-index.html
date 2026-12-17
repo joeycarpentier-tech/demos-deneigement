@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Couvreurs Richard et St-Pierre — Toiture à Saint-Isidore | Toits plats, membrane élastomère, bardeaux</title>
+<meta name="description" content="Couvreurs Richard et St-Pierre, Saint-Isidore (Montérégie). Toits plats d'asphalte et gravier, membrane élastomère et bardeaux. Demande d'inspection : 514-592-1878.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ardoise:#171c22; --ardoise2:#20262f; --ardoise3:#2b333e;
+  --cuivre:#c85a2a; --cuivre2:#e0763f; --sable:#e9e2d6; --sable2:#f4efe5;
+  --texte:#23282f; --gris:#5c646e; --ligne:#ddd5c6; --blanc:#fffdf8;
+  --ombre:0 24px 60px rgba(20,24,30,.18); --rayon:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--texte);background:var(--sable2);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.cond{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.08}
+.wrap{width:min(1180px,92%);margin:0 auto}
+::selection{background:var(--cuivre);color:#fff}
+
+/* ---------- LOADER : les rangées de bardeaux se posent ---------- */
+#loader{position:fixed;inset:0;z-index:200;background:var(--ardoise);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .6s ease,visibility .6s;animation:loaderFailsafe .6s ease 3.2s forwards}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+.loader-toit{width:min(340px,78vw)}
+.loader-rangee{display:flex;gap:4px;margin-bottom:4px}
+.loader-bardeau{flex:1;height:26px;border-radius:3px 3px 7px 7px;background:linear-gradient(180deg,#39424e,#262d36);border-bottom:3px solid rgba(0,0,0,.45);opacity:0;transform:translateY(-16px) rotate(-2deg);animation:poseBardeau .45s cubic-bezier(.2,.9,.3,1.2) forwards}
+.loader-rangee:nth-child(odd) .loader-bardeau{background:linear-gradient(180deg,#424c59,#2b333e)}
+.loader-bardeau.cuivre{background:linear-gradient(180deg,var(--cuivre2),var(--cuivre))}
+@keyframes poseBardeau{to{opacity:1;transform:translateY(0) rotate(0)}}
+.loader-nom{color:var(--sable);text-align:center;padding:0 20px}
+.loader-nom .cond{font-size:clamp(1.25rem,4.5vw,1.8rem);font-weight:600}
+.loader-nom .cond em{color:var(--cuivre2);font-style:normal}
+.loader-nom p{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:#9aa3ae;margin-top:8px}
+.loader-barre{width:min(340px,78vw);height:3px;background:#2b333e;border-radius:99px;overflow:hidden}
+.loader-barre span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cuivre),var(--cuivre2));animation:loaderBarre 1.5s ease forwards}
+@keyframes loaderBarre{to{width:100%}}
+
+/* ---------- Bandeau maquette ---------- */
+.bandeau-maquette{background:var(--cuivre);color:#fff;text-align:center;font-size:.8rem;font-weight:600;letter-spacing:.04em;padding:8px 16px;position:relative;z-index:60}
+
+/* ---------- En-tête ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(23,28,34,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:12px;min-width:0}
+.logo-marque{flex:none;width:44px;height:44px;border-radius:10px;background:linear-gradient(150deg,var(--cuivre2),var(--cuivre));display:grid;place-items:center;box-shadow:0 8px 20px rgba(200,90,42,.35)}
+.logo-marque svg{width:27px;height:27px}
+.logo-texte{min-width:0}
+.logo-texte .cond{color:#fff;font-size:1.02rem;font-weight:600;white-space:nowrap}
+.logo-texte .cond em{color:var(--cuivre2);font-style:normal}
+.logo-texte small{display:block;color:#9aa3ae;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+nav{display:flex;gap:26px}
+nav a{color:#cfd5dc;font-size:.88rem;font-weight:600;letter-spacing:.02em;position:relative;padding:4px 0}
+nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--cuivre2);transition:width .3s}
+nav a:hover{color:#fff}nav a:hover::after{width:100%}
+.header-tel{flex:none;display:flex;align-items:center;gap:9px;background:var(--cuivre);color:#fff;font-weight:800;font-size:.95rem;padding:11px 18px;border-radius:99px;white-space:nowrap;transition:transform .2s,background .2s;box-shadow:0 10px 24px rgba(200,90,42,.35)}
+.header-tel:hover{background:var(--cuivre2);transform:translateY(-1px)}
+.header-tel svg{width:16px;height:16px;flex:none}
+@media(max-width:900px){nav{display:none}}
+@media(max-width:560px){
+  .logo-texte .cond{font-size:.86rem}
+  .logo-texte small{font-size:.58rem;letter-spacing:.18em}
+  .logo-marque{width:38px;height:38px}
+  .header-tel{font-size:.86rem;padding:10px 14px}
+}
+
+/* ---------- Héros ---------- */
+.hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--ardoise)}
+.hero-bg{position:absolute;inset:-12% 0;background:url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=2000&auto=format&fit=crop') center/cover;will-change:transform}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,28,34,.55) 0%,rgba(23,28,34,.25) 38%,rgba(23,28,34,.88) 82%,var(--ardoise) 100%),linear-gradient(100deg,rgba(23,28,34,.72) 0%,rgba(23,28,34,0) 62%)}
+.hero-in{position:relative;z-index:2;padding:130px 0 74px;width:min(1180px,92%);margin:0 auto}
+.hero-surtitre{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);border-radius:99px;padding:7px 16px;font-size:.76rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.hero-surtitre i{width:8px;height:8px;border-radius:50%;background:var(--cuivre2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(224,118,63,.55)}50%{box-shadow:0 0 0 7px rgba(224,118,63,0)}}
+.hero h1{font-size:clamp(2.6rem,7.2vw,5.4rem);font-weight:700;margin:22px 0 18px;max-width:13ch}
+.hero h1 .mot{display:inline-block;overflow:hidden;vertical-align:bottom}
+.hero h1 .mot span{display:inline-block;transform:translateY(110%);animation:motMonte .8s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 em{color:var(--cuivre2);font-style:normal}
+@keyframes motMonte{to{transform:translateY(0)}}
+.hero p.intro{font-size:clamp(1rem,2vw,1.18rem);color:#e3e7ec;max-width:56ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:.98rem;padding:16px 28px;border-radius:99px;transition:transform .2s,box-shadow .2s,background .2s;border:2px solid transparent;cursor:pointer}
+.btn-cuivre{background:var(--cuivre);color:#fff;box-shadow:0 14px 32px rgba(200,90,42,.4)}
+.btn-cuivre:hover{background:var(--cuivre2);transform:translateY(-2px)}
+.btn-fantome{border-color:rgba(255,255,255,.4);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
+.btn-fantome:hover{border-color:#fff;transform:translateY(-2px)}
+.hero-cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:52px}
+.hero-carte{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);border-radius:var(--rayon);padding:20px 22px;transition:transform .3s,background .3s}
+.hero-carte:hover{transform:translateY(-4px);background:rgba(255,255,255,.11)}
+.hero-carte .cond{font-size:1.05rem;color:#fff}
+.hero-carte p{font-size:.88rem;color:#c6ccd4;margin-top:5px}
+.hero-carte .num{font-family:'Oswald';color:var(--cuivre2);font-size:.82rem;letter-spacing:.2em}
+@media(max-width:820px){.hero-cartes{grid-template-columns:1fr}.hero{min-height:auto}}
+
+/* ---------- Ruban défilant ---------- */
+.ruban{background:var(--cuivre);color:#fff;overflow:hidden;padding:13px 0;transform:rotate(-.6deg) scale(1.02);margin:-8px 0 0;position:relative;z-index:3;box-shadow:0 14px 34px rgba(200,90,42,.3)}
+.ruban-piste{display:flex;gap:0;width:max-content;animation:rubanDefile 26s linear infinite}
+.ruban span{font-family:'Oswald';text-transform:uppercase;font-weight:600;letter-spacing:.14em;font-size:.92rem;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.ruban span::after{content:"";width:7px;height:7px;background:#fff;border-radius:2px;transform:rotate(45deg);flex:none}
+@keyframes rubanDefile{to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+.section{padding:96px 0}
+.surtitre{color:var(--cuivre);font-weight:800;font-size:.76rem;letter-spacing:.3em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.surtitre::before{content:"";width:38px;height:2px;background:var(--cuivre)}
+.section h2{font-size:clamp(1.9rem,4.4vw,3.1rem);font-weight:600;margin:14px 0 16px;max-width:22ch}
+.section h2 em{color:var(--cuivre);font-style:normal}
+.section .chapeau{color:var(--gris);font-size:1.05rem;max-width:64ch}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+
+/* ---------- Services ---------- */
+.services{background:var(--ardoise);color:#e8ebef;position:relative;overflow:hidden}
+.services::before{content:"TOITURE";position:absolute;top:26px;right:-10px;font-family:'Oswald';font-weight:700;font-size:clamp(5rem,15vw,12rem);color:rgba(255,255,255,.035);letter-spacing:.04em;line-height:1;pointer-events:none}
+.services .chapeau{color:#a7afb9}
+.grille-services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px;position:relative}
+.carte-service{background:var(--ardoise2);border:1px solid rgba(255,255,255,.08);border-radius:var(--rayon);overflow:hidden;transition:transform .35s,border-color .35s}
+.carte-service:hover{transform:translateY(-8px);border-color:rgba(224,118,63,.55)}
+.carte-service .photo{height:210px;overflow:hidden;position:relative}
+.carte-service .photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.carte-service:hover .photo img{transform:scale(1.08)}
+.carte-service .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(23,28,34,.75))}
+.carte-service .etiquette{position:absolute;left:18px;bottom:14px;z-index:2;background:var(--cuivre);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+.carte-service .corps{padding:26px 26px 30px}
+.carte-service h3{font-size:1.35rem;color:#fff;margin-bottom:10px}
+.carte-service p{color:#a7afb9;font-size:.95rem}
+.carte-service ul{list-style:none;margin-top:16px;display:grid;gap:9px}
+.carte-service li{display:flex;gap:10px;font-size:.9rem;color:#cfd5dc}
+.carte-service li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:5px;background:rgba(224,118,63,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e0763f' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5 9.5 18 20 6'/%3E%3C/svg%3E") center/11px no-repeat}
+@media(max-width:900px){.grille-services{grid-template-columns:1fr}}
+
+/* ---------- Sélecteur toit plat / bardeaux ---------- */
+.selecteur-boutons{display:flex;gap:10px;flex-wrap:wrap;margin:44px 0 26px}
+.sel-btn{font-family:'Oswald';text-transform:uppercase;font-weight:600;letter-spacing:.06em;font-size:1rem;padding:15px 30px;border-radius:99px;border:2px solid var(--ardoise);background:transparent;color:var(--ardoise);cursor:pointer;transition:all .25s}
+.sel-btn:hover{transform:translateY(-2px)}
+.sel-btn.actif{background:var(--ardoise);color:#fff;box-shadow:0 14px 30px rgba(23,28,34,.28)}
+.sel-btn.actif em{color:var(--cuivre2)}
+.sel-btn em{font-style:normal;color:var(--cuivre)}
+.panneau-sel{display:grid;grid-template-columns:1.05fr 1fr;background:var(--blanc);border:1px solid var(--ligne);border-radius:24px;overflow:hidden;box-shadow:var(--ombre)}
+.panneau-sel .visuel{position:relative;min-height:420px}
+.panneau-sel .visuel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease,transform 1.2s ease;transform:scale(1.06)}
+.panneau-sel .visuel img.actif{opacity:1;transform:scale(1)}
+.panneau-sel .visuel::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 55%,rgba(23,28,34,.55))}
+.panneau-sel .visuel .badge{position:absolute;left:22px;bottom:20px;z-index:2;color:#fff}
+.panneau-sel .visuel .badge .cond{font-size:1.5rem}
+.panneau-sel .visuel .badge p{font-size:.85rem;color:#e3e7ec}
+.panneau-sel .details{padding:42px 44px}
+.panneau-sel .details h3{font-size:1.7rem;margin-bottom:12px}
+.panneau-sel .details>p{color:var(--gris)}
+.sel-liste{list-style:none;margin:22px 0;display:grid;gap:12px}
+.sel-liste li{display:flex;gap:12px;align-items:flex-start;font-size:.96rem}
+.sel-liste li b{color:var(--ardoise)}
+.sel-liste .pastille{flex:none;width:26px;height:26px;border-radius:8px;background:#f6e3d7;color:var(--cuivre);display:grid;place-items:center;font-family:'Oswald';font-weight:700;font-size:.82rem;margin-top:1px}
+.sel-note{background:var(--sable);border-left:4px solid var(--cuivre);border-radius:0 12px 12px 0;padding:16px 20px;font-size:.92rem;color:#4a4234}
+@media(max-width:900px){.panneau-sel{grid-template-columns:1fr}.panneau-sel .visuel{min-height:300px}.panneau-sel .details{padding:32px 26px}}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="loader-toit" id="loaderToit"></div>
+  <div class="loader-nom">
+    <div class="cond">Couvreurs <em>Richard et St-Pierre</em></div>
+    <p>Saint-Isidore · Montérégie</p>
+  </div>
+  <div class="loader-barre"><span></span></div>
+</div>
+
+<div class="bandeau-maquette">Maquette de démonstration préparée pour Couvreurs Richard et St-Pierre — aperçu du futur site, pas encore en ligne.</div>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#accueil" aria-label="Couvreurs Richard et St-Pierre — retour à l'accueil">
+      <span class="logo-marque"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12 12 3.5 21.5 12"/><path d="M5.5 10.2V20h13v-9.8"/><path d="M5.5 15.2h13"/></svg></span>
+      <span class="logo-texte">
+        <span class="cond">Richard <em>et</em> St-Pierre</span>
+        <small>Couvreurs · Saint-Isidore</small>
+      </span>
+    </a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#choisir">Plat ou bardeaux</a>
+      <a href="#avant-apres">Avant / après</a>
+      <a href="#processus">Processus</a>
+      <a href="#galerie">Réalisations</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="header-tel" href="tel:+15145921878"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>514-592-1878</a>
+  </div>
+</header>
+
+<section class="hero" id="accueil">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-in">
+    <span class="hero-surtitre"><i></i>Toiture · Saint-Isidore, Montérégie</span>
+    <h1 id="heroTitre">Un toit refait comme il faut, <em>rangée par rangée.</em></h1>
+    <p class="intro">Couvreurs Richard et St-Pierre refait les toits plats d'asphalte et gravier, pose la membrane élastomère et installe les bardeaux — de Saint-Isidore jusqu'à Saint-Jean-sur-Richelieu. Une inspection, une soumission claire, des travaux soignés.</p>
+    <div class="hero-cta">
+      <a class="btn btn-cuivre" href="#contact">Demander une inspection
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-fantome" href="#choisir">Plat ou bardeaux&nbsp;?</a>
+    </div>
+    <div class="hero-cartes">
+      <div class="hero-carte reveal"><div class="num">01</div><div class="cond">Toits plats</div><p>Asphalte et gravier, réfection complète des toitures plates résidentielles et commerciales.</p></div>
+      <div class="hero-carte reveal d1"><div class="num">02</div><div class="cond">Membrane élastomère</div><p>Une membrane souple et étanche, pensée pour suivre les mouvements du toit saison après saison.</p></div>
+      <div class="hero-carte reveal d2"><div class="num">03</div><div class="cond">Bardeaux</div><p>Remplacement de bardeaux d'asphalte, rangée par rangée, avec finition propre des rives et solins.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="ruban" aria-hidden="true"><div class="ruban-piste" id="rubanPiste"></div></div>
+
+<section class="section services" id="services">
+  <div class="wrap">
+    <p class="surtitre reveal">Nos services</p>
+    <h2 class="reveal">Trois spécialités, <em>une même rigueur</em></h2>
+    <p class="chapeau reveal d1">Que votre toit soit plat ou en pente, le travail commence par une inspection de l'état réel de la couverture — puis on vous propose le système qui convient à votre bâtiment, pas l'inverse.</p>
+    <div class="grille-services">
+      <article class="carte-service reveal">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1200&auto=format&fit=crop" alt="Chantier de toiture plate en cours" loading="lazy"><span class="etiquette">Toit plat</span></div>
+        <div class="corps">
+          <h3>Asphalte et gravier</h3>
+          <p>Le système classique des toits plats québécois : couches d'asphalte chaud et de feutre, finition au gravier qui protège la membrane des rayons du soleil et des chocs.</p>
+          <ul><li>Réfection complète de toit plat</li><li>Remplacement des couches usées</li><li>Solins, drains et relevés refaits</li></ul>
+        </div>
+      </article>
+      <article class="carte-service reveal d1">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1200&auto=format&fit=crop" alt="Travaux de membrane sur un toit" loading="lazy"><span class="etiquette">Membrane</span></div>
+        <div class="corps">
+          <h3>Membrane élastomère</h3>
+          <p>Une membrane bitumineuse modifiée, souple et résistante, soudée en pleine adhérence. Elle absorbe les mouvements du toit sans fissurer, même par grand froid.</p>
+          <ul><li>Pose soudée, joints étanches</li><li>Adaptée aux toits plats et à faible pente</li><li>Finition soignée des contours et parapets</li></ul>
+        </div>
+      </article>
+      <article class="carte-service reveal d2">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=1200&auto=format&fit=crop" alt="Maison avec toiture en bardeaux" loading="lazy"><span class="etiquette">Pente</span></div>
+        <div class="corps">
+          <h3>Bardeaux d'asphalte</h3>
+          <p>Le remplacement complet de votre couverture en bardeaux : arrachage de l'ancienne, inspection du pontage, puis pose rangée par rangée pour un toit net et durable.</p>
+          <ul><li>Arrachage et disposition de l'ancien toit</li><li>Vérification du pontage et de la ventilation</li><li>Solins de cheminée et de vallées refaits</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="choisir">
+  <div class="wrap">
+    <p class="surtitre reveal">Guide rapide</p>
+    <h2 class="reveal">Votre toit est <em>plat</em> ou en <em>bardeaux</em>&nbsp;?</h2>
+    <p class="chapeau reveal d1">Choisissez votre type de toit pour voir ce qu'une réfection implique, ce qu'on inspecte en premier et les signes qui disent qu'il est temps d'agir.</p>
+    <div class="selecteur-boutons reveal d1" role="tablist" aria-label="Type de toit">
+      <button class="sel-btn actif" data-sel="plat" role="tab" aria-selected="true">Toit <em>plat</em></button>
+      <button class="sel-btn" data-sel="bardeaux" role="tab" aria-selected="false">Toit en <em>bardeaux</em></button>
+    </div>
+    <div class="panneau-sel reveal d2">
+      <div class="visuel">
+        <img id="imgPlat" class="actif" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1400&auto=format&fit=crop" alt="Structure et plans d'un bâtiment à toit plat">
+        <img id="imgBardeaux" src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80&w=1400&auto=format&fit=crop" alt="Maison unifamiliale avec toit en pente">
+        <div class="badge"><div class="cond" id="selBadgeTitre">Toit plat</div><p id="selBadgeTexte">Asphalte et gravier ou membrane élastomère</p></div>
+      </div>
+      <div class="details">
+        <h3 id="selTitre">Réfection d'un toit plat</h3>
+        <p id="selIntro">Sur un toit plat, tout se joue dans l'étanchéité : les joints, les drains et les relevés le long des murs. On inspecte l'ensemble avant de proposer asphalte et gravier ou membrane élastomère.</p>
+        <ul class="sel-liste" id="selListe"></ul>
+        <div class="sel-note" id="selNote"></div>
+        <div style="margin-top:26px"><a class="btn btn-cuivre" href="#contact" id="selCta">Demander l'inspection de mon toit plat</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ---------- Avant / après ---------- */
+.avant-apres{background:linear-gradient(180deg,var(--sable2),var(--sable))}
+.aa-cadre{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--ombre);margin-top:48px;aspect-ratio:16/8.2;user-select:none;touch-action:none;background:var(--ardoise)}
+.aa-cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.aa-avant{filter:grayscale(.85) sepia(.35) brightness(.72) contrast(.92)}
+.aa-apres{clip-path:inset(0 0 0 var(--aa,55%))}
+.aa-etiquette{position:absolute;top:20px;z-index:4;background:rgba(23,28,34,.78);color:#fff;font-family:'Oswald';text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;font-weight:600;padding:8px 16px;border-radius:99px;backdrop-filter:blur(6px)}
+.aa-etiquette.gauche{left:20px}.aa-etiquette.droite{right:20px;background:var(--cuivre)}
+.aa-poignee{position:absolute;top:0;bottom:0;left:var(--aa,55%);width:3px;background:#fff;z-index:5;transform:translateX(-50%);box-shadow:0 0 24px rgba(0,0,0,.45);cursor:ew-resize}
+.aa-poignee .bouton{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.aa-legende{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;color:var(--gris);font-size:.9rem}
+.aa-legende b{color:var(--ardoise)}
+@media(max-width:700px){.aa-cadre{aspect-ratio:4/3.4}}
+
+/* ---------- Signes ---------- */
+.grille-signes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+.carte-signe{background:var(--blanc);border:1px solid var(--ligne);border-radius:var(--rayon);padding:28px 24px;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.carte-signe::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--cuivre),var(--cuivre2));transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.carte-signe:hover{transform:translateY(-6px);box-shadow:var(--ombre)}
+.carte-signe:hover::before{transform:scaleX(1)}
+.carte-signe .icone{width:52px;height:52px;border-radius:14px;background:#f6e3d7;display:grid;place-items:center;margin-bottom:18px}
+.carte-signe .icone svg{width:26px;height:26px;stroke:var(--cuivre)}
+.carte-signe h3{font-size:1.12rem;margin-bottom:8px}
+.carte-signe p{color:var(--gris);font-size:.92rem}
+@media(max-width:1000px){.grille-signes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grille-signes{grid-template-columns:1fr}}
+
+/* ---------- Processus ---------- */
+.processus{background:var(--ardoise);color:#e8ebef;position:relative;overflow:hidden}
+.processus::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;background:radial-gradient(ellipse at center,rgba(200,90,42,.22),transparent 65%);pointer-events:none}
+.processus .chapeau{color:#a7afb9}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px;position:relative;z-index:2}
+.etape{background:var(--ardoise2);border:1px solid rgba(255,255,255,.08);border-radius:var(--rayon);padding:32px 26px;position:relative;transition:transform .3s,border-color .3s}
+.etape:hover{transform:translateY(-6px);border-color:rgba(224,118,63,.5)}
+.etape .no{font-family:'Oswald';font-size:3rem;font-weight:700;color:transparent;-webkit-text-stroke:1.5px var(--cuivre2);line-height:1}
+.etape h3{color:#fff;font-size:1.2rem;margin:16px 0 9px}
+.etape p{color:#a7afb9;font-size:.92rem}
+@media(max-width:1000px){.etapes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.etapes{grid-template-columns:1fr}}
+
+/* ---------- Galerie ---------- */
+.grille-galerie{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:14px;margin-top:48px}
+.galerie-item{border-radius:16px;overflow:hidden;position:relative;cursor:zoom-in;border:none;padding:0;background:var(--ardoise)}
+.galerie-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.galerie-item:hover img{transform:scale(1.09)}
+.galerie-item .legende{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;background:linear-gradient(180deg,transparent,rgba(23,28,34,.85));color:#fff;text-align:left;font-family:'Oswald';text-transform:uppercase;letter-spacing:.08em;font-size:.86rem;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.galerie-item:hover .legende{opacity:1;transform:none}
+.galerie-item.large{grid-column:span 2}
+.galerie-item.haute{grid-row:span 2}
+@media(max-width:900px){.grille-galerie{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}}
+.lightbox{position:fixed;inset:0;z-index:120;background:rgba(15,18,22,.94);display:none;align-items:center;justify-content:center;padding:26px}
+.lightbox.ouvert{display:flex}
+.lightbox figure{max-width:min(1020px,100%);text-align:center}
+.lightbox img{max-height:80svh;width:auto;margin:0 auto;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lightbox figcaption{color:#cfd5dc;margin-top:16px;font-family:'Oswald';text-transform:uppercase;letter-spacing:.12em;font-size:.9rem}
+.lightbox .fermer{position:absolute;top:22px;right:22px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:1.3rem;cursor:pointer}
+.lightbox .fleche{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:1.25rem;cursor:pointer}
+.lightbox .prec{left:20px}.lightbox .suiv{right:20px}
+
+/* ---------- Zone ---------- */
+.zone{background:linear-gradient(135deg,var(--ardoise) 0%,var(--ardoise3) 100%);color:#fff;position:relative;overflow:hidden}
+.zone .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:52px;align-items:center;position:relative;z-index:2}
+.zone h2{color:#fff}
+.zone .chapeau{color:#b7bec7}
+.villes{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.ville{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06);border-radius:99px;padding:9px 18px;font-size:.88rem;font-weight:600;transition:all .25s}
+.ville:hover{background:var(--cuivre);border-color:var(--cuivre);transform:translateY(-2px)}
+.zone-carte{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:36px;backdrop-filter:blur(8px)}
+.zone-carte .cond{font-size:1.35rem;color:#fff}
+.zone-carte p{color:#b7bec7;font-size:.95rem;margin-top:10px}
+.zone-carte .adresse{margin-top:22px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:14px}
+.zone-carte .adresse div{display:flex;gap:12px;align-items:flex-start;font-size:.95rem}
+.zone-carte .adresse svg{flex:none;width:19px;height:19px;stroke:var(--cuivre2);margin-top:3px}
+.zone-carte a.tel-grand{font-family:'Oswald';font-size:1.7rem;font-weight:600;color:#fff;white-space:nowrap}
+.zone-carte a.tel-grand:hover{color:var(--cuivre2)}
+@media(max-width:900px){.zone .wrap{grid-template-columns:1fr}}
+
+/* ---------- FAQ ---------- */
+.faq-liste{margin-top:46px;display:grid;gap:14px;max-width:860px}
+.faq-item{background:var(--blanc);border:1px solid var(--ligne);border-radius:16px;overflow:hidden;transition:border-color .3s}
+.faq-item.ouvert{border-color:var(--cuivre)}
+.faq-question{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;background:none;border:none;cursor:pointer;text-align:left;padding:22px 26px;font-family:'Inter';font-weight:700;font-size:1rem;color:var(--ardoise)}
+.faq-question .plus{flex:none;width:34px;height:34px;border-radius:50%;background:#f6e3d7;color:var(--cuivre);display:grid;place-items:center;font-size:1.25rem;font-weight:600;transition:transform .35s,background .35s}
+.faq-item.ouvert .plus{transform:rotate(45deg);background:var(--cuivre);color:#fff}
+.faq-reponse{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-reponse p{padding:0 26px 24px;color:var(--gris);font-size:.96rem}
+
+/* ---------- Contact / formulaire ---------- */
+.contact{background:var(--sable)}
+.contact-grille{display:grid;grid-template-columns:1fr 1.15fr;gap:52px;margin-top:10px;align-items:start}
+.contact-infos .bloc{background:var(--ardoise);color:#fff;border-radius:22px;padding:38px;box-shadow:var(--ombre)}
+.contact-infos .bloc .cond{font-size:1.5rem}
+.contact-infos .bloc p{color:#b7bec7;font-size:.95rem;margin-top:10px}
+.contact-infos .ligne-contact{display:flex;gap:14px;align-items:flex-start;margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,.13)}
+.contact-infos .ligne-contact svg{flex:none;width:21px;height:21px;stroke:var(--cuivre2);margin-top:3px}
+.contact-infos .ligne-contact small{display:block;color:#9aa3ae;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.contact-infos .ligne-contact b{font-size:1.05rem;white-space:nowrap}
+form.demande{background:var(--blanc);border:1px solid var(--ligne);border-radius:22px;padding:40px;box-shadow:var(--ombre)}
+form.demande h3{font-size:1.55rem;margin-bottom:8px}
+form.demande>p{color:var(--gris);font-size:.94rem;margin-bottom:26px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.champ{display:grid;gap:7px}
+.champ.plein{grid-column:1/-1}
+.champ label{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ardoise)}
+.champ input,.champ select,.champ textarea{font-family:'Inter';font-size:.98rem;padding:14px 16px;border:1.5px solid var(--ligne);border-radius:12px;background:#fff;color:var(--texte);transition:border-color .25s,box-shadow .25s;width:100%}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--cuivre);box-shadow:0 0 0 4px rgba(200,90,42,.14)}
+.champ textarea{resize:vertical;min-height:104px}
+.choix-toit{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.choix-toit button{font-family:'Oswald';text-transform:uppercase;font-weight:600;letter-spacing:.04em;font-size:.9rem;padding:14px 8px;border-radius:12px;border:1.5px solid var(--ligne);background:#fff;cursor:pointer;transition:all .25s;color:var(--ardoise)}
+.choix-toit button:hover{border-color:var(--cuivre)}
+.choix-toit button.actif{background:var(--ardoise);color:#fff;border-color:var(--ardoise)}
+.note-maquette{margin-top:20px;background:#fdf3ec;border:1px dashed var(--cuivre);border-radius:12px;padding:14px 18px;font-size:.86rem;color:#7a3c1c}
+form.demande .btn{width:100%;justify-content:center;margin-top:22px;font-size:1.02rem}
+.resume-demande{display:none;margin-top:22px;background:#eef6ee;border:1px solid #b9d8b9;border-radius:14px;padding:20px 22px;font-size:.94rem;color:#2c4a2c}
+.resume-demande.visible{display:block}
+.resume-demande b{color:#1e3a1e}
+@media(max-width:900px){.contact-grille{grid-template-columns:1fr}form.demande{padding:30px 24px}}
+@media(max-width:560px){.champs{grid-template-columns:1fr}.choix-toit{grid-template-columns:1fr 1fr 1fr}}
+
+/* ---------- Pied de page + barre mobile ---------- */
+footer{background:var(--ardoise);color:#9aa3ae;padding:64px 0 110px}
+.footer-grille{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px}
+footer .cond{color:#fff;font-size:1.25rem}
+footer .cond em{color:var(--cuivre2);font-style:normal}
+footer p{font-size:.92rem;margin-top:12px;max-width:38ch}
+footer h4{color:#fff;font-family:'Oswald';text-transform:uppercase;letter-spacing:.14em;font-size:.88rem;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:10px;font-size:.93rem}
+footer a:hover{color:var(--cuivre2)}
+.footer-bas{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.84rem}
+@media(max-width:820px){.footer-grille{grid-template-columns:1fr}}
+.barre-mobile{position:fixed;left:14px;right:14px;bottom:14px;z-index:70;display:none;gap:10px}
+.barre-mobile a{flex:1;text-align:center;font-weight:800;padding:16px 10px;border-radius:16px;font-size:.95rem;box-shadow:0 16px 36px rgba(20,24,30,.35);white-space:nowrap}
+.barre-mobile .appel{background:var(--cuivre);color:#fff}
+.barre-mobile .demande-lien{background:var(--ardoise);color:#fff;border:1px solid rgba(255,255,255,.2)}
+@media(max-width:820px){.barre-mobile{display:flex}footer{padding-bottom:130px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+<section class="section avant-apres" id="avant-apres">
+  <div class="wrap">
+    <p class="surtitre reveal">Avant / après</p>
+    <h2 class="reveal">Faites glisser : <em>l'état du toit</em> parle de lui-même</h2>
+    <p class="chapeau reveal d1">Bardeaux recroquevillés, granules perdues, taches d'humidité au plafond : une couverture en fin de vie se voit. Glissez le curseur pour comparer l'allure d'un toit usé et celle d'un toit refait.</p>
+    <div class="aa-cadre reveal d2" id="aaCadre" style="--aa:55%">
+      <img class="aa-avant" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1800&auto=format&fit=crop" alt="Maison avant réfection de la toiture">
+      <img class="aa-apres" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1800&auto=format&fit=crop" alt="Maison après réfection de la toiture">
+      <span class="aa-etiquette gauche">Avant</span>
+      <span class="aa-etiquette droite">Après</span>
+      <div class="aa-poignee" id="aaPoignee"><span class="bouton"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c85a2a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span></div>
+    </div>
+    <div class="aa-legende reveal">
+      <span><b>Photo d'illustration de la maquette</b> — vos vraies photos de chantiers prendront cette place.</span>
+      <span>Glissez ou touchez pour comparer.</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="signes">
+  <div class="wrap">
+    <p class="surtitre reveal">Signes à surveiller</p>
+    <h2 class="reveal">Quatre signes que votre toit <em>demande de l'attention</em></h2>
+    <p class="chapeau reveal d1">Un toit ne lâche presque jamais d'un coup : il prévient. Si vous reconnaissez un de ces signes, une inspection vaut mieux qu'une infiltration.</p>
+    <div class="grille-signes">
+      <article class="carte-signe reveal">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6 7.6 6 10.6a6 6 0 1 1-12 0C6 10.6 8.5 7.2 12 3z"/></svg></div>
+        <h3>Taches au plafond</h3>
+        <p>Une auréole jaunâtre qui grandit après la pluie ou la fonte signale souvent une infiltration par la couverture ou un solin.</p>
+      </article>
+      <article class="carte-signe reveal d1">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3-1 5-4 6-8M21 17c-3-1-5-4-6-8M9 9l3-5 3 5M4 21h16"/></svg></div>
+        <h3>Bardeaux recroquevillés</h3>
+        <p>Des coins qui relèvent, des bardeaux craqués ou manquants : la couverture a perdu sa souplesse et son étanchéité.</p>
+      </article>
+      <article class="carte-signe reveal d2">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="10" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="8" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/><path d="M3 21h18"/></svg></div>
+        <h3>Granules dans les gouttières</h3>
+        <p>Une accumulation de granules d'asphalte au bas des descentes indique que la surface des bardeaux s'use prématurément.</p>
+      </article>
+      <article class="carte-signe reveal d3">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-6a7 7 0 0 1 14 0v6"/><path d="M9 20v-4M15 20v-4"/></svg></div>
+        <h3>Eau stagnante sur toit plat</h3>
+        <p>Des flaques qui restent plus de deux jours après la pluie fatiguent la membrane et annoncent un problème de drainage.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section processus" id="processus">
+  <div class="wrap">
+    <p class="surtitre reveal">Comment ça se passe</p>
+    <h2 class="reveal" style="color:#fff">De l'appel à la <em>dernière rangée</em></h2>
+    <p class="chapeau reveal d1">Un déroulement simple et prévisible, du premier coup de fil au nettoyage final du terrain.</p>
+    <div class="etapes">
+      <article class="etape reveal"><div class="no">01</div><h3>Appel et inspection</h3><p>On discute de votre toit, puis on se déplace pour inspecter la couverture, les solins, les drains et la ventilation.</p></article>
+      <article class="etape reveal d1"><div class="no">02</div><h3>Soumission claire</h3><p>Vous recevez une proposition détaillée : système recommandé, travaux inclus et échéancier, sans surprise.</p></article>
+      <article class="etape reveal d2"><div class="no">03</div><h3>Travaux soignés</h3><p>Protection du terrain et des aménagements, arrachage au besoin, puis pose du nouveau système rangée par rangée.</p></article>
+      <article class="etape reveal d3"><div class="no">04</div><h3>Nettoyage et suivi</h3><p>Ramassage complet des débris, vérification finale de l'étanchéité et conseils d'entretien pour les saisons à venir.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="galerie">
+  <div class="wrap">
+    <p class="surtitre reveal">Réalisations</p>
+    <h2 class="reveal">Des toits refaits <em>dans la région</em></h2>
+    <p class="chapeau reveal d1">Aperçu du type de projets réalisés — toits plats, membranes et bardeaux. Touchez une photo pour l'agrandir. Les photos réelles de l'entreprise remplaceront ces images d'illustration.</p>
+    <div class="grille-galerie" id="galerieGrille"></div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo agrandie">
+  <button class="fermer" id="lbFermer" aria-label="Fermer">×</button>
+  <button class="fleche prec" id="lbPrec" aria-label="Photo précédente">‹</button>
+  <figure><img id="lbImg" src="" alt=""><figcaption id="lbLegende"></figcaption></figure>
+  <button class="fleche suiv" id="lbSuiv" aria-label="Photo suivante">›</button>
+</div>
+
+<section class="section zone" id="zone">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="surtitre">Zone desservie</p>
+      <h2>Basés à Saint-Isidore, <em>actifs en Montérégie</em></h2>
+      <p class="chapeau">L'entreprise est établie au 236 rang Saint-Régis Nord, à Saint-Isidore, et réalise des travaux dans les environs — dont une réfection de toit plat à Saint-Jean-sur-Richelieu. Votre municipalité n'est pas dans la liste&nbsp;? Appelez-nous, on vous dira franchement si on peut s'y rendre.</p>
+      <div class="villes">
+        <span class="ville">Saint-Isidore</span><span class="ville">Saint-Jean-sur-Richelieu</span>
+        <span class="ville">Montérégie</span><span class="ville">Rive-Sud et environs</span>
+      </div>
+    </div>
+    <div class="zone-carte reveal d1">
+      <div class="cond">Parlez à un couvreur</div>
+      <p>Une question sur l'état de votre toit, une infiltration ou un projet de réfection&nbsp;? Le plus simple reste un coup de fil.</p>
+      <div class="adresse">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg><span><a class="tel-grand" href="tel:+15145921878">514-592-1878</a></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>236 rang Saint-Régis Nord<br>Saint-Isidore (Québec)</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12 12 3.5 21.5 12"/><path d="M5.5 10.2V20h13v-9.8"/></svg><span>Toits plats · Membrane élastomère · Bardeaux</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <p class="surtitre reveal">Questions fréquentes</p>
+    <h2 class="reveal">Avant de <em>refaire votre toit</em></h2>
+    <div class="faq-liste" id="faqListe"></div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <p class="surtitre reveal">Demande d'inspection</p>
+    <h2 class="reveal">Parlez-nous de <em>votre toit</em></h2>
+    <p class="chapeau reveal d1" style="margin-bottom:44px">Décrivez votre projet en quelques lignes : type de toit, ville, ce que vous observez. On vous rappelle pour planifier l'inspection et préparer la soumission.</p>
+    <div class="contact-grille">
+      <div class="contact-infos reveal">
+        <div class="bloc">
+          <div class="cond">Couvreurs Richard et St-Pierre</div>
+          <p>Toits plats d'asphalte et gravier, membrane élastomère et bardeaux, à Saint-Isidore et dans la Montérégie.</p>
+          <div class="ligne-contact">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+            <span><small>Téléphone</small><b><a href="tel:+15145921878">514-592-1878</a></b></span>
+          </div>
+          <div class="ligne-contact">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span><small>Adresse</small><b style="white-space:normal">236 rang Saint-Régis Nord, Saint-Isidore</b></span>
+          </div>
+          <div class="ligne-contact">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span><small>Retour d'appel</small><b style="white-space:normal">Dès que possible, selon les chantiers en cours</b></span>
+          </div>
+        </div>
+      </div>
+      <form class="demande reveal d1" id="formDemande" novalidate>
+        <h3>Demande d'inspection / soumission</h3>
+        <p>Remplissez ce court formulaire et on vous rappelle pour la suite.</p>
+        <div class="champs">
+          <div class="champ"><label for="fNom">Nom complet</label><input id="fNom" name="nom" type="text" autocomplete="name" placeholder="Votre nom"></div>
+          <div class="champ"><label for="fTel">Téléphone</label><input id="fTel" name="telephone" type="tel" autocomplete="tel" placeholder="514 000-0000"></div>
+          <div class="champ"><label for="fVille">Ville</label><input id="fVille" name="ville" type="text" placeholder="Ex. Saint-Isidore"></div>
+          <div class="champ"><label for="fDelai">Échéancier souhaité</label>
+            <select id="fDelai" name="delai">
+              <option value="Dès que possible">Dès que possible</option>
+              <option value="Dans les prochaines semaines">Dans les prochaines semaines</option>
+              <option value="Cette saison">Cette saison</option>
+              <option value="Je planifie d'avance">Je planifie d'avance</option>
+            </select>
+          </div>
+          <div class="champ plein"><label>Type de toit</label>
+            <div class="choix-toit" id="choixToit">
+              <button type="button" data-toit="Toit plat" class="actif">Toit plat</button>
+              <button type="button" data-toit="Membrane élastomère">Membrane</button>
+              <button type="button" data-toit="Bardeaux">Bardeaux</button>
+            </div>
+          </div>
+          <div class="champ plein"><label for="fMsg">Décrivez votre toit</label><textarea id="fMsg" name="message" placeholder="Ex. Toit plat, eau stagnante près du drain, tache au plafond de la cuisine..."></textarea></div>
+        </div>
+        <div class="note-maquette"><b>Note — maquette :</b> ce formulaire est une démonstration. Sur le site final, chaque demande sera transmise directement à l'entreprise. En attendant, joignez-nous au <a href="tel:+15145921878"><b>514-592-1878</b></a>.</div>
+        <button class="btn btn-cuivre" type="submit">Envoyer ma demande
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+        <div class="resume-demande" id="resumeDemande" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grille">
+      <div>
+        <div class="cond">Couvreurs <em>Richard et St-Pierre</em></div>
+        <p>Toits plats d'asphalte et gravier, membrane élastomère et bardeaux. Établis à Saint-Isidore, actifs en Montérégie.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Toits plats — asphalte et gravier</a></li>
+          <li><a href="#services">Membrane élastomère</a></li>
+          <li><a href="#services">Bardeaux d'asphalte</a></li>
+          <li><a href="#contact">Inspection et soumission</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+15145921878">514-592-1878</a></li>
+          <li>236 rang Saint-Régis Nord</li>
+          <li>Saint-Isidore (Québec)</li>
+          <li><a href="#faq">Questions fréquentes</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bas">
+      <span>© <span id="annee"></span> Couvreurs Richard et St-Pierre — Maquette de démonstration.</span>
+      <span>Saint-Isidore · Montérégie</span>
+    </div>
+  </div>
+</footer>
+
+<div class="barre-mobile">
+  <a class="appel" href="tel:+15145921878">Appeler : 514-592-1878</a>
+  <a class="demande-lien" href="#contact">Inspection</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ----- Loader : rangées de bardeaux posées une à une ----- */
+  var loader = document.getElementById('loader');
+  var toit = document.getElementById('loaderToit');
+  var rangees = 4, parRangee = 6, delai = 0;
+  for (var r = 0; r < rangees; r++) {
+    var rangee = document.createElement('div');
+    rangee.className = 'loader-rangee';
+    if (r % 2 === 1) rangee.style.paddingLeft = '9%';
+    for (var b = 0; b < parRangee; b++) {
+      var bardeau = document.createElement('div');
+      bardeau.className = 'loader-bardeau' + ((r === 1 && b === 4) ? ' cuivre' : '');
+      bardeau.style.animationDelay = (delai * 0.055) + 's';
+      delai++;
+      rangee.appendChild(bardeau);
+    }
+    toit.appendChild(rangee);
+  }
+  function fermerLoader(){ if (loader) loader.classList.add('done'); }
+  window.addEventListener('load', function(){ setTimeout(fermerLoader, 1450); });
+  setTimeout(fermerLoader, 2600); /* failsafe JS */
+
+  /* ----- Titre héros : mots qui montent ----- */
+  var titre = document.getElementById('heroTitre');
+  if (titre) {
+    var html = titre.innerHTML;
+    var parties = html.split(/(<em>.*?<\/em>)/g);
+    var compteur = 0;
+    titre.innerHTML = parties.map(function(partie){
+      if (partie.indexOf('<em>') === 0) {
+        var motsEm = partie.replace(/<\/?em>/g, '').split(' ');
+        return '<em>' + motsEm.map(function(mot){
+          return '<span class="mot"><span style="animation-delay:' + (0.15 + (compteur++) * 0.09) + 's">' + mot + '</span></span>';
+        }).join(' ') + '</em>';
+      }
+      return partie.split(' ').filter(Boolean).map(function(mot){
+        return '<span class="mot"><span style="animation-delay:' + (0.15 + (compteur++) * 0.09) + 's">' + mot + '</span></span>';
+      }).join(' ');
+    }).join(' ');
+  }
+
+  /* ----- Parallaxe héros ----- */
+  var heroBg = document.getElementById('heroBg');
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (!ticking) {
+      window.requestAnimationFrame(function(){
+        var y = window.scrollY;
+        if (heroBg && y < window.innerHeight * 1.2) {
+          heroBg.style.transform = 'translateY(' + (y * 0.28) + 'px)';
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  /* ----- Ruban défilant ----- */
+  var ruban = document.getElementById('rubanPiste');
+  var motsRuban = ['Toits plats', 'Asphalte et gravier', 'Membrane élastomère', 'Bardeaux', 'Saint-Isidore', 'Montérégie', 'Inspection et soumission'];
+  var piste = '';
+  for (var rep = 0; rep < 2; rep++) {
+    motsRuban.forEach(function(mot){ piste += '<span>' + mot + '</span>'; });
+  }
+  ruban.innerHTML = piste;
+
+  /* ----- Révélation au défilement ----- */
+  var observateur = new IntersectionObserver(function(entrees){
+    entrees.forEach(function(entree){
+      if (entree.isIntersecting) {
+        entree.target.classList.add('visible');
+        observateur.unobserve(entree.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function(el){ observateur.observe(el); });
+
+  /* ----- Sélecteur toit plat / bardeaux ----- */
+  var donneesSel = {
+    plat: {
+      badgeTitre: 'Toit plat',
+      badgeTexte: 'Asphalte et gravier ou membrane élastomère',
+      titre: "Réfection d'un toit plat",
+      intro: "Sur un toit plat, tout se joue dans l'étanchéité : les joints, les drains et les relevés le long des murs. On inspecte l'ensemble avant de proposer asphalte et gravier ou membrane élastomère.",
+      liste: [
+        ['Inspection complète', "état de la membrane, drains, solins et relevés de parapet."],
+        ['Choix du système', "asphalte et gravier pour la robustesse, membrane élastomère pour la souplesse."],
+        ['Drainage corrigé', "les zones d'eau stagnante sont traitées pour protéger la nouvelle couverture."],
+        ['Finitions étanches', "contours, puits de lumière et sorties de ventilation scellés avec soin."]
+      ],
+      note: "Signe à surveiller : des flaques qui persistent plus de deux jours après la pluie, ou des cloques et fissures dans la membrane. Mieux vaut inspecter avant l'infiltration.",
+      cta: "Demander l'inspection de mon toit plat",
+      toitForm: 'Toit plat'
+    },
+    bardeaux: {
+      badgeTitre: 'Bardeaux',
+      badgeTexte: "Couverture en pente, bardeaux d'asphalte",
+      titre: 'Remplacement des bardeaux',
+      intro: "Un toit en bardeaux en fin de vie perd ses granules, se recroqueville et laisse l'eau s'infiltrer aux vallées et aux solins. La réfection complète repart sur une base saine.",
+      liste: [
+        ['Arrachage complet', "l'ancienne couverture est retirée pour inspecter le pontage en dessous."],
+        ['Pontage vérifié', "les panneaux abîmés par l'humidité sont remplacés avant la pose."],
+        ['Pose rangée par rangée', "alignement soigné, clouage conforme et sous-couche protectrice."],
+        ['Solins et ventilation', "cheminée, vallées et évents refaits pour évacuer l'humidité du grenier."]
+      ],
+      note: "Signe à surveiller : bardeaux recroquevillés ou manquants, granules accumulées dans les gouttières, taches au plafond après les grosses pluies.",
+      cta: "Demander l'inspection de mon toit en bardeaux",
+      toitForm: 'Bardeaux'
+    }
+  };
+  var boutonsSel = document.querySelectorAll('.sel-btn');
+  function appliquerSelection(cle){
+    var d = donneesSel[cle];
+    document.getElementById('imgPlat').classList.toggle('actif', cle === 'plat');
+    document.getElementById('imgBardeaux').classList.toggle('actif', cle === 'bardeaux');
+    document.getElementById('selBadgeTitre').textContent = d.badgeTitre;
+    document.getElementById('selBadgeTexte').textContent = d.badgeTexte;
+    document.getElementById('selTitre').textContent = d.titre;
+    document.getElementById('selIntro').textContent = d.intro;
+    document.getElementById('selNote').textContent = d.note;
+    document.getElementById('selCta').textContent = d.cta;
+    document.getElementById('selListe').innerHTML = d.liste.map(function(item, i){
+      return '<li><span class="pastille">' + (i + 1) + '</span><span><b>' + item[0] + ' :</b> ' + item[1] + '</span></li>';
+    }).join('');
+    boutonsSel.forEach(function(btn){
+      var actif = btn.getAttribute('data-sel') === cle;
+      btn.classList.toggle('actif', actif);
+      btn.setAttribute('aria-selected', actif ? 'true' : 'false');
+    });
+    choisirToitFormulaire(d.toitForm);
+  }
+  boutonsSel.forEach(function(btn){
+    btn.addEventListener('click', function(){ appliquerSelection(btn.getAttribute('data-sel')); });
+  });
+
+  /* ----- Avant / après : curseur glissant ----- */
+  var cadre = document.getElementById('aaCadre');
+  var glissement = false;
+  function majAvantApres(clientX){
+    var rect = cadre.getBoundingClientRect();
+    var pct = ((clientX - rect.left) / rect.width) * 100;
+    pct = Math.max(4, Math.min(96, pct));
+    cadre.style.setProperty('--aa', pct + '%');
+  }
+  cadre.addEventListener('pointerdown', function(e){ glissement = true; cadre.setPointerCapture(e.pointerId); majAvantApres(e.clientX); });
+  cadre.addEventListener('pointermove', function(e){ if (glissement) majAvantApres(e.clientX); });
+  cadre.addEventListener('pointerup', function(){ glissement = false; });
+  cadre.addEventListener('pointercancel', function(){ glissement = false; });
+
+  /* ----- Galerie + lightbox ----- */
+  var photos = [
+    { src: 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=1600&auto=format&fit=crop', legende: 'Toiture résidentielle refaite', classe: 'large haute' },
+    { src: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1200&auto=format&fit=crop', legende: 'Chantier de toit plat', classe: '' },
+    { src: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=1200&auto=format&fit=crop', legende: 'Bardeaux — finition du soir', classe: '' },
+    { src: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1200&auto=format&fit=crop', legende: 'Pose de membrane', classe: '' },
+    { src: 'https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80&w=1200&auto=format&fit=crop', legende: 'Maison unifamiliale', classe: '' },
+    { src: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop', legende: 'Grande toiture en pente', classe: 'large' },
+    { src: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=1200&auto=format&fit=crop', legende: 'Toit de banlieue', classe: '' },
+    { src: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop', legende: 'Résidence et toiture neuve', classe: '' }
+  ];
+  var grille = document.getElementById('galerieGrille');
+  grille.innerHTML = photos.map(function(photo, i){
+    return '<button type="button" class="galerie-item ' + photo.classe + '" data-index="' + i + '" aria-label="Agrandir : ' + photo.legende + '">' +
+      '<img src="' + photo.src + '" alt="' + photo.legende + '" loading="lazy">' +
+      '<span class="legende">' + photo.legende + '</span></button>';
+  }).join('');
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbLegende = document.getElementById('lbLegende');
+  var lbIndex = 0;
+  function montrerPhoto(i){
+    lbIndex = (i + photos.length) % photos.length;
+    lbImg.src = photos[lbIndex].src;
+    lbImg.alt = photos[lbIndex].legende;
+    lbLegende.textContent = photos[lbIndex].legende + ' — ' + (lbIndex + 1) + ' / ' + photos.length;
+  }
+  grille.addEventListener('click', function(e){
+    var item = e.target.closest('.galerie-item');
+    if (!item) return;
+    montrerPhoto(parseInt(item.getAttribute('data-index'), 10));
+    lightbox.classList.add('ouvert');
+    document.body.style.overflow = 'hidden';
+  });
+  function fermerLightbox(){ lightbox.classList.remove('ouvert'); document.body.style.overflow = ''; }
+  document.getElementById('lbFermer').addEventListener('click', fermerLightbox);
+  document.getElementById('lbPrec').addEventListener('click', function(){ montrerPhoto(lbIndex - 1); });
+  document.getElementById('lbSuiv').addEventListener('click', function(){ montrerPhoto(lbIndex + 1); });
+  lightbox.addEventListener('click', function(e){ if (e.target === lightbox) fermerLightbox(); });
+  document.addEventListener('keydown', function(e){
+    if (!lightbox.classList.contains('ouvert')) return;
+    if (e.key === 'Escape') fermerLightbox();
+    if (e.key === 'ArrowLeft') montrerPhoto(lbIndex - 1);
+    if (e.key === 'ArrowRight') montrerPhoto(lbIndex + 1);
+  });
+
+  /* ----- FAQ ----- */
+  var faqs = [
+    ["Comment savoir si mon toit doit être refait ou simplement réparé ?",
+     "Tout dépend de l'état général de la couverture. Une infiltration localisée sur un toit encore sain se répare. En revanche, des bardeaux recroquevillés partout, une membrane fissurée ou des infiltrations répétées indiquent une fin de vie : l'inspection permet de trancher honnêtement, photos à l'appui."],
+    ["Toit plat : asphalte et gravier ou membrane élastomère ?",
+     "Les deux systèmes ont fait leurs preuves au Québec. L'asphalte et gravier offre une protection de surface robuste; la membrane élastomère est plus souple et suit mieux les mouvements du bâtiment. Le choix dépend de la structure, de la pente de drainage et de l'usage du toit — on vous explique les deux options lors de la soumission."],
+    ["Combien de temps durent les travaux ?",
+     "La plupart des toitures résidentielles en bardeaux se refont en quelques jours, selon la taille, la pente et l'état du pontage. Un toit plat demande un échéancier adapté aux couches et aux conditions météo. Vous recevez une estimation du délai avec la soumission, avant le début des travaux."],
+    ["Que se passe-t-il avec l'ancien toit et les débris ?",
+     "L'arrachage, la disposition des matériaux et le nettoyage du terrain font partie du travail : protection des aménagements, ramassage des débris et vérification finale des gouttières et des abords de la maison."],
+    ["Vous déplacez-vous hors de Saint-Isidore ?",
+     "Oui : l'entreprise réalise des travaux en Montérégie, dont une réfection de toit plat à Saint-Jean-sur-Richelieu. Appelez au 514-592-1878 pour confirmer que votre secteur est desservi."],
+    ["Comment obtenir une soumission ?",
+     "Appelez au 514-592-1878 ou remplissez le formulaire de demande d'inspection ci-dessous. On planifie une visite, on inspecte le toit et on vous remet une proposition détaillée des travaux recommandés."]
+  ];
+  var faqListe = document.getElementById('faqListe');
+  faqListe.innerHTML = faqs.map(function(faq, i){
+    return '<div class="faq-item reveal' + (i % 2 ? ' d1' : '') + '">' +
+      '<button type="button" class="faq-question" aria-expanded="false"><span>' + faq[0] + '</span><span class="plus">+</span></button>' +
+      '<div class="faq-reponse"><p>' + faq[1] + '</p></div></div>';
+  }).join('');
+  faqListe.querySelectorAll('.faq-item').forEach(function(item){
+    var bouton = item.querySelector('.faq-question');
+    var reponse = item.querySelector('.faq-reponse');
+    observateur.observe(item);
+    bouton.addEventListener('click', function(){
+      var ouvert = item.classList.contains('ouvert');
+      faqListe.querySelectorAll('.faq-item.ouvert').forEach(function(autre){
+        autre.classList.remove('ouvert');
+        autre.querySelector('.faq-reponse').style.maxHeight = '0px';
+        autre.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      });
+      if (!ouvert) {
+        item.classList.add('ouvert');
+        reponse.style.maxHeight = reponse.scrollHeight + 'px';
+        bouton.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ----- Formulaire (maquette) ----- */
+  var toitChoisi = 'Toit plat';
+  function choisirToitFormulaire(valeur){
+    toitChoisi = valeur;
+    document.querySelectorAll('#choixToit button').forEach(function(btn){
+      btn.classList.toggle('actif', btn.getAttribute('data-toit') === valeur);
+    });
+  }
+  document.querySelectorAll('#choixToit button').forEach(function(btn){
+    btn.addEventListener('click', function(){ choisirToitFormulaire(btn.getAttribute('data-toit')); });
+  });
+  appliquerSelection('plat');
+
+  document.getElementById('formDemande').addEventListener('submit', function(e){
+    e.preventDefault();
+    var nom = document.getElementById('fNom').value.trim();
+    var tel = document.getElementById('fTel').value.trim();
+    var ville = document.getElementById('fVille').value.trim();
+    var delaiChoisi = document.getElementById('fDelai').value;
+    var message = document.getElementById('fMsg').value.trim();
+    var resume = document.getElementById('resumeDemande');
+    if (!nom || !tel) {
+      resume.className = 'resume-demande visible';
+      resume.innerHTML = '<b>Il manque une information :</b> indiquez votre nom et votre numéro de téléphone pour qu\'on puisse vous rappeler.';
+      resume.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    resume.className = 'resume-demande visible';
+    resume.innerHTML = '<b>Merci ' + nom + ' — demande préparée (maquette).</b><br>' +
+      'Toit : ' + toitChoisi + (ville ? ' · Ville : ' + ville : '') + ' · Échéancier : ' + delaiChoisi + '<br>' +
+      (message ? 'Votre message : « ' + message + ' »<br>' : '') +
+      'Sur le site final, cette demande partira directement à l\'entreprise. Pour joindre Couvreurs Richard et St-Pierre dès maintenant : <a href="tel:+15145921878"><b>514-592-1878</b></a>.';
+    resume.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('annee').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
