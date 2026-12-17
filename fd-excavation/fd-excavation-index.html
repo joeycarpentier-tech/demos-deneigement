@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FD Excavation — Excavation, égout et aqueduc, terrassement et génie civil à Salaberry-de-Valleyfield</title>
+<meta name="description" content="F.D. Excavation S.E.N.C. à Salaberry-de-Valleyfield : transport, excavation, égout et aqueduc, terrassement et génie civil. Licence RBQ 8280-5292-14. 450-802-0280.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --charbon:#14171a; --charbon2:#1c2024; --charbon3:#262b30;
+  --orange:#ff6a00; --orange2:#ff8a2a; --ambre:#ffb347;
+  --beton:#ece7dd; --beton2:#f6f2ea; --gris:#8b9299; --gris2:#5c646b;
+  --ligne:rgba(20,23,26,.12); --ligne-claire:rgba(236,231,221,.16);
+  --rayon:18px; --ombre:0 24px 60px rgba(10,12,14,.22);
+  --font-titre:"Archivo",system-ui,sans-serif; --font-texte:"Inter",system-ui,sans-serif; --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-texte);color:var(--charbon);background:var(--beton2);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--orange);color:#fff}
+h1,h2,h3,h4{font-family:var(--font-titre);line-height:1.08;letter-spacing:-.01em}
+.conteneur{width:min(1220px,92%);margin:0 auto}
+.mono{font-family:var(--font-mono)}
+
+/* ============ LOADER : tranchée qui se creuse ============ */
+#loader{position:fixed;inset:0;z-index:2000;background:var(--charbon);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:var(--beton);
+  animation:loaderFailsafe .6s ease 2.6s forwards}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#loader.sortie{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility .55s}
+.loader-logo{display:flex;align-items:center;gap:16px}
+.loader-marque{width:64px;height:64px;background:var(--orange);border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-titre);font-weight:900;font-size:1.7rem;color:#14171a;position:relative;overflow:hidden;animation:loaderPulse 1.1s ease-in-out infinite}
+.loader-marque::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;
+  background:repeating-linear-gradient(-45deg,#14171a 0 8px,var(--ambre) 8px 16px)}
+@keyframes loaderPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.loader-nom{font-family:var(--font-titre);font-weight:900;font-size:clamp(1.5rem,5vw,2.3rem);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.loader-nom span{color:var(--orange)}
+.loader-sous{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gris);text-align:center}
+.loader-scene{width:min(420px,84vw)}
+.loader-sol{position:relative;height:74px;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#3a2d20 0 34%,#2c2117 34% 62%,#1e150e 62% 100%)}
+.loader-sol::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.28) 46px 48px),
+  linear-gradient(180deg,rgba(255,255,255,.08),transparent 40%)}
+.loader-tranchee{position:absolute;top:0;left:50%;width:0;height:100%;transform:translateX(-50%);
+  background:linear-gradient(180deg,#0d0f11,#171a1d);border-left:3px solid var(--orange);border-right:3px solid var(--orange);
+  animation:creuser 1.5s cubic-bezier(.6,.05,.3,1) forwards}
+@keyframes creuser{0%{width:0}55%{width:38%}100%{width:64%}}
+.loader-godet{position:absolute;top:-6px;left:50%;width:44px;height:34px;transform:translateX(-50%);animation:godet 1.5s ease-in-out forwards}
+@keyframes godet{0%{transform:translate(-130%,-16px) rotate(-24deg)}45%{transform:translate(-50%,16px) rotate(14deg)}75%{transform:translate(30%,6px) rotate(-8deg)}100%{transform:translate(120%,-18px) rotate(-30deg)}}
+.loader-barre{width:min(420px,84vw);height:6px;border-radius:99px;background:var(--charbon3);overflow:hidden}
+.loader-barre i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--ambre));border-radius:99px;animation:loaderBarre 1.5s ease forwards}
+@keyframes loaderBarre{to{width:100%}}
+.loader-pct{font-family:var(--font-mono);font-size:.85rem;color:var(--ambre);letter-spacing:.2em}
+
+/* ============ Bandeau maquette + header ============ */
+.bandeau-maquette{position:fixed;top:0;left:0;right:0;z-index:1001;background:var(--charbon);color:var(--ambre);
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:7px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header{position:fixed;top:30px;left:0;right:0;z-index:1000;transition:background .35s,box-shadow .35s,top .35s}
+header.defile{background:rgba(20,23,26,.94);backdrop-filter:blur(14px);box-shadow:0 12px 34px rgba(0,0,0,.32)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0}
+.marque{display:flex;align-items:center;gap:13px;color:#fff;min-width:0}
+.marque-logo{flex:0 0 auto;width:48px;height:48px;background:var(--orange);border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-titre);font-weight:900;font-size:1.25rem;color:#14171a;position:relative;overflow:hidden}
+.marque-logo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:repeating-linear-gradient(-45deg,#14171a 0 6px,var(--ambre) 6px 12px)}
+.marque-texte{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.marque-ligne{display:flex;align-items:baseline;gap:10px;flex-wrap:nowrap;white-space:nowrap}
+.marque-nom{font-family:var(--font-titre);font-weight:900;font-size:1.18rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.marque-nom span{color:var(--orange)}
+.marque-tel{font-family:var(--font-mono);font-weight:600;font-size:.92rem;color:var(--ambre);white-space:nowrap}
+.marque-tel:hover{color:#fff}
+.marque-sous{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.62);white-space:nowrap}
+.menu{display:flex;gap:30px;align-items:center}
+.menu a{color:rgba(255,255,255,.86);font-weight:600;font-size:.93rem;position:relative;padding:4px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:width .3s}
+.menu a:hover::after,.menu a.actif::after{width:100%}
+.menu a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-titre);font-weight:800;letter-spacing:.02em;
+  padding:14px 26px;border-radius:12px;border:2px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s,color .25s;font-size:.98rem;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:0 0 auto}
+.btn-orange{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#14171a;box-shadow:0 14px 34px rgba(255,106,0,.35)}
+.btn-orange:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(255,106,0,.45)}
+.btn-contour{border-color:rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.04)}
+.btn-contour:hover{border-color:#fff;background:rgba(255,255,255,.12);transform:translateY(-3px)}
+.btn-sombre{background:var(--charbon);color:var(--beton)}
+.btn-sombre:hover{background:var(--charbon3);transform:translateY(-3px)}
+.btn-nav{padding:11px 20px;font-size:.9rem}
+.burger{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.burger span{display:block;width:26px;height:3px;background:#fff;margin:5px 0;border-radius:3px;transition:.3s}
+
+/* ============ Hero ============ */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--charbon)}
+.hero-fond{position:absolute;inset:-12% 0;background:url("https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2000&auto=format&fit=crop") center/cover no-repeat;will-change:transform}
+.hero-voile{position:absolute;inset:0;background:linear-gradient(100deg,rgba(16,18,20,.93) 0%,rgba(16,18,20,.78) 46%,rgba(16,18,20,.34) 78%,rgba(16,18,20,.5) 100%),
+  linear-gradient(0deg,rgba(16,18,20,.9),transparent 34%)}
+.hero-contenu{position:relative;z-index:2;padding:170px 0 120px;width:min(1220px,92%);margin:0 auto}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ambre);
+  border:1px solid rgba(255,179,71,.45);border-radius:99px;padding:8px 16px;background:rgba(20,23,26,.5);backdrop-filter:blur(6px)}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);animation:clignote 1.6s ease-in-out infinite}
+@keyframes clignote{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:900;text-transform:uppercase;margin:26px 0 22px;max-width:13ch}
+.hero h1 .surligne{color:transparent;-webkit-text-stroke:2px var(--orange)}
+.hero h1 .plein{color:var(--orange)}
+.hero p.lead{font-size:clamp(1.02rem,2vw,1.22rem);color:rgba(255,255,255,.86);max-width:56ch}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:36px}
+.hero-preuves{display:flex;gap:14px;flex-wrap:wrap;margin-top:46px}
+.preuve{background:rgba(20,23,26,.62);border:1px solid var(--ligne-claire);border-left:4px solid var(--orange);border-radius:12px;
+  padding:14px 18px;backdrop-filter:blur(8px);min-width:190px}
+.preuve b{display:block;font-family:var(--font-titre);font-size:1.02rem;color:#fff}
+.preuve span{font-size:.82rem;color:rgba(255,255,255,.68)}
+.hero-scroll{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;color:rgba(255,255,255,.7);
+  font-family:var(--font-mono);font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;text-align:center}
+.hero-scroll::after{content:"";display:block;width:2px;height:44px;margin:10px auto 0;background:linear-gradient(180deg,var(--orange),transparent);animation:descend 1.8s ease-in-out infinite}
+@keyframes descend{0%{transform:scaleY(.3);transform-origin:top}55%{transform:scaleY(1)}100%{transform:scaleY(.3);transform-origin:bottom}}
+.hazard{height:14px;background:repeating-linear-gradient(-45deg,var(--charbon) 0 16px,var(--orange) 16px 32px)}
+
+/* ============ Marquee services ============ */
+.marquee{background:var(--charbon);color:var(--beton);overflow:hidden;padding:18px 0;border-bottom:1px solid var(--ligne-claire)}
+.marquee-piste{display:flex;gap:0;width:max-content;animation:defileMarquee 30s linear infinite}
+.marquee:hover .marquee-piste{animation-play-state:paused}
+@keyframes defileMarquee{to{transform:translateX(-50%)}}
+.marquee-item{display:flex;align-items:center;gap:26px;padding-right:26px;font-family:var(--font-titre);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:1rem;white-space:nowrap}
+.marquee-item i{width:9px;height:9px;background:var(--orange);transform:rotate(45deg);flex:0 0 auto}
+
+/* ============ Sections communes ============ */
+.section{padding:104px 0;position:relative}
+.section.sombre{background:var(--charbon);color:var(--beton)}
+.section.beton{background:var(--beton)}
+.etiquette{display:inline-flex;align-items:center;gap:12px;font-family:var(--font-mono);font-size:.76rem;letter-spacing:.3em;text-transform:uppercase;color:var(--orange);font-weight:600}
+.etiquette::before{content:"";width:38px;height:2px;background:var(--orange)}
+.section h2{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:900;text-transform:uppercase;margin:16px 0 18px;max-width:22ch}
+.section h2 em{font-style:normal;color:var(--orange)}
+.intro{max-width:64ch;color:var(--gris2);font-size:1.05rem}
+.sombre .intro{color:rgba(236,231,221,.72)}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal.delai1{transition-delay:.1s}.reveal.delai2{transition-delay:.2s}.reveal.delai3{transition-delay:.3s}
+
+/* À propos */
+.apropos-grille{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;margin-top:14px}
+.apropos-photos{position:relative}
+.photo-principale{border-radius:var(--rayon);overflow:hidden;box-shadow:var(--ombre);aspect-ratio:4/3.4}
+.photo-principale img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.2s ease}
+.apropos-photos:hover .photo-principale img{transform:scale(1.12)}
+.photo-secondaire{position:absolute;right:-26px;bottom:-40px;width:52%;border-radius:14px;overflow:hidden;border:6px solid var(--beton2);box-shadow:var(--ombre);aspect-ratio:4/3}
+.photo-secondaire img{width:100%;height:100%;object-fit:cover}
+.badge-rbq{position:absolute;top:-22px;left:-16px;background:var(--charbon);color:var(--beton);border-radius:14px;padding:16px 20px;box-shadow:var(--ombre);border-left:5px solid var(--orange)}
+.badge-rbq b{display:block;font-family:var(--font-titre);font-size:1.05rem;color:#fff}
+.badge-rbq span{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.14em;color:var(--ambre)}
+.apropos-texte p{margin-bottom:18px;color:#3c4248}
+.apropos-texte p b{color:var(--charbon)}
+.liste-verif{list-style:none;margin:26px 0 34px;display:grid;gap:13px}
+.liste-verif li{display:flex;gap:13px;align-items:flex-start;font-weight:500}
+.liste-verif svg{width:22px;height:22px;flex:0 0 auto;margin-top:2px}
+
+/* Chiffres */
+.chiffres{background:linear-gradient(120deg,#1a1e22,#14171a 55%,#20160c);color:#fff;padding:74px 0;position:relative;overflow:hidden}
+.chiffres::before{content:"FD";position:absolute;right:-2%;top:50%;transform:translateY(-50%);font-family:var(--font-titre);font-weight:900;
+  font-size:19rem;color:rgba(255,255,255,.035);line-height:1;pointer-events:none}
+.chiffres-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;position:relative}
+.chiffre{border-left:3px solid var(--orange);padding-left:20px}
+.chiffre .valeur{font-family:var(--font-titre);font-weight:900;font-size:clamp(2.1rem,4.4vw,3.2rem);color:#fff;line-height:1}
+.chiffre .valeur small{color:var(--orange);font-size:.55em}
+.chiffre p{color:rgba(255,255,255,.68);font-size:.92rem;margin-top:8px;max-width:24ch}
+
+/* Services */
+.services-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:52px}
+.carte-service{background:#fff;border:1px solid var(--ligne);border-radius:var(--rayon);padding:36px 30px;position:relative;overflow:hidden;
+  transition:transform .35s,box-shadow .35s;transform-style:preserve-3d;will-change:transform}
+.carte-service::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--orange),var(--ambre));transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.carte-service:hover{transform:translateY(-8px);box-shadow:var(--ombre)}
+.carte-service:hover::before{transform:scaleX(1)}
+.carte-num{position:absolute;top:20px;right:24px;font-family:var(--font-mono);font-size:.8rem;color:#c8cdd2;font-weight:600}
+.carte-icone{width:62px;height:62px;border-radius:15px;background:var(--charbon);display:flex;align-items:center;justify-content:center;margin-bottom:22px;transition:background .35s,transform .35s}
+.carte-service:hover .carte-icone{background:var(--orange);transform:rotate(-6deg) scale(1.06)}
+.carte-icone svg{width:32px;height:32px;stroke:var(--orange);transition:stroke .35s}
+.carte-service:hover .carte-icone svg{stroke:#14171a}
+.carte-service h3{font-size:1.32rem;font-weight:800;text-transform:uppercase;margin-bottom:12px}
+.carte-service p{color:var(--gris2);font-size:.97rem;margin-bottom:18px}
+.carte-service ul{list-style:none;display:grid;gap:8px}
+.carte-service li{display:flex;gap:10px;font-size:.92rem;font-weight:500;color:#3c4248}
+.carte-service li::before{content:"";width:7px;height:7px;background:var(--orange);transform:rotate(45deg);flex:0 0 auto;margin-top:8px}
+.carte-service.vedette{background:var(--charbon);color:var(--beton);border-color:var(--charbon)}
+.carte-service.vedette p{color:rgba(236,231,221,.72)}
+.carte-service.vedette li{color:var(--beton)}
+.carte-service.vedette .carte-icone{background:var(--orange)}
+.carte-service.vedette .carte-icone svg{stroke:#14171a}
+.carte-service.vedette .carte-num{color:rgba(255,255,255,.3)}
+
+/* Avant / après */
+.aa-cadre{position:relative;border-radius:var(--rayon);overflow:hidden;box-shadow:var(--ombre);aspect-ratio:16/8.2;margin-top:52px;user-select:none;background:var(--charbon)}
+.aa-cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.aa-apres{clip-path:inset(0 0 0 50%)}
+.aa-etiquette{position:absolute;top:20px;z-index:4;background:rgba(20,23,26,.82);color:#fff;font-family:var(--font-mono);font-size:.74rem;
+  letter-spacing:.24em;text-transform:uppercase;padding:8px 15px;border-radius:99px;backdrop-filter:blur(6px)}
+.aa-etiquette.avant{left:20px}.aa-etiquette.apres{right:20px;color:var(--ambre)}
+.aa-poignee{position:absolute;top:0;bottom:0;left:50%;width:4px;background:var(--orange);z-index:5;transform:translateX(-50%);box-shadow:0 0 24px rgba(0,0,0,.5)}
+.aa-poignee::after{content:"";position:absolute;top:50%;left:50%;width:52px;height:52px;transform:translate(-50%,-50%);border-radius:50%;
+  background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314171a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.aa-curseur{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6;-webkit-appearance:none;appearance:none}
+.aa-note{margin-top:16px;font-size:.86rem;color:var(--gris2);display:flex;gap:10px;align-items:center}
+.aa-note::before{content:"";width:26px;height:2px;background:var(--orange);flex:0 0 auto}
+.aa-cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
+.aa-carte{background:rgba(255,255,255,.05);border:1px solid var(--ligne-claire);border-radius:14px;padding:26px}
+.aa-carte h3{font-size:1.08rem;text-transform:uppercase;margin-bottom:10px;color:#fff}
+.aa-carte p{color:rgba(236,231,221,.7);font-size:.94rem}
+
+/* Processus */
+.processus-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:52px;position:relative}
+.processus-grille::before{content:"";position:absolute;top:33px;left:6%;right:6%;height:2px;
+  background:repeating-linear-gradient(90deg,var(--orange) 0 10px,transparent 10px 20px);opacity:.55}
+.etape{position:relative;padding-top:8px}
+.etape-num{width:66px;height:66px;border-radius:50%;background:var(--charbon);color:var(--orange);display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-titre);font-weight:900;font-size:1.35rem;border:3px solid var(--orange);position:relative;z-index:1;margin-bottom:22px;transition:transform .35s,background .35s,color .35s}
+.etape:hover .etape-num{transform:scale(1.12) rotate(-6deg);background:var(--orange);color:#14171a}
+.etape h3{font-size:1.14rem;text-transform:uppercase;margin-bottom:10px}
+.etape p{color:var(--gris2);font-size:.95rem}
+
+/* Galerie */
+.galerie-grille{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:18px;margin-top:52px}
+.galerie-item{border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in;border:none;padding:0;background:var(--charbon3)}
+.galerie-item.grand{grid-column:span 2;grid-row:span 2}
+.galerie-item.large{grid-column:span 2}
+.galerie-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.galerie-item:hover img{transform:scale(1.1)}
+.galerie-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:38px 18px 14px;text-align:left;color:#fff;font-weight:600;font-size:.92rem;
+  background:linear-gradient(0deg,rgba(16,18,20,.85),transparent);opacity:0;transform:translateY(10px);transition:.4s}
+.galerie-item:hover figcaption{opacity:1;transform:none}
+.lightbox{position:fixed;inset:0;z-index:1500;background:rgba(10,12,14,.94);display:flex;align-items:center;justify-content:center;padding:5vw;opacity:0;visibility:hidden;transition:.35s}
+.lightbox.ouverte{opacity:1;visibility:visible}
+.lightbox img{max-width:100%;max-height:86vh;border-radius:14px;box-shadow:var(--ombre)}
+.lightbox-fermer{position:absolute;top:26px;right:30px;width:50px;height:50px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:none;color:#fff;font-size:1.3rem;cursor:pointer}
+.lightbox-fermer:hover{border-color:var(--orange);color:var(--orange)}
+
+/* Crédibilité / zone */
+.cred-grille{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.cred-cartes{display:grid;gap:18px}
+.cred-carte{display:flex;gap:20px;background:rgba(255,255,255,.05);border:1px solid var(--ligne-claire);border-radius:14px;padding:26px;transition:border-color .3s,transform .3s}
+.cred-carte:hover{border-color:rgba(255,106,0,.6);transform:translateX(6px)}
+.cred-carte .carte-icone{margin:0;flex:0 0 auto;background:rgba(255,106,0,.14)}
+.cred-carte h3{font-size:1.1rem;text-transform:uppercase;color:#fff;margin-bottom:6px}
+.cred-carte p{color:rgba(236,231,221,.7);font-size:.94rem}
+.cred-photo{border-radius:var(--rayon);overflow:hidden;box-shadow:var(--ombre);aspect-ratio:4/4.6;position:relative}
+.cred-photo img{width:100%;height:100%;object-fit:cover}
+.cred-photo figcaption{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(20,23,26,.86);backdrop-filter:blur(8px);
+  border-left:4px solid var(--orange);border-radius:12px;padding:16px 18px;color:#fff}
+.cred-photo figcaption b{display:block;font-family:var(--font-titre)}
+.cred-photo figcaption span{font-size:.86rem;color:rgba(255,255,255,.72)}
+
+/* FAQ */
+.faq-liste{max-width:860px;margin:48px auto 0;display:grid;gap:14px}
+.faq-item{background:#fff;border:1px solid var(--ligne);border-radius:14px;overflow:hidden}
+.faq-question{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;text-align:left;background:none;border:none;cursor:pointer;
+  font-family:var(--font-titre);font-weight:700;font-size:1.05rem;padding:22px 26px;color:var(--charbon)}
+.faq-question .plus{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--beton);color:var(--orange);display:flex;align-items:center;justify-content:center;font-size:1.25rem;transition:.35s}
+.faq-item.ouvert .plus{background:var(--orange);color:#14171a;transform:rotate(45deg)}
+.faq-reponse{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-reponse p{padding:0 26px 24px;color:var(--gris2)}
+
+/* Contact / soumission */
+.contact-fond{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2000&auto=format&fit=crop") center/cover no-repeat;opacity:.16}
+.contact-grille{display:grid;grid-template-columns:.92fr 1.08fr;gap:64px;position:relative;z-index:1}
+.coordonnees{display:grid;gap:16px;margin-top:36px}
+.coordonnee{display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid var(--ligne-claire);border-radius:14px;padding:22px}
+.coordonnee .carte-icone{margin:0;flex:0 0 auto;width:52px;height:52px;background:rgba(255,106,0,.14)}
+.coordonnee h3{font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ambre);margin-bottom:4px}
+.coordonnee p,.coordonnee a{color:#fff;font-weight:600;font-size:1.05rem}
+.coordonnee a:hover{color:var(--orange2)}
+.coordonnee small{display:block;color:rgba(255,255,255,.6);font-weight:400;font-size:.86rem}
+.formulaire{background:#fff;color:var(--charbon);border-radius:var(--rayon);padding:42px;box-shadow:var(--ombre);position:relative;overflow:hidden}
+.formulaire::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(-45deg,var(--charbon) 0 14px,var(--orange) 14px 28px)}
+.formulaire h3{font-size:1.55rem;font-weight:900;text-transform:uppercase;margin-bottom:8px}
+.formulaire .sous-titre{color:var(--gris2);font-size:.96rem;margin-bottom:28px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.champ{display:flex;flex-direction:column;gap:7px}
+.champ.plein{grid-column:1/-1}
+.champ label{font-weight:700;font-size:.86rem;letter-spacing:.02em}
+.champ input,.champ select,.champ textarea{font-family:var(--font-texte);font-size:1rem;padding:14px 16px;border:2px solid #e2ddd2;border-radius:11px;background:var(--beton2);transition:border-color .25s,background .25s;width:100%}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--orange);background:#fff}
+.champ textarea{resize:vertical;min-height:110px}
+.note-maquette{display:flex;gap:12px;align-items:flex-start;background:#fff4e8;border:1.5px dashed var(--orange);border-radius:12px;padding:16px 18px;margin:24px 0;font-size:.9rem;color:#7a4a12}
+.note-maquette svg{width:22px;height:22px;flex:0 0 auto;margin-top:1px}
+.formulaire .btn{width:100%;justify-content:center;font-size:1.05rem;padding:17px}
+.form-message{display:none;margin-top:20px;border-radius:12px;padding:18px;font-weight:600;background:#eaf7ee;border:1.5px solid #3d9d63;color:#1e5c38}
+.form-message.visible{display:block;animation:apparait .45s ease}
+@keyframes apparait{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Pied de page */
+footer{background:#0e1013;color:rgba(236,231,221,.72);padding:70px 0 0}
+.pied-grille{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:52px;padding-bottom:52px}
+.pied-grille h4{color:#fff;text-transform:uppercase;font-size:1rem;margin-bottom:18px;letter-spacing:.06em}
+.pied-grille ul{list-style:none;display:grid;gap:11px}
+.pied-grille a:hover{color:var(--orange2)}
+.pied-marque{display:flex;align-items:center;gap:13px;color:#fff;margin-bottom:18px}
+.pied-bas{border-top:1px solid rgba(255,255,255,.1);padding:24px 0;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.86rem}
+.pied-bas .mono{color:var(--ambre)}
+
+/* Bouton appel mobile */
+.appel-mobile{display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:900;justify-content:center;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+
+/* Responsive */
+@media(max-width:1020px){
+  .menu{display:none;position:absolute;top:100%;left:4%;right:4%;background:rgba(20,23,26,.97);border:1px solid var(--ligne-claire);
+    border-radius:16px;flex-direction:column;align-items:stretch;padding:20px;gap:6px}
+  .menu.ouvert{display:flex}
+  .menu a{padding:12px 14px;border-radius:10px}
+  .menu a:hover{background:rgba(255,255,255,.07)}
+  .burger{display:block}
+  .btn-nav{display:none}
+  .apropos-grille,.cred-grille,.contact-grille{grid-template-columns:1fr;gap:52px}
+  .services-grille{grid-template-columns:1fr 1fr}
+  .processus-grille{grid-template-columns:1fr 1fr}
+  .processus-grille::before{display:none}
+  .chiffres-grille{grid-template-columns:1fr 1fr}
+  .galerie-grille{grid-template-columns:1fr 1fr;grid-auto-rows:190px}
+  .aa-cartes{grid-template-columns:1fr}
+  .pied-grille{grid-template-columns:1fr 1fr}
+  .photo-secondaire{right:0}
+}
+@media(max-width:620px){
+  .section{padding:74px 0}
+  .marque-logo{width:42px;height:42px;font-size:1.05rem}
+  .marque-nom{font-size:1rem}
+  .marque-tel{font-size:.84rem}
+  .marque-sous{display:none}
+  .hero-contenu{padding:150px 0 110px}
+  .hero-preuves{flex-direction:column}
+  .preuve{min-width:0}
+  .services-grille,.processus-grille,.chiffres-grille,.champs{grid-template-columns:1fr}
+  .aa-cadre{aspect-ratio:4/3.4}
+  .galerie-grille{grid-auto-rows:160px}
+  .formulaire{padding:32px 24px}
+  .pied-grille{grid-template-columns:1fr}
+  .appel-mobile{display:inline-flex}
+  body{padding-bottom:76px}
+  .badge-rbq{left:0}
+  .photo-secondaire{bottom:-26px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-logo">
+    <div class="loader-marque">FD</div>
+    <div class="loader-nom">FD <span>Excavation</span></div>
+  </div>
+  <div class="loader-scene">
+    <div class="loader-sol">
+      <div class="loader-tranchee"></div>
+      <svg class="loader-godet" viewBox="0 0 48 38" fill="none" aria-hidden="true">
+        <path d="M6 4 L30 4 L26 14 L40 26 L34 34 L8 30 L4 16 Z" fill="#ff6a00"/>
+        <path d="M8 30 L34 34 L31 38 L11 35 Z" fill="#ffb347"/>
+        <circle cx="18" cy="10" r="3.4" fill="#14171a"/>
+      </svg>
+    </div>
+  </div>
+  <div class="loader-barre"><i></i></div>
+  <div class="loader-sous">Génie civil — Salaberry-de-Valleyfield</div>
+  <div class="loader-pct" id="loaderPct">0 %</div>
+</div>
+
+<div class="bandeau-maquette">Maquette de démonstration — site proposé pour FD Excavation</div>
+
+<header id="entete">
+  <div class="conteneur nav">
+    <div class="marque">
+      <a class="marque-logo" href="#accueil" aria-label="FD Excavation — retour à l'accueil">FD</a>
+      <span class="marque-texte">
+        <span class="marque-ligne"><a class="marque-nom" href="#accueil">FD <span>Excavation</span></a><a class="marque-tel" href="tel:+14508020280">450-802-0280</a></span>
+        <span class="marque-sous">Génie civil — Valleyfield</span>
+      </span>
+    </div>
+    <nav class="menu" id="menu">
+      <a href="#apropos">L'entreprise</a>
+      <a href="#services">Services</a>
+      <a href="#avant-apres">Avant / après</a>
+      <a href="#processus">Processus</a>
+      <a href="#galerie">Chantiers</a>
+      <a href="#contact">Soumission</a>
+    </nav>
+    <a class="btn btn-orange btn-nav" href="#contact">Demander une soumission</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-fond" id="heroFond"></div>
+  <div class="hero-voile"></div>
+  <div class="hero-contenu">
+    <span class="kicker">Salaberry-de-Valleyfield — Génie civil</span>
+    <h1>On <span class="surligne">creuse</span>. On transporte. On livre le terrain <span class="plein">prêt</span>.</h1>
+    <p class="lead">F.D. Excavation S.E.N.C. réalise vos travaux d'excavation, d'égout et d'aqueduc, de terrassement et de transport — pour les particuliers, les entrepreneurs généraux et les municipalités de la région de Valleyfield.</p>
+    <div class="hero-actions">
+      <a class="btn btn-orange" href="tel:+14508020280">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        450-802-0280
+      </a>
+      <a class="btn btn-contour" href="#services">Découvrir nos services</a>
+    </div>
+    <div class="hero-preuves">
+      <div class="preuve"><b>Licence RBQ 8280-5292-14</b><span>Entreprise licenciée, active depuis 2002</span></div>
+      <div class="preuve"><b>Contrat public SEAO 2023</b><span>Ville de Salaberry-de-Valleyfield</span></div>
+      <div class="preuve"><b>375, boul. Pie-XII</b><span>Salaberry-de-Valleyfield, Québec</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll">Défiler</div>
+</section>
+<div class="hazard" aria-hidden="true"></div>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-piste" id="marqueePiste">
+    <span class="marquee-item">Excavation <i></i></span>
+    <span class="marquee-item">Égout et aqueduc <i></i></span>
+    <span class="marquee-item">Terrassement <i></i></span>
+    <span class="marquee-item">Transport <i></i></span>
+    <span class="marquee-item">Génie civil <i></i></span>
+    <span class="marquee-item">Salaberry-de-Valleyfield <i></i></span>
+  </div>
+</div>
+
+<!-- À PROPOS -->
+<section class="section" id="apropos">
+  <div class="conteneur">
+    <div class="apropos-grille">
+      <div class="apropos-photos reveal">
+        <div class="badge-rbq"><span>LICENCE RBQ</span><b>8280-5292-14</b></div>
+        <figure class="photo-principale">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1400&auto=format&fit=crop" alt="Chantier de génie civil en cours — photo illustrative" loading="lazy">
+        </figure>
+        <figure class="photo-secondaire">
+          <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=900&auto=format&fit=crop" alt="Vérification des niveaux sur un chantier — photo illustrative" loading="lazy">
+        </figure>
+      </div>
+      <div class="apropos-texte reveal delai1">
+        <span class="etiquette">L'entreprise</span>
+        <h2>Une équipe de Valleyfield, <em>les pieds dans le terrain</em></h2>
+        <p><b>F.D. Excavation S.E.N.C.</b> est établie au <b>375, boulevard Pie-XII, à Salaberry-de-Valleyfield</b>. L'entreprise détient la licence <b>RBQ 8280-5292-14</b>, active depuis <b>2002</b>, et compte notamment un <b>contrat public SEAO en 2023 avec la Ville de Salaberry-de-Valleyfield</b>.</p>
+        <p>Du raccordement d'égout et d'aqueduc au terrassement complet d'un terrain, en passant par le transport de matériaux, le travail est fait avec la machinerie adaptée et le souci du détail qui fait la différence une fois le sol refermé : pentes respectées, compactage soigné, terrain remis en état.</p>
+        <ul class="liste-verif">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#ff6a00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#14171a"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg>Licence RBQ 8280-5292-14, active depuis 2002</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#ff6a00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#14171a"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg>Expérience en travaux publics : contrat SEAO 2023, Ville de Salaberry-de-Valleyfield</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#ff6a00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#14171a"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg>Un seul interlocuteur, de l'appel à la remise en état du terrain</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#ff6a00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#14171a"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg>Particuliers, entrepreneurs généraux et municipalités</li>
+        </ul>
+        <a class="btn btn-sombre" href="#contact">Parler de votre projet</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHIFFRES -->
+<section class="chiffres">
+  <div class="conteneur chiffres-grille">
+    <div class="chiffre reveal"><div class="valeur"><span data-compteur="2002" data-depart="1978">1978</span></div><p>Année depuis laquelle la licence RBQ est active</p></div>
+    <div class="chiffre reveal delai1"><div class="valeur"><span data-compteur="5">0</span><small> services</small></div><p>Transport, excavation, égout et aqueduc, terrassement, génie civil</p></div>
+    <div class="chiffre reveal delai2"><div class="valeur"><span data-compteur="2023" data-depart="1999">1999</span></div><p>Contrat public SEAO avec la Ville de Salaberry-de-Valleyfield</p></div>
+    <div class="chiffre reveal delai3"><div class="valeur">RBQ<small> 8280-5292-14</small></div><p>Numéro de licence de l'entreprise, vérifiable au registre</p></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section beton" id="services">
+  <div class="conteneur">
+    <span class="etiquette reveal">Nos services</span>
+    <h2 class="reveal">Cinq expertises, <em>une seule équipe</em></h2>
+    <p class="intro reveal">Que ce soit pour préparer un terrain, raccorder un bâtiment aux services municipaux ou déplacer des matériaux en vrac, FD Excavation prend le chantier en charge du premier coup de pelle à la finition.</p>
+    <div class="services-grille">
+      <article class="carte-service reveal">
+        <span class="carte-num">01</span>
+        <div class="carte-icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21l4-9 5 3 3-6 2 12"/><path d="M9 12V6h6l2 3"/></svg></div>
+        <h3>Excavation</h3>
+        <p>Creusage précis pour fondations, tranchées et préparation de terrains, avec le respect des niveaux et des pentes demandés.</p>
+        <ul><li>Excavation de fondations</li><li>Tranchées et creusage ciblé</li><li>Préparation de terrain</li></ul>
+      </article>
+      <article class="carte-service reveal delai1">
+        <span class="carte-num">02</span>
+        <div class="carte-icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c3-1 4-4 4-7V5a2 2 0 0 1 2-2h2v14c0 2 1 3 3 3h5"/><path d="M8 8h4M15 20v-6"/></svg></div>
+        <h3>Égout et aqueduc</h3>
+        <p>Installation et raccordement des conduites d'égout et d'aqueduc, le cœur du génie civil municipal et résidentiel.</p>
+        <ul><li>Raccordements aux services</li><li>Pose de conduites</li><li>Travaux en milieu municipal</li></ul>
+      </article>
+      <article class="carte-service reveal delai2">
+        <span class="carte-num">03</span>
+        <div class="carte-icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20c2-5 5-8 8-8s6 3 8 8"/><path d="M12 12V5M8 8l4-3 4 3"/></svg></div>
+        <h3>Terrassement</h3>
+        <p>Nivellement, remblayage et mise en forme du terrain pour une surface stable, bien drainée et prête à recevoir la suite des travaux.</p>
+        <ul><li>Nivellement et remblai</li><li>Correction de pentes</li><li>Remise en état du terrain</li></ul>
+      </article>
+      <article class="carte-service reveal">
+        <span class="carte-num">04</span>
+        <div class="carte-icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h13v9H1zM14 11h4l3 3v3h-7"/><circle cx="6" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg></div>
+        <h3>Transport</h3>
+        <p>Transport de matériaux en vrac vers vos chantiers et évacuation des déblais, coordonnés avec l'avancement des travaux.</p>
+        <ul><li>Matériaux en vrac</li><li>Évacuation de déblais</li><li>Coordination de chantier</li></ul>
+      </article>
+      <article class="carte-service reveal delai1">
+        <span class="carte-num">05</span>
+        <div class="carte-icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6M2 21h20"/></svg></div>
+        <h3>Génie civil</h3>
+        <p>Travaux de génie civil pour bâtiments, routes et canalisations, réalisés sous licence RBQ par une entreprise d'ici.</p>
+        <ul><li>Bâtiments et infrastructures</li><li>Routes et canalisation</li><li>Chantiers publics et privés</li></ul>
+      </article>
+      <article class="carte-service vedette reveal delai2">
+        <span class="carte-num">06</span>
+        <div class="carte-icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Entrepreneurs et villes</h3>
+        <p>Vous préparez un appel d'offres ou un chantier d'infrastructure ? FD Excavation a déjà livré un contrat public pour la Ville de Salaberry-de-Valleyfield (SEAO, 2023).</p>
+        <ul><li>Sous-traitance en excavation</li><li>Travaux municipaux</li><li>Licence RBQ 8280-5292-14</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- AVANT / APRÈS -->
+<section class="section sombre" id="avant-apres">
+  <div class="conteneur">
+    <span class="etiquette reveal">Avant / après</span>
+    <h2 class="reveal">Du terrain brut <em>au terrain prêt</em></h2>
+    <p class="intro reveal">Faites glisser le curseur : c'est exactement le travail d'une excavation bien faite — un terrain nivelé, drainé et prêt pour la construction ou l'aménagement.</p>
+    <div class="aa-cadre reveal" id="aaCadre">
+      <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1800&auto=format&fit=crop" alt="Terrain brut avant les travaux — photo illustrative">
+      <img class="aa-apres" id="aaApres" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1800&auto=format&fit=crop" alt="Terrain aménagé après les travaux — photo illustrative">
+      <span class="aa-etiquette avant">Avant</span>
+      <span class="aa-etiquette apres">Après</span>
+      <div class="aa-poignee" id="aaPoignee"></div>
+      <input class="aa-curseur" id="aaCurseur" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après les travaux">
+    </div>
+    <p class="aa-note reveal">Photos illustratives du type de transformation réalisée — vos photos de chantier prendront cette place sur le site final.</p>
+    <div class="aa-cartes">
+      <div class="aa-carte reveal"><h3>Pentes et drainage</h3><p>Un terrain bien profilé éloigne l'eau des fondations et évite les accumulations. Le niveau, ça se joue au centimètre.</p></div>
+      <div class="aa-carte reveal delai1"><h3>Compactage soigné</h3><p>Le remblai compacté en couches prévient les affaissements sous les entrées, les dalles et les aménagements.</p></div>
+      <div class="aa-carte reveal delai2"><h3>Remise en état</h3><p>Le chantier se termine proprement : terrain régularisé, accès dégagés, prêt pour l'étape suivante de votre projet.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSUS -->
+<section class="section" id="processus">
+  <div class="conteneur">
+    <span class="etiquette reveal">Comment ça se passe</span>
+    <h2 class="reveal">Un chantier, <em>quatre étapes claires</em></h2>
+    <div class="processus-grille">
+      <div class="etape reveal"><div class="etape-num">1</div><h3>Appel et visite</h3><p>Vous décrivez le projet au 450-802-0280. On convient d'une visite pour voir le terrain et les accès en personne.</p></div>
+      <div class="etape reveal delai1"><div class="etape-num">2</div><h3>Évaluation</h3><p>Mesures, niveaux, nature du sol et contraintes du site : tout est pris en compte avant de chiffrer les travaux.</p></div>
+      <div class="etape reveal delai2"><div class="etape-num">3</div><h3>Travaux</h3><p>Excavation, conduites, terrassement ou transport : la machinerie arrive, le travail avance, vous êtes tenu au courant.</p></div>
+      <div class="etape reveal delai3"><div class="etape-num">4</div><h3>Finition</h3><p>Remblayage, compactage et remise en état du terrain. On quitte un chantier propre, prêt pour la suite.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="section beton" id="galerie">
+  <div class="conteneur">
+    <span class="etiquette reveal">En images</span>
+    <h2 class="reveal">L'univers <em>du chantier</em></h2>
+    <p class="intro reveal">Machinerie, conduites, niveaux : un aperçu du type de travaux réalisés. Cliquez sur une photo pour l'agrandir.</p>
+    <div class="galerie-grille">
+      <button class="galerie-item grand reveal" type="button"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1400&auto=format&fit=crop" alt="Machinerie et chantier de construction — photo illustrative" loading="lazy"><figcaption>Chantiers de génie civil</figcaption></button>
+      <button class="galerie-item reveal delai1" type="button"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=900&auto=format&fit=crop" alt="Professionnel inspectant un chantier — photo illustrative" loading="lazy"><figcaption>Contrôle des niveaux</figcaption></button>
+      <button class="galerie-item reveal delai2" type="button"><img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?q=80&w=900&auto=format&fit=crop" alt="Matériaux en vrac sur un chantier — photo illustrative" loading="lazy"><figcaption>Matériaux en vrac</figcaption></button>
+      <button class="galerie-item large reveal" type="button"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1400&auto=format&fit=crop" alt="Équipe au travail sur un chantier — photo illustrative" loading="lazy"><figcaption>Travaux d'infrastructure</figcaption></button>
+      <button class="galerie-item reveal delai1" type="button"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=900&auto=format&fit=crop" alt="Plans et préparation de projet — photo illustrative" loading="lazy"><figcaption>Préparation des travaux</figcaption></button>
+      <button class="galerie-item reveal delai2" type="button"><img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?q=80&w=900&auto=format&fit=crop" alt="Travaux extérieurs et préparation de terrain — photo illustrative" loading="lazy"><figcaption>Préparation de terrain</figcaption></button>
+    </div>
+  </div>
+</section>
+
+<!-- CRÉDIBILITÉ -->
+<section class="section sombre" id="credibilite">
+  <div class="conteneur cred-grille">
+    <div>
+      <span class="etiquette reveal">Crédibilité</span>
+      <h2 class="reveal">Les preuves, <em>noir sur blanc</em></h2>
+      <p class="intro reveal" style="margin-bottom:38px">Pour un donneur d'ouvrage, un entrepreneur général ou une municipalité, ce qui compte, ce sont les faits vérifiables. Les voici.</p>
+      <div class="cred-cartes">
+        <div class="cred-carte reveal">
+          <div class="carte-icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div>
+          <div><h3>Licence RBQ 8280-5292-14</h3><p>Licence d'entrepreneur active depuis 2002, couvrant notamment les bâtiments, les routes et la canalisation.</p></div>
+        </div>
+        <div class="cred-carte reveal delai1">
+          <div class="carte-icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-5h6v5M12 5v3"/></svg></div>
+          <div><h3>Contrat public SEAO — 2023</h3><p>Un contrat public réalisé pour la Ville de Salaberry-de-Valleyfield, consigné au système électronique d'appels d'offres du Québec.</p></div>
+        </div>
+        <div class="cred-carte reveal delai2">
+          <div class="carte-icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><h3>Basée à Valleyfield</h3><p>375, boulevard Pie-XII, Salaberry-de-Valleyfield. Une entreprise d'ici, qui connaît les sols et les réseaux de la région.</p></div>
+        </div>
+      </div>
+    </div>
+    <figure class="cred-photo reveal delai1">
+      <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1200&auto=format&fit=crop" alt="Suivi de chantier par un professionnel — photo illustrative" loading="lazy">
+      <figcaption><b>FD Excavation — F.D. Excavation S.E.N.C.</b><span>Transport, excavation, égout et aqueduc, terrassement, génie civil.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="conteneur">
+    <div style="text-align:center">
+      <span class="etiquette reveal" style="justify-content:center">Questions fréquentes</span>
+      <h2 class="reveal" style="margin-left:auto;margin-right:auto">Avant de <em>nous appeler</em></h2>
+    </div>
+    <div class="faq-liste">
+      <div class="faq-item reveal">
+        <button class="faq-question" type="button">Quels types de travaux réalisez-vous ?<span class="plus">+</span></button>
+        <div class="faq-reponse"><p>Transport de matériaux, excavation, travaux d'égout et d'aqueduc, terrassement et génie civil. Si votre projet touche le sol, les conduites ou la préparation d'un terrain, appelez-nous au 450-802-0280 pour en discuter.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" type="button">Êtes-vous une entreprise licenciée ?<span class="plus">+</span></button>
+        <div class="faq-reponse"><p>Oui. F.D. Excavation S.E.N.C. détient la licence RBQ 8280-5292-14, active depuis 2002. L'entreprise a notamment réalisé un contrat public pour la Ville de Salaberry-de-Valleyfield en 2023 (SEAO).</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" type="button">Comment obtenir une soumission ?<span class="plus">+</span></button>
+        <div class="faq-reponse"><p>Le plus simple : un appel au 450-802-0280. Décrivez le projet, on convient d'une visite du terrain, puis on vous revient avec une évaluation des travaux à réaliser.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" type="button">Travaillez-vous pour les entrepreneurs et les municipalités ?<span class="plus">+</span></button>
+        <div class="faq-reponse"><p>Oui, en plus des particuliers. Notre licence et notre expérience en travaux publics font de FD Excavation un partenaire naturel pour la sous-traitance en excavation et les chantiers d'infrastructure.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" type="button">Où êtes-vous situés ?<span class="plus">+</span></button>
+        <div class="faq-reponse"><p>Au 375, boulevard Pie-XII, à Salaberry-de-Valleyfield. Pour savoir si votre chantier est dans notre secteur d'intervention, un coup de fil suffit : 450-802-0280.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / SOUMISSION -->
+<section class="section sombre" id="contact">
+  <div class="contact-fond" aria-hidden="true"></div>
+  <div class="conteneur contact-grille">
+    <div>
+      <span class="etiquette reveal">Soumission</span>
+      <h2 class="reveal">Un terrain à préparer ? <em>Parlons-en.</em></h2>
+      <p class="intro reveal">Décrivez votre projet : type de travaux, emplacement, échéancier souhaité. Pour une réponse immédiate, le téléphone reste le moyen le plus direct.</p>
+      <div class="coordonnees">
+        <div class="coordonnee reveal">
+          <div class="carte-icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><h3>Téléphone</h3><a href="tel:+14508020280">450-802-0280</a><small>Le moyen le plus rapide de nous joindre</small></div>
+        </div>
+        <div class="coordonnee reveal delai1">
+          <div class="carte-icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><h3>Adresse</h3><p>375, boulevard Pie-XII</p><small>Salaberry-de-Valleyfield, Québec</small></div>
+        </div>
+        <div class="coordonnee reveal delai2">
+          <div class="carte-icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
+          <div><h3>Facebook</h3><a href="https://www.facebook.com/p/FD-Excavation-100063609190929/" target="_blank" rel="noopener">FD Excavation sur Facebook</a><small>Suivez l'entreprise sur sa page</small></div>
+        </div>
+        <div class="coordonnee reveal delai3">
+          <div class="carte-icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div>
+          <div><h3>Licence</h3><p>RBQ 8280-5292-14</p><small>Active depuis 2002</small></div>
+        </div>
+      </div>
+    </div>
+    <form class="formulaire reveal delai1" id="formSoumission" novalidate>
+      <h3>Demande de soumission</h3>
+      <p class="sous-titre">Quelques informations suffisent pour préparer la visite du terrain.</p>
+      <div class="champs">
+        <div class="champ"><label for="fNom">Nom complet</label><input id="fNom" name="nom" type="text" placeholder="Votre nom" autocomplete="name" required></div>
+        <div class="champ"><label for="fTel">Téléphone</label><input id="fTel" name="telephone" type="tel" placeholder="450-000-0000" autocomplete="tel" required></div>
+        <div class="champ"><label for="fType">Type de travaux</label>
+          <select id="fType" name="type">
+            <option>Excavation</option>
+            <option>Égout et aqueduc</option>
+            <option>Terrassement</option>
+            <option>Transport de matériaux</option>
+            <option>Génie civil</option>
+            <option>Autre projet</option>
+          </select>
+        </div>
+        <div class="champ"><label for="fVille">Ville du chantier</label><input id="fVille" name="ville" type="text" placeholder="Salaberry-de-Valleyfield"></div>
+        <div class="champ plein"><label for="fDesc">Description du projet</label><textarea id="fDesc" name="description" placeholder="Ex. : raccordement d'égout et d'aqueduc pour une nouvelle construction, terrain d'environ 15 m sur 30 m..."></textarea></div>
+      </div>
+      <div class="note-maquette">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ff6a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span><b>Maquette de démonstration :</b> ce formulaire est présenté à titre d'exemple et n'envoie rien pour le moment. Sur le site final, chaque demande arriverait directement chez FD Excavation. Pour joindre l'entreprise dès maintenant : <a href="tel:+14508020280" style="font-weight:700;text-decoration:underline">450-802-0280</a>.</span>
+      </div>
+      <button class="btn btn-orange" type="submit">Envoyer ma demande</button>
+      <div class="form-message" id="formMessage" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<div class="hazard" aria-hidden="true"></div>
+
+<!-- PIED DE PAGE -->
+<footer>
+  <div class="conteneur">
+    <div class="pied-grille">
+      <div>
+        <div class="pied-marque">
+          <span class="marque-logo">FD</span>
+          <span class="marque-texte">
+            <span class="marque-ligne"><span class="marque-nom">FD <span>Excavation</span></span></span>
+            <span class="marque-sous">F.D. Excavation S.E.N.C.</span>
+          </span>
+        </div>
+        <p>Transport, excavation, égout et aqueduc, terrassement et génie civil à Salaberry-de-Valleyfield. Licence RBQ 8280-5292-14, active depuis 2002.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Excavation</a></li>
+          <li><a href="#services">Égout et aqueduc</a></li>
+          <li><a href="#services">Terrassement</a></li>
+          <li><a href="#services">Transport</a></li>
+          <li><a href="#services">Génie civil</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="tel:+14508020280">450-802-0280</a></li>
+          <li>375, boulevard Pie-XII<br>Salaberry-de-Valleyfield</li>
+          <li><a href="https://www.facebook.com/p/FD-Excavation-100063609190929/" target="_blank" rel="noopener">Page Facebook</a></li>
+          <li><a href="#contact">Demande de soumission</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <span>Maquette de démonstration proposée à FD Excavation — photos illustratives (Unsplash), à remplacer par les photos de l'entreprise.</span>
+      <span class="mono">RBQ 8280-5292-14</span>
+    </div>
+  </div>
+</footer>
+
+<a class="btn btn-orange appel-mobile" href="tel:+14508020280">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  Appeler le 450-802-0280
+</a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Photo agrandie">
+  <button class="lightbox-fermer" id="lightboxFermer" aria-label="Fermer">×</button>
+  <img id="lightboxImg" src="" alt="Photo de chantier agrandie — photo illustrative">
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Loader : compteur + sortie (failsafe CSS en secours) ---------- */
+  var loader = document.getElementById("loader");
+  var pct = document.getElementById("loaderPct");
+  var debut = null;
+  function etapeLoader(t) {
+    if (!debut) debut = t;
+    var p = Math.min(100, Math.round(((t - debut) / 1400) * 100));
+    if (pct) pct.textContent = p + " %";
+    if (p < 100) { requestAnimationFrame(etapeLoader); }
+    else { setTimeout(sortirLoader, 160); }
+  }
+  function sortirLoader() {
+    if (loader && !loader.classList.contains("sortie")) {
+      loader.classList.add("sortie");
+      setTimeout(function () { if (loader.parentNode) loader.parentNode.removeChild(loader); }, 700);
+    }
+  }
+  requestAnimationFrame(etapeLoader);
+  setTimeout(sortirLoader, 2300); /* failsafe JS */
+  window.addEventListener("load", function () { setTimeout(sortirLoader, 1500); });
+
+  /* ---------- Header au défilement ---------- */
+  var entete = document.getElementById("entete");
+  function surDefilement() {
+    if (window.scrollY > 40) entete.classList.add("defile");
+    else entete.classList.remove("defile");
+  }
+  window.addEventListener("scroll", surDefilement, { passive: true });
+  surDefilement();
+
+  /* ---------- Menu mobile ---------- */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("menu");
+  burger.addEventListener("click", function () {
+    var ouvert = menu.classList.toggle("ouvert");
+    burger.setAttribute("aria-expanded", ouvert ? "true" : "false");
+  });
+  menu.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") {
+      menu.classList.remove("ouvert");
+      burger.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  /* ---------- Parallaxe du héros ---------- */
+  var heroFond = document.getElementById("heroFond");
+  var parallaxeActive = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function parallaxe() {
+    if (!parallaxeActive) return;
+    var y = window.scrollY;
+    if (y < window.innerHeight * 1.2) {
+      heroFond.style.transform = "translateY(" + (y * 0.32) + "px) scale(1.05)";
+    }
+  }
+  window.addEventListener("scroll", parallaxe, { passive: true });
+  parallaxe();
+
+  /* ---------- Révélation au défilement ---------- */
+  var observateur = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (entree) {
+      if (entree.isIntersecting) {
+        entree.target.classList.add("visible");
+        observateur.unobserve(entree.target);
+      }
+    });
+  }, { threshold: 0.14 });
+  document.querySelectorAll(".reveal").forEach(function (el) { observateur.observe(el); });
+
+  /* ---------- Compteurs animés ---------- */
+  function animerCompteur(el) {
+    var cible = parseInt(el.getAttribute("data-compteur"), 10);
+    var depart = parseInt(el.getAttribute("data-depart") || "0", 10);
+    var duree = 1600;
+    var t0 = null;
+    function pas(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / duree);
+      var adouci = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(depart + (cible - depart) * adouci);
+      if (p < 1) requestAnimationFrame(pas);
+    }
+    requestAnimationFrame(pas);
+  }
+  var obsCompteurs = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (entree) {
+      if (entree.isIntersecting) {
+        animerCompteur(entree.target);
+        obsCompteurs.unobserve(entree.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll("[data-compteur]").forEach(function (el) { obsCompteurs.observe(el); });
+
+  /* ---------- Marquee : duplication pour boucle continue ---------- */
+  var piste = document.getElementById("marqueePiste");
+  if (piste) piste.innerHTML += piste.innerHTML;
+
+  /* ---------- Avant / après ---------- */
+  var curseur = document.getElementById("aaCurseur");
+  var apres = document.getElementById("aaApres");
+  var poignee = document.getElementById("aaPoignee");
+  function majAvantApres(v) {
+    apres.style.clipPath = "inset(0 0 0 " + v + "%)";
+    poignee.style.left = v + "%";
+  }
+  if (curseur) {
+    curseur.addEventListener("input", function () { majAvantApres(curseur.value); });
+    /* Petit balayage d'introduction quand la section devient visible */
+    var balaye = false;
+    var obsAA = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (entree) {
+        if (entree.isIntersecting && !balaye) {
+          balaye = true;
+          var t0 = null;
+          function balayage(t) {
+            if (!t0) t0 = t;
+            var p = Math.min(1, (t - t0) / 1500);
+            var v = 50 + Math.sin(p * Math.PI * 2) * 26 * (1 - p);
+            curseur.value = v;
+            majAvantApres(v);
+            if (p < 1) requestAnimationFrame(balayage);
+            else { curseur.value = 50; majAvantApres(50); }
+          }
+          requestAnimationFrame(balayage);
+          obsAA.disconnect();
+        }
+      });
+    }, { threshold: 0.35 });
+    obsAA.observe(document.getElementById("aaCadre"));
+  }
+
+  /* ---------- Inclinaison douce des cartes services ---------- */
+  if (parallaxeActive && window.matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".carte-service").forEach(function (carte) {
+      carte.addEventListener("mousemove", function (e) {
+        var r = carte.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        carte.style.transform = "translateY(-8px) rotateX(" + (-y * 5) + "deg) rotateY(" + (x * 5) + "deg)";
+      });
+      carte.addEventListener("mouseleave", function () { carte.style.transform = ""; });
+    });
+  }
+
+  /* ---------- Galerie : lightbox ---------- */
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImg = document.getElementById("lightboxImg");
+  document.querySelectorAll(".galerie-item").forEach(function (item) {
+    item.addEventListener("click", function () {
+      var img = item.querySelector("img");
+      lightboxImg.src = img.src.replace("w=900", "w=1600").replace("w=1400", "w=1800");
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add("ouverte");
+      document.body.style.overflow = "hidden";
+    });
+  });
+  function fermerLightbox() {
+    lightbox.classList.remove("ouverte");
+    document.body.style.overflow = "";
+  }
+  document.getElementById("lightboxFermer").addEventListener("click", fermerLightbox);
+  lightbox.addEventListener("click", function (e) { if (e.target === lightbox) fermerLightbox(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") fermerLightbox(); });
+
+  /* ---------- FAQ accordéon ---------- */
+  document.querySelectorAll(".faq-item").forEach(function (item) {
+    var bouton = item.querySelector(".faq-question");
+    var reponse = item.querySelector(".faq-reponse");
+    bouton.addEventListener("click", function () {
+      var dejaOuvert = item.classList.contains("ouvert");
+      document.querySelectorAll(".faq-item.ouvert").forEach(function (autre) {
+        autre.classList.remove("ouvert");
+        autre.querySelector(".faq-reponse").style.maxHeight = "0px";
+      });
+      if (!dejaOuvert) {
+        item.classList.add("ouvert");
+        reponse.style.maxHeight = reponse.scrollHeight + "px";
+      }
+    });
+  });
+
+  /* ---------- Lien de menu actif selon la section ---------- */
+  var liensMenu = document.querySelectorAll(".menu a");
+  var obsSections = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (entree) {
+      if (entree.isIntersecting) {
+        liensMenu.forEach(function (lien) {
+          lien.classList.toggle("actif", lien.getAttribute("href") === "#" + entree.target.id);
+        });
+      }
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  ["apropos", "services", "avant-apres", "processus", "galerie", "contact"].forEach(function (id) {
+    var s = document.getElementById(id);
+    if (s) obsSections.observe(s);
+  });
+
+  /* ---------- Formulaire maquette ---------- */
+  var formulaire = document.getElementById("formSoumission");
+  var message = document.getElementById("formMessage");
+  formulaire.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nom = document.getElementById("fNom").value.trim();
+    var tel = document.getElementById("fTel").value.trim();
+    var type = document.getElementById("fType").value;
+    if (!nom || !tel) {
+      message.textContent = "Veuillez indiquer votre nom et votre numéro de téléphone pour préparer la demande.";
+      message.style.background = "#fdecea";
+      message.style.borderColor = "#d9534f";
+      message.style.color = "#7a1f1a";
+      message.classList.add("visible");
+      return;
+    }
+    message.style.background = "#eaf7ee";
+    message.style.borderColor = "#3d9d63";
+    message.style.color = "#1e5c38";
+    message.textContent = "Merci " + nom + " ! Votre demande (" + type.toLowerCase() + ") est prête. Rappel : ceci est une maquette de démonstration, aucun envoi réel n'a été fait. Pour joindre FD Excavation maintenant, composez le 450-802-0280.";
+    message.classList.add("visible");
+    message.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+})();
+</script>
+</body>
+</html>
