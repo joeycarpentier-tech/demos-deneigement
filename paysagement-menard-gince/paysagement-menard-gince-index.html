@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paysagement Ménard et Gince — Aménagement paysager à Saint-Alphonse-de-Granby et Granby</title>
+<meta name="description" content="Paysagement Ménard et Gince, entreprise familiale à Saint-Alphonse-de-Granby : aménagement paysager, pavé uni, murets, fontaines, éclairage extérieur et terrassement. 450-770-2337.">
+<style>
+
+:root{--foret:#23402c;--foret2:#16291c;--foret3:#0f1f15;--mousse:#4d7a52;--sauge:#9db89a;--sauge2:#cfdec9;
+--pierre:#b8ab93;--pierre2:#8f8268;--sable:#f3ecdc;--sable2:#e9dec6;--papier:#fffdf5;--encre:#26301f;--gris:#5c6650;
+--ligne:rgba(35,64,44,.16);--ligne-claire:rgba(243,236,220,.2);--rayon:18px;
+--ombre:0 28px 64px rgba(15,31,21,.28);--ombre-douce:0 14px 36px rgba(15,31,21,.14);
+--font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--sable);color:var(--encre);line-height:1.68;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin:0 auto}::selection{background:var(--mousse);color:#fff}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;font-weight:700}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--mousse),var(--pierre));z-index:300}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;letter-spacing:.32em;text-transform:uppercase;font-size:.74rem;font-weight:800;color:var(--pierre2)}
+.eyebrow::before{content:"";width:38px;height:2px;background:var(--pierre);border-radius:99px}
+.eyebrow.claire{color:var(--sauge2)}
+.section{padding:6rem 0;position:relative}
+.section-tete{max-width:780px;margin-bottom:2.8rem}
+.section-tete h2{font-size:clamp(2rem,4.6vw,3.15rem);color:var(--foret2);margin:.8rem 0 1rem}
+.section-tete h2 em{font-style:italic;color:var(--mousse)}
+.section-tete p{color:var(--gris);font-size:1.06rem}
+.section.sombre{background:linear-gradient(160deg,var(--foret2),var(--foret3));color:var(--sable)}
+.section.sombre .section-tete h2{color:var(--sable)}.section.sombre .section-tete h2 em{color:var(--sauge)}
+.section.sombre .section-tete p{color:var(--sauge2)}
+.section.teinte{background:var(--sable2)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.9,.3,1)}
+.reveal.visible{opacity:1;transform:none}
+/* loader : pavés qui s'assemblent en muret */
+#loader{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:radial-gradient(900px 560px at 50% 10%,#2e5238,var(--foret3) 74%);transition:opacity .65s ease,visibility .65s;animation:loaderFailsafe .6s ease 3.2s forwards}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+.loader-boite{text-align:center;width:min(480px,90vw)}
+.muret{width:252px;margin:0 auto 1.6rem;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;perspective:600px}
+.muret i{display:block;height:34px;border-radius:7px;background:linear-gradient(145deg,#c9bb9e,#96876a);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 8px 16px rgba(0,0,0,.35);opacity:0;transform:translateY(-46px) rotateX(58deg);animation:pavePose .55s cubic-bezier(.34,1.4,.64,1) forwards}
+.muret i:nth-child(4n+2){background:linear-gradient(145deg,#a9bfa0,#6d8a68)}
+.muret i:nth-child(4n){background:linear-gradient(145deg,#d8cbb0,#ab9a78)}
+.muret i:nth-child(1){animation-delay:.05s}.muret i:nth-child(2){animation-delay:.14s}.muret i:nth-child(3){animation-delay:.23s}.muret i:nth-child(4){animation-delay:.32s}
+.muret i:nth-child(5){animation-delay:.42s}.muret i:nth-child(6){animation-delay:.51s}.muret i:nth-child(7){animation-delay:.6s}.muret i:nth-child(8){animation-delay:.69s}
+.muret i:nth-child(9){animation-delay:.79s}.muret i:nth-child(10){animation-delay:.88s}.muret i:nth-child(11){animation-delay:.97s}.muret i:nth-child(12){animation-delay:1.06s}
+@keyframes pavePose{to{opacity:1;transform:none}}
+.loader-logo{font-family:var(--serif);font-weight:700;font-size:clamp(2.1rem,7.5vw,3.3rem);color:var(--sable);line-height:1.05}
+.loader-logo span{color:var(--sauge)}
+.loader-sous{letter-spacing:.4em;text-transform:uppercase;font-size:.72rem;color:var(--sauge2);margin-top:.7rem}
+.loader-barre{width:min(340px,80vw);height:8px;margin:1.8rem auto .9rem;border-radius:99px;background:rgba(207,222,201,.18);overflow:hidden}
+.loader-barre i{display:block;height:100%;background:linear-gradient(90deg,var(--mousse),var(--pierre));transform-origin:left;transform:scaleX(0);animation:barreCharge 1.5s ease-in-out .1s forwards}
+@keyframes barreCharge{to{transform:scaleX(1)}}
+.loader-txt{color:var(--sauge);font-size:.72rem;letter-spacing:.32em;text-transform:uppercase}
+.bandeau-maquette{position:relative;z-index:60;background:repeating-linear-gradient(-45deg,var(--foret) 0 18px,var(--foret2) 18px 36px);color:#fff;text-align:center;font-weight:700;font-size:.92rem;padding:.65rem 1rem}
+.bandeau-maquette span{background:rgba(15,31,21,.94);color:var(--sable);padding:.3rem 1rem;border-radius:999px;display:inline-block}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(243,236,220,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne);transition:box-shadow .3s}
+header.nav.defile{box-shadow:0 18px 44px rgba(15,31,21,.16)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.85rem}
+.logo-mark{width:54px;height:54px;flex:0 0 54px;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:9px;border-radius:14px;background:linear-gradient(145deg,var(--foret),var(--foret3));box-shadow:0 12px 28px rgba(15,31,21,.35);transition:transform .35s}
+.logo:hover .logo-mark{transform:rotate(-4deg) scale(1.04)}
+.logo-mark i{border-radius:4px;background:linear-gradient(145deg,#c9bb9e,#96876a)}
+.logo-mark i:nth-child(2),.logo-mark i:nth-child(3){background:linear-gradient(145deg,#a9bfa0,#5d7f5c)}
+.logo-texte strong{display:block;font-family:var(--serif);font-size:1.14rem;color:var(--foret2);line-height:1.15}
+.logo-texte small{letter-spacing:.24em;text-transform:uppercase;font-size:.64rem;color:var(--pierre2);font-weight:800}
+#nav-liens{display:flex;align-items:center;gap:1.5rem;font-weight:600}
+#nav-liens a{position:relative;padding:.3rem 0}
+#nav-liens a:not(.nav-cta)::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--mousse);transition:width .3s}
+#nav-liens a:not(.nav-cta):hover::after{width:100%}
+.nav-cta{background:var(--foret);color:var(--sable)!important;padding:.62rem 1.15rem!important;border-radius:999px;transition:background .3s,transform .3s}
+.nav-cta:hover{background:var(--mousse);transform:translateY(-2px)}
+#burger{display:none;background:none;border:0;cursor:pointer;padding:.5rem}
+#burger span{display:block;width:26px;height:3px;background:var(--foret2);margin:5px 0;border-radius:99px}
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;color:#fff;overflow:hidden}
+.hero-media{position:absolute;inset:0}.hero-media img{width:100%;height:112%;object-fit:cover;transform:scale(1.08);will-change:transform}
+.hero-voile{position:absolute;inset:0;background:linear-gradient(100deg,rgba(15,31,21,.88) 8%,rgba(15,31,21,.55) 52%,rgba(15,31,21,.18));}
+.hero-inner{position:relative;padding:6rem 0 5rem;max-width:1180px}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.7rem);max-width:13ch;margin:1.1rem 0 1.3rem}
+.hero h1 em{font-style:italic;color:var(--sauge)}
+.hero-lead{font-size:1.18rem;max-width:56ch;color:#eef2e4}
+.hero-actions{display:flex;flex-wrap:wrap;gap:1rem;margin:2.2rem 0 2.4rem}
+.btn{display:inline-block;padding:.95rem 1.7rem;border-radius:999px;font-weight:800;transition:transform .3s,background .3s,color .3s;cursor:pointer;border:0;font-size:1rem;font-family:var(--font)}
+.btn-plein{background:linear-gradient(135deg,var(--mousse),var(--foret));color:#fff;box-shadow:0 16px 36px rgba(15,31,21,.4)}
+.btn-plein:hover{transform:translateY(-3px)}
+.btn-contour{border:2px solid rgba(255,255,255,.75);color:#fff;background:rgba(255,255,255,.06)}
+.btn-contour:hover{background:#fff;color:var(--foret2);transform:translateY(-3px)}
+.btn-large{width:100%;text-align:center}
+.hero-points{display:flex;flex-wrap:wrap;gap:.7rem;list-style:none}
+.hero-points li{background:rgba(15,31,21,.62);border:1px solid rgba(207,222,201,.4);padding:.5rem 1rem;border-radius:999px;font-weight:700;font-size:.92rem;backdrop-filter:blur(6px)}
+.bande-stats{background:var(--foret2);color:var(--sable);padding:2.6rem 0}
+.stats-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;text-align:center}
+.stat strong{display:block;font-family:var(--serif);font-size:clamp(1.9rem,4vw,2.8rem);color:var(--sauge)}
+.stat span{color:var(--sauge2);font-size:.94rem}
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.carte{background:var(--papier);border:1px solid var(--ligne);border-radius:var(--rayon);padding:2rem 1.8rem;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.carte::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--mousse),var(--pierre));transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.carte:hover{transform:translateY(-8px);box-shadow:var(--ombre-douce)}
+.carte:hover::before{transform:scaleX(1)}
+.carte-num{font-family:var(--serif);font-size:2.4rem;color:var(--sauge);line-height:1;margin-bottom:.9rem}
+.carte h3{font-size:1.32rem;color:var(--foret2);margin-bottom:.6rem}
+.carte p{color:var(--gris)}
+.carte-tag{display:inline-block;margin-top:1.1rem;background:var(--sable2);color:var(--foret);font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .8rem;border-radius:999px}
+.onglets{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.8rem}
+.onglet{background:rgba(243,236,220,.08);color:var(--sable);border:1px solid var(--ligne-claire);padding:.75rem 1.4rem;border-radius:999px;font-weight:800;cursor:pointer;font-family:var(--font);font-size:.98rem;transition:all .3s}
+.onglet:hover{border-color:var(--sauge)}
+.onglet.actif{background:var(--sable);color:var(--foret2)}
+.panneau{display:none;grid-template-columns:1.05fr 1fr;gap:2.6rem;align-items:center}
+.panneau.actif{display:grid;animation:panneauEntre .55s ease both}
+@keyframes panneauEntre{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.panneau-media{border-radius:var(--rayon);overflow:hidden;box-shadow:var(--ombre)}
+.panneau-media img{width:100%;height:420px;object-fit:cover;transition:transform .8s}
+.panneau-media:hover img{transform:scale(1.05)}
+.panneau-texte h3{font-size:1.9rem;margin-bottom:.9rem;color:var(--sable)}
+.panneau-texte p{color:var(--sauge2)}
+.panneau-texte ul{list-style:none;margin-top:1.2rem;display:grid;gap:.6rem}
+.panneau-texte li{padding-left:1.7rem;position:relative;color:var(--sable)}
+.panneau-texte li::before{content:"";position:absolute;left:0;top:.52em;width:12px;height:12px;border-radius:3px;background:linear-gradient(145deg,var(--pierre),var(--mousse));transform:rotate(45deg)}
+.filtres{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.8rem}
+.filtre{background:var(--papier);border:1px solid var(--ligne);color:var(--foret2);padding:.65rem 1.25rem;border-radius:999px;font-weight:800;cursor:pointer;font-family:var(--font);transition:all .3s}
+.filtre.actif,.filtre:hover{background:var(--foret);color:var(--sable)}
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.galerie-item{position:relative;border-radius:var(--rayon);overflow:hidden;box-shadow:var(--ombre-douce)}
+.galerie-item img{width:100%;height:300px;object-fit:cover;transition:transform .8s}
+.galerie-item:hover img{transform:scale(1.07)}
+.galerie-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.6rem 1.3rem 1.1rem;background:linear-gradient(transparent,rgba(15,31,21,.88));color:#fff}
+.galerie-item figcaption strong{display:block;font-family:var(--serif);font-size:1.15rem}
+.galerie-item figcaption span{font-size:.9rem;color:var(--sauge2)}
+.etapes{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.etape{background:var(--papier);border-radius:var(--rayon);padding:2rem 1.6rem;border:1px solid var(--ligne);transition:transform .35s,box-shadow .35s}
+.etape:hover{transform:translateY(-6px);box-shadow:var(--ombre-douce)}
+.etape-num{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:linear-gradient(145deg,var(--mousse),var(--foret2));color:#fff;font-family:var(--serif);font-size:1.4rem;margin-bottom:1.1rem;transform:rotate(-4deg)}
+.etape h3{color:var(--foret2);margin-bottom:.5rem}.etape p{color:var(--gris)}
+.encadre{margin-top:2.6rem;background:linear-gradient(130deg,var(--foret),var(--foret3));color:var(--sable);border-radius:calc(var(--rayon) + 6px);padding:2.6rem;display:grid;grid-template-columns:auto 1fr auto;gap:2rem;align-items:center;box-shadow:var(--ombre)}
+.encadre-chiffre{font-family:var(--serif);font-size:clamp(3rem,7vw,4.6rem);color:var(--sauge);line-height:1}
+.encadre h3{font-size:1.5rem;margin-bottom:.4rem}.encadre p{color:var(--sauge2)}
+.faq-wrap{max-width:880px}
+.faq-item{background:var(--papier);border:1px solid var(--ligne);border-radius:14px;margin-bottom:.9rem;overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:none;border:0;cursor:pointer;text-align:left;padding:1.25rem 1.5rem;font-family:var(--font);font-weight:800;font-size:1.04rem;color:var(--foret2)}
+.faq-plus{font-size:1.5rem;color:var(--mousse);transition:transform .35s;flex:0 0 auto}
+.faq-item.ouvert .faq-plus{transform:rotate(45deg)}
+.faq-r{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-item.ouvert .faq-r{max-height:260px}
+.faq-r p{padding:0 1.5rem 1.4rem;color:var(--gris)}
+.contact h2{font-size:clamp(2rem,4.6vw,3.1rem);margin:.8rem 0 1rem}
+.contact-lead{color:var(--sauge2);max-width:52ch}
+.contact-grille{display:grid;grid-template-columns:1fr 1fr;gap:3.2rem;align-items:start}
+.coordonnees{list-style:none;margin-top:2rem;display:grid;gap:1.1rem}
+.coordonnees li{border-top:1px solid var(--ligne-claire);padding-top:1rem}
+.coordonnees span{display:block;letter-spacing:.28em;text-transform:uppercase;font-size:.7rem;font-weight:800;color:var(--sauge)}
+.coordonnees a,.coordonnees strong{font-family:var(--serif);font-size:1.35rem;color:var(--sable)}
+.coordonnees a:hover{color:var(--sauge)}
+.formulaire{background:var(--papier);color:var(--encre);border-radius:calc(var(--rayon) + 4px);padding:2.2rem;box-shadow:var(--ombre);display:grid;gap:1.05rem}
+.formulaire h3{font-size:1.45rem;color:var(--foret2)}
+.formulaire label{display:grid;gap:.4rem;font-weight:700;font-size:.94rem;color:var(--foret2)}
+.formulaire input,.formulaire select,.formulaire textarea{font-family:var(--font);font-size:1rem;padding:.85rem 1rem;border:1.5px solid var(--ligne);border-radius:12px;background:#fff;color:var(--encre);width:100%}
+.formulaire input:focus,.formulaire select:focus,.formulaire textarea:focus{outline:2px solid var(--mousse);border-color:transparent}
+.form-msg{background:var(--sable2);border:1px solid var(--pierre);border-radius:12px;padding:1rem 1.1rem;font-weight:700;color:var(--foret2)}
+footer{background:var(--foret3);color:var(--sauge2);padding:2.6rem 0 6.5rem}
+.pied{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.pied strong{font-family:var(--serif);color:var(--sable);font-size:1.15rem}
+.pied-demo{max-width:52ch;font-size:.9rem}
+.appel-flottant{position:fixed;right:1.1rem;bottom:1.1rem;z-index:90;background:linear-gradient(135deg,var(--mousse),var(--foret));color:#fff;font-weight:800;padding:.9rem 1.4rem;border-radius:999px;box-shadow:0 18px 40px rgba(15,31,21,.45);transition:transform .3s}
+.appel-flottant:hover{transform:translateY(-3px)}
+
+.marquee{overflow:hidden;padding:1.1rem 0;border-bottom:1px solid var(--ligne)}
+.marquee-piste{display:flex;gap:2.6rem;width:max-content;animation:defile 30s linear infinite;font-family:var(--serif);font-size:1.25rem;white-space:nowrap}
+.marquee:hover .marquee-piste{animation-play-state:paused}
+@keyframes defile{to{transform:translateX(-50%)}}
+.comparateur{position:relative;border-radius:var(--rayon);overflow:hidden;box-shadow:var(--ombre);margin-top:2.4rem;aspect-ratio:16/7;min-height:300px}
+.comparateur img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.comparateur .apres{clip-path:inset(0 0 0 50%)}
+.comparateur .ligne-curseur{position:absolute;top:0;bottom:0;left:50%;width:4px;background:#fff;transform:translateX(-50%);box-shadow:0 0 18px rgba(0,0,0,.5);pointer-events:none}
+.comparateur .poignee{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#fff;color:#16283a;display:grid;place-items:center;font-weight:900;box-shadow:0 10px 26px rgba(0,0,0,.4);pointer-events:none}
+.comparateur input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.comparateur .etiq{position:absolute;top:1rem;padding:.35rem .9rem;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-weight:800;font-size:.85rem;pointer-events:none}
+.comparateur .etiq.g{left:1rem}.comparateur .etiq.d{right:1rem}
+.comp-legende{color:var(--gris);font-size:.92rem;margin-top:.8rem}
+
+@media(max-width:960px){.cartes{grid-template-columns:repeat(2,1fr)}.etapes{grid-template-columns:repeat(2,1fr)}
+.galerie{grid-template-columns:repeat(2,1fr)}.panneau{grid-template-columns:1fr}.contact-grille{grid-template-columns:1fr}
+.stats-grille{grid-template-columns:repeat(2,1fr)}.encadre{grid-template-columns:1fr;text-align:left}}
+@media(max-width:680px){.section{padding:4.2rem 0}.cartes,.etapes,.galerie{grid-template-columns:1fr}
+#burger{display:block}#nav-liens{display:none;position:absolute;top:100%;left:0;right:0;background:var(--sable);flex-direction:column;align-items:flex-start;padding:1.2rem 4%;gap:1rem;border-bottom:1px solid var(--ligne);box-shadow:var(--ombre-douce)}
+#nav-liens.ouvert{display:flex}.hero{min-height:78vh}.panneau-media img{height:280px}
+.logo-texte strong{font-size:1rem}.appel-flottant{left:1.1rem;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<div id="loader" role="status" aria-label="Chargement">
+  <div class="loader-boite">
+    <div class="muret" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="loader-logo">Ménard <span>et</span> Gince</div>
+    <div class="loader-sous">Paysagement · Saint-Alphonse-de-Granby</div>
+    <div class="loader-barre"><i></i></div>
+    <div class="loader-txt">On pose les fondations</div>
+  </div>
+</div>
+<div class="bandeau-maquette"><span>Maquette personnalisée — proposition de refonte préparée pour Paysagement Ménard et Gince. Site de démonstration non officiel.</span></div>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#accueil"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="logo-texte"><strong>Ménard et Gince</strong><small>Paysagement</small></span></a>
+    <button id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav id="nav-liens" aria-label="Navigation principale">
+      <a href="#services">Services</a><a href="#univers">Nos univers</a><a href="#galerie">Galerie</a><a href="#processus">Processus</a><a href="#faq">Questions</a>
+      <a class="nav-cta" href="tel:+14507702337">450-770-2337</a>
+    </nav>
+  </div>
+</header>
+<main id="accueil">
+<section class="hero">
+  <div class="hero-media"><img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=2000&q=80" alt="Cour arrière aménagée avec pelouse, plantation et terrasse"></div>
+  <div class="hero-voile"></div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow claire reveal visible">Entreprise familiale · Résidentiel et commercial</p>
+    <h1>Un aménagement bâti sur de <em>solides fondations</em></h1>
+    <p class="hero-lead">À Saint-Alphonse-de-Granby, au service de Granby et des environs, Paysagement Ménard et Gince conçoit et réalise des aménagements paysagers complets : pavé uni, murets, fontaines, éclairage et terrassement, du plan à la dernière pierre.</p>
+    <div class="hero-actions">
+      <a class="btn btn-plein" href="#contact">Demander une estimation gratuite</a>
+      <a class="btn btn-contour" href="#services">Découvrir les services</a>
+    </div>
+    <ul class="hero-points"><li>Entreprise familiale</li><li>Résidentiel et commercial</li><li>Estimation gratuite</li><li>Saint-Alphonse-de-Granby · Granby</li></ul>
+  </div>
+</section>
+<section class="bande-stats"><div class="wrap stats-grille"><div class="stat reveal"><strong><span data-count="7">7</span></strong><span>familles de services</span></div>
+<div class="stat reveal"><strong><span data-count="2">2</span></strong><span>clientèles : résidentiel et commercial</span></div>
+<div class="stat reveal"><strong><span data-count="5">5</span> %</strong><span>de rabais sur les matériaux*</span></div>
+<div class="stat reveal"><strong><span data-count="1">1</span></strong><span>équipe, du plan à la finition</span></div></div></section>
+<div class="marquee" aria-hidden="true"><div class="marquee-piste"><span>Aménagement paysager</span><span aria-hidden="true">·</span><span>Pavé uni</span><span aria-hidden="true">·</span><span>Murets</span><span aria-hidden="true">·</span><span>Fontaines et cascades</span><span aria-hidden="true">·</span><span>Éclairage extérieur</span><span aria-hidden="true">·</span><span>Terrassement</span><span aria-hidden="true">·</span><span>Étude et plan</span><span aria-hidden="true">·</span><span>Estimation gratuite</span><span aria-hidden="true">·</span><span>Aménagement paysager</span><span aria-hidden="true">·</span><span>Pavé uni</span><span aria-hidden="true">·</span><span>Murets</span><span aria-hidden="true">·</span><span>Fontaines et cascades</span><span aria-hidden="true">·</span><span>Éclairage extérieur</span><span aria-hidden="true">·</span><span>Terrassement</span><span aria-hidden="true">·</span><span>Étude et plan</span><span aria-hidden="true">·</span><span>Estimation gratuite</span><span aria-hidden="true">·</span></div></div>
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-tete reveal"><p class="eyebrow">Nos services</p><h2>Tout votre extérieur, <em>sous un même toit</em></h2><p>De l'étude du terrain à l'éclairage qui met le jardin en valeur le soir venu, chaque service s'inscrit dans un aménagement pensé comme un tout.</p></div>
+    <div class="cartes"><article class="carte reveal" style="transition-delay:0ms"><div class="carte-num">01</div><h3>Aménagement paysager complet</h3><p>Conception et réalisation d'aménagements résidentiels et commerciaux, adaptés à votre terrain, à votre maison et à votre façon de vivre dehors.</p><span class="carte-tag">Résidentiel · Commercial</span></article>
+<article class="carte reveal" style="transition-delay:70ms"><div class="carte-num">02</div><h3>Pavé uni et murets</h3><p>Pose de pavé uni et construction de murets : entrées, allées, terrasses et soutènements qui structurent la cour et durent saison après saison.</p><span class="carte-tag">Pierre · Structure</span></article>
+<article class="carte reveal" style="transition-delay:140ms"><div class="carte-num">03</div><h3>Fontaines, bassins et cascades</h3><p>Fontaines, bassins d'eau et cascades qui apportent mouvement, son et fraîcheur à l'aménagement, en point focal du jardin.</p><span class="carte-tag">Eau · Ambiance</span></article>
+<article class="carte reveal" style="transition-delay:210ms"><div class="carte-num">04</div><h3>Éclairage extérieur</h3><p>Éclairage extérieur intégré à l'aménagement pour prolonger les soirées dehors et souligner les allées, les murets et les plantations.</p><span class="carte-tag">Lumière · Soirée</span></article>
+<article class="carte reveal" style="transition-delay:280ms"><div class="carte-num">05</div><h3>Terrassement</h3><p>Terrassement et préparation du terrain : la base invisible, mais décisive, d'un aménagement qui reste beau et stable avec les années.</p><span class="carte-tag">Base · Fondation</span></article>
+<article class="carte reveal" style="transition-delay:350ms"><div class="carte-num">06</div><h3>Étude et plan</h3><p>Étude de votre terrain et plan d'aménagement avant les travaux, pour visualiser le résultat et avancer dans le bon ordre.</p><span class="carte-tag">Conception · Plan</span></article>
+<article class="carte reveal" style="transition-delay:420ms"><div class="carte-num">07</div><h3>Estimation gratuite</h3><p>Estimation gratuite de votre projet : on regarde le terrain, on discute de vos idées et on vous remet une proposition claire.</p><span class="carte-tag">Sans engagement</span></article></div>
+  </div>
+</section>
+<section class="section sombre" id="univers">
+  <div class="wrap">
+    <div class="section-tete reveal"><p class="eyebrow claire">Trois façons de transformer une cour</p><h2>La pierre, l’eau, <em>la lumière</em></h2><p>Chaque cour a son caractère. Voici les trois grandes familles d'interventions qui reviennent le plus souvent dans un aménagement complet.</p></div>
+    <div class="onglets reveal" role="tablist"><button type="button" class="onglet actif" data-tab-group="univers" data-tab-btn="pierre" aria-selected="true">Pierre et structure</button>
+<button type="button" class="onglet" data-tab-group="univers" data-tab-btn="eau" aria-selected="false">Eau et jardin</button>
+<button type="button" class="onglet" data-tab-group="univers" data-tab-btn="lumiere" aria-selected="false">Lumière du soir</button></div>
+    <div class="panneaux reveal"><div class="panneau actif" data-tab-panel="univers" data-tab-key="pierre">
+          <div class="panneau-media"><img src="https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=1200&q=80" alt="Allée et terrasse en pierre dans un jardin" loading="lazy"></div>
+          <div class="panneau-texte"><h3>Le squelette de l'aménagement</h3><p>Le pavé uni et les murets donnent sa forme à la cour : ils délimitent les espaces, retiennent le terrain et créent des surfaces agréables à vivre, de l'entrée de cour à la terrasse arrière.</p>
+          <ul><li>Pose de pavé uni : entrées, allées et terrasses</li><li>Murets de soutènement et bordures</li><li>Terrassement et préparation des bases</li></ul></div></div>
+<div class="panneau" data-tab-panel="univers" data-tab-key="eau">
+          <div class="panneau-media"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=80" alt="Jardin verdoyant avec plantations" loading="lazy"></div>
+          <div class="panneau-texte"><h3>Le mouvement et la fraîcheur</h3><p>Une fontaine, un bassin ou une cascade change complètement l'ambiance d'une cour. Intégrée aux plantations, l'eau devient le point vers lequel le regard — et les invités — se tournent naturellement.</p>
+          <ul><li>Fontaines et bassins d'eau</li><li>Cascades intégrées à l'aménagement</li><li>Plantations qui encadrent le point d'eau</li></ul></div></div>
+<div class="panneau" data-tab-panel="univers" data-tab-key="lumiere">
+          <div class="panneau-media"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" alt="Maison et cour éclairées en soirée" loading="lazy"></div>
+          <div class="panneau-texte"><h3>La cour après le coucher du soleil</h3><p>Un éclairage extérieur bien pensé prolonge la saison des soirées dehors : il guide les pas dans les allées, souligne les murets et fait ressortir les textures du jardin.</p>
+          <ul><li>Éclairage extérieur intégré au plan</li><li>Mise en valeur des allées et des murets</li><li>Ambiance pour les soirées en terrasse</li></ul></div></div></div>
+  </div>
+</section>
+<section class="section" id="galerie">
+  <div class="wrap">
+    <div class="section-tete reveal"><p class="eyebrow">Galerie d'inspiration</p><h2>Des idées pour <em>votre terrain</em></h2><p>Photos d'illustration montrant les types de projets et d'ambiances possibles. Elles ne représentent pas des réalisations de l'entreprise.</p></div>
+    <div class="filtres reveal"><button type="button" class="filtre actif" data-filter="tout">Tout</button>
+<button type="button" class="filtre" data-filter="pierre">Pierre</button>
+<button type="button" class="filtre" data-filter="jardin">Jardin</button>
+<button type="button" class="filtre" data-filter="maison">Maison et cour</button></div>
+    <div class="galerie"><figure class="galerie-item reveal" data-cat="jardin"><img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1100&q=80" alt="Pelouse et plantation soignées" loading="lazy">
+        <figcaption><strong>Cour arrière verdoyante</strong><span>Type de projet : aménagement complet</span></figcaption></figure>
+<figure class="galerie-item reveal" data-cat="pierre"><img src="https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=1100&q=80" alt="Terrasse en pierre" loading="lazy">
+        <figcaption><strong>Terrasse et allées</strong><span>Type de projet : pavé et pierre</span></figcaption></figure>
+<figure class="galerie-item reveal" data-cat="jardin"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1100&q=80" alt="Plantations en bordure" loading="lazy">
+        <figcaption><strong>Massifs et plantations</strong><span>Type de projet : jardin</span></figcaption></figure>
+<figure class="galerie-item reveal" data-cat="maison"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=80" alt="Maison avec cour avant aménagée" loading="lazy">
+        <figcaption><strong>Devanture de maison</strong><span>Type de projet : aménagement avant</span></figcaption></figure>
+<figure class="galerie-item reveal" data-cat="jardin"><img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1100&q=80" alt="Jeune plantation au soleil" loading="lazy">
+        <figcaption><strong>Nouvelles plantations</strong><span>Type de projet : jardin</span></figcaption></figure>
+<figure class="galerie-item reveal" data-cat="maison"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1100&q=80" alt="Cour éclairée en soirée" loading="lazy">
+        <figcaption><strong>Ambiance du soir</strong><span>Type de projet : éclairage extérieur</span></figcaption></figure>
+<figure class="galerie-item reveal" data-cat="pierre"><img src="https://images.unsplash.com/photo-1617576683096-00fc8eecb3af?auto=format&fit=crop&w=1100&q=80" alt="Allée de jardin" loading="lazy">
+        <figcaption><strong>Allée structurée</strong><span>Type de projet : pavé et bordures</span></figcaption></figure>
+<figure class="galerie-item reveal" data-cat="jardin"><img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1100&q=80" alt="Entretien de plantation" loading="lazy">
+        <figcaption><strong>Détails de plantation</strong><span>Type de projet : jardin</span></figcaption></figure>
+<figure class="galerie-item reveal" data-cat="maison"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1100&q=80" alt="Maison et terrain aménagé" loading="lazy">
+        <figcaption><strong>Terrain résidentiel</strong><span>Type de projet : aménagement complet</span></figcaption></figure></div>
+  </div>
+<div class="comparateur reveal">
+      <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=80" alt="Image d'illustration, premier état" loading="lazy">
+      <img class="apres" src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1600&q=80" alt="Image d'illustration, second état" loading="lazy">
+      <span class="etiq g">Avant — illustration</span><span class="etiq d">Après — illustration</span>
+      <div class="ligne-curseur"></div><div class="poignee" aria-hidden="true">&lt;&gt;</div>
+      <input type="range" id="comp-range" min="0" max="100" value="50" aria-label="Comparer les deux images d'illustration">
+    </div>
+    <p class="comp-legende">Comparateur d'ambiance à titre d'illustration seulement : déplacez le curseur. Les images ne montrent pas un chantier de l'entreprise.</p>
+  </div>
+</section>
+<section class="section teinte" id="processus">
+  <div class="wrap">
+    <div class="section-tete reveal"><p class="eyebrow">Comment ça se passe</p><h2>Du premier appel à la <em>dernière pierre</em></h2><p>Un projet d'aménagement se joue autant dans la préparation que sur le chantier. Voici le parcours habituel, en quatre temps.</p></div>
+    <ol class="etapes"><li class="etape reveal" style="transition-delay:0ms"><span class="etape-num">1</span><h3>Estimation gratuite</h3><p>On se parle de votre projet et on évalue le terrain. L'estimation est gratuite, sans engagement.</p></li>
+<li class="etape reveal" style="transition-delay:90ms"><span class="etape-num">2</span><h3>Étude et plan</h3><p>Étude du terrain et plan d'aménagement : on décide ensemble des formes, des matériaux et des priorités.</p></li>
+<li class="etape reveal" style="transition-delay:180ms"><span class="etape-num">3</span><h3>Terrassement et bases</h3><p>Préparation du terrain et fondations solides, la partie invisible qui fait durer le reste.</p></li>
+<li class="etape reveal" style="transition-delay:270ms"><span class="etape-num">4</span><h3>Réalisation et finition</h3><p>Pose du pavé, murets, eau, plantations et éclairage, jusqu'au dernier détail de finition.</p></li></ol>
+    <div class="encadre reveal"><div class="encadre-chiffre">5&nbsp;%</div>
+   <div><h3>De rabais sur les matériaux</h3><p>*Offre publiée par l'entreprise : 5 % de rabais sur les matériaux si le contrat horaire est signé à l'évaluation. Une bonne raison de trancher pendant qu'on est sur place.</p></div>
+   <a class="btn btn-plein" href="#contact">Parler de mon projet</a></div>
+  </div>
+</section>
+<section class="section" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="section-tete reveal"><p class="eyebrow">Questions fréquentes</p><h2>Avant de nous appeler</h2><p>Les réponses essentielles, sans détour. Pour le reste, un appel suffit.</p></div>
+    <div class="faq reveal"><div class="faq-item"><button type="button" class="faq-q">Faites-vous le résidentiel et le commercial ?<span class="faq-plus" aria-hidden="true">+</span></button><div class="faq-r"><p>Oui. Paysagement Ménard et Gince réalise des aménagements paysagers résidentiels et commerciaux, de la cour arrière au terrain d'entreprise.</p></div></div>
+<div class="faq-item"><button type="button" class="faq-q">L'estimation est-elle vraiment gratuite ?<span class="faq-plus" aria-hidden="true">+</span></button><div class="faq-r"><p>Oui, l'estimation de votre projet est gratuite. Appelez le 450-770-2337 ou écrivez à menardgince@videotron.ca pour en discuter.</p></div></div>
+<div class="faq-item"><button type="button" class="faq-q">Que comprend un aménagement complet ?<span class="faq-plus" aria-hidden="true">+</span></button><div class="faq-r"><p>Selon votre terrain : étude et plan, terrassement, pavé uni et murets, fontaines ou bassins, plantations et éclairage extérieur. On compose le tout selon vos priorités.</p></div></div>
+<div class="faq-item"><button type="button" class="faq-q">Où êtes-vous situés ?<span class="faq-plus" aria-hidden="true">+</span></button><div class="faq-r"><p>Au 104 rue André, à Saint-Alphonse-de-Granby, et l'entreprise dessert Granby et les environs. Heures d'ouverture : du lundi au vendredi, de 8 h à 16 h.</p></div></div></div>
+  </div>
+</section>
+<section class="section sombre contact" id="contact">
+  <div class="wrap contact-grille">
+    <div class="reveal">
+      <p class="eyebrow claire">Nous joindre</p>
+      <h2>Parlons de votre terrain</h2>
+      <p class="contact-lead">Un projet d'aménagement, une entrée à refaire, une fontaine en tête ? Appelez-nous ou écrivez-nous : l'estimation est gratuite.</p>
+      <ul class="coordonnees">
+        <li><span>Téléphone</span><a href="tel:+14507702337">450-770-2337</a></li>
+        <li><span>Courriel</span><a href="mailto:menardgince@videotron.ca">menardgince@videotron.ca</a></li>
+        <li><span>Adresse</span><strong>104 rue André, Saint-Alphonse-de-Granby QC J0E 2A0</strong></li>
+        <li><span>Heures</span><strong>Lundi au vendredi, 8 h à 16 h</strong></li>
+      </ul>
+    </div>
+    <form id="form-demande" class="formulaire reveal" novalidate>
+      <h3>Demande d’estimation gratuite</h3>
+      <label>Nom complet<input type="text" name="nom" autocomplete="name" placeholder="Votre nom"></label>
+      <label>Téléphone<input type="tel" name="telephone" autocomplete="tel" placeholder="450 000-0000"></label>
+      <label>Type de demande<select name="type"><option>Estimation gratuite</option>
+<option>Aménagement paysager complet</option>
+<option>Pavé uni et murets</option>
+<option>Fontaine, bassin ou cascade</option>
+<option>Éclairage extérieur</option>
+<option>Terrassement</option>
+<option>Autre projet</option></select></label>
+      <label>Message<textarea name="message" rows="4" placeholder="Décrivez votre projet : type de terrain, idées, échéancier souhaité…"></textarea></label>
+      <button type="submit" class="btn btn-plein btn-large">Envoyer la demande</button>
+      <p id="form-msg" class="form-msg" hidden>Formulaire de démonstration — aucune information n'est transmise. Pour joindre l'entreprise, composez le 450-770-2337.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap pied">
+    <div><strong>Paysagement Ménard et Gince</strong><p>104 rue André, Saint-Alphonse-de-Granby QC J0E 2A0 · <a href="tel:+14507702337">450-770-2337</a></p></div>
+    <p class="pied-demo">Maquette de démonstration non officielle, préparée à titre de proposition de refonte. Les photos sont des images d'illustration. © <span id="annee"></span></p>
+  </div>
+</footer>
+<a class="appel-flottant" href="tel:+14507702337">Appeler le 450-770-2337</a>
+<script>
+
+(function(){
+  "use strict";
+  var loader=document.getElementById('loader');
+  function hideLoader(){ if(loader){ loader.classList.add('done'); setTimeout(function(){loader.style.display='none';},750);} }
+  window.addEventListener('load',function(){ setTimeout(hideLoader,1250); });
+  setTimeout(hideLoader,2600);
+  var nav=document.querySelector('header.nav');
+  window.addEventListener('scroll',function(){
+    if(nav){ nav.classList.toggle('defile',window.scrollY>24); }
+    var heroImg=document.querySelector('.hero-media img');
+    if(heroImg && window.scrollY<window.innerHeight){
+      heroImg.style.transform='translateY('+(window.scrollY*0.16)+'px) scale(1.08)';
+    }
+    var bar=document.getElementById('progress');
+    if(bar){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight;
+      bar.style.width=(max>0?(window.scrollY/max*100):0)+'%'; }
+  },{passive:true});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} });
+  },{threshold:0.14});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  // counters
+  var cio=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return; cio.unobserve(e.target);
+      var el=e.target, target=parseInt(el.getAttribute('data-count'),10), t0=null;
+      function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/1400,1);
+        el.textContent=Math.round(target*(1-Math.pow(1-p,3))).toLocaleString('fr-CA');
+        if(p<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  },{threshold:0.4});
+  document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+  // tabs
+  document.querySelectorAll('[data-tab-btn]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var group=btn.getAttribute('data-tab-group'), key=btn.getAttribute('data-tab-btn');
+      document.querySelectorAll('[data-tab-group="'+group+'"][data-tab-btn]').forEach(function(b){
+        b.classList.toggle('actif',b===btn); b.setAttribute('aria-selected',b===btn?'true':'false'); });
+      document.querySelectorAll('[data-tab-panel="'+group+'"]').forEach(function(p){
+        p.classList.toggle('actif',p.getAttribute('data-tab-key')===key); });
+    });
+  });
+  // gallery filter
+  document.querySelectorAll('[data-filter]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('[data-filter]').forEach(function(b){b.classList.toggle('actif',b===btn);});
+      var f=btn.getAttribute('data-filter');
+      document.querySelectorAll('.galerie-item').forEach(function(item){
+        var show=(f==='tout'||item.getAttribute('data-cat')===f);
+        item.style.display=show?'':'none';
+        if(show){ item.classList.remove('visible'); requestAnimationFrame(function(){item.classList.add('visible');}); }
+      });
+    });
+  });
+  // faq
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement, open=item.classList.contains('ouvert');
+      document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('ouvert');});
+      if(!open) item.classList.add('ouvert');
+    });
+  });
+  // form neutralise
+  var form=document.getElementById('form-demande');
+  if(form){ form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var msg=document.getElementById('form-msg');
+    if(msg){ msg.hidden=false; msg.scrollIntoView({behavior:'smooth',block:'center'}); }
+  });}
+  // mobile menu
+  var burger=document.getElementById('burger'), liens=document.getElementById('nav-liens');
+  if(burger&&liens){ burger.addEventListener('click',function(){
+    var open=liens.classList.toggle('ouvert');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  liens.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){liens.classList.remove('ouvert');});});}
+  var annee=document.getElementById('annee');
+  if(annee) annee.textContent=new Date().getFullYear();
+})();
+
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var range=document.getElementById('comp-range');
+  if(!range) return;
+  var apres=document.querySelector('.comparateur .apres');
+  var ligne=document.querySelector('.comparateur .ligne-curseur');
+  var poignee=document.querySelector('.comparateur .poignee');
+  function maj(){
+    var v=range.value;
+    apres.style.clipPath='inset(0 0 0 '+v+'%)';
+    ligne.style.left=v+'%'; poignee.style.left=v+'%';
+  }
+  range.addEventListener('input',maj); maj();
+})();
+</script>
+</body>
+</html>
