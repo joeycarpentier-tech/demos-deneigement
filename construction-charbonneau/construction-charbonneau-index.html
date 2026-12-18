@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Construction Charbonneau &amp; Fils — Entrepreneur général à L'Île-Perrot</title>
+<meta name="description" content="Construction Charbonneau &amp; Fils, entrepreneur général à L'Île-Perrot. Rénovation résidentielle et commerciale, cuisine, salle de bain, sous-sol, planchers et finitions. Vaudreuil-Soulanges, Montérégie-Ouest, Montréal et environs. 514-755-4501.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--charbon:#16130f;--charbon2:#211c16;--ardoise:#2e2a24;--ardoise2:#3d372e;
+--cuivre:#b87333;--cuivre2:#d99a5c;--cuivre3:#f0c49a;--bois:#c89b6a;--bois2:#e6cba4;
+--creme:#f6f0e6;--creme2:#efe5d4;--papier:#fbf7ef;--encre:#241e16;--gris:#6f6455;--gris2:#9a8c78;
+--ligne:rgba(36,30,22,.14);--lignec:rgba(246,240,230,.16);
+--rayon:22px;--ombre:0 34px 80px rgba(22,19,15,.28);--ombre2:0 16px 42px rgba(22,19,15,.14);
+--ft:"Bricolage Grotesque",system-ui,sans-serif;--fx:"Public Sans",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fx);color:var(--encre);background:var(--papier);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--cuivre);color:#fff}
+h1,h2,h3,h4{font-family:var(--ft);line-height:1.02;letter-spacing:-.015em}
+.conteneur{width:min(1260px,92%);margin:0 auto}
+:focus-visible{outline:3px solid var(--cuivre2);outline-offset:3px;border-radius:6px}
+#loader{position:fixed;inset:0;z-index:3000;background:radial-gradient(1000px 620px at 50% 30%,#33291d,var(--charbon) 74%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:var(--creme);overflow:hidden;animation:loaderFailsafe .6s ease 3.4s forwards}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#loader.sortie{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility .55s}
+.loader-grille{position:absolute;inset:0;background-image:linear-gradient(rgba(246,240,230,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(246,240,230,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(720px 460px at 50% 46%,#000,transparent 78%)}
+.loader-scene{position:relative;z-index:2;width:min(440px,88vw)}
+.loader-scene svg{width:100%;height:auto;overflow:visible}
+.poutre{fill:none;stroke-linecap:square;stroke-dasharray:340;stroke-dashoffset:340;animation:poutreTrace .55s cubic-bezier(.4,.05,.3,1) both}
+.poutre-bois{stroke:var(--bois);stroke-width:9}
+.poutre-cuivre{stroke:var(--cuivre2);stroke-width:7}
+.poutre-claire{stroke:var(--creme);stroke-width:5;opacity:.9}
+.p1{animation-delay:.05s}.p2{animation-delay:.22s}.p3{animation-delay:.4s}.p4{animation-delay:.58s}
+.p5{animation-delay:.76s}.p6{animation-delay:.94s}.p7{animation-delay:1.1s}.p8{animation-delay:1.24s}
+@keyframes poutreTrace{to{stroke-dashoffset:0}}
+.loader-fenetre{fill:rgba(217,154,92,.0);stroke:var(--cuivre3);stroke-width:4;opacity:0;animation:fenetreAllume .5s ease 1.38s both}
+@keyframes fenetreAllume{from{opacity:0;fill:rgba(217,154,92,0)}to{opacity:1;fill:rgba(217,154,92,.38)}}
+.loader-porte{fill:rgba(200,155,106,.0);stroke:var(--bois2);stroke-width:4;opacity:0;animation:portePose .45s ease 1.5s both}
+@keyframes portePose{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none;fill:rgba(200,155,106,.22)}}
+.loader-nom{position:relative;z-index:2;text-align:center;padding:0 16px;animation:loaderMonte .7s cubic-bezier(.2,.9,.25,1.15) .25s both}
+.loader-nom .ln-grand{font-family:var(--ft);font-weight:800;font-size:clamp(27px,5.6vw,44px);text-transform:uppercase;line-height:.98}
+.loader-nom .ln-grand em{font-style:normal;color:var(--cuivre2)}
+.loader-nom small{display:block;font-family:var(--fm);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--bois2);margin-top:9px}
+@keyframes loaderMonte{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.loader-barre{position:relative;z-index:2;width:min(440px,88vw);height:6px;border-radius:99px;background:rgba(246,240,230,.14);overflow:hidden}
+.loader-barre i{display:block;height:100%;width:4%;border-radius:99px;background:linear-gradient(90deg,var(--cuivre),var(--cuivre2),var(--bois2));animation:barreCharge 1.9s cubic-bezier(.45,.05,.35,1) both}
+@keyframes barreCharge{from{width:4%}to{width:100%}}
+.loader-texte{position:relative;z-index:2;font-family:var(--fm);font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gris2);text-align:center;padding:0 16px;animation:loaderMonte .7s ease .45s both}
+.loader-texte b{color:var(--cuivre2)}
+.bandeau-maquette{background:var(--charbon);color:var(--gris2);text-align:center;font-family:var(--fm);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:8px 14px}
+.bandeau-maquette b{color:var(--cuivre2);font-weight:600}
+header{position:sticky;top:0;z-index:900;background:rgba(22,19,15,.94);backdrop-filter:blur(14px);color:var(--creme);border-bottom:1px solid var(--lignec);transition:box-shadow .3s}
+header.defile{box-shadow:0 18px 44px rgba(22,19,15,.45)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:nowrap}
+.logo{display:flex;align-items:center;gap:12px;flex:none;min-width:0}
+.logo-badge{width:48px;height:48px;flex:none;border-radius:8px;background:linear-gradient(150deg,var(--cuivre2),var(--cuivre) 58%,#8a5322);display:grid;place-items:center;box-shadow:0 12px 26px rgba(184,115,51,.42),inset 0 2px 0 rgba(255,255,255,.4);position:relative;overflow:hidden}
+.logo-badge::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(22,19,15,.14) 10px 11px)}
+.logo-badge svg{position:relative;z-index:1}
+.logo-nom{font-family:var(--ft);font-weight:800;font-size:20px;text-transform:uppercase;line-height:.96;white-space:nowrap}
+.logo-nom em{font-style:normal;color:var(--cuivre2)}
+.logo-nom small{display:block;font-family:var(--fm);font-weight:500;font-size:9px;letter-spacing:.3em;color:var(--bois2);text-transform:uppercase;margin-top:4px;white-space:nowrap}
+nav.principal{display:flex;gap:27px;font-weight:600;font-size:15px}
+nav.principal a{position:relative;padding:4px 0;color:#e6dac6;white-space:nowrap}
+nav.principal a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--cuivre2);border-radius:2px;transition:width .3s}
+nav.principal a:hover::after{width:100%}
+.header-tel{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--cuivre2),var(--cuivre) 62%,#8a5322);color:#fff;font-weight:800;font-size:15.5px;padding:11px 18px;border-radius:10px;white-space:nowrap;flex:none;box-shadow:0 12px 28px rgba(184,115,51,.42);transition:transform .25s,box-shadow .25s}
+.header-tel:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(184,115,51,.52)}
+.header-tel svg{flex:none}
+@media(max-width:1080px){nav.principal{display:none}}
+@media(max-width:640px){
+.header-in{gap:8px;padding:9px 0;flex-wrap:nowrap}
+.logo{gap:8px}
+.logo-badge{width:34px;height:34px;border-radius:7px}
+.logo-nom{font-size:12.5px;white-space:nowrap}
+.logo-nom small{font-size:7.5px;letter-spacing:.2em;margin-top:2px;white-space:nowrap}
+.header-tel{font-size:12.5px;padding:9px 11px;gap:6px;white-space:nowrap;border-radius:8px}
+.header-tel svg{width:14px;height:14px}
+}
+@media(max-width:380px){.logo-nom{font-size:11px}.header-tel{font-size:11.5px;padding:8px 9px}}
+.hero{position:relative;background:radial-gradient(1150px 660px at 84% -12%,#4a3823,transparent 60%),radial-gradient(820px 540px at -12% 112%,#3a2d1d,transparent 56%),linear-gradient(158deg,var(--charbon2),var(--charbon) 72%);color:var(--creme);overflow:hidden}
+.hero-grille-fond{position:absolute;inset:0;background-image:linear-gradient(rgba(246,240,230,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(246,240,230,.035) 1px,transparent 1px);background-size:52px 52px;pointer-events:none}
+.hero-lueur{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(217,154,92,.24),transparent 66%);top:-180px;right:-120px;pointer-events:none;animation:lueurRespire 7s ease-in-out infinite}
+@keyframes lueurRespire{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.14);opacity:1}}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.04fr .96fr;gap:56px;align-items:center;padding:78px 0 92px}
+.sur-titre{display:inline-flex;align-items:center;gap:10px;font-family:var(--fm);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--cuivre3);border:1px solid rgba(217,154,92,.42);background:rgba(184,115,51,.13);padding:8px 15px;border-radius:99px;margin-bottom:24px}
+.sur-titre i{width:8px;height:8px;border-radius:2px;background:var(--cuivre2);flex:none;transform:rotate(45deg);animation:pulseCarre 1.9s ease-in-out infinite}
+@keyframes pulseCarre{0%,100%{box-shadow:0 0 0 0 rgba(217,154,92,.55)}50%{box-shadow:0 0 0 8px rgba(217,154,92,0)}}
+.hero h1{font-size:clamp(41px,5.7vw,70px);font-weight:800;text-transform:uppercase;color:#fff}
+.hero h1 .accent{background:linear-gradient(94deg,var(--cuivre3),var(--cuivre2) 55%,var(--bois));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .souligne{position:relative;display:inline-block}
+.hero h1 .souligne svg{position:absolute;left:0;bottom:-9px;width:100%;height:12px;overflow:visible}
+.hero h1 .souligne path{stroke:var(--cuivre);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:440;animation:souligneTrace 1.1s ease 1s both}
+@keyframes souligneTrace{to{stroke-dashoffset:0}}
+.hero-sous{margin-top:27px;font-size:18.5px;color:#d8c9ae;max-width:570px}
+.hero-sous b{color:#fff;font-weight:700}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:35px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:16px;padding:15px 27px;border-radius:12px;transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer;border:0;font-family:var(--fx)}
+.btn-cuivre{background:linear-gradient(135deg,var(--cuivre2),var(--cuivre) 62%,#8a5322);color:#fff;box-shadow:0 17px 38px rgba(184,115,51,.45)}
+.btn-cuivre:hover{transform:translateY(-3px);box-shadow:0 23px 46px rgba(184,115,51,.55)}
+.btn-contour{background:transparent;color:var(--creme);border:1.5px solid rgba(246,240,230,.4)}
+.btn-contour:hover{border-color:var(--cuivre2);color:#fff;transform:translateY(-3px)}
+.btn-sombre{background:var(--charbon);color:var(--creme);box-shadow:0 16px 34px rgba(22,19,15,.3)}
+.btn-sombre:hover{transform:translateY(-3px);background:var(--ardoise)}
+.hero-preuves{display:flex;flex-wrap:wrap;gap:11px 27px;margin-top:37px;font-size:14.5px;color:#bfae92;font-weight:600}
+.hero-preuves span{display:inline-flex;align-items:center;gap:8px}
+.hero-preuves span::before{content:"";width:17px;height:17px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d99a5c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat}
+.hero-visuel{position:relative}
+.hero-photo{border-radius:14px;overflow:hidden;box-shadow:var(--ombre);border:1px solid rgba(246,240,230,.22);position:relative}
+.hero-photo img{width:100%;height:540px;object-fit:cover;transform:scale(1.07);will-change:transform}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(202deg,transparent 42%,rgba(22,19,15,.62));pointer-events:none}
+.hero-cadre{position:absolute;inset:-16px auto auto -16px;width:120px;height:120px;border-top:4px solid var(--cuivre);border-left:4px solid var(--cuivre);border-radius:14px 0 0 0;pointer-events:none}
+.hero-carte{position:absolute;left:-28px;bottom:36px;background:rgba(251,247,239,.97);color:var(--encre);border-radius:14px;padding:19px 21px;box-shadow:var(--ombre);max-width:330px;animation:flotte 5.5s ease-in-out infinite}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.hero-carte .hc-titre{font-family:var(--fm);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--cuivre);font-weight:600}
+.hero-carte .hc-texte{font-family:var(--ft);font-weight:800;font-size:20px;line-height:1.14;margin-top:5px}
+.hero-carte .hc-sous{font-size:13.5px;color:var(--gris);margin-top:5px;line-height:1.55}
+.hero-pastille{position:absolute;top:24px;right:-14px;background:linear-gradient(140deg,var(--cuivre2),var(--cuivre));color:#fff;border-radius:12px;padding:14px 18px;box-shadow:0 20px 42px rgba(184,115,51,.48);animation:flotte 6.5s ease-in-out infinite reverse}
+.hero-pastille .hp-grand{font-family:var(--ft);font-weight:800;font-size:22px;line-height:1}
+.hero-pastille .hp-petit{font-size:11.5px;font-weight:600;opacity:.94;margin-top:3px;max-width:170px;line-height:1.4}
+@media(max-width:1040px){.hero-in{grid-template-columns:1fr;gap:48px;padding:56px 0 72px}.hero-photo img{height:390px}.hero-carte{left:14px;bottom:16px}.hero-pastille{right:14px}.hero-cadre{display:none}}
+.marquee{background:linear-gradient(90deg,var(--cuivre),var(--bois) 55%,var(--cuivre));color:#fff;overflow:hidden;padding:14px 0;transform:rotate(-.55deg) scale(1.02);box-shadow:0 16px 38px rgba(184,115,51,.36);position:relative;z-index:3}
+.marquee-piste{display:flex;width:max-content;animation:marqueeDefile 32s linear infinite}
+.marquee:hover .marquee-piste{animation-play-state:paused}
+@keyframes marqueeDefile{to{transform:translateX(-50%)}}
+.marquee span{font-family:var(--ft);font-weight:800;text-transform:uppercase;font-size:16px;letter-spacing:.05em;padding:0 23px;white-space:nowrap;display:inline-flex;align-items:center;gap:46px}
+.marquee span::after{content:"";width:9px;height:9px;background:rgba(255,255,255,.8);transform:rotate(45deg);flex:none}
+section{padding:94px 0}
+.sec-tete{max-width:780px;margin-bottom:54px}
+.sec-tete.centre{margin-left:auto;margin-right:auto;text-align:center}
+.sec-sur{font-family:var(--fm);font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--cuivre);font-weight:600;display:inline-flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec-sur::before{content:"";width:36px;height:3px;background:var(--cuivre);border-radius:2px}
+.sec-tete.centre .sec-sur::after{content:"";width:36px;height:3px;background:var(--cuivre);border-radius:2px}
+.sec-titre{font-size:clamp(33px,4.5vw,52px);font-weight:800;text-transform:uppercase}
+.sec-titre .accent{color:var(--cuivre)}
+.sec-texte{margin-top:17px;font-size:17.5px;color:var(--gris)}
+.revele{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.25,1)}
+.revele.visible{opacity:1;transform:none}
+.revele.d1{transition-delay:.09s}.revele.d2{transition-delay:.18s}.revele.d3{transition-delay:.27s}.revele.d4{transition-delay:.36s}.revele.d5{transition-delay:.45s}
+@media(prefers-reduced-motion:reduce){.revele{opacity:1;transform:none;transition:none}.marquee-piste,.hero-carte,.hero-pastille,.hero-lueur{animation:none}}
+</style>
+</head>
+<body>
+<div id="loader" role="status" aria-label="Chargement">
+ <div class="loader-grille"></div>
+ <div class="loader-scene" aria-hidden="true">
+ <svg viewBox="0 0 440 250">
+ <line class="poutre poutre-bois p1" x1="60" y1="228" x2="380" y2="228"></line>
+ <line class="poutre poutre-bois p2" x1="92" y1="228" x2="92" y2="118"></line>
+ <line class="poutre poutre-bois p3" x1="348" y1="228" x2="348" y2="118"></line>
+ <line class="poutre poutre-cuivre p4" x1="70" y1="124" x2="220" y2="34"></line>
+ <line class="poutre poutre-cuivre p5" x1="370" y1="124" x2="220" y2="34"></line>
+ <line class="poutre poutre-claire p6" x1="92" y1="118" x2="348" y2="118"></line>
+ <line class="poutre poutre-claire p7" x1="220" y1="118" x2="220" y2="52"></line>
+ <line class="poutre poutre-bois p8" x1="150" y1="228" x2="150" y2="118"></line>
+ <rect class="loader-fenetre" x="262" y="146" width="54" height="48" rx="3"></rect>
+ <line x1="289" y1="146" x2="289" y2="194" stroke="#f0c49a" stroke-width="3" opacity=".7"></line>
+ <rect class="loader-porte" x="182" y="158" width="46" height="70" rx="3"></rect>
+ </svg>
+ </div>
+ <div class="loader-nom">
+ <div class="ln-grand">Charbonneau <em>&amp; Fils</em></div>
+ <small>Construction — L'Île-Perrot</small>
+ </div>
+ <div class="loader-barre"><i></i></div>
+ <div class="loader-texte">On monte la <b>charpente</b> de votre projet</div>
+</div>
+<div class="bandeau-maquette">Maquette de démonstration — <b>Construction Charbonneau &amp; Fils</b></div>
+<header id="entete">
+ <div class="conteneur header-in">
+ <a class="logo" href="#haut" aria-label="Construction Charbonneau et Fils — accueil">
+ <span class="logo-badge" aria-hidden="true">
+ <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 11 12 3l9 8"></path><path d="M6 9.5V21h12V9.5"></path><path d="M10 21v-6h4v6"></path></svg>
+ </span>
+ <span class="logo-nom">Charbonneau <em>&amp; Fils</em><small>Construction · L'Île-Perrot</small></span>
+ </a>
+ <nav class="principal" aria-label="Navigation principale">
+ <a href="#projets">Projets</a>
+ <a href="#services">Services</a>
+ <a href="#avant-apres">Avant / après</a>
+ <a href="#zone">Zone desservie</a>
+ <a href="#partenaires">Partenaires</a>
+ </nav>
+ <a class="header-tel" href="tel:+15147554501">
+ <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"></path></svg>
+ 514-755-4501
+ </a>
+ </div>
+</header>
+<main id="haut">
+<section class="hero" style="padding:0">
+ <div class="hero-grille-fond"></div>
+ <div class="hero-lueur"></div>
+ <div class="conteneur hero-in">
+ <div>
+ <span class="sur-titre"><i></i> Entrepreneur général — L'Île-Perrot</span>
+ <h1>On rénove, on construit, <span class="accent">on finit</span> <span class="souligne">proprement<svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 80 3, 210 3, 297 8"></path></svg></span>.</h1>
+ <p class="hero-sous">Cuisine, salle de bain, sous-sol, planchers et finitions : <b>Construction Charbonneau &amp; Fils</b> prend en charge votre projet de rénovation résidentielle ou commerciale, de la première démolition à la dernière moulure. L'entreprise se dit forte de <b>plus de 20 ans d'expérience</b> dans le métier.</p>
+ <div class="hero-cta">
+ <a class="btn btn-cuivre" href="#soumission">Demander une soumission
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+ </a>
+ <a class="btn btn-contour" href="#projets">Choisir mon type de projet</a>
+ </div>
+ <div class="hero-preuves">
+ <span>Résidentiel et commercial</span>
+ <span>Intérieur et extérieur</span>
+ <span>Vaudreuil-Soulanges · Montérégie-Ouest · Montréal</span>
+ </div>
+ </div>
+ <div class="hero-visuel revele d1">
+ <div class="hero-cadre" aria-hidden="true"></div>
+ <div class="hero-photo">
+ <img id="heroImage" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="Maison rénovée avec finitions soignées" fetchpriority="high">
+ </div>
+ <div class="hero-pastille">
+ <div class="hp-grand">20 ans et plus</div>
+ <div class="hp-petit">d'expérience, selon l'entreprise</div>
+ </div>
+ <div class="hero-carte">
+ <div class="hc-titre">Un seul interlocuteur</div>
+ <div class="hc-texte">Du gypse aux moulures, tout passe par la même équipe.</div>
+ <div class="hc-sous">Portes et fenêtres, planchers, aménagements intérieurs et extérieurs : un projet, un suivi, une finition.</div>
+ </div>
+ </div>
+ </div>
+</section>
+<div class="marquee" aria-hidden="true">
+ <div class="marquee-piste" id="marqueePiste"></div>
+</div>
+<style>
+.projets{background:linear-gradient(180deg,var(--papier),var(--creme) 70%)}
+.onglets{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.onglet{font-family:var(--ft);font-weight:800;font-size:16.5px;text-transform:uppercase;letter-spacing:.02em;padding:14px 24px;border-radius:12px;border:1.5px solid var(--ligne);background:#fff;color:var(--ardoise);cursor:pointer;transition:all .28s;display:inline-flex;align-items:center;gap:10px}
+.onglet svg{flex:none}
+.onglet:hover{transform:translateY(-3px);border-color:var(--cuivre2);box-shadow:var(--ombre2)}
+.onglet.actif{background:linear-gradient(140deg,var(--charbon2),var(--charbon));color:var(--creme);border-color:var(--charbon);box-shadow:0 18px 38px rgba(22,19,15,.34)}
+.onglet.actif svg{stroke:var(--cuivre2)}
+.projet-panneau{display:grid;grid-template-columns:1.02fr .98fr;gap:0;background:#fff;border:1px solid var(--ligne);border-radius:var(--rayon);overflow:hidden;box-shadow:var(--ombre2)}
+.projet-media{position:relative;min-height:520px;overflow:hidden}
+.projet-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .55s ease,transform 6s ease}
+.projet-media img.zoom{transform:scale(1.07)}
+.projet-media::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 46%,rgba(22,19,15,.66))}
+.projet-etiquette{position:absolute;left:24px;bottom:24px;z-index:2;color:#fff}
+.projet-etiquette .pe-sur{font-family:var(--fm);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--cuivre3)}
+.projet-etiquette .pe-nom{font-family:var(--ft);font-weight:800;font-size:30px;text-transform:uppercase;line-height:1.02;margin-top:4px}
+.projet-corps{padding:46px 46px 42px;display:flex;flex-direction:column}
+.projet-corps h3{font-size:clamp(27px,3vw,36px);font-weight:800;text-transform:uppercase}
+.projet-corps h3 .accent{color:var(--cuivre)}
+.projet-desc{margin-top:15px;color:var(--gris);font-size:17px}
+.projet-liste{list-style:none;margin-top:24px;display:grid;gap:12px}
+.projet-liste li{display:flex;gap:12px;align-items:flex-start;font-weight:600;color:var(--ardoise);font-size:15.5px}
+.projet-liste li::before{content:"";width:20px;height:20px;flex:none;margin-top:2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b87333' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat}
+.projet-pied{margin-top:auto;padding-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.projet-note{font-family:var(--fm);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris2)}
+.fondu{animation:fonduMontee .55s cubic-bezier(.2,.8,.25,1) both}
+@keyframes fonduMontee{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:960px){.projet-panneau{grid-template-columns:1fr}.projet-media{min-height:330px}.projet-corps{padding:34px 26px 32px}}
+.services{background:var(--charbon);color:var(--creme);position:relative;overflow:hidden}
+.services::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(246,240,230,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(246,240,230,.03) 1px,transparent 1px);background-size:52px 52px;pointer-events:none}
+.services .conteneur{position:relative;z-index:1}
+.services .sec-titre{color:#fff}
+.services .sec-texte{color:#c4b294}
+.grille-services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.carte-service{background:linear-gradient(165deg,rgba(246,240,230,.06),rgba(246,240,230,.02));border:1px solid var(--lignec);border-radius:16px;padding:30px 26px;transition:transform .32s,border-color .32s,background .32s;position:relative;overflow:hidden}
+.carte-service::after{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,var(--cuivre),var(--cuivre2));transition:width .4s}
+.carte-service:hover{transform:translateY(-7px);border-color:rgba(217,154,92,.55);background:linear-gradient(165deg,rgba(217,154,92,.12),rgba(246,240,230,.03))}
+.carte-service:hover::after{width:100%}
+.cs-icone{width:56px;height:56px;border-radius:12px;background:linear-gradient(145deg,rgba(217,154,92,.26),rgba(184,115,51,.14));border:1px solid rgba(217,154,92,.4);display:grid;place-items:center;margin-bottom:19px}
+.carte-service h3{font-size:20px;font-weight:800;text-transform:uppercase;color:#fff;line-height:1.1}
+.carte-service p{margin-top:10px;font-size:14.5px;color:#c4b294;line-height:1.6}
+.cs-lien{display:inline-flex;align-items:center;gap:7px;margin-top:17px;font-weight:700;font-size:14px;color:var(--cuivre2)}
+.cs-lien::after{content:"\2192";transition:transform .3s}
+.cs-lien:hover::after{transform:translateX(4px)}
+@media(max-width:1080px){.grille-services{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grille-services{grid-template-columns:1fr}}
+.processus{background:var(--papier)}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:etape}
+.etape{background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:32px 27px;position:relative;transition:transform .3s,box-shadow .3s}
+.etape:hover{transform:translateY(-6px);box-shadow:var(--ombre2)}
+.etape-num{font-family:var(--ft);font-weight:800;font-size:52px;line-height:1;color:transparent;-webkit-text-stroke:2px var(--cuivre2)}
+.etape h3{font-size:20px;font-weight:800;text-transform:uppercase;margin-top:15px}
+.etape p{margin-top:9px;color:var(--gris);font-size:15px}
+.etape::before{content:"";position:absolute;top:44px;right:-14px;width:12px;height:12px;border-top:3px solid var(--bois);border-right:3px solid var(--bois);transform:rotate(45deg);z-index:2}
+.etape:last-child::before{display:none}
+@media(max-width:1080px){.etapes{grid-template-columns:repeat(2,1fr)}.etape::before{display:none}}
+@media(max-width:600px){.etapes{grid-template-columns:1fr}}
+.avant-apres{background:linear-gradient(180deg,var(--creme),var(--creme2))}
+.aa-cadre{position:relative;border-radius:var(--rayon);overflow:hidden;box-shadow:var(--ombre);border:1px solid var(--ligne);aspect-ratio:16/8.2;background:var(--charbon);touch-action:none;user-select:none}
+.aa-cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.aa-avant{filter:grayscale(.92) sepia(.34) brightness(.62) contrast(1.06)}
+.aa-apres-wrap{position:absolute;inset:0;overflow:hidden}
+.aa-apres-wrap img{width:100%;height:100%}
+.aa-ligne{position:absolute;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--cuivre3),var(--cuivre));transform:translateX(-50%);z-index:4;box-shadow:0 0 26px rgba(0,0,0,.5)}
+.aa-poignee{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,var(--cuivre2),var(--cuivre));border:3px solid #fff;display:grid;place-items:center;box-shadow:0 16px 36px rgba(22,19,15,.5);cursor:ew-resize}
+.aa-etiquette{position:absolute;top:22px;z-index:3;font-family:var(--fm);font-size:11px;letter-spacing:.26em;text-transform:uppercase;padding:8px 15px;border-radius:99px;background:rgba(22,19,15,.72);color:var(--creme);backdrop-filter:blur(6px)}
+.aa-etiquette.gauche{left:22px}
+.aa-etiquette.droite{right:22px;background:rgba(184,115,51,.88);color:#fff}
+.aa-controle{margin-top:26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.aa-controle label{font-family:var(--fm);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+.aa-controle input[type=range]{flex:1;min-width:200px;accent-color:var(--cuivre);height:6px;cursor:pointer}
+.aa-pourcent{font-family:var(--ft);font-weight:800;font-size:21px;color:var(--cuivre);min-width:64px;text-align:right}
+.aa-legende{margin-top:14px;color:var(--gris);font-size:14.5px}
+@media(max-width:760px){.aa-cadre{aspect-ratio:4/3.4}}
+</style>
+<section class="projets" id="projets">
+ <div class="conteneur">
+ <div class="sec-tete revele">
+ <span class="sec-sur">Par type de projet</span>
+ <h2 class="sec-titre">Quel chantier <span class="accent">préparez-vous</span> ?</h2>
+ <p class="sec-texte">Choisissez votre projet : on vous montre ce que l'équipe prend en charge pour ce type de travaux, du gros œuvre aux finitions.</p>
+ </div>
+ <div class="onglets revele" role="tablist" aria-label="Types de projet">
+ <button class="onglet actif" type="button" data-projet="cuisine" role="tab" aria-selected="true">
+ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b87333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M4 10v10h16V10M9 20v-5h6v5"></path></svg>
+ Cuisine</button>
+ <button class="onglet" type="button" data-projet="bain" role="tab" aria-selected="false">
+ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b87333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2zM6 12V6a2 2 0 0 1 4 0"></path></svg>
+ Salle de bain</button>
+ <button class="onglet" type="button" data-projet="soussol" role="tab" aria-selected="false">
+ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b87333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-6l7-5 7 5v6M9 20v-4h6v4"></path></svg>
+ Sous-sol</button>
+ <button class="onglet" type="button" data-projet="commercial" role="tab" aria-selected="false">
+ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b87333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20M8 7h2m-2 4h2m-2 4h2m4-8h0m0 4h0m0 4h0"></path></svg>
+ Commercial</button>
+ </div>
+ <div class="projet-panneau revele">
+ <div class="projet-media">
+ <img id="projetImage" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&amp;w=1500&amp;auto=format&amp;fit=crop" alt="Cuisine rénovée lumineuse">
+ <div class="projet-etiquette">
+ <div class="pe-sur" id="projetSur">Rénovation résidentielle</div>
+ <div class="pe-nom" id="projetNom">Cuisine</div>
+ </div>
+ </div>
+ <div class="projet-corps" id="projetCorps">
+ <h3 id="projetTitre">Une cuisine <span class="accent">refaite de fond en comble</span></h3>
+ <p class="projet-desc" id="projetDesc">On démolit, on repense la disposition, on refait les surfaces et on finit au quart de tour : armoires, comptoirs, plancher, moulures. Vous récupérez une pièce qui travaille aussi bien qu'elle paraît.</p>
+ <ul class="projet-liste" id="projetListe"></ul>
+ <div class="projet-pied">
+ <a class="btn btn-cuivre" href="#soumission" id="projetCta">Demander une soumission cuisine</a>
+ <span class="projet-note" id="projetNote">Résidentiel · Intérieur</span>
+ </div>
+ </div>
+ </div>
+ </div>
+</section>
+<section class="services" id="services">
+ <div class="conteneur">
+ <div class="sec-tete revele">
+ <span class="sec-sur">Nos services</span>
+ <h2 class="sec-titre">Entrepreneur général, <span class="accent">un chantier à la fois</span></h2>
+ <p class="sec-texte">Rénovation résidentielle et commerciale, aménagements intérieurs et extérieurs : voici ce que Construction Charbonneau &amp; Fils prend en charge.</p>
+ </div>
+ <div class="grille-services">
+ <article class="carte-service revele">
+ <div class="cs-icone"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#d99a5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M4 10v10h16V10M9 20v-5h6v5"></path></svg></div>
+ <h3>Cuisines</h3>
+ <p>Rénovation complète ou partielle : disposition, armoires, surfaces, plancher et finitions qui se tiennent.</p>
+ <a class="cs-lien" href="#soumission">Parler de ma cuisine</a>
+ </article>
+ <article class="carte-service revele d1">
+ <div class="cs-icone"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#d99a5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2zM6 12V6a2 2 0 0 1 4 0"></path></svg></div>
+ <h3>Salles de bain</h3>
+ <p>Douche, bain, céramique, vanité : une salle de bain refaite proprement, étanche et durable.</p>
+ <a class="cs-lien" href="#soumission">Parler de ma salle de bain</a>
+ </article>
+ <article class="carte-service revele d2">
+ <div class="cs-icone"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#d99a5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-6l7-5 7 5v6M9 20v-4h6v4"></path></svg></div>
+ <h3>Aménagement de sous-sol</h3>
+ <p>Division des pièces, gypse, planchers et finitions : transformez le sous-sol en vrai espace de vie.</p>
+ <a class="cs-lien" href="#soumission">Parler de mon sous-sol</a>
+ </article>
+ <article class="carte-service revele d3">
+ <div class="cs-icone"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#d99a5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18M3 12h18M3 7h18M7 7v5m6-5v5m6-5v5M10 12v5m7-5v5"></path></svg></div>
+ <h3>Planchers et finitions</h3>
+ <p>Planchers, moulures et finitions intérieures posés avec soin, jusqu'au dernier détail.</p>
+ <a class="cs-lien" href="#soumission">Parler de mes planchers</a>
+ </article>
+ <article class="carte-service revele">
+ <div class="cs-icone"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#d99a5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20"></path></svg></div>
+ <h3>Rénovation commerciale</h3>
+ <p>Locaux commerciaux rénovés et aménagés pour rouvrir vite, sans sacrifier la qualité d'exécution.</p>
+ <a class="cs-lien" href="#soumission">Parler de mon local</a>
+ </article>
+ <article class="carte-service revele d1">
+ <div class="cs-icone"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#d99a5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V10l6-6 6 6v11M10 21v-5h4v5M12 4v3"></path></svg></div>
+ <h3>Aménagements intérieurs et extérieurs</h3>
+ <p>À l'intérieur comme à l'extérieur, on aménage des espaces pensés pour durer et pour vivre.</p>
+ <a class="cs-lien" href="#soumission">Parler de mon aménagement</a>
+ </article>
+ <article class="carte-service revele d2">
+ <div class="cs-icone"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#d99a5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-9 9H5v-6l9-9zM12 6l6 6"></path></svg></div>
+ <h3>Réparation de gypse et murs</h3>
+ <p>Trous, fissures, dégâts : réparation de gypse et de murs, joints tirés et surfaces prêtes à peindre.</p>
+ <a class="cs-lien" href="#soumission">Parler de ma réparation</a>
+ </article>
+ <article class="carte-service revele d3">
+ <div class="cs-icone"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#d99a5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M12 3v18M4 12h16"></path></svg></div>
+ <h3>Portes et fenêtres</h3>
+ <p>Remplacement de portes et de fenêtres, installé de niveau, étanche et bien fini tout le tour.</p>
+ <a class="cs-lien" href="#soumission">Parler de mes portes et fenêtres</a>
+ </article>
+ </div>
+ </div>
+</section>
+<section class="processus" id="processus">
+ <div class="conteneur">
+ <div class="sec-tete centre revele">
+ <span class="sec-sur">Comment ça se passe</span>
+ <h2 class="sec-titre">Quatre étapes, <span class="accent">zéro surprise</span></h2>
+ <p class="sec-texte">Un projet de rénovation, ça se mène comme un chantier : dans l'ordre, avec un suivi clair du début à la fin.</p>
+ </div>
+ <div class="etapes">
+ <article class="etape revele"><div class="etape-num">01</div><h3>On se parle</h3><p>Vous décrivez votre projet par téléphone ou avec le formulaire : pièce, ampleur des travaux, échéancier souhaité.</p></article>
+ <article class="etape revele d1"><div class="etape-num">02</div><h3>Visite et soumission</h3><p>On vient voir l'espace, on prend les mesures et on vous remet une soumission claire pour les travaux convenus.</p></article>
+ <article class="etape revele d2"><div class="etape-num">03</div><h3>Le chantier</h3><p>Démolition, construction, finitions : l'équipe avance étape par étape et vous tient au courant.</p></article>
+ <article class="etape revele d3"><div class="etape-num">04</div><h3>La livraison</h3><p>On fait le tour ensemble, on ajuste les derniers détails et on vous laisse une pièce prête à vivre.</p></article>
+ </div>
+ </div>
+</section>
+<section class="avant-apres" id="avant-apres">
+ <div class="conteneur">
+ <div class="sec-tete revele">
+ <span class="sec-sur">Avant / après</span>
+ <h2 class="sec-titre">Glissez pour voir <span class="accent">la différence</span></h2>
+ <p class="sec-texte">Une pièce fatiguée d'un côté, la même lumière et les mêmes volumes de l'autre : c'est exactement le genre de transformation qu'une rénovation bien menée produit.</p>
+ </div>
+ <div class="aa-cadre revele" id="aaCadre">
+ <img class="aa-avant" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&amp;w=1800&amp;auto=format&amp;fit=crop" alt="Pièce avant rénovation, image assombrie à titre d'illustration">
+ <div class="aa-apres-wrap" id="aaApres">
+ <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&amp;w=1800&amp;auto=format&amp;fit=crop" alt="Pièce rénovée lumineuse avec finitions soignées">
+ </div>
+ <span class="aa-etiquette gauche">Avant</span>
+ <span class="aa-etiquette droite">Après</span>
+ <div class="aa-ligne" id="aaLigne">
+ <div class="aa-poignee" aria-hidden="true">
+ <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"></path></svg>
+ </div>
+ </div>
+ </div>
+ <div class="aa-controle revele">
+ <label for="aaCurseur">Curseur avant / après</label>
+ <input type="range" id="aaCurseur" min="4" max="96" value="58" aria-label="Position du curseur avant après">
+ <span class="aa-pourcent" id="aaPourcent">58 %</span>
+ </div>
+ <p class="aa-legende">Illustration du principe avant / après. Votre projet, lui, commence par un appel au <a href="tel:+15147554501" style="font-weight:800;color:var(--cuivre)">514-755-4501</a>.</p>
+ </div>
+</section>
+<style>
+.galerie{background:var(--papier)}
+.grille-galerie{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:16px}
+.gal-item{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid var(--ligne)}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.25,1)}
+.gal-item:hover img{transform:scale(1.09)}
+.gal-item::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 48%,rgba(22,19,15,.72));opacity:.85;transition:opacity .35s}
+.gal-item:hover::after{opacity:1}
+.gal-legende{position:absolute;left:18px;bottom:15px;z-index:2;color:#fff}
+.gal-legende .gl-sur{font-family:var(--fm);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--cuivre3)}
+.gal-legende .gl-nom{font-family:var(--ft);font-weight:800;font-size:19px;text-transform:uppercase;line-height:1.05;margin-top:2px}
+.gal-large{grid-column:span 2}
+.gal-haut{grid-row:span 2}
+@media(max-width:960px){.grille-galerie{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}}
+@media(max-width:560px){.grille-galerie{grid-template-columns:1fr;grid-auto-rows:220px}.gal-large{grid-column:span 1}.gal-haut{grid-row:span 1}}
+.zone{background:linear-gradient(160deg,var(--charbon2),var(--charbon) 75%);color:var(--creme);position:relative;overflow:hidden}
+.zone .sec-titre{color:#fff}
+.zone .sec-texte{color:#c4b294}
+.zone-grille{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:start;position:relative;z-index:1}
+.zone-puces{display:flex;flex-wrap:wrap;gap:12px}
+.zone-puce{font-family:var(--ft);font-weight:800;font-size:16px;text-transform:uppercase;padding:13px 22px;border-radius:12px;border:1.5px solid var(--lignec);background:rgba(246,240,230,.05);color:var(--creme);cursor:pointer;transition:all .28s;display:inline-flex;align-items:center;gap:9px}
+.zone-puce svg{flex:none}
+.zone-puce:hover{transform:translateY(-3px);border-color:var(--cuivre2)}
+.zone-puce.actif{background:linear-gradient(140deg,var(--cuivre2),var(--cuivre));color:#fff;border-color:transparent;box-shadow:0 16px 34px rgba(184,115,51,.45)}
+.zone-carte{background:rgba(251,247,239,.97);color:var(--encre);border-radius:16px;padding:34px 34px 30px;box-shadow:var(--ombre)}
+.zone-carte .zc-sur{font-family:var(--fm);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--cuivre);font-weight:600}
+.zone-carte h3{font-size:29px;font-weight:800;text-transform:uppercase;margin-top:6px}
+.zone-carte p{margin-top:12px;color:var(--gris);font-size:16px}
+.zone-carte .btn{margin-top:24px}
+.zone-note{margin-top:26px;font-size:14.5px;color:#bfae92}
+@media(max-width:960px){.zone-grille{grid-template-columns:1fr;gap:36px}}
+.partenaires{background:linear-gradient(180deg,var(--papier),var(--creme))}
+.part-grille{display:grid;grid-template-columns:.95fr 1.05fr;gap:54px;align-items:center}
+.part-photo{position:relative;border-radius:var(--rayon);overflow:hidden;box-shadow:var(--ombre);border:1px solid var(--ligne)}
+.part-photo img{width:100%;height:500px;object-fit:cover;transform:scale(1.05);will-change:transform}
+.part-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(205deg,transparent 44%,rgba(22,19,15,.6))}
+.part-badge{position:absolute;left:22px;bottom:22px;z-index:2;background:rgba(251,247,239,.96);border-radius:12px;padding:15px 19px;max-width:300px}
+.part-badge .pb-titre{font-family:var(--fm);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--cuivre);font-weight:600}
+.part-badge .pb-texte{font-family:var(--ft);font-weight:800;font-size:18px;line-height:1.15;margin-top:4px}
+.part-liste{list-style:none;margin-top:26px;display:grid;gap:14px}
+.part-liste li{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid var(--ligne);border-radius:13px;padding:17px 19px;transition:transform .3s,box-shadow .3s}
+.part-liste li:hover{transform:translateX(6px);box-shadow:var(--ombre2)}
+.part-liste .pl-icone{width:42px;height:42px;flex:none;border-radius:10px;background:linear-gradient(145deg,rgba(217,154,92,.28),rgba(184,115,51,.14));display:grid;place-items:center}
+.part-liste b{display:block;font-family:var(--ft);font-size:17px;text-transform:uppercase}
+.part-liste span{color:var(--gris);font-size:14.5px}
+@media(max-width:960px){.part-grille{grid-template-columns:1fr;gap:40px}.part-photo img{height:360px}}
+.faq{background:var(--papier)}
+.faq-liste{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.faq-item{background:#fff;border:1px solid var(--ligne);border-radius:14px;overflow:hidden;transition:box-shadow .3s,border-color .3s}
+.faq-item.ouvert{border-color:rgba(184,115,51,.5);box-shadow:var(--ombre2)}
+.faq-question{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;text-align:left;background:none;border:0;cursor:pointer;padding:22px 25px;font-family:var(--ft);font-weight:800;font-size:18px;color:var(--encre)}
+.faq-icone{width:34px;height:34px;flex:none;border-radius:9px;background:linear-gradient(145deg,rgba(217,154,92,.3),rgba(184,115,51,.16));position:relative;transition:background .3s}
+.faq-icone::before,.faq-icone::after{content:"";position:absolute;background:var(--cuivre);border-radius:2px;left:50%;top:50%}
+.faq-icone::before{width:14px;height:2.6px;transform:translate(-50%,-50%)}
+.faq-icone::after{width:2.6px;height:14px;transform:translate(-50%,-50%);transition:transform .3s,opacity .3s}
+.faq-item.ouvert .faq-icone{background:linear-gradient(145deg,var(--cuivre2),var(--cuivre))}
+.faq-item.ouvert .faq-icone::before{background:#fff}
+.faq-item.ouvert .faq-icone::after{opacity:0;transform:translate(-50%,-50%) rotate(90deg)}
+.faq-reponse{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.8,.25,1)}
+.faq-reponse p{padding:0 25px 24px;color:var(--gris);font-size:16px}
+.soumission{background:linear-gradient(165deg,var(--charbon2),var(--charbon) 78%);color:var(--creme);position:relative;overflow:hidden}
+.soumission::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(246,240,230,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(246,240,230,.03) 1px,transparent 1px);background-size:52px 52px;pointer-events:none}
+.soum-grille{display:grid;grid-template-columns:.92fr 1.08fr;gap:54px;position:relative;z-index:1;align-items:start}
+.soumission .sec-titre{color:#fff}
+.soumission .sec-texte{color:#c4b294}
+.soum-coord{margin-top:34px;display:grid;gap:16px}
+.soum-coord a,.soum-coord div{display:flex;gap:15px;align-items:center;background:rgba(246,240,230,.05);border:1px solid var(--lignec);border-radius:14px;padding:18px 20px;transition:border-color .3s,transform .3s}
+.soum-coord a:hover{border-color:var(--cuivre2);transform:translateY(-3px)}
+.soum-coord .sc-icone{width:48px;height:48px;flex:none;border-radius:11px;background:linear-gradient(145deg,var(--cuivre2),var(--cuivre));display:grid;place-items:center}
+.soum-coord .sc-sur{font-family:var(--fm);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--bois2)}
+.soum-coord .sc-grand{font-family:var(--ft);font-weight:800;font-size:21px;line-height:1.15;color:#fff}
+.form-carte{background:rgba(251,247,239,.98);color:var(--encre);border-radius:var(--rayon);padding:40px 40px 36px;box-shadow:var(--ombre)}
+.form-carte h3{font-size:27px;font-weight:800;text-transform:uppercase}
+.form-carte h3 .accent{color:var(--cuivre)}
+.form-carte .fc-sous{margin-top:9px;color:var(--gris);font-size:15.5px}
+.form-grille{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.champ{display:grid;gap:7px}
+.champ.plein{grid-column:span 2}
+.champ label{font-family:var(--fm);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);font-weight:600}
+.champ input,.champ select,.champ textarea{font-family:var(--fx);font-size:16px;color:var(--encre);background:#fff;border:1.5px solid var(--ligne);border-radius:11px;padding:13px 15px;width:100%;transition:border-color .25s,box-shadow .25s}
+.champ textarea{resize:vertical;min-height:108px}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--cuivre);box-shadow:0 0 0 4px rgba(184,115,51,.16)}
+.champ .erreur{border-color:#b23a2e;box-shadow:0 0 0 4px rgba(178,58,46,.14)}
+.choix-projets{display:flex;flex-wrap:wrap;gap:9px}
+.choix-puce{font-weight:700;font-size:14px;padding:10px 17px;border-radius:99px;border:1.5px solid var(--ligne);background:#fff;color:var(--ardoise);cursor:pointer;transition:all .25s}
+.choix-puce:hover{border-color:var(--cuivre2);transform:translateY(-2px)}
+.choix-puce.actif{background:linear-gradient(140deg,var(--cuivre2),var(--cuivre));color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(184,115,51,.4)}
+.form-pied{margin-top:26px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.form-note{font-size:13.5px;color:var(--gris2);max-width:340px;line-height:1.55}
+.form-confirmation{display:none;margin-top:24px;background:linear-gradient(150deg,#f3e7d3,#ecdcbf);border:1.5px solid rgba(184,115,51,.55);border-radius:14px;padding:22px 24px}
+.form-confirmation.visible{display:block;animation:fonduMontee .5s ease both}
+.form-confirmation .fc-titre{font-family:var(--ft);font-weight:800;font-size:20px;text-transform:uppercase;color:var(--ardoise)}
+.form-confirmation p{margin-top:7px;color:var(--gris);font-size:15px}
+@media(max-width:960px){.soum-grille{grid-template-columns:1fr;gap:42px}}
+@media(max-width:600px){.form-grille{grid-template-columns:1fr}.champ.plein{grid-column:span 1}.form-carte{padding:30px 23px 28px}}
+footer{background:var(--charbon);color:#c4b294;padding:70px 0 0;border-top:1px solid var(--lignec)}
+.footer-grille{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px;padding-bottom:52px}
+.footer-nom{font-family:var(--ft);font-weight:800;font-size:26px;text-transform:uppercase;color:#fff;line-height:1.05}
+.footer-nom em{font-style:normal;color:var(--cuivre2)}
+.footer-desc{margin-top:14px;font-size:15px;max-width:380px}
+.footer-titre{font-family:var(--fm);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--bois2);margin-bottom:18px}
+.footer-liens{list-style:none;display:grid;gap:11px;font-size:15.5px}
+.footer-liens a{transition:color .25s,padding-left .25s}
+.footer-liens a:hover{color:var(--cuivre2);padding-left:5px}
+.footer-tel{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:linear-gradient(135deg,var(--cuivre2),var(--cuivre));color:#fff;font-weight:800;font-size:17px;padding:13px 22px;border-radius:11px;box-shadow:0 14px 32px rgba(184,115,51,.4);transition:transform .25s}
+.footer-tel:hover{transform:translateY(-3px)}
+.footer-bas{border-top:1px solid var(--lignec);padding:22px 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13.5px;color:var(--gris2)}
+@media(max-width:860px){.footer-grille{grid-template-columns:1fr;gap:38px}}
+.appel-flottant{position:fixed;right:20px;bottom:20px;z-index:950;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(140deg,var(--cuivre2),var(--cuivre));color:#fff;font-weight:800;font-size:16px;padding:15px 23px;border-radius:99px;box-shadow:0 20px 44px rgba(184,115,51,.52);opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .4s,transform .4s}
+.appel-flottant.visible{opacity:1;transform:none;pointer-events:auto}
+.appel-flottant:hover{transform:translateY(-3px)}
+@media(max-width:640px){.appel-flottant{right:14px;bottom:14px;padding:13px 19px;font-size:15px}}
+</style>
+<section class="galerie" id="galerie">
+ <div class="conteneur">
+ <div class="sec-tete revele">
+ <span class="sec-sur">Inspiration</span>
+ <h2 class="sec-titre">Des espaces <span class="accent">qui donnent des idées</span></h2>
+ <p class="sec-texte">Cuisine ouverte, salle de bain lumineuse, sous-sol fini comme une vraie pièce : touchez une image pour la retrouver dans le sélecteur de projet.</p>
+ </div>
+ <div class="grille-galerie">
+ <div class="gal-item gal-large gal-haut revele" data-va-projet="cuisine" role="button" tabindex="0" aria-label="Voir le projet cuisine">
+ <img src="https://images.unsplash.com/photo-1556912167-f556f1f39fdf?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="Cuisine rénovée avec îlot" loading="lazy">
+ <div class="gal-legende"><div class="gl-sur">Rénovation</div><div class="gl-nom">Cuisine</div></div>
+ </div>
+ <div class="gal-item revele d1" data-va-projet="bain" role="button" tabindex="0" aria-label="Voir le projet salle de bain">
+ <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&amp;w=1000&amp;auto=format&amp;fit=crop" alt="Salle de bain rénovée" loading="lazy">
+ <div class="gal-legende"><div class="gl-sur">Rénovation</div><div class="gl-nom">Salle de bain</div></div>
+ </div>
+ <div class="gal-item revele d2" data-va-projet="soussol" role="button" tabindex="0" aria-label="Voir le projet sous-sol">
+ <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&amp;w=1000&amp;auto=format&amp;fit=crop" alt="Espace de vie aménagé au sous-sol" loading="lazy">
+ <div class="gal-legende"><div class="gl-sur">Aménagement</div><div class="gl-nom">Sous-sol</div></div>
+ </div>
+ <div class="gal-item revele" data-va-projet="commercial" role="button" tabindex="0" aria-label="Voir le projet commercial">
+ <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&amp;w=1000&amp;auto=format&amp;fit=crop" alt="Local commercial aménagé" loading="lazy">
+ <div class="gal-legende"><div class="gl-sur">Commercial</div><div class="gl-nom">Locaux</div></div>
+ </div>
+ <div class="gal-item revele d1" data-va-projet="cuisine" role="button" tabindex="0" aria-label="Voir les finitions">
+ <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&amp;w=1000&amp;auto=format&amp;fit=crop" alt="Intérieur fini avec planchers et moulures" loading="lazy">
+ <div class="gal-legende"><div class="gl-sur">Finitions</div><div class="gl-nom">Planchers et moulures</div></div>
+ </div>
+ </div>
+ </div>
+</section>
+<section class="zone" id="zone">
+ <div class="conteneur">
+ <div class="sec-tete revele">
+ <span class="sec-sur">Zone desservie</span>
+ <h2 class="sec-titre">Basés à L'Île-Perrot, <span class="accent">partout autour</span></h2>
+ <p class="sec-texte">Construction Charbonneau &amp; Fils dessert Vaudreuil-Soulanges, la Montérégie-Ouest, Montréal et les environs. Touchez votre secteur pour voir la suite.</p>
+ </div>
+ <div class="zone-grille">
+ <div class="revele">
+ <div class="zone-puces" id="zonePuces"></div>
+ <p class="zone-note">Votre ville n'apparaît pas dans la liste ? Appelez au 514-755-4501 : si votre projet est dans les environs, on vous dira franchement si on peut le prendre.</p>
+ </div>
+ <div class="zone-carte revele d1" id="zoneCarte">
+ <div class="zc-sur">Secteur choisi</div>
+ <h3 id="zoneTitre">L'Île-Perrot</h3>
+ <p id="zoneTexte">Notre base. Rénovation résidentielle et commerciale, cuisine, salle de bain, sous-sol, planchers et finitions : on connaît les maisons du coin et leurs particularités.</p>
+ <a class="btn btn-cuivre" href="#soumission" id="zoneCta">Demander une soumission à L'Île-Perrot</a>
+ </div>
+ </div>
+ </div>
+</section>
+<section class="partenaires" id="partenaires">
+ <div class="conteneur part-grille">
+ <div class="part-photo revele">
+ <img id="partImage" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="Équipe de chantier au travail" loading="lazy">
+ <div class="part-badge">
+ <div class="pb-titre">Appel aux spécialisés</div>
+ <div class="pb-texte">On cherche des partenaires pour nos chantiers.</div>
+ </div>
+ </div>
+ <div class="revele d1">
+ <span class="sec-sur">Partenaires spécialisés</span>
+ <h2 class="sec-titre">Vous êtes du métier ? <span class="accent">Parlons-nous.</span></h2>
+ <p class="sec-texte">Construction Charbonneau &amp; Fils cherche des partenaires spécialisés pour compléter ses équipes sur des projets résidentiels et commerciaux dans Vaudreuil-Soulanges, la Montérégie-Ouest et Montréal.</p>
+ <ul class="part-liste">
+ <li>
+ <span class="pl-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b87333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-9 9H5v-6l9-9zM12 6l6 6"></path></svg></span>
+ <div><b>Corps de métier spécialisés</b><span>Vous maîtrisez un volet précis de la rénovation et vous cherchez des chantiers bien menés.</span></div>
+ </li>
+ <li>
+ <span class="pl-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b87333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg></span>
+ <div><b>Collaboration suivie</b><span>Des projets qui se succèdent dans la région, avec un entrepreneur général qui coordonne l'ensemble.</span></div>
+ </li>
+ <li>
+ <span class="pl-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b87333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"></path></svg></span>
+ <div><b>Un appel suffit</b><span>Présentez votre spécialité au 514-755-4501 et dites-nous dans quel secteur vous travaillez.</span></div>
+ </li>
+ </ul>
+ <div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:14px">
+ <a class="btn btn-sombre" href="tel:+15147554501">Appeler le 514-755-4501</a>
+ <a class="btn btn-cuivre" href="#soumission">Écrire via le formulaire</a>
+ </div>
+ </div>
+ </div>
+</section>
+<section class="faq" id="faq">
+ <div class="conteneur">
+ <div class="sec-tete centre revele">
+ <span class="sec-sur">Questions fréquentes</span>
+ <h2 class="sec-titre">Avant de <span class="accent">nous appeler</span></h2>
+ </div>
+ <div class="faq-liste">
+ <div class="faq-item revele">
+ <button class="faq-question" type="button" aria-expanded="false">Quels types de projets prenez-vous ?<span class="faq-icone"></span></button>
+ <div class="faq-reponse"><p>Rénovation résidentielle et commerciale : cuisine, salle de bain, aménagement de sous-sol, planchers, moulures et finitions, aménagements intérieurs et extérieurs, réparation de gypse et de murs, remplacement de portes et de fenêtres.</p></div>
+ </div>
+ <div class="faq-item revele">
+ <button class="faq-question" type="button" aria-expanded="false">Dans quels secteurs travaillez-vous ?<span class="faq-icone"></span></button>
+ <div class="faq-reponse"><p>Nous sommes basés à L'Île-Perrot et nous desservons Vaudreuil-Soulanges, la Montérégie-Ouest, Montréal et les environs. Pour un projet un peu plus loin, appelez-nous : on vous répondra franchement.</p></div>
+ </div>
+ <div class="faq-item revele">
+ <button class="faq-question" type="button" aria-expanded="false">Comment obtenir une soumission ?<span class="faq-icone"></span></button>
+ <div class="faq-reponse"><p>Appelez au 514-755-4501 ou remplissez le formulaire ci-dessous. On discute du projet, on vient voir l'espace, puis on vous remet une soumission pour les travaux convenus.</p></div>
+ </div>
+ <div class="faq-item revele">
+ <button class="faq-question" type="button" aria-expanded="false">Faites-vous aussi les petits travaux ?<span class="faq-icone"></span></button>
+ <div class="faq-reponse"><p>Oui : réparation de gypse et de murs, remplacement d'une porte ou d'une fenêtre, retouches de finition. Décrivez le travail dans le formulaire ou par téléphone, et on vous dira comment on peut le caser.</p></div>
+ </div>
+ <div class="faq-item revele">
+ <button class="faq-question" type="button" aria-expanded="false">Je suis un entrepreneur spécialisé, comment collaborer ?<span class="faq-icone"></span></button>
+ <div class="faq-reponse"><p>Nous cherchons des partenaires spécialisés pour nos chantiers résidentiels et commerciaux. Appelez au 514-755-4501, présentez votre spécialité et votre secteur, et on regarde ensemble les projets à venir.</p></div>
+ </div>
+ </div>
+ </div>
+</section>
+<section class="soumission" id="soumission">
+ <div class="conteneur soum-grille">
+ <div class="revele">
+ <span class="sec-sur">Demande de soumission</span>
+ <h2 class="sec-titre">Parlez-nous de <span class="accent">votre projet</span></h2>
+ <p class="sec-texte">Cuisine à refaire, sous-sol à finir, local à rénover ou mur à réparer : décrivez le travail et on vous revient pour la suite. Vous préférez parler à quelqu'un tout de suite ? Le téléphone est juste là.</p>
+ <div class="soum-coord">
+ <a href="tel:+15147554501">
+ <span class="sc-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"></path></svg></span>
+ <span><span class="sc-sur">Téléphone</span><br><span class="sc-grand">514-755-4501</span></span>
+ </a>
+ <div>
+ <span class="sc-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
+ <span><span class="sc-sur">Base et secteur</span><br><span class="sc-grand">L'Île-Perrot et environs</span></span>
+ </div>
+ <div>
+ <span class="sc-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-9 9H5v-6l9-9zM12 6l6 6"></path></svg></span>
+ <span><span class="sc-sur">Type d'entreprise</span><br><span class="sc-grand">Entrepreneur général</span></span>
+ </div>
+ </div>
+ </div>
+ <div class="form-carte revele d1">
+ <h3>Demande de <span class="accent">soumission</span></h3>
+ <p class="fc-sous">Quelques informations sur vous et votre projet, et on s'occupe de la suite.</p>
+ <form id="formSoumission" novalidate>
+ <div class="form-grille">
+ <div class="champ plein">
+ <label>Type de projet</label>
+ <div class="choix-projets" id="choixProjets">
+ <button class="choix-puce actif" type="button" data-choix="Cuisine">Cuisine</button>
+ <button class="choix-puce" type="button" data-choix="Salle de bain">Salle de bain</button>
+ <button class="choix-puce" type="button" data-choix="Sous-sol">Sous-sol</button>
+ <button class="choix-puce" type="button" data-choix="Commercial">Commercial</button>
+ <button class="choix-puce" type="button" data-choix="Planchers et finitions">Planchers et finitions</button>
+ <button class="choix-puce" type="button" data-choix="Portes et fenêtres">Portes et fenêtres</button>
+ <button class="choix-puce" type="button" data-choix="Réparation gypse et murs">Réparation gypse et murs</button>
+ <button class="choix-puce" type="button" data-choix="Partenariat spécialisé">Partenariat spécialisé</button>
+ <button class="choix-puce" type="button" data-choix="Autre projet">Autre projet</button>
+ </div>
+ </div>
+ <div class="champ">
+ <label for="chNom">Votre nom</label>
+ <input id="chNom" name="nom" type="text" autocomplete="name" placeholder="Nom complet">
+ </div>
+ <div class="champ">
+ <label for="chTel">Téléphone</label>
+ <input id="chTel" name="telephone" type="tel" autocomplete="tel" placeholder="514-000-0000">
+ </div>
+ <div class="champ">
+ <label for="chCourriel">Courriel</label>
+ <input id="chCourriel" name="courriel" type="email" autocomplete="email" placeholder="vous@exemple.ca">
+ </div>
+ <div class="champ">
+ <label for="chVille">Ville du projet</label>
+ <select id="chVille" name="ville">
+ <option value="">Choisir une ville</option>
+ <option>L'Île-Perrot</option>
+ <option>Notre-Dame-de-l'Île-Perrot</option>
+ <option>Pincourt</option>
+ <option>Vaudreuil-Dorion</option>
+ <option>Saint-Lazare</option>
+ <option>Hudson</option>
+ <option>Beauharnois</option>
+ <option>Châteauguay</option>
+ <option>Montréal</option>
+ <option>Autre ville des environs</option>
+ </select>
+ </div>
+ <div class="champ">
+ <label for="chEcheancier">Échéancier souhaité</label>
+ <select id="chEcheancier" name="echeancier">
+ <option value="">Choisir un échéancier</option>
+ <option>Dès que possible</option>
+ <option>Dans les prochaines semaines</option>
+ <option>Dans quelques mois</option>
+ <option>Je planifie à l'avance</option>
+ </select>
+ </div>
+ <div class="champ">
+ <label for="chContact">Me joindre de préférence</label>
+ <select id="chContact" name="contact">
+ <option>Par téléphone</option>
+ <option>Par courriel</option>
+ <option>Par texto</option>
+ </select>
+ </div>
+ <div class="champ plein">
+ <label for="chDesc">Description du projet</label>
+ <textarea id="chDesc" name="description" placeholder="Ex. : refaire la cuisine au complet, environ 12 pi sur 14 pi, plancher à changer aussi."></textarea>
+ </div>
+ </div>
+ <div class="form-pied">
+ <button class="btn btn-cuivre" type="submit">Envoyer ma demande
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
+ </button>
+ <p class="form-note">Maquette de démonstration : ce formulaire ne transmet aucune information. Pour joindre l'entreprise, appelez au 514-755-4501.</p>
+ </div>
+ <div class="form-confirmation" id="formConfirmation" role="status">
+ <div class="fc-titre">Demande bien notée, <span id="confNom">merci</span></div>
+ <p id="confTexte">Votre projet est entre bonnes mains. Dans la version en ligne, cette demande partirait directement à Construction Charbonneau &amp; Fils. Ici, rien n'a été transmis : c'est une maquette. Pour parler à l'équipe tout de suite, composez le 514-755-4501.</p>
+ </div>
+ </form>
+ </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="conteneur">
+ <div class="footer-grille">
+ <div>
+ <div class="footer-nom">Construction<br>Charbonneau <em>&amp; Fils</em></div>
+ <p class="footer-desc">Entrepreneur général basé à L'Île-Perrot. Rénovation résidentielle et commerciale, aménagements intérieurs et extérieurs, finitions soignées. L'entreprise se dit forte de plus de 20 ans d'expérience.</p>
+ <a class="footer-tel" href="tel:+15147554501">
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"></path></svg>
+ 514-755-4501
+ </a>
+ </div>
+ <div>
+ <div class="footer-titre">Services</div>
+ <ul class="footer-liens">
+ <li><a href="#projets">Cuisines</a></li>
+ <li><a href="#projets">Salles de bain</a></li>
+ <li><a href="#projets">Aménagement de sous-sol</a></li>
+ <li><a href="#services">Planchers, moulures et finitions</a></li>
+ <li><a href="#services">Réparation de gypse et murs</a></li>
+ <li><a href="#services">Portes et fenêtres</a></li>
+ <li><a href="#services">Rénovation commerciale</a></li>
+ </ul>
+ </div>
+ <div>
+ <div class="footer-titre">Zone desservie</div>
+ <ul class="footer-liens">
+ <li><a href="#zone">L'Île-Perrot</a></li>
+ <li><a href="#zone">Vaudreuil-Soulanges</a></li>
+ <li><a href="#zone">Montérégie-Ouest</a></li>
+ <li><a href="#zone">Montréal et environs</a></li>
+ <li><a href="#partenaires">Partenaires spécialisés</a></li>
+ <li><a href="#soumission">Demande de soumission</a></li>
+ </ul>
+ </div>
+ </div>
+ <div class="footer-bas">
+ <span>Construction Charbonneau &amp; Fils — L'Île-Perrot · 514-755-4501</span>
+ <span>Maquette de démonstration présentée à l'entreprise.</span>
+ </div>
+ </div>
+</footer>
+<a class="appel-flottant" id="appelFlottant" href="tel:+15147554501" aria-label="Appeler Construction Charbonneau et Fils">
+ <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"></path></svg>
+ 514-755-4501
+</a>
+<script>
+(function () {
+ "use strict";
+ /* ---------- Loader : sortie propre apres la montee de la charpente ---------- */
+ var loader = document.getElementById("loader");
+ function fermerLoader() {
+ if (!loader || loader.classList.contains("sortie")) { return; }
+ loader.classList.add("sortie");
+ window.setTimeout(function () {
+ if (loader && loader.parentNode) { loader.parentNode.removeChild(loader); }
+ }, 700);
+ }
+ window.addEventListener("load", function () { window.setTimeout(fermerLoader, 1750); });
+ window.setTimeout(fermerLoader, 2600);
+ /* ---------- Marquee ---------- */
+ var servicesMarquee = [
+ "Cuisines", "Salles de bain", "Aménagement de sous-sol", "Planchers et moulures",
+ "Rénovation commerciale", "Gypse et murs", "Portes et fenêtres",
+ "Aménagements intérieurs et extérieurs", "L'Île-Perrot", "Vaudreuil-Soulanges",
+ "Montérégie-Ouest", "Montréal et environs"
+ ];
+ var piste = document.getElementById("marqueePiste");
+ if (piste) {
+ var htmlMarquee = "";
+ for (var tour = 0; tour < 2; tour++) {
+ for (var i = 0; i < servicesMarquee.length; i++) {
+ htmlMarquee += "<span>" + servicesMarquee[i] + "</span>";
+ }
+ }
+ piste.innerHTML = htmlMarquee;
+ }
+ /* ---------- Header + bouton flottant au defilement ---------- */
+ var entete = document.getElementById("entete");
+ var flottant = document.getElementById("appelFlottant");
+ var heroImage = document.getElementById("heroImage");
+ var partImage = document.getElementById("partImage");
+ var defilementEnCours = false;
+ function surDefilement() {
+ var y = window.scrollY || window.pageYOffset || 0;
+ if (entete) { entete.classList.toggle("defile", y > 24); }
+ if (flottant) { flottant.classList.toggle("visible", y > 620); }
+ if (heroImage && y < 1100) {
+ heroImage.style.transform = "scale(1.07) translateY(" + Math.round(y * 0.055) + "px)";
+ }
+ if (partImage) {
+ var rect = partImage.getBoundingClientRect();
+ var centre = rect.top + rect.height / 2 - window.innerHeight / 2;
+ if (Math.abs(centre) < window.innerHeight) {
+ partImage.style.transform = "scale(1.06) translateY(" + Math.round(centre * -0.035) + "px)";
+ }
+ }
+ defilementEnCours = false;
+ }
+ window.addEventListener("scroll", function () {
+ if (!defilementEnCours) {
+ defilementEnCours = true;
+ window.requestAnimationFrame(surDefilement);
+ }
+ }, { passive: true });
+ surDefilement();
+ /* ---------- Animations d'entree ---------- */
+ var elementsRevele = document.querySelectorAll(".revele");
+ if ("IntersectionObserver" in window) {
+ var observateur = new IntersectionObserver(function (entrees) {
+ entrees.forEach(function (entree) {
+ if (entree.isIntersecting) {
+ entree.target.classList.add("visible");
+ observateur.unobserve(entree.target);
+ }
+ });
+ }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+ elementsRevele.forEach(function (el) { observateur.observe(el); });
+ } else {
+ elementsRevele.forEach(function (el) { el.classList.add("visible"); });
+ }
+ /* ---------- Selecteur de projet ---------- */
+ var projets = {
+ cuisine: {
+ sur: "Rénovation résidentielle",
+ nom: "Cuisine",
+ titre: "Une cuisine <span class=\"accent\">refaite de fond en comble</span>",
+ desc: "On démolit, on repense la disposition, on refait les surfaces et on finit au quart de tour : armoires, comptoirs, plancher, moulures. Vous récupérez une pièce qui travaille aussi bien qu'elle paraît.",
+ liste: [
+ "Démolition et préparation de l'espace",
+ "Armoires, comptoirs et surfaces de travail",
+ "Plancher, moulures et finitions assorties",
+ "Réparation des murs et du gypse au besoin",
+ "Portes et fenêtres remplacées si le projet le demande"
+ ],
+ image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&w=1500&auto=format&fit=crop",
+ alt: "Cuisine rénovée lumineuse",
+ cta: "Demander une soumission cuisine",
+ note: "Résidentiel · Intérieur",
+ choix: "Cuisine"
+ },
+ bain: {
+ sur: "Rénovation résidentielle",
+ nom: "Salle de bain",
+ titre: "Une salle de bain <span class=\"accent\">propre, étanche, durable</span>",
+ desc: "Douche, bain, céramique, vanité : on refait la pièce au complet en portant une attention particulière à l'étanchéité et aux finitions, pour un résultat qui reste beau longtemps.",
+ liste: [
+ "Douche et bain refaits ou remplacés",
+ "Céramique et surfaces faciles d'entretien",
+ "Vanité, rangement et finitions coordonnées",
+ "Murs et gypse réparés avant la pose",
+ "Plancher assorti au reste de la pièce"
+ ],
+ image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=1500&auto=format&fit=crop",
+ alt: "Salle de bain rénovée avec finitions soignées",
+ cta: "Demander une soumission salle de bain",
+ note: "Résidentiel · Intérieur",
+ choix: "Salle de bain"
+ },
+ soussol: {
+ sur: "Aménagement",
+ nom: "Sous-sol",
+ titre: "Un sous-sol <span class=\"accent\">qui devient une vraie pièce</span>",
+ desc: "Salle familiale, chambre d'amis, bureau ou espace de rangement : on divise, on isole visuellement les zones, on pose gypse, planchers et moulures pour un sous-sol fini comme le reste de la maison.",
+ liste: [
+ "Division des pièces selon vos besoins",
+ "Gypse, joints et surfaces prêtes à peindre",
+ "Planchers et moulures de finition",
+ "Portes intérieures posées et ajustées",
+ "Aménagement intérieur pensé pour l'usage réel"
+ ],
+ image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1500&auto=format&fit=crop",
+ alt: "Sous-sol aménagé en espace de vie",
+ cta: "Demander une soumission sous-sol",
+ note: "Résidentiel · Aménagement",
+ choix: "Sous-sol"
+ },
+ commercial: {
+ sur: "Rénovation commerciale",
+ nom: "Commercial",
+ titre: "Un local <span class=\"accent\">prêt à rouvrir, bien fini</span>",
+ desc: "Commerces et locaux d'affaires : on rénove et on aménage vos espaces pour accueillir clients et employés dans un environnement propre, fonctionnel et à votre image.",
+ liste: [
+ "Rénovation et aménagement de locaux",
+ "Division et réorganisation des espaces",
+ "Planchers, murs et finitions durables",
+ "Portes et fenêtres remplacées au besoin",
+ "Coordination avec des partenaires spécialisés"
+ ],
+ image: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1500&auto=format&fit=crop",
+ alt: "Local commercial rénové et aménagé",
+ cta: "Demander une soumission commerciale",
+ note: "Commercial · Intérieur et extérieur",
+ choix: "Commercial"
+ }
+ };
+ var projetImage = document.getElementById("projetImage");
+ var projetSur = document.getElementById("projetSur");
+ var projetNom = document.getElementById("projetNom");
+ var projetTitre = document.getElementById("projetTitre");
+ var projetDesc = document.getElementById("projetDesc");
+ var projetListe = document.getElementById("projetListe");
+ var projetCta = document.getElementById("projetCta");
+ var projetNote = document.getElementById("projetNote");
+ var projetCorps = document.getElementById("projetCorps");
+ var onglets = document.querySelectorAll(".onglet");
+ var projetActuel = "cuisine";
+ function choisirPuceFormulaire(nomChoix) {
+ var puces = document.querySelectorAll(".choix-puce");
+ puces.forEach(function (puce) {
+ puce.classList.toggle("actif", puce.getAttribute("data-choix") === nomChoix);
+ });
+ }
+ function afficherProjet(cle) {
+ var projet = projets[cle];
+ if (!projet) { return; }
+ projetActuel = cle;
+ onglets.forEach(function (onglet) {
+ var actif = onglet.getAttribute("data-projet") === cle;
+ onglet.classList.toggle("actif", actif);
+ onglet.setAttribute("aria-selected", actif ? "true" : "false");
+ });
+ if (projetImage) {
+ projetImage.style.opacity = "0.25";
+ var precharge = new Image();
+ precharge.onload = function () {
+ projetImage.src = projet.image;
+ projetImage.alt = projet.alt;
+ projetImage.style.opacity = "1";
+ projetImage.classList.remove("zoom");
+ window.setTimeout(function () { projetImage.classList.add("zoom"); }, 60);
+ };
+ precharge.onerror = function () {
+ projetImage.src = projet.image;
+ projetImage.alt = projet.alt;
+ projetImage.style.opacity = "1";
+ };
+ precharge.src = projet.image;
+ }
+ if (projetSur) { projetSur.textContent = projet.sur; }
+ if (projetNom) { projetNom.textContent = projet.nom; }
+ if (projetTitre) { projetTitre.innerHTML = projet.titre; }
+ if (projetDesc) { projetDesc.textContent = projet.desc; }
+ if (projetListe) {
+ projetListe.innerHTML = "";
+ projet.liste.forEach(function (item) {
+ var li = document.createElement("li");
+ li.textContent = item;
+ projetListe.appendChild(li);
+ });
+ }
+ if (projetCta) { projetCta.textContent = projet.cta; }
+ if (projetNote) { projetNote.textContent = projet.note; }
+ if (projetCorps) {
+ projetCorps.classList.remove("fondu");
+ void projetCorps.offsetWidth;
+ projetCorps.classList.add("fondu");
+ }
+ choisirPuceFormulaire(projet.choix);
+ }
+ onglets.forEach(function (onglet) {
+ onglet.addEventListener("click", function () {
+ afficherProjet(onglet.getAttribute("data-projet"));
+ });
+ });
+ afficherProjet("cuisine");
+ /* Galerie : un clic mene au projet correspondant */
+ document.querySelectorAll("[data-va-projet]").forEach(function (item) {
+ function aller() {
+ afficherProjet(item.getAttribute("data-va-projet"));
+ var cible = document.getElementById("projets");
+ if (cible) { cible.scrollIntoView({ behavior: "smooth", block: "start" }); }
+ }
+ item.addEventListener("click", aller);
+ item.addEventListener("keydown", function (evenement) {
+ if (evenement.key === "Enter" || evenement.key === " ") {
+ evenement.preventDefault();
+ aller();
+ }
+ });
+ });
+ /* ---------- Avant / apres ---------- */
+ var aaCadre = document.getElementById("aaCadre");
+ var aaApres = document.getElementById("aaApres");
+ var aaLigne = document.getElementById("aaLigne");
+ var aaCurseur = document.getElementById("aaCurseur");
+ var aaPourcent = document.getElementById("aaPourcent");
+ function reglerAvantApres(pourcent) {
+ var borne = Math.max(4, Math.min(96, pourcent));
+ if (aaApres) { aaApres.style.clipPath = "inset(0 0 0 " + borne + "%)"; }
+ if (aaLigne) { aaLigne.style.left = borne + "%"; }
+ if (aaCurseur) { aaCurseur.value = String(Math.round(borne)); }
+ if (aaPourcent) { aaPourcent.textContent = Math.round(borne) + " %"; }
+ }
+ reglerAvantApres(58);
+ if (aaCurseur) {
+ aaCurseur.addEventListener("input", function () {
+ reglerAvantApres(parseFloat(aaCurseur.value));
+ });
+ }
+ if (aaCadre) {
+ var glissement = false;
+ function positionDepuisEvenement(evenement) {
+ var rect = aaCadre.getBoundingClientRect();
+ var x = (evenement.touches && evenement.touches[0]) ? evenement.touches[0].clientX : evenement.clientX;
+ return ((x - rect.left) / rect.width) * 100;
+ }
+ aaCadre.addEventListener("pointerdown", function (evenement) {
+ glissement = true;
+ reglerAvantApres(positionDepuisEvenement(evenement));
+ });
+ window.addEventListener("pointermove", function (evenement) {
+ if (glissement) { reglerAvantApres(positionDepuisEvenement(evenement)); }
+ });
+ window.addEventListener("pointerup", function () { glissement = false; });
+ }
+ /* ---------- Zone desservie cliquable ---------- */
+ var zones = [
+ { nom: "L'Île-Perrot", texte: "Notre base. Rénovation résidentielle et commerciale, cuisine, salle de bain, sous-sol, planchers et finitions : on connaît les maisons du coin et leurs particularités." },
+ { nom: "Notre-Dame-de-l'Île-Perrot", texte: "À deux pas de la base : mêmes services complets, de la cuisine au sous-sol, avec un suivi de chantier rapproché." },
+ { nom: "Pincourt", texte: "Rénovation résidentielle et commerciale à Pincourt : cuisines, salles de bain, sous-sols, planchers, portes et fenêtres." },
+ { nom: "Vaudreuil-Dorion", texte: "Au cœur de Vaudreuil-Soulanges : projets résidentiels et commerciaux, aménagements intérieurs et extérieurs, finitions soignées." },
+ { nom: "Saint-Lazare", texte: "Grandes propriétés et projets d'envergure bienvenus : rénovation complète, sous-sols finis et aménagements sur mesure." },
+ { nom: "Hudson", texte: "Rénovation résidentielle à Hudson : cuisines, salles de bain, planchers et moulures, dans le respect du caractère des maisons." },
+ { nom: "Beauharnois", texte: "Montérégie-Ouest : rénovation résidentielle et commerciale, réparation de gypse et de murs, portes et fenêtres." },
+ { nom: "Châteauguay", texte: "Projets résidentiels et commerciaux à Châteauguay et dans les environs, du petit travail de finition au chantier complet." },
+ { nom: "Montréal", texte: "Montréal et environs : rénovation résidentielle et commerciale, cuisines, salles de bain, sous-sols et locaux d'affaires." },
+ { nom: "Vaudreuil-Soulanges", texte: "Tout le territoire de Vaudreuil-Soulanges : un entrepreneur général de la région pour vos projets de rénovation." },
+ { nom: "Montérégie-Ouest", texte: "La Montérégie-Ouest au complet : aménagements intérieurs et extérieurs, planchers, finitions et réparations." }
+ ];
+ var zonePuces = document.getElementById("zonePuces");
+ var zoneTitre = document.getElementById("zoneTitre");
+ var zoneTexte = document.getElementById("zoneTexte");
+ var zoneCta = document.getElementById("zoneCta");
+ var zoneCarte = document.getElementById("zoneCarte");
+ var champVille = document.getElementById("chVille");
+ function afficherZone(index) {
+ var zone = zones[index];
+ if (!zone) { return; }
+ if (zonePuces) {
+ zonePuces.querySelectorAll(".zone-puce").forEach(function (puce, i) {
+ puce.classList.toggle("actif", i === index);
+ });
+ }
+ if (zoneTitre) { zoneTitre.textContent = zone.nom; }
+ if (zoneTexte) { zoneTexte.textContent = zone.texte; }
+ if (zoneCta) { zoneCta.textContent = "Demander une soumission à " + zone.nom; }
+ if (zoneCarte) {
+ zoneCarte.classList.remove("fondu");
+ void zoneCarte.offsetWidth;
+ zoneCarte.classList.add("fondu");
+ }
+ if (champVille) {
+ for (var i = 0; i < champVille.options.length; i++) {
+ if (champVille.options[i].text === zone.nom) {
+ champVille.selectedIndex = i;
+ break;
+ }
+ }
+ }
+ }
+ if (zonePuces) {
+ zones.forEach(function (zone, index) {
+ var bouton = document.createElement("button");
+ bouton.type = "button";
+ bouton.className = "zone-puce" + (index === 0 ? " actif" : "");
+ bouton.innerHTML = "<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z\"></path><circle cx=\"12\" cy=\"10\" r=\"3\"></circle></svg>" + zone.nom;
+ bouton.addEventListener("click", function () { afficherZone(index); });
+ zonePuces.appendChild(bouton);
+ });
+ }
+ /* ---------- FAQ accordeon ---------- */
+ document.querySelectorAll(".faq-item").forEach(function (item) {
+ var question = item.querySelector(".faq-question");
+ var reponse = item.querySelector(".faq-reponse");
+ if (!question || !reponse) { return; }
+ question.addEventListener("click", function () {
+ var etaitOuvert = item.classList.contains("ouvert");
+ document.querySelectorAll(".faq-item.ouvert").forEach(function (autre) {
+ autre.classList.remove("ouvert");
+ var autreReponse = autre.querySelector(".faq-reponse");
+ var autreQuestion = autre.querySelector(".faq-question");
+ if (autreReponse) { autreReponse.style.maxHeight = "0px"; }
+ if (autreQuestion) { autreQuestion.setAttribute("aria-expanded", "false"); }
+ });
+ if (!etaitOuvert) {
+ item.classList.add("ouvert");
+ reponse.style.maxHeight = reponse.scrollHeight + "px";
+ question.setAttribute("aria-expanded", "true");
+ }
+ });
+ });
+ /* ---------- Formulaire : choix de projet + confirmation simulee ---------- */
+ document.querySelectorAll(".choix-puce").forEach(function (puce) {
+ puce.addEventListener("click", function () {
+ choisirPuceFormulaire(puce.getAttribute("data-choix"));
+ });
+ });
+ var formulaire = document.getElementById("formSoumission");
+ if (formulaire) {
+ formulaire.addEventListener("submit", function (evenement) {
+ evenement.preventDefault();
+ var nom = document.getElementById("chNom");
+ var tel = document.getElementById("chTel");
+ var courriel = document.getElementById("chCourriel");
+ var valide = true;
+ [nom, tel].forEach(function (champ) {
+ if (champ && champ.value.trim() === "") {
+ champ.classList.add("erreur");
+ valide = false;
+ } else if (champ) {
+ champ.classList.remove("erreur");
+ }
+ });
+ if (courriel && courriel.value.trim() !== "" && courriel.value.indexOf("@") === -1) {
+ courriel.classList.add("erreur");
+ valide = false;
+ } else if (courriel) {
+ courriel.classList.remove("erreur");
+ }
+ if (!valide) {
+ var premierErreur = formulaire.querySelector(".erreur");
+ if (premierErreur) { premierErreur.focus(); }
+ return;
+ }
+ var puceActive = formulaire.querySelector(".choix-puce.actif");
+ var typeProjet = puceActive ? puceActive.getAttribute("data-choix") : "Projet";
+ var prenom = nom && nom.value.trim() ? nom.value.trim().split(" ")[0] : "";
+ var confNom = document.getElementById("confNom");
+ var confTexte = document.getElementById("confTexte");
+ var confirmation = document.getElementById("formConfirmation");
+ if (confNom) { confNom.textContent = prenom ? prenom : "merci"; }
+ if (confTexte) {
+ confTexte.textContent = "Votre demande (" + typeProjet.toLowerCase() + ") est bien notée. Dans la version en ligne, elle partirait directement à Construction Charbonneau & Fils, qui vous rappellerait pour discuter du projet. Ici, rien n'a été transmis : c'est une maquette de démonstration. Pour parler à l'équipe tout de suite, composez le 514-755-4501.";
+ }
+ if (confirmation) {
+ confirmation.classList.add("visible");
+ confirmation.scrollIntoView({ behavior: "smooth", block: "center" });
+ }
+ });
+ formulaire.querySelectorAll("input, select, textarea").forEach(function (champ) {
+ champ.addEventListener("input", function () { champ.classList.remove("erreur"); });
+ });
+ }
+})();
+</script>
+</body>
+</html>
