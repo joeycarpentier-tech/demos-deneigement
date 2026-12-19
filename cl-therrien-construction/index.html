@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CL.Therrien Construction — Rénovation haut de gamme à Sainte-Sophie | 438-837-9358</title>
+<meta name="description" content="CL.Therrien Construction, Sainte-Sophie : entrepreneur général et spécialisé en construction et rénovation résidentielle, commerciale et après-sinistre. Cuisines, salles de bain, sous-sols complets, revêtement de sol. RBQ 5698-7423-01 depuis 2015. 438-837-9358.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--noir:#14110d;--noir2:#1e1a14;--noir3:#2a241b;
+--laiton:#c39a4a;--laiton2:#e0bc72;--laiton-pale:#f0e2c4;
+--ivoire:#f6f1e7;--ivoire2:#ede4d3;--sable:#ddd0b8;
+--chene:#8a6b48;--encre:#211c14;--gris:#6d6353;
+--ligne:rgba(33,28,20,.14);--ligne-claire:rgba(246,241,231,.16);
+--ombre:0 34px 80px rgba(20,17,13,.34);--ombre-douce:0 18px 44px rgba(20,17,13,.14);
+--serif:"Cormorant Garamond",Georgia,serif;--sans:"Outfit",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--encre);background:var(--ivoire);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--laiton);color:var(--noir)}
+h1,h2,h3{font-family:var(--serif);line-height:1.04;font-weight:600}
+.conteneur{width:min(1260px,92%);margin:0 auto}
+:focus-visible{outline:3px solid var(--laiton2);outline-offset:3px;border-radius:6px}
+section{position:relative}
+/* ---------- LOADER : le plan se dessine ---------- */
+#loader{position:fixed;inset:0;z-index:3000;background:radial-gradient(1000px 620px at 50% 32%,var(--noir3),var(--noir) 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:var(--ivoire);padding:24px;text-align:center;animation:loaderFailsafe .6s ease 3.4s forwards}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#loader.sortie{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s ease,visibility .6s}
+.plan{width:min(300px,72vw)}
+.plan rect,.plan path,.plan line{fill:none;stroke:var(--laiton);stroke-width:1.6;stroke-dasharray:900;stroke-dashoffset:900;animation:dessine 1.5s ease forwards}
+.plan .d2{animation-delay:.25s}.plan .d3{animation-delay:.5s}.plan .d4{animation-delay:.75s}
+@keyframes dessine{to{stroke-dashoffset:0}}
+.loader-mono{font-family:var(--serif);font-size:clamp(2rem,6vw,3rem);letter-spacing:.14em;color:var(--ivoire)}
+.loader-mono em{color:var(--laiton2);font-style:normal}
+.loader-sous{font-family:var(--mono);font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--sable)}
+.loader-barre{width:min(280px,64vw);height:2px;background:rgba(246,241,231,.16);overflow:hidden;border-radius:2px}
+.loader-barre i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--laiton),var(--laiton2));animation:remplit 1.5s ease forwards}
+@keyframes remplit{to{width:100%}}
+/* ---------- HEADER ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;transition:background .35s,box-shadow .35s,padding .35s;padding:18px 0}
+header.defile{background:rgba(20,17,13,.94);backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(0,0,0,.35);padding:10px 0}
+.barre{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{display:flex;align-items:center;gap:13px;color:var(--ivoire);min-width:0}
+.logo-cadre{width:50px;height:50px;flex:0 0 50px;border:1.5px solid var(--laiton);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.05rem;letter-spacing:.06em;color:var(--laiton2);position:relative}
+.logo-cadre::after{content:"";position:absolute;inset:4px;border:1px solid rgba(195,154,74,.4)}
+.logo-texte{line-height:1.15;min-width:0}
+.logo-texte b{font-family:var(--serif);font-size:1.32rem;font-weight:700;letter-spacing:.05em;display:block;white-space:nowrap}
+.logo-texte span{font-family:var(--mono);font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--sable);display:block;white-space:nowrap}
+nav.principal{display:flex;gap:30px;color:var(--ivoire);font-weight:500;font-size:.95rem}
+nav.principal a{position:relative;padding:6px 0}
+nav.principal a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--laiton);transition:width .3s}
+nav.principal a:hover::after{width:100%}
+.tel-header{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--laiton2),var(--laiton));color:var(--noir);font-weight:700;padding:12px 20px;border-radius:999px;white-space:nowrap;transition:transform .25s,box-shadow .25s}
+.tel-header:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(195,154,74,.4)}
+.burger{display:none;background:none;border:1.5px solid var(--ligne-claire);border-radius:10px;width:48px;height:48px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.burger i{display:block;width:22px;height:2px;background:var(--ivoire);transition:.3s}
+.menu-mobile{display:none;background:rgba(20,17,13,.98);padding:10px 4% 26px}
+.menu-mobile a{display:block;color:var(--ivoire);font-family:var(--serif);font-size:1.5rem;padding:12px 0;border-bottom:1px solid var(--ligne-claire)}
+.menu-mobile.ouvert{display:block}
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;display:flex;align-items:flex-end;color:var(--ivoire);overflow:hidden;background:var(--noir)}
+.hero-fond{position:absolute;inset:-12% 0;background:url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop') center/cover;will-change:transform;transform:scale(1.06)}
+.hero-voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,13,.62) 0%,rgba(20,17,13,.28) 38%,rgba(20,17,13,.88) 88%),linear-gradient(90deg,rgba(20,17,13,.72),rgba(20,17,13,.05) 62%)}
+.hero-contenu{position:relative;z-index:2;padding:170px 0 64px;width:min(1260px,92%);margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(224,188,114,.55);background:rgba(20,17,13,.5);backdrop-filter:blur(8px);padding:9px 18px;border-radius:999px;font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--laiton-pale)}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--laiton2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(224,188,114,.55)}50%{box-shadow:0 0 0 9px rgba(224,188,114,0)}}
+.hero h1{font-size:clamp(2.9rem,7.4vw,6.2rem);max-width:13ch;margin:26px 0 8px}
+.hero h1 em{color:var(--laiton2);font-style:italic}
+.hero .accroche{font-size:clamp(1.05rem,2vw,1.28rem);color:#e9e0cd;max-width:56ch;font-weight:300}
+.hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:11px;padding:17px 32px;border-radius:999px;font-weight:700;font-size:1rem;transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer;border:0;font-family:var(--sans)}
+.btn-laiton{background:linear-gradient(135deg,var(--laiton2),var(--laiton));color:var(--noir)}
+.btn-laiton:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(195,154,74,.45)}
+.btn-contour{border:1.5px solid rgba(246,241,231,.55);color:var(--ivoire);background:rgba(20,17,13,.35);backdrop-filter:blur(8px)}
+.btn-contour:hover{border-color:var(--laiton2);color:var(--laiton2);transform:translateY(-3px)}
+.btn-noir{background:var(--noir);color:var(--ivoire)}
+.btn-noir:hover{transform:translateY(-3px);box-shadow:var(--ombre-douce)}
+.hero-cartes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.hero-carte{background:rgba(20,17,13,.58);border:1px solid var(--ligne-claire);backdrop-filter:blur(12px);border-radius:16px;padding:20px 22px;transition:transform .3s,border-color .3s}
+.hero-carte:hover{transform:translateY(-5px);border-color:rgba(224,188,114,.6)}
+.hero-carte b{font-family:var(--serif);font-size:1.9rem;color:var(--laiton2);display:block;line-height:1}
+.hero-carte span{font-size:.86rem;color:#d9cfb8;display:block;margin-top:7px;line-height:1.45}
+/* ---------- MARQUEE ---------- */
+.marquee{background:var(--noir);color:var(--sable);overflow:hidden;padding:20px 0;border-top:1px solid var(--ligne-claire);border-bottom:1px solid var(--ligne-claire)}
+.marquee-piste{display:flex;gap:0;width:max-content;animation:defile 34s linear infinite}
+.marquee:hover .marquee-piste{animation-play-state:paused}
+.marquee-piste span{font-family:var(--serif);font-size:1.35rem;letter-spacing:.08em;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.marquee-piste span::after{content:"";width:7px;height:7px;background:var(--laiton);transform:rotate(45deg);flex:0 0 7px}
+@keyframes defile{to{transform:translateX(-50%)}}
+/* ---------- SECTIONS ---------- */
+.section{padding:110px 0}
+.section.sombre{background:var(--noir);color:var(--ivoire)}
+.section.creme{background:linear-gradient(180deg,var(--ivoire2),var(--ivoire))}
+.surtitre{font-family:var(--mono);font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--chene);display:flex;align-items:center;gap:16px}
+.surtitre::before{content:"";width:46px;height:1.5px;background:var(--laiton)}
+.sombre .surtitre{color:var(--laiton2)}
+h2.titre{font-size:clamp(2.3rem,5vw,3.9rem);margin:18px 0 16px;max-width:20ch}
+h2.titre em{color:var(--laiton);font-style:italic}
+.intro{color:var(--gris);max-width:66ch;font-size:1.08rem}
+.sombre .intro{color:#cbbfa4}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+/* ---------- SERVICES ONGLETS ---------- */
+.onglets{display:flex;flex-wrap:wrap;gap:12px;margin:48px 0 34px}
+.onglet{padding:14px 26px;border-radius:999px;border:1.5px solid var(--ligne);background:transparent;font-family:var(--sans);font-weight:600;font-size:.98rem;cursor:pointer;transition:.3s;color:var(--encre)}
+.onglet:hover{border-color:var(--laiton);transform:translateY(-2px)}
+.onglet.actif{background:var(--noir);color:var(--laiton2);border-color:var(--noir)}
+.panneau{display:none;grid-template-columns:1.05fr .95fr;gap:0;background:#fff;border-radius:26px;overflow:hidden;box-shadow:var(--ombre-douce);border:1px solid var(--ligne)}
+.panneau.actif{display:grid;animation:panneauIn .6s ease}
+@keyframes panneauIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.panneau-img{position:relative;min-height:460px;overflow:hidden}
+.panneau-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.panneau:hover .panneau-img img{transform:scale(1.06)}
+.panneau-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(20,17,13,.55))}
+.panneau-etiquette{position:absolute;left:24px;bottom:24px;z-index:2;color:var(--ivoire);font-family:var(--mono);font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;background:rgba(20,17,13,.55);backdrop-filter:blur(8px);padding:9px 16px;border-radius:999px;border:1px solid var(--ligne-claire)}
+.panneau-texte{padding:52px 50px;display:flex;flex-direction:column;justify-content:center}
+.panneau-texte h3{font-size:2.35rem;margin-bottom:14px}
+.panneau-texte p{color:var(--gris)}
+.liste-verif{list-style:none;margin:26px 0 32px;display:grid;gap:13px}
+.liste-verif li{display:flex;gap:13px;align-items:flex-start;font-weight:500}
+.liste-verif li::before{content:"";flex:0 0 22px;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--laiton-pale);border:1px solid var(--laiton);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a6b48' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E");background-size:12px;background-position:center;background-repeat:no-repeat}
+/* ---------- GALERIE ---------- */
+.filtres{display:flex;flex-wrap:wrap;gap:12px;margin:44px 0 32px}
+.filtre{padding:11px 24px;border-radius:999px;border:1.5px solid var(--ligne-claire);background:transparent;color:var(--ivoire);font-family:var(--sans);font-weight:600;cursor:pointer;transition:.3s}
+.filtre:hover{border-color:var(--laiton2)}
+.filtre.actif{background:var(--laiton);color:var(--noir);border-color:var(--laiton)}
+.galerie{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.galerie figure{position:relative;border-radius:18px;overflow:hidden;cursor:pointer;aspect-ratio:4/5;background:var(--noir2)}
+.galerie figure.large{grid-column:span 2;aspect-ratio:auto}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.galerie figure:hover img{transform:scale(1.08)}
+.galerie figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;background:linear-gradient(180deg,transparent,rgba(20,17,13,.86));color:var(--ivoire);font-family:var(--serif);font-size:1.25rem;opacity:0;transform:translateY(10px);transition:.4s}
+.galerie figure:hover figcaption{opacity:1;transform:none}
+.galerie figure.masque{display:none}
+.note-galerie{margin-top:22px;color:#a99a7d;font-size:.9rem;font-family:var(--mono);letter-spacing:.04em}
+.lightbox{position:fixed;inset:0;z-index:2500;background:rgba(12,10,7,.94);display:none;align-items:center;justify-content:center;padding:28px;backdrop-filter:blur(8px)}
+.lightbox.ouverte{display:flex}
+.lightbox img{max-width:min(1100px,94vw);max-height:84vh;border-radius:18px;box-shadow:var(--ombre)}
+.lightbox-fermer{position:absolute;top:24px;right:28px;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ligne-claire);background:rgba(20,17,13,.6);color:var(--ivoire);font-size:1.4rem;cursor:pointer}
+.lightbox-legende{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:var(--sable);font-family:var(--serif);font-size:1.3rem}
+/* ---------- CONFIGURATEUR ---------- */
+.config{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;margin-top:52px;align-items:start}
+.config-bloc{background:#fff;border:1px solid var(--ligne);border-radius:26px;padding:42px;box-shadow:var(--ombre-douce)}
+.config-etape{margin-bottom:36px}
+.config-etape:last-child{margin-bottom:0}
+.config-etape h3{font-size:1.55rem;margin-bottom:6px;display:flex;align-items:center;gap:14px}
+.config-etape h3 i{font-family:var(--mono);font-style:normal;font-size:.72rem;background:var(--noir);color:var(--laiton2);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:0 0 34px}
+.config-etape p{color:var(--gris);font-size:.95rem;margin-bottom:18px}
+.choix{display:flex;flex-wrap:wrap;gap:11px}
+.choix button{padding:13px 22px;border-radius:14px;border:1.5px solid var(--ligne);background:var(--ivoire);font-family:var(--sans);font-weight:600;font-size:.95rem;cursor:pointer;transition:.25s;color:var(--encre)}
+.choix button:hover{border-color:var(--laiton);transform:translateY(-2px)}
+.choix button.choisi{background:var(--noir);color:var(--laiton2);border-color:var(--noir)}
+.resume{position:sticky;top:110px;background:var(--noir);color:var(--ivoire);border-radius:26px;padding:42px;box-shadow:var(--ombre);overflow:hidden}
+.resume::before{content:"";position:absolute;top:-90px;right:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(195,154,74,.34),transparent 70%)}
+.resume h3{font-size:2rem;position:relative}
+.resume-sous{color:#cbbfa4;font-size:.95rem;margin:10px 0 26px;position:relative}
+.resume-lignes{position:relative;display:grid;gap:0;margin-bottom:30px}
+.resume-ligne{display:flex;justify-content:space-between;gap:18px;padding:15px 0;border-bottom:1px dashed var(--ligne-claire)}
+.resume-ligne span{font-family:var(--mono);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:#a99a7d;padding-top:4px}
+.resume-ligne b{font-family:var(--serif);font-size:1.22rem;text-align:right;color:var(--laiton-pale)}
+.resume .btn{width:100%;justify-content:center;position:relative}
+.resume-note{position:relative;margin-top:18px;font-size:.86rem;color:#a99a7d;text-align:center}
+/* ---------- PROCESSUS ---------- */
+.etapes{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:56px}
+.etape{background:rgba(246,241,231,.04);border:1px solid var(--ligne-claire);border-radius:20px;padding:32px 26px;transition:.35s;position:relative;overflow:hidden}
+.etape:hover{transform:translateY(-7px);border-color:rgba(224,188,114,.55);background:rgba(246,241,231,.07)}
+.etape .num{font-family:var(--serif);font-size:3.1rem;color:transparent;-webkit-text-stroke:1.4px var(--laiton);line-height:1;display:block}
+.etape h3{font-size:1.42rem;margin:18px 0 10px}
+.etape p{color:#c4b696;font-size:.94rem}
+/* ---------- POURQUOI / RBQ ---------- */
+.pourquoi{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.pourquoi-img{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--ombre)}
+.pourquoi-img img{width:100%;height:620px;object-fit:cover}
+.pourquoi-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(20,17,13,.72))}
+.carte-rbq{position:absolute;left:26px;right:26px;bottom:26px;z-index:2;background:rgba(20,17,13,.72);backdrop-filter:blur(14px);border:1px solid rgba(224,188,114,.45);border-radius:18px;padding:24px 28px;color:var(--ivoire);display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}
+.carte-rbq b{font-family:var(--serif);font-size:1.55rem;color:var(--laiton2);display:block}
+.carte-rbq span{font-family:var(--mono);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--sable)}
+.atouts{display:grid;gap:0;margin-top:38px}
+.atout{display:flex;gap:22px;padding:26px 0;border-bottom:1px solid var(--ligne)}
+.atout:first-child{border-top:1px solid var(--ligne)}
+.atout-icone{flex:0 0 56px;width:56px;height:56px;border-radius:16px;background:var(--noir);display:grid;place-items:center}
+.atout-icone svg{width:26px;height:26px;stroke:var(--laiton2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.atout h3{font-size:1.5rem;margin-bottom:5px}
+.atout p{color:var(--gris);font-size:.97rem}
+/* ---------- FAQ ---------- */
+.faq{max-width:880px;margin:52px auto 0}
+.faq-item{border:1px solid var(--ligne);border-radius:18px;margin-bottom:14px;background:#fff;overflow:hidden;transition:border-color .3s}
+.faq-item.ouvert{border-color:var(--laiton)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 28px;background:none;border:0;cursor:pointer;text-align:left;font-family:var(--serif);font-size:1.32rem;font-weight:600;color:var(--encre)}
+.faq-q i{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--laiton);display:grid;place-items:center;font-style:normal;font-family:var(--sans);font-size:1.15rem;color:var(--chene);transition:.35s}
+.faq-item.ouvert .faq-q i{transform:rotate(45deg);background:var(--noir);color:var(--laiton2)}
+.faq-r{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.faq-r p{padding:0 28px 26px;color:var(--gris)}
+/* ---------- CONTACT ---------- */
+.contact-grille{display:grid;grid-template-columns:.92fr 1.08fr;gap:60px;align-items:start}
+.contact-infos{display:grid;gap:16px;margin-top:40px}
+.contact-info{display:flex;gap:20px;align-items:center;background:rgba(246,241,231,.05);border:1px solid var(--ligne-claire);border-radius:18px;padding:24px 28px;transition:.3s}
+a.contact-info:hover{border-color:rgba(224,188,114,.6);transform:translateX(6px)}
+.contact-info .atout-icone{background:rgba(195,154,74,.16);border:1px solid rgba(224,188,114,.4)}
+.contact-info span{font-family:var(--mono);font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:#a99a7d;display:block}
+.contact-info b{font-family:var(--serif);font-size:1.45rem;color:var(--ivoire)}
+.formulaire{background:var(--ivoire);color:var(--encre);border-radius:26px;padding:44px;box-shadow:var(--ombre)}
+.formulaire h3{font-size:2.1rem;margin-bottom:8px}
+.formulaire>p{color:var(--gris);margin-bottom:30px}
+.champ{margin-bottom:20px}
+.champ label{display:block;font-weight:600;font-size:.9rem;margin-bottom:8px}
+.champ input,.champ select,.champ textarea{width:100%;padding:16px 18px;border:1.5px solid var(--ligne);border-radius:14px;font-family:var(--sans);font-size:1rem;background:#fff;color:var(--encre);transition:border-color .25s}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--laiton)}
+.champ textarea{min-height:120px;resize:vertical}
+.deux-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-message{display:none;margin-top:20px;padding:18px 22px;border-radius:14px;background:var(--laiton-pale);border:1px solid var(--laiton);font-weight:600}
+.form-message.visible{display:block;animation:panneauIn .45s ease}
+/* ---------- FOOTER ---------- */
+footer{background:#0d0b08;color:#a99a7d;padding:70px 0 120px;border-top:1px solid var(--ligne-claire)}
+.pied{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px}
+.pied h4{font-family:var(--mono);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--laiton2);margin-bottom:20px}
+.pied a{display:block;padding:6px 0;transition:color .25s}
+.pied a:hover{color:var(--ivoire)}
+.pied .logo-texte b{color:var(--ivoire)}
+.pied-bas{margin-top:56px;padding-top:28px;border-top:1px solid var(--ligne-claire);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.88rem}
+/* ---------- BARRE MOBILE ---------- */
+.barre-mobile{position:fixed;left:14px;right:14px;bottom:14px;z-index:1100;display:none;gap:10px}
+.barre-mobile a{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;padding:17px 10px;border-radius:999px;font-weight:700;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.barre-mobile .appel{background:linear-gradient(135deg,var(--laiton2),var(--laiton));color:var(--noir)}
+.barre-mobile .demande{background:rgba(20,17,13,.94);color:var(--ivoire);border:1px solid var(--ligne-claire);backdrop-filter:blur(10px)}
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1080px){
+nav.principal{display:none}
+.burger{display:flex}
+.hero-cartes{grid-template-columns:repeat(2,1fr)}
+.etapes{grid-template-columns:repeat(2,1fr)}
+.galerie{grid-template-columns:repeat(2,1fr)}
+.panneau,.config,.pourquoi,.contact-grille{grid-template-columns:1fr}
+.panneau-img{min-height:340px}
+.resume{position:static}
+.pied{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+.section{padding:76px 0}
+.tel-header{display:none}
+.logo-texte b{font-size:1.08rem}
+.logo-texte span{font-size:.52rem;letter-spacing:.2em}
+.logo-cadre{width:44px;height:44px;flex-basis:44px}
+.hero-contenu{padding:140px 0 110px}
+.hero-cartes{grid-template-columns:1fr 1fr;gap:10px;margin-top:40px}
+.hero-carte{padding:16px}
+.hero-carte b{font-size:1.45rem}
+.hero-actions .btn{width:100%;justify-content:center}
+.panneau-texte,.config-bloc,.resume,.formulaire{padding:32px 24px}
+.deux-col{grid-template-columns:1fr}
+.etapes{grid-template-columns:1fr}
+.galerie{grid-template-columns:1fr 1fr;gap:10px}
+.galerie figure.large{grid-column:span 2}
+.pied{grid-template-columns:1fr}
+.barre-mobile{display:flex}
+footer{padding-bottom:130px}
+.pourquoi-img img{height:460px}
+.carte-rbq{left:16px;right:16px;bottom:16px;padding:18px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+html{scroll-behavior:auto}
+.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+<svg class="plan" viewBox="0 0 300 190" aria-hidden="true">
+<rect x="14" y="14" width="272" height="162"/>
+<path class="d2" d="M14 96 H150 M150 14 V96 M150 132 H286 M196 96 V176"/>
+<path class="d3" d="M52 96 a38 38 0 0 1 38 -38 M196 132 a34 34 0 0 0 34 34"/>
+<line class="d4" x1="14" y1="176" x2="286" y2="176"/>
+</svg>
+<div>
+<div class="loader-mono">CL<em>.</em>THERRIEN</div>
+<div class="loader-sous">Construction — Sainte-Sophie</div>
+</div>
+<div class="loader-barre"><i></i></div>
+</div>
+
+<header id="entete">
+<div class="conteneur barre">
+<a class="logo" href="#accueil" aria-label="CL.Therrien Construction — accueil">
+<span class="logo-cadre">CL</span>
+<span class="logo-texte"><b>CL.Therrien</b><span>Construction</span></span>
+</a>
+<nav class="principal" aria-label="Navigation principale">
+<a href="#services">Services</a>
+<a href="#realisations">Réalisations</a>
+<a href="#projet">Votre projet</a>
+<a href="#processus">Processus</a>
+<a href="#contact">Contact</a>
+</nav>
+<a class="tel-header" href="tel:+14388379358">438-837-9358</a>
+<button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</div>
+<div class="menu-mobile" id="menuMobile">
+<a href="#services">Services</a>
+<a href="#realisations">Réalisations</a>
+<a href="#projet">Votre projet</a>
+<a href="#processus">Processus</a>
+<a href="#contact">Contact</a>
+<a href="tel:+14388379358">438-837-9358</a>
+</div>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+<div class="hero-fond" id="heroFond"></div>
+<div class="hero-voile"></div>
+<div class="hero-contenu">
+<span class="hero-badge"><i></i> Sainte-Sophie — Laurentides</span>
+<h1>La finition <em>haut de gamme</em>, pièce par pièce.</h1>
+<p class="accroche">CL.Therrien Construction est entrepreneur général et spécialisé en construction et rénovation — résidentiel, commercial et après-sinistre. Cuisines, salles de bain, sous-sols complets et revêtement de sol, exécutés avec le soin du détail.</p>
+<div class="hero-actions">
+<a class="btn btn-laiton" href="tel:+14388379358">Appeler le 438-837-9358</a>
+<a class="btn btn-contour" href="#projet">Décrire mon projet</a>
+</div>
+<div class="hero-cartes">
+<div class="hero-carte"><b>Depuis 2015</b><span>Licence RBQ en règle depuis le 7 avril 2015</span></div>
+<div class="hero-carte"><b>RBQ 5698-7423-01</b><span>Entrepreneur général et spécialisé</span></div>
+<div class="hero-carte"><b>Résidentiel</b><span>Et commercial, et après-sinistre</span></div>
+<div class="hero-carte"><b>Sainte-Sophie</b><span>Basé dans les Laurentides</span></div>
+</div>
+</div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+<div class="marquee-piste" id="marqueePiste">
+<span>Cuisines</span><span>Salles de bain</span><span>Sous-sols complets</span><span>Revêtement de sol</span><span>Finition intérieure</span><span>Après-sinistre</span><span>Commercial</span><span>Construction</span>
+</div>
+</div>
+
+<section class="section" id="services">
+<div class="conteneur">
+<p class="surtitre reveal">Expertises</p>
+<h2 class="titre reveal">Une finition intérieure <em>signée</em>, du plan au dernier joint.</h2>
+<p class="intro reveal d1">Choisissez une expertise pour voir comment CL.Therrien Construction aborde chaque pièce — même exigence, que ce soit pour une cuisine complète, un sous-sol à finir ou une remise en état après sinistre.</p>
+<div class="onglets reveal d2" role="tablist" aria-label="Expertises">
+<button class="onglet actif" data-panneau="cuisine" role="tab" aria-selected="true">Cuisines</button>
+<button class="onglet" data-panneau="bain" role="tab" aria-selected="false">Salles de bain</button>
+<button class="onglet" data-panneau="soussol" role="tab" aria-selected="false">Sous-sols complets</button>
+<button class="onglet" data-panneau="sol" role="tab" aria-selected="false">Revêtement de sol</button>
+<button class="onglet" data-panneau="sinistre" role="tab" aria-selected="false">Après-sinistre</button>
+<button class="onglet" data-panneau="commercial" role="tab" aria-selected="false">Commercial</button>
+</div>
+
+<article class="panneau actif" id="panneau-cuisine">
+<div class="panneau-img"><img src="https://images.unsplash.com/photo-1556912167-f556f1f39fdf?q=80&w=1600&auto=format&fit=crop" alt="Cuisine haut de gamme lumineuse avec îlot"><span class="panneau-etiquette">Finition intérieure</span></div>
+<div class="panneau-texte">
+<h3>Cuisines qui deviennent la pièce maîtresse</h3>
+<p>La cuisine concentre tout : circulation, rangement, matériaux, lumière. CL.Therrien Construction la rénove comme un ensemble cohérent, pas comme une suite de morceaux posés les uns après les autres.</p>
+<ul class="liste-verif">
+<li>Rénovation complète de cuisine, du démolissage à la finition</li>
+<li>Coordination des corps de métier sous un seul entrepreneur général</li>
+<li>Revêtement de sol assorti au reste de l'étage</li>
+<li>Finitions soignées : joints, alignements, transitions</li>
+</ul>
+<a class="btn btn-noir" href="#projet">Parler de ma cuisine</a>
+</div>
+</article>
+
+<article class="panneau" id="panneau-bain">
+<div class="panneau-img"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?q=80&w=1600&auto=format&fit=crop" alt="Salle de bain moderne avec douche vitrée"><span class="panneau-etiquette">Finition intérieure</span></div>
+<div class="panneau-texte">
+<h3>Salles de bain pensées comme un refuge</h3>
+<p>Petite pièce, grandes exigences : étanchéité, ventilation, pentes, alignement de la céramique. C'est là que la qualité d'exécution se voit — et se sent — tous les jours.</p>
+<ul class="liste-verif">
+<li>Rénovation complète de salle de bain</li>
+<li>Douches, bains et vanités intégrés au plan d'ensemble</li>
+<li>Travaux d'étanchéité exécutés dans les règles de l'art</li>
+<li>Finitions haut de gamme, durables et faciles d'entretien</li>
+</ul>
+<a class="btn btn-noir" href="#projet">Parler de ma salle de bain</a>
+</div>
+</article>
+
+<article class="panneau" id="panneau-soussol">
+<div class="panneau-img"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600&auto=format&fit=crop" alt="Espace de vie fini et chaleureux au sous-sol"><span class="panneau-etiquette">Sous-sol complet</span></div>
+<div class="panneau-texte">
+<h3>Des sous-sols complets, pas des coins bricolés</h3>
+<p>Un sous-sol fini au complet transforme la maison : salon familial, chambres, salle de bain, rangement. CL.Therrien Construction le livre comme un vrai étage de vie.</p>
+<ul class="liste-verif">
+<li>Finition complète de sous-sol, du brut au fini</li>
+<li>Division des pièces selon vos usages réels</li>
+<li>Revêtement de sol adapté au niveau inférieur</li>
+<li>Intégration des espaces de vie, de travail et de rangement</li>
+</ul>
+<a class="btn btn-noir" href="#projet">Parler de mon sous-sol</a>
+</div>
+</article>
+
+<article class="panneau" id="panneau-sol">
+<div class="panneau-img"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop" alt="Intérieur avec revêtement de sol en bois"><span class="panneau-etiquette">Revêtement de sol</span></div>
+<div class="panneau-texte">
+<h3>Le sol qui donne le ton à toute la maison</h3>
+<p>Le revêtement de sol relie les pièces entre elles. Bien choisi et bien posé, il change la perception de tout l'intérieur — et il doit rester beau des années.</p>
+<ul class="liste-verif">
+<li>Pose de revêtement de sol en rénovation ou en finition neuve</li>
+<li>Préparation du support avant la pose</li>
+<li>Transitions propres entre les pièces et les niveaux</li>
+<li>Conseil sur le matériau selon la pièce et l'usage</li>
+</ul>
+<a class="btn btn-noir" href="#projet">Parler de mes planchers</a>
+</div>
+</article>
+
+<article class="panneau" id="panneau-sinistre">
+<div class="panneau-img"><img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?q=80&w=1600&auto=format&fit=crop" alt="Ouvrier en travaux de rénovation intérieure"><span class="panneau-etiquette">Après-sinistre</span></div>
+<div class="panneau-texte">
+<h3>Après un sinistre, remettre les lieux en état</h3>
+<p>Dégât d'eau ou autre sinistre : il faut reconstruire vite, mais surtout reconstruire bien. CL.Therrien Construction intervient en rénovation après-sinistre, résidentiel comme commercial.</p>
+<ul class="liste-verif">
+<li>Remise en état des pièces touchées</li>
+<li>Reconstruction et finition intérieure complètes</li>
+<li>Un seul interlocuteur, de l'évaluation à la livraison</li>
+<li>Travaux exécutés par un entrepreneur licencié RBQ</li>
+</ul>
+<a class="btn btn-noir" href="tel:+14388379358">Appeler le 438-837-9358</a>
+</div>
+</article>
+
+<article class="panneau" id="panneau-commercial">
+<div class="panneau-img"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1600&auto=format&fit=crop" alt="Espace commercial rénové et lumineux"><span class="panneau-etiquette">Commercial</span></div>
+<div class="panneau-texte">
+<h3>Construction et rénovation commerciales</h3>
+<p>Entrepreneur général et spécialisé, CL.Therrien Construction réalise aussi des projets commerciaux — avec la même rigueur de finition que pour le résidentiel haut de gamme.</p>
+<ul class="liste-verif">
+<li>Construction et rénovation d'espaces commerciaux</li>
+<li>Finition intérieure complète</li>
+<li>Coordination de chantier sous licence RBQ</li>
+<li>Après-sinistre commercial également</li>
+</ul>
+<a class="btn btn-noir" href="#projet">Parler de mon projet commercial</a>
+</div>
+</article>
+</div>
+</section>
+
+<section class="section sombre" id="realisations">
+<div class="conteneur">
+<p class="surtitre reveal">Inspiration</p>
+<h2 class="titre reveal">Le niveau de finition <em>visé</em>, en images.</h2>
+<p class="intro reveal d1">Filtrez par pièce pour visualiser l'ambiance recherchée. Touchez une image pour l'agrandir.</p>
+<div class="filtres reveal d2" aria-label="Filtrer la galerie">
+<button class="filtre actif" data-filtre="tout">Tout</button>
+<button class="filtre" data-filtre="cuisine">Cuisines</button>
+<button class="filtre" data-filtre="bain">Salles de bain</button>
+<button class="filtre" data-filtre="soussol">Sous-sols et espaces de vie</button>
+<button class="filtre" data-filtre="sol">Planchers et finitions</button>
+</div>
+<div class="galerie reveal d2" id="galerie">
+<figure class="large" data-cat="cuisine"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&w=1600&auto=format&fit=crop" alt="Cuisine ouverte avec îlot central" loading="lazy"><figcaption>Cuisine ouverte, îlot central</figcaption></figure>
+<figure data-cat="bain"><img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=1200&auto=format&fit=crop" alt="Salle de bain avec bain autoportant" loading="lazy"><figcaption>Bain autoportant</figcaption></figure>
+<figure data-cat="sol"><img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?q=80&w=1200&auto=format&fit=crop" alt="Salon haut de gamme avec plancher de bois" loading="lazy"><figcaption>Plancher et finitions</figcaption></figure>
+<figure data-cat="soussol"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=1200&auto=format&fit=crop" alt="Espace de vie familial fini" loading="lazy"><figcaption>Espace de vie familial</figcaption></figure>
+<figure data-cat="bain"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1200&auto=format&fit=crop" alt="Vanité de salle de bain moderne" loading="lazy"><figcaption>Vanité sur mesure</figcaption></figure>
+<figure class="large" data-cat="soussol"><img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?q=80&w=1600&auto=format&fit=crop" alt="Salon fini avec canapé et éclairage chaleureux" loading="lazy"><figcaption>Sous-sol transformé en vrai étage</figcaption></figure>
+<figure data-cat="cuisine"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200&auto=format&fit=crop" alt="Coin repas attenant à la cuisine" loading="lazy"><figcaption>Coin repas intégré</figcaption></figure>
+<figure data-cat="sol"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=1200&auto=format&fit=crop" alt="Intérieur lumineux avec finitions soignées" loading="lazy"><figcaption>Finitions soignées</figcaption></figure>
+</div>
+<p class="note-galerie">Images d'ambiance à titre d'inspiration — vos photos de chantier prendront leur place ici.</p>
+</div>
+</section>
+
+<section class="section creme" id="projet">
+<div class="conteneur">
+<p class="surtitre reveal">Votre projet</p>
+<h2 class="titre reveal">Décrivez-le en <em>quatre choix</em>, on s'occupe du reste.</h2>
+<p class="intro reveal d1">Sélectionnez la pièce, le style, l'ampleur et l'échéancier visé. Le résumé se construit en direct — ensuite, un seul appel suffit pour lancer la conversation.</p>
+<div class="config">
+<div class="config-bloc reveal">
+<div class="config-etape">
+<h3><i>1</i> Quelle pièce ?</h3>
+<p>Le point de départ de votre projet de rénovation.</p>
+<div class="choix" data-cle="piece">
+<button class="choisi" data-valeur="Cuisine">Cuisine</button>
+<button data-valeur="Salle de bain">Salle de bain</button>
+<button data-valeur="Sous-sol complet">Sous-sol complet</button>
+<button data-valeur="Revêtement de sol">Revêtement de sol</button>
+<button data-valeur="Après-sinistre">Après-sinistre</button>
+<button data-valeur="Projet commercial">Projet commercial</button>
+<button data-valeur="Plusieurs pièces">Plusieurs pièces</button>
+</div>
+</div>
+<div class="config-etape">
+<h3><i>2</i> Quel style vous parle ?</h3>
+<p>L'ambiance que vous imaginez une fois les travaux terminés.</p>
+<div class="choix" data-cle="style">
+<button class="choisi" data-valeur="Haut de gamme intemporel">Haut de gamme intemporel</button>
+<button data-valeur="Moderne épuré">Moderne épuré</button>
+<button data-valeur="Chaleureux et naturel">Chaleureux et naturel</button>
+<button data-valeur="À définir ensemble">À définir ensemble</button>
+</div>
+</div>
+<div class="config-etape">
+<h3><i>3</i> Quelle ampleur ?</h3>
+<p>De la retouche ciblée à la transformation complète.</p>
+<div class="choix" data-cle="ampleur">
+<button data-valeur="Rafraîchissement ciblé">Rafraîchissement ciblé</button>
+<button class="choisi" data-valeur="Rénovation complète">Rénovation complète</button>
+<button data-valeur="Finition à partir du brut">Finition à partir du brut</button>
+<button data-valeur="Je ne sais pas encore">Je ne sais pas encore</button>
+</div>
+</div>
+<div class="config-etape">
+<h3><i>4</i> Quel échéancier ?</h3>
+<p>Le moment où vous aimeriez voir le chantier démarrer.</p>
+<div class="choix" data-cle="echeancier">
+<button data-valeur="Dès que possible">Dès que possible</button>
+<button class="choisi" data-valeur="Dans les prochains mois">Dans les prochains mois</button>
+<button data-valeur="Plus tard cette année">Plus tard cette année</button>
+<button data-valeur="Je planifie d'avance">Je planifie d'avance</button>
+</div>
+</div>
+</div>
+<aside class="resume reveal d1" aria-live="polite">
+<h3>Votre résumé de projet</h3>
+<p class="resume-sous">Prêt à présenter à CL.Therrien Construction, à Sainte-Sophie.</p>
+<div class="resume-lignes">
+<div class="resume-ligne"><span>Pièce</span><b id="resume-piece">Cuisine</b></div>
+<div class="resume-ligne"><span>Style</span><b id="resume-style">Haut de gamme intemporel</b></div>
+<div class="resume-ligne"><span>Ampleur</span><b id="resume-ampleur">Rénovation complète</b></div>
+<div class="resume-ligne"><span>Échéancier</span><b id="resume-echeancier">Dans les prochains mois</b></div>
+</div>
+<a class="btn btn-laiton" href="tel:+14388379358">Appeler le 438-837-9358</a>
+<p class="resume-note">Ou envoyez votre demande via le formulaire ci-dessous.</p>
+</aside>
+</div>
+</div>
+</section>
+
+<section class="section sombre" id="processus">
+<div class="conteneur">
+<p class="surtitre reveal">Processus</p>
+<h2 class="titre reveal">Un chantier <em>encadré</em>, du premier appel à la livraison.</h2>
+<p class="intro reveal d1">Travailler avec un entrepreneur général licencié, c'est un seul responsable pour coordonner l'ensemble — pas une série d'appels à gérer vous-même.</p>
+<div class="etapes">
+<div class="etape reveal"><span class="num">01</span><h3>Premier échange</h3><p>Vous décrivez la pièce, vos idées et votre échéancier. On établit si le projet correspond à nos expertises.</p></div>
+<div class="etape reveal d1"><span class="num">02</span><h3>Visite et évaluation</h3><p>On se déplace pour voir l'espace réel, prendre les mesures et comprendre les contraintes du bâtiment.</p></div>
+<div class="etape reveal d2"><span class="num">03</span><h3>Plan et soumission</h3><p>Le projet est défini clairement : travaux inclus, matériaux envisagés, séquence du chantier.</p></div>
+<div class="etape reveal d3"><span class="num">04</span><h3>Chantier coordonné</h3><p>Les corps de métier se succèdent dans le bon ordre, sous la responsabilité d'un seul entrepreneur.</p></div>
+<div class="etape reveal d3"><span class="num">05</span><h3>Finition et livraison</h3><p>Derniers joints, ajustements et inspection finale avec vous, pièce par pièce.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="pourquoi">
+<div class="conteneur pourquoi">
+<div class="pourquoi-img reveal">
+<img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?q=80&w=1600&auto=format&fit=crop" alt="Chambre principale rénovée avec soin">
+<div class="carte-rbq">
+<div><span>Licence RBQ</span><b>5698-7423-01</b></div>
+<div><span>En règle depuis</span><b>2015</b></div>
+</div>
+</div>
+<div>
+<p class="surtitre reveal">Pourquoi CL.Therrien</p>
+<h2 class="titre reveal">Licencié, spécialisé, <em>ancré</em> à Sainte-Sophie.</h2>
+<p class="intro reveal d1">Entrepreneur général et spécialisé en construction et rénovation, CL.Therrien Construction sert le résidentiel, le commercial et l'après-sinistre — avec une spécialité claire : la finition intérieure haut de gamme.</p>
+<div class="atouts">
+<div class="atout reveal">
+<span class="atout-icone"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+<div><h3>Licence RBQ depuis 2015</h3><p>Licence 5698-7423-01 délivrée le 7 avril 2015 — un entrepreneur en règle, vérifiable au registre officiel.</p></div>
+</div>
+<div class="atout reveal d1">
+<span class="atout-icone"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg></span>
+<div><h3>Trois terrains d'intervention</h3><p>Résidentiel, commercial et après-sinistre : la même équipe, la même exigence de finition.</p></div>
+</div>
+<div class="atout reveal d2">
+<span class="atout-icone"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18V8h12v10M6 12h12M12 8v10"/></svg></span>
+<div><h3>Spécialité finition intérieure</h3><p>Cuisines, salles de bain, sous-sols complets et revêtement de sol — les pièces qui font la valeur d'une maison.</p></div>
+</div>
+<div class="atout reveal d3">
+<span class="atout-icone"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg></span>
+<div><h3>Basé à Sainte-Sophie</h3><p>Une entreprise des Laurentides, joignable directement au 438-837-9358.</p></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section creme" id="faq">
+<div class="conteneur">
+<p class="surtitre reveal" style="justify-content:center">Questions fréquentes</p>
+<h2 class="titre reveal" style="margin-left:auto;margin-right:auto;text-align:center">Avant de <em>commencer</em> les travaux</h2>
+<div class="faq">
+<div class="faq-item reveal">
+<button class="faq-q" aria-expanded="false">Quels types de projets réalisez-vous ?<i>+</i></button>
+<div class="faq-r"><p>CL.Therrien Construction est entrepreneur général et spécialisé en construction et rénovation : résidentiel, commercial et après-sinistre. La spécialité de finition intérieure couvre les cuisines, les salles de bain, les sous-sols complets et le revêtement de sol.</p></div>
+</div>
+<div class="faq-item reveal">
+<button class="faq-q" aria-expanded="false">Êtes-vous licencié RBQ ?<i>+</i></button>
+<div class="faq-r"><p>Oui. Licence RBQ 5698-7423-01, en règle depuis le 7 avril 2015, vérifiable au registre officiel de la Régie du bâtiment du Québec.</p></div>
+</div>
+<div class="faq-item reveal">
+<button class="faq-q" aria-expanded="false">Où êtes-vous situé ?<i>+</i></button>
+<div class="faq-r"><p>L'entreprise est basée à Sainte-Sophie, dans les Laurentides. Appelez le 438-837-9358 pour vérifier si votre projet est dans le secteur desservi.</p></div>
+</div>
+<div class="faq-item reveal">
+<button class="faq-q" aria-expanded="false">Intervenez-vous après un sinistre ?<i>+</i></button>
+<div class="faq-r"><p>Oui, la rénovation après-sinistre fait partie des services, autant en résidentiel qu'en commercial : remise en état, reconstruction et finition intérieure des pièces touchées.</p></div>
+</div>
+<div class="faq-item reveal">
+<button class="faq-q" aria-expanded="false">Comment démarrer mon projet ?<i>+</i></button>
+<div class="faq-r"><p>Appelez le 438-837-9358 ou remplissez le formulaire ci-dessous en décrivant la pièce et l'ampleur envisagée. La suite : une visite pour évaluer l'espace réel et préparer une soumission claire.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section sombre" id="contact">
+<div class="conteneur contact-grille">
+<div>
+<p class="surtitre reveal">Contact</p>
+<h2 class="titre reveal">Parlons de votre <em>prochaine pièce</em>.</h2>
+<p class="intro reveal d1">Cuisine, salle de bain, sous-sol complet, planchers, après-sinistre ou projet commercial : décrivez votre projet, CL.Therrien Construction vous revient.</p>
+<div class="contact-infos">
+<a class="contact-info reveal" href="tel:+14388379358">
+<span class="atout-icone"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+<span><span>Téléphone</span><b>438-837-9358</b></span>
+</a>
+<div class="contact-info reveal d1">
+<span class="atout-icone"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg></span>
+<span><span>Basé à</span><b>Sainte-Sophie, Laurentides</b></span>
+</div>
+<div class="contact-info reveal d2">
+<span class="atout-icone"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+<span><span>Licence RBQ</span><b>5698-7423-01 — depuis 2015</b></span>
+</div>
+</div>
+</div>
+<form class="formulaire reveal d1" id="formulaireDemande" novalidate>
+<h3>Demande de soumission</h3>
+<p>Quelques informations suffisent pour préparer le premier échange.</p>
+<div class="deux-col">
+<div class="champ"><label for="nom">Votre nom</label><input id="nom" name="nom" type="text" autocomplete="name" placeholder="Nom complet"></div>
+<div class="champ"><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" placeholder="450-000-0000"></div>
+</div>
+<div class="deux-col">
+<div class="champ"><label for="ville">Ville du projet</label><input id="ville" name="ville" type="text" placeholder="Ex. Sainte-Sophie"></div>
+<div class="champ"><label for="typeProjet">Type de projet</label>
+<select id="typeProjet" name="typeProjet">
+<option>Cuisine</option>
+<option>Salle de bain</option>
+<option>Sous-sol complet</option>
+<option>Revêtement de sol</option>
+<option>Après-sinistre</option>
+<option>Projet commercial</option>
+<option>Autre projet de rénovation</option>
+</select></div>
+</div>
+<div class="champ"><label for="message">Décrivez votre projet</label><textarea id="message" name="message" placeholder="La pièce, l'ampleur envisagée, votre échéancier..."></textarea></div>
+<button class="btn btn-laiton" type="submit" style="width:100%;justify-content:center">Envoyer ma demande</button>
+<div class="form-message" id="formMessage" role="status"></div>
+</form>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="conteneur">
+<div class="pied">
+<div>
+<a class="logo" href="#accueil" style="margin-bottom:20px">
+<span class="logo-cadre">CL</span>
+<span class="logo-texte"><b>CL.Therrien</b><span>Construction</span></span>
+</a>
+<p style="max-width:38ch">Entrepreneur général et spécialisé en construction et rénovation — résidentiel, commercial et après-sinistre. Finition intérieure haut de gamme à Sainte-Sophie.</p>
+</div>
+<div>
+<h4>Expertises</h4>
+<a href="#services">Cuisines</a>
+<a href="#services">Salles de bain</a>
+<a href="#services">Sous-sols complets</a>
+<a href="#services">Revêtement de sol</a>
+<a href="#services">Après-sinistre</a>
+<a href="#services">Commercial</a>
+</div>
+<div>
+<h4>Contact</h4>
+<a href="tel:+14388379358">438-837-9358</a>
+<a href="#contact">Demande de soumission</a>
+<a href="#projet">Décrire mon projet</a>
+<a href="#faq">Questions fréquentes</a>
+</div>
+</div>
+<div class="pied-bas">
+<span>CL.Therrien Construction — Sainte-Sophie, Laurentides</span>
+<span>RBQ 5698-7423-01</span>
+</div>
+</div>
+</footer>
+
+<div class="barre-mobile">
+<a class="appel" href="tel:+14388379358">Appeler</a>
+<a class="demande" href="#contact">Soumission</a>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Image agrandie">
+<button class="lightbox-fermer" id="lightboxFermer" aria-label="Fermer">&times;</button>
+<img id="lightboxImg" src="" alt="">
+<div class="lightbox-legende" id="lightboxLegende"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* Loader */
+var loader=document.getElementById("loader");
+function fermerLoader(){if(loader){loader.classList.add("sortie");setTimeout(function(){if(loader.parentNode){loader.parentNode.removeChild(loader);}},750);}}
+window.addEventListener("load",function(){setTimeout(fermerLoader,1450);});
+setTimeout(fermerLoader,3000);
+
+/* Header */
+var entete=document.getElementById("entete");
+function majEntete(){if(window.scrollY>40){entete.classList.add("defile");}else{entete.classList.remove("defile");}}
+window.addEventListener("scroll",majEntete,{passive:true});majEntete();
+
+/* Menu mobile */
+var burger=document.getElementById("burger"),menu=document.getElementById("menuMobile");
+burger.addEventListener("click",function(){
+var ouvert=menu.classList.toggle("ouvert");
+burger.setAttribute("aria-expanded",ouvert?"true":"false");
+});
+menu.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){menu.classList.remove("ouvert");burger.setAttribute("aria-expanded","false");});});
+
+/* Marquee : duplication pour boucle fluide */
+var piste=document.getElementById("marqueePiste");
+piste.innerHTML+=piste.innerHTML;
+
+/* Parallaxe hero */
+var heroFond=document.getElementById("heroFond"),tick=false;
+window.addEventListener("scroll",function(){
+if(!tick){tick=true;window.requestAnimationFrame(function(){
+var y=window.scrollY;
+if(y<window.innerHeight){heroFond.style.transform="scale(1.06) translateY("+(y*0.22)+"px)";}
+tick=false;});}
+},{passive:true});
+
+/* Révélations au défilement */
+var observateur=new IntersectionObserver(function(entrees){
+entrees.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visible");observateur.unobserve(e.target);}});
+},{threshold:0.12});
+document.querySelectorAll(".reveal").forEach(function(el){observateur.observe(el);});
+
+/* Onglets services */
+var onglets=document.querySelectorAll(".onglet");
+onglets.forEach(function(onglet){
+onglet.addEventListener("click",function(){
+onglets.forEach(function(o){o.classList.remove("actif");o.setAttribute("aria-selected","false");});
+onglet.classList.add("actif");onglet.setAttribute("aria-selected","true");
+document.querySelectorAll(".panneau").forEach(function(p){p.classList.remove("actif");});
+var cible=document.getElementById("panneau-"+onglet.getAttribute("data-panneau"));
+if(cible){cible.classList.add("actif");}
+});
+});
+
+/* Galerie : filtres + lightbox */
+var filtres=document.querySelectorAll(".filtre"),figures=document.querySelectorAll("#galerie figure");
+filtres.forEach(function(f){
+f.addEventListener("click",function(){
+filtres.forEach(function(x){x.classList.remove("actif");});
+f.classList.add("actif");
+var cat=f.getAttribute("data-filtre");
+figures.forEach(function(fig){
+var visible=(cat==="tout"||fig.getAttribute("data-cat")===cat);
+fig.classList.toggle("masque",!visible);
+});
+});
+});
+var lightbox=document.getElementById("lightbox"),lbImg=document.getElementById("lightboxImg"),lbLeg=document.getElementById("lightboxLegende");
+figures.forEach(function(fig){
+fig.addEventListener("click",function(){
+var img=fig.querySelector("img"),cap=fig.querySelector("figcaption");
+lbImg.src=img.src.replace("w=1200","w=1800").replace("w=1600","w=1800");
+lbImg.alt=img.alt;
+lbLeg.textContent=cap?cap.textContent:"";
+lightbox.classList.add("ouverte");
+document.body.style.overflow="hidden";
+});
+});
+function fermerLightbox(){lightbox.classList.remove("ouverte");document.body.style.overflow="";}
+document.getElementById("lightboxFermer").addEventListener("click",fermerLightbox);
+lightbox.addEventListener("click",function(e){if(e.target===lightbox){fermerLightbox();}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){fermerLightbox();}});
+
+/* Configurateur de projet */
+document.querySelectorAll(".choix").forEach(function(groupe){
+var cle=groupe.getAttribute("data-cle");
+groupe.querySelectorAll("button").forEach(function(bouton){
+bouton.addEventListener("click",function(){
+groupe.querySelectorAll("button").forEach(function(b){b.classList.remove("choisi");});
+bouton.classList.add("choisi");
+var sortie=document.getElementById("resume-"+cle);
+if(sortie){
+sortie.textContent=bouton.getAttribute("data-valeur");
+sortie.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:380,easing:"ease"});
+}
+});
+});
+});
+
+/* FAQ accordéon */
+document.querySelectorAll(".faq-item").forEach(function(item){
+var q=item.querySelector(".faq-q"),r=item.querySelector(".faq-r");
+q.addEventListener("click",function(){
+var ouvert=item.classList.contains("ouvert");
+document.querySelectorAll(".faq-item.ouvert").forEach(function(autre){
+autre.classList.remove("ouvert");
+autre.querySelector(".faq-r").style.maxHeight="0px";
+autre.querySelector(".faq-q").setAttribute("aria-expanded","false");
+});
+if(!ouvert){
+item.classList.add("ouvert");
+r.style.maxHeight=r.scrollHeight+"px";
+q.setAttribute("aria-expanded","true");
+}
+});
+});
+
+/* Formulaire neutralisé (démo) */
+var form=document.getElementById("formulaireDemande"),msg=document.getElementById("formMessage");
+form.addEventListener("submit",function(e){
+e.preventDefault();
+var nom=document.getElementById("nom").value.trim();
+var type=document.getElementById("typeProjet").value;
+msg.textContent=(nom?("Merci "+nom+" ! "):"Merci ! ")+"Votre demande ("+type+") est prête. Pour la transmettre dès maintenant, appelez le 438-837-9358.";
+msg.classList.add("visible");
+msg.scrollIntoView({behavior:"smooth",block:"center"});
+});
+})();
+</script>
+</body>
+</html>
