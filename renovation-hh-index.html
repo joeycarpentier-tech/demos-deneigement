@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rénovation H &amp; H Construction — Rénovation clé en main en Montérégie | 514-895-3898</title>
+<meta name="description" content="Rénovation H & H Construction en Montérégie : cuisine, salle de bain, sous-sol, terrasse et agrandissement, revêtement extérieur, finition intérieure et extérieure. Richard Habel, 514-895-3898.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Libre+Franklin:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--ardoise:#18212b;--ardoise2:#222f3d;--ardoise3:#2e3f52;
+--cuivre:#c47a3d;--cuivre2:#e09a55;--cuivre-pale:#f6e3cf;
+--creme:#f5f1e8;--creme2:#ece4d4;--encre:#1c242e;--gris:#5d6874;--gc:#aeb9c4;
+--ligne:rgba(28,36,46,.14);--lc:rgba(245,241,232,.16);
+--rayon:20px;--ombre:0 30px 70px rgba(10,16,24,.32);--od:0 16px 40px rgba(10,16,24,.14);
+--ft:"Fraunces",Georgia,serif;--fx:"Libre Franklin",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fx);color:var(--encre);background:var(--creme);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--cuivre);color:#fff}
+h1,h2,h3{font-family:var(--ft);line-height:1.04;letter-spacing:-.01em}
+.conteneur{width:min(1240px,92%);margin:0 auto}
+:focus-visible{outline:3px solid var(--cuivre2);outline-offset:3px;border-radius:6px}
+section{position:relative}
+/* ---------- LOADER ---------- */
+#loader{position:fixed;inset:0;z-index:3000;background:radial-gradient(900px 560px at 50% 32%,var(--ardoise3),var(--ardoise) 74%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:var(--creme);animation:loaderFailsafe .6s ease 3s forwards}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#loader.sortie{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility .55s}
+.loader-mono{width:118px;height:118px;border:2px solid rgba(224,154,85,.55);border-radius:26px;display:grid;place-items:center;font-family:var(--ft);font-weight:800;font-size:44px;letter-spacing:.02em;background:linear-gradient(150deg,rgba(196,122,61,.22),rgba(196,122,61,.04));animation:monoMonte .75s cubic-bezier(.2,.9,.25,1.15) both;position:relative;overflow:hidden}
+.loader-mono::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(245,241,232,.28) 50%,transparent 70%);transform:translateX(-120%);animation:reflet 1.7s ease-in-out infinite}
+.loader-mono span{color:var(--cuivre2)}
+@keyframes monoMonte{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes reflet{0%{transform:translateX(-120%)}60%,100%{transform:translateX(120%)}}
+.loader-nom{font-family:var(--ft);font-weight:800;font-size:clamp(30px,6vw,46px);text-align:center;line-height:1.05;padding:0 16px}
+.loader-nom small{display:block;font-family:var(--fm);font-weight:500;font-size:clamp(11px,2.6vw,14px);letter-spacing:.34em;color:var(--gc);margin-top:12px;text-transform:uppercase}
+.loader-barre{width:min(280px,70vw);height:5px;border-radius:99px;background:rgba(245,241,232,.16);overflow:hidden}
+.loader-barre i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,var(--cuivre),var(--cuivre2));animation:barreGlisse 1.1s ease-in-out infinite}
+@keyframes barreGlisse{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+/* ---------- HEADER ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:900;transition:background .3s,box-shadow .3s}
+header.plein{background:rgba(24,33,43,.93);backdrop-filter:blur(14px);box-shadow:0 10px 34px rgba(10,16,24,.3)}
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;flex-wrap:nowrap}
+.logo{display:flex;align-items:center;gap:11px;color:var(--creme);white-space:nowrap;min-width:0;flex-shrink:1}
+.logo-mono{width:46px;height:46px;flex:0 0 46px;border:1.5px solid rgba(224,154,85,.65);border-radius:12px;display:grid;place-items:center;font-family:var(--ft);font-weight:800;font-size:17px;background:rgba(196,122,61,.16)}
+.logo-mono span{color:var(--cuivre2)}
+.logo b{font-family:var(--ft);font-weight:800;font-size:20px;line-height:1.05;white-space:nowrap;display:block}
+.logo small{display:block;font-family:var(--fm);font-size:9px;letter-spacing:.26em;color:var(--gc);text-transform:uppercase;margin-top:3px;white-space:nowrap}
+nav{display:flex;gap:26px;color:var(--creme);font-weight:600;font-size:14.5px;white-space:nowrap}
+nav a{opacity:.88}nav a:hover{opacity:1;color:var(--cuivre2)}
+.tel-header{display:inline-flex;align-items:center;gap:8px;background:var(--cuivre);color:#fff;font-weight:800;padding:11px 18px;border-radius:99px;white-space:nowrap;font-size:15px;box-shadow:0 10px 26px rgba(196,122,61,.38);flex-shrink:0}
+.tel-header:hover{background:var(--cuivre2)}
+@media(max-width:960px){nav{display:none}}
+@media(max-width:520px){
+ .barre{gap:8px;padding:10px 0}
+ .logo{gap:8px}.logo-mono{width:40px;height:40px;flex-basis:40px;font-size:15px;border-radius:10px}
+ .logo b{font-size:15.5px}.logo small{font-size:7.5px;letter-spacing:.2em}
+ .tel-header{padding:9px 12px;font-size:13px}
+}
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--creme);overflow:hidden;background:var(--ardoise)}
+.hero-fond{position:absolute;inset:-12% 0;background:url('https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1900&q=80') center/cover;will-change:transform}
+.hero-voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,33,43,.62),rgba(24,33,43,.22) 42%,rgba(24,33,43,.92) 90%)}
+.hero-contenu{position:relative;z-index:2;padding:150px 0 58px;width:min(1240px,92%);margin:0 auto}
+.surtitle{display:inline-flex;align-items:center;gap:10px;font-family:var(--fm);letter-spacing:.26em;text-transform:uppercase;font-size:11.5px;color:var(--cuivre-pale);border:1px solid rgba(224,154,85,.5);padding:8px 14px;border-radius:99px;background:rgba(24,33,43,.45);backdrop-filter:blur(6px)}
+.hero h1{font-size:clamp(42px,7.4vw,90px);font-weight:800;margin:22px 0 16px;max-width:13ch}
+.hero h1 em{font-style:italic;color:var(--cuivre2)}
+.hero p{font-size:clamp(16px,2vw,19px);max-width:58ch;color:#e9e4d8}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;padding:16px 26px;border-radius:99px;font-size:16px;transition:transform .2s,background .2s;border:0;cursor:pointer;font-family:var(--fx)}
+.btn:hover{transform:translateY(-2px)}
+.btn-cuivre{background:var(--cuivre);color:#fff;box-shadow:0 16px 36px rgba(196,122,61,.4)}
+.btn-cuivre:hover{background:var(--cuivre2)}
+.btn-ghost{background:rgba(245,241,232,.1);color:var(--creme);border:1.5px solid rgba(245,241,232,.45);backdrop-filter:blur(6px)}
+.badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.badge{display:flex;align-items:center;gap:11px;background:rgba(24,33,43,.55);border:1px solid var(--lc);border-radius:14px;padding:12px 16px;backdrop-filter:blur(8px)}
+.badge svg{flex:0 0 auto}
+.badge b{display:block;font-size:14.5px;line-height:1.25}
+.badge small{display:block;color:var(--gc);font-size:12px;line-height:1.35}
+/* ---------- MARQUEE ---------- */
+.marquee{background:var(--cuivre);color:#fff;overflow:hidden;padding:13px 0;transform:rotate(-.6deg) scale(1.02);box-shadow:0 14px 34px rgba(196,122,61,.3);position:relative;z-index:3}
+.marquee-piste{display:flex;gap:0;width:max-content;animation:defile 30s linear infinite}
+.marquee span{font-family:var(--fm);font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:13.5px;padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:44px}
+.marquee i{width:7px;height:7px;border-radius:50%;background:#fff;display:inline-block;flex:0 0 auto}
+@keyframes defile{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-piste{animation:none}.hero-fond{transform:none!important}}
+/* ---------- SECTIONS ---------- */
+.section{padding:104px 0}
+.kicker{font-family:var(--fm);letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--cuivre);font-weight:600;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:38px;height:2px;background:var(--cuivre)}
+h2{font-size:clamp(34px,5vw,58px);font-weight:800;margin:16px 0 14px;max-width:18ch}
+h2 em{font-style:italic;color:var(--cuivre)}
+.lead{font-size:18px;color:var(--gris);max-width:62ch}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.25,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+/* services */
+.grille-services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.carte{background:#fff;border-radius:var(--rayon);overflow:hidden;box-shadow:var(--od);border:1px solid var(--ligne);transition:transform .35s,box-shadow .35s;display:flex;flex-direction:column}
+.carte:hover{transform:translateY(-7px);box-shadow:var(--ombre)}
+.carte-photo{height:215px;overflow:hidden;position:relative}
+.carte-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.25,1)}
+.carte:hover .carte-photo img{transform:scale(1.08)}
+.carte-num{position:absolute;top:14px;left:14px;background:rgba(24,33,43,.78);color:var(--cuivre-pale);font-family:var(--fm);font-size:12px;font-weight:600;letter-spacing:.14em;padding:6px 11px;border-radius:99px;backdrop-filter:blur(6px)}
+.carte-corps{padding:24px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.carte h3{font-size:24px;font-weight:800}
+.carte p{color:var(--gris);font-size:15.5px}
+.carte ul{list-style:none;margin-top:auto;padding-top:8px;display:grid;gap:6px}
+.carte li{font-size:14px;font-weight:600;display:flex;gap:9px;align-items:flex-start}
+.carte li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cuivre);flex:0 0 auto;margin-top:8px}
+@media(max-width:980px){.grille-services{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grille-services{grid-template-columns:1fr}.section{padding:72px 0}}
+/* bandeau photo */
+.bandeau{height:min(62vh,560px);overflow:hidden;position:relative}
+.bandeau img{width:100%;height:130%;object-fit:cover;will-change:transform}
+.bandeau-texte{position:absolute;inset:0;display:flex;align-items:flex-end;background:linear-gradient(180deg,transparent 30%,rgba(24,33,43,.85));color:var(--creme)}
+.bandeau-texte .conteneur{padding-bottom:44px}
+.bandeau-texte p{font-family:var(--ft);font-size:clamp(26px,4.4vw,46px);font-weight:800;max-width:22ch;line-height:1.15}
+.bandeau-texte p em{font-style:italic;color:var(--cuivre2)}
+/* estimateur */
+.estimateur{background:var(--ardoise);color:var(--creme);overflow:hidden}
+.estimateur::before{content:"";position:absolute;inset:0;background:radial-gradient(760px 460px at 88% 0%,rgba(196,122,61,.28),transparent 65%),radial-gradient(620px 420px at 0% 100%,rgba(46,63,82,.8),transparent 65%)}
+.estimateur .conteneur{position:relative;z-index:1}
+.estimateur .lead{color:#c9d2dc}
+.est-grille{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;margin-top:50px;align-items:start}
+.est-panneau{background:rgba(245,241,232,.05);border:1px solid var(--lc);border-radius:24px;padding:30px;backdrop-filter:blur(8px)}
+.est-panneau h3{font-size:22px;margin-bottom:6px}
+.est-panneau .sous{color:var(--gc);font-size:14.5px;margin-bottom:22px}
+.champ-label{font-family:var(--fm);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--cuivre2);font-weight:600;display:block;margin:24px 0 12px}
+.champ-label:first-of-type{margin-top:0}
+.choix{display:flex;flex-wrap:wrap;gap:9px}
+.choix button{background:transparent;color:var(--creme);border:1.5px solid rgba(245,241,232,.35);border-radius:99px;padding:10px 17px;font-family:var(--fx);font-weight:700;font-size:14.5px;cursor:pointer;transition:all .2s}
+.choix button:hover{border-color:var(--cuivre2)}
+.choix button.actif{background:var(--cuivre);border-color:var(--cuivre);color:#fff;box-shadow:0 10px 24px rgba(196,122,61,.4)}
+input[type=range]{width:100%;accent-color:var(--cuivre);height:34px;cursor:pointer}
+.surface-val{font-family:var(--ft);font-size:30px;font-weight:800}
+.surface-val small{font-family:var(--fm);font-size:13px;color:var(--gc);letter-spacing:.14em}
+.est-resultat{background:linear-gradient(160deg,#fff,var(--creme2));color:var(--encre);border-radius:24px;padding:30px;box-shadow:var(--ombre);position:sticky;top:96px}
+.est-resultat .etiquette{font-family:var(--fm);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--cuivre);font-weight:600}
+.est-resultat h3{font-size:28px;margin:10px 0 4px}
+.est-resultat .resume{color:var(--gris);font-size:15px}
+.est-resultat ul{list-style:none;margin:20px 0;display:grid;gap:10px}
+.est-resultat li{display:flex;gap:11px;font-size:15px;font-weight:600;align-items:flex-start}
+.est-resultat li svg{flex:0 0 auto;margin-top:2px}
+.est-resultat .btn{width:100%;justify-content:center}
+.est-note{font-size:13px;color:var(--gris);margin-top:14px;text-align:center}
+@media(max-width:920px){.est-grille{grid-template-columns:1fr}.est-resultat{position:static}}
+/* processus */
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:52px;counter-reset:etape}
+.etape{background:#fff;border:1px solid var(--ligne);border-radius:var(--rayon);padding:28px 24px;box-shadow:var(--od);position:relative;overflow:hidden}
+.etape::before{counter-increment:etape;content:"0" counter(etape);font-family:var(--ft);font-weight:800;font-size:64px;color:var(--cuivre-pale);position:absolute;top:6px;right:16px;line-height:1}
+.etape h3{font-size:21px;margin:34px 0 9px;position:relative}
+.etape p{color:var(--gris);font-size:15px;position:relative}
+@media(max-width:980px){.etapes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.etapes{grid-template-columns:1fr}}
+/* galerie */
+.galerie{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:16px;margin-top:50px}
+.galerie figure{border-radius:16px;overflow:hidden;position:relative;cursor:zoom-in;border:0;padding:0;background:var(--ardoise2)}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.25,1)}
+.galerie figure:hover img{transform:scale(1.07)}
+.galerie figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 13px;background:linear-gradient(transparent,rgba(24,33,43,.85));color:var(--creme);font-weight:700;font-size:14px;text-align:left}
+.g-large{grid-column:span 2;grid-row:span 2}
+.g-haut{grid-row:span 2}
+@media(max-width:860px){.galerie{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}.g-large{grid-column:span 2}}
+/* confiance */
+.confiance{background:var(--creme2)}
+.confiance-grille{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.confiance-photo{border-radius:24px;overflow:hidden;box-shadow:var(--ombre);height:520px}
+.confiance-photo img{width:100%;height:100%;object-fit:cover}
+.points{display:grid;gap:18px;margin-top:30px}
+.point{display:flex;gap:16px;background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:20px;box-shadow:var(--od)}
+.point-icone{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:var(--cuivre-pale);display:grid;place-items:center}
+.point b{font-size:16.5px;display:block;margin-bottom:3px}
+.point p{color:var(--gris);font-size:14.5px}
+@media(max-width:920px){.confiance-grille{grid-template-columns:1fr}.confiance-photo{height:340px}}
+/* faq + formulaire */
+.deux-col{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+.faq details{background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:20px 22px;margin-bottom:13px;box-shadow:var(--od)}
+.faq summary{font-weight:800;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--ft);font-size:26px;color:var(--cuivre);line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--gris);margin-top:12px;font-size:15.5px}
+.formulaire{background:var(--ardoise);color:var(--creme);border-radius:24px;padding:34px;box-shadow:var(--ombre)}
+.formulaire h3{font-size:28px;margin-bottom:8px}
+.formulaire>p{color:#c9d2dc;font-size:15px;margin-bottom:24px}
+.formulaire label{font-family:var(--fm);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--cuivre2);font-weight:600;display:block;margin:18px 0 8px}
+.formulaire input,.formulaire select,.formulaire textarea{width:100%;background:rgba(245,241,232,.07);border:1.5px solid rgba(245,241,232,.28);border-radius:12px;color:var(--creme);padding:14px 15px;font-family:var(--fx);font-size:15.5px}
+.formulaire select option{color:var(--encre)}
+.formulaire input::placeholder,.formulaire textarea::placeholder{color:#8d99a6}
+.formulaire input:focus,.formulaire select:focus,.formulaire textarea:focus{outline:none;border-color:var(--cuivre2)}
+.formulaire .btn{width:100%;justify-content:center;margin-top:26px}
+.form-confirm{display:none;background:rgba(196,122,61,.18);border:1px solid rgba(224,154,85,.55);border-radius:14px;padding:18px;margin-top:20px;font-size:15px}
+.form-confirm.montre{display:block}
+@media(max-width:920px){.deux-col{grid-template-columns:1fr}}
+/* footer */
+footer{background:var(--ardoise);color:var(--creme);padding:70px 0 120px}
+.pied{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:42px}
+.pied h4{font-family:var(--fm);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--cuivre2);margin-bottom:16px}
+.pied p,.pied li{color:#c9d2dc;font-size:15px}
+.pied ul{list-style:none;display:grid;gap:9px}
+.pied a:hover{color:var(--cuivre2)}
+.pied-bas{border-top:1px solid var(--lc);margin-top:48px;padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--gc);font-size:13.5px}
+@media(max-width:860px){.pied{grid-template-columns:1fr}}
+/* barre mobile */
+.barre-mobile{position:fixed;left:12px;right:12px;bottom:12px;z-index:950;display:none;gap:10px}
+.barre-mobile a{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:15.5px;padding:16px 10px;border-radius:16px;box-shadow:0 18px 40px rgba(10,16,24,.4)}
+.bm-appel{background:var(--cuivre);color:#fff}
+.bm-projet{background:var(--ardoise);color:var(--creme);border:1px solid rgba(245,241,232,.3)}
+@media(max-width:760px){.barre-mobile{display:flex}body{padding-bottom:84px}footer{padding-bottom:60px}}
+/* lightbox */
+#lightbox{position:fixed;inset:0;z-index:2000;background:rgba(16,22,30,.94);display:none;align-items:center;justify-content:center;padding:24px}
+#lightbox.ouvert{display:flex}
+#lightbox img{max-width:min(1100px,100%);max-height:86vh;border-radius:16px;box-shadow:var(--ombre)}
+#lightbox button{position:absolute;top:20px;right:20px;width:50px;height:50px;border-radius:50%;border:1px solid rgba(245,241,232,.4);background:rgba(24,33,43,.7);color:var(--creme);font-size:24px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="loader" role="status" aria-label="Chargement">
+  <div class="loader-mono">H<span>&amp;</span>H</div>
+  <div class="loader-nom">Rénovation H &amp; H<small>Construction — Montérégie</small></div>
+  <div class="loader-barre"><i></i></div>
+</div>
+
+<header id="entete">
+  <div class="conteneur barre">
+    <a class="logo" href="#haut" aria-label="Rénovation H et H Construction">
+      <span class="logo-mono">H<span>&amp;</span>H</span>
+      <span><b>Rénovation H &amp; H</b><small>Construction · Montérégie</small></span>
+    </a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#estimateur">Votre projet</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#processus">Démarche</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="tel-header" href="tel:+15148953898">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      514-895-3898
+    </a>
+  </div>
+</header>
+
+<section class="hero" id="haut">
+  <div class="hero-fond" id="heroFond"></div>
+  <div class="hero-voile"></div>
+  <div class="hero-contenu">
+    <span class="surtitle">Entrepreneur général — Montérégie</span>
+    <h1>Votre rénovation, <em>clé en main</em>, du premier plan à la finition.</h1>
+    <p>Cuisine, salle de bain, sous-sol, terrasse, agrandissement et revêtement extérieur : Rénovation H &amp; H Construction prend votre projet en charge au complet, avec un seul interlocuteur — Richard Habel.</p>
+    <div class="hero-cta">
+      <a class="btn btn-cuivre" href="tel:+15148953898">Appeler le 514-895-3898</a>
+      <a class="btn btn-ghost" href="#estimateur">Décrire mon projet</a>
+    </div>
+    <div class="badges">
+      <div class="badge">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e09a55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+        <span><b>Licence RBQ 8281-6356-19</b><small>Numéro affiché par l'entreprise</small></span>
+      </div>
+      <div class="badge">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e09a55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+        <span><b>Membre CAA Habitation</b><small>Déclaré par l'entreprise</small></span>
+      </div>
+      <div class="badge">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e09a55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+        <span><b>Assurances complètes</b><small>Déclarées par l'entreprise</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-piste" id="marqueePiste">
+    <span>Cuisine <i></i> Salle de bain <i></i> Sous-sol <i></i> Terrasse <i></i> Agrandissement <i></i> Revêtement extérieur <i></i> Finition intérieure <i></i> Finition extérieure <i></i></span>
+  </div>
+</div>
+
+<section class="section" id="services">
+  <div class="conteneur">
+    <p class="kicker reveal">Nos services</p>
+    <h2 class="reveal">Un seul entrepreneur, <em>tout le projet</em>.</h2>
+    <p class="lead reveal d1">De la démolition à la dernière touche de finition, H &amp; H coordonne l'ensemble des travaux. Vous parlez à une seule personne, du début à la fin.</p>
+
+    <div class="grille-services">
+      <article class="carte reveal">
+        <div class="carte-photo"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1100&q=80" alt="Cuisine rénovée lumineuse avec îlot" loading="lazy"><span class="carte-num">01</span></div>
+        <div class="carte-corps">
+          <h3>Cuisine</h3>
+          <p>Rénovation complète de cuisine, pensée pour votre façon de cuisiner et de recevoir.</p>
+          <ul><li>Armoires et comptoirs</li><li>Plomberie et électricité coordonnées</li><li>Plancher et finition</li></ul>
+        </div>
+      </article>
+
+      <article class="carte reveal d1">
+        <div class="carte-photo"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=1100&q=80" alt="Salle de bain rénovée avec douche vitrée" loading="lazy"><span class="carte-num">02</span></div>
+        <div class="carte-corps">
+          <h3>Salle de bain</h3>
+          <p>Douche, bain, céramique et vanité : une salle de bain refaite proprement, étanche et durable.</p>
+          <ul><li>Douche et bain</li><li>Céramique et membranes</li><li>Vanité et robinetterie</li></ul>
+        </div>
+      </article>
+
+      <article class="carte reveal d2">
+        <div class="carte-photo"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1100&q=80" alt="Espace de vie aménagé au sous-sol" loading="lazy"><span class="carte-num">03</span></div>
+        <div class="carte-corps">
+          <h3>Sous-sol</h3>
+          <p>Transformez un sous-sol brut en vraie pièce de vie : salon familial, bureau ou chambre d'appoint.</p>
+          <ul><li>Division et isolation</li><li>Plancher et plafond</li><li>Éclairage et finition</li></ul>
+        </div>
+      </article>
+
+      <article class="carte reveal">
+        <div class="carte-photo"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1100&q=80" alt="Maison avec revêtement extérieur soigné" loading="lazy"><span class="carte-num">04</span></div>
+        <div class="carte-corps">
+          <h3>Terrasse et agrandissement</h3>
+          <p>Plus d'espace pour vivre dehors — ou dedans. Terrasses et agrandissements construits pour durer.</p>
+          <ul><li>Terrasses et patios</li><li>Agrandissements résidentiels</li><li>Structure et finition assortie</li></ul>
+        </div>
+      </article>
+
+      <article class="carte reveal d1">
+        <div class="carte-photo"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1100&q=80" alt="Façade de maison au revêtement extérieur renouvelé" loading="lazy"><span class="carte-num">05</span></div>
+        <div class="carte-corps">
+          <h3>Revêtement extérieur</h3>
+          <p>Un revêtement qui protège la maison et lui redonne de l'allure, posé avec soin.</p>
+          <ul><li>Remplacement de revêtement</li><li>Isolation et pare-air</li><li>Finitions et moulures</li></ul>
+        </div>
+      </article>
+
+      <article class="carte reveal d2">
+        <div class="carte-photo"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1100&q=80" alt="Intérieur fini avec soin, moulures et plancher" loading="lazy"><span class="carte-num">06</span></div>
+        <div class="carte-corps">
+          <h3>Finition intérieure et extérieure</h3>
+          <p>Les détails qui font la différence : gypse, moulures, peinture et touches finales.</p>
+          <ul><li>Gypse et joints</li><li>Moulures et boiseries</li><li>Peinture et retouches</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="bandeau">
+  <img id="bandeauImg" src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=1900&q=80" alt="Intérieur de maison rénové avec soin" loading="lazy">
+  <div class="bandeau-texte">
+    <div class="conteneur">
+      <p>« Clé en main » veut dire une chose : <em>vous n'avez qu'un seul numéro à appeler.</em></p>
+    </div>
+  </div>
+</div>
+
+<section class="section estimateur" id="estimateur">
+  <div class="conteneur">
+    <p class="kicker reveal">Préparez votre projet</p>
+    <h2 class="reveal">Décrivez votre projet en <em>30 secondes</em>.</h2>
+    <p class="lead reveal d1">Choisissez le type de travaux, la surface approximative et le niveau de finition souhaité. Vous verrez tout de suite ce que le projet comprend — puis un appel suffit pour en discuter de vive voix.</p>
+
+    <div class="est-grille">
+      <div class="est-panneau reveal">
+        <h3>Votre projet</h3>
+        <p class="sous">Aucun engagement : c'est un point de départ pour la discussion.</p>
+
+        <span class="champ-label">Type de travaux</span>
+        <div class="choix" id="choixType">
+          <button type="button" class="actif" data-type="cuisine">Cuisine</button>
+          <button type="button" data-type="bain">Salle de bain</button>
+          <button type="button" data-type="soussol">Sous-sol</button>
+          <button type="button" data-type="terrasse">Terrasse / agrandissement</button>
+          <button type="button" data-type="revetement">Revêtement extérieur</button>
+          <button type="button" data-type="finition">Finition</button>
+        </div>
+
+        <span class="champ-label">Surface approximative</span>
+        <div class="surface-val"><span id="surfaceVal">120</span> <small>PI² ENVIRON</small></div>
+        <input type="range" id="surface" min="40" max="1200" step="20" value="120" aria-label="Surface approximative en pieds carrés">
+
+        <span class="champ-label">Niveau de finition</span>
+        <div class="choix" id="choixFinition">
+          <button type="button" data-fin="essentiel">Essentiel et durable</button>
+          <button type="button" class="actif" data-fin="confort">Confort</button>
+          <button type="button" data-fin="hautdegamme">Haut de gamme</button>
+        </div>
+
+        <span class="champ-label">Échéancier souhaité</span>
+        <div class="choix" id="choixDelai">
+          <button type="button" data-delai="des que possible">Dès que possible</button>
+          <button type="button" class="actif" data-delai="dans les prochains mois">Dans les prochains mois</button>
+          <button type="button" data-delai="je planifie a l'avance">Je planifie d'avance</button>
+        </div>
+      </div>
+
+      <div class="est-resultat reveal d1" aria-live="polite">
+        <span class="etiquette">Votre projet en résumé</span>
+        <h3 id="resTitre">Cuisine — environ 120 pi²</h3>
+        <p class="resume" id="resResume">Finition confort, échéancier : dans les prochains mois.</p>
+        <ul id="resListe"></ul>
+        <a class="btn btn-cuivre" id="resAppel" href="tel:+15148953898">En discuter : 514-895-3898</a>
+        <p class="est-note">Chaque maison est différente : la visite sur place confirme l'ampleur réelle des travaux.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="processus">
+  <div class="conteneur">
+    <p class="kicker reveal">La démarche</p>
+    <h2 class="reveal">Simple, du premier appel <em>à la remise des clés</em>.</h2>
+    <div class="etapes">
+      <div class="etape reveal"><h3>Premier appel</h3><p>Vous décrivez votre projet et vos priorités. On convient d'une visite à votre domicile, en Montérégie.</p></div>
+      <div class="etape reveal d1"><h3>Visite et évaluation</h3><p>Richard Habel se déplace, prend les mesures et regarde l'état des lieux pour bien cerner les travaux.</p></div>
+      <div class="etape reveal d2"><h3>Proposition claire</h3><p>Vous recevez une proposition détaillée des travaux à réaliser, avant de décider quoi que ce soit.</p></div>
+      <div class="etape reveal d3"><h3>Réalisation clé en main</h3><p>H &amp; H coordonne l'ensemble du chantier jusqu'à la finition, avec un seul interlocuteur tout au long.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="realisations" style="padding-top:20px">
+  <div class="conteneur">
+    <p class="kicker reveal">Inspiration</p>
+    <h2 class="reveal">Le genre de résultat <em>qu'on vise</em>.</h2>
+    <p class="lead reveal d1">Cuisines ouvertes, salles de bain lumineuses, sous-sols vivants et façades soignées : voici l'esprit des projets clé en main de H &amp; H. Touchez une image pour l'agrandir.</p>
+    <div class="galerie">
+      <figure class="g-large reveal" data-plein="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1600&q=80"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1100&q=80" alt="Cuisine rénovée" loading="lazy"><figcaption>Cuisine clé en main</figcaption></figure>
+      <figure class="reveal d1" data-plein="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=1600&q=80"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=900&q=80" alt="Salle de bain rénovée" loading="lazy"><figcaption>Salle de bain</figcaption></figure>
+      <figure class="reveal d2" data-plein="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=80" alt="Maison au revêtement extérieur soigné" loading="lazy"><figcaption>Revêtement extérieur</figcaption></figure>
+      <figure class="g-haut reveal" data-plein="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1600&q=80"><img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=900&q=80" alt="Douche et céramique" loading="lazy"><figcaption>Céramique et douche</figcaption></figure>
+      <figure class="reveal d1" data-plein="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&q=80"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&q=80" alt="Sous-sol aménagé" loading="lazy"><figcaption>Sous-sol aménagé</figcaption></figure>
+      <figure class="reveal d2" data-plein="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=80"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80" alt="Finition intérieure" loading="lazy"><figcaption>Finition intérieure</figcaption></figure>
+      <figure class="reveal" data-plein="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1600&q=80"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900&q=80" alt="Façade renouvelée" loading="lazy"><figcaption>Façade renouvelée</figcaption></figure>
+      <figure class="reveal d1" data-plein="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1600&q=80"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=900&q=80" alt="Espace de vie rénové" loading="lazy"><figcaption>Espace de vie</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section confiance">
+  <div class="conteneur confiance-grille">
+    <div class="confiance-photo reveal">
+      <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1300&q=80" alt="Plans de rénovation et préparation de chantier" loading="lazy">
+    </div>
+    <div>
+      <p class="kicker reveal">Pourquoi H &amp; H</p>
+      <h2 class="reveal">Un entrepreneur général, <em>pas un intermédiaire</em>.</h2>
+      <div class="points">
+        <div class="point reveal">
+          <span class="point-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c47a3d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span>
+          <span><b>Licence RBQ affichée : 8281-6356-19</b><p>Le numéro de licence est publié par l'entreprise dans ses annonces — vérifiable avant de signer quoi que ce soit.</p></span>
+        </div>
+        <div class="point reveal d1">
+          <span class="point-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c47a3d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span>
+          <span><b>Membre CAA Habitation, assurances complètes</b><p>Deux engagements déclarés par l'entreprise, qui encadrent le travail chez vous.</p></span>
+        </div>
+        <div class="point reveal d2">
+          <span class="point-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c47a3d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span><b>Un seul interlocuteur : Richard Habel</b><p>De l'évaluation à la finition, vous parlez à la même personne. Pas de renvois d'un sous-traitant à l'autre.</p></span>
+        </div>
+        <div class="point reveal d3">
+          <span class="point-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c47a3d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <span><b>Basé en Montérégie</b><p>Un entrepreneur d'ici, qui se déplace chez vous pour évaluer le projet en personne.</p></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="conteneur deux-col">
+    <div>
+      <p class="kicker reveal">Questions fréquentes</p>
+      <h2 class="reveal">Avant de nous <em>appeler</em>.</h2>
+      <div class="faq" style="margin-top:34px">
+        <details class="reveal"><summary>Quels travaux faites-vous exactement ?</summary><p>Rénovation clé en main : cuisine, salle de bain, sous-sol, terrasse et agrandissement, revêtement extérieur, ainsi que la finition intérieure et extérieure. C'est un service d'entrepreneur général : l'ensemble du projet est coordonné par H &amp; H.</p></details>
+        <details class="reveal"><summary>Dans quel secteur vous déplacez-vous ?</summary><p>En Montérégie. Appelez le 514-895-3898 avec votre ville et la nature des travaux : on vous confirmera tout de suite si le déplacement est possible.</p></details>
+        <details class="reveal"><summary>Êtes-vous licenciés et assurés ?</summary><p>L'entreprise affiche la licence RBQ 8281-6356-19, déclare être membre CAA Habitation et détenir des assurances complètes. Demandez les détails lors de l'appel, avant de signer.</p></details>
+        <details class="reveal"><summary>Comment ça commence ?</summary><p>Un appel, puis une visite chez vous pour voir les lieux et prendre les mesures. Vous recevez ensuite une proposition détaillée des travaux, et vous décidez en toute connaissance de cause.</p></details>
+        <details class="reveal"><summary>Puis-je envoyer des photos de mon projet ?</summary><p>Oui, et c'est même recommandé : quelques photos de la pièce ou de la façade aident à préparer la visite. Mentionnez-le lors de l'appel ou dans le formulaire ci-contre.</p></details>
+      </div>
+    </div>
+
+    <form class="formulaire reveal d1" id="formProjet" novalidate>
+      <h3>Demande de soumission</h3>
+      <p>Décrivez votre projet : Richard Habel vous rappellera pour en discuter et convenir d'une visite.</p>
+      <label for="fNom">Votre nom</label>
+      <input id="fNom" name="nom" type="text" placeholder="Ex. : Marie Tremblay" autocomplete="name" required>
+      <label for="fTel">Téléphone</label>
+      <input id="fTel" name="telephone" type="tel" placeholder="Ex. : 450-555-0123" autocomplete="tel" required>
+      <label for="fVille">Ville</label>
+      <input id="fVille" name="ville" type="text" placeholder="Votre ville en Montérégie" autocomplete="address-level2">
+      <label for="fType">Type de projet</label>
+      <select id="fType" name="type">
+        <option>Cuisine</option>
+        <option>Salle de bain</option>
+        <option>Sous-sol</option>
+        <option>Terrasse / agrandissement</option>
+        <option>Revêtement extérieur</option>
+        <option>Finition intérieure / extérieure</option>
+        <option>Autre projet de rénovation</option>
+      </select>
+      <label for="fMsg">Votre projet en quelques mots</label>
+      <textarea id="fMsg" name="message" rows="4" placeholder="Ex. : refaire la salle de bain au complet, douche en céramique, échéancier au printemps. Je peux envoyer des photos."></textarea>
+      <button class="btn btn-cuivre" type="submit">Envoyer ma demande</button>
+      <div class="form-confirm" id="formConfirm" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="logo" href="#haut" style="margin-bottom:18px">
+          <span class="logo-mono">H<span>&amp;</span>H</span>
+          <span><b>Rénovation H &amp; H</b><small>Construction · Montérégie</small></span>
+        </a>
+        <p>Entrepreneur général en rénovation clé en main en Montérégie : cuisine, salle de bain, sous-sol, terrasse et agrandissement, revêtement extérieur, finition intérieure et extérieure.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Cuisine</a></li>
+          <li><a href="#services">Salle de bain</a></li>
+          <li><a href="#services">Sous-sol</a></li>
+          <li><a href="#services">Terrasse et agrandissement</a></li>
+          <li><a href="#services">Revêtement extérieur</a></li>
+          <li><a href="#services">Finition intérieure et extérieure</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Richard Habel</li>
+          <li><a href="tel:+15148953898"><strong>514-895-3898</strong></a></li>
+          <li>Montérégie, Québec</li>
+          <li>Licence RBQ affichée : 8281-6356-19</li>
+          <li>Membre CAA Habitation (déclaré)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <span>© <span id="annee">2026</span> Rénovation H &amp; H Construction — Montérégie</span>
+      <span>Maquette de présentation — photos d'inspiration</span>
+    </div>
+  </div>
+</footer>
+
+<div class="barre-mobile">
+  <a class="bm-appel" href="tel:+15148953898">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Appeler
+  </a>
+  <a class="bm-projet" href="#contact">Mon projet</a>
+</div>
+
+<div id="lightbox" role="dialog" aria-label="Image agrandie">
+  <button type="button" id="lightboxFermer" aria-label="Fermer">×</button>
+  <img id="lightboxImg" src="" alt="Réalisation agrandie">
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* Loader : sortie douce + failsafe CSS a 3 s */
+  var loader = document.getElementById("loader");
+  function fermerLoader(){ if(loader){ loader.classList.add("sortie"); } }
+  window.addEventListener("load", function(){ setTimeout(fermerLoader, 650); });
+  setTimeout(fermerLoader, 2400);
+
+  /* Header plein au defilement */
+  var entete = document.getElementById("entete");
+  function majEntete(){ entete.classList.toggle("plein", window.scrollY > 40); }
+  window.addEventListener("scroll", majEntete, {passive:true});
+  majEntete();
+
+  /* Parallaxe hero + bandeau */
+  var heroFond = document.getElementById("heroFond");
+  var bandeauImg = document.getElementById("bandeauImg");
+  var reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function parallaxe(){
+    if(reduit){ return; }
+    var y = window.scrollY;
+    if(heroFond && y < window.innerHeight * 1.2){
+      heroFond.style.transform = "translateY(" + (y * 0.32) + "px)";
+    }
+    if(bandeauImg){
+      var r = bandeauImg.parentElement.getBoundingClientRect();
+      if(r.bottom > 0 && r.top < window.innerHeight){
+        var progression = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+        bandeauImg.style.transform = "translateY(" + ((progression - 0.5) * -70) + "px)";
+      }
+    }
+  }
+  window.addEventListener("scroll", parallaxe, {passive:true});
+  parallaxe();
+
+  /* Marquee : dupliquer la piste pour boucle sans couture */
+  var piste = document.getElementById("marqueePiste");
+  if(piste){ piste.innerHTML += piste.innerHTML; }
+
+  /* Reveal au defilement */
+  var observateur = new IntersectionObserver(function(entrees){
+    entrees.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add("visible"); observateur.unobserve(e.target); }
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll(".reveal").forEach(function(el){ observateur.observe(el); });
+
+  /* ---------- Estimateur de projet (sans montant) ---------- */
+  var projets = {
+    cuisine:    {nom:"Cuisine", items:["Démolition et préparation des surfaces","Armoires et comptoirs selon vos choix","Plomberie et électricité coordonnées","Plancher, dosseret et finition"]},
+    bain:       {nom:"Salle de bain", items:["Démolition et préparation étanche","Douche ou bain, céramique et membranes","Vanité, robinetterie et accessoires","Peinture et finition"]},
+    soussol:    {nom:"Sous-sol", items:["Division des pièces et isolation","Électricité et éclairage","Plancher et plafond","Gypse, moulures et peinture"]},
+    terrasse:   {nom:"Terrasse / agrandissement", items:["Structure et fondations adaptées","Revêtement de surface au choix","Garde-corps et escaliers sécuritaires","Finition assortie à la maison"]},
+    revetement: {nom:"Revêtement extérieur", items:["Retrait de l'ancien revêtement","Isolation et pare-air vérifiés","Pose du nouveau revêtement","Moulures, soffites et finitions"]},
+    finition:   {nom:"Finition", items:["Gypse et tirage de joints","Moulures et boiseries","Peinture intérieure ou extérieure","Retouches et nettoyage final"]}
+  };
+  var finitions = {essentiel:"essentiel et durable", confort:"confort", hautdegamme:"haut de gamme"};
+  var etat = {type:"cuisine", surface:120, finition:"confort", delai:"dans les prochains mois"};
+
+  var resTitre = document.getElementById("resTitre");
+  var resResume = document.getElementById("resResume");
+  var resListe = document.getElementById("resListe");
+  var coche = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#c47a3d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+
+  function majResultat(){
+    var p = projets[etat.type];
+    resTitre.textContent = p.nom + " — environ " + etat.surface + " pi²";
+    resResume.textContent = "Finition " + finitions[etat.finition] + ", échéancier : " + etat.delai + ".";
+    resListe.innerHTML = p.items.map(function(item){
+      return "<li>" + coche + "<span>" + item + "</span></li>";
+    }).join("");
+  }
+  function brancherChoix(id, cle, attribut){
+    var groupe = document.getElementById(id);
+    if(!groupe){ return; }
+    groupe.querySelectorAll("button").forEach(function(bouton){
+      bouton.addEventListener("click", function(){
+        groupe.querySelectorAll("button").forEach(function(b){ b.classList.remove("actif"); });
+        bouton.classList.add("actif");
+        etat[cle] = bouton.getAttribute(attribut);
+        majResultat();
+      });
+    });
+  }
+  brancherChoix("choixType", "type", "data-type");
+  brancherChoix("choixFinition", "finition", "data-fin");
+  brancherChoix("choixDelai", "delai", "data-delai");
+
+  var surface = document.getElementById("surface");
+  var surfaceVal = document.getElementById("surfaceVal");
+  if(surface){
+    surface.addEventListener("input", function(){
+      etat.surface = parseInt(surface.value, 10);
+      surfaceVal.textContent = etat.surface;
+      majResultat();
+    });
+  }
+  majResultat();
+
+  /* Lightbox galerie */
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImg = document.getElementById("lightboxImg");
+  document.querySelectorAll(".galerie figure").forEach(function(fig){
+    fig.addEventListener("click", function(){
+      lightboxImg.src = fig.getAttribute("data-plein");
+      lightbox.classList.add("ouvert");
+    });
+  });
+  function fermerLightbox(){ lightbox.classList.remove("ouvert"); lightboxImg.src = ""; }
+  document.getElementById("lightboxFermer").addEventListener("click", fermerLightbox);
+  lightbox.addEventListener("click", function(e){ if(e.target === lightbox){ fermerLightbox(); } });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ fermerLightbox(); } });
+
+  /* Formulaire maquette : confirmation a l'ecran, aucun envoi reel */
+  var form = document.getElementById("formProjet");
+  var confirm = document.getElementById("formConfirm");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var nom = document.getElementById("fNom").value.trim();
+    var tel = document.getElementById("fTel").value.trim();
+    if(!nom || !tel){
+      confirm.textContent = "Il manque votre nom ou votre numéro de téléphone pour qu'on puisse vous rappeler.";
+      confirm.classList.add("montre");
+      return;
+    }
+    confirm.innerHTML = "Merci " + nom + " ! Votre demande est bien notée. Pour aller plus vite, appelez directement le <strong>514-895-3898</strong>.";
+    confirm.classList.add("montre");
+    form.reset();
+  });
+
+  document.getElementById("annee").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
