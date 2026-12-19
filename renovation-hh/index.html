@@ -30,7 +30,7 @@ section{position:relative}
 #loader{position:fixed;inset:0;z-index:3000;background:radial-gradient(900px 560px at 50% 32%,var(--ardoise3),var(--ardoise) 74%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:var(--creme);animation:loaderFailsafe .6s ease 3s forwards}
 @keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 #loader.sortie{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility .55s}
-.loader-mono{width:118px;height:118px;border:2px solid rgba(224,154,85,.55);border-radius:26px;display:grid;place-items:center;font-family:var(--ft);font-weight:800;font-size:44px;letter-spacing:.02em;background:linear-gradient(150deg,rgba(196,122,61,.22),rgba(196,122,61,.04));animation:monoMonte .75s cubic-bezier(.2,.9,.25,1.15) both;position:relative;overflow:hidden}
+.loader-mono{width:118px;height:118px;border:2px solid rgba(224,154,85,.55);border-radius:26px;display:flex;align-items:center;justify-content:center;font-family:var(--ft);font-weight:800;font-size:44px;letter-spacing:.02em;background:linear-gradient(150deg,rgba(196,122,61,.22),rgba(196,122,61,.04));animation:monoMonte .75s cubic-bezier(.2,.9,.25,1.15) both;position:relative;overflow:hidden}
 .loader-mono::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(245,241,232,.28) 50%,transparent 70%);transform:translateX(-120%);animation:reflet 1.7s ease-in-out infinite}
 .loader-mono span{color:var(--cuivre2)}
 @keyframes monoMonte{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:none}}
