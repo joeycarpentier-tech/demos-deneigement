@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spark Esthétique — Esthétique automobile et restauration à Sherbrooke</title>
+<meta name="description" content="Spark Esthétique à Sherbrooke : esthétique automobile, polissage et protection au graphène, réparation cuir et vinyle, débosselage sans peinture, pare-brise, teinte de vitres, pellicule de protection et mags.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--noir:#0a0a0b;--charbon:#121214;--panneau:#17181b;--ligne:#26272c;--orange:#ff6a00;--ambre:#ffb347;--ivoire:#f5f1ea;--gris:#a8a29a;--radius:18px}
+html{scroll-behavior:smooth}
+body{background:var(--noir);color:var(--ivoire);font-family:'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+::selection{background:var(--orange);color:#0a0a0b}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin:0 auto}
+#loader{position:fixed;inset:0;z-index:200;background:#070708;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .6s ease,visibility .6s}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.spark-mark{width:92px;height:92px;position:relative;animation:sparkPulse 1.1s ease-in-out infinite}
+.spark-mark svg{width:100%;height:100%}
+@keyframes sparkPulse{0%,100%{transform:scale(1) rotate(0deg);filter:drop-shadow(0 0 6px rgba(255,106,0,.55))}50%{transform:scale(1.12) rotate(8deg);filter:drop-shadow(0 0 26px rgba(255,106,0,.95))}}
+.loader-name{font-size:clamp(28px,6vw,44px);font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.loader-name span{color:var(--orange)}
+.loader-sub{color:var(--gris);letter-spacing:.32em;text-transform:uppercase;font-size:11px}
+.loader-bar{width:min(280px,70vw);height:4px;background:#232428;border-radius:99px;overflow:hidden}
+.loader-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--ambre));border-radius:99px;animation:loadFill 1.4s ease forwards}
+@keyframes loadFill{to{width:100%}}
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,11,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:18px;white-space:nowrap}
+.logo svg{width:34px;height:34px;flex:none}
+.logo span{color:var(--orange)}
+nav{display:flex;gap:26px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+nav a{position:relative;padding:4px 0;transition:color .25s}
+nav a:after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:width .3s}
+nav a:hover{color:var(--ivoire)}nav a:hover:after{width:100%}
+.tel-btn{display:inline-flex;align-items:center;gap:9px;background:var(--orange);color:#140a02;font-weight:800;padding:11px 18px;border-radius:99px;font-size:15px;white-space:nowrap;transition:transform .25s,box-shadow .25s;box-shadow:0 6px 24px rgba(255,106,0,.35)}
+.tel-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,106,0,.5)}
+.hero{min-height:100svh;display:flex;align-items:flex-end;position:relative;padding:150px 0 84px}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg img{width:100%;height:112%;object-fit:cover;transform:scale(1.06);animation:heroZoom 9s ease forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero-bg:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.62),rgba(10,10,11,.18) 42%,rgba(10,10,11,.94) 88%),linear-gradient(90deg,rgba(10,10,11,.78),transparent 65%)}
+.hero-in{position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--ambre);letter-spacing:.3em;text-transform:uppercase;font-size:12px;font-weight:700;margin-bottom:20px}
+.eyebrow:before{content:'';width:38px;height:2px;background:var(--orange)}
+h1{font-size:clamp(42px,8.4vw,96px);line-height:.98;font-weight:900;letter-spacing:-.015em;text-transform:uppercase;max-width:11ch}
+h1 .fire{background:linear-gradient(92deg,var(--orange),var(--ambre));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:58ch;color:#ddd6cb;font-size:clamp(16px,2.2vw,20px);margin:24px 0 34px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:99px;font-weight:800;font-size:16px;transition:transform .25s,background .25s,border-color .25s}
+.btn-fire{background:linear-gradient(92deg,var(--orange),#ff8a1e);color:#160b02;box-shadow:0 10px 34px rgba(255,106,0,.4)}
+.btn-fire:hover{transform:translateY(-3px)}
+.btn-ghost{border:1px solid rgba(245,241,234,.4);color:var(--ivoire);background:rgba(10,10,11,.35)}
+.btn-ghost:hover{border-color:var(--orange);transform:translateY(-3px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
+.chip{border:1px solid rgba(245,241,234,.22);background:rgba(18,18,20,.62);backdrop-filter:blur(8px);border-radius:99px;padding:9px 16px;font-size:13.5px;color:#e8e1d5}
+.chip b{color:var(--ambre)}
+.marquee{border-block:1px solid var(--ligne);background:var(--charbon);overflow:hidden;padding:16px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:slide 30s linear infinite}
+.marquee span{white-space:nowrap;text-transform:uppercase;letter-spacing:.22em;font-size:13px;color:var(--gris);padding:0 22px}
+.marquee b{color:var(--orange);font-weight:800}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:104px 0}
+.sec-head{max-width:760px;margin-bottom:52px}
+.sec-head h2{font-size:clamp(32px,5.4vw,56px);line-height:1.05;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.sec-head h2 span{color:var(--orange)}
+.sec-head p{color:var(--gris);margin-top:16px;font-size:17px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.spec{background:var(--panneau);border:1px solid var(--ligne);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .35s,border-color .35s,box-shadow .35s;text-align:left;color:inherit;font:inherit;width:100%}
+.spec:hover,.spec.active{transform:translateY(-6px);border-color:rgba(255,106,0,.65);box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.spec .ph{height:190px;overflow:hidden;position:relative}
+.spec .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.spec:hover .ph img{transform:scale(1.09)}
+.spec .ph:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,10,11,.72))}
+.spec .num{position:absolute;z-index:2;top:14px;left:16px;background:rgba(10,10,11,.72);border:1px solid rgba(255,106,0,.55);color:var(--ambre);font-weight:800;font-size:12px;letter-spacing:.18em;padding:5px 11px;border-radius:99px}
+.spec .body{padding:22px 22px 26px}
+.spec h3{font-size:20px;line-height:1.25;margin-bottom:9px}
+.spec p{color:var(--gris);font-size:15px}
+.spec .more{display:inline-block;margin-top:15px;color:var(--orange);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.detail-panel{margin-top:26px;border:1px solid rgba(255,106,0,.45);background:linear-gradient(120deg,#1b140d,#141518 58%);border-radius:22px;padding:34px;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center}
+.detail-panel h3{font-size:clamp(24px,3.6vw,36px);line-height:1.12;text-transform:uppercase}
+.detail-panel p{color:#d8d0c3;margin-top:12px}
+.detail-panel .tag{color:var(--ambre);letter-spacing:.26em;text-transform:uppercase;font-size:11.5px;font-weight:800}
+.atelier{background:var(--charbon);border-block:1px solid var(--ligne)}
+.atelier-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.atelier-photo{border-radius:24px;overflow:hidden;position:relative;min-height:520px}
+.atelier-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.atelier-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(200deg,transparent 52%,rgba(10,10,11,.85))}
+.atelier-badge{position:absolute;z-index:2;left:22px;bottom:22px;right:22px;background:rgba(12,12,13,.78);backdrop-filter:blur(10px);border:1px solid rgba(255,106,0,.4);border-radius:16px;padding:18px 20px}
+.atelier-badge b{color:var(--ambre);text-transform:uppercase;letter-spacing:.16em;font-size:12px}
+.atelier-badge p{font-size:15px;margin-top:5px;color:#eee7da}
+.zone{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--ligne)}
+.zone:last-child{border-bottom:0}
+.zone .dot{flex:none;width:46px;height:46px;border-radius:14px;background:rgba(255,106,0,.13);border:1px solid rgba(255,106,0,.45);display:grid;place-items:center;color:var(--orange);font-weight:900}
+.zone h3{font-size:19px;margin-bottom:5px}
+.zone p{color:var(--gris);font-size:15.5px}
+.ba{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/8.4;border:1px solid var(--ligne);touch-action:none;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .before{filter:grayscale(.85) brightness(.62) contrast(.92)}
+.ba .after-wrap{position:absolute;inset:0;overflow:hidden;width:58%}
+.ba .after-wrap img{width:100vw;max-width:none}
+.ba-line{position:absolute;top:0;bottom:0;width:3px;background:var(--orange);left:58%;transform:translateX(-50%);box-shadow:0 0 22px rgba(255,106,0,.8);z-index:3}
+.ba-knob{position:absolute;top:50%;left:58%;transform:translate(-50%,-50%);z-index:4;width:54px;height:54px;border-radius:50%;background:var(--orange);color:#160b02;display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:0 10px 30px rgba(0,0,0,.55);cursor:ew-resize}
+.ba-label{position:absolute;z-index:3;top:18px;background:rgba(10,10,11,.74);border:1px solid var(--ligne);padding:6px 14px;border-radius:99px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800}
+.ba-label.l{left:18px}.ba-label.r{right:18px;color:var(--ambre)}
+.ba-note{color:var(--gris);font-size:14px;margin-top:14px;text-align:center}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gal{border-radius:16px;overflow:hidden;position:relative;aspect-ratio:4/3;border:1px solid var(--ligne);cursor:pointer;background:var(--panneau)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
+.gal:hover img{transform:scale(1.1)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(180deg,transparent,rgba(8,8,9,.88));font-weight:700;font-size:14.5px;letter-spacing:.04em}
+.gal.wide{grid-column:span 2}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{background:var(--panneau);border:1px solid var(--ligne);border-radius:var(--radius);padding:28px 24px;position:relative;overflow:hidden;transition:transform .35s,border-color .35s}
+.step:hover{transform:translateY(-6px);border-color:rgba(255,106,0,.6)}
+.step:before{content:attr(data-n);position:absolute;top:-14px;right:10px;font-size:84px;font-weight:900;color:rgba(255,106,0,.1);line-height:1}
+.step h3{font-size:18px;margin-bottom:9px;position:relative}
+.step p{color:var(--gris);font-size:15px;position:relative}
+.faq-item{border:1px solid var(--ligne);border-radius:16px;background:var(--panneau);margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;background:none;border:0;color:var(--ivoire);font:inherit;font-weight:700;font-size:16.5px;text-align:left;padding:21px 24px;cursor:pointer;display:flex;justify-content:space-between;gap:18px;align-items:center}
+.faq-q .plus{color:var(--orange);font-size:24px;font-weight:900;transition:transform .35s;flex:none}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-a p{padding:0 24px 23px;color:var(--gris);font-size:15.5px}
+.contact{background:linear-gradient(140deg,#1c1208,#101011 55%);border-block:1px solid rgba(255,106,0,.35)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+.contact h2{font-size:clamp(34px,5.6vw,58px);line-height:1.02;text-transform:uppercase;font-weight:900}
+.contact h2 span{color:var(--orange)}
+.contact .lead{color:#d8d0c3;margin:18px 0 30px;font-size:17px;max-width:52ch}
+.info-card{background:rgba(14,14,15,.72);border:1px solid var(--ligne);border-radius:20px;padding:28px}
+.info-row{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--ligne);align-items:flex-start}
+.info-row:last-child{border-bottom:0}
+.info-row .ic{flex:none;width:42px;height:42px;border-radius:12px;background:rgba(255,106,0,.13);border:1px solid rgba(255,106,0,.45);display:grid;place-items:center;color:var(--orange)}
+.info-row small{display:block;color:var(--gris);letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:800;margin-bottom:2px}
+.info-row a:hover{color:var(--ambre)}
+form{display:grid;gap:14px}
+label{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);font-weight:700}
+input,select,textarea{width:100%;background:#101011;border:1px solid var(--ligne);border-radius:13px;color:var(--ivoire);padding:15px 16px;font:inherit;font-size:15.5px;transition:border-color .25s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange)}
+textarea{min-height:118px;resize:vertical}
+.form-note{color:var(--gris);font-size:13.5px}
+.sent{display:none;border:1px solid rgba(255,106,0,.6);background:rgba(255,106,0,.1);border-radius:14px;padding:18px;font-weight:700}
+footer{padding:52px 0 40px;background:#080809}
+.foot{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
+.foot p{color:var(--gris);font-size:14px;max-width:46ch;margin-top:10px}
+.foot-links{display:flex;flex-direction:column;gap:8px;color:var(--gris);font-size:14.5px}
+.foot-links a:hover{color:var(--ambre)}
+.demo-note{margin-top:38px;padding-top:22px;border-top:1px solid var(--ligne);color:#7d776d;font-size:13px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.lightbox{position:fixed;inset:0;z-index:150;background:rgba(5,5,6,.93);display:none;align-items:center;justify-content:center;padding:24px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(1060px,94vw);max-height:84vh;border-radius:18px;border:1px solid var(--ligne)}
+.lightbox button{position:absolute;top:22px;right:22px;width:50px;height:50px;border-radius:50%;border:1px solid var(--ligne);background:var(--panneau);color:var(--ivoire);font-size:22px;cursor:pointer}
+.lightbox figcaption{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:var(--ambre);letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:800}
+.float-call{display:none}
+@media(max-width:980px){nav{display:none}.spec-grid{grid-template-columns:repeat(2,1fr)}.atelier-grid,.contact-grid,.detail-panel{grid-template-columns:1fr}.gal-grid{grid-template-columns:repeat(2,1fr)}.process{grid-template-columns:repeat(2,1fr)}.atelier-photo{min-height:400px}}
+@media(max-width:600px){section{padding:72px 0}.spec-grid,.process{grid-template-columns:1fr}.gal-grid{grid-template-columns:1fr 1fr;gap:10px}.gal.wide{grid-column:span 2}.header-in{padding:11px 0}.logo{font-size:15px}.logo svg{width:28px;height:28px}.tel-btn{padding:10px 14px;font-size:14px}.hero{padding:128px 0 64px}.ba{aspect-ratio:4/3.4}.detail-panel{padding:26px 22px}.float-call{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:90;justify-content:center;background:linear-gradient(92deg,var(--orange),#ff8a1e);color:#160b02;font-weight:900;padding:16px;border-radius:99px;box-shadow:0 14px 36px rgba(0,0,0,.55)}body{padding-bottom:76px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.pillar{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ligne);border-radius:24px;overflow:hidden;margin-bottom:22px;background:var(--panneau)}
+.pillar .ph{min-height:340px;position:relative;overflow:hidden}
+.pillar .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pillar:hover .ph img{transform:scale(1.07)}
+.pillar .tx{padding:42px}
+.pillar .tx .tag{color:var(--ambre);letter-spacing:.26em;text-transform:uppercase;font-size:11.5px;font-weight:800}
+.pillar h3{font-size:clamp(24px,3.4vw,34px);line-height:1.12;text-transform:uppercase;margin:10px 0 14px}
+.pillar p{color:var(--gris);font-size:16px;margin-bottom:14px}
+.pillar ul{list-style:none;display:grid;gap:9px;margin-top:16px}
+.pillar li{padding-left:26px;position:relative;color:#e3dccd;font-size:15px}
+.pillar li:before{content:'';position:absolute;left:0;top:9px;width:14px;height:3px;background:var(--orange);border-radius:99px}
+.pillar.rev .ph{order:2}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.why{background:linear-gradient(150deg,#191a1d,#121214);border:1px solid var(--ligne);border-radius:var(--radius);padding:30px 26px;transition:transform .35s,border-color .35s}
+.why:hover{transform:translateY(-6px);border-color:rgba(255,106,0,.6)}
+.why .n{font-size:13px;font-weight:900;letter-spacing:.24em;color:var(--orange);text-transform:uppercase}
+.why h3{font-size:20px;margin:10px 0 9px;line-height:1.3}
+.why p{color:var(--gris);font-size:15px}
+@media(max-width:980px){.pillar{grid-template-columns:1fr}.pillar.rev .ph{order:0}.pillar .ph{min-height:260px}.pillar .tx{padding:28px 24px}.why-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="loader" role="status" aria-label="Chargement">
+  <div class="spark-mark"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M54 2 L18 56 L43 56 L36 98 L82 40 L55 40 Z" fill="#ff6a00"/><path d="M54 2 L18 56 L43 56 L36 98 L82 40 L55 40 Z" fill="url(#g1)" opacity=".55"/><defs><linearGradient id="g1" x1="0" y1="0" x2="100" y2="100"><stop stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></linearGradient></defs></svg></div>
+  <div class="loader-name">Spark <span>Esthétique</span></div>
+  <div class="loader-sub">Sherbrooke — depuis 2014</div>
+  <div class="loader-bar"><i></i></div>
+</div>
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#top" aria-label="Spark Esthétique — accueil"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M54 2 L18 56 L43 56 L36 98 L82 40 L55 40 Z" fill="#ff6a00"/><path d="M54 2 L18 56 L43 56 L36 98 L82 40 L55 40 Z" fill="url(#g1)" opacity=".55"/><defs><linearGradient id="g1" x1="0" y1="0" x2="100" y2="100"><stop stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></linearGradient></defs></svg>Spark <span>Esthétique</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#specialites">Spécialités</a><a href="#atelier">L'atelier</a><a href="#galerie">Galerie</a><a href="#faq">Questions</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="tel-btn" href="tel:+18193454054">819-345-4054</a>
+  </div>
+</header>
+<main id="top">
+<section class="hero" style="padding-top:150px">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=1900&q=80&auto=format&fit=crop" alt="Véhicule au fini éclatant après un soin d'esthétique automobile"></div>
+  <div class="wrap hero-in">
+    <div class="eyebrow">Esthétique automobile — Sherbrooke</div>
+    <h1>L'étincelle <span class="fire">revient</span> sur votre véhicule</h1>
+    <p>Depuis 2014, Spark Esthétique redonne éclat et caractère aux véhicules de Sherbrooke : polissage et protection au graphène, réparation cuir et vinyle, débosselage sans peinture, mags, vitres et restauration complète, sous un même toit au 295, rue Léger.</p>
+    <div class="cta-row">
+      <a class="btn btn-fire" href="tel:+18193454054">Appeler le 819-345-4054</a>
+      <a class="btn btn-ghost" href="#specialites">Découvrir les spécialités</a>
+    </div>
+    <div class="hero-meta">
+      <span class="chip"><b>Depuis 2014</b> à Sherbrooke</span>
+      <span class="chip">Atelier <b>réaménagé en septembre 2026</b></span>
+      <span class="chip">Point de service <b>Mag Express</b></span>
+      <span class="chip">Atelier couture <b>cuir et vinyle agrandi</b></span>
+    </div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span><b>Spark</b> Esthétique automobile</span><span><b>Spark</b> Polissage et protection au graphène</span><span><b>Spark</b> Réparation cuir et vinyle</span><span><b>Spark</b> Débosselage sans peinture</span><span><b>Spark</b> Pare-brise</span><span><b>Spark</b> Teinte de vitres</span><span><b>Spark</b> Pellicule de protection</span><span><b>Spark</b> Réparation de mags</span><span><b>Spark</b> Restauration</span><span><b>Spark</b> Esthétique automobile</span><span><b>Spark</b> Polissage et protection au graphène</span><span><b>Spark</b> Réparation cuir et vinyle</span><span><b>Spark</b> Débosselage sans peinture</span><span><b>Spark</b> Pare-brise</span><span><b>Spark</b> Teinte de vitres</span><span><b>Spark</b> Pellicule de protection</span><span><b>Spark</b> Réparation de mags</span><span><b>Spark</b> Restauration</span></div></div>
+<section id="specialites">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Nos spécialités</div>
+      <h2>Neuf façons de <span>rallumer</span> l'éclat</h2>
+      <p>De la carrosserie à l'habitacle, des mags au pare-brise : touchez une spécialité pour voir le détail. Chaque véhicule est évalué selon son état réel, jamais selon une formule toute faite.</p>
+    </div>
+    <div class="spec-grid"><button type="button" class="spec reveal" data-title="Esthétique automobile" data-text="Un soin complet de la carrosserie et de l'habitacle pour redonner au véhicule son éclat, sa propreté et sa présence sur la route. Lavage soigné, décontamination, finition de la peinture et remise en état de l'intérieur, selon l'état réel du véhicule."><span class="ph"><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=900&q=80&auto=format&fit=crop" alt="Esthétique automobile — Spark Esthétique" loading="lazy"><span class="num">01</span></span><span class="body"><h3>Esthétique automobile</h3><p>Un soin complet de la carrosserie et de l'habitacle pour redonner au véhicule son éclat, sa propreté et sa présence sur la route.</p><span class="more">Voir le détail +</span></span></button><button type="button" class="spec reveal" data-title="Polissage et protection au graphène" data-text="Le polissage corrige les marques et ravive la profondeur de la peinture; la protection au graphène aide ensuite à préserver ce fini. Un travail présenté notamment sur une Mustang GT 2012 : polissage suivi d'une protection au graphène."><span class="ph"><img src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=900&q=80&auto=format&fit=crop" alt="Polissage et protection au graphène — Spark Esthétique" loading="lazy"><span class="num">02</span></span><span class="body"><h3>Polissage et protection au graphène</h3><p>Le polissage corrige les marques et ravive la profondeur de la peinture; la protection au graphène aide ensuite à préserver ce fini.</p><span class="more">Voir le détail +</span></span></button><button type="button" class="spec reveal" data-title="Réparation cuir et vinyle" data-text="Accrocs, usure, déchirures et surfaces fatiguées : l'atelier couture cuir et vinyle, agrandi lors du réaménagement, prend le relais. Réparation et restauration des cuirs et tissus pour prolonger la vie de l'habitacle sans tout remplacer."><span class="ph"><img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=900&q=80&auto=format&fit=crop" alt="Réparation cuir et vinyle — Spark Esthétique" loading="lazy"><span class="num">03</span></span><span class="body"><h3>Réparation cuir et vinyle</h3><p>Accrocs, usure, déchirures et surfaces fatiguées : l'atelier couture cuir et vinyle, agrandi lors du réaménagement, prend le relais.</p><span class="more">Voir le détail +</span></span></button><button type="button" class="spec reveal" data-title="Débosselage sans peinture" data-text="Les petites bosses se travaillent en préservant la peinture d'origine lorsque l'état du panneau le permet. Une approche de précision qui vise à retrouver la ligne du panneau sans repeindre inutilement."><span class="ph"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=900&q=80&auto=format&fit=crop" alt="Débosselage sans peinture — Spark Esthétique" loading="lazy"><span class="num">04</span></span><span class="body"><h3>Débosselage sans peinture</h3><p>Les petites bosses se travaillent en préservant la peinture d'origine lorsque l'état du panneau le permet.</p><span class="more">Voir le détail +</span></span></button><button type="button" class="spec reveal" data-title="Pare-brise" data-text="Un pare-brise en bon état, c'est la visibilité et la sécurité au quotidien, en toutes saisons sherbrookoises. Service de pare-brise intégré à l'offre complète de restauration du véhicule."><span class="ph"><img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=900&q=80&auto=format&fit=crop" alt="Pare-brise — Spark Esthétique" loading="lazy"><span class="num">05</span></span><span class="body"><h3>Pare-brise</h3><p>Un pare-brise en bon état, c'est la visibilité et la sécurité au quotidien, en toutes saisons sherbrookoises.</p><span class="more">Voir le détail +</span></span></button><button type="button" class="spec reveal" data-title="Teinte de vitres" data-text="La teinte de vitres change le look, réduit l'éblouissement et apporte une touche de confidentialité à l'habitacle. Un fini net, posé avec soin, qui complète l'esthétique générale du véhicule."><span class="ph"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=900&q=80&auto=format&fit=crop" alt="Teinte de vitres — Spark Esthétique" loading="lazy"><span class="num">06</span></span><span class="body"><h3>Teinte de vitres</h3><p>La teinte de vitres change le look, réduit l'éblouissement et apporte une touche de confidentialité à l'habitacle.</p><span class="more">Voir le détail +</span></span></button><button type="button" class="spec reveal" data-title="Pellicule de protection" data-text="Une pellicule de protection aide la peinture à traverser gravier, débris de route et usage quotidien. La protection se choisit selon les zones exposées et l'usage du véhicule."><span class="ph"><img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=900&q=80&auto=format&fit=crop" alt="Pellicule de protection — Spark Esthétique" loading="lazy"><span class="num">07</span></span><span class="body"><h3>Pellicule de protection</h3><p>Une pellicule de protection aide la peinture à traverser gravier, débris de route et usage quotidien.</p><span class="more">Voir le détail +</span></span></button><button type="button" class="spec reveal" data-title="Réparation de mags" data-text="Point de service Mag Express sur place : les mags égratignés ou fatigués retrouvent une allure soignée. Parce qu'une belle carrosserie mérite des roues à sa hauteur."><span class="ph"><img src="https://images.unsplash.com/photo-1600661653561-629509216228?w=900&q=80&auto=format&fit=crop" alt="Réparation de mags — Spark Esthétique" loading="lazy"><span class="num">08</span></span><span class="body"><h3>Réparation de mags</h3><p>Point de service Mag Express sur place : les mags égratignés ou fatigués retrouvent une allure soignée.</p><span class="more">Voir le détail +</span></span></button><button type="button" class="spec reveal" data-title="Restauration" data-text="Restaurer, c'est ramener un véhicule vers ce qu'il était — et parfois vers ce qu'il aurait toujours dû être. Esthétique, cuir, mags, vitres et protection réunis sous un même toit à Sherbrooke."><span class="ph"><img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=900&q=80&auto=format&fit=crop" alt="Restauration — Spark Esthétique" loading="lazy"><span class="num">09</span></span><span class="body"><h3>Restauration</h3><p>Restaurer, c'est ramener un véhicule vers ce qu'il était — et parfois vers ce qu'il aurait toujours dû être.</p><span class="more">Voir le détail +</span></span></button></div>
+    <div class="detail-panel reveal" id="detailPanel">
+      <div>
+        <div class="tag">Spécialité sélectionnée</div>
+        <h3 id="detailTitle">Polissage et protection au graphène</h3>
+        <p id="detailText">Le polissage corrige les marques et ravive la profondeur de la peinture; la protection au graphène aide ensuite à préserver ce fini. Un travail présenté notamment sur une Mustang GT 2012 : polissage suivi d'une protection au graphène.</p>
+      </div>
+      <div>
+        <a class="btn btn-fire" href="tel:+18193454054">En parler : 819-345-4054</a>
+        <p style="margin-top:14px;color:#a8a29a;font-size:14.5px">Ou écrivez à <a href="mailto:info@sparkesthetique.com" style="color:#ffb347">info@sparkesthetique.com</a> avec une description de votre véhicule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="atelier" id="atelier">
+  <div class="wrap atelier-grid">
+    <div class="atelier-photo reveal">
+      <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?w=1400&q=80&auto=format&fit=crop" alt="Véhicule soigné dans l'atelier Spark Esthétique à Sherbrooke" loading="lazy">
+      <div class="atelier-badge"><b>Septembre 2026</b><p>L'atelier du 295, rue Léger a été réaménagé pour mieux servir chaque spécialité, de l'esthétique à la couture cuir.</p></div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">L'atelier réaménagé</div>
+      <h2 style="font-size:clamp(30px,4.6vw,48px);line-height:1.06;text-transform:uppercase;font-weight:900">Trois espaces, <span style="color:#ff6a00">une même exigence</span></h2>
+      <div style="margin-top:14px">
+        <div class="zone"><div class="dot">01</div><div><h3>Espace esthétique, polissage et protection</h3><p>Un espace dédié au soin de la carrosserie : esthétique automobile, polissage de précision et protection au graphène ou pellicule de protection.</p></div></div>
+        <div class="zone"><div class="dot">02</div><div><h3>Atelier couture cuir et vinyle agrandi</h3><p>Plus de place pour réparer et restaurer cuirs, vinyles et tissus : sièges, panneaux et surfaces fatiguées retrouvent tenue et allure.</p></div></div>
+        <div class="zone"><div class="dot">03</div><div><h3>Point de service Mag Express</h3><p>La réparation de mags a son point de service sur place, pour compléter le travail de carrosserie sans courir ailleurs.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="transformation">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">La transformation</div>
+      <h2>Glissez pour voir <span>la différence</span></h2>
+      <p>Un fini terne d'un côté, l'éclat retrouvé de l'autre. Faites glisser le curseur : c'est exactement ce que le polissage et la protection cherchent à accomplir sur votre peinture.</p>
+    </div>
+    <div class="ba reveal" id="baSlider" aria-label="Comparaison avant après — glisser pour comparer">
+      <img class="before" src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1700&q=80&auto=format&fit=crop" alt="Fini terne avant le soin">
+      <div class="after-wrap" id="baAfter"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1700&q=80&auto=format&fit=crop" alt="Fini éclatant après le soin"></div>
+      <span class="ba-label l">Avant</span><span class="ba-label r">Après</span>
+      <div class="ba-line" id="baLine"></div><div class="ba-knob" id="baKnob">&#8596;</div>
+    </div>
+    <p class="ba-note">Illustration de l'effet recherché : profondeur, reflet et présence retrouvés.</p>
+  </div>
+</section>
+<section id="galerie" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Galerie</div>
+      <h2>Le souci du <span>détail</span>, en images</h2>
+      <p>Carrosserie, habitacle cuir, mags, vitres teintées : touchez une image pour l'agrandir.</p>
+    </div>
+    <div class="gal-grid"><figure class="gal reveal wide" data-full="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=1600&q=80&auto=format&fit=crop" data-cap="Carrosserie ravivée"><img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=900&q=80&auto=format&fit=crop" alt="Carrosserie ravivée" loading="lazy"><figcaption>Carrosserie ravivée</figcaption></figure><figure class="gal reveal" data-full="https://images.unsplash.com/photo-1493238792000-8113da705763?w=1600&q=80&auto=format&fit=crop" data-cap="Habitacle cuir"><img src="https://images.unsplash.com/photo-1493238792000-8113da705763?w=900&q=80&auto=format&fit=crop" alt="Habitacle cuir" loading="lazy"><figcaption>Habitacle cuir</figcaption></figure><figure class="gal reveal" data-full="https://images.unsplash.com/photo-1600661653561-629509216228?w=1600&q=80&auto=format&fit=crop" data-cap="Mags soignés"><img src="https://images.unsplash.com/photo-1600661653561-629509216228?w=900&q=80&auto=format&fit=crop" alt="Mags soignés" loading="lazy"><figcaption>Mags soignés</figcaption></figure><figure class="gal reveal" data-full="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=1600&q=80&auto=format&fit=crop" data-cap="Polissage de précision"><img src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=900&q=80&auto=format&fit=crop" alt="Polissage de précision" loading="lazy"><figcaption>Polissage de précision</figcaption></figure><figure class="gal reveal" data-full="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1600&q=80&auto=format&fit=crop" data-cap="Fini éclatant"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=900&q=80&auto=format&fit=crop" alt="Fini éclatant" loading="lazy"><figcaption>Fini éclatant</figcaption></figure><figure class="gal reveal wide" data-full="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=1600&q=80&auto=format&fit=crop" data-cap="Cuir et vinyle"><img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=900&q=80&auto=format&fit=crop" alt="Cuir et vinyle" loading="lazy"><figcaption>Cuir et vinyle</figcaption></figure><figure class="gal reveal" data-full="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=1600&q=80&auto=format&fit=crop" data-cap="Teinte et présence"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=900&q=80&auto=format&fit=crop" alt="Teinte et présence" loading="lazy"><figcaption>Teinte et présence</figcaption></figure><figure class="gal reveal" data-full="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=1600&q=80&auto=format&fit=crop" data-cap="Esthétique en atelier"><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=900&q=80&auto=format&fit=crop" alt="Esthétique en atelier" loading="lazy"><figcaption>Esthétique en atelier</figcaption></figure><figure class="gal reveal" data-full="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600&q=80&auto=format&fit=crop" data-cap="Protection du fini"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=80&auto=format&fit=crop" alt="Protection du fini" loading="lazy"><figcaption>Protection du fini</figcaption></figure><figure class="gal reveal" data-full="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=1600&q=80&auto=format&fit=crop" data-cap="Détail avant tout"><img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=900&q=80&auto=format&fit=crop" alt="Détail avant tout" loading="lazy"><figcaption>Détail avant tout</figcaption></figure><figure class="gal reveal" data-full="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=1600&q=80&auto=format&fit=crop" data-cap="Préparation soignée"><img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=900&q=80&auto=format&fit=crop" alt="Préparation soignée" loading="lazy"><figcaption>Préparation soignée</figcaption></figure><figure class="gal reveal" data-full="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=1600&q=80&auto=format&fit=crop" data-cap="Esprit Mustang"><img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=900&q=80&auto=format&fit=crop" alt="Esprit Mustang" loading="lazy"><figcaption>Esprit Mustang</figcaption></figure></div>
+  </div>
+</section>
+<section style="background:#121214;border-block:1px solid #26272c">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Comment ça se passe</div>
+      <h2>Simple, du premier appel <span>à la remise des clés</span></h2>
+    </div>
+    <div class="process">
+      <div class="step reveal" data-n="1"><h3>Vous décrivez le véhicule</h3><p>Un appel au 819-345-4054 ou un courriel à info@sparkesthetique.com : modèle, état, et ce que vous voulez améliorer.</p></div>
+      <div class="step reveal" data-n="2"><h3>Évaluation honnête</h3><p>L'équipe regarde l'état réel — peinture, cuir, mags, vitres — et propose le travail qui vaut vraiment la peine.</p></div>
+      <div class="step reveal" data-n="3"><h3>Le travail en atelier</h3><p>Esthétique, polissage, couture cuir ou Mag Express : chaque spécialité a son espace au 295, rue Léger.</p></div>
+      <div class="step reveal" data-n="4"><h3>L'étincelle retrouvée</h3><p>Vous reprenez un véhicule propre, protégé et fier de son allure, prêt pour la route sherbrookoise.</p></div>
+    </div>
+  </div>
+</section>
+<section id="en-detail" style="padding-top:20px"><div class="wrap"><div class="sec-head reveal"><div class="eyebrow">En détail</div><h2>Quatre piliers, <span>un atelier</span></h2><p>Chaque spécialité a son espace et son savoir-faire au 295, rue Léger. Voici ce que ça change concrètement pour votre véhicule.</p></div><article class="pillar reveal"><div class="ph"><img src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=1200&q=80&auto=format&fit=crop" alt="La peinture retrouve sa profondeur" loading="lazy"></div><div class="tx"><div class="tag">Polissage et protection</div><h3>La peinture retrouve sa profondeur</h3><p>Les micro-rayures, l'oxydation et les marques du quotidien éteignent un fini, même sur un véhicule bien entretenu. Le polissage travaille la surface pour raviver la couleur et la netteté des reflets, puis la protection — graphène ou pellicule — aide à garder ce résultat plus longtemps face à la route, au gravier et aux saisons.</p><ul><li>Polissage de correction et de finition</li><li>Protection au graphène, comme sur la Mustang GT 2012 présentée par l'atelier</li><li>Pellicule de protection pour les zones exposées</li><li>Esthétique complète de la carrosserie</li></ul><p style="margin-top:20px"><a class="btn btn-ghost" href="tel:+18193454054" style="padding:12px 22px;font-size:14.5px">Demander une évaluation</a></p></div></article><article class="pillar rev reveal"><div class="ph"><img src="https://images.unsplash.com/photo-1493238792000-8113da705763?w=1200&q=80&auto=format&fit=crop" alt="L'habitacle reprend son allure" loading="lazy"></div><div class="tx"><div class="tag">Cuir, vinyle et tissus</div><h3>L'habitacle reprend son allure</h3><p>Un siège craquelé ou un panneau déchiré change toute la perception d'un véhicule. L'atelier couture cuir et vinyle, agrandi lors du réaménagement de septembre 2026, répare et restaure les surfaces pour prolonger la vie de l'intérieur sans repartir de zéro.</p><ul><li>Réparation cuir et vinyle</li><li>Restauration des cuirs et tissus</li><li>Atelier couture agrandi sur place</li><li>Finition soignée, pensée pour durer</li></ul><p style="margin-top:20px"><a class="btn btn-ghost" href="tel:+18193454054" style="padding:12px 22px;font-size:14.5px">Demander une évaluation</a></p></div></article><article class="pillar reveal"><div class="ph"><img src="https://images.unsplash.com/photo-1600661653561-629509216228?w=1200&q=80&auto=format&fit=crop" alt="Les détails qui changent tout" loading="lazy"></div><div class="tx"><div class="tag">Mags, vitres et pare-brise</div><h3>Les détails qui changent tout</h3><p>Des mags fatigués, des vitres claires qui éblouissent, un pare-brise qui a vécu : ce sont souvent ces détails qui font paraître un véhicule vieux. Le point de service Mag Express, la teinte de vitres et le service de pare-brise complètent le travail de carrosserie sous le même toit.</p><ul><li>Point de service Mag Express</li><li>Teinte de vitres posée avec soin</li><li>Service de pare-brise</li><li>Débosselage sans peinture pour les petites bosses</li></ul><p style="margin-top:20px"><a class="btn btn-ghost" href="tel:+18193454054" style="padding:12px 22px;font-size:14.5px">Demander une évaluation</a></p></div></article><article class="pillar rev reveal"><div class="ph"><img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=1200&q=80&auto=format&fit=crop" alt="Ramener un véhicule à son meilleur" loading="lazy"></div><div class="tx"><div class="tag">Restauration</div><h3>Ramener un véhicule à son meilleur</h3><p>Restaurer, ce n'est pas seulement nettoyer : c'est coordonner l'esthétique, le cuir, les mags, les vitres et la protection pour qu'un véhicule retrouve cohérence et présence. Depuis 2014, c'est le cœur du métier chez Spark Esthétique, à Sherbrooke.</p><ul><li>Esthétique automobile complète</li><li>Coordination de toutes les spécialités sur place</li><li>Évaluation selon l'état réel du véhicule</li><li>Un seul interlocuteur, du début à la fin</li></ul><p style="margin-top:20px"><a class="btn btn-ghost" href="tel:+18193454054" style="padding:12px 22px;font-size:14.5px">Demander une évaluation</a></p></div></article></div></section><section style="background:#121214;border-block:1px solid #26272c"><div class="wrap"><div class="sec-head reveal"><div class="eyebrow">Pourquoi Spark</div><h2>Ce qui fait <span>la différence</span></h2></div><div class="why-grid"><div class="why reveal"><div class="n">Depuis 2014</div><h3>Une entreprise sherbrookoise établie</h3><p>Spark Esthétique sert Sherbrooke depuis 2014 : une adresse connue, au 295, rue Léger, et un métier pratiqué chaque jour.</p></div><div class="why reveal"><div class="n">Tout sur place</div><h3>Carrosserie, cuir, mags, vitres</h3><p>Esthétique, couture cuir et vinyle, Mag Express, pare-brise et teinte de vitres réunis dans un atelier réaménagé en septembre 2026.</p></div><div class="why reveal"><div class="n">État réel</div><h3>Un travail adapté à votre véhicule</h3><p>Pas de formule imposée : l'évaluation part de l'état de votre peinture, de votre cuir et de vos mags, puis propose ce qui vaut la peine.</p></div><div class="why reveal"><div class="n">Protection</div><h3>Garder l'éclat plus longtemps</h3><p>Graphène ou pellicule de protection : après le polissage, on protège le fini pour traverser la route et les saisons.</p></div><div class="why reveal"><div class="n">Détail</div><h3>La finition fait la différence</h3><p>Reflets nets, surfaces réparées proprement, mags soignés : ce sont les détails qui rallument l'étincelle.</p></div><div class="why reveal"><div class="n">Contact direct</div><h3>Un appel, une réponse claire</h3><p>819-345-4054 ou info@sparkesthetique.com : décrivez votre véhicule et le résultat souhaité, l'équipe vous guide.</p></div></div></div></section><section id="faq">
+  <div class="wrap" style="max-width:860px">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Questions fréquentes</div>
+      <h2>On vous <span>répond</span></h2>
+    </div>
+    <div class="faq-item reveal"><button type="button" class="faq-q">Quels services sont offerts chez Spark Esthétique?<span class="plus">+</span></button><div class="faq-a"><p>Esthétique automobile, restauration, réparation cuir et vinyle, débosselage sans peinture, pare-brise, teinte de vitres, pellicule de protection, réparation des cuirs, tissus et mags, ainsi que polissage et protection au graphène.</p></div></div><div class="faq-item reveal"><button type="button" class="faq-q">Où est situé l'atelier?<span class="plus">+</span></button><div class="faq-a"><p>Au 295, rue Léger, à Sherbrooke. Vous pouvez joindre l'équipe au 819-345-4054 ou à info@sparkesthetique.com.</p></div></div><div class="faq-item reveal"><button type="button" class="faq-q">Qu'est-ce qui a changé avec le réaménagement de septembre 2026?<span class="plus">+</span></button><div class="faq-a"><p>L'atelier a été réaménagé avec un espace dédié à l'esthétique, au polissage et à la protection, un atelier couture cuir et vinyle agrandi, et un point de service Mag Express.</p></div></div><div class="faq-item reveal"><button type="button" class="faq-q">Depuis quand Spark Esthétique existe-t-il?<span class="plus">+</span></button><div class="faq-a"><p>L'entreprise a été fondée en 2014, à Sherbrooke.</p></div></div><div class="faq-item reveal"><button type="button" class="faq-q">Comment demander une évaluation pour mon véhicule?<span class="plus">+</span></button><div class="faq-a"><p>Appelez au 819-345-4054 ou écrivez à info@sparkesthetique.com en décrivant votre véhicule et le travail souhaité : cuir, mags, polissage, protection, vitres ou restauration complète.</p></div></div>
+  </div>
+</section>
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="eyebrow">Contact</div>
+      <h2>Prêt à rallumer <span>l'étincelle</span>?</h2>
+      <p class="lead">Parlez-nous de votre véhicule : un cuir à réparer, des mags à soigner, une peinture à polir et protéger, des vitres à teinter. L'équipe de Spark Esthétique, à Sherbrooke depuis 2014, vous répond avec plaisir.</p>
+      <div class="info-card">
+        <div class="info-row"><div class="ic">&#9742;</div><div><small>Téléphone</small><a href="tel:+18193454054"><strong>819-345-4054</strong></a></div></div>
+        <div class="info-row"><div class="ic">&#9993;</div><div><small>Courriel</small><a href="mailto:info@sparkesthetique.com">info@sparkesthetique.com</a></div></div>
+        <div class="info-row"><div class="ic">&#9873;</div><div><small>Adresse</small>295, rue Léger, Sherbrooke</div></div>
+        <div class="info-row"><div class="ic">&#9733;</div><div><small>Depuis</small>2014 — esthétique automobile et restauration</div></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <form id="contactForm" novalidate>
+        <div><label for="nom">Votre nom</label><input id="nom" name="nom" type="text" placeholder="Ex. : Marie Tremblay" autocomplete="name"></div>
+        <div><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" placeholder="819-000-0000" autocomplete="tel"></div>
+        <div><label for="service">Service souhaité</label>
+          <select id="service" name="service">
+            <option>Esthétique automobile</option><option>Polissage et protection au graphène</option><option>Réparation cuir et vinyle</option><option>Débosselage sans peinture</option><option>Pare-brise</option><option>Teinte de vitres</option><option>Pellicule de protection</option><option>Réparation de mags (Mag Express)</option><option>Restauration</option><option>Autre demande</option>
+          </select></div>
+        <div><label for="msg">Votre véhicule et votre demande</label><textarea id="msg" name="msg" placeholder="Marque, modèle, année, et ce que vous voulez améliorer..."></textarea></div>
+        <button class="btn btn-fire" type="submit" style="justify-content:center;border:0;cursor:pointer;font:inherit">Préparer ma demande</button>
+        <p class="form-note">Ce formulaire prépare votre courriel vers info@sparkesthetique.com. Vous pouvez aussi appeler directement au 819-345-4054.</p>
+        <div class="sent" id="sentBox">Votre demande est prête : votre application courriel va s'ouvrir avec le message déjà rempli. Merci!</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M54 2 L18 56 L43 56 L36 98 L82 40 L55 40 Z" fill="#ff6a00"/><path d="M54 2 L18 56 L43 56 L36 98 L82 40 L55 40 Z" fill="url(#g1)" opacity=".55"/><defs><linearGradient id="g1" x1="0" y1="0" x2="100" y2="100"><stop stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></linearGradient></defs></svg>Spark <span>Esthétique</span></a>
+        <p>Esthétique automobile, restauration, réparation cuir et vinyle, débosselage sans peinture, pare-brise, teinte de vitres, pellicule de protection et mags — à Sherbrooke depuis 2014.</p>
+      </div>
+      <div class="foot-links">
+        <strong style="color:#f5f1ea">Coordonnées</strong>
+        <span>295, rue Léger, Sherbrooke</span>
+        <a href="tel:+18193454054">819-345-4054</a>
+        <a href="mailto:info@sparkesthetique.com">info@sparkesthetique.com</a>
+      </div>
+      <div class="foot-links">
+        <strong style="color:#f5f1ea">Explorer</strong>
+        <a href="#specialites">Spécialités</a><a href="#atelier">L'atelier réaménagé</a><a href="#galerie">Galerie</a><a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="demo-note"><span>Maquette de démonstration — Spark Esthétique, Sherbrooke.</span><span>Photos d'illustration : Unsplash.</span></div>
+  </div>
+</footer>
+<a class="float-call" href="tel:+18193454054">Appeler Spark Esthétique — 819-345-4054</a>
+<figure class="lightbox" id="lightbox" aria-hidden="true">
+  <button type="button" id="lightboxClose" aria-label="Fermer">&#10005;</button>
+  <img id="lightboxImg" src="" alt="Image agrandie">
+  <figcaption id="lightboxCap"></figcaption>
+</figure>
+<script>
+(function(){
+  "use strict";
+  var loader=document.getElementById("loader");
+  var hidden=false;
+  function hideLoader(){if(hidden)return;hidden=true;loader.classList.add("done");}
+  window.addEventListener("load",function(){setTimeout(hideLoader,1450);});
+  setTimeout(hideLoader,2600);
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
+  },{threshold:0.12});
+  document.querySelectorAll(".reveal").forEach(function(el,i){el.style.transitionDelay=(i%3)*90+"ms";io.observe(el);});
+  var title=document.getElementById("detailTitle");
+  var text=document.getElementById("detailText");
+  var cards=document.querySelectorAll(".spec");
+  cards.forEach(function(card){
+    card.addEventListener("click",function(){
+      cards.forEach(function(c){c.classList.remove("active");});
+      card.classList.add("active");
+      title.textContent=card.getAttribute("data-title");
+      text.textContent=card.getAttribute("data-text");
+      if(window.innerWidth<700){document.getElementById("detailPanel").scrollIntoView({behavior:"smooth",block:"center"});}
+    });
+  });
+  if(cards.length>1){cards[1].classList.add("active");}
+  var ba=document.getElementById("baSlider");
+  var after=document.getElementById("baAfter");
+  var line=document.getElementById("baLine");
+  var knob=document.getElementById("baKnob");
+  function setBA(clientX){
+    var r=ba.getBoundingClientRect();
+    var pct=((clientX-r.left)/r.width)*100;
+    pct=Math.max(4,Math.min(96,pct));
+    after.style.width=pct+"%";
+    line.style.left=pct+"%";
+    knob.style.left=pct+"%";
+    var img=after.querySelector("img");
+    img.style.width=r.width+"px";
+  }
+  function syncBA(){var r=ba.getBoundingClientRect();after.querySelector("img").style.width=r.width+"px";}
+  window.addEventListener("resize",syncBA);syncBA();
+  var dragging=false;
+  ba.addEventListener("pointerdown",function(e){dragging=true;ba.setPointerCapture(e.pointerId);setBA(e.clientX);});
+  ba.addEventListener("pointermove",function(e){if(dragging)setBA(e.clientX);});
+  ba.addEventListener("pointerup",function(){dragging=false;});
+  ba.addEventListener("pointercancel",function(){dragging=false;});
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var q=item.querySelector(".faq-q");var a=item.querySelector(".faq-a");
+    q.addEventListener("click",function(){
+      var open=item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function(o){o.classList.remove("open");o.querySelector(".faq-a").style.maxHeight="0px";});
+      if(!open){item.classList.add("open");a.style.maxHeight=a.scrollHeight+"px";}
+    });
+  });
+  var lb=document.getElementById("lightbox");
+  var lbImg=document.getElementById("lightboxImg");
+  var lbCap=document.getElementById("lightboxCap");
+  document.querySelectorAll(".gal").forEach(function(fig){
+    fig.addEventListener("click",function(){
+      lbImg.src=fig.getAttribute("data-full");
+      lbCap.textContent=fig.getAttribute("data-cap");
+      lb.classList.add("open");lb.setAttribute("aria-hidden","false");
+    });
+  });
+  function closeLB(){lb.classList.remove("open");lb.setAttribute("aria-hidden","true");lbImg.src="";}
+  document.getElementById("lightboxClose").addEventListener("click",closeLB);
+  lb.addEventListener("click",function(e){if(e.target===lb)closeLB();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLB();});
+  var heroImg=document.querySelector(".hero-bg img");
+  window.addEventListener("scroll",function(){
+    var y=window.scrollY;
+    if(y<window.innerHeight){heroImg.style.transform="translateY("+(y*0.22)+"px)";}
+  },{passive:true});
+  document.getElementById("contactForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var nom=document.getElementById("nom").value.trim();
+    var tel=document.getElementById("tel").value.trim();
+    var service=document.getElementById("service").value;
+    var msg=document.getElementById("msg").value.trim();
+    var subject=encodeURIComponent("Demande — "+service+(nom?" — "+nom:""));
+    var body=encodeURIComponent("Bonjour Spark Esthétique,\n\nService souhaité : "+service+"\nNom : "+nom+"\nTéléphone : "+tel+"\n\n"+msg+"\n\nMerci!");
+    document.getElementById("sentBox").style.display="block";
+    window.location.href="mailto:info@sparkesthetique.com?subject="+subject+"&body="+body;
+  });
+})();
+</script>
+</body>
+</html>
