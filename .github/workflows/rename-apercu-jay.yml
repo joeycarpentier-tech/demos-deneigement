@@ -1,0 +1,20 @@
+name: Rename apercu Jay
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            apercu-joey-jay-x7k2
+            .github
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv apercu-joey-jay-x7k2/jay-service-v3-index.html apercu-joey-jay-x7k2/index.html
+          git rm .github/workflows/rename-apercu-jay.yml
+          git commit -m "Aperçu Jay v3 corrigé"
+          git push
