@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lavage Auto G&amp;C — Esthétique automobile à Sherbrooke</title>
+<meta name="description" content="Lavage Auto G&C à Sherbrooke : lavage intérieur et extérieur, nettoyage des sièges et du moteur, polissage avec cire, protection nano-céramique. Ouvert tout l'hiver. 2815, rue Hertel. 819-679-7666.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --deep:#041826;--deep2:#07293f;--deep3:#0a3a56;--cyan:#22d3ee;--cyan2:#67e8f9;--foam:#eafcff;
+  --ink:#e8f6fb;--muted:#a9c8d6;--muted2:#7fa6b8;--card:rgba(255,255,255,.045);--line:rgba(103,232,249,.18);
+  --radius:22px;--shadow:0 24px 60px rgba(0,0,0,.45);--header-h:72px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--cyan);color:#03202e}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:var(--deep2)}::-webkit-scrollbar-thumb{background:linear-gradient(var(--cyan),var(--deep3));border-radius:99px}
+
+/* ============ LOADER : mousse et eau ============ */
+#loader{position:fixed;inset:0;z-index:9999;background:radial-gradient(1100px 650px at 50% 115%,#0d4a6b 0%,var(--deep2) 45%,var(--deep) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .65s ease,visibility .65s}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.loader-bubbles span{position:absolute;bottom:-70px;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(103,232,249,.35) 55%,rgba(34,211,238,.08) 75%);border:1px solid rgba(234,252,255,.55);animation:rise linear infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(0) translateX(0) scale(.7);opacity:0}12%{opacity:.95}70%{opacity:.8}100%{transform:translateY(-112vh) translateX(46px) scale(1.15);opacity:0}}
+.loader-logo{position:relative;text-align:center;animation:loaderIn .8s cubic-bezier(.2,.9,.25,1.2) both}
+@keyframes loaderIn{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
+.loader-badge{width:118px;height:118px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.5),rgba(34,211,238,.22) 52%,rgba(7,41,63,.65));border:2px solid rgba(103,232,249,.65);box-shadow:0 0 0 10px rgba(34,211,238,.08),0 0 55px rgba(34,211,238,.45),inset 0 -14px 28px rgba(4,24,38,.55);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.loader-badge strong{font-size:34px;letter-spacing:.5px;color:#fff;text-shadow:0 2px 14px rgba(34,211,238,.8)}
+.loader-logo h1{font-size:clamp(30px,6vw,46px);letter-spacing:3px;text-transform:uppercase;color:#fff;line-height:1.1}
+.loader-logo h1 em{font-style:normal;color:var(--cyan2)}
+.loader-logo p{margin-top:8px;color:var(--muted);letter-spacing:4px;text-transform:uppercase;font-size:12px}
+.loader-bar{width:min(320px,74vw);height:9px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;border:1px solid var(--line)}
+.loader-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#0ea5c9,var(--cyan),#fff,var(--cyan));background-size:200% 100%;animation:fill 1.35s ease forwards,shimmer 1s linear infinite}
+@keyframes fill{to{width:100%}}
+@keyframes shimmer{to{background-position:-200% 0}}
+.loader-note{color:var(--muted2);font-size:13px;letter-spacing:2px;text-transform:uppercase;animation:pulseTxt 1.2s ease-in-out infinite}
+@keyframes pulseTxt{50%{opacity:.45}}
+.loader-wave{position:absolute;left:0;right:0;bottom:-6px;height:110px;pointer-events:none;opacity:.85}
+.loader-wave svg{width:200%;height:100%;animation:waveMove 3.4s linear infinite}
+@keyframes waveMove{to{transform:translateX(-50%)}}
+
+/* ============ HEADER ============ */
+header{position:fixed;top:0;left:0;right:0;z-index:900;height:var(--header-h);display:flex;align-items:center;transition:background .35s,box-shadow .35s,backdrop-filter .35s}
+header.scrolled{background:rgba(4,24,38,.88);backdrop-filter:blur(14px);box-shadow:0 10px 34px rgba(0,0,0,.4);border-bottom:1px solid var(--line)}
+.header-in{width:min(1240px,94%);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand-badge{flex:0 0 auto;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),rgba(34,211,238,.35) 55%,rgba(7,41,63,.9));border:1.5px solid rgba(103,232,249,.7);box-shadow:0 0 22px rgba(34,211,238,.4)}
+.brand-txt{line-height:1.15;min-width:0}
+.brand-txt strong{display:block;font-size:18px;letter-spacing:1.6px;text-transform:uppercase;white-space:nowrap}
+.brand-txt strong em{font-style:normal;color:var(--cyan2)}
+.brand-txt small{display:block;color:var(--muted);font-size:11px;letter-spacing:2.6px;text-transform:uppercase;white-space:nowrap}
+nav.main{display:flex;gap:30px}
+nav.main a{font-size:14px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);position:relative;padding:6px 0;transition:color .25s}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--cyan),#fff);border-radius:99px;transition:width .3s}
+nav.main a:hover{color:#fff}nav.main a:hover::after{width:100%}
+.header-cta{display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border-radius:99px;font-weight:700;font-size:15px;letter-spacing:.4px;cursor:pointer;border:1px solid transparent;transition:transform .25s,box-shadow .25s,background .25s,color .25s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-cyan{background:linear-gradient(135deg,#0ea5c9,var(--cyan) 60%,var(--cyan2));color:#03202e;box-shadow:0 12px 30px rgba(34,211,238,.35)}
+.btn-cyan:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(34,211,238,.5)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(103,232,249,.45);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(34,211,238,.16);transform:translateY(-2px)}
+.btn-tel{padding:11px 22px;font-size:14px}
+.btn-tel svg{width:16px;height:16px;flex:0 0 auto}
+.burger{display:none;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer;place-items:center}
+.burger span{display:block;width:22px;height:2px;background:#fff;border-radius:99px;margin:2.6px auto;transition:.3s}
+.mobile-menu{position:fixed;inset:var(--header-h) 0 auto 0;z-index:890;background:rgba(4,24,38,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:10px 5% 26px;transform:translateY(-115%);transition:transform .4s cubic-bezier(.2,.8,.25,1)}
+.mobile-menu.open{transform:none}
+.mobile-menu a{display:block;padding:15px 6px;font-size:17px;font-weight:600;border-bottom:1px solid rgba(255,255,255,.07)}
+.mobile-menu .btn{width:100%;margin-top:18px}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:calc(var(--header-h) + 56px) 0 120px;overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:112%;object-fit:cover;object-position:center 42%;transform:scale(1.06);animation:heroZoom 9s ease-out both}
+@keyframes heroZoom{from{transform:scale(1.16)}to{transform:scale(1.05)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(4,24,38,.94) 8%,rgba(4,24,38,.72) 44%,rgba(4,24,38,.28) 78%,rgba(4,24,38,.45)),linear-gradient(to top,var(--deep) 2%,transparent 34%),linear-gradient(to bottom,rgba(4,24,38,.65),transparent 26%)}
+.hero-bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero-bubbles span{position:absolute;bottom:-60px;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.85),rgba(103,232,249,.28) 55%,transparent 75%);border:1px solid rgba(234,252,255,.4);animation:rise linear infinite;opacity:0}
+.wrap{width:min(1240px,92%);margin:0 auto;position:relative;z-index:2}
+.hero-copy{max-width:720px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border-radius:99px;background:rgba(34,211,238,.13);border:1px solid rgba(103,232,249,.45);color:var(--cyan2);font-size:12.5px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulseTxt 1.6s infinite}
+.hero h2{margin:24px 0 6px;font-size:clamp(44px,7.4vw,86px);line-height:1.02;font-weight:800;letter-spacing:-.5px;color:#fff}
+.hero h2 .foam-word{background:linear-gradient(92deg,var(--cyan2),#fff 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:clamp(17px,2.2vw,21px);color:#cfe9f3;max-width:600px;margin:16px 0 34px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+.hero-actions .btn{padding:17px 34px;font-size:16px}
+.hero-points{display:flex;flex-wrap:wrap;gap:12px;margin-top:42px}
+.hero-points li{list-style:none;display:flex;align-items:center;gap:10px;padding:11px 18px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--line);backdrop-filter:blur(8px);font-size:14px;font-weight:600}
+.hero-points svg{width:17px;height:17px;color:var(--cyan2);flex:0 0 auto}
+.hero-card{position:absolute;right:4%;bottom:118px;z-index:3;width:300px;padding:24px;border-radius:var(--radius);background:rgba(7,41,63,.72);border:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:var(--shadow)}
+.hero-card h3{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan2);margin-bottom:12px}
+.hero-card p{font-size:15px;color:#d8eef7}
+.hero-card a.tel-big{display:block;margin-top:14px;font-size:25px;font-weight:800;color:#fff;letter-spacing:.5px}
+.hero-card a.tel-big:hover{color:var(--cyan2)}
+.hero-card small{color:var(--muted)}
+.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;color:var(--muted);font-size:11px;letter-spacing:3px;text-transform:uppercase;text-align:center}
+.scroll-hint i{display:block;width:24px;height:40px;margin:0 auto 8px;border:2px solid rgba(103,232,249,.55);border-radius:14px;position:relative}
+.scroll-hint i::after{content:"";position:absolute;left:50%;top:7px;width:5px;height:9px;margin-left:-2.5px;border-radius:99px;background:var(--cyan);animation:scrollDot 1.8s ease-in-out infinite}
+@keyframes scrollDot{50%{transform:translateY(14px);opacity:.2}}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.8,.25,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+
+/* ============ BANDEAU ============ */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--deep2),#0a3a56,var(--deep2));overflow:hidden;padding:17px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marquee 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{display:flex;align-items:center;gap:26px;padding-right:26px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;font-size:14px;color:#cfe9f3;white-space:nowrap}
+.marquee-track b{color:var(--cyan);font-weight:400}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ============ SECTIONS ============ */
+section{padding:104px 0;position:relative}
+.sec-head{max-width:760px;margin-bottom:56px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-tag{display:inline-block;color:var(--cyan2);font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:12.5px;margin-bottom:14px}
+.sec-head h2{font-size:clamp(32px,4.6vw,50px);line-height:1.12;color:#fff;font-weight:800}
+.sec-head h2 em{font-style:normal;color:var(--cyan2)}
+.sec-head p{margin-top:16px;color:var(--muted);font-size:17.5px}
+
+/* Services */
+#services{background:radial-gradient(900px 500px at 85% -5%,rgba(34,211,238,.12),transparent 60%),var(--deep)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service-card{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .35s,border-color .35s,box-shadow .35s;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+.service-card:hover,.service-card:focus-visible{transform:translateY(-7px);border-color:rgba(103,232,249,.65);box-shadow:0 26px 50px rgba(0,0,0,.45),0 0 0 1px rgba(103,232,249,.25);outline:none}
+.service-card.selected{border-color:var(--cyan);box-shadow:0 0 0 2px var(--cyan),0 24px 48px rgba(0,0,0,.5)}
+.service-media{height:196px;overflow:hidden;position:relative}
+.service-media img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.25,1)}
+.service-card:hover .service-media img{transform:scale(1.1)}
+.service-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,24,38,.88),transparent 58%)}
+.service-num{position:absolute;left:20px;bottom:14px;z-index:2;font-size:13px;font-weight:800;letter-spacing:2.5px;color:var(--cyan2)}
+.service-check{position:absolute;top:16px;right:16px;z-index:2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--cyan);color:#03202e;opacity:0;transform:scale(.5);transition:.3s}
+.service-check svg{width:18px;height:18px}
+.service-card.selected .service-check{opacity:1;transform:scale(1)}
+.service-body{padding:24px 24px 26px}
+.service-body h3{font-size:20.5px;color:#fff;margin-bottom:9px}
+.service-body p{color:var(--muted);font-size:15px}
+.service-link{margin-top:16px;display:inline-flex;align-items:center;gap:8px;color:var(--cyan2);font-weight:700;font-size:14px}
+.service-link svg{width:15px;height:15px;transition:transform .3s}
+.service-card:hover .service-link svg{transform:translateX(5px)}
+.services-note{margin-top:34px;text-align:center;color:var(--muted);font-size:15.5px}
+.services-note a{color:var(--cyan2);font-weight:700;border-bottom:1px dashed rgba(103,232,249,.6)}
+
+/* Configurateur */
+#config{background:linear-gradient(180deg,var(--deep) 0%,var(--deep2) 18%,var(--deep2) 82%,var(--deep) 100%)}
+.config-box{display:grid;grid-template-columns:1.25fr .9fr;gap:0;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.03);box-shadow:var(--shadow)}
+.config-left{padding:44px}
+.config-left h3{font-size:25px;color:#fff;margin-bottom:6px}
+.config-left>p{color:var(--muted);margin-bottom:30px;font-size:15.5px}
+.config-step{margin-bottom:30px}
+.config-step:last-child{margin-bottom:0}
+.config-step h4{display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan2);margin-bottom:15px}
+.config-step h4 i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:rgba(34,211,238,.16);border:1px solid rgba(103,232,249,.55);color:#fff;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:11px 20px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;transition:.25s}
+.chip:hover{border-color:rgba(103,232,249,.7);transform:translateY(-2px)}
+.chip.on{background:linear-gradient(135deg,#0ea5c9,var(--cyan));color:#03202e;border-color:transparent;box-shadow:0 10px 24px rgba(34,211,238,.35)}
+.config-right{position:relative;padding:44px;background:radial-gradient(560px 420px at 80% 0%,rgba(34,211,238,.28),transparent 62%),linear-gradient(160deg,#0a3a56,#041826);display:flex;flex-direction:column}
+.config-right h3{font-size:14px;letter-spacing:2.6px;text-transform:uppercase;color:var(--cyan2);margin-bottom:20px}
+.summary-line{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px dashed rgba(103,232,249,.28);font-size:15.5px}
+.summary-line span{color:var(--muted)}
+.summary-line strong{color:#fff;text-align:right}
+.summary-empty{color:var(--muted);font-size:15.5px;padding:8px 0 4px}
+.config-right .spacer{flex:1;min-height:26px}
+.config-right .btn{width:100%;padding:17px;font-size:16px}
+.config-right small{display:block;text-align:center;color:var(--muted2);margin-top:14px;font-size:13px}
+
+/* Hiver */
+#hiver{overflow:hidden}
+.winter-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.winter-media{position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.winter-media img{width:100%;height:560px;object-fit:cover}
+.winter-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,24,38,.82),transparent 52%)}
+.winter-badge{position:absolute;left:24px;bottom:24px;z-index:2;display:flex;align-items:center;gap:15px;padding:16px 22px;border-radius:18px;background:rgba(4,24,38,.78);border:1px solid rgba(103,232,249,.5);backdrop-filter:blur(10px)}
+.winter-badge svg{width:34px;height:34px;color:var(--cyan2);flex:0 0 auto}
+.winter-badge strong{display:block;color:#fff;font-size:18px;line-height:1.25}
+.winter-badge small{color:var(--muted)}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow span{position:absolute;top:-14px;border-radius:50%;background:#fff;opacity:.85;animation:snowFall linear infinite}
+@keyframes snowFall{to{transform:translateY(600px) translateX(38px)}}
+.winter-copy h2{font-size:clamp(32px,4.4vw,48px);line-height:1.14;color:#fff;font-weight:800}
+.winter-copy h2 em{font-style:normal;color:var(--cyan2)}
+.winter-copy>p{margin:18px 0 30px;color:var(--muted);font-size:17.5px}
+.winter-list{display:grid;gap:16px;margin-bottom:36px}
+.winter-list li{list-style:none;display:flex;gap:16px;padding:19px 21px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:transform .3s,border-color .3s}
+.winter-list li:hover{transform:translateX(7px);border-color:rgba(103,232,249,.6)}
+.winter-list svg{width:26px;height:26px;color:var(--cyan2);flex:0 0 auto;margin-top:2px}
+.winter-list strong{display:block;color:#fff;font-size:16.5px}
+.winter-list p{color:var(--muted);font-size:15px}
+
+/* Révélation mousse */
+#reveal-sec{padding-top:20px}
+.foam-compare{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);height:min(560px,72vw);user-select:none;touch-action:none;cursor:ew-resize}
+.foam-compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.foam-after{filter:saturate(1.25) contrast(1.06) brightness(1.05)}
+.foam-before{filter:grayscale(.85) brightness(.72) contrast(.95);clip-path:inset(0 calc(100% - var(--split,52%)) 0 0)}
+.foam-handle{position:absolute;top:0;bottom:0;left:var(--split,52%);width:3px;background:linear-gradient(var(--cyan2),#fff,var(--cyan2));box-shadow:0 0 22px rgba(34,211,238,.85);transform:translateX(-50%);z-index:3}
+.foam-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 28%,#fff,var(--cyan2) 60%,#0ea5c9);color:#03202e;box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 0 7px rgba(34,211,238,.22)}
+.foam-knob svg{width:26px;height:26px}
+.foam-label{position:absolute;top:22px;z-index:2;padding:8px 18px;border-radius:99px;background:rgba(4,24,38,.78);border:1px solid rgba(103,232,249,.5);font-size:12.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;backdrop-filter:blur(8px)}
+.foam-label.left{left:22px}.foam-label.right{right:22px;color:var(--cyan2)}
+.foam-caption{margin-top:18px;text-align:center;color:var(--muted2);font-size:14px}
+
+/* Galerie */
+#galerie{background:radial-gradient(900px 520px at 8% 0%,rgba(34,211,238,.11),transparent 60%),var(--deep)}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:215px;gap:16px}
+.gallery-item{position:relative;border-radius:20px;overflow:hidden;cursor:pointer;border:1px solid var(--line);padding:0;background:none}
+.gallery-item.wide{grid-column:span 2}
+.gallery-item.tall{grid-row:span 2}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.25,1)}
+.gallery-item:hover img,.gallery-item:focus-visible img{transform:scale(1.09)}
+.gallery-item::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,24,38,.85),transparent 55%);opacity:0;transition:opacity .35s}
+.gallery-item:hover::after,.gallery-item:focus-visible::after{opacity:1}
+.gallery-item figcaption{position:absolute;left:20px;bottom:16px;z-index:2;color:#fff;font-weight:700;font-size:16px;opacity:0;transform:translateY(10px);transition:.35s;text-align:left}
+.gallery-item figcaption small{display:block;color:var(--cyan2);font-weight:600;font-size:13px}
+.gallery-item:hover figcaption,.gallery-item:focus-visible figcaption{opacity:1;transform:none}
+.lightbox{position:fixed;inset:0;z-index:1200;background:rgba(2,14,22,.94);backdrop-filter:blur(10px);display:none;place-items:center;padding:4vh 4vw}
+.lightbox.open{display:grid}
+.lightbox figure{max-width:1060px;width:100%;text-align:center}
+.lightbox img{width:100%;max-height:78vh;object-fit:contain;border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.lightbox figcaption{margin-top:18px;color:#fff;font-weight:700;font-size:18px}
+.lightbox figcaption small{display:block;color:var(--cyan2);font-size:14px;font-weight:600}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:1px solid rgba(103,232,249,.55);background:rgba(7,41,63,.85);color:#fff;cursor:pointer;display:grid;place-items:center;transition:.25s}
+.lb-btn:hover{background:var(--cyan);color:#03202e}
+.lb-btn svg{width:22px;height:22px}
+.lb-prev{left:22px}.lb-next{right:22px}
+.lb-close{top:24px;right:24px;transform:none}
+
+/* Processus */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
+.step{position:relative;padding:34px 26px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .3s,border-color .3s}
+.step:hover{transform:translateY(-6px);border-color:rgba(103,232,249,.6)}
+.step::before{counter-increment:step;content:"0" counter(step);position:absolute;right:16px;top:8px;font-size:64px;font-weight:800;color:rgba(34,211,238,.13);line-height:1}
+.step-icon{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(34,211,238,.3),rgba(14,165,201,.12));border:1px solid rgba(103,232,249,.5);margin-bottom:20px}
+.step-icon svg{width:27px;height:27px;color:var(--cyan2)}
+.step h3{color:#fff;font-size:19px;margin-bottom:9px;position:relative}
+.step p{color:var(--muted);font-size:15px;position:relative}
+
+/* Contact */
+#contact{background:linear-gradient(180deg,var(--deep),var(--deep2))}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}
+.contact-card{padding:46px;border-radius:28px;background:radial-gradient(520px 380px at 90% 0%,rgba(34,211,238,.24),transparent 62%),linear-gradient(155deg,#0a3a56,#041826);border:1px solid var(--line);box-shadow:var(--shadow)}
+.contact-card h2{font-size:clamp(30px,4vw,42px);line-height:1.15;color:#fff}
+.contact-card h2 em{font-style:normal;color:var(--cyan2)}
+.contact-card>p{margin:16px 0 32px;color:#c4e2ee;font-size:16.5px}
+.contact-rows{display:grid;gap:14px;margin-bottom:34px}
+.contact-row{display:flex;gap:16px;align-items:flex-start;padding:17px 19px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid var(--line)}
+.contact-row svg{width:24px;height:24px;color:var(--cyan2);flex:0 0 auto;margin-top:2px}
+.contact-row small{display:block;color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+.contact-row strong{color:#fff;font-size:17.5px}
+.contact-row a strong:hover{color:var(--cyan2)}
+.contact-actions{display:flex;flex-wrap:wrap;gap:13px}
+.map-card{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);min-height:480px;box-shadow:var(--shadow)}
+.map-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.map-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,24,38,.92) 4%,transparent 55%)}
+.map-pin{position:absolute;left:50%;top:42%;transform:translate(-50%,-100%);z-index:2;text-align:center}
+.map-pin i{display:grid;place-items:center;width:62px;height:62px;margin:0 auto;border-radius:50% 50% 50% 6px;transform:rotate(-45deg);background:linear-gradient(140deg,var(--cyan2),#0ea5c9);box-shadow:0 16px 34px rgba(0,0,0,.5),0 0 0 9px rgba(34,211,238,.2);animation:pinBounce 2s ease-in-out infinite}
+.map-pin i svg{width:28px;height:28px;color:#03202e;transform:rotate(45deg)}
+@keyframes pinBounce{50%{transform:rotate(-45deg) translate(-6px,-6px)}}
+.map-info{position:absolute;left:26px;right:26px;bottom:26px;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.map-info strong{display:block;color:#fff;font-size:21px}
+.map-info span{color:var(--muted)}
+
+/* Footer */
+footer{border-top:1px solid var(--line);background:#03121d;padding:58px 0 34px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px;margin-bottom:44px}
+.footer-grid p{color:var(--muted);font-size:15px;max-width:380px;margin-top:16px}
+footer h4{color:#fff;font-size:14px;letter-spacing:2.4px;text-transform:uppercase;margin-bottom:18px}
+.footer-links{display:grid;gap:11px}
+.footer-links a,.footer-links span{color:var(--muted);font-size:15px}
+.footer-links a:hover{color:var(--cyan2)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:26px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--muted2);font-size:13.5px}
+.sticky-call{display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:950;padding:16px;border-radius:99px;background:linear-gradient(135deg,#0ea5c9,var(--cyan));color:#03202e;font-weight:800;font-size:16.5px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,24px);z-index:1300;padding:15px 26px;border-radius:99px;background:rgba(7,41,63,.96);border:1px solid rgba(103,232,249,.65);color:#fff;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:.4s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1080px){
+  nav.main{display:none}.burger{display:grid}
+  .hero-card{display:none}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .winter-grid,.contact-grid{grid-template-columns:1fr}
+  .winter-media img{height:420px}
+  .config-box{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  :root{--header-h:64px}
+  section{padding:72px 0}
+  .brand-txt strong{font-size:15.5px}.brand-txt small{font-size:9.5px;letter-spacing:1.8px}
+  .brand-badge{width:42px;height:42px;font-size:14px}
+  .header-cta .btn-tel{display:none}
+  .hero{padding-top:calc(var(--header-h) + 38px);padding-bottom:104px;min-height:92svh}
+  .hero-actions .btn{width:100%;padding:16px 20px}
+  .hero-points li{font-size:13px;padding:9px 14px}
+  .services-grid{grid-template-columns:1fr}
+  .service-media{height:210px}
+  .config-left,.config-right,.contact-card{padding:30px 24px}
+  .steps{grid-template-columns:1fr}
+  .gallery-grid{grid-auto-rows:170px;gap:12px}
+  .gallery-item.wide{grid-column:span 2}
+  .foam-compare{height:340px}
+  .foam-label{font-size:10.5px;padding:6px 12px;top:14px}
+  .foam-label.left{left:14px}.foam-label.right{right:14px}
+  .winter-badge{left:14px;right:14px;bottom:14px}
+  .footer-grid{grid-template-columns:1fr}
+  .sticky-call{display:block}
+  body{padding-bottom:76px}
+  .lb-prev{left:10px}.lb-next{right:10px}
+  .lb-btn{width:46px;height:46px}
+  .scroll-hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== LOADING SCREEN ===== -->
+<div id="loader" role="status" aria-label="Chargement">
+  <div class="loader-bubbles" id="loaderBubbles"></div>
+  <div class="loader-logo">
+    <div class="loader-badge"><strong>G&amp;C</strong></div>
+    <h1>Lavage Auto <em>G&amp;C</em></h1>
+    <p>Esthétique automobile — Sherbrooke</p>
+  </div>
+  <div class="loader-bar"><i></i></div>
+  <div class="loader-note">La mousse monte…</div>
+  <div class="loader-wave" aria-hidden="true">
+    <svg viewBox="0 0 2400 110" preserveAspectRatio="none"><path d="M0,70 C200,20 400,110 600,65 C800,20 1000,110 1200,65 C1400,20 1600,110 1800,65 C2000,20 2200,110 2400,65 L2400,110 L0,110 Z" fill="rgba(34,211,238,.28)"/><path d="M0,88 C240,45 480,118 720,82 C960,46 1200,118 1440,82 C1680,46 1920,118 2160,82 C2280,64 2360,92 2400,84 L2400,110 L0,110 Z" fill="rgba(103,232,249,.35)"/></svg>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header id="siteHeader">
+  <div class="header-in">
+    <a class="brand" href="#accueil" aria-label="Lavage Auto G et C — accueil">
+      <span class="brand-badge">G&amp;C</span>
+      <span class="brand-txt"><strong>Lavage Auto <em>G&amp;C</em></strong><small>Sherbrooke</small></span>
+    </a>
+    <nav class="main" aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#config">Préparer ma visite</a>
+      <a href="#hiver">Tout l'hiver</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-cyan btn-tel" href="tel:+18196797666">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.9z"/></svg>
+        819-679-7666
+      </a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">Services</a>
+  <a href="#config">Préparer ma visite</a>
+  <a href="#hiver">Ouvert tout l'hiver</a>
+  <a href="#galerie">Galerie</a>
+  <a href="#contact">Contact et adresse</a>
+  <a class="btn btn-cyan" href="tel:+18196797666">Appeler le 819-679-7666</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="accueil" style="padding-left:0;padding-right:0">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?q=80&w=2000&auto=format&fit=crop" alt="Voiture couverte de mousse pendant un lavage à la main"></div>
+  <div class="hero-bubbles" id="heroBubbles"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow reveal"><i></i> Ouvert tout l'hiver — Sherbrooke</span>
+      <h2 class="reveal d1">Votre auto,<br>propre comme<br><span class="foam-word">au premier jour.</span></h2>
+      <p class="hero-sub reveal d2">Lavage intérieur et extérieur, sièges, moteur, polissage à la cire et protection nano-céramique. Chez Lavage Auto G&amp;C, on prend soin de votre véhicule de la mousse jusqu'à la finition.</p>
+      <div class="hero-actions reveal d3">
+        <a class="btn btn-cyan" href="tel:+18196797666">Appeler le 819-679-7666</a>
+        <a class="btn btn-ghost" href="#services">Découvrir les services</a>
+      </div>
+      <ul class="hero-points reveal d4">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Intérieur et extérieur</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Protection nano-céramique</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cartes de crédit et débit acceptées</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="hero-card reveal d3">
+    <h3>Passez nous voir</h3>
+    <p>2815, rue Hertel<br>Sherbrooke</p>
+    <a class="tel-big" href="tel:+18196797666">819-679-7666</a>
+    <small>Appelez pour préparer votre visite.</small>
+  </aside>
+  <div class="scroll-hint"><i></i>Défiler</div>
+</section>
+
+<!-- ===== BANDEAU ===== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Lavage extérieur <b>•</b></span><span>Lavage intérieur <b>•</b></span><span>Nettoyage des sièges <b>•</b></span><span>Nettoyage de moteur <b>•</b></span><span>Polissage avec cire <b>•</b></span><span>Protection nano-céramique <b>•</b></span><span>Esthétique automobile <b>•</b></span><span>Ouvert tout l'hiver <b>•</b></span>
+  </div>
+</div>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Nos services</span>
+      <h2>De la mousse à la <em>finition miroir</em></h2>
+      <p>Touchez un service pour l'ajouter à votre visite. Vous pourrez ensuite nous appeler avec votre sélection déjà prête.</p>
+    </div>
+    <div class="services-grid" id="servicesGrid"></div>
+    <p class="services-note reveal">Un besoin particulier pour votre véhicule ? <a href="tel:+18196797666">Appelez-nous au 819-679-7666</a>, on en parle ensemble.</p>
+  </div>
+</section>
+
+<!-- ===== CONFIGURATEUR ===== -->
+<section id="config">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="sec-tag">Préparer ma visite</span>
+      <h2>Composez votre <em>lavage idéal</em></h2>
+      <p>Choisissez vos services, votre type de véhicule et la saison. Votre résumé se construit en direct, prêt pour votre appel.</p>
+    </div>
+    <div class="config-box reveal">
+      <div class="config-left">
+        <h3>Votre sélection</h3>
+        <p>Les services choisis dans la section ci-dessus apparaissent ici automatiquement.</p>
+        <div class="config-step">
+          <h4><i>1</i> Services souhaités</h4>
+          <div class="chips" id="serviceChips"></div>
+        </div>
+        <div class="config-step">
+          <h4><i>2</i> Type de véhicule</h4>
+          <div class="chips" id="vehicleChips">
+            <button type="button" class="chip" data-vehicle="Berline">Berline</button>
+            <button type="button" class="chip" data-vehicle="VUS">VUS</button>
+            <button type="button" class="chip" data-vehicle="Camionnette">Camionnette</button>
+            <button type="button" class="chip" data-vehicle="Fourgonnette">Fourgonnette</button>
+            <button type="button" class="chip" data-vehicle="Autre véhicule">Autre</button>
+          </div>
+        </div>
+        <div class="config-step">
+          <h4><i>3</i> Saison de la visite</h4>
+          <div class="chips" id="seasonChips">
+            <button type="button" class="chip" data-season="Hiver">Hiver</button>
+            <button type="button" class="chip" data-season="Printemps">Printemps</button>
+            <button type="button" class="chip" data-season="Été">Été</button>
+            <button type="button" class="chip" data-season="Automne">Automne</button>
+          </div>
+        </div>
+      </div>
+      <div class="config-right">
+        <h3>Votre résumé</h3>
+        <div id="summaryBody">
+          <p class="summary-empty">Sélectionnez au moins un service pour voir votre résumé apparaître ici.</p>
+        </div>
+        <div class="spacer"></div>
+        <a class="btn btn-cyan" href="tel:+18196797666" id="summaryCall">Appeler le 819-679-7666</a>
+        <small>Cartes de crédit et débit acceptées sur place.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HIVER ===== -->
+<section id="hiver">
+  <div class="wrap">
+    <div class="winter-grid">
+      <div class="winter-media reveal">
+        <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?q=80&w=1600&auto=format&fit=crop" alt="Lavage automobile soigné, jet d'eau et mousse">
+        <div class="snow" id="snowBox"></div>
+        <div class="winter-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2.5 3M12 2l2.5 3M12 22l-2.5-3M12 22l2.5-3M4 6l3.8.6M4 6l.6 3.8M20 18l-3.8-.6M20 18l-.6-3.8M20 6l-3.8.6M20 6l-.6 3.8M4 18l3.8-.6M4 18l.6-3.8"/></svg>
+          <div><strong>Ouvert tout l'hiver</strong><small>Même quand il neige à Sherbrooke</small></div>
+        </div>
+      </div>
+      <div class="winter-copy">
+        <span class="sec-tag reveal">Saison froide</span>
+        <h2 class="reveal d1">L'hiver salit. <em>Nous, on nettoie.</em></h2>
+        <p class="reveal d2">Sel, calcium, slush et tapis trempés : l'hiver québécois est dur sur un véhicule. Lavage Auto G&amp;C reste ouvert tout l'hiver pour garder votre auto propre, dedans comme dehors.</p>
+        <ul class="winter-list">
+          <li class="reveal d1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6 7.6 6 10.6A6 6 0 0 1 6 13.6C6 10.6 8.5 7.2 12 3z"/></svg>
+            <div><strong>Extérieur débarrassé du sel</strong><p>Un lavage extérieur régulier aide à retirer le sel et les abrasifs accumulés sur la carrosserie.</p></div>
+          </li>
+          <li class="reveal d2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11a2 2 0 0 1 2 2v3h10v-3a2 2 0 1 1 4 0v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z"/><path d="M7 11V6a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v5"/></svg>
+            <div><strong>Intérieur et sièges rafraîchis</strong><p>Nettoyage de l'habitacle et des sièges pour repartir dans un intérieur propre et agréable.</p></div>
+          </li>
+          <li class="reveal d3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
+            <div><strong>Protection qui dure</strong><p>Polissage avec cire ou protection nano-céramique pour aider la peinture à traverser la saison.</p></div>
+          </li>
+        </ul>
+        <a class="btn btn-cyan reveal d3" href="tel:+18196797666">Réserver par téléphone</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RÉVÉLATION MOUSSE ===== -->
+<section id="reveal-sec">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="sec-tag">Essayez-la</span>
+      <h2>Glissez pour <em>révéler l'éclat</em></h2>
+      <p>Déplacez le curseur sur l'image : d'un côté la voiture terne, de l'autre la finition brillante après le soin.</p>
+    </div>
+    <div class="foam-compare reveal" id="foamCompare" role="slider" aria-label="Comparaison visuelle, glisser pour révéler" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52" tabindex="0">
+      <img class="foam-after" src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=2000&auto=format&fit=crop" alt="Voiture sportive rouge éclatante après esthétique automobile">
+      <img class="foam-before" src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=2000&auto=format&fit=crop" alt="" aria-hidden="true">
+      <span class="foam-label left">Avant le soin</span>
+      <span class="foam-label right">Après le soin</span>
+      <div class="foam-handle"><span class="foam-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span></div>
+    </div>
+    <p class="foam-caption reveal">Illustration interactive réalisée à partir d'une seule photo, pour montrer l'effet d'une finition soignée.</p>
+  </div>
+</section>
+
+<!-- ===== GALERIE ===== -->
+<section id="galerie">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Galerie</span>
+      <h2>Le plaisir d'une auto <em>impeccable</em></h2>
+      <p>Mousse généreuse, intérieur soigné, moteur propre et peinture qui brille : voici l'univers de l'esthétique automobile. Touchez une photo pour l'agrandir.</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ===== PROCESSUS ===== -->
+<section id="processus">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="sec-tag">Comment ça marche</span>
+      <h2>Simple, du premier appel <em>au départ</em></h2>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.9z"/></svg></div>
+        <h3>Appelez-nous</h3>
+        <p>Composez le 819-679-7666 et dites-nous ce que votre véhicule a besoin : intérieur, extérieur ou soin complet.</p>
+      </article>
+      <article class="step reveal d1">
+        <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>Passez au 2815, rue Hertel</h3>
+        <p>Notre adresse à Sherbrooke, facile à trouver. On vous accueille et on regarde votre véhicule ensemble.</p>
+      </article>
+      <article class="step reveal d2">
+        <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="15" r="4"/><circle cx="15" cy="9" r="5"/><circle cx="19" cy="17" r="2.6"/></svg></div>
+        <h3>On s'occupe de tout</h3>
+        <p>Lavage, sièges, moteur, cire ou nano-céramique : le soin choisi est réalisé avec attention aux détails.</p>
+      </article>
+      <article class="step reveal d3">
+        <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></div>
+        <h3>Payez comme vous voulez</h3>
+        <p>Cartes de crédit et débit acceptées. Vous repartez au volant d'une auto propre, dedans comme dehors.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <span class="sec-tag">Contact</span>
+        <h2>Prêt pour un véhicule <em>tout propre ?</em></h2>
+        <p>Appelez Lavage Auto G&amp;C ou passez nous voir à Sherbrooke. Ouvert tout l'hiver, cartes de crédit et débit acceptées.</p>
+        <div class="contact-rows">
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.9z"/></svg>
+            <div><small>Téléphone</small><a href="tel:+18196797666"><strong>819-679-7666</strong></a></div>
+          </div>
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div><small>Adresse</small><strong>2815, rue Hertel, Sherbrooke</strong></div>
+          </div>
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M4 6l16 12M20 6L4 18"/></svg>
+            <div><small>Saison</small><strong>Ouvert tout l'hiver</strong></div>
+          </div>
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
+            <div><small>Paiement</small><strong>Cartes de crédit et débit acceptées</strong></div>
+          </div>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-cyan" href="tel:+18196797666">Appeler maintenant</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=2815+rue+Hertel+Sherbrooke" target="_blank" rel="noopener">Itinéraire</a>
+        </div>
+      </div>
+      <div class="map-card reveal d1">
+        <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?q=80&w=1600&auto=format&fit=crop" alt="Voiture impeccable après un soin d'esthétique automobile">
+        <div class="map-pin"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6.5 17a2 2 0 1 0 4 0M13.5 17a2 2 0 1 0 4 0M4 17l1.6-6.2A2 2 0 0 1 7.5 9.3h9a2 2 0 0 1 1.9 1.5L20 17"/></svg></i></div>
+        <div class="map-info">
+          <div><strong>Lavage Auto G&amp;C</strong><span>2815, rue Hertel — Sherbrooke</span></div>
+          <a class="btn btn-cyan" href="https://www.google.com/maps/search/?api=1&amp;query=2815+rue+Hertel+Sherbrooke" target="_blank" rel="noopener">Ouvrir dans Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#accueil">
+          <span class="brand-badge">G&amp;C</span>
+          <span class="brand-txt"><strong>Lavage Auto <em>G&amp;C</em></strong><small>Sherbrooke</small></span>
+        </a>
+        <p>Lavage intérieur et extérieur, nettoyage des sièges et du moteur, polissage avec cire et protection nano-céramique. Ouvert tout l'hiver.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <div class="footer-links">
+          <a href="#services">Lavage extérieur</a>
+          <a href="#services">Lavage intérieur</a>
+          <a href="#services">Nettoyage des sièges</a>
+          <a href="#services">Nettoyage de moteur</a>
+          <a href="#services">Polissage avec cire</a>
+          <a href="#services">Protection nano-céramique</a>
+        </div>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <div class="footer-links">
+          <span>2815, rue Hertel, Sherbrooke</span>
+          <a href="tel:+18196797666">819-679-7666</a>
+          <span>Ouvert tout l'hiver</span>
+          <span>Cartes de crédit et débit acceptées</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Lavage Auto G&amp;C — Sherbrooke</span>
+      <span>Maquette de démonstration</span>
+    </div>
+  </div>
+</footer>
+
+<a class="sticky-call" href="tel:+18196797666">Appeler le 819-679-7666</a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo agrandie">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Photo précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Photo suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Données réelles de l'entreprise ---------- */
+  var SERVICES = [
+    { id: "exterieur", name: "Lavage extérieur", desc: "Mousse, rinçage et séchage soigné pour une carrosserie propre et éclatante, en toute saison.", img: "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?q=80&w=1200&auto=format&fit=crop", alt: "Voiture couverte de mousse pendant le lavage extérieur" },
+    { id: "interieur", name: "Lavage intérieur", desc: "Habitacle aspiré et nettoyé en profondeur pour retrouver le plaisir de conduire dans un intérieur frais.", img: "https://images.unsplash.com/photo-1489824904134-891ab64532f1?q=80&w=1200&auto=format&fit=crop", alt: "Intérieur de voiture propre et soigné" },
+    { id: "sieges", name: "Nettoyage des sièges", desc: "Un nettoyage ciblé des sièges pour éliminer la saleté accumulée et raviver l'habitacle.", img: "https://images.unsplash.com/photo-1493238792000-8113da705763?q=80&w=1200&auto=format&fit=crop", alt: "Volant et habitacle d'une voiture entretenue" },
+    { id: "moteur", name: "Nettoyage de moteur", desc: "Compartiment moteur nettoyé avec soin : plus propre, plus agréable à inspecter et à entretenir.", img: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?q=80&w=1200&auto=format&fit=crop", alt: "Moteur automobile propre et détaillé" },
+    { id: "cire", name: "Polissage avec cire", desc: "Polissage suivi d'une cire protectrice pour redonner de la profondeur et du brillant à la peinture.", img: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1200&auto=format&fit=crop", alt: "Peinture automobile brillante après polissage et cire" },
+    { id: "nano", name: "Protection nano-céramique", desc: "Une protection durable qui aide la peinture à repousser l'eau et la saleté, lavage après lavage.", img: "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?q=80&w=1200&auto=format&fit=crop", alt: "Voiture protégée à la finition impeccable" },
+    { id: "esthetique", name: "Esthétique automobile", desc: "Le soin complet, de l'intérieur à l'extérieur, pour un véhicule qui a l'air neuf sous tous les angles.", img: "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?q=80&w=1200&auto=format&fit=crop", alt: "Soin d'esthétique automobile en cours" }
+  ];
+
+  var GALLERY = [
+    { img: "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?q=80&w=1600&auto=format&fit=crop", title: "Bain de mousse", sub: "Lavage extérieur", cls: "wide tall", alt: "Voiture couverte de mousse de lavage" },
+    { img: "https://images.unsplash.com/photo-1489824904134-891ab64532f1?q=80&w=1200&auto=format&fit=crop", title: "Habitacle soigné", sub: "Lavage intérieur", cls: "", alt: "Intérieur de voiture propre" },
+    { img: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?q=80&w=1200&auto=format&fit=crop", title: "Moteur propre", sub: "Nettoyage de moteur", cls: "", alt: "Moteur automobile nettoyé" },
+    { img: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1600&auto=format&fit=crop", title: "Brillant de cire", sub: "Polissage avec cire", cls: "wide", alt: "Voiture rouge éclatante après polissage" },
+    { img: "https://images.unsplash.com/photo-1493238792000-8113da705763?q=80&w=1200&auto=format&fit=crop", title: "Poste de conduite", sub: "Nettoyage des sièges", cls: "", alt: "Volant et sièges d'une voiture entretenue" },
+    { img: "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?q=80&w=1200&auto=format&fit=crop", title: "Finition protégée", sub: "Nano-céramique", cls: "", alt: "Voiture à la finition impeccable" },
+    { img: "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?q=80&w=1600&auto=format&fit=crop", title: "Soin complet", sub: "Esthétique automobile", cls: "wide", alt: "Esthétique automobile en cours" },
+    { img: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1200&auto=format&fit=crop", title: "Prête à rouler", sub: "Résultat final", cls: "", alt: "Voiture propre prête à prendre la route" }
+  ];
+
+  var state = { services: {}, vehicle: "", season: "" };
+
+  /* ---------- Bulles (loader + héros) ---------- */
+  function makeBubbles(box, count, maxSize) {
+    if (!box) return;
+    for (var i = 0; i < count; i++) {
+      var b = document.createElement("span");
+      var size = 12 + Math.random() * maxSize;
+      b.style.width = size + "px";
+      b.style.height = size + "px";
+      b.style.left = (Math.random() * 100) + "%";
+      b.style.animationDuration = (4.5 + Math.random() * 6) + "s";
+      b.style.animationDelay = (Math.random() * 5) + "s";
+      box.appendChild(b);
+    }
+  }
+  makeBubbles(document.getElementById("loaderBubbles"), 34, 74);
+  makeBubbles(document.getElementById("heroBubbles"), 26, 58);
+
+  /* ---------- Neige section hiver ---------- */
+  (function snow() {
+    var box = document.getElementById("snowBox");
+    if (!box) return;
+    for (var i = 0; i < 46; i++) {
+      var f = document.createElement("span");
+      var s = 3 + Math.random() * 6;
+      f.style.width = s + "px";
+      f.style.height = s + "px";
+      f.style.left = (Math.random() * 100) + "%";
+      f.style.opacity = (0.35 + Math.random() * 0.6).toFixed(2);
+      f.style.animationDuration = (5 + Math.random() * 7) + "s";
+      f.style.animationDelay = (-Math.random() * 8) + "s";
+      box.appendChild(f);
+    }
+  })();
+
+  /* ---------- Loader : disparition + failsafe ---------- */
+  var loader = document.getElementById("loader");
+  var loaderHidden = false;
+  function hideLoader() {
+    if (loaderHidden || !loader) return;
+    loaderHidden = true;
+    loader.classList.add("done");
+    setTimeout(function () { if (loader.parentNode) loader.parentNode.removeChild(loader); }, 800);
+    revealVisible();
+  }
+  window.addEventListener("load", function () { setTimeout(hideLoader, 1450); });
+  setTimeout(hideLoader, 2600); /* failsafe si le chargement traîne */
+
+  /* ---------- Header + menu mobile ---------- */
+  var header = document.getElementById("siteHeader");
+  function onScroll() { header.classList.toggle("scrolled", window.scrollY > 24); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  var burger = document.getElementById("burger");
+  var mobileMenu = document.getElementById("mobileMenu");
+  burger.addEventListener("click", function () {
+    var open = mobileMenu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  mobileMenu.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      mobileMenu.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  /* ---------- Bandeau défilant : duplication pour boucle ---------- */
+  var track = document.getElementById("marqueeTrack");
+  track.innerHTML += track.innerHTML;
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2600);
+  }
+
+  /* ---------- Cartes services + chips synchronisées ---------- */
+  var grid = document.getElementById("servicesGrid");
+  var chipsBox = document.getElementById("serviceChips");
+  var cardById = {};
+  var chipById = {};
+
+  SERVICES.forEach(function (svc, idx) {
+    var card = document.createElement("button");
+    card.type = "button";
+    card.className = "service-card reveal" + (idx % 3 === 1 ? " d1" : idx % 3 === 2 ? " d2" : "");
+    card.setAttribute("aria-pressed", "false");
+    card.innerHTML =
+      '<span class="service-media"><img src="' + svc.img + '" alt="' + svc.alt + '" loading="lazy">' +
+      '<span class="service-num">SERVICE 0' + (idx + 1) + '</span>' +
+      '<span class="service-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>' +
+      '<span class="service-body" style="display:block"><h3>' + svc.name + "</h3><p>" + svc.desc + "</p>" +
+      '<span class="service-link">Ajouter à ma visite <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>';
+    card.addEventListener("click", function () { toggleService(svc.id, true); });
+    grid.appendChild(card);
+    cardById[svc.id] = card;
+
+    var chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "chip";
+    chip.textContent = svc.name;
+    chip.setAttribute("aria-pressed", "false");
+    chip.addEventListener("click", function () { toggleService(svc.id, true); });
+    chipsBox.appendChild(chip);
+    chipById[svc.id] = chip;
+  });
+
+  function toggleService(id, announce) {
+    state.services[id] = !state.services[id];
+    var svc = SERVICES.filter(function (s) { return s.id === id; })[0];
+    cardById[id].classList.toggle("selected", state.services[id]);
+    cardById[id].setAttribute("aria-pressed", state.services[id] ? "true" : "false");
+    chipById[id].classList.toggle("on", state.services[id]);
+    chipById[id].setAttribute("aria-pressed", state.services[id] ? "true" : "false");
+    var link = cardById[id].querySelector(".service-link");
+    if (link) link.firstChild.textContent = state.services[id] ? "Retirer de ma visite " : "Ajouter à ma visite ";
+    if (announce) showToast(state.services[id] ? svc.name + " ajouté à votre visite." : svc.name + " retiré de votre visite.");
+    renderSummary();
+  }
+
+  /* ---------- Choix véhicule / saison ---------- */
+  function bindSingleChoice(boxId, key) {
+    var box = document.getElementById(boxId);
+    box.querySelectorAll(".chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var value = chip.getAttribute("data-" + key);
+        var already = state[key] === value;
+        box.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("on"); });
+        state[key] = already ? "" : value;
+        if (!already) chip.classList.add("on");
+        renderSummary();
+      });
+    });
+  }
+  bindSingleChoice("vehicleChips", "vehicle");
+  bindSingleChoice("seasonChips", "season");
+
+  /* ---------- Résumé en direct ---------- */
+  var summaryBody = document.getElementById("summaryBody");
+  function renderSummary() {
+    var chosen = SERVICES.filter(function (s) { return state.services[s.id]; });
+    if (!chosen.length && !state.vehicle && !state.season) {
+      summaryBody.innerHTML = '<p class="summary-empty">Sélectionnez au moins un service pour voir votre résumé apparaître ici.</p>';
+      return;
+    }
+    var html = "";
+    html += '<div class="summary-line"><span>Services</span><strong>' +
+      (chosen.length ? chosen.map(function (s) { return s.name; }).join(", ") : "À choisir") + "</strong></div>";
+    html += '<div class="summary-line"><span>Véhicule</span><strong>' + (state.vehicle || "À préciser") + "</strong></div>";
+    html += '<div class="summary-line"><span>Saison</span><strong>' + (state.season || "À préciser") + "</strong></div>";
+    if (state.season === "Hiver") {
+      html += '<div class="summary-line"><span>Bon à savoir</span><strong>Ouvert tout l\'hiver</strong></div>';
+    }
+    html += '<div class="summary-line"><span>Adresse</span><strong>2815, rue Hertel, Sherbrooke</strong></div>';
+    summaryBody.innerHTML = html;
+  }
+  renderSummary();
+
+  /* ---------- Galerie + lightbox ---------- */
+  var galleryGrid = document.getElementById("galleryGrid");
+  GALLERY.forEach(function (item, idx) {
+    var fig = document.createElement("button");
+    fig.type = "button";
+    fig.className = "gallery-item reveal " + item.cls;
+    fig.setAttribute("aria-label", "Agrandir : " + item.title);
+    fig.innerHTML = '<img src="' + item.img + '" alt="' + item.alt + '" loading="lazy">' +
+      "<figcaption>" + item.title + "<small>" + item.sub + "</small></figcaption>";
+    fig.addEventListener("click", function () { openLightbox(idx); });
+    galleryGrid.appendChild(fig);
+  });
+
+  var lightbox = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbCap = document.getElementById("lbCap");
+  var lbIndex = 0;
+  function showLightbox() {
+    var item = GALLERY[lbIndex];
+    lbImg.src = item.img;
+    lbImg.alt = item.alt;
+    lbCap.innerHTML = item.title + "<small>" + item.sub + " — " + (lbIndex + 1) + " / " + GALLERY.length + "</small>";
+  }
+  function openLightbox(idx) {
+    lbIndex = idx;
+    showLightbox();
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+  document.getElementById("lbClose").addEventListener("click", closeLightbox);
+  document.getElementById("lbPrev").addEventListener("click", function () {
+    lbIndex = (lbIndex - 1 + GALLERY.length) % GALLERY.length; showLightbox();
+  });
+  document.getElementById("lbNext").addEventListener("click", function () {
+    lbIndex = (lbIndex + 1) % GALLERY.length; showLightbox();
+  });
+  lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", function (e) {
+    if (!lightbox.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") document.getElementById("lbPrev").click();
+    if (e.key === "ArrowRight") document.getElementById("lbNext").click();
+  });
+
+  /* ---------- Curseur mousse / finition ---------- */
+  var compare = document.getElementById("foamCompare");
+  function setSplit(clientX) {
+    var rect = compare.getBoundingClientRect();
+    var pct = ((clientX - rect.left) / rect.width) * 100;
+    pct = Math.max(4, Math.min(96, pct));
+    compare.style.setProperty("--split", pct + "%");
+    compare.setAttribute("aria-valuenow", Math.round(pct));
+  }
+  var dragging = false;
+  compare.addEventListener("pointerdown", function (e) {
+    dragging = true;
+    compare.setPointerCapture(e.pointerId);
+    setSplit(e.clientX);
+  });
+  compare.addEventListener("pointermove", function (e) { if (dragging) setSplit(e.clientX); });
+  compare.addEventListener("pointerup", function () { dragging = false; });
+  compare.addEventListener("pointercancel", function () { dragging = false; });
+  compare.addEventListener("keydown", function (e) {
+    var current = parseFloat(compare.getAttribute("aria-valuenow")) || 52;
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      var next = Math.max(4, Math.min(96, current + (e.key === "ArrowRight" ? 4 : -4)));
+      compare.style.setProperty("--split", next + "%");
+      compare.setAttribute("aria-valuenow", Math.round(next));
+    }
+  });
+
+  /* ---------- Révélation au défilement ---------- */
+  var observer = null;
+  function revealVisible() {
+    document.querySelectorAll(".hero .reveal").forEach(function (el) { el.classList.add("in"); });
+  }
+  if ("IntersectionObserver" in window) {
+    observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    document.querySelectorAll(".reveal").forEach(function (el) { observer.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------- Parallaxe douce du héros ---------- */
+  var heroImg = document.querySelector(".hero-bg img");
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking || !heroImg) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY;
+      if (y < window.innerHeight) heroImg.style.transform = "scale(1.05) translateY(" + (y * 0.16) + "px)";
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
