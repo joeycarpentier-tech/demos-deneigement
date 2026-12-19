@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D.Turgeon Maçonnerie inc. — Pierre et brique, Rive-Sud, Estrie et Montérégie | 450-230-1147</title>
+<meta name="description" content="D.Turgeon Maçonnerie inc. : rejointement, réparation de murs de pierre et de brique, remplacement d'allèges, fers angles, réparation de cheminée et façades en pierre naturelle. Rive-Sud, Estrie, Montérégie. 450-230-1147.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Public+Sans:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--ardoise:#20282c;--ardoise2:#2b353a;--ardoise3:#39464c;
+--brique:#9c3d24;--brique2:#b9502f;--brique-pale:#f3ddd2;
+--cuivre:#b87333;--cuivre2:#d1914f;
+--calcaire:#ede6d6;--calcaire2:#e2d7bf;--pierre:#d8cbb2;
+--encre:#26221c;--gris:#625c50;--gc:#b9c0c2;
+--ligne:rgba(38,34,28,.15);--lc:rgba(237,230,214,.18);
+--rayon:18px;--ombre:0 30px 70px rgba(24,20,14,.32);--od:0 16px 40px rgba(24,20,14,.13);
+--ft:"Zilla Slab",Georgia,serif;--fx:"Public Sans",system-ui,sans-serif;--fm:"Spline Sans Mono",ui-monospace,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fx);color:var(--encre);background:var(--calcaire);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--brique);color:#fff}
+h1,h2,h3{font-family:var(--ft);line-height:1.06;letter-spacing:-.01em}
+.conteneur{width:min(1240px,92%);margin:0 auto}
+:focus-visible{outline:3px solid var(--cuivre2);outline-offset:3px;border-radius:6px}
+section{position:relative}
+/* ---------- LOADER : le mur se monte ---------- */
+#loader{position:fixed;inset:0;z-index:3000;background:radial-gradient(900px 560px at 50% 30%,var(--ardoise3),var(--ardoise) 76%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;color:var(--calcaire);animation:loaderFailsafe .6s ease 3.2s forwards;padding:20px}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#loader.sortie{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility .55s}
+.mur{width:196px;display:grid;gap:5px}
+.rang{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.rang.decale{grid-template-columns:.5fr 1fr 1fr 1fr .5fr}
+.brique-bloc{height:22px;border-radius:4px;background:linear-gradient(160deg,var(--brique2),var(--brique));box-shadow:inset 0 -3px 0 rgba(0,0,0,.22),inset 0 2px 0 rgba(255,255,255,.18);opacity:0;transform:translateY(-16px) scale(.92);animation:poseBrique .5s cubic-bezier(.2,.9,.3,1.2) forwards}
+.brique-bloc.pierre-bloc{background:linear-gradient(160deg,#cbb691,#b7a37e)}
+@keyframes poseBrique{to{opacity:1;transform:none}}
+.loader-nom{font-family:var(--ft);font-weight:700;font-size:clamp(30px,6vw,48px);text-align:center;line-height:1.05}
+.loader-nom small{display:block;font-family:var(--fm);font-weight:500;font-size:clamp(10px,2.6vw,13px);letter-spacing:.34em;color:var(--gc);margin-top:12px;text-transform:uppercase}
+.loader-barre{width:min(280px,70vw);height:5px;border-radius:99px;background:rgba(237,230,214,.16);overflow:hidden}
+.loader-barre i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,var(--brique2),var(--cuivre2));animation:barreGlisse 1.1s ease-in-out infinite}
+@keyframes barreGlisse{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+/* ---------- HEADER ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:900;transition:background .3s,box-shadow .3s}
+header.plein{background:rgba(32,40,44,.94);backdrop-filter:blur(14px);box-shadow:0 10px 34px rgba(16,14,10,.32)}
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;flex-wrap:nowrap}
+.logo{display:flex;align-items:center;gap:11px;color:var(--calcaire);white-space:nowrap;min-width:0;flex-shrink:1}
+.logo-mono{width:46px;height:46px;flex:0 0 46px;border:1.5px solid rgba(209,145,79,.7);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--ft);font-weight:700;font-size:17px;background:linear-gradient(155deg,rgba(156,61,36,.5),rgba(184,115,51,.18))}
+.logo-mono span{color:var(--cuivre2)}
+.logo b{font-family:var(--ft);font-weight:700;font-size:20px;line-height:1.05;white-space:nowrap;display:block}
+.logo small{display:block;font-family:var(--fm);font-size:9px;letter-spacing:.26em;color:var(--gc);text-transform:uppercase;margin-top:3px;white-space:nowrap}
+nav{display:flex;gap:26px;color:var(--calcaire);font-weight:600;font-size:14.5px;white-space:nowrap}
+nav a{opacity:.88}nav a:hover{opacity:1;color:var(--cuivre2)}
+.tel-header{display:inline-flex;align-items:center;gap:8px;background:var(--brique);color:#fff;font-weight:800;padding:11px 18px;border-radius:99px;white-space:nowrap;font-size:15px;box-shadow:0 10px 26px rgba(156,61,36,.4);flex-shrink:0}
+.tel-header:hover{background:var(--brique2)}
+@media(max-width:1020px){nav{display:none}}
+@media(max-width:560px){
+ .barre{gap:8px;padding:10px 0}
+ .logo{gap:8px}.logo-mono{width:40px;height:40px;flex-basis:40px;font-size:15px;border-radius:9px}
+ .logo b{font-size:15.5px}.logo small{font-size:7.5px;letter-spacing:.18em}
+ .tel-header{padding:9px 12px;font-size:13px}
+}
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--calcaire);overflow:hidden;background:var(--ardoise)}
+.hero-fond{position:absolute;inset:-12% 0;background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1900&q=80') center/cover;will-change:transform}
+.hero-voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(32,40,44,.66),rgba(32,40,44,.24) 42%,rgba(32,40,44,.94) 92%)}
+.hero-contenu{position:relative;z-index:2;padding:150px 0 58px;width:min(1240px,92%);margin:0 auto}
+.surtitle{display:inline-flex;align-items:center;gap:10px;font-family:var(--fm);letter-spacing:.24em;text-transform:uppercase;font-size:11px;color:var(--brique-pale);border:1px solid rgba(209,145,79,.55);padding:8px 14px;border-radius:99px;background:rgba(32,40,44,.48);backdrop-filter:blur(6px)}
+.hero h1{font-size:clamp(42px,7.2vw,88px);font-weight:700;margin:22px 0 16px;max-width:14ch}
+.hero h1 em{font-style:italic;color:var(--cuivre2)}
+.hero p{font-size:clamp(16px,2vw,19px);max-width:58ch;color:#eae2d0}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;padding:16px 26px;border-radius:99px;font-size:16px;transition:transform .2s,background .2s;border:0;cursor:pointer;font-family:var(--fx)}
+.btn:hover{transform:translateY(-2px)}
+.btn-brique{background:var(--brique);color:#fff;box-shadow:0 16px 36px rgba(156,61,36,.42)}
+.btn-brique:hover{background:var(--brique2)}
+.btn-ghost{background:rgba(237,230,214,.1);color:var(--calcaire);border:1.5px solid rgba(237,230,214,.45);backdrop-filter:blur(6px)}
+.badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.badge{display:flex;align-items:center;gap:11px;background:rgba(32,40,44,.56);border:1px solid var(--lc);border-radius:14px;padding:12px 16px;backdrop-filter:blur(8px)}
+.badge b{display:block;font-size:14.5px;line-height:1.25}
+.badge small{display:block;color:var(--gc);font-size:12px;line-height:1.35}
+.point{width:9px;height:9px;border-radius:3px;background:var(--cuivre2);flex:0 0 auto;transform:rotate(45deg)}
+/* ---------- MARQUEE JOINTS ---------- */
+.marquee{background:var(--brique);color:#fff;overflow:hidden;padding:13px 0;box-shadow:0 14px 34px rgba(156,61,36,.3);position:relative;z-index:3}
+.marquee-piste{display:flex;width:max-content;animation:defile 32s linear infinite}
+.marquee span{font-family:var(--fm);font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:13px;padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:44px}
+.marquee i{width:7px;height:7px;border-radius:2px;background:#fff;display:inline-block;flex:0 0 auto;transform:rotate(45deg)}
+@keyframes defile{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-piste{animation:none}.hero-fond{transform:none!important}.brique-bloc{animation-duration:.01s}}
+/* ---------- SECTIONS ---------- */
+.section{padding:104px 0}
+.kicker{font-family:var(--fm);letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--brique);font-weight:600;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:38px;height:3px;background:var(--brique);border-radius:2px}
+h2{font-size:clamp(34px,5vw,56px);font-weight:700;margin:16px 0 14px;max-width:19ch}
+h2 em{font-style:italic;color:var(--brique)}
+.lead{font-size:18px;color:var(--gris);max-width:62ch}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.25,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+/* services */
+.grille-services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.carte{background:#fdfaf2;border-radius:var(--rayon);overflow:hidden;box-shadow:var(--od);border:1px solid var(--ligne);transition:transform .35s,box-shadow .35s;display:flex;flex-direction:column}
+.carte:hover{transform:translateY(-7px);box-shadow:var(--ombre)}
+.carte-photo{height:215px;overflow:hidden;position:relative}
+.carte-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.25,1)}
+.carte:hover .carte-photo img{transform:scale(1.08)}
+.carte-num{position:absolute;top:14px;left:14px;background:rgba(32,40,44,.8);color:var(--brique-pale);font-family:var(--fm);font-size:12px;font-weight:600;letter-spacing:.14em;padding:6px 11px;border-radius:99px;backdrop-filter:blur(6px)}
+.carte-corps{padding:24px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.carte h3{font-size:24px;font-weight:700}
+.carte p{color:var(--gris);font-size:15.5px}
+.carte ul{list-style:none;margin-top:auto;padding-top:8px;display:grid;gap:6px}
+.carte li{font-size:14px;font-weight:600;display:flex;gap:9px;align-items:flex-start}
+.carte li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--brique);transform:rotate(45deg);flex:0 0 auto;margin-top:8px}
+@media(max-width:980px){.grille-services{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grille-services{grid-template-columns:1fr}.section{padding:72px 0}}
+/* bandeau photo */
+.bandeau{height:min(62vh,560px);overflow:hidden;position:relative}
+.bandeau img{width:100%;height:130%;object-fit:cover;will-change:transform}
+.bandeau-texte{position:absolute;inset:0;display:flex;align-items:flex-end;background:linear-gradient(180deg,transparent 28%,rgba(32,40,44,.88));color:var(--calcaire)}
+.bandeau-texte .conteneur{padding-bottom:44px}
+.bandeau-texte p{font-family:var(--ft);font-size:clamp(26px,4.4vw,46px);font-weight:700;max-width:23ch;line-height:1.15}
+.bandeau-texte p em{font-style:italic;color:var(--cuivre2)}
+</style>
+</head>
+<body>
+<div id="loader" role="status" aria-label="Chargement">
+  <div class="mur" id="murLoader" aria-hidden="true"></div>
+  <div class="loader-nom">D.Turgeon Maçonnerie inc.<small>Pierre &middot; Brique &middot; Rejointement</small></div>
+  <div class="loader-barre"><i></i></div>
+</div>
+<header id="entete">
+  <div class="conteneur barre">
+    <a class="logo" href="#haut" aria-label="D.Turgeon Maçonnerie inc.">
+      <span class="logo-mono">D<span>T</span></span>
+      <span><b>D.Turgeon Maçonnerie</b><small>Pierre et brique</small></span>
+    </a>
+    <nav>
+      <a href="#services">Services</a><a href="#signes">Signes à surveiller</a><a href="#processus">Processus</a><a href="#galerie">Galerie</a><a href="#zone">Zone desservie</a>
+    </nav>
+    <a class="tel-header" href="tel:+14502301147">450-230-1147</a>
+  </div>
+</header>
+<main id="haut">
+<section class="hero">
+  <div class="hero-fond" id="heroFond"></div>
+  <div class="hero-voile"></div>
+  <div class="hero-contenu">
+    <span class="surtitle">Maçonnerie pierre et brique — Rive-Sud, Estrie, Montérégie</span>
+    <h1>La pierre bien posée, <em>les joints qui tiennent.</em></h1>
+    <p>Rejointement, réparation de murs de pierre et de brique, allèges, fers angles, cheminées et façades complètes en pierre naturelle. Un travail de maçon, fait pour durer à travers les hivers d'ici.</p>
+    <div class="hero-cta">
+      <a class="btn btn-brique" href="tel:+14502301147">Appeler le 450-230-1147</a>
+      <a class="btn btn-ghost" href="#soumission">Demander une soumission</a>
+    </div>
+    <div class="badges">
+      <div class="badge"><span class="point"></span><span><b>Pierre naturelle</b><small>Façades complètes et réparations</small></span></div>
+      <div class="badge"><span class="point"></span><span><b>Brique et mortier</b><small>Rejointement et restauration</small></span></div>
+      <div class="badge"><span class="point"></span><span><b>Cheminées et allèges</b><small>Réparation et remplacement</small></span></div>
+    </div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="marquee-piste" id="marqueePiste"></div></div>
+<section class="section" id="services">
+  <div class="conteneur">
+    <p class="kicker reveal">Services</p>
+    <h2 class="reveal">Six travaux de maçonnerie, <em>faits comme il faut</em></h2>
+    <p class="lead reveal">De la réparation ciblée à la façade complète en pierre naturelle, chaque chantier commence par un regard honnête sur l'état du mur — puis le bon mortier, la bonne pierre, les bons joints.</p>
+    <div class="grille-services">
+      <article class="carte reveal">
+        <div class="carte-photo"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200&q=80" alt="Maison avec parement de maçonnerie" loading="lazy"><span class="carte-num">01</span></div>
+        <div class="carte-corps"><h3>Rejointement</h3><p>Les joints de mortier fatigués sont retirés et refaits pour sceller le mur contre l'eau et le gel, tout en redonnant au parement son allure d'origine.</p>
+        <ul><li>Joints creux, fissurés ou effrités</li><li>Mortier assorti à l'existant</li><li>Protection contre les infiltrations</li></ul></div>
+      </article>
+      <article class="carte reveal d1">
+        <div class="carte-photo"><img src="https://images.unsplash.com/photo-1605146769289-440113cc3d00?w=1200&q=80" alt="Façade de maison en pierre" loading="lazy"><span class="carte-num">02</span></div>
+        <div class="carte-corps"><h3>Réparation de mur de pierre</h3><p>Pierres descellées, fissures, zones affaissées : le mur est repris pièce par pièce pour retrouver sa solidité et son alignement.</p>
+        <ul><li>Pierres remises en place ou remplacées</li><li>Fissures reprises en profondeur</li><li>Finitions assorties au mur existant</li></ul></div>
+      </article>
+      <article class="carte reveal d2">
+        <div class="carte-photo"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1200&q=80" alt="Maison avec parement de brique" loading="lazy"><span class="carte-num">03</span></div>
+        <div class="carte-corps"><h3>Réparation de mur de brique</h3><p>Briques éclatées, ventre de mur, joints ouverts : diagnostic de la cause, puis réparation durable plutôt qu'un simple cache-misère.</p>
+        <ul><li>Briques endommagées remplacées</li><li>Reprise des sections bombées</li><li>Joints refaits sur la zone touchée</li></ul></div>
+      </article>
+      <article class="carte reveal">
+        <div class="carte-photo"><img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1200&q=80" alt="Fenêtres et allèges d'une maison" loading="lazy"><span class="carte-num">04</span></div>
+        <div class="carte-corps"><h3>Remplacement d'allèges</h3><p>Les appuis de fenêtre fissurés ou affaissés laissent l'eau entrer dans le mur. Remplacement propre, avec la pente et l'étanchéité qu'il faut.</p>
+        <ul><li>Allèges de pierre ou de béton</li><li>Évacuation de l'eau loin du mur</li><li>Joints scellés tout autour</li></ul></div>
+      </article>
+      <article class="carte reveal d1">
+        <div class="carte-photo"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1200&q=80" alt="Chantier de construction" loading="lazy"><span class="carte-num">05</span></div>
+        <div class="carte-corps"><h3>Installation de fers angles</h3><p>Le fer angle soutient la maçonnerie au-dessus des ouvertures. Quand il rouille ou fléchit, le mur au-dessus fissure — on le remplace avant que ça s'aggrave.</p>
+        <ul><li>Linteaux d'acier au-dessus des ouvertures</li><li>Soutien temporaire du mur pendant les travaux</li><li>Maçonnerie reprise par-dessus</li></ul></div>
+      </article>
+      <article class="carte reveal d2">
+        <div class="carte-photo"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=1200&q=80" alt="Maison avec cheminée" loading="lazy"><span class="carte-num">06</span></div>
+        <div class="carte-corps"><h3>Réparation de cheminée</h3><p>Joints ouverts, couronnement fissuré, briques éclatées par le gel : la cheminée est la partie la plus exposée de la maison, elle mérite un œil de maçon.</p>
+        <ul><li>Rejointement complet ou partiel</li><li>Couronnement repris pour évacuer l'eau</li><li>Briques et pierres remplacées au besoin</li></ul></div>
+      </article>
+    </div>
+    <article class="carte reveal" style="margin-top:22px">
+      <div class="carte-photo" style="height:300px"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80" alt="Façade complète en pierre naturelle" loading="lazy"><span class="carte-num">Signature</span></div>
+      <div class="carte-corps"><h3>Façade complète en pierre naturelle</h3><p>Le projet signature : une façade entière en pierre naturelle, posée pierre par pierre. C'est le genre de réalisation que D.Turgeon Maçonnerie partage sur sa page — un parement qui change le visage d'une maison pour des décennies.</p>
+      <ul><li>Pierre naturelle choisie avec vous</li><li>Pose traditionnelle, joints soignés</li><li>Allèges et détails assortis</li></ul></div>
+    </article>
+  </div>
+</section>
+<div class="bandeau">
+  <img id="bandeauImg" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1900&q=80" alt="Maison de maçonnerie en soirée" loading="lazy">
+  <div class="bandeau-texte"><div class="conteneur"><p class="reveal">Un mur de pierre bien entretenu traverse <em>les générations.</em></p></div></div>
+</div>
+<style>
+/* diagnostic */
+.diag{background:var(--ardoise);color:var(--calcaire);overflow:hidden}
+.diag::before{content:"";position:absolute;inset:0;background:radial-gradient(760px 460px at 90% 0%,rgba(156,61,36,.34),transparent 65%),radial-gradient(620px 420px at 0% 100%,rgba(57,70,76,.85),transparent 65%)}
+.diag .conteneur{position:relative;z-index:1}
+.diag .lead{color:#cfd6d2}
+.diag-grille{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:48px;align-items:start}
+.diag-panneau{background:rgba(237,230,214,.05);border:1px solid var(--lc);border-radius:22px;padding:30px;backdrop-filter:blur(8px)}
+.diag-panneau h3{font-size:23px;margin-bottom:6px}
+.diag-panneau .sous{color:var(--gc);font-size:14.5px;margin-bottom:20px}
+.symptomes{display:grid;gap:11px}
+.symptome{display:flex;gap:13px;align-items:flex-start;text-align:left;width:100%;background:rgba(237,230,214,.06);border:1.5px solid var(--lc);color:var(--calcaire);border-radius:14px;padding:15px 17px;font-family:var(--fx);font-size:15.5px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s}
+.symptome:hover{border-color:rgba(209,145,79,.7)}
+.symptome .case{width:22px;height:22px;flex:0 0 22px;border:2px solid rgba(237,230,214,.5);border-radius:6px;display:flex;align-items:center;justify-content:center;margin-top:1px;transition:background .2s,border-color .2s}
+.symptome .case svg{opacity:0;transform:scale(.5);transition:opacity .2s,transform .2s}
+.symptome.actif{background:rgba(156,61,36,.22);border-color:var(--cuivre2)}
+.symptome.actif .case{background:var(--brique);border-color:var(--brique2)}
+.symptome.actif .case svg{opacity:1;transform:none}
+.symptome small{display:block;font-weight:500;color:var(--gc);font-size:13.5px;margin-top:2px}
+.diag-resultat{position:sticky;top:96px}
+.jauge{height:10px;border-radius:99px;background:rgba(237,230,214,.14);overflow:hidden;margin:16px 0 8px}
+.jauge i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cuivre),var(--brique2));transition:width .6s cubic-bezier(.2,.8,.25,1)}
+.diag-niveau{font-family:var(--fm);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cuivre2)}
+.diag-texte{color:#e6ddc9;font-size:16px;margin-top:12px;min-height:78px}
+.diag-liste{list-style:none;display:grid;gap:8px;margin:14px 0 20px}
+.diag-liste li{display:flex;gap:10px;font-size:14.5px;font-weight:600}
+.diag-liste li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--cuivre2);transform:rotate(45deg);flex:0 0 auto;margin-top:8px}
+@media(max-width:900px){.diag-grille{grid-template-columns:1fr}.diag-resultat{position:static}}
+/* processus */
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:52px}
+.etape{background:#fdfaf2;border:1px solid var(--ligne);border-radius:var(--rayon);padding:28px 24px;box-shadow:var(--od);position:relative;overflow:hidden}
+.etape::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--brique2),var(--cuivre))}
+.etape-num{font-family:var(--fm);font-size:13px;font-weight:600;letter-spacing:.2em;color:var(--brique)}
+.etape h3{font-size:22px;margin:10px 0 8px}
+.etape p{color:var(--gris);font-size:15px}
+@media(max-width:980px){.etapes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.etapes{grid-template-columns:1fr}}
+/* galerie */
+.galerie-grille{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:16px;margin-top:48px}
+.galerie-grille figure{border-radius:16px;overflow:hidden;position:relative;cursor:zoom-in;border:0;padding:0;background:var(--ardoise2)}
+.galerie-grille img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.25,1)}
+.galerie-grille figure:hover img{transform:scale(1.07)}
+.galerie-grille figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(180deg,transparent,rgba(32,40,44,.88));color:var(--calcaire);font-weight:700;font-size:14.5px;text-align:left}
+.g-large{grid-column:span 2;grid-row:span 2}
+.g-haut{grid-row:span 2}
+@media(max-width:820px){.galerie-grille{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}}
+.lightbox{position:fixed;inset:0;z-index:2000;background:rgba(20,24,27,.94);display:none;align-items:center;justify-content:center;padding:24px}
+.lightbox.ouvert{display:flex}
+.lightbox img{max-width:min(1100px,94vw);max-height:84vh;border-radius:16px;box-shadow:var(--ombre)}
+.lightbox-fermer{position:absolute;top:20px;right:22px;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(237,230,214,.5);background:rgba(32,40,44,.7);color:var(--calcaire);font-size:22px;cursor:pointer;font-family:var(--fx)}
+.lightbox-legende{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:var(--calcaire);font-weight:700}
+/* zone */
+.zone{background:linear-gradient(180deg,var(--calcaire2),var(--calcaire))}
+.zone-grille{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-top:8px}
+.zone-photo{border-radius:22px;overflow:hidden;box-shadow:var(--ombre);height:min(520px,70vw)}
+.zone-photo img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{background:#fdfaf2;border:1.5px solid var(--ligne);border-radius:99px;padding:9px 16px;font-weight:700;font-size:14.5px}
+.chip.fort{background:var(--ardoise);color:var(--calcaire);border-color:var(--ardoise)}
+@media(max-width:900px){.zone-grille{grid-template-columns:1fr}}
+/* faq */
+.faq-liste{margin-top:44px;display:grid;gap:14px;max-width:880px}
+.faq{background:#fdfaf2;border:1px solid var(--ligne);border-radius:16px;overflow:hidden}
+.faq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:20px 22px;font-family:var(--ft);font-size:19px;font-weight:700;color:var(--encre);cursor:pointer;text-align:left}
+.faq .signe{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--brique-pale);color:var(--brique);display:flex;align-items:center;justify-content:center;font-family:var(--fx);font-weight:800;transition:transform .3s}
+.faq.ouvert .signe{transform:rotate(45deg)}
+.faq-reponse{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-reponse p{padding:0 22px 22px;color:var(--gris);font-size:15.5px}
+/* soumission */
+.soumission{background:var(--ardoise);color:var(--calcaire);overflow:hidden}
+.soumission::before{content:"";position:absolute;inset:0;background:radial-gradient(820px 500px at 12% 0%,rgba(156,61,36,.36),transparent 65%),radial-gradient(640px 440px at 100% 100%,rgba(57,70,76,.9),transparent 65%)}
+.soumission .conteneur{position:relative;z-index:1}
+.soumission .lead{color:#cfd6d2}
+.soum-grille{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;margin-top:48px;align-items:start}
+.contact-bloc{display:grid;gap:16px}
+.contact-carte{background:rgba(237,230,214,.06);border:1px solid var(--lc);border-radius:18px;padding:24px}
+.contact-carte small{font-family:var(--fm);letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:var(--cuivre2);display:block;margin-bottom:8px}
+.contact-carte b{font-family:var(--ft);font-size:26px;display:block;line-height:1.15;word-break:break-word}
+.contact-carte p{color:var(--gc);font-size:14.5px;margin-top:6px}
+form{background:rgba(237,230,214,.05);border:1px solid var(--lc);border-radius:22px;padding:30px;backdrop-filter:blur(8px)}
+form h3{font-size:25px;margin-bottom:6px}
+form .sous{color:var(--gc);font-size:14.5px;margin-bottom:22px}
+.champ{margin-bottom:16px}
+.champ label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+.champ input,.champ select,.champ textarea{width:100%;background:rgba(32,40,44,.55);border:1.5px solid var(--lc);border-radius:12px;color:var(--calcaire);padding:14px 15px;font-family:var(--fx);font-size:16px}
+.champ textarea{min-height:118px;resize:vertical}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--cuivre2)}
+.champ select option{color:var(--encre)}
+.deux-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.deux-col{grid-template-columns:1fr}form{padding:22px}}
+.form-note{color:var(--gc);font-size:13.5px;margin-top:14px}
+.form-confirm{display:none;margin-top:16px;background:rgba(156,61,36,.25);border:1px solid var(--cuivre2);border-radius:12px;padding:15px 17px;font-size:15px}
+.form-confirm.visible{display:block}
+@media(max-width:900px){.soum-grille{grid-template-columns:1fr}}
+/* footer + barre mobile */
+footer{background:#171d20;color:var(--gc);padding:56px 0 110px}
+.pied{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.pied b{font-family:var(--ft);color:var(--calcaire);font-size:22px;display:block}
+.pied a:hover{color:var(--cuivre2)}
+.pied-col{display:grid;gap:8px;font-size:14.5px}
+.pied-bas{border-top:1px solid rgba(237,230,214,.12);margin-top:38px;padding-top:22px;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.barre-mobile{position:fixed;left:12px;right:12px;bottom:12px;z-index:800;display:none;gap:10px}
+.barre-mobile a{flex:1;text-align:center;font-weight:800;padding:16px 10px;border-radius:99px;font-size:15.5px;box-shadow:0 16px 38px rgba(16,14,10,.4)}
+.barre-mobile .appel{background:var(--brique);color:#fff}
+.barre-mobile .demande{background:var(--calcaire);color:var(--ardoise)}
+@media(max-width:760px){.barre-mobile{display:flex}footer{padding-bottom:120px}}
+</style>
+<section class="section diag" id="signes">
+  <div class="conteneur">
+    <p class="kicker reveal" style="color:var(--cuivre2)">Signes à surveiller</p>
+    <h2 class="reveal">Votre mur vous parle. <em>Écoutez-le tôt.</em></h2>
+    <p class="lead reveal">Cochez ce que vous observez chez vous : vous verrez quels travaux regarder en premier. Un petit rejointement à temps évite souvent une grosse réparation plus tard.</p>
+    <div class="diag-grille">
+      <div class="diag-panneau reveal">
+        <h3>Ce que je vois sur mon mur</h3>
+        <p class="sous">Touchez chaque signe présent chez vous.</p>
+        <div class="symptomes" id="symptomes"></div>
+      </div>
+      <div class="diag-panneau diag-resultat reveal d1" aria-live="polite">
+        <h3>Premier regard</h3>
+        <p class="diag-niveau" id="diagNiveau">Aucun signe coché</p>
+        <div class="jauge"><i id="diagJauge"></i></div>
+        <p class="diag-texte" id="diagTexte">Cochez un ou plusieurs signes à gauche pour voir par où commencer. En cas de doute, une photo du mur envoyée par courriel suffit pour un premier avis.</p>
+        <ul class="diag-liste" id="diagListe"></ul>
+        <a class="btn btn-brique" href="#soumission" style="width:100%;justify-content:center">Envoyer une photo du mur</a>
+        <p class="form-note" style="text-align:center">ou appelez le <a href="tel:+14502301147" style="font-weight:800;color:var(--calcaire)">450-230-1147</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="processus">
+  <div class="conteneur">
+    <p class="kicker reveal">Processus</p>
+    <h2 class="reveal">Simple, du premier appel <em>au dernier joint</em></h2>
+    <p class="lead reveal">Pas de détour : on regarde le mur, on explique ce qu'il faut faire — et ce qu'il ne faut pas faire — puis on exécute proprement.</p>
+    <div class="etapes">
+      <div class="etape reveal"><span class="etape-num">ÉTAPE 01</span><h3>Appel et photos</h3><p>Vous décrivez le problème et envoyez des photos du mur. Souvent, ça suffit pour orienter la suite.</p></div>
+      <div class="etape reveal d1"><span class="etape-num">ÉTAPE 02</span><h3>Visite et diagnostic</h3><p>Sur place, on examine la pierre, la brique, les joints, les allèges et les linteaux pour trouver la vraie cause.</p></div>
+      <div class="etape reveal d2"><span class="etape-num">ÉTAPE 03</span><h3>Soumission claire</h3><p>Les travaux proposés sont expliqués en détail, sans surprises : ce qui est repris, avec quels matériaux.</p></div>
+      <div class="etape reveal d3"><span class="etape-num">ÉTAPE 04</span><h3>Travaux et finition</h3><p>Chantier protégé, maçonnerie reprise, joints finis à l'outil et nettoyage complet avant de partir.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="galerie" style="padding-top:20px">
+  <div class="conteneur">
+    <p class="kicker reveal">Galerie</p>
+    <h2 class="reveal">Pierre, brique et <em>beaux parements</em></h2>
+    <p class="lead reveal">Touchez une image pour l'agrandir. Pour voir les réalisations récentes de D.Turgeon Maçonnerie, dont une façade complète en pierre naturelle, suivez sa page Facebook.</p>
+    <div class="galerie-grille" id="galerieGrille"></div>
+  </div>
+</section>
+<section class="section zone" id="zone">
+  <div class="conteneur">
+    <div class="zone-grille">
+      <div class="zone-photo reveal"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1400&q=80" alt="Maison de maçonnerie desservie sur la Rive-Sud" loading="lazy"></div>
+      <div>
+        <p class="kicker reveal">Zone desservie</p>
+        <h2 class="reveal">Rive-Sud, Estrie <em>et Montérégie</em></h2>
+        <p class="lead reveal">D.Turgeon Maçonnerie se déplace pour vos travaux de pierre et de brique dans ces trois régions. Un doute sur votre secteur ? Un appel suffit pour vérifier.</p>
+        <div class="chips reveal d1">
+          <span class="chip fort">Rive-Sud</span><span class="chip fort">Estrie</span><span class="chip fort">Montérégie</span>
+          <span class="chip">Rejointement</span><span class="chip">Murs de pierre</span><span class="chip">Murs de brique</span><span class="chip">Cheminées</span><span class="chip">Allèges</span><span class="chip">Fers angles</span><span class="chip">Façades en pierre naturelle</span>
+        </div>
+        <div class="hero-cta reveal d2"><a class="btn btn-brique" href="tel:+14502301147">Vérifier mon secteur : 450-230-1147</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="faq" style="padding-top:20px">
+  <div class="conteneur">
+    <p class="kicker reveal">Questions fréquentes</p>
+    <h2 class="reveal">Avant de <em>nous appeler</em></h2>
+    <div class="faq-liste" id="faqListe"></div>
+  </div>
+</section>
+<section class="section soumission" id="soumission">
+  <div class="conteneur">
+    <p class="kicker reveal" style="color:var(--cuivre2)">Soumission</p>
+    <h2 class="reveal">Parlez-nous de <em>votre mur</em></h2>
+    <p class="lead reveal">Décrivez les travaux et joignez des photos si vous en avez : c'est la façon la plus rapide d'obtenir un premier avis et de planifier une visite.</p>
+    <div class="soum-grille">
+      <div class="contact-bloc reveal">
+        <div class="contact-carte"><small>Téléphone</small><b><a href="tel:+14502301147">450-230-1147</a></b><p>Le moyen le plus direct pour décrire vos travaux.</p></div>
+        <div class="contact-carte"><small>Courriel</small><b><a href="mailto:d.turgeon.maconnerie@outlook.com">d.turgeon.maconnerie@outlook.com</a></b><p>Idéal pour envoyer des photos du mur, de la cheminée ou des allèges.</p></div>
+        <div class="contact-carte"><small>Secteurs</small><b>Rive-Sud, Estrie, Montérégie</b><p>Rejointement, pierre, brique, cheminées et façades en pierre naturelle.</p></div>
+      </div>
+      <form id="formSoumission" class="reveal d1" novalidate>
+        <h3>Demande de soumission</h3>
+        <p class="sous">Le bouton prépare un courriel avec vos informations, prêt à envoyer. Pensez à joindre vos photos dans le courriel.</p>
+        <div class="deux-col">
+          <div class="champ"><label for="fNom">Votre nom</label><input id="fNom" name="nom" type="text" autocomplete="name" placeholder="Nom complet" required></div>
+          <div class="champ"><label for="fTel">Votre téléphone</label><input id="fTel" name="tel" type="tel" autocomplete="tel" placeholder="514-000-0000" required></div>
+        </div>
+        <div class="deux-col">
+          <div class="champ"><label for="fType">Type de travaux</label>
+            <select id="fType" name="type">
+              <option>Rejointement</option><option>Réparation de mur de pierre</option><option>Réparation de mur de brique</option><option>Remplacement d'allèges</option><option>Installation de fers angles</option><option>Réparation de cheminée</option><option>Façade en pierre naturelle complète</option><option>Autre / je ne sais pas</option>
+            </select></div>
+          <div class="champ"><label for="fVille">Ville ou secteur</label><input id="fVille" name="ville" type="text" placeholder="Votre municipalité"></div>
+        </div>
+        <div class="champ"><label for="fDesc">Description des travaux</label><textarea id="fDesc" name="description" placeholder="Ex. : joints effrités sur le mur avant, cheminée qui s'effrite, allège fissurée sous la fenêtre du salon..."></textarea></div>
+        <button class="btn btn-brique" type="submit" style="width:100%;justify-content:center">Préparer mon courriel de demande</button>
+        <p class="form-note">Aucune information n'est transmise par ce site : le courriel part de votre propre messagerie, vers d.turgeon.maconnerie@outlook.com.</p>
+        <div class="form-confirm" id="formConfirm" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div class="pied-col"><b>D.Turgeon Maçonnerie inc.</b><span>Maçonnerie de pierre et de brique</span><span>Rive-Sud, Estrie et Montérégie</span></div>
+      <div class="pied-col"><span style="font-family:var(--fm);letter-spacing:.2em;font-size:11px;color:var(--cuivre2)">SERVICES</span><a href="#services">Rejointement</a><a href="#services">Murs de pierre et de brique</a><a href="#services">Allèges et fers angles</a><a href="#services">Cheminées</a><a href="#services">Façades en pierre naturelle</a></div>
+      <div class="pied-col"><span style="font-family:var(--fm);letter-spacing:.2em;font-size:11px;color:var(--cuivre2)">CONTACT</span><a href="tel:+14502301147">450-230-1147</a><a href="mailto:d.turgeon.maconnerie@outlook.com">d.turgeon.maconnerie@outlook.com</a><a href="#soumission">Demande de soumission</a></div>
+    </div>
+    <div class="pied-bas"><span>D.Turgeon Maçonnerie inc. — Pierre et brique, posées pour durer.</span><span>Rive-Sud &middot; Estrie &middot; Montérégie</span></div>
+  </div>
+</footer>
+<div class="barre-mobile">
+  <a class="appel" href="tel:+14502301147">Appeler</a>
+  <a class="demande" href="#soumission">Soumission</a>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Image agrandie">
+  <button class="lightbox-fermer" id="lightboxFermer" aria-label="Fermer">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+  <p class="lightbox-legende" id="lightboxLegende"></p>
+</div>
+<script>
+(function(){
+"use strict";
+/* Loader : le mur se monte rangée par rangée */
+var mur=document.getElementById("murLoader");
+var delai=0;
+for(var r=0;r<4;r++){
+  var rang=document.createElement("div");
+  rang.className="rang"+(r%2===1?" decale":"");
+  var nb=(r%2===1)?5:4;
+  for(var b=0;b<nb;b++){
+    var bloc=document.createElement("span");
+    bloc.className="brique-bloc"+(((r+b)%3===0)?" pierre-bloc":"");
+    bloc.style.animationDelay=(delai*70)+"ms";
+    delai++;
+    rang.appendChild(bloc);
+  }
+  mur.appendChild(rang);
+}
+var loader=document.getElementById("loader");
+function fermerLoader(){if(loader){loader.classList.add("sortie");}}
+window.addEventListener("load",function(){setTimeout(fermerLoader,1250);});
+setTimeout(fermerLoader,2400);
+
+/* Marquee */
+var mots=["Rejointement","Mur de pierre","Mur de brique","Allèges","Fers angles","Cheminée","Pierre naturelle","Rive-Sud","Estrie","Montérégie"];
+var piste=document.getElementById("marqueePiste");
+var html="";
+for(var tour=0;tour<2;tour++){
+  for(var m=0;m<mots.length;m++){html+="<span>"+mots[m]+"<i></i></span>";}
+}
+piste.innerHTML=html;
+
+/* Header plein au défilement */
+var entete=document.getElementById("entete");
+function majEntete(){entete.classList.toggle("plein",window.scrollY>40);}
+window.addEventListener("scroll",majEntete,{passive:true});
+majEntete();
+
+/* Révélations à l'entrée */
+var observateur=new IntersectionObserver(function(entrees){
+  entrees.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add("visible");observateur.unobserve(e.target);}
+  });
+},{threshold:0.12});
+document.querySelectorAll(".reveal").forEach(function(el){observateur.observe(el);});
+
+/* Parallaxe douce */
+var heroFond=document.getElementById("heroFond");
+var bandeauImg=document.getElementById("bandeauImg");
+var parallaxeOk=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function parallaxe(){
+  if(!parallaxeOk){return;}
+  var y=window.scrollY;
+  if(heroFond&&y<window.innerHeight*1.2){heroFond.style.transform="translateY("+(y*0.22)+"px)";}
+  if(bandeauImg){
+    var rect=bandeauImg.parentElement.getBoundingClientRect();
+    if(rect.top<window.innerHeight&&rect.bottom>0){
+      var progression=(window.innerHeight-rect.top)/(window.innerHeight+rect.height);
+      bandeauImg.style.transform="translateY("+((progression-0.5)*-56)+"px)";
+    }
+  }
+}
+window.addEventListener("scroll",function(){window.requestAnimationFrame(parallaxe);},{passive:true});
+parallaxe();
+
+/* Diagnostic interactif */
+var symptomes=[
+ {titre:"Joints creux, fissurés ou qui s'effritent",detail:"Le mortier recule entre les pierres ou les briques.",travaux:"Rejointement des zones touchées",poids:2},
+ {titre:"Briques éclatées ou pierres descellées",detail:"Des morceaux se détachent, surtout après l'hiver.",travaux:"Remplacement des briques ou pierres endommagées",poids:3},
+ {titre:"Fissure en escalier dans le mur",detail:"La fissure suit les joints, en diagonale.",travaux:"Diagnostic de la cause, puis reprise du mur",poids:3},
+ {titre:"Allège fissurée ou affaissée",detail:"L'appui de fenêtre laisse entrer l'eau.",travaux:"Remplacement de l'allège et scellement",poids:2},
+ {titre:"Linteau rouillé au-dessus d'une fenêtre",detail:"Rouille, fissures au-dessus de l'ouverture.",travaux:"Installation ou remplacement du fer angle",poids:3},
+ {titre:"Cheminée qui s'effrite",detail:"Joints ouverts, couronnement fissuré, briques éclatées.",travaux:"Réparation de cheminée et rejointement",poids:2},
+ {titre:"Eau ou humidité à l'intérieur du mur",detail:"Taches, peinture qui cloque près du parement.",travaux:"Recherche d'infiltration et réparation ciblée",poids:3},
+ {titre:"Je veux une façade en pierre naturelle",detail:"Changer le visage de la maison, pour de bon.",travaux:"Façade complète en pierre naturelle",poids:1}
+];
+var zoneSymptomes=document.getElementById("symptomes");
+var coches={};
+var cocheSvg='<svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7.5 L5.5 11 L12 3" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+symptomes.forEach(function(s,i){
+  var btn=document.createElement("button");
+  btn.type="button";
+  btn.className="symptome";
+  btn.setAttribute("aria-pressed","false");
+  btn.innerHTML='<span class="case">'+cocheSvg+'</span><span>'+s.titre+"<small>"+s.detail+"</small></span>";
+  btn.addEventListener("click",function(){
+    coches[i]=!coches[i];
+    btn.classList.toggle("actif",!!coches[i]);
+    btn.setAttribute("aria-pressed",coches[i]?"true":"false");
+    majDiagnostic();
+  });
+  zoneSymptomes.appendChild(btn);
+});
+function majDiagnostic(){
+  var actifs=symptomes.filter(function(s,i){return coches[i];});
+  var niveau=document.getElementById("diagNiveau");
+  var jauge=document.getElementById("diagJauge");
+  var texte=document.getElementById("diagTexte");
+  var liste=document.getElementById("diagListe");
+  liste.innerHTML="";
+  if(actifs.length===0){
+    niveau.textContent="Aucun signe coché";
+    jauge.style.width="0%";
+    texte.textContent="Cochez un ou plusieurs signes à gauche pour voir par où commencer. En cas de doute, une photo du mur envoyée par courriel suffit pour un premier avis.";
+    return;
+  }
+  var score=actifs.reduce(function(total,s){return total+s.poids;},0);
+  var pct=Math.min(100,Math.round(score/12*100));
+  jauge.style.width=pct+"%";
+  if(score<=2){niveau.textContent="À planifier tranquillement";}
+  else if(score<=5){niveau.textContent="À regarder cette saison";}
+  else{niveau.textContent="À ne pas laisser traîner";}
+  texte.textContent="D'après ce que vous décrivez, voici les travaux à regarder en premier. Une visite permettra de confirmer l'état réel du mur avant toute décision.";
+  var vus={};
+  actifs.forEach(function(s){
+    if(vus[s.travaux]){return;}
+    vus[s.travaux]=true;
+    var li=document.createElement("li");
+    li.textContent=s.travaux;
+    liste.appendChild(li);
+  });
+}
+
+/* Galerie + lightbox */
+var photos=[
+ {src:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80",legende:"Façade de pierre naturelle",classe:"g-large"},
+ {src:"https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1200&q=80",legende:"Parement de brique",classe:""},
+ {src:"https://images.unsplash.com/photo-1605146769289-440113cc3d00?w=1200&q=80",legende:"Mur de pierre",classe:"g-haut"},
+ {src:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200&q=80",legende:"Rejointement et finition",classe:""},
+ {src:"https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=1200&q=80",legende:"Cheminée de maçonnerie",classe:""},
+ {src:"https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1200&q=80",legende:"Allèges et ouvertures",classe:""},
+ {src:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80",legende:"Pierre naturelle, pleine façade",classe:"g-large"},
+ {src:"https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1200&q=80",legende:"Maison de maçonnerie",classe:""}
+];
+var grille=document.getElementById("galerieGrille");
+var lightbox=document.getElementById("lightbox");
+var lightboxImg=document.getElementById("lightboxImg");
+var lightboxLegende=document.getElementById("lightboxLegende");
+photos.forEach(function(ph){
+  var fig=document.createElement("figure");
+  if(ph.classe){fig.className=ph.classe;}
+  fig.setAttribute("tabindex","0");
+  fig.setAttribute("role","button");
+  fig.setAttribute("aria-label","Agrandir : "+ph.legende);
+  var img=document.createElement("img");
+  img.src=ph.src;
+  img.alt=ph.legende;
+  img.loading="lazy";
+  var cap=document.createElement("figcaption");
+  cap.textContent=ph.legende;
+  fig.appendChild(img);
+  fig.appendChild(cap);
+  function ouvrir(){
+    lightboxImg.src=ph.src;
+    lightboxImg.alt=ph.legende;
+    lightboxLegende.textContent=ph.legende;
+    lightbox.classList.add("ouvert");
+  }
+  fig.addEventListener("click",ouvrir);
+  fig.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();ouvrir();}});
+  grille.appendChild(fig);
+});
+function fermerLightbox(){lightbox.classList.remove("ouvert");lightboxImg.src="";}
+document.getElementById("lightboxFermer").addEventListener("click",fermerLightbox);
+lightbox.addEventListener("click",function(ev){if(ev.target===lightbox){fermerLightbox();}});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"){fermerLightbox();}});
+
+/* FAQ */
+var faqs=[
+ {q:"Comment savoir si mes joints ont besoin d'être refaits ?",r:"Si le mortier est creux, fissuré, ou s'effrite quand vous le grattez avec un outil, le rejointement est à prévoir. Des joints fatigués laissent l'eau entrer dans le mur, et le gel fait le reste. Une photo du mur suffit souvent pour un premier avis."},
+ {q:"Pouvez-vous envoyer des photos pour un premier avis ?",r:"Oui, et c'est même recommandé. Envoyez vos photos à d.turgeon.maconnerie@outlook.com avec une courte description : on vous dira ce qu'on voit et si une visite s'impose avant de chiffrer les travaux."},
+ {q:"Réparez-vous seulement une section du mur ?",r:"Oui. Briques éclatées, pierres descellées, allège fissurée ou section de joints ouverte : la réparation ciblée est souvent la bonne réponse, à condition de traiter la cause et pas seulement le symptôme."},
+ {q:"À quoi sert un fer angle ?",r:"C'est le linteau d'acier qui soutient la maçonnerie au-dessus d'une fenêtre ou d'une porte. Quand il rouille, il gonfle et fissure le mur au-dessus. Le remplacer à temps évite une reprise beaucoup plus lourde."},
+ {q:"Quels secteurs desservez-vous ?",r:"La Rive-Sud, l'Estrie et la Montérégie. Si vous êtes près de ces régions, appelez le 450-230-1147 pour vérifier si votre chantier peut être pris en charge."},
+ {q:"Faites-vous des façades complètes en pierre naturelle ?",r:"Oui, c'est un des travaux signatures de D.Turgeon Maçonnerie : une façade entière en pierre naturelle, posée pierre par pierre, avec allèges et détails assortis. Parlez-en lors de l'appel pour discuter du style recherché."}
+];
+var faqListe=document.getElementById("faqListe");
+faqs.forEach(function(f){
+  var bloc=document.createElement("div");
+  bloc.className="faq reveal";
+  var btn=document.createElement("button");
+  btn.type="button";
+  btn.setAttribute("aria-expanded","false");
+  btn.innerHTML="<span></span><span class=\"signe\">+</span>";
+  btn.querySelector("span").textContent=f.q;
+  var rep=document.createElement("div");
+  rep.className="faq-reponse";
+  var p=document.createElement("p");
+  p.textContent=f.r;
+  rep.appendChild(p);
+  btn.addEventListener("click",function(){
+    var ouvert=bloc.classList.toggle("ouvert");
+    btn.setAttribute("aria-expanded",ouvert?"true":"false");
+    rep.style.maxHeight=ouvert?(rep.scrollHeight+"px"):"0px";
+  });
+  bloc.appendChild(btn);
+  bloc.appendChild(rep);
+  faqListe.appendChild(bloc);
+  observateur.observe(bloc);
+});
+
+/* Formulaire : compose un courriel, aucun envoi serveur */
+var form=document.getElementById("formSoumission");
+form.addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var nom=document.getElementById("fNom").value.trim();
+  var tel=document.getElementById("fTel").value.trim();
+  var type=document.getElementById("fType").value;
+  var ville=document.getElementById("fVille").value.trim();
+  var desc=document.getElementById("fDesc").value.trim();
+  var confirm=document.getElementById("formConfirm");
+  if(!nom||!tel){
+    confirm.textContent="Il manque votre nom ou votre téléphone pour préparer la demande. Complétez ces deux champs, puis réessayez.";
+    confirm.classList.add("visible");
+    return;
+  }
+  var sujet="Demande de soumission — "+type+(ville?" ("+ville+")":"");
+  var lignes=[
+    "Bonjour D.Turgeon Maçonnerie,",
+    "",
+    "Je souhaite une soumission pour : "+type,
+    "Nom : "+nom,
+    "Téléphone : "+tel
+  ];
+  if(ville){lignes.push("Ville ou secteur : "+ville);}
+  lignes.push("");
+  lignes.push("Description des travaux :");
+  lignes.push(desc||"(à décrire)");
+  lignes.push("");
+  lignes.push("Je joins des photos du mur à ce courriel si j'en ai.");
+  lignes.push("");
+  lignes.push("Merci !");
+  var lien="mailto:d.turgeon.maconnerie@outlook.com?subject="+encodeURIComponent(sujet)+"&body="+encodeURIComponent(lignes.join("\n"));
+  confirm.textContent="Votre courriel est prêt : votre messagerie va s'ouvrir avec la demande remplie. Joignez vos photos, puis envoyez. Sans messagerie configurée, écrivez directement à d.turgeon.maconnerie@outlook.com ou appelez le 450-230-1147.";
+  confirm.classList.add("visible");
+  window.location.href=lien;
+});
+})();
+</script>
+</body>
+</html>
