@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sherbrooke Auto Care — Esthétique auto et nano-céramique à Sherbrooke</title>
+<meta name="description" content="Sherbrooke Auto Care : esthétique automobile, polissage, protection de peinture et nano-céramique à Sherbrooke. 50, rue Radisson. 819-569-0303.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--carbone:#07090c;--carbone2:#0c1015;--carbone3:#12181f;--panneau:#10161e;
+--cyan:#38d6e8;--cyan2:#7deaf5;--cyan-pale:#d9f6fa;--glace:#eef7f9;
+--blanc:#f4f8f9;--gris:#93a5ae;--gris2:#5d6f78;
+--ligne:rgba(148,197,210,.16);--ligne-forte:rgba(56,214,232,.42);
+--rayon:20px;--ombre:0 34px 80px rgba(0,0,0,.55);--ombre-douce:0 18px 44px rgba(0,0,0,.35);
+--ft:"Archivo",system-ui,sans-serif;--fx:"Inter",system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fx);color:var(--blanc);background:var(--carbone);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--cyan);color:var(--carbone)}
+h1,h2,h3{font-family:var(--ft);line-height:1.04;letter-spacing:-.02em;font-weight:800}
+.conteneur{width:min(1240px,92%);margin:0 auto}
+:focus-visible{outline:3px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+section{position:relative}
+.surtitre{font-family:var(--fm);font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);display:inline-flex;align-items:center;gap:12px}
+.surtitre::before{content:"";width:34px;height:1px;background:var(--cyan)}
+.titre-section{font-size:clamp(2rem,4.6vw,3.4rem);margin:16px 0 14px;text-transform:uppercase}
+.intro-section{color:var(--gris);max-width:660px;font-size:1.05rem}
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(160deg,var(--cyan2),var(--cyan));color:#04222a;font-weight:800;padding:15px 28px;border-radius:999px;border:0;cursor:pointer;font-family:var(--fx);font-size:.98rem;box-shadow:0 14px 34px rgba(56,214,232,.30);transition:transform .25s ease,box-shadow .25s ease}
+.bouton:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(56,214,232,.42)}
+.bouton-fantome{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:rgba(7,9,12,.35);color:var(--blanc);font-weight:700;padding:14px 26px;border-radius:999px;border:1px solid var(--ligne-forte);transition:border-color .25s ease,background .25s ease;backdrop-filter:blur(6px)}
+.bouton-fantome:hover{border-color:var(--cyan);background:rgba(56,214,232,.10)}
+/* ---------- LOADER ---------- */
+#loader{position:fixed;inset:0;z-index:200;background:radial-gradient(900px 520px at 50% 38%,#10222b 0%,var(--carbone) 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .6s ease,visibility .6s}
+#loader.parti{opacity:0;visibility:hidden;pointer-events:none}
+.loader-logo{font-family:var(--ft);font-weight:900;font-size:clamp(1.5rem,5vw,2.4rem);letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.15}
+.loader-logo span{color:var(--cyan);display:block;font-size:.52em;letter-spacing:.42em;font-weight:700;margin-top:6px}
+.loader-reflet{width:min(320px,72vw);height:3px;border-radius:99px;background:rgba(56,214,232,.16);overflow:hidden;position:relative}
+.loader-reflet::after{content:"";position:absolute;inset:0;width:45%;border-radius:99px;background:linear-gradient(90deg,transparent,var(--cyan2),transparent);animation:balayage 1.05s ease-in-out infinite}
+@keyframes balayage{0%{transform:translateX(-110%)}100%{transform:translateX(240%)}}
+.loader-mot{font-family:var(--fm);font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gris)}
+/* ---------- HEADER ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .3s ease,border-color .3s ease,padding .3s ease;border-bottom:1px solid transparent}
+header.defile{background:rgba(7,9,12,.88);backdrop-filter:blur(14px);border-bottom-color:var(--ligne)}
+.barre{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0;transition:padding .3s ease}
+header.defile .barre{padding:12px 0}
+.logo{font-family:var(--ft);font-weight:900;text-transform:uppercase;letter-spacing:.05em;line-height:1.05;font-size:1.06rem}
+.logo span{color:var(--cyan);display:block;font-size:.58rem;letter-spacing:.4em;font-weight:700;margin-top:3px}
+nav.principale{display:flex;gap:30px;font-weight:600;font-size:.95rem}
+nav.principale a{color:var(--glace);opacity:.86;transition:opacity .2s,color .2s}
+nav.principale a:hover{opacity:1;color:var(--cyan2)}
+.entete-actions{display:flex;align-items:center;gap:14px}
+.tel-entete{font-family:var(--fm);font-weight:700;font-size:.92rem;color:var(--cyan2);white-space:nowrap}
+.bouton-entete{padding:11px 22px;font-size:.92rem}
+.burger{display:none;background:transparent;border:1px solid var(--ligne-forte);border-radius:12px;width:46px;height:46px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.burger i{display:block;width:20px;height:2px;background:var(--blanc);border-radius:2px;transition:transform .3s,opacity .3s}
+.menu-mobile{display:none;flex-direction:column;gap:4px;padding:10px 0 22px}
+.menu-mobile a{padding:12px 6px;font-weight:700;font-size:1.05rem;border-bottom:1px solid var(--ligne)}
+header.menu-ouvert .menu-mobile{display:flex}
+header.menu-ouvert .burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+header.menu-ouvert .burger i:nth-child(2){opacity:0}
+header.menu-ouvert .burger i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+/* ---------- HÉROS ---------- */
+.heros{min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.heros-fond{position:absolute;inset:-6% 0;background:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=2000&q=80&auto=format&fit=crop') center 42%/cover no-repeat;will-change:transform}
+.heros-voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,12,.62) 0%,rgba(7,9,12,.18) 38%,rgba(7,9,12,.72) 74%,var(--carbone) 100%),linear-gradient(90deg,rgba(7,9,12,.78) 0%,rgba(7,9,12,.25) 58%,transparent 82%)}
+.heros-reflet{position:absolute;inset:0;background:radial-gradient(560px 300px at var(--mx,72%) var(--my,30%),rgba(125,234,245,.20),transparent 65%);pointer-events:none;transition:background .15s linear}
+.heros-contenu{position:relative;z-index:2;padding:170px 0 0;width:100%}
+.badge-avis{display:inline-flex;align-items:center;gap:10px;background:rgba(7,9,12,.55);border:1px solid var(--ligne-forte);border-radius:999px;padding:8px 16px;font-size:.88rem;font-weight:600;backdrop-filter:blur(8px)}
+.etoiles{color:var(--cyan2);letter-spacing:2px;font-size:.9rem}
+.heros h1{font-size:clamp(2.7rem,7.4vw,5.6rem);text-transform:uppercase;font-weight:900;max-width:13ch;margin:24px 0 20px}
+.heros h1 em{font-style:normal;color:transparent;background:linear-gradient(100deg,var(--cyan2),var(--cyan) 55%,#1d9db4);-webkit-background-clip:text;background-clip:text}
+.heros-sous{font-size:clamp(1.05rem,2vw,1.28rem);color:var(--glace);max-width:600px}
+.heros-cta{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 54px}
+.heros-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ligne);background:linear-gradient(180deg,rgba(7,9,12,.28),rgba(7,9,12,.72));backdrop-filter:blur(10px)}
+.stat{padding:26px 28px;border-left:1px solid var(--ligne)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{font-family:var(--ft);font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:900;display:block;line-height:1;color:var(--blanc)}
+.stat b i{font-style:normal;color:var(--cyan)}
+.stat span{color:var(--gris);font-size:.9rem;display:block;margin-top:7px}
+/* ---------- MARQUEE ---------- */
+.marquee{border-block:1px solid var(--ligne);background:var(--carbone2);overflow:hidden;padding:18px 0}
+.marquee-piste{display:flex;gap:0;width:max-content;animation:defilement 30s linear infinite}
+.marquee:hover .marquee-piste{animation-play-state:paused}
+.marquee-piste span{font-family:var(--ft);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;color:var(--glace);padding:0 26px;white-space:nowrap;display:inline-flex;align-items:center;gap:52px}
+.marquee-piste span::after{content:"";width:7px;height:7px;background:var(--cyan);transform:rotate(45deg);flex:none}
+@keyframes defilement{to{transform:translateX(-50%)}}
+/* ---------- SERVICES ---------- */
+.services{padding:110px 0 90px;background:radial-gradient(900px 480px at 88% -6%,rgba(56,214,232,.10),transparent 60%),var(--carbone)}
+.services-tete{display:flex;justify-content:space-between;align-items:flex-end;gap:34px;flex-wrap:wrap;margin-bottom:52px}
+.grille-services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.carte-service{background:linear-gradient(165deg,var(--panneau),var(--carbone2));border:1px solid var(--ligne);border-radius:var(--rayon);overflow:hidden;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;position:relative}
+.carte-service:hover{transform:translateY(-7px);border-color:var(--ligne-forte);box-shadow:var(--ombre-douce)}
+.carte-service .photo{height:190px;overflow:hidden;position:relative}
+.carte-service .photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);filter:saturate(1.05)}
+.carte-service:hover .photo img{transform:scale(1.08)}
+.carte-service .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(12,16,21,.88))}
+.carte-service .num{position:absolute;top:14px;left:16px;z-index:2;font-family:var(--fm);font-size:.72rem;font-weight:700;letter-spacing:.2em;color:var(--cyan2);background:rgba(7,9,12,.6);border:1px solid var(--ligne-forte);padding:5px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.carte-service .corps{padding:24px 26px 28px}
+.carte-service h3{font-size:1.28rem;text-transform:uppercase;margin-bottom:9px}
+.carte-service p{color:var(--gris);font-size:.97rem}
+.carte-service .lien{display:inline-flex;gap:8px;align-items:center;margin-top:16px;font-weight:700;color:var(--cyan2);font-size:.94rem}
+.carte-service .lien svg{transition:transform .25s}
+.carte-service:hover .lien svg{transform:translateX(4px)}
+.carte-vedette{grid-column:span 2}
+.carte-vedette .photo{height:100%;min-height:300px}
+.carte-vedette{display:grid;grid-template-columns:1.15fr 1fr}
+.carte-vedette .corps{display:flex;flex-direction:column;justify-content:center;padding:36px}
+.etiquette{display:inline-block;align-self:flex-start;font-family:var(--fm);font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#04222a;background:linear-gradient(120deg,var(--cyan2),var(--cyan));padding:6px 12px;border-radius:999px;margin-bottom:16px}
+/* ---------- NANO / CONFIGURATEUR ---------- */
+.nano{padding:110px 0;background:linear-gradient(180deg,var(--carbone) 0%,var(--carbone2) 18%,var(--carbone2) 82%,var(--carbone) 100%);overflow:hidden}
+.nano::before{content:"NANO";position:absolute;top:26px;right:-10px;font-family:var(--ft);font-weight:900;font-size:clamp(6rem,17vw,15rem);letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(56,214,232,.14);pointer-events:none;line-height:1}
+.nano-grille{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative}
+.nano-photo{border-radius:26px;overflow:hidden;box-shadow:var(--ombre);position:relative;aspect-ratio:4/4.6}
+.nano-photo img{width:100%;height:100%;object-fit:cover}
+.nano-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(56,214,232,.16),transparent 45%,rgba(7,9,12,.55))}
+.nano-carte{position:absolute;left:22px;right:22px;bottom:22px;z-index:2;background:rgba(7,9,12,.72);border:1px solid var(--ligne-forte);border-radius:16px;padding:18px 20px;backdrop-filter:blur(12px)}
+.nano-carte b{font-family:var(--ft);text-transform:uppercase;letter-spacing:.04em;display:block}
+.nano-carte span{color:var(--gris);font-size:.92rem}
+.onglets{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 22px}
+.onglet{background:transparent;border:1px solid var(--ligne);color:var(--glace);font-family:var(--fx);font-weight:700;font-size:.93rem;padding:11px 20px;border-radius:999px;cursor:pointer;transition:all .25s}
+.onglet:hover{border-color:var(--cyan)}
+.onglet.actif{background:linear-gradient(150deg,var(--cyan2),var(--cyan));color:#04222a;border-color:transparent;box-shadow:0 10px 26px rgba(56,214,232,.3)}
+.panneau-onglet{background:var(--panneau);border:1px solid var(--ligne);border-radius:var(--rayon);padding:28px;min-height:196px}
+.panneau-onglet h3{font-size:1.3rem;text-transform:uppercase;margin-bottom:10px}
+.panneau-onglet p{color:var(--gris)}
+.panneau-onglet ul{list-style:none;margin-top:16px;display:grid;gap:9px}
+.panneau-onglet li{display:flex;gap:11px;align-items:flex-start;font-size:.96rem;color:var(--glace)}
+.panneau-onglet li svg{flex:none;margin-top:4px}
+.nano-note{margin-top:20px;color:var(--gris2);font-size:.9rem}
+/* ---------- AVANT / APRÈS ---------- */
+.avant-apres{padding:110px 0 90px}
+.aa-grille{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+.aa-cadre{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--ombre);aspect-ratio:16/10.5;touch-action:none;user-select:none;cursor:ew-resize}
+.aa-cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.aa-avant{filter:grayscale(.85) brightness(.62) contrast(.92)}
+.aa-apres{clip-path:inset(0 0 0 var(--pos,50%));filter:saturate(1.22) contrast(1.06)}
+.aa-ligne{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:var(--cyan2);transform:translateX(-1px);box-shadow:0 0 22px rgba(56,214,232,.8);pointer-events:none}
+.aa-poignee{position:absolute;top:50%;left:var(--pos,50%);transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(7,9,12,.72);border:2px solid var(--cyan2);display:flex;align-items:center;justify-content:center;pointer-events:none;backdrop-filter:blur(6px)}
+.aa-etiquette{position:absolute;top:18px;font-family:var(--fm);font-size:.7rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;background:rgba(7,9,12,.66);border:1px solid var(--ligne);padding:7px 13px;border-radius:999px;pointer-events:none}
+.aa-etiquette.gauche{left:18px}
+.aa-etiquette.droite{right:18px;color:var(--cyan2);border-color:var(--ligne-forte)}
+.aa-liste{list-style:none;margin-top:28px;display:grid;gap:16px}
+.aa-liste li{display:flex;gap:14px}
+.aa-liste b{font-family:var(--ft);text-transform:uppercase;font-size:.98rem;display:block}
+.aa-liste span{color:var(--gris);font-size:.95rem}
+.aa-puce{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--ligne-forte);display:flex;align-items:center;justify-content:center;background:rgba(56,214,232,.08)}
+.aa-mention{margin-top:22px;font-size:.85rem;color:var(--gris2)}
+/* ---------- GALERIE ---------- */
+.galerie{padding:30px 0 110px}
+.galerie-grille{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:16px;margin-top:48px}
+.galerie-grille figure{border-radius:18px;overflow:hidden;position:relative;cursor:pointer;border:1px solid var(--ligne)}
+.galerie-grille figure.grand{grid-column:span 2;grid-row:span 2}
+.galerie-grille figure.large{grid-column:span 2}
+.galerie-grille img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.galerie-grille figure:hover img{transform:scale(1.07)}
+.galerie-grille figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;background:linear-gradient(180deg,transparent,rgba(7,9,12,.88));font-family:var(--ft);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.86rem;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.galerie-grille figure:hover figcaption{opacity:1;transform:none}
+.lightbox{position:fixed;inset:0;z-index:150;background:rgba(4,6,8,.94);display:none;align-items:center;justify-content:center;padding:26px}
+.lightbox.ouvert{display:flex}
+.lightbox img{max-width:min(1100px,94vw);max-height:84vh;border-radius:18px;box-shadow:var(--ombre)}
+.lightbox-fermer{position:absolute;top:22px;right:22px;width:50px;height:50px;border-radius:50%;border:1px solid var(--ligne-forte);background:rgba(7,9,12,.7);color:var(--blanc);font-size:1.3rem;cursor:pointer}
+.lightbox-titre{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-family:var(--ft);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+/* ---------- PROCESSUS ---------- */
+.processus{padding:110px 0;background:var(--carbone2);border-block:1px solid var(--ligne)}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:54px;counter-reset:etape}
+.etape{background:var(--panneau);border:1px solid var(--ligne);border-radius:var(--rayon);padding:30px 26px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.etape:hover{transform:translateY(-6px);border-color:var(--ligne-forte)}
+.etape::before{counter-increment:etape;content:"0" counter(etape);font-family:var(--ft);font-weight:900;font-size:3.4rem;color:transparent;-webkit-text-stroke:1.5px rgba(56,214,232,.5);display:block;line-height:1;margin-bottom:18px}
+.etape h3{font-size:1.12rem;text-transform:uppercase;margin-bottom:9px}
+.etape p{color:var(--gris);font-size:.95rem}
+/* ---------- AVIS ---------- */
+.avis{padding:110px 0}
+.avis-grille{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.note-geante{font-family:var(--ft);font-weight:900;font-size:clamp(5.5rem,13vw,10rem);line-height:.95;color:transparent;background:linear-gradient(120deg,var(--blanc),var(--cyan2) 70%,var(--cyan));-webkit-background-clip:text;background-clip:text}
+.avis-etoiles{font-size:1.7rem;color:var(--cyan);letter-spacing:8px;margin:14px 0 10px}
+.avis-carte{background:linear-gradient(165deg,var(--panneau),var(--carbone2));border:1px solid var(--ligne);border-radius:26px;padding:38px;box-shadow:var(--ombre-douce)}
+.avis-carte h3{font-size:1.4rem;text-transform:uppercase;margin-bottom:14px}
+.avis-carte p{color:var(--gris)}
+.avis-faits{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.avis-fait{border:1px solid var(--ligne);border-radius:16px;padding:18px}
+.avis-fait b{font-family:var(--ft);font-size:1.35rem;display:block;color:var(--cyan2)}
+.avis-fait span{color:var(--gris);font-size:.88rem}
+/* ---------- FAQ ---------- */
+.faq{padding:0 0 110px}
+.faq-liste{max-width:860px;margin:48px auto 0;display:grid;gap:14px}
+.faq-item{background:var(--panneau);border:1px solid var(--ligne);border-radius:18px;overflow:hidden;transition:border-color .3s}
+.faq-item.ouvert{border-color:var(--ligne-forte)}
+.faq-question{width:100%;background:transparent;border:0;color:var(--blanc);font-family:var(--ft);font-weight:700;font-size:1.04rem;text-align:left;padding:22px 26px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.faq-question .plus{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--ligne-forte);display:flex;align-items:center;justify-content:center;color:var(--cyan2);font-size:1.15rem;transition:transform .35s}
+.faq-item.ouvert .plus{transform:rotate(45deg)}
+.faq-reponse{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-reponse p{padding:0 26px 24px;color:var(--gris)}
+/* ---------- RENDEZ-VOUS ---------- */
+.rdv{padding:110px 0;background:radial-gradient(900px 520px at 12% 0%,rgba(56,214,232,.12),transparent 58%),var(--carbone2);border-top:1px solid var(--ligne)}
+.rdv-grille{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.contact-blocs{display:grid;gap:16px;margin-top:36px}
+.contact-bloc{display:flex;gap:16px;align-items:flex-start;background:var(--panneau);border:1px solid var(--ligne);border-radius:18px;padding:20px 22px}
+.contact-bloc b{font-family:var(--ft);text-transform:uppercase;font-size:.92rem;letter-spacing:.05em;display:block}
+.contact-bloc span,.contact-bloc a{color:var(--gris);font-size:.97rem}
+.contact-bloc a:hover{color:var(--cyan2)}
+form.rdv-form{background:linear-gradient(170deg,var(--panneau),var(--carbone3));border:1px solid var(--ligne-forte);border-radius:26px;padding:38px;box-shadow:var(--ombre)}
+form.rdv-form h3{font-size:1.45rem;text-transform:uppercase;margin-bottom:8px}
+form.rdv-form>p{color:var(--gris);margin-bottom:26px;font-size:.97rem}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.champ{display:grid;gap:8px}
+.champ.plein{grid-column:1/-1}
+.champ label{font-weight:700;font-size:.88rem;letter-spacing:.02em}
+.champ input,.champ select,.champ textarea{background:rgba(7,9,12,.55);border:1px solid var(--ligne);border-radius:13px;padding:14px 16px;color:var(--blanc);font-family:var(--fx);font-size:1rem;width:100%;transition:border-color .25s}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--cyan)}
+.champ select option{background:var(--carbone2)}
+.champ textarea{resize:vertical;min-height:104px}
+form.rdv-form .bouton{width:100%;margin-top:22px;padding:17px}
+.confirmation{display:none;text-align:center;padding:34px 10px 14px}
+.confirmation.visible{display:block}
+.confirmation .coche{width:76px;height:76px;margin:0 auto 20px;border-radius:50%;border:2px solid var(--cyan);display:flex;align-items:center;justify-content:center;background:rgba(56,214,232,.1);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(56,214,232,.35)}50%{box-shadow:0 0 0 16px rgba(56,214,232,0)}}
+.confirmation h3{margin-bottom:10px}
+.confirmation p{color:var(--gris);max-width:420px;margin:0 auto}
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--ligne);padding:64px 0 110px;background:var(--carbone)}
+.pied{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px}
+.pied h4{font-family:var(--ft);text-transform:uppercase;font-size:.92rem;letter-spacing:.1em;margin-bottom:18px;color:var(--cyan2)}
+.pied ul{list-style:none;display:grid;gap:10px;color:var(--gris);font-size:.95rem}
+.pied a:hover{color:var(--cyan2)}
+.pied-bas{margin-top:50px;padding-top:24px;border-top:1px solid var(--ligne);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--gris2);font-size:.88rem}
+/* ---------- CTA MOBILE ---------- */
+.cta-mobile{display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:90;gap:10px}
+.cta-mobile a{flex:1;text-align:center;padding:16px 10px;border-radius:16px;font-weight:800;font-size:.97rem;box-shadow:0 16px 36px rgba(0,0,0,.5)}
+.cta-mobile .appel{background:var(--panneau);border:1px solid var(--ligne-forte);color:var(--blanc)}
+.cta-mobile .rdv-lien{background:linear-gradient(150deg,var(--cyan2),var(--cyan));color:#04222a}
+/* ---------- RÉVÉLATION ---------- */
+.reveler{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveler.visible{opacity:1;transform:none}
+.reveler.d1{transition-delay:.08s}.reveler.d2{transition-delay:.16s}.reveler.d3{transition-delay:.24s}
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1020px){
+nav.principale,.tel-entete{display:none}
+.burger{display:flex}
+.grille-services{grid-template-columns:1fr 1fr}
+.carte-vedette{grid-column:span 2}
+.nano-grille,.aa-grille,.avis-grille,.rdv-grille{grid-template-columns:1fr;gap:44px}
+.nano-photo{aspect-ratio:16/11}
+.etapes{grid-template-columns:1fr 1fr}
+.galerie-grille{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+.heros-stats{grid-template-columns:1fr 1fr}
+.stat{padding:20px 18px}
+.stat:nth-child(3){border-left:0;padding-left:0}
+.pied{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+.bouton-entete{display:none}
+.heros-contenu{padding-top:132px}
+.heros h1{font-size:2.65rem}
+.heros-cta .bouton,.heros-cta .bouton-fantome{flex:1}
+.grille-services{grid-template-columns:1fr}
+.carte-vedette{grid-column:span 1;grid-template-columns:1fr}
+.carte-vedette .photo{min-height:210px}
+.etapes{grid-template-columns:1fr}
+.champs{grid-template-columns:1fr}
+form.rdv-form{padding:28px 22px}
+.galerie-grille{grid-auto-rows:150px}
+.pied{grid-template-columns:1fr}
+.cta-mobile{display:flex}
+.services,.nano,.avant-apres,.processus,.avis,.rdv{padding:76px 0}
+.avis-faits{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+html{scroll-behavior:auto}
+.reveler{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="loader-logo">Sherbrooke<span>Auto Care</span></div>
+  <div class="loader-reflet"></div>
+  <div class="loader-mot">Esthétique automobile</div>
+</div>
+
+<header id="entete">
+  <div class="conteneur">
+    <div class="barre">
+      <a class="logo" href="#accueil">Sherbrooke<span>Auto Care</span></a>
+      <nav class="principale" aria-label="Navigation principale">
+        <a href="#services">Services</a>
+        <a href="#nano">Nano-céramique</a>
+        <a href="#avant-apres">Avant / Après</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#avis">Avis</a>
+        <a href="#faq">Questions</a>
+      </nav>
+      <div class="entete-actions">
+        <a class="tel-entete" href="tel:+18195690303">819-569-0303</a>
+        <a class="bouton bouton-entete" href="#rendez-vous">Rendez-vous</a>
+        <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><i></i><i></i><i></i></button>
+      </div>
+    </div>
+    <nav class="menu-mobile" aria-label="Menu mobile">
+      <a href="#services">Services</a>
+      <a href="#nano">Nano-céramique</a>
+      <a href="#avant-apres">Avant / Après</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#avis">Avis</a>
+      <a href="#faq">Questions</a>
+      <a href="#rendez-vous">Demande de rendez-vous</a>
+      <a href="tel:+18195690303">Appeler : 819-569-0303</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="heros" id="accueil">
+  <div class="heros-fond" id="herosFond"></div>
+  <div class="heros-voile"></div>
+  <div class="heros-reflet" id="herosReflet"></div>
+  <div class="conteneur heros-contenu">
+    <div class="badge-avis reveler visible"><span class="etoiles" aria-hidden="true">★★★★★</span> 5,0 sur 35 avis — esthétique auto à Sherbrooke</div>
+    <h1>Le reflet que votre voiture <em>mérite.</em></h1>
+    <p class="heros-sous">Polissage, protection de peinture et nano-céramique, notre spécialisation. Plus de 20 ans d’activité à redonner aux véhicules de Sherbrooke un fini digne d’une salle d’exposition.</p>
+    <div class="heros-cta">
+      <a class="bouton" href="#rendez-vous">Demander un rendez-vous</a>
+      <a class="bouton-fantome" href="#services">Découvrir les services</a>
+    </div>
+    <div class="heros-stats">
+      <div class="stat"><b><span data-compteur="20">0</span><i> ans +</i></b><span>d’activité revendiqués par l’atelier</span></div>
+      <div class="stat"><b>5,0<i> / 5</i></b><span>note moyenne sur 35 avis</span></div>
+      <div class="stat"><b>Nano<i>-céramique</i></b><span>notre spécialisation en protection</span></div>
+      <div class="stat"><b>Sherbrooke</b><span>50, rue Radisson, en Estrie</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-piste" id="marqueePiste">
+    <span>Polissage</span><span>Nano-céramique</span><span>Protection de peinture</span><span>Remise à neuf intérieur</span><span>Restauration de phares</span><span>Scellant à peinture</span><span>Esthétique auto</span>
+  </div>
+</div>
+
+<section class="services" id="services">
+  <div class="conteneur">
+    <div class="services-tete reveler">
+      <div>
+        <span class="surtitre">Nos services</span>
+        <h2 class="titre-section">Chaque détail,<br>traité comme une signature</h2>
+      </div>
+      <p class="intro-section">De la correction de peinture à la remise à neuf complète de l’habitacle, chaque intervention vise le même résultat : un véhicule qui attire les regards et qui se protège durablement contre les routes du Québec.</p>
+    </div>
+    <div class="grille-services">
+      <article class="carte-service carte-vedette reveler">
+        <div class="photo"><span class="num">Spécialisation</span><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=1400&q=80&auto=format&fit=crop" alt="Voiture sport au fini miroir après un traitement de protection" loading="lazy"></div>
+        <div class="corps">
+          <span class="etiquette">Notre spécialisation</span>
+          <h3>Protection nano-céramique</h3>
+          <p>Une couche de protection qui se lie à la peinture pour un éclat profond, un effet hydrophobe marqué et une surface beaucoup plus facile à entretenir, saison après saison. C’est le cœur de notre expertise depuis des années.</p>
+          <a class="lien" href="#nano">Explorer la nano-céramique <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="carte-service reveler d1">
+        <div class="photo"><span class="num">01</span><img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1000&q=80&auto=format&fit=crop" alt="Carrosserie bleue au fini lustré après polissage" loading="lazy"></div>
+        <div class="corps">
+          <h3>Polissage</h3>
+          <p>Correction des micro-rayures, des tourbillons et de l’oxydation pour retrouver la profondeur et la netteté du fini d’origine.</p>
+          <a class="lien" href="#rendez-vous">Réserver ce service <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="carte-service reveler">
+        <div class="photo"><span class="num">02</span><img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=1000&q=80&auto=format&fit=crop" alt="Véhicule sombre protégé, reflets nets sur la carrosserie" loading="lazy"></div>
+        <div class="corps">
+          <h3>Protection de peinture</h3>
+          <p>Des solutions de protection adaptées à votre véhicule et à votre usage, pour préserver l’éclat du fini au quotidien.</p>
+          <a class="lien" href="#rendez-vous">Réserver ce service <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="carte-service reveler d1">
+        <div class="photo"><span class="num">03</span><img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1000&q=80&auto=format&fit=crop" alt="Voiture sport scellée, peinture profonde et brillante" loading="lazy"></div>
+        <div class="corps">
+          <h3>Scellant à peinture</h3>
+          <p>Une finition protectrice qui rehausse le lustre et aide la peinture à résister aux contaminants de la route.</p>
+          <a class="lien" href="#rendez-vous">Réserver ce service <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="carte-service reveler d2">
+        <div class="photo"><span class="num">04</span><img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=1000&q=80&auto=format&fit=crop" alt="Habitacle propre et soigné après une remise à neuf intérieur" loading="lazy"></div>
+        <div class="corps">
+          <h3>Remise à neuf intérieur</h3>
+          <p>Nettoyage en profondeur de l’habitacle : surfaces, tissus et cuirs retrouvent fraîcheur, propreté et allure soignée.</p>
+          <a class="lien" href="#rendez-vous">Réserver ce service <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="carte-service reveler">
+        <div class="photo"><span class="num">05</span><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1000&q=80&auto=format&fit=crop" alt="Phares clairs et nets à l’avant d’un véhicule" loading="lazy"></div>
+        <div class="corps">
+          <h3>Restauration de phares</h3>
+          <p>Des phares jaunis ou voilés redeviennent clairs et nets, pour l’allure du véhicule comme pour la visibilité de nuit.</p>
+          <a class="lien" href="#rendez-vous">Réserver ce service <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="carte-service reveler d1">
+        <div class="photo"><span class="num">06</span><img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=1000&q=80&auto=format&fit=crop" alt="Esthétique automobile complète, véhicule impeccable" loading="lazy"></div>
+        <div class="corps">
+          <h3>Esthétique auto complète</h3>
+          <p>Le soin complet, intérieur et extérieur, pour remettre votre véhicule à son meilleur, de la calandre au coffre.</p>
+          <a class="lien" href="#rendez-vous">Réserver ce service <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="nano" id="nano">
+  <div class="conteneur nano-grille">
+    <div class="nano-photo reveler">
+      <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=1300&q=80&auto=format&fit=crop" alt="Voiture de prestige au fini miroir sous les lumières de l’atelier" loading="lazy">
+      <div class="nano-carte">
+        <b>À l’atelier récemment</b>
+        <span>Une Porsche Carrera 4S de passage pour un polissage et un scellant à peinture, le 16 décembre 2026.</span>
+      </div>
+    </div>
+    <div class="reveler d1">
+      <span class="surtitre">Protection</span>
+      <h2 class="titre-section">La nano-céramique,<br>notre spécialisation</h2>
+      <p class="intro-section">Choisissez le niveau de protection qui correspond à votre véhicule et à votre façon de rouler. Chaque traitement commence par une préparation minutieuse de la peinture.</p>
+      <div class="onglets" role="tablist" aria-label="Niveaux de protection">
+        <button class="onglet actif" role="tab" aria-selected="true" data-onglet="0">Nano-céramique</button>
+        <button class="onglet" role="tab" aria-selected="false" data-onglet="1">Scellant à peinture</button>
+        <button class="onglet" role="tab" aria-selected="false" data-onglet="2">Polissage correctif</button>
+      </div>
+      <div class="panneau-onglet" id="panneauOnglet" role="tabpanel"></div>
+      <p class="nano-note">Vous hésitez entre les options? Appelez-nous au <a href="tel:+18195690303" style="color:var(--cyan2);font-weight:700">819-569-0303</a> : on vous conseille selon l’état réel de votre peinture.</p>
+    </div>
+  </div>
+</section>
+
+<section class="avant-apres" id="avant-apres">
+  <div class="conteneur aa-grille">
+    <div class="reveler">
+      <span class="surtitre">Avant / Après</span>
+      <h2 class="titre-section">Glissez pour voir la différence</h2>
+      <p class="intro-section">Un polissage bien fait ne maquille pas la peinture : il la corrige. Faites glisser le curseur pour visualiser l’effet d’une correction suivie d’une protection.</p>
+      <ul class="aa-liste">
+        <li><span class="aa-puce"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38d6e8" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><div><b>Éclat retrouvé</b><span>Les tourbillons et le voile terne laissent place à des reflets nets et profonds.</span></div></li>
+        <li><span class="aa-puce"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/></svg></span><div><b>Surface protégée</b><span>Scellant ou nano-céramique : la peinture corrigée reste belle plus longtemps.</span></div></li>
+        <li><span class="aa-puce"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.1-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 15.9 12 21 12 21z"/></svg></span><div><b>Fierté au volant</b><span>Retrouver le plaisir de regarder son véhicule, chaque fois qu’on s’en approche.</span></div></li>
+      </ul>
+      <p class="aa-mention">Simulation visuelle à titre d’illustration. Le résultat réel dépend de l’état de la peinture, évalué à l’atelier.</p>
+    </div>
+    <div class="aa-cadre reveler d1" id="aaCadre" role="slider" aria-label="Comparaison avant après, glisser pour comparer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+      <img class="aa-avant" src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=1600&q=80&auto=format&fit=crop" alt="Peinture terne avant correction">
+      <img class="aa-apres" src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=1600&q=80&auto=format&fit=crop" alt="Peinture éclatante après polissage et protection">
+      <span class="aa-etiquette gauche">Avant</span>
+      <span class="aa-etiquette droite">Après</span>
+      <div class="aa-ligne"></div>
+      <div class="aa-poignee"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7deaf5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="galerie" id="galerie">
+  <div class="conteneur">
+    <div class="reveler">
+      <span class="surtitre">Galerie</span>
+      <h2 class="titre-section">Le fini, en images</h2>
+      <p class="intro-section">Reflets nets, peinture profonde, habitacles soignés : voilà le niveau de fini que nous visons à chaque véhicule qui entre à l’atelier.</p>
+    </div>
+    <div class="galerie-grille">
+      <figure class="grand reveler" data-titre="Fini miroir — protection nano-céramique"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1400&q=80&auto=format&fit=crop" alt="Muscle car au fini miroir" loading="lazy"><figcaption>Fini miroir</figcaption></figure>
+      <figure class="reveler d1" data-titre="Polissage — reflets nets"><img src="https://images.unsplash.com/photo-1542282088-fe8426682b8f?w=900&q=80&auto=format&fit=crop" alt="Carrosserie lustrée aux reflets nets" loading="lazy"><figcaption>Polissage</figcaption></figure>
+      <figure class="reveler d2" data-titre="Protection de peinture"><img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=900&q=80&auto=format&fit=crop" alt="Véhicule protégé au fini profond" loading="lazy"><figcaption>Protection</figcaption></figure>
+      <figure class="large reveler d1" data-titre="Esthétique complète — intérieur et extérieur"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=1300&q=80&auto=format&fit=crop" alt="Soin esthétique automobile en cours" loading="lazy"><figcaption>Esthétique complète</figcaption></figure>
+      <figure class="reveler d2" data-titre="Remise à neuf intérieur"><img src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=900&q=80&auto=format&fit=crop" alt="Détail soigné d’un habitacle remis à neuf" loading="lazy"><figcaption>Intérieur</figcaption></figure>
+      <figure class="reveler" data-titre="Scellant à peinture — éclat durable"><img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=900&q=80&auto=format&fit=crop" alt="Application soignée d’un traitement de protection" loading="lazy"><figcaption>Scellant</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="processus" id="processus">
+  <div class="conteneur">
+    <div class="reveler">
+      <span class="surtitre">Notre méthode</span>
+      <h2 class="titre-section">Quatre étapes, aucun raccourci</h2>
+      <p class="intro-section">La qualité d’un fini se joue avant même le premier passage de polisseuse. Voici comment nous traitons chaque véhicule.</p>
+    </div>
+    <div class="etapes">
+      <article class="etape reveler"><h3>Évaluation</h3><p>On examine la peinture, l’intérieur et les phares avec vous, puis on vous propose le soin adapté à l’état réel du véhicule.</p></article>
+      <article class="etape reveler d1"><h3>Préparation</h3><p>Lavage minutieux et décontamination de la surface : la base indispensable avant toute correction ou protection.</p></article>
+      <article class="etape reveler d2"><h3>Correction et protection</h3><p>Polissage des défauts, puis scellant ou nano-céramique selon le niveau de protection choisi.</p></article>
+      <article class="etape reveler d3"><h3>Finition et inspection</h3><p>Contrôle du fini sous la lumière, retouches au besoin, et conseils d’entretien pour garder l’éclat longtemps.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="conteneur avis-grille">
+    <div class="reveler">
+      <span class="surtitre">Réputation</span>
+      <div class="note-geante">5,0</div>
+      <div class="avis-etoiles" aria-hidden="true">★★★★★</div>
+      <p class="intro-section">Note moyenne de 5,0 étoiles sur 35 avis. Une réputation bâtie un véhicule à la fois, depuis plus de 20 ans à Sherbrooke.</p>
+    </div>
+    <div class="avis-carte reveler d1">
+      <h3>Pourquoi les gens nous confient leur véhicule</h3>
+      <p>Des voitures du quotidien aux sportives de prestige — comme la Porsche Carrera 4S passée à l’atelier pour un polissage et un scellant — chaque véhicule reçoit le même niveau d’attention : préparation soignée, fini inspecté, protection adaptée.</p>
+      <div class="avis-faits">
+        <div class="avis-fait"><b>20 ans +</b><span>d’activité à Sherbrooke</span></div>
+        <div class="avis-fait"><b>35 avis</b><span>note moyenne de 5,0 étoiles</span></div>
+        <div class="avis-fait"><b>Nano-céramique</b><span>spécialisation de l’atelier</span></div>
+        <div class="avis-fait"><b>Rue Radisson</b><span>au cœur de Sherbrooke</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="conteneur">
+    <div class="reveler" style="text-align:center">
+      <span class="surtitre" style="justify-content:center">Questions fréquentes</span>
+      <h2 class="titre-section">Avant de nous confier vos clés</h2>
+    </div>
+    <div class="faq-liste">
+      <div class="faq-item reveler">
+        <button class="faq-question" aria-expanded="false">Quelle est la différence entre un scellant et une nano-céramique?<span class="plus">+</span></button>
+        <div class="faq-reponse"><p>Le scellant à peinture rehausse le lustre et protège la surface pour une période plus courte. La nano-céramique, notre spécialisation, se lie à la peinture pour une protection plus durable, un effet hydrophobe marqué et un entretien nettement plus facile. On vous conseille selon votre véhicule et votre usage.</p></div>
+      </div>
+      <div class="faq-item reveler">
+        <button class="faq-question" aria-expanded="false">Le polissage enlève-t-il toutes les rayures?<span class="plus">+</span></button>
+        <div class="faq-reponse"><p>Le polissage corrige les micro-rayures, les tourbillons et l’oxydation qui ternissent le fini. Les rayures profondes qui traversent le vernis demandent une évaluation au cas par cas : on vous dit honnêtement ce qui peut être corrigé avant de commencer.</p></div>
+      </div>
+      <div class="faq-item reveler">
+        <button class="faq-question" aria-expanded="false">Pouvez-vous aussi remettre l’intérieur à neuf?<span class="plus">+</span></button>
+        <div class="faq-reponse"><p>Oui, la remise à neuf de l’intérieur fait partie de nos services : nettoyage en profondeur des surfaces, des tissus et des cuirs pour retrouver un habitacle frais et soigné. Elle se combine très bien avec un soin extérieur complet.</p></div>
+      </div>
+      <div class="faq-item reveler">
+        <button class="faq-question" aria-expanded="false">Mes phares sont jaunis, est-ce réparable?<span class="plus">+</span></button>
+        <div class="faq-reponse"><p>Dans la plupart des cas, oui. La restauration de phares redonne clarté et netteté aux lentilles voilées ou jaunies, ce qui améliore l’allure du véhicule et la visibilité de nuit.</p></div>
+      </div>
+      <div class="faq-item reveler">
+        <button class="faq-question" aria-expanded="false">Comment prendre rendez-vous?<span class="plus">+</span></button>
+        <div class="faq-reponse"><p>Appelez-nous au 819-569-0303 ou envoyez une demande avec le formulaire ci-dessous. L’atelier est situé au 50, rue Radisson, à Sherbrooke. Décrivez votre véhicule et le soin souhaité, on vous revient pour confirmer le moment qui vous convient.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rdv" id="rendez-vous">
+  <div class="conteneur rdv-grille">
+    <div class="reveler">
+      <span class="surtitre">Rendez-vous</span>
+      <h2 class="titre-section">Prêt à retrouver<br>le reflet?</h2>
+      <p class="intro-section">Dites-nous quel véhicule vous conduisez et le soin qui vous intéresse. On vous revient pour confirmer votre rendez-vous à l’atelier.</p>
+      <div class="contact-blocs">
+        <div class="contact-bloc">
+          <span class="aa-puce"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <div><b>Adresse</b><span>50, rue Radisson, Sherbrooke, QC J1L 1E3</span></div>
+        </div>
+        <div class="contact-bloc">
+          <span class="aa-puce"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
+          <div><b>Téléphone</b><a href="tel:+18195690303">819-569-0303</a></div>
+        </div>
+        <div class="contact-bloc">
+          <span class="aa-puce"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <div><b>Spécialisation</b><span>Protection nano-céramique et esthétique automobile, depuis plus de 20 ans.</span></div>
+        </div>
+      </div>
+    </div>
+    <form class="rdv-form reveler d1" id="formRdv" novalidate>
+      <div id="formContenu">
+        <h3>Demande de rendez-vous</h3>
+        <p>Quelques informations suffisent pour préparer votre visite à l’atelier.</p>
+        <div class="champs">
+          <div class="champ"><label for="nom">Nom complet</label><input id="nom" name="nom" type="text" autocomplete="name" placeholder="Votre nom" required></div>
+          <div class="champ"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="819 000-0000" required></div>
+          <div class="champ"><label for="vehicule">Véhicule</label><input id="vehicule" name="vehicule" type="text" placeholder="Marque, modèle, année"></div>
+          <div class="champ"><label for="service">Service souhaité</label>
+            <select id="service" name="service">
+              <option>Protection nano-céramique</option>
+              <option>Polissage</option>
+              <option>Protection de peinture</option>
+              <option>Scellant à peinture</option>
+              <option>Remise à neuf intérieur</option>
+              <option>Restauration de phares</option>
+              <option>Esthétique auto complète</option>
+              <option>Je ne sais pas encore, conseillez-moi</option>
+            </select>
+          </div>
+          <div class="champ plein"><label for="message">Message</label><textarea id="message" name="message" placeholder="État de la peinture, moment préféré, questions…"></textarea></div>
+        </div>
+        <button class="bouton" type="submit">Envoyer ma demande</button>
+      </div>
+      <div class="confirmation" id="confirmation" role="status">
+        <div class="coche"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#38d6e8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3>Demande bien reçue</h3>
+        <p id="confirmationTexte">Merci! On vous revient très bientôt pour confirmer votre rendez-vous. Pour joindre l’atelier directement : 819-569-0303.</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="conteneur">
+    <div class="pied">
+      <div>
+        <a class="logo" href="#accueil">Sherbrooke<span>Auto Care</span></a>
+        <p style="color:var(--gris);margin-top:18px;max-width:360px">Esthétique automobile et protection nano-céramique à Sherbrooke, depuis plus de 20 ans. Le reflet que votre voiture mérite.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#nano">Protection nano-céramique</a></li>
+          <li><a href="#services">Polissage</a></li>
+          <li><a href="#services">Protection de peinture</a></li>
+          <li><a href="#services">Scellant à peinture</a></li>
+          <li><a href="#services">Remise à neuf intérieur</a></li>
+          <li><a href="#services">Restauration de phares</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li>50, rue Radisson<br>Sherbrooke, QC J1L 1E3</li>
+          <li><a href="tel:+18195690303">819-569-0303</a></li>
+          <li><a href="#rendez-vous">Demande de rendez-vous</a></li>
+          <li><a href="#avis">Nos avis : 5,0 sur 35</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <span>Sherbrooke Auto Care — Esthétique automobile à Sherbrooke</span>
+      <span>Polissage · Nano-céramique · Protection de peinture</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Photo en plein écran">
+  <button class="lightbox-fermer" id="lightboxFermer" aria-label="Fermer">✕</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-titre" id="lightboxTitre"></div>
+</div>
+
+<div class="cta-mobile">
+  <a class="appel" href="tel:+18195690303">Appeler</a>
+  <a class="rdv-lien" href="#rendez-vous">Rendez-vous</a>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* Loader : disparition après ~1,4 s, failsafe à 3,5 s */
+var loader=document.getElementById("loader");
+function fermerLoader(){if(loader&&!loader.classList.contains("parti")){loader.classList.add("parti");setTimeout(function(){if(loader.parentNode)loader.parentNode.removeChild(loader);},700);}}
+window.addEventListener("load",function(){setTimeout(fermerLoader,900);});
+setTimeout(fermerLoader,1600);
+setTimeout(fermerLoader,3500);
+
+/* Header au défilement + menu mobile */
+var entete=document.getElementById("entete");
+function majEntete(){entete.classList.toggle("defile",window.scrollY>40);}
+window.addEventListener("scroll",majEntete,{passive:true});majEntete();
+var burger=document.getElementById("burger");
+burger.addEventListener("click",function(){
+  var ouvert=entete.classList.toggle("menu-ouvert");
+  burger.setAttribute("aria-expanded",ouvert?"true":"false");
+  burger.setAttribute("aria-label",ouvert?"Fermer le menu":"Ouvrir le menu");
+});
+document.querySelectorAll(".menu-mobile a").forEach(function(a){
+  a.addEventListener("click",function(){entete.classList.remove("menu-ouvert");burger.setAttribute("aria-expanded","false");});
+});
+
+/* Marquee : duplication pour boucle continue */
+var piste=document.getElementById("marqueePiste");
+piste.innerHTML+=piste.innerHTML;
+
+/* Parallaxe héros + reflet qui suit le curseur */
+var fond=document.getElementById("herosFond"),reflet=document.getElementById("herosReflet"),heros=document.querySelector(".heros");
+var reduit=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!reduit){
+  window.addEventListener("scroll",function(){
+    var y=window.scrollY;
+    if(y<window.innerHeight*1.2){fond.style.transform="translateY("+(y*0.22)+"px) scale(1.04)";}
+  },{passive:true});
+  heros.addEventListener("pointermove",function(e){
+    var r=heros.getBoundingClientRect();
+    reflet.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
+    reflet.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");
+  });
+}
+
+/* Révélation au défilement */
+var observateur=new IntersectionObserver(function(entrees){
+  entrees.forEach(function(en){if(en.isIntersecting){en.target.classList.add("visible");observateur.unobserve(en.target);}});
+},{threshold:0.12,rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".reveler").forEach(function(el){observateur.observe(el);});
+
+/* Compteurs animés */
+document.querySelectorAll("[data-compteur]").forEach(function(el){
+  var cible=parseInt(el.getAttribute("data-compteur"),10);
+  var obs=new IntersectionObserver(function(entrees){
+    if(!entrees[0].isIntersecting)return;obs.disconnect();
+    var debut=null;
+    function pas(t){if(!debut)debut=t;var p=Math.min((t-debut)/1300,1);
+      el.textContent=Math.round(cible*(1-Math.pow(1-p,3)));
+      if(p<1)requestAnimationFrame(pas);}
+    requestAnimationFrame(pas);
+  },{threshold:0.4});
+  obs.observe(el);
+});
+
+/* Onglets protection */
+var donnees=[
+ {titre:"Nano-céramique — la protection signature",texte:"Notre spécialisation : une couche protectrice qui se lie à la peinture pour un éclat profond et durable, pensée pour les routes et les saisons du Québec.",
+  points:["Effet hydrophobe marqué : l’eau perle et glisse","Entretien beaucoup plus facile au quotidien","Éclat et profondeur de couleur rehaussés","Préparation complète de la peinture avant application"]},
+ {titre:"Scellant à peinture — l’éclat entretenu",texte:"Le scellant rehausse le lustre et ajoute une barrière protectrice contre les contaminants de la route. Un excellent choix pour entretenir un fini déjà en bon état.",
+  points:["Lustre rehaussé dès l’application","Protection contre les contaminants courants","Idéal en entretien entre les grands soins","Application soignée à l’atelier"]},
+ {titre:"Polissage correctif — retrouver le fini d’origine",texte:"Avant de protéger, on corrige. Le polissage élimine les tourbillons, les micro-rayures et le voile terne pour redonner à la peinture sa netteté.",
+  points:["Correction des tourbillons et micro-rayures","Oxydation et voile terne éliminés","Base parfaite avant scellant ou nano-céramique","Inspection du fini sous la lumière"]}
+];
+var panneau=document.getElementById("panneauOnglet");
+var coche='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#38d6e8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+function afficherOnglet(i){
+  var d=donnees[i];
+  panneau.innerHTML="<h3>"+d.titre+"</h3><p>"+d.texte+"</p><ul>"+
+    d.points.map(function(p){return "<li>"+coche+"<span>"+p+"</span></li>";}).join("")+"</ul>";
+  document.querySelectorAll(".onglet").forEach(function(o,j){
+    o.classList.toggle("actif",j===i);
+    o.setAttribute("aria-selected",j===i?"true":"false");
+  });
+}
+document.querySelectorAll(".onglet").forEach(function(o){
+  o.addEventListener("click",function(){afficherOnglet(parseInt(o.getAttribute("data-onglet"),10));});
+});
+afficherOnglet(0);
+
+/* Avant / Après : glisser au pointeur et au clavier */
+var cadre=document.getElementById("aaCadre");
+function reglerAA(clientX){
+  var r=cadre.getBoundingClientRect();
+  var pos=Math.max(2,Math.min(98,(clientX-r.left)/r.width*100));
+  cadre.style.setProperty("--pos",pos+"%");
+  cadre.setAttribute("aria-valuenow",Math.round(pos));
+}
+var glisse=false;
+cadre.addEventListener("pointerdown",function(e){glisse=true;cadre.setPointerCapture(e.pointerId);reglerAA(e.clientX);});
+cadre.addEventListener("pointermove",function(e){if(glisse)reglerAA(e.clientX);});
+cadre.addEventListener("pointerup",function(){glisse=false;});
+cadre.addEventListener("pointercancel",function(){glisse=false;});
+cadre.addEventListener("keydown",function(e){
+  var actuel=parseInt(cadre.getAttribute("aria-valuenow"),10)||50;
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+    e.preventDefault();
+    var pos=Math.max(2,Math.min(98,actuel+(e.key==="ArrowRight"?4:-4)));
+    cadre.style.setProperty("--pos",pos+"%");
+    cadre.setAttribute("aria-valuenow",pos);
+  }
+});
+
+/* Galerie : lightbox */
+var lightbox=document.getElementById("lightbox"),lbImg=document.getElementById("lightboxImg"),lbTitre=document.getElementById("lightboxTitre");
+document.querySelectorAll(".galerie-grille figure").forEach(function(fig){
+  fig.addEventListener("click",function(){
+    var img=fig.querySelector("img");
+    lbImg.src=img.src.replace("w=900","w=1600").replace("w=1300","w=1600").replace("w=1400","w=1600");
+    lbImg.alt=img.alt;
+    lbTitre.textContent=fig.getAttribute("data-titre")||"";
+    lightbox.classList.add("ouvert");
+    document.body.style.overflow="hidden";
+  });
+});
+function fermerLightbox(){lightbox.classList.remove("ouvert");document.body.style.overflow="";lbImg.src="";}
+document.getElementById("lightboxFermer").addEventListener("click",fermerLightbox);
+lightbox.addEventListener("click",function(e){if(e.target===lightbox)fermerLightbox();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")fermerLightbox();});
+
+/* FAQ accordéon */
+document.querySelectorAll(".faq-item").forEach(function(item){
+  var bouton=item.querySelector(".faq-question"),reponse=item.querySelector(".faq-reponse");
+  bouton.addEventListener("click",function(){
+    var ouvert=item.classList.contains("ouvert");
+    document.querySelectorAll(".faq-item.ouvert").forEach(function(autre){
+      autre.classList.remove("ouvert");
+      autre.querySelector(".faq-reponse").style.maxHeight="0px";
+      autre.querySelector(".faq-question").setAttribute("aria-expanded","false");
+    });
+    if(!ouvert){
+      item.classList.add("ouvert");
+      reponse.style.maxHeight=reponse.scrollHeight+"px";
+      bouton.setAttribute("aria-expanded","true");
+    }
+  });
+});
+
+/* Formulaire neutralisé : confirmation visuelle seulement, aucun envoi */
+var form=document.getElementById("formRdv");
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  var nom=document.getElementById("nom").value.trim();
+  var tel=document.getElementById("tel").value.trim();
+  if(!nom||!tel){
+    if(!nom)document.getElementById("nom").focus();else document.getElementById("tel").focus();
+    return;
+  }
+  var service=document.getElementById("service").value;
+  document.getElementById("confirmationTexte").textContent=
+    "Merci "+nom.split(" ")[0]+"! Votre demande pour « "+service+" » est bien notée. On vous revient très bientôt pour confirmer votre rendez-vous. Pour joindre l’atelier directement : 819-569-0303.";
+  document.getElementById("formContenu").style.display="none";
+  document.getElementById("confirmation").classList.add("visible");
+});
+})();
+</script>
+</body>
+</html>
