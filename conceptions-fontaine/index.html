@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Conceptions Fontaine — Revêtement extérieur, portes et fenêtres | Mascouche, Rive-Nord, Laval, Grand Montréal</title>
+<meta name="description" content="Les Conceptions Fontaine, à Mascouche : revêtement extérieur, soffites et fascias, pliage d'aluminium noir sur mesure, remplacement de portes et fenêtres, porte française double, revêtement de vinyle et fenêtres de sous-sol. Rive-Nord, Laval, Grand Montréal, Joliette et Saint-Lin–Laurentides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--noir:#111417;--noir2:#1a1f24;--noir3:#262d34;--graphite:#39434c;
+--blanc:#f7f4ee;--blanc2:#efe9dd;--sable:#e3d8c3;--bois:#b98a5a;--bois2:#d2a878;
+--sauge:#7d8b7a;--sauge2:#a8b5a2;--encre:#1d2126;--gris:#5d646c;
+--ligne:rgba(29,33,38,.14);--ligne-claire:rgba(247,244,238,.18);
+--rayon:20px;--ombre:0 34px 80px rgba(17,20,23,.30);--ombre-douce:0 18px 44px rgba(17,20,23,.13);
+--ft:"Fraunces",Georgia,serif;--fx:"Manrope",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fx);color:var(--encre);background:var(--blanc);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+::selection{background:var(--noir);color:var(--blanc)}
+h1,h2,h3{font-family:var(--ft);line-height:1.04;letter-spacing:-.015em;font-weight:600}
+.conteneur{width:min(1260px,92%);margin:0 auto}
+:focus-visible{outline:3px solid var(--bois2);outline-offset:3px;border-radius:6px}
+section{position:relative}
+.eyebrow{font-family:var(--fm);font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;display:inline-flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.65}
+.titre-section{font-size:clamp(2rem,4.6vw,3.6rem);margin:16px 0 14px;max-width:16ch}
+.intro-section{color:var(--gris);font-size:1.06rem;max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:800;font-size:.95rem;border:1px solid transparent;transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn .fleche{transition:transform .25s ease}
+.btn:hover .fleche{transform:translateX(4px)}
+.btn-clair{background:var(--blanc);color:var(--noir)}
+.btn-clair:hover{background:var(--sable)}
+.btn-noir{background:var(--noir);color:var(--blanc)}
+.btn-noir:hover{background:var(--noir3)}
+.btn-contour{border-color:var(--ligne-claire);color:var(--blanc);background:rgba(17,20,23,.22);backdrop-filter:blur(8px)}
+.btn-contour:hover{border-color:var(--blanc)}
+.btn-contour-fonce{border-color:rgba(29,33,38,.3);color:var(--encre);background:transparent}
+.btn-contour-fonce:hover{border-color:var(--noir);background:rgba(17,20,23,.05)}
+
+/* ---------- LOADER : les panneaux de revêtement se posent ---------- */
+#loader{position:fixed;inset:0;z-index:3000;background:radial-gradient(900px 560px at 50% 28%,var(--noir3),var(--noir) 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:var(--blanc);animation:loaderFailsafe .6s ease 3.4s forwards;padding:22px;text-align:center}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#loader.sortie{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s ease,visibility .6s}
+.panneaux{width:220px;display:grid;gap:6px}
+.panneau{height:20px;border-radius:3px;background:linear-gradient(180deg,#3a434c,#20262c 55%,#14181c);box-shadow:inset 0 1px 0 rgba(247,244,238,.22),inset 0 -3px 0 rgba(0,0,0,.5);transform-origin:left center;transform:scaleX(0);animation:posePanneau .55s cubic-bezier(.2,.85,.25,1) forwards}
+.panneau.bois{background:linear-gradient(180deg,var(--bois2),var(--bois) 60%,#96693d)}
+@keyframes posePanneau{to{transform:scaleX(1)}}
+.loader-nom{font-family:var(--ft);font-size:clamp(1.5rem,4.5vw,2.2rem);letter-spacing:.01em}
+.loader-nom em{font-style:italic;color:var(--bois2)}
+.loader-sous{font-family:var(--fm);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--sauge2)}
+.loader-barre{width:220px;height:2px;background:rgba(247,244,238,.16);border-radius:99px;overflow:hidden}
+.loader-barre span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bois),var(--bois2));animation:remplir 1.35s ease forwards}
+@keyframes remplir{to{width:100%}}
+
+/* ---------- HEADER ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;transition:background .35s ease,box-shadow .35s ease,color .35s ease;color:var(--blanc)}
+header.defile{background:rgba(247,244,238,.94);backdrop-filter:blur(14px);color:var(--encre);box-shadow:0 10px 34px rgba(17,20,23,.12)}
+.barre{width:min(1260px,94%);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;transition:padding .35s ease}
+header.defile .barre{padding:11px 0}
+.logo{display:flex;align-items:center;gap:12px;min-width:0}
+.logo-marque{flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:var(--noir);color:var(--blanc);display:grid;place-items:center;font-family:var(--ft);font-size:1.25rem;font-weight:700;position:relative;overflow:hidden;border:1px solid rgba(247,244,238,.25)}
+.logo-marque::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(90deg,var(--bois) 0 7px,transparent 7px 12px)}
+.logo-texte{line-height:1.12;min-width:0}
+.logo-texte strong{display:block;font-family:var(--ft);font-size:1.06rem;font-weight:600;white-space:nowrap}
+.logo-texte small{font-family:var(--fm);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;opacity:.75;white-space:nowrap}
+nav.principal{display:flex;gap:30px;font-weight:700;font-size:.92rem}
+nav.principal a{position:relative;padding:4px 0}
+nav.principal a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--bois);transition:width .3s ease}
+nav.principal a:hover::after{width:100%}
+.header-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.header-cta{padding:12px 20px;font-size:.88rem}
+.burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid currentColor;background:transparent;color:inherit;place-items:center}
+.burger span{display:block;width:20px;height:2px;background:currentColor;position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:currentColor}
+.burger span::before{top:-7px}.burger span::after{top:7px}
+.menu-mobile{display:none;background:var(--noir);color:var(--blanc);padding:8px 4% 26px}
+.menu-mobile.ouvert{display:block}
+.menu-mobile a{display:block;padding:14px 4px;border-bottom:1px solid var(--ligne-claire);font-family:var(--ft);font-size:1.3rem}
+.menu-mobile .btn{margin-top:18px;width:100%}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;display:flex;align-items:flex-end;color:var(--blanc);overflow:hidden;background:var(--noir)}
+.hero-media{position:absolute;inset:-6% 0;z-index:0}
+.hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:heroZoom 9s ease-out forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero-voile{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(17,20,23,.55) 0%,rgba(17,20,23,.12) 34%,rgba(17,20,23,.34) 58%,rgba(17,20,23,.92) 100%),linear-gradient(92deg,rgba(17,20,23,.72) 0%,rgba(17,20,23,.18) 62%,transparent 100%)}
+.hero-contenu{position:relative;z-index:2;width:min(1260px,92%);margin:0 auto;padding:170px 0 0}
+.hero .eyebrow{color:var(--bois2)}
+.hero h1{font-size:clamp(2.7rem,7.4vw,6.2rem);max-width:11ch;margin:20px 0 22px}
+.hero h1 em{font-style:italic;color:var(--sable)}
+.hero p.lead{font-size:clamp(1.02rem,1.7vw,1.22rem);max-width:56ch;color:rgba(247,244,238,.9)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 54px}
+.hero-bande{position:relative;z-index:2;border-top:1px solid var(--ligne-claire);background:rgba(17,20,23,.42);backdrop-filter:blur(12px)}
+.hero-bande-interieur{width:min(1260px,92%);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.hero-point{padding:22px 22px 22px 0;border-right:1px solid var(--ligne-claire)}
+.hero-point:last-child{border-right:0;padding-right:0}
+.hero-point+.hero-point{padding-left:22px}
+.hero-point strong{display:block;font-family:var(--ft);font-size:1.08rem;font-weight:600;margin-bottom:3px}
+.hero-point span{font-size:.86rem;color:rgba(247,244,238,.78);line-height:1.5;display:block}
+.anime-hero{opacity:0;transform:translateY(34px);animation:montee .9s cubic-bezier(.2,.8,.25,1) forwards}
+@keyframes montee{to{opacity:1;transform:none}}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}
+
+/* ---------- MARQUEE ---------- */
+.marquee{background:var(--noir);color:var(--blanc);overflow:hidden;padding:18px 0;border-top:1px solid rgba(247,244,238,.08)}
+.marquee-piste{display:flex;gap:0;width:max-content;animation:defilement 34s linear infinite}
+.marquee:hover .marquee-piste{animation-play-state:paused}
+.marquee-groupe{display:flex;align-items:center;gap:44px;padding-right:44px;font-family:var(--fm);font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+.marquee-groupe i{width:7px;height:7px;border-radius:50%;background:var(--bois);flex:0 0 auto}
+@keyframes defilement{to{transform:translateX(-50%)}}
+
+/* ---------- RÉALISATIONS ---------- */
+.realisations{padding:110px 0 96px;background:linear-gradient(180deg,var(--blanc),var(--blanc2))}
+.entete-flex{display:flex;align-items:flex-end;justify-content:space-between;gap:34px;flex-wrap:wrap}
+.filtres{display:flex;flex-wrap:wrap;gap:10px;margin:38px 0 30px}
+.filtre{padding:10px 18px;border-radius:999px;border:1px solid rgba(29,33,38,.28);background:transparent;font-weight:800;font-size:.86rem;color:var(--encre);transition:all .25s ease}
+.filtre:hover{border-color:var(--noir);transform:translateY(-1px)}
+.filtre.actif{background:var(--noir);color:var(--blanc);border-color:var(--noir)}
+.grille-realisations{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.carte-real{position:relative;border-radius:var(--rayon);overflow:hidden;min-height:300px;cursor:pointer;background:var(--noir3);box-shadow:var(--ombre-douce)}
+.carte-real.grande{grid-column:span 7;min-height:520px}
+.carte-real.moyenne{grid-column:span 5;min-height:520px}
+.carte-real.petite{grid-column:span 4;min-height:340px}
+.carte-real img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.25,1)}
+.carte-real:hover img,.carte-real:focus-visible img{transform:scale(1.06)}
+.carte-real::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(17,20,23,.88) 100%)}
+.carte-real .etiquette{position:absolute;top:18px;left:18px;z-index:2;background:rgba(247,244,238,.92);color:var(--noir);font-family:var(--fm);font-size:.64rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+.carte-real .legende{position:absolute;left:24px;right:24px;bottom:22px;z-index:2;color:var(--blanc)}
+.carte-real .legende h3{font-size:1.55rem;margin-bottom:5px}
+.carte-real .legende p{font-size:.92rem;color:rgba(247,244,238,.84);max-width:44ch}
+.carte-real.masquee{display:none}
+.note-photos{margin-top:24px;font-size:.86rem;color:var(--gris);display:flex;gap:10px;align-items:flex-start;max-width:76ch}
+.note-photos::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--bois);margin-top:8px}
+
+/* ---------- SERVICES ---------- */
+.services{padding:110px 0;background:var(--noir);color:var(--blanc);overflow:hidden}
+.services::before{content:"FONTAINE";position:absolute;top:26px;right:-1%;font-family:var(--ft);font-size:clamp(5rem,14vw,13rem);font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(247,244,238,.07);letter-spacing:.04em;pointer-events:none;line-height:1}
+.services .eyebrow{color:var(--bois2)}
+.services .intro-section{color:rgba(247,244,238,.72)}
+.grille-services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:54px;position:relative;z-index:1}
+.service{background:linear-gradient(165deg,var(--noir3),var(--noir2));border:1px solid var(--ligne-claire);border-radius:var(--rayon);padding:34px 30px;transition:transform .35s ease,border-color .35s ease,background .35s ease;position:relative;overflow:hidden}
+.service::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--bois),transparent);transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.service:hover{transform:translateY(-6px);border-color:rgba(210,168,120,.55)}
+.service:hover::before{transform:scaleX(1)}
+.service .numero{font-family:var(--fm);font-size:.72rem;letter-spacing:.24em;color:var(--bois2)}
+.service h3{font-size:1.55rem;margin:16px 0 10px}
+.service p{color:rgba(247,244,238,.76);font-size:.95rem}
+.service ul{list-style:none;margin-top:18px;display:grid;gap:8px}
+.service li{font-size:.88rem;color:rgba(247,244,238,.88);padding-left:20px;position:relative}
+.service li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:1px;background:var(--bois2)}
+
+/* ---------- ALUMINIUM / CONFIGURATEUR ---------- */
+.aluminium{padding:110px 0;background:var(--blanc)}
+.config-grille{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;margin-top:20px}
+.config-visuel{background:linear-gradient(170deg,#dfe5df,#c9d2c6 58%,#aebba9);border-radius:28px;padding:34px 30px 26px;box-shadow:var(--ombre-douce);position:relative;overflow:hidden}
+.config-visuel::after{content:"Aperçu d'ambiance — illustration";position:absolute;right:18px;bottom:14px;font-family:var(--fm);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(29,33,38,.55)}
+.maison-svg{width:100%;height:auto;display:block}
+.maison-svg .revetement{transition:fill .5s ease}
+.maison-svg .contour{transition:fill .5s ease}
+.maison-svg .porte{transition:fill .5s ease}
+.config-choix h3{font-size:1.25rem;margin:28px 0 12px}
+.config-choix h3:first-child{margin-top:0}
+.pastilles{display:flex;flex-wrap:wrap;gap:12px}
+.pastille{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;border:1px solid rgba(29,33,38,.26);background:#fff;font-weight:800;font-size:.87rem;transition:all .25s ease}
+.pastille .rond{width:28px;height:28px;border-radius:50%;border:1px solid rgba(29,33,38,.2);flex:0 0 auto}
+.pastille:hover{transform:translateY(-2px);border-color:var(--noir)}
+.pastille.actif{background:var(--noir);color:var(--blanc);border-color:var(--noir)}
+.config-resume{margin-top:30px;background:var(--blanc2);border:1px solid var(--ligne);border-radius:16px;padding:20px 22px;font-size:.95rem}
+.config-resume strong{font-family:var(--ft);font-size:1.05rem}
+.points-alu{display:grid;gap:14px;margin-top:28px}
+.point-alu{display:flex;gap:14px;align-items:flex-start}
+.point-alu .coche{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--noir);margin-top:2px;position:relative}
+.point-alu .coche::after{content:"";position:absolute;left:9px;top:6px;width:7px;height:12px;border:solid var(--blanc);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.point-alu p{color:var(--gris);font-size:.96rem}
+.point-alu p strong{color:var(--encre)}
+
+/* ---------- PORTES ET FENÊTRES ---------- */
+.portes{padding:110px 0;background:var(--blanc2)}
+.portes-grille{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center}
+.portes-images{position:relative;min-height:600px}
+.portes-images .img-a{position:absolute;inset:0 14% 16% 0;border-radius:26px;overflow:hidden;box-shadow:var(--ombre)}
+.portes-images .img-b{position:absolute;right:0;bottom:0;width:52%;height:52%;border-radius:22px;overflow:hidden;border:8px solid var(--blanc2);box-shadow:var(--ombre-douce)}
+.portes-images img{width:100%;height:100%;object-fit:cover}
+.portes-images .badge{position:absolute;left:22px;bottom:24px;z-index:2;background:var(--noir);color:var(--blanc);border-radius:16px;padding:16px 20px;max-width:270px}
+.portes-images .badge strong{font-family:var(--ft);display:block;font-size:1.05rem;margin-bottom:2px}
+.portes-images .badge span{font-size:.84rem;color:rgba(247,244,238,.8)}
+.liste-portes{display:grid;gap:0;margin-top:34px;border-top:1px solid var(--ligne)}
+.liste-portes article{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:24px 0;border-bottom:1px solid var(--ligne);transition:padding-left .3s ease}
+.liste-portes article:hover{padding-left:8px}
+.liste-portes .num{font-family:var(--fm);font-size:.78rem;color:var(--bois);padding-top:6px}
+.liste-portes h3{font-size:1.3rem;margin-bottom:5px}
+.liste-portes p{color:var(--gris);font-size:.95rem;max-width:54ch}
+
+/* ---------- PROCESSUS ---------- */
+.processus{padding:110px 0;background:var(--blanc)}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:54px;counter-reset:etape}
+.etape{border-top:2px solid var(--noir);padding-top:26px;position:relative}
+.etape::before{counter-increment:etape;content:"0" counter(etape);font-family:var(--ft);font-size:3rem;font-weight:700;color:transparent;-webkit-text-stroke:1.5px var(--bois);display:block;line-height:1;margin-bottom:18px}
+.etape h3{font-size:1.3rem;margin-bottom:8px}
+.etape p{color:var(--gris);font-size:.94rem}
+
+/* ---------- ZONES ---------- */
+.zones{padding:110px 0;background:linear-gradient(160deg,var(--noir3),var(--noir) 70%);color:var(--blanc);overflow:hidden}
+.zones .eyebrow{color:var(--bois2)}
+.zones .intro-section{color:rgba(247,244,238,.72)}
+.zones-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
+.zone{border:1px solid var(--ligne-claire);border-radius:18px;padding:28px 26px;background:rgba(247,244,238,.03);transition:all .3s ease}
+.zone:hover{background:rgba(247,244,238,.08);transform:translateY(-4px);border-color:rgba(210,168,120,.5)}
+.zone small{font-family:var(--fm);font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--sauge2)}
+.zone h3{font-size:1.6rem;margin:10px 0 6px}
+.zone p{font-size:.9rem;color:rgba(247,244,238,.72)}
+
+/* ---------- FAQ ---------- */
+.faq{padding:110px 0;background:var(--blanc)}
+.faq-grille{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.accordeon{border-top:1px solid var(--ligne)}
+.question{border-bottom:1px solid var(--ligne)}
+.question button{width:100%;background:none;border:0;text-align:left;padding:24px 44px 24px 0;font-family:var(--ft);font-size:1.22rem;font-weight:600;color:var(--encre);position:relative}
+.question button::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:var(--fx);font-size:1.5rem;font-weight:400;color:var(--bois);transition:transform .3s ease}
+.question.ouverte button::after{transform:translateY(-50%) rotate(45deg)}
+.reponse{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.reponse p{padding:0 30px 26px 0;color:var(--gris);font-size:.97rem;max-width:62ch}
+
+/* ---------- SOUMISSION ---------- */
+.soumission{padding:110px 0;background:var(--blanc2)}
+.soumission-carte{display:grid;grid-template-columns:.92fr 1.08fr;border-radius:30px;overflow:hidden;box-shadow:var(--ombre);background:#fff}
+.soumission-media{position:relative;min-height:560px;background:var(--noir)}
+.soumission-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.soumission-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,20,23,.08),rgba(17,20,23,.82))}
+.soumission-media .sur-image{position:absolute;left:34px;right:34px;bottom:34px;z-index:2;color:var(--blanc)}
+.soumission-media .sur-image h3{font-size:2rem;margin-bottom:8px}
+.soumission-media .sur-image p{color:rgba(247,244,238,.86);font-size:.95rem;max-width:40ch}
+.soumission-form{padding:52px 50px}
+.soumission-form h2{font-size:clamp(1.9rem,3.4vw,2.7rem);margin:14px 0 10px}
+.soumission-form>p{color:var(--gris);font-size:.97rem;margin-bottom:30px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.champ{display:grid;gap:7px}
+.champ.plein{grid-column:1/-1}
+.champ label{font-weight:800;font-size:.84rem}
+.champ input,.champ select,.champ textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(29,33,38,.24);background:var(--blanc);font-family:inherit;font-size:.96rem;color:var(--encre);transition:border-color .25s ease,box-shadow .25s ease}
+.champ textarea{resize:vertical;min-height:104px}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--bois);box-shadow:0 0 0 3px rgba(185,138,90,.22)}
+.form-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px;align-items:center}
+.form-note{font-size:.82rem;color:var(--gris);margin-top:18px}
+.form-message{display:none;margin-top:20px;background:#eef2ea;border:1px solid #c3d0ba;color:#33402e;border-radius:14px;padding:18px 20px;font-size:.94rem}
+.form-message.visible{display:block}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--noir);color:var(--blanc);padding:76px 0 0}
+.footer-grille{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;padding-bottom:56px}
+.footer-grille h3{font-size:1.15rem;margin-bottom:18px}
+.footer-grille p,.footer-grille a{color:rgba(247,244,238,.74);font-size:.94rem}
+.footer-grille ul{list-style:none;display:grid;gap:10px}
+.footer-grille a:hover{color:var(--bois2)}
+.footer-bas{border-top:1px solid var(--ligne-claire);padding:24px 0 96px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.84rem;color:rgba(247,244,238,.58)}
+.cta-mobile{display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:900;background:var(--noir);color:var(--blanc);border-radius:999px;padding:16px 22px;font-weight:800;text-align:center;box-shadow:0 18px 40px rgba(17,20,23,.4);border:1px solid rgba(247,244,238,.2)}
+
+/* ---------- RÉVÉLATION AU DÉFILEMENT ---------- */
+.revele{opacity:0;transform:translateY(36px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.8,.25,1)}
+.revele.visible{opacity:1;transform:none}
+.revele.retard1{transition-delay:.1s}.revele.retard2{transition-delay:.2s}.revele.retard3{transition-delay:.3s}
+
+/* ---------- LIGHTBOX ---------- */
+.lightbox{position:fixed;inset:0;z-index:2000;background:rgba(10,12,14,.94);display:none;place-items:center;padding:26px}
+.lightbox.ouvert{display:grid}
+.lightbox figure{max-width:min(1060px,100%);text-align:center}
+.lightbox img{max-height:78vh;width:auto;margin:0 auto;border-radius:18px;box-shadow:var(--ombre)}
+.lightbox figcaption{color:var(--blanc);margin-top:18px;font-family:var(--ft);font-size:1.25rem}
+.lightbox .fermer{position:absolute;top:22px;right:22px;width:50px;height:50px;border-radius:50%;border:1px solid var(--ligne-claire);background:rgba(247,244,238,.08);color:var(--blanc);font-size:1.3rem}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1020px){
+nav.principal{display:none}
+.burger{display:grid}
+.hero-bande-interieur{grid-template-columns:1fr 1fr}
+.hero-point{border-bottom:1px solid var(--ligne-claire);padding:18px 18px 18px 0}
+.hero-point+.hero-point{padding-left:18px}
+.grille-services{grid-template-columns:1fr 1fr}
+.config-grille,.portes-grille,.faq-grille{grid-template-columns:1fr;gap:44px}
+.etapes{grid-template-columns:1fr 1fr;gap:36px 22px}
+.zones-grille{grid-template-columns:1fr 1fr}
+.soumission-carte{grid-template-columns:1fr}
+.soumission-media{min-height:380px}
+.footer-grille{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){
+.header-cta{display:none}
+.logo-texte strong{font-size:.94rem}
+.logo-texte small{font-size:.54rem;letter-spacing:.18em}
+.logo-marque{width:42px;height:42px}
+.hero-contenu{padding-top:138px}
+.hero h1{font-size:2.75rem}
+.hero-actions .btn{width:100%}
+.hero-bande-interieur{grid-template-columns:1fr}
+.hero-point{border-right:0;padding:16px 0}
+.hero-point+.hero-point{padding-left:0}
+.realisations,.services,.aluminium,.portes,.processus,.zones,.faq,.soumission{padding:76px 0}
+.carte-real.grande,.carte-real.moyenne,.carte-real.petite{grid-column:span 12;min-height:320px}
+.grille-services,.zones-grille,.etapes{grid-template-columns:1fr}
+.portes-images{min-height:440px}
+.portes-images .img-a{inset:0 0 18% 0}
+.portes-images .img-b{width:58%}
+.soumission-form{padding:38px 24px}
+.champs{grid-template-columns:1fr}
+.footer-grille{grid-template-columns:1fr;gap:36px}
+.cta-mobile{display:block}
+.config-visuel{padding:22px 14px 34px}}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+html{scroll-behavior:auto}
+.revele,.anime-hero{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div id="loader" role="status" aria-label="Chargement">
+  <div class="panneaux" aria-hidden="true">
+    <div class="panneau" style="animation-delay:.05s"></div>
+    <div class="panneau" style="animation-delay:.18s"></div>
+    <div class="panneau bois" style="animation-delay:.31s"></div>
+    <div class="panneau" style="animation-delay:.44s"></div>
+    <div class="panneau" style="animation-delay:.57s"></div>
+  </div>
+  <div>
+    <div class="loader-nom">Les Conceptions <em>Fontaine</em></div>
+    <div class="loader-sous">Revêtement · Portes · Fenêtres</div>
+  </div>
+  <div class="loader-barre" aria-hidden="true"><span></span></div>
+</div>
+
+<header id="entete">
+  <div class="barre">
+    <a class="logo" href="#accueil" aria-label="Les Conceptions Fontaine — accueil">
+      <span class="logo-marque" aria-hidden="true">F</span>
+      <span class="logo-texte"><strong>Les Conceptions Fontaine</strong><small>Mascouche · Rive-Nord</small></span>
+    </a>
+    <nav class="principal" aria-label="Navigation principale">
+      <a href="#realisations">Réalisations</a>
+      <a href="#services">Services</a>
+      <a href="#aluminium">Aluminium sur mesure</a>
+      <a href="#zones">Zones desservies</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-clair header-cta" href="#soumission">Demander une soumission</a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+  <nav class="menu-mobile" id="menuMobile" aria-label="Menu mobile">
+    <a href="#realisations">Réalisations</a>
+    <a href="#services">Services</a>
+    <a href="#aluminium">Aluminium sur mesure</a>
+    <a href="#portes-fenetres">Portes et fenêtres</a>
+    <a href="#zones">Zones desservies</a>
+    <a class="btn btn-clair" href="#soumission">Demander une soumission</a>
+  </nav>
+</header>
+
+<main id="accueil">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-media" id="heroMedia">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80" alt="Maison résidentielle au revêtement extérieur soigné, contours foncés et grandes fenêtres">
+  </div>
+  <div class="hero-voile" aria-hidden="true"></div>
+  <div>
+    <div class="hero-contenu">
+      <span class="eyebrow anime-hero d1">Mascouche · Rive-Nord · Laval · Grand Montréal</span>
+      <h1 class="anime-hero d2">Une façade qui a l'air <em>neuve</em>, jusqu'au dernier contour.</h1>
+      <p class="lead anime-hero d3">Les Conceptions Fontaine refait l'enveloppe de votre maison : revêtement extérieur, soffites et fascias, pliage d'aluminium noir sur mesure, et remplacement de portes et fenêtres. Le détail qui change tout, ce sont les finitions — et c'est là qu'on se démarque.</p>
+      <div class="hero-actions anime-hero d4">
+        <a class="btn btn-clair" href="#soumission">Demander une soumission <span class="fleche" aria-hidden="true">→</span></a>
+        <a class="btn btn-contour" href="#realisations">Voir les types de réalisations</a>
+      </div>
+    </div>
+    <div class="hero-bande">
+      <div class="hero-bande-interieur">
+        <div class="hero-point"><strong>Revêtement extérieur</strong><span>Projets complets, dont le revêtement de vinyle.</span></div>
+        <div class="hero-point"><strong>Aluminium noir sur mesure</strong><span>Pliage d'aluminium ajusté à chaque contour de la maison.</span></div>
+        <div class="hero-point"><strong>Portes et fenêtres</strong><span>Remplacement, porte française double, fenêtres de sous-sol.</span></div>
+        <div class="hero-point"><strong>Soffites et fascias</strong><span>La finition du toit, refaite en même temps que les murs.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-piste" id="marqueePiste">
+    <div class="marquee-groupe">
+      <span>Revêtement extérieur</span><i></i><span>Soffites et fascias</span><i></i><span>Pliage d'aluminium noir sur mesure</span><i></i><span>Portes et fenêtres</span><i></i><span>Porte française double</span><i></i><span>Revêtement de vinyle</span><i></i><span>Fenêtres de sous-sol</span><i></i>
+    </div>
+  </div>
+</div>
+
+<!-- ================= RÉALISATIONS ================= -->
+<section class="realisations" id="realisations">
+  <div class="conteneur">
+    <div class="entete-flex revele">
+      <div>
+        <span class="eyebrow">Réalisations</span>
+        <h2 class="titre-section">Des maisons transformées par l'extérieur.</h2>
+      </div>
+      <p class="intro-section">Revêtement complet, contours d'aluminium noir, nouvelles portes et fenêtres : voici les types de projets que Les Conceptions Fontaine réalise sur la Rive-Nord, à Laval et dans le Grand Montréal. Filtrez par type de travaux pour visualiser votre projet.</p>
+    </div>
+    <div class="filtres revele" role="group" aria-label="Filtrer les réalisations">
+      <button class="filtre actif" data-filtre="tout">Tout voir</button>
+      <button class="filtre" data-filtre="revetement">Revêtement extérieur</button>
+      <button class="filtre" data-filtre="aluminium">Aluminium noir</button>
+      <button class="filtre" data-filtre="ouvertures">Portes et fenêtres</button>
+    </div>
+    <div class="grille-realisations" id="grilleRealisations">
+      <figure class="carte-real grande revele" data-categorie="revetement aluminium" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1600&q=80" alt="Maison à la tombée du jour, revêtement pâle et contours foncés" loading="lazy">
+        <span class="etiquette">Revêtement complet</span>
+        <figcaption class="legende"><h3>Façade refaite, contours noirs</h3><p>Un revêtement extérieur complet prend tout son sens quand les soffites, les fascias et les contours d'aluminium sont refaits en même temps.</p></figcaption>
+      </figure>
+      <figure class="carte-real moyenne revele retard1" data-categorie="ouvertures" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&q=80" alt="Maison contemporaine avec de grandes fenêtres" loading="lazy">
+        <span class="etiquette">Portes et fenêtres</span>
+        <figcaption class="legende"><h3>De grandes ouvertures, bien encadrées</h3><p>Remplacement de portes et fenêtres, avec des contours pliés sur mesure qui ferment le joint proprement.</p></figcaption>
+      </figure>
+      <figure class="carte-real petite revele" data-categorie="revetement" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1200&q=80" alt="Maison blanche au revêtement horizontal" loading="lazy">
+        <span class="etiquette">Revêtement de vinyle</span>
+        <figcaption class="legende"><h3>Le vinyle, posé droit</h3><p>Un revêtement de vinyle uniforme qui redonne une ligne nette à la maison.</p></figcaption>
+      </figure>
+      <figure class="carte-real petite revele retard1" data-categorie="aluminium" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&q=80" alt="Maison moderne aux lignes foncées au crépuscule" loading="lazy">
+        <span class="etiquette">Aluminium noir</span>
+        <figcaption class="legende"><h3>Le contraste qui signe la maison</h3><p>Fascias et contours noirs : le détail qui fait passer une façade de correcte à remarquée.</p></figcaption>
+      </figure>
+      <figure class="carte-real petite revele retard2" data-categorie="ouvertures revetement" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200&q=80" alt="Maison familiale avec garage et entrée soignée" loading="lazy">
+        <span class="etiquette">Rénovation extérieure</span>
+        <figcaption class="legende"><h3>L'entrée, repensée</h3><p>Porte, fenêtres et revêtement coordonnés pour une entrée qui accueille comme il faut.</p></figcaption>
+      </figure>
+      <figure class="carte-real moyenne revele" data-categorie="revetement aluminium" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1400&q=80" alt="Maison de banlieue au revêtement refait" loading="lazy">
+        <span class="etiquette">Soffites et fascias</span>
+        <figcaption class="legende"><h3>Le haut des murs, fini proprement</h3><p>Soffites et fascias refaits : la jonction entre le toit et les murs, sans jour ni gondolage.</p></figcaption>
+      </figure>
+      <figure class="carte-real grande revele retard1" data-categorie="ouvertures" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=1600&q=80" alt="Maison éclairée le soir, fenêtres lumineuses" loading="lazy">
+        <span class="etiquette">Fenêtres</span>
+        <figcaption class="legende"><h3>La lumière, sans les courants d'air</h3><p>Des fenêtres remplacées et scellées comme il faut, du rez-de-chaussée jusqu'au sous-sol.</p></figcaption>
+      </figure>
+    </div>
+    <p class="note-photos revele">Photos d'ambiance présentées à titre d'illustration des types de projets réalisés. Les chantiers récents de l'entreprise — revêtement extérieur complet, porte française double, fenêtres de sous-sol — sont publiés sur sa page Facebook.</p>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services">
+  <div class="conteneur">
+    <div class="revele">
+      <span class="eyebrow">Services</span>
+      <h2 class="titre-section">Tout l'extérieur de la maison, un seul entrepreneur.</h2>
+      <p class="intro-section">Plutôt que de coordonner trois corps de métier, vous confiez l'enveloppe complète à la même équipe : les murs, le haut des murs, les contours et les ouvertures avancent ensemble, dans le bon ordre.</p>
+    </div>
+    <div class="grille-services">
+      <article class="service revele">
+        <span class="numero">01</span>
+        <h3>Revêtement extérieur</h3>
+        <p>Projets de revêtement extérieur complets qui changent le visage de la maison et protègent les murs pour les années à venir.</p>
+        <ul><li>Revêtement de vinyle</li><li>Façades complètes</li><li>Rénovation extérieure</li></ul>
+      </article>
+      <article class="service revele retard1">
+        <span class="numero">02</span>
+        <h3>Soffites et fascias</h3>
+        <p>Le dessous et le bord du toit, refaits en même temps que le revêtement pour une finition continue, sans raccord visible.</p>
+        <ul><li>Soffites</li><li>Fascias</li><li>Jonction toit et murs</li></ul>
+      </article>
+      <article class="service revele retard2">
+        <span class="numero">03</span>
+        <h3>Pliage d'aluminium sur mesure</h3>
+        <p>Des contours d'aluminium — notamment en noir — pliés aux dimensions exactes de votre maison, plutôt que des pièces génériques forcées en place.</p>
+        <ul><li>Aluminium noir sur mesure</li><li>Contours de fenêtres et de portes</li><li>Coins et finitions</li></ul>
+      </article>
+      <article class="service revele">
+        <span class="numero">04</span>
+        <h3>Remplacement de portes</h3>
+        <p>Des portes qui ferment bien, isolent bien et donnent le ton à la façade dès le trottoir.</p>
+        <ul><li>Portes d'entrée</li><li>Porte française double</li><li>Encadrements et contours</li></ul>
+      </article>
+      <article class="service revele retard1">
+        <span class="numero">05</span>
+        <h3>Remplacement de fenêtres</h3>
+        <p>Des fenêtres remplacées et finies avec des contours d'aluminium ajustés, pour un joint propre de l'intérieur comme de l'extérieur.</p>
+        <ul><li>Fenêtres résidentielles</li><li>Fenêtres de sous-sol</li><li>Contours pliés sur mesure</li></ul>
+      </article>
+      <article class="service revele retard2">
+        <span class="numero">06</span>
+        <h3>Projets extérieurs ciblés</h3>
+        <p>Un besoin précis plutôt qu'une façade complète ? L'entreprise réalise aussi des projets extérieurs ponctuels, comme la toiture de cabanon.</p>
+        <ul><li>Toiture de cabanon</li><li>Réparations extérieures ciblées</li><li>Petits chantiers de finition</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ALUMINIUM / CONFIGURATEUR ================= -->
+<section class="aluminium" id="aluminium">
+  <div class="conteneur">
+    <div class="revele">
+      <span class="eyebrow">La signature Fontaine</span>
+      <h2 class="titre-section">L'aluminium noir plié sur mesure, ça change tout.</h2>
+      <p class="intro-section">C'est le détail que les voisins remarquent sans savoir le nommer : des contours noirs, nets, pliés aux mesures de la maison. Essayez quelques combinaisons pour visualiser l'effet sur une façade.</p>
+    </div>
+    <div class="config-grille">
+      <div class="config-visuel revele" aria-hidden="true">
+        <svg class="maison-svg" viewBox="0 0 640 430" role="img" aria-label="Illustration d'une maison dont on peut changer les couleurs">
+          <rect x="0" y="368" width="640" height="62" fill="#8fa184"/>
+          <rect x="0" y="360" width="640" height="10" fill="#7c8f72"/>
+          <polygon points="70,190 320,58 570,190" fill="#23282e"/>
+          <polygon points="92,190 320,76 548,190" fill="#2e353d"/>
+          <rect class="contour" id="svgFascia" x="66" y="186" width="508" height="16" rx="3" fill="#14181c"/>
+          <rect class="revetement" id="svgRevetement" x="104" y="202" width="432" height="166" fill="#e8e2d4"/>
+          <g stroke="rgba(29,33,38,.14)" stroke-width="2">
+            <line x1="104" y1="228" x2="536" y2="228"/><line x1="104" y1="254" x2="536" y2="254"/>
+            <line x1="104" y1="280" x2="536" y2="280"/><line x1="104" y1="306" x2="536" y2="306"/>
+            <line x1="104" y1="332" x2="536" y2="332"/>
+          </g>
+          <rect class="contour" x="104" y="202" width="12" height="166" fill="#14181c"/>
+          <rect class="contour" x="524" y="202" width="12" height="166" fill="#14181c"/>
+          <g>
+            <rect class="contour" x="140" y="232" width="96" height="92" rx="4" fill="#14181c"/>
+            <rect x="150" y="242" width="76" height="72" fill="#b9cdd6"/>
+            <line x1="188" y1="242" x2="188" y2="314" stroke="#14181c" stroke-width="5"/>
+            <rect class="contour" x="404" y="232" width="96" height="92" rx="4" fill="#14181c"/>
+            <rect x="414" y="242" width="76" height="72" fill="#b9cdd6"/>
+            <line x1="452" y1="242" x2="452" y2="314" stroke="#14181c" stroke-width="5"/>
+          </g>
+          <g>
+            <rect class="contour" x="276" y="226" width="88" height="142" rx="4" fill="#14181c"/>
+            <rect class="porte" id="svgPorte" x="286" y="236" width="68" height="132" fill="#8a4b2d"/>
+            <rect x="298" y="250" width="44" height="52" fill="#c8d8de"/>
+            <circle cx="344" cy="316" r="4.5" fill="#e8e2d4"/>
+          </g>
+          <rect x="258" y="368" width="124" height="10" rx="3" fill="#6d7c63"/>
+          <circle cx="86" cy="330" r="34" fill="#6f8265"/>
+          <circle cx="556" cy="322" r="42" fill="#63775a"/>
+          <rect x="80" y="352" width="10" height="18" fill="#5b4632"/>
+          <rect x="550" y="348" width="11" height="22" fill="#5b4632"/>
+        </svg>
+      </div>
+      <div class="config-choix revele retard1">
+        <h3>Couleur du revêtement</h3>
+        <div class="pastilles" data-groupe="revetement">
+          <button class="pastille actif" data-valeur="#e8e2d4" data-nom="blanc cassé"><span class="rond" style="background:#e8e2d4"></span>Blanc cassé</button>
+          <button class="pastille" data-valeur="#9aa3ab" data-nom="gris ardoise"><span class="rond" style="background:#9aa3ab"></span>Gris ardoise</button>
+          <button class="pastille" data-valeur="#5d6d7e" data-nom="bleu-gris"><span class="rond" style="background:#5d6d7e"></span>Bleu-gris</button>
+          <button class="pastille" data-valeur="#3c4147" data-nom="charbon"><span class="rond" style="background:#3c4147"></span>Charbon</button>
+        </div>
+        <h3>Contours d'aluminium</h3>
+        <div class="pastilles" data-groupe="contour">
+          <button class="pastille actif" data-valeur="#14181c" data-nom="aluminium noir"><span class="rond" style="background:#14181c"></span>Noir</button>
+          <button class="pastille" data-valeur="#f2efe8" data-nom="aluminium blanc"><span class="rond" style="background:#f2efe8"></span>Blanc</button>
+          <button class="pastille" data-valeur="#6b4a33" data-nom="aluminium brun"><span class="rond" style="background:#6b4a33"></span>Brun</button>
+        </div>
+        <h3>Porte d'entrée</h3>
+        <div class="pastilles" data-groupe="porte">
+          <button class="pastille actif" data-valeur="#8a4b2d" data-nom="porte teinte bois"><span class="rond" style="background:#8a4b2d"></span>Teinte bois</button>
+          <button class="pastille" data-valeur="#14181c" data-nom="porte noire"><span class="rond" style="background:#14181c"></span>Noire</button>
+          <button class="pastille" data-valeur="#7d2e2e" data-nom="porte rouge profond"><span class="rond" style="background:#7d2e2e"></span>Rouge profond</button>
+        </div>
+        <div class="config-resume" aria-live="polite">
+          <strong>Votre combinaison :</strong>
+          <span id="configResume">revêtement blanc cassé, contours en aluminium noir, porte teinte bois.</span>
+          Mentionnez-la dans votre demande de soumission, on partira de là.
+        </div>
+        <div class="points-alu">
+          <div class="point-alu"><span class="coche" aria-hidden="true"></span><p><strong>Plié aux mesures de la maison.</strong> Chaque contour épouse l'ouverture qu'il encadre, sans jeu ni forçage.</p></div>
+          <div class="point-alu"><span class="coche" aria-hidden="true"></span><p><strong>Une ligne continue.</strong> Fascias, soffites et contours de fenêtres dans la même finition, du toit jusqu'au sol.</p></div>
+          <div class="point-alu"><span class="coche" aria-hidden="true"></span><p><strong>Le joint, fermé proprement.</strong> Des finitions ajustées qui protègent les rebords et donnent un aspect fini, pas bricolé.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PORTES ET FENÊTRES ================= -->
+<section class="portes" id="portes-fenetres">
+  <div class="conteneur portes-grille">
+    <div class="portes-images revele">
+      <div class="img-a"><img src="https://images.unsplash.com/photo-1448630360428-65456885c650?w=1400&q=80" alt="Façade de maison avec porte et fenêtres bien encadrées" loading="lazy"></div>
+      <div class="img-b"><img src="https://images.unsplash.com/photo-1605146769289-440113cc3d00?w=1000&q=80" alt="Maison résidentielle vue de la rue" loading="lazy"></div>
+      <div class="badge"><strong>Porte française double</strong><span>Un des projets publiés récemment par l'entreprise, avec ses contours finis sur mesure.</span></div>
+    </div>
+    <div class="revele retard1">
+      <span class="eyebrow">Portes et fenêtres</span>
+      <h2 class="titre-section">Remplacer les ouvertures, finir les contours.</h2>
+      <p class="intro-section">Une porte ou une fenêtre neuve entourée de vieux contours, ça se voit. Les Conceptions Fontaine remplace l'ouverture et refait son encadrement d'aluminium dans le même chantier.</p>
+      <div class="liste-portes">
+        <article>
+          <span class="num">01</span>
+          <div><h3>Portes d'entrée et porte française double</h3><p>De la porte principale à la porte française double qui ouvre la maison sur la cour, installées et encadrées proprement.</p></div>
+        </article>
+        <article>
+          <span class="num">02</span>
+          <div><h3>Fenêtres résidentielles</h3><p>Remplacement de fenêtres avec contours d'aluminium pliés sur mesure, pour un fini uniforme sur toute la façade.</p></div>
+        </article>
+        <article>
+          <span class="num">03</span>
+          <div><h3>Fenêtres de sous-sol</h3><p>Les petites fenêtres du bas, souvent oubliées, remplacées elles aussi — un projet que l'entreprise a publié à l'automne.</p></div>
+        </article>
+        <article>
+          <span class="num">04</span>
+          <div><h3>Coordonné au revêtement</h3><p>Quand les ouvertures et le revêtement avancent ensemble, les finitions se rejoignent sans raccord disgracieux.</p></div>
+        </article>
+      </div>
+      <p style="margin-top:30px"><a class="btn btn-noir" href="#soumission">Parler de mon projet <span class="fleche" aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESSUS ================= -->
+<section class="processus" id="processus">
+  <div class="conteneur">
+    <div class="revele">
+      <span class="eyebrow">Comment ça se passe</span>
+      <h2 class="titre-section">De la demande à la façade terminée.</h2>
+      <p class="intro-section">Un projet d'enveloppe extérieure se prépare : les mesures, les matériaux et l'ordre des travaux font la différence entre un chantier qui roule et un chantier qui traîne.</p>
+    </div>
+    <div class="etapes">
+      <article class="etape revele">
+        <h3>Demande de soumission</h3>
+        <p>Vous décrivez le projet : revêtement, ouvertures, soffites et fascias, ou l'ensemble. Une photo de la façade aide toujours à bien cerner le travail.</p>
+      </article>
+      <article class="etape revele retard1">
+        <h3>Visite et mesures</h3>
+        <p>Les dimensions réelles de la maison sont relevées sur place — c'est ce qui permet le pliage d'aluminium sur mesure, ajusté à chaque contour.</p>
+      </article>
+      <article class="etape revele retard2">
+        <h3>Choix des finitions</h3>
+        <p>Couleurs du revêtement, aluminium noir ou autre finition, style de porte : les combinaisons sont arrêtées avant le début des travaux.</p>
+      </article>
+      <article class="etape revele retard3">
+        <h3>Chantier et finitions</h3>
+        <p>Les travaux avancent dans l'ordre logique de l'enveloppe, et les contours pliés sur mesure ferment le chantier avec une ligne nette.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ZONES ================= -->
+<section class="zones" id="zones">
+  <div class="conteneur">
+    <div class="revele">
+      <span class="eyebrow">Zones desservies</span>
+      <h2 class="titre-section">Basée à Mascouche, active sur la Rive-Nord.</h2>
+      <p class="intro-section">Les Conceptions Fontaine publie ses chantiers dans ces secteurs. Votre ville n'y figure pas ? Écrivez quand même : selon le projet, ça vaut la peine de demander.</p>
+    </div>
+    <div class="zones-grille">
+      <article class="zone revele"><small>Base</small><h3>Mascouche</h3><p>Le point d'attache de l'entreprise, dans Lanaudière.</p></article>
+      <article class="zone revele retard1"><small>Secteur</small><h3>Rive-Nord</h3><p>Les municipalités de la couronne nord de Montréal.</p></article>
+      <article class="zone revele retard2"><small>Secteur</small><h3>Laval</h3><p>Projets de revêtement, de portes et de fenêtres à Laval.</p></article>
+      <article class="zone revele"><small>Secteur</small><h3>Grand Montréal</h3><p>Chantiers extérieurs dans la grande région montréalaise.</p></article>
+      <article class="zone revele retard1"><small>Secteur</small><h3>Joliette</h3><p>Le secteur de Joliette et ses environs, dans Lanaudière.</p></article>
+      <article class="zone revele retard2"><small>Secteur</small><h3>Saint-Lin–Laurentides</h3><p>Saint-Lin–Laurentides et le nord de la Rive-Nord.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <div class="conteneur faq-grille">
+    <div class="revele">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2 class="titre-section">Avant de demander votre soumission.</h2>
+      <p class="intro-section">Les questions qui reviennent le plus souvent sur les projets de revêtement, d'aluminium et d'ouvertures. Pour le reste, écrivez-nous : chaque maison a ses particularités.</p>
+      <p style="margin-top:28px"><a class="btn btn-contour-fonce" href="https://www.facebook.com/111685961829969/" target="_blank" rel="noopener">Voir les chantiers sur Facebook <span class="fleche" aria-hidden="true">→</span></a></p>
+    </div>
+    <div class="accordeon revele retard1">
+      <div class="question">
+        <button aria-expanded="false">Faites-vous seulement le revêtement, ou aussi les portes et fenêtres ?</button>
+        <div class="reponse"><p>Les deux. L'entreprise réalise des projets de revêtement extérieur complets — soffites, fascias et pliage d'aluminium inclus — et le remplacement de portes et fenêtres, dont la porte française double et les fenêtres de sous-sol. Les deux peuvent se combiner dans un même chantier.</p></div>
+      </div>
+      <div class="question">
+        <button aria-expanded="false">C'est quoi, le pliage d'aluminium sur mesure ?</button>
+        <div class="reponse"><p>Plutôt que d'utiliser des contours génériques, l'aluminium est plié aux dimensions exactes de chaque ouverture et de chaque coin de la maison. En noir, ça donne cette ligne nette et contrastée autour des fenêtres, des portes et du bord du toit.</p></div>
+      </div>
+      <div class="question">
+        <button aria-expanded="false">Quels types de revêtement posez-vous ?</button>
+        <div class="reponse"><p>Les projets publiés par l'entreprise comprennent notamment le revêtement de vinyle et des revêtements extérieurs complets avec soffites et fascias. Le choix du matériau se discute selon la maison, le style recherché et l'entretien souhaité.</p></div>
+      </div>
+      <div class="question">
+        <button aria-expanded="false">Dans quelles villes travaillez-vous ?</button>
+        <div class="reponse"><p>L'entreprise est basée à Mascouche et publie ses chantiers sur la Rive-Nord, à Laval, dans le Grand Montréal, du côté de Joliette et à Saint-Lin–Laurentides. Pour une autre municipalité, demandez : tout dépend du projet.</p></div>
+      </div>
+      <div class="question">
+        <button aria-expanded="false">Comment obtenir une soumission ?</button>
+        <div class="reponse"><p>Décrivez votre projet dans le formulaire ci-dessous ou écrivez à l'entreprise sur sa page Facebook. Précisez le type de travaux, votre ville et, si possible, joignez une photo de la façade : ça permet de bien préparer la visite et les mesures.</p></div>
+      </div>
+      <div class="question">
+        <button aria-expanded="false">Faites-vous aussi les petits projets extérieurs ?</button>
+        <div class="reponse"><p>Oui, l'entreprise publie aussi des projets ciblés, comme la toiture de cabanon. Si votre besoin est précis — une fenêtre de sous-sol, un contour à refaire — décrivez-le, on vous dira ce qui est possible.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOUMISSION ================= -->
+<section class="soumission" id="soumission">
+  <div class="conteneur">
+    <div class="soumission-carte revele">
+      <div class="soumission-media">
+        <img src="https://images.unsplash.com/photo-1416331108676-a22ccb276e35?w=1400&q=80" alt="Belle maison résidentielle au revêtement soigné" loading="lazy">
+        <div class="sur-image">
+          <h3>Votre façade, au prochain niveau.</h3>
+          <p>Revêtement, aluminium noir sur mesure, portes et fenêtres : décrivez le projet, on s'occupe des contours.</p>
+        </div>
+      </div>
+      <div class="soumission-form">
+        <span class="eyebrow">Demande de soumission</span>
+        <h2>Parlez-nous de votre projet.</h2>
+        <p>Quelques informations suffisent pour commencer. Plus la description est précise — type de travaux, ville, état actuel de la façade — plus la réponse sera utile.</p>
+        <form id="formSoumission" novalidate>
+          <div class="champs">
+            <div class="champ">
+              <label for="fNom">Votre nom</label>
+              <input id="fNom" name="nom" type="text" autocomplete="name" placeholder="Ex. : Marie Tremblay" required>
+            </div>
+            <div class="champ">
+              <label for="fVille">Votre ville</label>
+              <input id="fVille" name="ville" type="text" autocomplete="address-level2" placeholder="Ex. : Mascouche" required>
+            </div>
+            <div class="champ">
+              <label for="fType">Type de projet</label>
+              <select id="fType" name="type">
+                <option>Revêtement extérieur complet</option>
+                <option>Soffites et fascias</option>
+                <option>Pliage d'aluminium sur mesure</option>
+                <option>Remplacement de portes</option>
+                <option>Remplacement de fenêtres</option>
+                <option>Fenêtres de sous-sol</option>
+                <option>Autre projet extérieur</option>
+              </select>
+            </div>
+            <div class="champ">
+              <label for="fContact">Meilleur moyen de vous joindre</label>
+              <input id="fContact" name="contact" type="text" placeholder="Téléphone ou courriel" required>
+            </div>
+            <div class="champ plein">
+              <label for="fMessage">Description du projet</label>
+              <textarea id="fMessage" name="message" placeholder="Ex. : Revêtement de vinyle à refaire sur une maison à étage, contours d'aluminium noir souhaités, deux fenêtres de sous-sol à remplacer…"></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-noir" type="submit">Envoyer ma demande <span class="fleche" aria-hidden="true">→</span></button>
+            <a class="btn btn-contour-fonce" href="https://www.facebook.com/111685961829969/" target="_blank" rel="noopener">Écrire sur Facebook</a>
+          </div>
+          <div class="form-message" id="formMessage" role="status"></div>
+          <p class="form-note">Aperçu du site : ce formulaire n'est pas encore branché. Pour joindre Les Conceptions Fontaine dès maintenant, passez par sa page Facebook.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="conteneur">
+    <div class="footer-grille">
+      <div>
+        <a class="logo" href="#accueil" aria-label="Les Conceptions Fontaine — retour en haut">
+          <span class="logo-marque" aria-hidden="true">F</span>
+          <span class="logo-texte"><strong>Les Conceptions Fontaine</strong><small>Mascouche · Rive-Nord</small></span>
+        </a>
+        <p style="margin-top:20px;max-width:42ch">Revêtement extérieur, soffites et fascias, pliage d'aluminium noir sur mesure, remplacement de portes et fenêtres. Basée à Mascouche, active sur la Rive-Nord, à Laval et dans le Grand Montréal.</p>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#services">Revêtement extérieur</a></li>
+          <li><a href="#services">Soffites et fascias</a></li>
+          <li><a href="#aluminium">Pliage d'aluminium sur mesure</a></li>
+          <li><a href="#portes-fenetres">Portes et fenêtres</a></li>
+          <li><a href="#realisations">Réalisations</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Zones desservies</h3>
+        <ul>
+          <li>Mascouche</li>
+          <li>Rive-Nord et Laval</li>
+          <li>Grand Montréal</li>
+          <li>Joliette</li>
+          <li>Saint-Lin–Laurentides</li>
+        </ul>
+        <p style="margin-top:18px"><a href="https://www.facebook.com/111685961829969/" target="_blank" rel="noopener">Page Facebook de l'entreprise →</a></p>
+      </div>
+    </div>
+    <div class="footer-bas">
+      <span>© <span id="annee"></span> Les Conceptions Fontaine — Mascouche, Québec.</span>
+      <span>Revêtement · Aluminium sur mesure · Portes et fenêtres</span>
+    </div>
+  </div>
+</footer>
+
+<a class="cta-mobile" href="#soumission">Demander une soumission</a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo agrandie">
+  <button class="fermer" id="lightboxFermer" aria-label="Fermer">×</button>
+  <figure>
+    <img id="lightboxImg" src="" alt="">
+    <figcaption id="lightboxLegende"></figcaption>
+  </figure>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Loader ---------- */
+var loader=document.getElementById("loader");
+function fermerLoader(){if(loader){loader.classList.add("sortie");}}
+window.addEventListener("load",function(){setTimeout(fermerLoader,1250);});
+setTimeout(fermerLoader,2400);
+
+/* ---------- En-tête au défilement ---------- */
+var entete=document.getElementById("entete");
+function majEntete(){entete.classList.toggle("defile",window.scrollY>40);}
+window.addEventListener("scroll",majEntete,{passive:true});
+majEntete();
+
+/* ---------- Menu mobile ---------- */
+var burger=document.getElementById("burger");
+var menuMobile=document.getElementById("menuMobile");
+burger.addEventListener("click",function(){
+  var ouvert=menuMobile.classList.toggle("ouvert");
+  burger.setAttribute("aria-expanded",ouvert?"true":"false");
+  burger.setAttribute("aria-label",ouvert?"Fermer le menu":"Ouvrir le menu");
+});
+menuMobile.querySelectorAll("a").forEach(function(lien){
+  lien.addEventListener("click",function(){
+    menuMobile.classList.remove("ouvert");
+    burger.setAttribute("aria-expanded","false");
+  });
+});
+
+/* ---------- Parallaxe douce du héros ---------- */
+var heroMedia=document.getElementById("heroMedia");
+var mouvementReduit=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(heroMedia&&!mouvementReduit){
+  var enAttente=false;
+  window.addEventListener("scroll",function(){
+    if(enAttente){return;}
+    enAttente=true;
+    requestAnimationFrame(function(){
+      var y=window.scrollY;
+      if(y<window.innerHeight){heroMedia.style.transform="translateY("+(y*0.22)+"px)";}
+      enAttente=false;
+    });
+  },{passive:true});
+}
+
+/* ---------- Marquee : duplication pour boucle continue ---------- */
+var piste=document.getElementById("marqueePiste");
+if(piste){piste.innerHTML+=piste.innerHTML;}
+
+/* ---------- Révélation au défilement ---------- */
+var observateur=new IntersectionObserver(function(entrees){
+  entrees.forEach(function(entree){
+    if(entree.isIntersecting){
+      entree.target.classList.add("visible");
+      observateur.unobserve(entree.target);
+    }
+  });
+},{threshold:0.12,rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".revele").forEach(function(bloc){observateur.observe(bloc);});
+
+/* ---------- Filtres des réalisations ---------- */
+var filtres=document.querySelectorAll(".filtre");
+var cartes=document.querySelectorAll(".carte-real");
+filtres.forEach(function(bouton){
+  bouton.addEventListener("click",function(){
+    filtres.forEach(function(b){b.classList.remove("actif");});
+    bouton.classList.add("actif");
+    var choix=bouton.getAttribute("data-filtre");
+    cartes.forEach(function(carte){
+      var categories=(carte.getAttribute("data-categorie")||"").split(" ");
+      var visible=(choix==="tout"||categories.indexOf(choix)!==-1);
+      carte.classList.toggle("masquee",!visible);
+      if(visible){carte.classList.add("visible");}
+    });
+  });
+});
+
+/* ---------- Lightbox ---------- */
+var lightbox=document.getElementById("lightbox");
+var lightboxImg=document.getElementById("lightboxImg");
+var lightboxLegende=document.getElementById("lightboxLegende");
+function ouvrirLightbox(carte){
+  var img=carte.querySelector("img");
+  var titre=carte.querySelector(".legende h3");
+  lightboxImg.src=img.src.replace("w=1200","w=1600").replace("w=1400","w=1600");
+  lightboxImg.alt=img.alt;
+  lightboxLegende.textContent=titre?titre.textContent:"";
+  lightbox.classList.add("ouvert");
+  document.body.style.overflow="hidden";
+}
+function fermerLightbox(){
+  lightbox.classList.remove("ouvert");
+  lightboxImg.src="";
+  document.body.style.overflow="";
+}
+cartes.forEach(function(carte){
+  carte.addEventListener("click",function(){ouvrirLightbox(carte);});
+  carte.addEventListener("keydown",function(ev){
+    if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();ouvrirLightbox(carte);}
+  });
+});
+document.getElementById("lightboxFermer").addEventListener("click",fermerLightbox);
+lightbox.addEventListener("click",function(ev){if(ev.target===lightbox){fermerLightbox();}});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"){fermerLightbox();}});
+
+/* ---------- Configurateur de façade ---------- */
+var choix={revetement:"blanc cassé",contour:"aluminium noir",porte:"porte teinte bois"};
+var resume=document.getElementById("configResume");
+function majResume(){
+  resume.textContent="revêtement "+choix.revetement+", contours en "+choix.contour+", "+choix.porte+".";
+}
+document.querySelectorAll(".pastilles").forEach(function(groupe){
+  var nomGroupe=groupe.getAttribute("data-groupe");
+  groupe.querySelectorAll(".pastille").forEach(function(pastille){
+    pastille.addEventListener("click",function(){
+      groupe.querySelectorAll(".pastille").forEach(function(p){p.classList.remove("actif");});
+      pastille.classList.add("actif");
+      var valeur=pastille.getAttribute("data-valeur");
+      choix[nomGroupe]=pastille.getAttribute("data-nom");
+      if(nomGroupe==="revetement"){
+        document.getElementById("svgRevetement").setAttribute("fill",valeur);
+      }else if(nomGroupe==="contour"){
+        document.querySelectorAll(".maison-svg .contour").forEach(function(el){el.setAttribute("fill",valeur);});
+      }else if(nomGroupe==="porte"){
+        document.getElementById("svgPorte").setAttribute("fill",valeur);
+      }
+      majResume();
+    });
+  });
+});
+
+/* ---------- Accordéon FAQ ---------- */
+document.querySelectorAll(".question").forEach(function(question){
+  var bouton=question.querySelector("button");
+  var reponse=question.querySelector(".reponse");
+  bouton.addEventListener("click",function(){
+    var ouverte=question.classList.contains("ouverte");
+    document.querySelectorAll(".question.ouverte").forEach(function(autre){
+      autre.classList.remove("ouverte");
+      autre.querySelector(".reponse").style.maxHeight="0px";
+      autre.querySelector("button").setAttribute("aria-expanded","false");
+    });
+    if(!ouverte){
+      question.classList.add("ouverte");
+      reponse.style.maxHeight=reponse.scrollHeight+"px";
+      bouton.setAttribute("aria-expanded","true");
+    }
+  });
+});
+
+/* ---------- Formulaire neutralisé (aperçu, aucun envoi) ---------- */
+var form=document.getElementById("formSoumission");
+var formMessage=document.getElementById("formMessage");
+form.addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var nom=document.getElementById("fNom").value.trim();
+  var ville=document.getElementById("fVille").value.trim();
+  var type=document.getElementById("fType").value;
+  var contact=document.getElementById("fContact").value.trim();
+  if(!nom||!ville||!contact){
+    formMessage.textContent="Il manque une information : votre nom, votre ville et le meilleur moyen de vous joindre sont nécessaires pour préparer la demande.";
+    formMessage.classList.add("visible");
+    return;
+  }
+  formMessage.textContent="Merci "+nom+" — votre demande (« "+type+" », "+ville+") est prête. Cet aperçu n'envoie encore rien : pour la transmettre dès maintenant, écrivez à Les Conceptions Fontaine sur sa page Facebook en reprenant ces informations.";
+  formMessage.classList.add("visible");
+  formMessage.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+/* ---------- Année du pied de page ---------- */
+document.getElementById("annee").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
