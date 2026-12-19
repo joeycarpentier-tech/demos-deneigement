@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vue Claire Experts — Installation TV murale à Montréal, Laval et sur la Rive-Sud</title>
+<meta name="description" content="Vue Claire Experts : installation TV murale, grandes TV, au-dessus du foyer, murs de pierre et de bois. Montréal, Laval et Rive-Sud. Demande de soumission par Messenger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--nuit:#0c1118;--nuit2:#121a26;--nuit3:#1a2536;--panneau:#16202f;
+--ambre:#e8a33d;--ambre2:#f4bc63;--ambre-pale:#f7e3c2;
+--ivoire:#f4efe4;--ivoire2:#e9e1cf;--sable:#cbbd9d;
+--texte:#23201a;--gris:#6b6558;--ligne:rgba(35,32,26,.14);--ligne-claire:rgba(244,239,228,.16);
+--rayon:20px;--ombre:0 34px 80px rgba(5,8,14,.42);--ombre-douce:0 18px 44px rgba(20,24,32,.14);
+--ft:"Fraunces",Georgia,serif;--fx:"Manrope",system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fx);color:var(--texte);background:var(--ivoire);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--ambre);color:var(--nuit)}
+h1,h2,h3{font-family:var(--ft);line-height:1.05;letter-spacing:-.015em;font-weight:600}
+.conteneur{width:min(1240px,92%);margin:0 auto}
+:focus-visible{outline:3px solid var(--ambre2);outline-offset:3px;border-radius:6px}
+section{position:relative}
+.surtitre{font-family:var(--fm);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ambre);display:inline-flex;align-items:center;gap:12px}
+.surtitre::before{content:"";width:34px;height:1px;background:var(--ambre)}
+.titre-section{font-size:clamp(2rem,4.6vw,3.4rem);margin:16px 0 14px}
+.intro-section{color:var(--gris);max-width:640px;font-size:1.05rem}
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(160deg,var(--ambre2),var(--ambre));color:var(--nuit);font-weight:800;padding:15px 28px;border-radius:999px;border:0;cursor:pointer;font-family:var(--fx);font-size:.98rem;box-shadow:0 14px 34px rgba(232,163,61,.34);transition:transform .25s ease,box-shadow .25s ease}
+.bouton:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(232,163,61,.42)}
+.bouton-fantome{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:transparent;color:var(--ivoire);font-weight:700;padding:14px 26px;border-radius:999px;border:1px solid var(--ligne-claire);transition:border-color .25s ease,background .25s ease}
+.bouton-fantome:hover{border-color:var(--ambre);background:rgba(232,163,61,.08)}
+.reveler{opacity:0;transform:translateY(34px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+.reveler.visible{opacity:1;transform:none}
+.reveler.d1{transition-delay:.1s}.reveler.d2{transition-delay:.2s}.reveler.d3{transition-delay:.3s}
+/* ---------- LOADER : l'écran s'allume ---------- */
+#loader{position:fixed;inset:0;z-index:3000;background:radial-gradient(1000px 620px at 50% 32%,var(--nuit3),var(--nuit) 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:var(--ivoire);padding:20px;animation:loaderFailsafe .6s ease 3.4s forwards}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#loader.sortie{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility .55s}
+.ecran-loader{width:min(300px,78vw);aspect-ratio:16/9;border:3px solid rgba(244,239,228,.85);border-radius:10px;position:relative;overflow:hidden;background:linear-gradient(150deg,#1d2c44,#0c1118 70%);box-shadow:0 0 70px rgba(232,163,61,.28),inset 0 0 44px rgba(0,0,0,.55)}
+.ecran-loader::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(244,188,99,.22) 48%,transparent 62%);transform:translateX(-110%);animation:balayage 1.5s ease .25s forwards}
+@keyframes balayage{to{transform:translateX(110%)}}
+.ecran-loader::after{content:"";position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);width:44%;height:3px;border-radius:3px;background:var(--ambre);box-shadow:0 0 18px var(--ambre)}
+.oeil-loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.oeil-loader svg{width:96px;height:56px;overflow:visible}
+.oeil-loader .contour{fill:none;stroke:var(--ambre2);stroke-width:3;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;animation:dessine 1.1s ease .15s forwards}
+.oeil-loader .iris{fill:var(--ambre);opacity:0;transform-origin:center;animation:irisEntre .5s cubic-bezier(.2,.9,.3,1.4) .85s forwards}
+@keyframes dessine{to{stroke-dashoffset:0}}
+@keyframes irisEntre{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+.nom-loader{font-family:var(--ft);font-size:clamp(1.5rem,5vw,2.1rem);letter-spacing:.02em;text-align:center}
+.nom-loader span{color:var(--ambre2)}
+.sous-loader{font-family:var(--fm);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--sable);text-align:center}
+.barre-loader{width:min(260px,70vw);height:3px;border-radius:3px;background:rgba(244,239,228,.16);overflow:hidden}
+.barre-loader i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ambre),var(--ambre2));animation:remplit 1.35s cubic-bezier(.3,.7,.3,1) .1s forwards}
+@keyframes remplit{to{width:100%}}
+/* ---------- EN-TÊTE ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:900;transition:background .35s ease,box-shadow .35s ease,padding .35s ease}
+header .barre{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+header.defile{background:rgba(12,17,24,.92);backdrop-filter:blur(14px);box-shadow:0 12px 34px rgba(0,0,0,.3)}
+header.defile .barre{padding:11px 0}
+.logo{display:flex;align-items:center;gap:12px;color:var(--ivoire);min-width:0}
+.logo-marque{flex:0 0 auto;width:46px;height:46px;border-radius:13px;background:linear-gradient(150deg,var(--ambre2),var(--ambre));display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(232,163,61,.35)}
+.logo-marque svg{width:28px;height:18px}
+.logo-texte{line-height:1.15;min-width:0}
+.logo-texte strong{font-family:var(--ft);font-size:1.18rem;font-weight:600;white-space:nowrap}
+.logo-texte strong span{color:var(--ambre2)}
+.logo-texte small{display:block;font-family:var(--fm);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--sable);white-space:nowrap}
+nav.principale{display:flex;gap:30px;color:var(--ivoire2);font-weight:600;font-size:.94rem}
+nav.principale a{position:relative;padding:4px 0}
+nav.principale a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--ambre);transition:width .3s ease}
+nav.principale a:hover::after{width:100%}
+.cta-header{flex:0 0 auto;padding:11px 22px;font-size:.9rem}
+/* ---------- HÉROS ---------- */
+.heros{background:var(--nuit);color:var(--ivoire);overflow:hidden}
+.heros-fond{position:absolute;inset:0}
+.heros-fond img{width:100%;height:112%;object-fit:cover;opacity:.52;will-change:transform}
+.heros-fond::after{content:"";position:absolute;inset:0;background:linear-gradient(96deg,rgba(12,17,24,.94) 8%,rgba(12,17,24,.68) 46%,rgba(12,17,24,.24) 78%),linear-gradient(0deg,var(--nuit) 2%,transparent 34%),linear-gradient(180deg,rgba(12,17,24,.72),transparent 30%)}
+.halo{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(232,163,61,.24),transparent 66%);top:-180px;right:-120px;pointer-events:none;animation:respire 7s ease-in-out infinite}
+@keyframes respire{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.14);opacity:1}}
+.heros-contenu{position:relative;z-index:2;padding:172px 0 96px;max-width:760px}
+.heros h1{font-size:clamp(2.7rem,6.6vw,5rem);margin:20px 0 22px}
+.heros h1 em{font-style:italic;color:var(--ambre2)}
+.heros .accroche{font-size:clamp(1.05rem,2vw,1.24rem);color:var(--ivoire2);max-width:580px}
+.heros-actions{display:flex;flex-wrap:wrap;gap:14px;margin:36px 0 46px}
+.heros-points{display:flex;flex-wrap:wrap;gap:12px 30px;color:var(--sable);font-weight:600;font-size:.95rem}
+.heros-points span{display:inline-flex;align-items:center;gap:9px}
+.heros-points i{width:7px;height:7px;border-radius:50%;background:var(--ambre);box-shadow:0 0 12px var(--ambre)}
+.zones-bande{position:relative;z-index:2;border-top:1px solid var(--ligne-claire);background:rgba(12,17,24,.55);backdrop-filter:blur(8px)}
+.zones-bande .conteneur{display:flex;flex-wrap:wrap;gap:10px 44px;padding:20px 0;align-items:center}
+.zones-bande .etiquette{font-family:var(--fm);font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--sable)}
+.zones-bande strong{font-family:var(--ft);font-size:1.24rem;font-weight:600}
+.zones-bande strong span{color:var(--ambre2)}
+/* ---------- MARQUEE ---------- */
+.defilement{background:var(--ambre);color:var(--nuit);overflow:hidden;padding:13px 0;transform:rotate(-.6deg) scale(1.02);box-shadow:0 16px 36px rgba(20,24,32,.18)}
+.defilement-piste{display:flex;gap:0;width:max-content;animation:defile 30s linear infinite}
+.defilement:hover .defilement-piste{animation-play-state:paused}
+@keyframes defile{to{transform:translateX(-50%)}}
+.defilement span{font-family:var(--fm);font-weight:700;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;padding:0 26px;white-space:nowrap;display:inline-flex;align-items:center;gap:52px}
+.defilement span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--nuit)}
+/* ---------- SERVICES ---------- */
+.services{padding:118px 0 96px}
+.grille-services{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;margin-top:54px}
+.carte-service{border-radius:var(--rayon);overflow:hidden;position:relative;min-height:380px;display:flex;align-items:flex-end;color:var(--ivoire);box-shadow:var(--ombre-douce);isolation:isolate}
+.carte-service img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.carte-service:hover img{transform:scale(1.07)}
+.carte-service::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,14,20,.92) 6%,rgba(10,14,20,.34) 52%,transparent 78%)}
+.carte-service .texte{padding:32px}
+.carte-service .numero{font-family:var(--fm);font-size:.7rem;letter-spacing:.26em;color:var(--ambre2);font-weight:700}
+.carte-service h3{font-size:1.72rem;margin:9px 0 9px}
+.carte-service p{color:var(--ivoire2);font-size:.98rem;max-width:430px}
+.carte-service .puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.carte-service .puces span{font-size:.76rem;font-weight:700;letter-spacing:.04em;border:1px solid rgba(244,239,228,.34);border-radius:999px;padding:5px 12px;background:rgba(12,17,24,.34);backdrop-filter:blur(5px)}
+.c1{grid-column:span 7;min-height:470px}.c2{grid-column:span 5;min-height:470px}
+.c3{grid-column:span 5}.c4{grid-column:span 7}
+/* ---------- SIMULATEUR ---------- */
+.simulateur{background:radial-gradient(1100px 640px at 82% -8%,var(--nuit3),var(--nuit) 72%);color:var(--ivoire);padding:118px 0;overflow:hidden}
+.simulateur .intro-section{color:var(--sable)}
+.sim-grille{display:grid;grid-template-columns:1.25fr .85fr;gap:52px;align-items:center;margin-top:52px}
+.scene{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--ombre);aspect-ratio:16/10;background:var(--nuit2)}
+.scene img.fond-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,14,20,.42),transparent 46%)}
+.tv-sim{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:3;background:linear-gradient(145deg,#22344f,#0a0f16 68%);border:4px solid #05080d;border-radius:8px;box-shadow:0 26px 54px rgba(0,0,0,.55),0 0 46px rgba(232,163,61,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:width .45s cubic-bezier(.2,.8,.25,1),height .45s cubic-bezier(.2,.8,.25,1);overflow:hidden}
+.tv-sim::before{content:"";position:absolute;inset:0;background:linear-gradient(118deg,transparent 32%,rgba(244,239,228,.13) 47%,transparent 60%)}
+.tv-sim strong{font-family:var(--ft);font-size:clamp(1.3rem,3.4vw,2.2rem);color:var(--ivoire);position:relative}
+.tv-sim small{font-family:var(--fm);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ambre2);position:relative}
+.scene-legende{position:absolute;left:22px;bottom:18px;z-index:4;font-family:var(--fm);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ivoire);background:rgba(12,17,24,.62);border:1px solid var(--ligne-claire);padding:8px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.sim-controles{background:rgba(244,239,228,.045);border:1px solid var(--ligne-claire);border-radius:26px;padding:34px}
+.sim-controles h3{font-size:1.5rem;margin-bottom:8px}
+.sim-controles p{color:var(--sable);font-size:.96rem}
+.groupe-controle{margin-top:28px}
+.groupe-controle label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:.92rem;margin-bottom:12px}
+.groupe-controle label output{font-family:var(--fm);color:var(--ambre2);font-size:1rem}
+input[type=range]{width:100%;appearance:none;-webkit-appearance:none;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--ambre) var(--remplissage,45%),rgba(244,239,228,.18) var(--remplissage,45%));cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ivoire);border:6px solid var(--ambre);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--ivoire);border:6px solid var(--ambre)}
+.choix-murs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choix-mur{background:rgba(12,17,24,.5);border:1px solid var(--ligne-claire);color:var(--ivoire2);border-radius:14px;padding:13px 14px;font-family:var(--fx);font-weight:700;font-size:.9rem;cursor:pointer;text-align:left;transition:border-color .25s ease,background .25s ease,color .25s ease}
+.choix-mur:hover{border-color:var(--ambre)}
+.choix-mur.actif{background:rgba(232,163,61,.14);border-color:var(--ambre);color:var(--ivoire)}
+.sim-note{margin-top:26px;padding:17px 19px;border-left:3px solid var(--ambre);background:rgba(232,163,61,.08);border-radius:0 14px 14px 0;color:var(--ivoire2);font-size:.94rem}
+.sim-note strong{color:var(--ambre2)}
+/* ---------- PORTFOLIO ---------- */
+.portfolio{padding:118px 0 96px}
+.portfolio-entete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:26px}
+.filtres{display:flex;flex-wrap:wrap;gap:10px}
+.filtre{background:transparent;border:1px solid var(--ligne);border-radius:999px;padding:10px 20px;font-family:var(--fx);font-weight:700;font-size:.88rem;cursor:pointer;color:var(--gris);transition:all .25s ease}
+.filtre:hover{border-color:var(--ambre);color:var(--texte)}
+.filtre.actif{background:var(--nuit);color:var(--ivoire);border-color:var(--nuit)}
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+.realisation{border-radius:var(--rayon);overflow:hidden;position:relative;aspect-ratio:4/3;cursor:pointer;box-shadow:var(--ombre-douce);border:0;padding:0;background:var(--nuit2);text-align:left;font-family:var(--fx)}
+.realisation img{width:100%;height:100%;object-fit:cover;transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+.realisation:hover img{transform:scale(1.08)}
+.realisation .voile{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,14,20,.88) 4%,transparent 56%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;color:var(--ivoire)}
+.realisation .categorie{font-family:var(--fm);font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ambre2);font-weight:700}
+.realisation h3{font-size:1.32rem;margin-top:6px}
+.realisation.masquee{display:none}
+.portfolio-note{margin-top:26px;color:var(--gris);font-size:.92rem}
+/* ---------- PROCESSUS ---------- */
+.processus{background:var(--ivoire2);padding:112px 0}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:54px;counter-reset:etape}
+.etape{background:var(--ivoire);border:1px solid var(--ligne);border-radius:var(--rayon);padding:34px 28px;position:relative;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
+.etape:hover{transform:translateY(-6px);box-shadow:var(--ombre-douce)}
+.etape::before{counter-increment:etape;content:"0" counter(etape);font-family:var(--ft);font-size:4.4rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(232,163,61,.55);display:block;margin-bottom:20px}
+.etape h3{font-size:1.34rem;margin-bottom:10px}
+.etape p{color:var(--gris);font-size:.95rem}
+.etape .barre-etape{position:absolute;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,var(--ambre),var(--ambre2));transition:width .6s ease}
+.etape:hover .barre-etape{width:100%}
+/* ---------- ZONES ---------- */
+.zones{background:var(--nuit);color:var(--ivoire);padding:112px 0;overflow:hidden}
+.zones .intro-section{color:var(--sable)}
+.grille-zones{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.zone-carte{border:1px solid var(--ligne-claire);border-radius:var(--rayon);padding:38px 32px;background:linear-gradient(165deg,rgba(244,239,228,.055),rgba(244,239,228,.015));position:relative;overflow:hidden;transition:border-color .3s ease,transform .3s ease}
+.zone-carte:hover{border-color:rgba(232,163,61,.6);transform:translateY(-5px)}
+.zone-carte::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(232,163,61,.2),transparent 68%);top:-90px;right:-70px}
+.zone-carte .repere{width:44px;height:44px;border-radius:13px;background:rgba(232,163,61,.14);display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+.zone-carte h3{font-size:1.85rem;margin-bottom:10px;position:relative;z-index:1}
+.zone-carte p{color:var(--sable);font-size:.96rem;position:relative;z-index:1}
+/* ---------- FAQ ---------- */
+.faq{padding:112px 0}
+.faq-grille{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.accordeon{border-top:1px solid var(--ligne)}
+.question{border-bottom:1px solid var(--ligne)}
+.question button{width:100%;background:none;border:0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:25px 4px;font-family:var(--fx);font-size:1.06rem;font-weight:700;color:var(--texte)}
+.question .signe{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--ligne);display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:400;color:var(--ambre);transition:transform .35s ease,background .35s ease}
+.question.ouverte .signe{transform:rotate(45deg);background:rgba(232,163,61,.13)}
+.reponse{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.7,.2,1)}
+.reponse p{padding:0 44px 26px 4px;color:var(--gris)}
+/* ---------- SOUMISSION ---------- */
+.soumission{padding:0 0 118px}
+.soumission-cadre{display:grid;grid-template-columns:1fr 1fr;border-radius:30px;overflow:hidden;box-shadow:var(--ombre)}
+.soumission-visuel{position:relative;min-height:560px}
+.soumission-visuel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.soumission-visuel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,14,20,.9) 4%,rgba(10,14,20,.18) 58%)}
+.soumission-visuel .texte{position:absolute;left:0;right:0;bottom:0;padding:40px;color:var(--ivoire);z-index:2}
+.soumission-visuel h2{font-size:clamp(1.9rem,3.4vw,2.7rem);margin-bottom:12px}
+.soumission-visuel p{color:var(--ivoire2)}
+.soumission-formulaire{background:var(--nuit2);color:var(--ivoire);padding:48px}
+.soumission-formulaire h3{font-size:1.62rem;margin-bottom:8px}
+.soumission-formulaire>p{color:var(--sable);font-size:.96rem;margin-bottom:28px}
+.champ{margin-bottom:17px}
+.champ label{display:block;font-weight:700;font-size:.88rem;margin-bottom:8px}
+.champ input,.champ select,.champ textarea{width:100%;background:rgba(244,239,228,.06);border:1px solid var(--ligne-claire);border-radius:13px;padding:14px 16px;color:var(--ivoire);font-family:var(--fx);font-size:.97rem;transition:border-color .25s ease}
+.champ select option{color:var(--texte)}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--ambre)}
+.champ textarea{resize:vertical;min-height:92px}
+.deux-champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.formulaire-note{display:none;margin-top:18px;padding:16px 18px;border-radius:14px;background:rgba(232,163,61,.12);border:1px solid rgba(232,163,61,.45);color:var(--ambre-pale);font-size:.93rem}
+.formulaire-note.visible{display:block}
+.ou-messenger{display:flex;align-items:center;gap:16px;margin:26px 0;color:var(--sable);font-family:var(--fm);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase}
+.ou-messenger::before,.ou-messenger::after{content:"";flex:1;height:1px;background:var(--ligne-claire)}
+.bouton-messenger{width:100%}
+/* ---------- PIED ---------- */
+footer{background:var(--nuit);color:var(--sable);padding:64px 0 38px}
+.pied-grille{display:flex;flex-wrap:wrap;justify-content:space-between;gap:34px;padding-bottom:42px;border-bottom:1px solid var(--ligne-claire)}
+.pied-grille p{max-width:360px;margin-top:16px;font-size:.95rem}
+.pied-liens{display:flex;gap:64px;flex-wrap:wrap}
+.pied-liens h4{font-family:var(--fm);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ambre2);margin-bottom:16px}
+.pied-liens a{display:block;padding:4px 0;color:var(--ivoire2);font-weight:600}
+.pied-liens a:hover{color:var(--ambre2)}
+.pied-bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;font-size:.86rem}
+/* ---------- LIGHTBOX / RETOUR ---------- */
+.lightbox{position:fixed;inset:0;z-index:1500;background:rgba(7,10,15,.93);display:flex;align-items:center;justify-content:center;padding:26px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+.lightbox.ouverte{opacity:1;visibility:visible}
+.lightbox figure{max-width:1020px;width:100%}
+.lightbox img{width:100%;max-height:76vh;object-fit:cover;border-radius:20px;box-shadow:var(--ombre)}
+.lightbox figcaption{display:flex;justify-content:space-between;gap:18px;align-items:center;color:var(--ivoire);padding:18px 4px 0;font-family:var(--ft);font-size:1.3rem}
+.lightbox figcaption small{font-family:var(--fm);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ambre2)}
+.fermer-lightbox{position:absolute;top:22px;right:22px;width:48px;height:48px;border-radius:50%;border:1px solid var(--ligne-claire);background:rgba(244,239,228,.08);color:var(--ivoire);font-size:1.35rem;cursor:pointer}
+.retour-haut{position:fixed;right:22px;bottom:22px;z-index:800;width:52px;height:52px;border-radius:50%;border:0;background:linear-gradient(160deg,var(--ambre2),var(--ambre));color:var(--nuit);font-size:1.25rem;font-weight:800;cursor:pointer;box-shadow:0 16px 36px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(14px);transition:all .35s ease}
+.retour-haut.visible{opacity:1;visibility:visible;transform:none}
+@media(max-width:1020px){
+nav.principale{display:none}
+.sim-grille,.faq-grille{grid-template-columns:1fr}
+.etapes{grid-template-columns:1fr 1fr}
+.galerie{grid-template-columns:1fr 1fr}
+.soumission-cadre{grid-template-columns:1fr}
+.soumission-visuel{min-height:380px}
+.c1,.c2,.c3,.c4{grid-column:span 12;min-height:360px}}
+@media(max-width:640px){
+header .barre{padding:13px 0}
+.logo-marque{width:40px;height:40px;border-radius:11px}
+.logo{gap:9px}
+.logo-texte strong{font-size:.94rem}
+.logo-texte small{font-size:.5rem;letter-spacing:.14em}
+.cta-header{padding:9px 14px;font-size:.82rem}
+.heros-contenu{padding:132px 0 72px}
+.heros-actions .bouton,.heros-actions .bouton-fantome{width:100%}
+.zones-bande .conteneur{gap:8px 24px}
+.services,.simulateur,.portfolio,.processus,.zones,.faq{padding:78px 0 68px}
+.galerie,.etapes,.grille-zones,.deux-champs{grid-template-columns:1fr}
+.sim-controles,.soumission-formulaire{padding:28px 22px}
+.soumission{padding-bottom:78px}
+.carte-service .texte{padding:24px}
+.choix-murs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+.reveler{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div id="loader" role="status" aria-label="Chargement de Vue Claire Experts">
+  <div class="ecran-loader">
+    <div class="oeil-loader">
+      <svg viewBox="0 0 120 70" aria-hidden="true">
+        <path class="contour" d="M6 35 C 30 8, 90 8, 114 35 C 90 62, 30 62, 6 35 Z"/>
+        <circle class="iris" cx="60" cy="35" r="13"/>
+      </svg>
+    </div>
+  </div>
+  <div>
+    <div class="nom-loader">Vue Claire <span>Experts</span></div>
+    <div class="sous-loader">Installation TV murale</div>
+  </div>
+  <div class="barre-loader"><i></i></div>
+</div>
+
+<header id="entete">
+  <div class="conteneur barre">
+    <a class="logo" href="#accueil" aria-label="Vue Claire Experts — accueil">
+      <span class="logo-marque">
+        <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M6 35 C 30 8, 90 8, 114 35 C 90 62, 30 62, 6 35 Z" fill="none" stroke="#0c1118" stroke-width="8" stroke-linecap="round"/><circle cx="60" cy="35" r="14" fill="#0c1118"/></svg>
+      </span>
+      <span class="logo-texte"><strong>Vue Claire <span>Experts</span></strong><small>Installation TV murale</small></span>
+    </a>
+    <nav class="principale" aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#simulateur">Simulateur</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#zones">Zones</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="bouton cta-header" href="#soumission">Soumission</a>
+  </div>
+</header>
+
+<main>
+<section class="heros" id="accueil">
+  <div class="heros-fond"><img id="herosImage" src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?q=80&w=2000&auto=format&fit=crop" alt="Grand téléviseur mural dans un salon moderne"></div>
+  <div class="halo"></div>
+  <div class="conteneur">
+    <div class="heros-contenu">
+      <span class="surtitre">Montréal · Laval · Rive-Sud</span>
+      <h1>Votre TV mérite mieux qu'un meuble. <em>Elle mérite le mur.</em></h1>
+      <p class="accroche">Installation TV murale pour grandes TV, au-dessus du foyer et sur murs de pierre ou de bois. Un résultat net, centré et pensé pour la pièce — comme dans le portfolio de Vue Claire Experts.</p>
+      <div class="heros-actions">
+        <a class="bouton" href="#soumission">Demander une soumission</a>
+        <a class="bouton-fantome" href="#realisations">Voir les réalisations</a>
+      </div>
+      <div class="heros-points">
+        <span><i></i>Grandes TV</span>
+        <span><i></i>Au-dessus du foyer</span>
+        <span><i></i>Murs de pierre et de bois</span>
+      </div>
+    </div>
+  </div>
+  <div class="zones-bande">
+    <div class="conteneur">
+      <span class="etiquette">Zones desservies</span>
+      <strong>Montréal</strong><strong>Laval</strong><strong>Rive<span>-Sud</span></strong>
+    </div>
+  </div>
+</section>
+
+<div class="defilement" aria-hidden="true">
+  <div class="defilement-piste" id="pisteDefilement">
+    <span>Grandes TV</span><span>Au-dessus du foyer</span><span>Mur de pierre</span><span>Mur de bois</span><span>Montréal</span><span>Laval</span><span>Rive-Sud</span>
+  </div>
+</div>
+
+<section class="services" id="services">
+  <div class="conteneur">
+    <span class="surtitre reveler">Services</span>
+    <h2 class="titre-section reveler">Chaque mur a sa façon<br>de porter un écran.</h2>
+    <p class="intro-section reveler">Du salon familial à la pièce de cinéma maison, l'installation s'adapte à la surface, à la taille de l'écran et à la façon dont vous regardez.</p>
+    <div class="grille-services">
+      <article class="carte-service c1 reveler">
+        <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?q=80&w=1600&auto=format&fit=crop" alt="Grande TV murale dans une pièce sombre de type cinéma maison" loading="lazy">
+        <div class="texte">
+          <span class="numero">01 — Grandes TV</span>
+          <h3>Les grands formats, bien accrochés</h3>
+          <p>Les très grandes TV demandent un positionnement précis et une fixation à la hauteur de l'écran. Le portfolio de Vue Claire Experts montre notamment une TV de 85 pouces installée au-dessus d'un foyer.</p>
+          <div class="puces"><span>85 po au portfolio</span><span>Centrage précis</span><span>Salon et cinéma maison</span></div>
+        </div>
+      </article>
+      <article class="carte-service c2 reveler d1">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1400&auto=format&fit=crop" alt="Salon lumineux avec foyer et espace TV au-dessus" loading="lazy">
+        <div class="texte">
+          <span class="numero">02 — Foyer</span>
+          <h3>Au-dessus du foyer</h3>
+          <p>Le point focal de la pièce, sans meuble TV qui prend le plancher. La hauteur se choisit selon la pièce et la position d'écoute.</p>
+          <div class="puces"><span>Point focal</span><span>Hauteur réfléchie</span></div>
+        </div>
+      </article>
+      <article class="carte-service c3 reveler">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1400&auto=format&fit=crop" alt="Mur décoratif texturé dans un intérieur moderne" loading="lazy">
+        <div class="texte">
+          <span class="numero">03 — Pierre</span>
+          <h3>Murs de pierre</h3>
+          <p>Une surface décorative ne se perce pas comme un mur ordinaire. Le portfolio compte des installations sur mur de pierre, dont des grandes TV.</p>
+          <div class="puces"><span>Surface décorative</span><span>Finition soignée</span></div>
+        </div>
+      </article>
+      <article class="carte-service c4 reveler d1">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600&auto=format&fit=crop" alt="Salon chaleureux avec mur d'accent et canapé" loading="lazy">
+        <div class="texte">
+          <span class="numero">04 — Bois</span>
+          <h3>Murs de bois et murs d'accent</h3>
+          <p>Le bois donne le caractère; l'écran doit s'y intégrer sans le voler. Alignement, hauteur et proportions sont pensés avec le mur, pas contre lui.</p>
+          <div class="puces"><span>Mur d'accent</span><span>Proportions</span><span>Intégration visuelle</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="simulateur" id="simulateur">
+  <div class="conteneur">
+    <span class="surtitre reveler">Simulateur</span>
+    <h2 class="titre-section reveler">Quelle taille, sur quel mur?</h2>
+    <p class="intro-section reveler">Déplacez le curseur et changez de surface pour visualiser les proportions. Ensuite, décrivez votre projet dans la demande de soumission.</p>
+    <div class="sim-grille">
+      <div class="scene reveler" aria-live="polite">
+        <img class="fond-scene" id="sceneFond" src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=1600&auto=format&fit=crop" alt="Salon servant de fond au simulateur de taille de TV">
+        <div class="tv-sim" id="tvSim"><strong id="tvTaille">65 po</strong><small>Vue Claire Experts</small></div>
+        <span class="scene-legende" id="sceneLegende">Mur standard — salon</span>
+      </div>
+      <div class="sim-controles reveler d1">
+        <h3>Composez votre installation</h3>
+        <p>Un aperçu des proportions, avant la vraie visite des lieux.</p>
+        <div class="groupe-controle">
+          <label for="curseurTaille">Taille de la TV <output id="sortieTaille">65 po</output></label>
+          <input type="range" id="curseurTaille" min="43" max="98" step="1" value="65">
+        </div>
+        <div class="groupe-controle">
+          <label>Type de mur</label>
+          <div class="choix-murs" id="choixMurs">
+            <button type="button" class="choix-mur actif" data-mur="standard">Mur standard</button>
+            <button type="button" class="choix-mur" data-mur="foyer">Au-dessus du foyer</button>
+            <button type="button" class="choix-mur" data-mur="pierre">Mur de pierre</button>
+            <button type="button" class="choix-mur" data-mur="bois">Mur de bois</button>
+          </div>
+        </div>
+        <div class="sim-note" id="simNote"><strong>65 po sur mur standard :</strong> un format de salon très répandu — le portfolio montre d'ailleurs une TV de 65 pouces installée à Laval.</div>
+        <p style="margin-top:24px"><a class="bouton" href="#soumission" id="boutonSim">Demander cette installation</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio" id="realisations">
+  <div class="conteneur">
+    <div class="portfolio-entete">
+      <div>
+        <span class="surtitre reveler">Réalisations</span>
+        <h2 class="titre-section reveler">Le portfolio parle<br>plus fort que les promesses.</h2>
+        <p class="intro-section reveler">Vue Claire Experts publie ses installations sur sa page Facebook : grandes TV, foyers, murs de pierre et de bois, à Montréal, Laval et sur la Rive-Sud.</p>
+      </div>
+      <div class="filtres reveler" role="group" aria-label="Filtrer les réalisations">
+        <button type="button" class="filtre actif" data-filtre="tout">Tout</button>
+        <button type="button" class="filtre" data-filtre="grandes">Grandes TV</button>
+        <button type="button" class="filtre" data-filtre="foyer">Foyer</button>
+        <button type="button" class="filtre" data-filtre="pierre-bois">Pierre et bois</button>
+      </div>
+    </div>
+    <div class="galerie" id="galerie">
+      <button type="button" class="realisation reveler" data-categorie="grandes foyer" data-titre="Grande TV au-dessus du foyer" data-detail="Au portfolio : 85 pouces">
+        <img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?q=80&w=1200&auto=format&fit=crop" alt="Salon haut de gamme avec grande TV" loading="lazy">
+        <span class="voile"><span class="categorie">Grandes TV · Foyer</span><h3>Grande TV au-dessus du foyer</h3></span>
+      </button>
+      <button type="button" class="realisation reveler d1" data-categorie="pierre-bois" data-titre="Mur de pierre, écran centré" data-detail="Surface décorative">
+        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=1200&auto=format&fit=crop" alt="Intérieur avec mur texturé et mobilier moderne" loading="lazy">
+        <span class="voile"><span class="categorie">Pierre et bois</span><h3>Mur de pierre, écran centré</h3></span>
+      </button>
+      <button type="button" class="realisation reveler d2" data-categorie="grandes" data-titre="Cinéma maison" data-detail="Grand format, pièce dédiée">
+        <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?q=80&w=1200&auto=format&fit=crop" alt="Écran de télévision dans une pièce sombre" loading="lazy">
+        <span class="voile"><span class="categorie">Grandes TV</span><h3>Cinéma maison</h3></span>
+      </button>
+      <button type="button" class="realisation reveler" data-categorie="pierre-bois" data-titre="Mur d'accent en bois" data-detail="Intégration au décor">
+        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=1200&auto=format&fit=crop" alt="Coin lecture chaleureux avec mur d'accent" loading="lazy">
+        <span class="voile"><span class="categorie">Pierre et bois</span><h3>Mur d'accent en bois</h3></span>
+      </button>
+      <button type="button" class="realisation reveler d1" data-categorie="foyer" data-titre="Le foyer comme point focal" data-detail="Sans meuble TV">
+        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=1200&auto=format&fit=crop" alt="Salon ouvert et lumineux" loading="lazy">
+        <span class="voile"><span class="categorie">Foyer</span><h3>Le foyer comme point focal</h3></span>
+      </button>
+      <button type="button" class="realisation reveler d2" data-categorie="grandes" data-titre="Salon familial, grand écran" data-detail="Au portfolio : 65 pouces à Laval">
+        <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?q=80&w=1200&auto=format&fit=crop" alt="Salon familial avec canapé et TV murale" loading="lazy">
+        <span class="voile"><span class="categorie">Grandes TV</span><h3>Salon familial, grand écran</h3></span>
+      </button>
+    </div>
+    <p class="portfolio-note">Photos d'ambiance à titre d'illustration. Les installations réelles de Vue Claire Experts sont publiées sur sa page Facebook.</p>
+  </div>
+</section>
+
+<section class="processus" id="processus">
+  <div class="conteneur">
+    <span class="surtitre reveler">Déroulement</span>
+    <h2 class="titre-section reveler">Simple, du premier<br>message à l'image finale.</h2>
+    <div class="etapes">
+      <article class="etape reveler"><h3>Vous décrivez le projet</h3><p>Taille de la TV, type de mur, ville : trois informations suffisent pour démarrer la conversation.</p><span class="barre-etape"></span></article>
+      <article class="etape reveler d1"><h3>On regarde le mur</h3><p>Pierre, bois, foyer ou mur standard : la surface décide de l'approche et du positionnement.</p><span class="barre-etape"></span></article>
+      <article class="etape reveler d2"><h3>L'installation</h3><p>Centrage, hauteur et alignement sont réglés pour la pièce et pour votre position d'écoute.</p><span class="barre-etape"></span></article>
+      <article class="etape reveler d3"><h3>Vous regardez</h3><p>L'écran devient le point focal de la pièce — c'est exactement ce que montre le portfolio.</p><span class="barre-etape"></span></article>
+    </div>
+  </div>
+</section>
+
+<section class="zones" id="zones">
+  <div class="conteneur">
+    <span class="surtitre reveler">Zones desservies</span>
+    <h2 class="titre-section reveler">Trois zones, un même<br>souci du détail.</h2>
+    <p class="intro-section reveler">Vue Claire Experts annonce ses services à Montréal, à Laval et sur la Rive-Sud.</p>
+    <div class="grille-zones">
+      <article class="zone-carte reveler">
+        <span class="repere"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="#e8a33d" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" fill="#e8a33d"/></svg></span>
+        <h3>Montréal</h3><p>Condos, maisons et pièces de cinéma : les grandes TV y trouvent leur mur, même quand l'espace est compté.</p>
+      </article>
+      <article class="zone-carte reveler d1">
+        <span class="repere"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="#e8a33d" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" fill="#e8a33d"/></svg></span>
+        <h3>Laval</h3><p>Le portfolio y montre notamment une TV de 65 pouces installée au mur, dans un salon familial.</p>
+      </article>
+      <article class="zone-carte reveler d2">
+        <span class="repere"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="#e8a33d" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" fill="#e8a33d"/></svg></span>
+        <h3>Rive-Sud</h3><p>Salons ouverts, foyers et murs décoratifs : l'écran s'intègre à la pièce plutôt que de la dominer.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="conteneur faq-grille">
+    <div>
+      <span class="surtitre reveler">Questions fréquentes</span>
+      <h2 class="titre-section reveler">Avant de percer,<br>on répond.</h2>
+      <p class="intro-section reveler">Une autre question? Écrivez à Vue Claire Experts sur Messenger avec une photo de votre mur.</p>
+      <p style="margin-top:28px" class="reveler"><a class="bouton" href="https://www.facebook.com/profile.php?id=61574305568933" target="_blank" rel="noopener">Écrire sur Messenger</a></p>
+    </div>
+    <div class="accordeon reveler d1">
+      <div class="question">
+        <button type="button" aria-expanded="false">Installez-vous les très grandes TV?<span class="signe">+</span></button>
+        <div class="reponse"><p>Oui. Le portfolio de Vue Claire Experts montre notamment une TV de 85 pouces installée au-dessus d'un foyer, ainsi que des installations de plusieurs grandes TV dans une même résidence.</p></div>
+      </div>
+      <div class="question">
+        <button type="button" aria-expanded="false">Pouvez-vous installer une TV au-dessus d'un foyer?<span class="signe">+</span></button>
+        <div class="reponse"><p>Oui, c'est l'une des installations mises de l'avant dans le portfolio. La hauteur et le centrage sont choisis selon la pièce et la position d'écoute.</p></div>
+      </div>
+      <div class="question">
+        <button type="button" aria-expanded="false">Et sur un mur de pierre ou de bois?<span class="signe">+</span></button>
+        <div class="reponse"><p>Oui. Des installations sur murs de pierre et de bois figurent au portfolio, y compris de grandes TV sur mur de pierre. Décrivez votre surface dans la demande de soumission.</p></div>
+      </div>
+      <div class="question">
+        <button type="button" aria-expanded="false">Quelles zones desservez-vous?<span class="signe">+</span></button>
+        <div class="reponse"><p>Montréal, Laval et la Rive-Sud, tel qu'annoncé par Vue Claire Experts.</p></div>
+      </div>
+      <div class="question">
+        <button type="button" aria-expanded="false">Comment demander une soumission?<span class="signe">+</span></button>
+        <div class="reponse"><p>Par le formulaire ci-dessous ou directement sur Messenger : indiquez la taille de la TV, le type de mur et votre ville. Une photo du mur aide à préparer la réponse.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soumission" id="soumission">
+  <div class="conteneur">
+    <div class="soumission-cadre reveler">
+      <div class="soumission-visuel">
+        <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?q=80&w=1400&auto=format&fit=crop" alt="Salon moderne prêt pour une installation TV murale" loading="lazy">
+        <div class="texte">
+          <span class="surtitre">Demande de soumission</span>
+          <h2>Votre mur est prêt.<br>Votre TV aussi.</h2>
+          <p>Trois informations pour démarrer : la taille de l'écran, le type de mur et votre ville.</p>
+        </div>
+      </div>
+      <div class="soumission-formulaire">
+        <h3>Décrivez votre installation</h3>
+        <p>Montréal, Laval et Rive-Sud. Réponse par Messenger.</p>
+        <form id="formulaireSoumission" novalidate>
+          <div class="deux-champs">
+            <div class="champ"><label for="champNom">Nom</label><input id="champNom" name="nom" type="text" autocomplete="name" placeholder="Votre nom"></div>
+            <div class="champ"><label for="champVille">Ville</label>
+              <select id="champVille" name="ville">
+                <option value="">Choisir</option><option>Montréal</option><option>Laval</option><option>Rive-Sud</option><option>Autre</option>
+              </select>
+            </div>
+          </div>
+          <div class="deux-champs">
+            <div class="champ"><label for="champTaille">Taille de la TV</label>
+              <select id="champTaille" name="taille">
+                <option value="">Choisir</option><option>43 à 55 po</option><option>65 po</option><option>75 po</option><option>85 po</option><option>Plus de 85 po</option><option>À déterminer</option>
+              </select>
+            </div>
+            <div class="champ"><label for="champMur">Type de mur</label>
+              <select id="champMur" name="mur">
+                <option value="">Choisir</option><option>Mur standard</option><option>Au-dessus du foyer</option><option>Mur de pierre</option><option>Mur de bois</option><option>Autre surface</option>
+              </select>
+            </div>
+          </div>
+          <div class="champ"><label for="champMessage">Votre projet</label><textarea id="champMessage" name="message" placeholder="Ex. : TV de 75 po au-dessus du foyer, salon ouvert. Je peux envoyer une photo du mur."></textarea></div>
+          <button class="bouton" type="submit" style="width:100%">Préparer ma demande</button>
+          <div class="formulaire-note" id="formulaireNote" role="status"></div>
+        </form>
+        <div class="ou-messenger">ou directement</div>
+        <a class="bouton-fantome bouton-messenger" href="https://www.facebook.com/profile.php?id=61574305568933" target="_blank" rel="noopener">Écrire à Vue Claire Experts sur Messenger</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="conteneur">
+    <div class="pied-grille">
+      <div>
+        <a class="logo" href="#accueil" aria-label="Vue Claire Experts — retour en haut">
+          <span class="logo-marque"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M6 35 C 30 8, 90 8, 114 35 C 90 62, 30 62, 6 35 Z" fill="none" stroke="#0c1118" stroke-width="8" stroke-linecap="round"/><circle cx="60" cy="35" r="14" fill="#0c1118"/></svg></span>
+          <span class="logo-texte"><strong>Vue Claire <span>Experts</span></strong><small>Installation TV murale</small></span>
+        </a>
+        <p>Installation TV murale : grandes TV, au-dessus du foyer, murs de pierre et de bois. Montréal, Laval et Rive-Sud.</p>
+      </div>
+      <div class="pied-liens">
+        <div><h4>Explorer</h4><a href="#services">Services</a><a href="#simulateur">Simulateur</a><a href="#realisations">Réalisations</a><a href="#zones">Zones desservies</a></div>
+        <div><h4>Contact</h4><a href="#soumission">Demande de soumission</a><a href="https://www.facebook.com/profile.php?id=61574305568933" target="_blank" rel="noopener">Page Facebook</a><a href="https://www.facebook.com/profile.php?id=61574305568933" target="_blank" rel="noopener">Messenger</a></div>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <span>© <span id="annee"></span> Vue Claire Experts — Montréal · Laval · Rive-Sud</span>
+      <span>Photos d'ambiance : Unsplash</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu de la réalisation">
+  <button type="button" class="fermer-lightbox" id="fermerLightbox" aria-label="Fermer l'aperçu">×</button>
+  <figure>
+    <img id="lightboxImage" src="" alt="">
+    <figcaption><span id="lightboxTitre"></span><small id="lightboxDetail"></small></figcaption>
+  </figure>
+</div>
+
+<button type="button" class="retour-haut" id="retourHaut" aria-label="Retour en haut de la page">↑</button>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Loader : sortie propre, failsafe CSS en réserve */
+  var loader = document.getElementById("loader");
+  function fermerLoader() {
+    if (loader && !loader.classList.contains("sortie")) {
+      loader.classList.add("sortie");
+      setTimeout(function () { if (loader.parentNode) { loader.parentNode.removeChild(loader); } }, 700);
+    }
+  }
+  window.addEventListener("load", function () { setTimeout(fermerLoader, 1150); });
+  setTimeout(fermerLoader, 2600);
+
+  /* En-tête + retour en haut + parallaxe héros */
+  var entete = document.getElementById("entete");
+  var retourHaut = document.getElementById("retourHaut");
+  var herosImage = document.getElementById("herosImage");
+  var ticking = false;
+  function surDefilement() {
+    var y = window.scrollY || window.pageYOffset;
+    entete.classList.toggle("defile", y > 40);
+    retourHaut.classList.toggle("visible", y > 700);
+    if (herosImage && y < window.innerHeight * 1.2) {
+      herosImage.style.transform = "translateY(" + (y * 0.16) + "px) scale(1.04)";
+    }
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(surDefilement); }
+  }, { passive: true });
+  surDefilement();
+  retourHaut.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  /* Révélations au défilement */
+  var observateur = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (entree) {
+      if (entree.isIntersecting) {
+        entree.target.classList.add("visible");
+        observateur.unobserve(entree.target);
+      }
+    });
+  }, { threshold: 0.14, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".reveler").forEach(function (el) { observateur.observe(el); });
+
+  /* Bande défilante : duplication pour boucle sans couture */
+  var piste = document.getElementById("pisteDefilement");
+  if (piste) { piste.innerHTML += piste.innerHTML; }
+
+  /* Simulateur taille + mur */
+  var murs = {
+    standard: {
+      fond: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=1600&auto=format&fit=crop",
+      legende: "Mur standard — salon",
+      note: "un format de salon très répandu — le portfolio montre d'ailleurs une TV de 65 pouces installée à Laval."
+    },
+    foyer: {
+      fond: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop",
+      legende: "Au-dessus du foyer",
+      note: "le foyer devient le point focal — le portfolio montre une TV de 85 pouces installée au-dessus d'un foyer."
+    },
+    pierre: {
+      fond: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1600&auto=format&fit=crop",
+      legende: "Mur de pierre",
+      note: "une surface décorative qui demande une approche adaptée — des grandes TV sur mur de pierre figurent au portfolio."
+    },
+    bois: {
+      fond: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600&auto=format&fit=crop",
+      legende: "Mur de bois",
+      note: "le bois donne le caractère, l'écran s'y intègre — alignement et proportions pensés avec le mur."
+    }
+  };
+  var curseur = document.getElementById("curseurTaille");
+  var sortie = document.getElementById("sortieTaille");
+  var tvSim = document.getElementById("tvSim");
+  var tvTaille = document.getElementById("tvTaille");
+  var sceneFond = document.getElementById("sceneFond");
+  var sceneLegende = document.getElementById("sceneLegende");
+  var simNote = document.getElementById("simNote");
+  var murActuel = "standard";
+  var nomsMurs = { standard: "sur mur standard", foyer: "au-dessus du foyer", pierre: "sur mur de pierre", bois: "sur mur de bois" };
+
+  function majSimulateur() {
+    var taille = parseInt(curseur.value, 10);
+    var pct = ((taille - 43) / (98 - 43)) * 100;
+    curseur.style.setProperty("--remplissage", pct + "%");
+    sortie.textContent = taille + " po";
+    tvTaille.textContent = taille + " po";
+    var largeur = 30 + ((taille - 43) / (98 - 43)) * 44;
+    tvSim.style.width = largeur + "%";
+    tvSim.style.height = (largeur * 0.5625 * 1.6) + "%";
+    simNote.innerHTML = "<strong>" + taille + " po " + nomsMurs[murActuel] + " :</strong> " + murs[murActuel].note;
+  }
+  curseur.addEventListener("input", majSimulateur);
+  document.querySelectorAll(".choix-mur").forEach(function (bouton) {
+    bouton.addEventListener("click", function () {
+      document.querySelectorAll(".choix-mur").forEach(function (b) { b.classList.remove("actif"); });
+      bouton.classList.add("actif");
+      murActuel = bouton.getAttribute("data-mur");
+      sceneFond.style.opacity = "0.25";
+      var nouvelle = new Image();
+      nouvelle.onload = function () {
+        sceneFond.src = murs[murActuel].fond;
+        sceneFond.style.opacity = "1";
+      };
+      nouvelle.src = murs[murActuel].fond;
+      sceneLegende.textContent = murs[murActuel].legende;
+      majSimulateur();
+    });
+  });
+  majSimulateur();
+
+  /* Le bouton du simulateur pré-remplit la demande */
+  document.getElementById("boutonSim").addEventListener("click", function () {
+    var taille = parseInt(curseur.value, 10);
+    var selectTaille = document.getElementById("champTaille");
+    var selectMur = document.getElementById("champMur");
+    if (taille <= 55) { selectTaille.value = "43 à 55 po"; }
+    else if (taille <= 70) { selectTaille.value = "65 po"; }
+    else if (taille <= 80) { selectTaille.value = "75 po"; }
+    else if (taille <= 90) { selectTaille.value = "85 po"; }
+    else { selectTaille.value = "Plus de 85 po"; }
+    var valeursMur = { standard: "Mur standard", foyer: "Au-dessus du foyer", pierre: "Mur de pierre", bois: "Mur de bois" };
+    selectMur.value = valeursMur[murActuel];
+  });
+
+  /* Filtres du portfolio */
+  document.querySelectorAll(".filtre").forEach(function (filtre) {
+    filtre.addEventListener("click", function () {
+      document.querySelectorAll(".filtre").forEach(function (f) { f.classList.remove("actif"); });
+      filtre.classList.add("actif");
+      var choix = filtre.getAttribute("data-filtre");
+      document.querySelectorAll(".realisation").forEach(function (carte) {
+        var categories = (carte.getAttribute("data-categorie") || "").split(" ");
+        var montrer = choix === "tout" || categories.indexOf(choix) !== -1;
+        carte.classList.toggle("masquee", !montrer);
+        if (montrer) { carte.classList.add("visible"); }
+      });
+    });
+  });
+
+  /* Lightbox */
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImage = document.getElementById("lightboxImage");
+  var lightboxTitre = document.getElementById("lightboxTitre");
+  var lightboxDetail = document.getElementById("lightboxDetail");
+  function fermerLightbox() {
+    lightbox.classList.remove("ouverte");
+    document.body.style.overflow = "";
+  }
+  document.querySelectorAll(".realisation").forEach(function (carte) {
+    carte.addEventListener("click", function () {
+      var img = carte.querySelector("img");
+      lightboxImage.src = img.src.replace("w=1200", "w=1800");
+      lightboxImage.alt = img.alt;
+      lightboxTitre.textContent = carte.getAttribute("data-titre") || "";
+      lightboxDetail.textContent = carte.getAttribute("data-detail") || "";
+      lightbox.classList.add("ouverte");
+      document.body.style.overflow = "hidden";
+    });
+  });
+  document.getElementById("fermerLightbox").addEventListener("click", fermerLightbox);
+  lightbox.addEventListener("click", function (e) { if (e.target === lightbox) { fermerLightbox(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { fermerLightbox(); } });
+
+  /* Accordéon FAQ */
+  document.querySelectorAll(".question").forEach(function (question) {
+    var bouton = question.querySelector("button");
+    var reponse = question.querySelector(".reponse");
+    bouton.addEventListener("click", function () {
+      var dejaOuverte = question.classList.contains("ouverte");
+      document.querySelectorAll(".question.ouverte").forEach(function (q) {
+        q.classList.remove("ouverte");
+        q.querySelector(".reponse").style.maxHeight = "0px";
+        q.querySelector("button").setAttribute("aria-expanded", "false");
+      });
+      if (!dejaOuverte) {
+        question.classList.add("ouverte");
+        reponse.style.maxHeight = reponse.scrollHeight + "px";
+        bouton.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  /* Formulaire neutralisé : aucune transmission, résumé prêt à copier vers Messenger */
+  var formulaire = document.getElementById("formulaireSoumission");
+  var note = document.getElementById("formulaireNote");
+  formulaire.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nom = document.getElementById("champNom").value.trim();
+    var ville = document.getElementById("champVille").value;
+    var taille = document.getElementById("champTaille").value;
+    var mur = document.getElementById("champMur").value;
+    var message = document.getElementById("champMessage").value.trim();
+    var morceaux = [];
+    if (nom) { morceaux.push("Nom : " + nom); }
+    if (ville) { morceaux.push("Ville : " + ville); }
+    if (taille) { morceaux.push("TV : " + taille); }
+    if (mur) { morceaux.push("Mur : " + mur); }
+    if (message) { morceaux.push("Projet : " + message); }
+    var resume = morceaux.length ? morceaux.join(" · ") : "Décrivez votre projet ci-dessus.";
+    note.innerHTML = "<strong>Demande préparée (aperçu).</strong> Ce formulaire de démonstration ne transmet rien. Copiez ce résumé dans Messenger pour l'envoyer à Vue Claire Experts :<br><br>" + resume.replace(/</g, "&lt;");
+    note.classList.add("visible");
+    note.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  document.getElementById("annee").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
