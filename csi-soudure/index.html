@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSI Soudure Mobile — Caron Solutions Industrielles | Soudure, réparation et fabrication à Sherbrooke, Estrie</title>
+<meta name="description" content="Caron Solutions Industrielles (CSI Soudure Mobile), Sherbrooke en Estrie : soudure, réparation, assemblage et fabrication, réparation d'équipement de travail et d'équipement de déneigement. Nouveau service de soudure mobile annoncé dès février 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--acier:#0b0d10;--a2:#12161c;--a3:#1b212b;--acier-clair:#8fa0b3;--etincelle:#ff7a00;--e2:#ffa02e;--braise:#ff4d00;--blanc:#f5f2ec;--b2:#e9e4d8;--encre:#14181e;--gris:#5d6672;--gc:#aeb9c6;--ligne:rgba(20,24,30,.14);--lc:rgba(245,242,236,.15);--ombre:0 30px 70px rgba(4,6,10,.42);--od:0 14px 36px rgba(10,14,20,.14);--ft:"Archivo",system-ui,sans-serif;--fx:"Inter",system-ui,sans-serif;--fm:"Space Grotesk",ui-monospace,monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:var(--fx);color:var(--encre);background:var(--blanc);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}::selection{background:var(--etincelle);color:#fff}
+h1,h2,h3,h4{font-family:var(--ft);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase}
+.conteneur{width:min(1240px,92%);margin:0 auto}
+:focus-visible{outline:3px solid var(--etincelle);outline-offset:3px;border-radius:6px}
+.cordon{height:12px;background:repeating-linear-gradient(-45deg,var(--etincelle) 0 16px,var(--acier) 16px 32px)}
+/* ============ LOADER ============ */
+#loader{position:fixed;inset:0;z-index:3000;background:radial-gradient(920px 580px at 50% 32%,#232b36,var(--acier) 74%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:var(--blanc);animation:loaderFailsafe .6s ease 3.2s forwards;overflow:hidden}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#loader.sortie{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility .55s}
+.loader-arc{position:relative;width:210px;height:120px}
+.loader-arc svg{width:100%;height:100%;overflow:visible}
+.torche{animation:torcheBouge 1.1s ease-in-out infinite;transform-origin:78% 22%}
+@keyframes torcheBouge{0%,100%{transform:rotate(0deg) translate(0,0)}50%{transform:rotate(-4deg) translate(-3px,2px)}}
+.etincelle-pt{animation:jaillit .85s ease-out infinite}
+@keyframes jaillit{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.arc-flash{animation:flashArc .5s ease-in-out infinite}
+@keyframes flashArc{0%,100%{opacity:.35}50%{opacity:1}}
+.loader-nom{font-family:var(--ft);font-weight:900;font-size:clamp(44px,9vw,68px);text-transform:uppercase;text-align:center;line-height:.95;letter-spacing:.01em}
+.loader-nom span{color:var(--etincelle)}
+.loader-nom small{display:block;font-family:var(--fm);font-weight:500;font-size:clamp(10.5px,2.6vw,14px);letter-spacing:.34em;color:var(--gc);margin-top:12px;text-transform:uppercase}
+.cordon-loader{width:min(320px,74vw);height:10px;background:rgba(245,242,236,.12);overflow:hidden;position:relative;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.cordon-loader i{position:absolute;inset:0;width:42%;background:linear-gradient(90deg,var(--braise),var(--e2));animation:cordonAvance 1.05s ease-in-out infinite}
+@keyframes cordonAvance{0%{transform:translateX(-115%)}100%{transform:translateX(270%)}}
+/* ============ HEADER ============ */
+header{position:fixed;top:0;left:0;right:0;z-index:900;transition:background .3s,box-shadow .3s}
+header.plein{background:rgba(11,13,16,.94);backdrop-filter:blur(14px);box-shadow:0 10px 34px rgba(0,0,0,.34)}
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;flex-wrap:nowrap}
+.logo{display:flex;align-items:center;gap:11px;color:var(--blanc);white-space:nowrap;min-width:0}
+.logo-badge{background:linear-gradient(135deg,var(--e2),var(--braise));color:#fff;font-family:var(--ft);font-weight:900;font-size:19px;padding:8px 10px;clip-path:polygon(0 0,100% 0,100% 70%,74% 100%,0 100%);line-height:1}
+.logo b{font-family:var(--ft);font-weight:900;font-size:20px;text-transform:uppercase;line-height:1;white-space:nowrap}
+.logo b span{color:var(--etincelle)}
+.logo small{display:block;font-family:var(--fm);font-size:9px;letter-spacing:.27em;color:var(--gc);text-transform:uppercase;margin-top:3px;white-space:nowrap}
+nav{display:flex;gap:26px;color:var(--blanc);font-weight:600;font-size:14.5px}
+nav a{opacity:.88}nav a:hover{opacity:1;color:var(--e2)}
+.cta-header{display:inline-flex;align-items:center;gap:8px;background:var(--etincelle);color:#fff;font-weight:800;padding:11px 18px;border-radius:4px;white-space:nowrap;font-size:15px;box-shadow:0 10px 26px rgba(255,122,0,.35)}
+.cta-header:hover{background:var(--e2)}
+@media(max-width:920px){nav{display:none}.logo b{font-size:16px}.logo small{font-size:8px;letter-spacing:.19em}.cta-header{padding:9px 12px;font-size:13.5px}.logo-badge{font-size:16px;padding:7px 8px}}
+@media(max-width:400px){.logo small{display:none}.cta-header{font-size:12.5px;padding:8px 10px}}
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--blanc);overflow:hidden;background:var(--acier)}
+.hero-fond{position:absolute;inset:-12% 0;background:url('https://images.unsplash.com/photo-1565043666747-69f6646db940?w=1900&q=80') center/cover;will-change:transform}
+.hero-voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,16,.66),rgba(11,13,16,.2) 42%,rgba(11,13,16,.93) 92%),linear-gradient(90deg,rgba(11,13,16,.55),transparent 60%)}
+#etincelles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hero-grille{position:absolute;inset:0;background-image:linear-gradient(rgba(245,242,236,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(245,242,236,.045) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(180deg,transparent,#000 32%,#000 68%,transparent)}
+.hero-contenu{position:relative;z-index:2;padding:152px 0 58px;width:min(1240px,92%);margin:0 auto}
+.surtitle{display:inline-flex;align-items:center;gap:10px;font-family:var(--fm);letter-spacing:.25em;text-transform:uppercase;font-size:11.5px;color:#ffd9b3;border:1px solid rgba(255,160,46,.55);padding:8px 14px;background:rgba(11,13,16,.5);backdrop-filter:blur(6px)}
+.surtitle::before{content:"";width:8px;height:8px;background:var(--etincelle);animation:clignote 1.6s ease-in-out infinite}
+@keyframes clignote{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{font-size:clamp(40px,7.4vw,92px);font-weight:900;margin:22px 0 16px;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--etincelle)}
+.hero p{font-size:clamp(16px,2vw,19px);max-width:58ch;color:#efe9dd}
+.hero p b{color:#fff}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;padding:16px 26px;border-radius:4px;font-size:16px;transition:transform .2s,background .2s;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+.btn:hover{transform:translateY(-2px)}
+.btn-orange{background:var(--etincelle);color:#fff;box-shadow:0 16px 36px rgba(255,122,0,.35)}
+.btn-orange:hover{background:var(--e2)}
+.btn-contour{border:2px solid rgba(245,242,236,.6);color:var(--blanc);background:rgba(11,13,16,.35);backdrop-filter:blur(6px)}
+.hero-faits{display:flex;flex-wrap:wrap;margin-top:44px;border-top:1px solid var(--lc)}
+.hero-faits div{padding:16px 26px 4px 0;margin-right:26px}
+.hero-faits b{font-family:var(--ft);font-size:21px;display:block;line-height:1.1;text-transform:uppercase}
+.hero-faits span{font-size:13px;color:var(--gc);text-transform:uppercase;letter-spacing:.12em}
+/* ============ MARQUEE ============ */
+.marquee{background:linear-gradient(90deg,var(--braise),var(--etincelle),var(--e2));color:#fff;overflow:hidden;padding:13px 0;transform:rotate(-.6deg) scale(1.02)}
+.marquee-piste{display:flex;gap:44px;white-space:nowrap;font-family:var(--ft);font-weight:800;text-transform:uppercase;font-size:16px;animation:defile 28s linear infinite;width:max-content}
+@keyframes defile{to{transform:translateX(-50%)}}
+/* ============ SECTIONS ============ */
+section{padding:96px 0}
+.kicker{font-family:var(--fm);letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--etincelle);font-weight:700}
+h2.titre{font-size:clamp(32px,4.6vw,54px);font-weight:900;margin:14px 0 16px;max-width:21ch}
+.intro{max-width:66ch;color:var(--gris);font-size:17px}
+.sombre{background:var(--acier);color:var(--blanc)}
+.sombre .intro{color:var(--gc)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.25,1)}
+.reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.marquee-piste,.torche,.etincelle-pt,.cordon-loader i{animation:none}}
+/* ============ SERVICES ============ */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+@media(max-width:1020px){.services{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.services{grid-template-columns:1fr}}
+.carte{background:#fff;border:1px solid var(--ligne);overflow:hidden;box-shadow:var(--od);transition:transform .3s,box-shadow .3s;position:relative}
+.carte:hover{transform:translateY(-6px);box-shadow:var(--ombre)}
+.carte .ph{height:218px;overflow:hidden;position:relative}
+.carte .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.25,1)}
+.carte:hover .ph img{transform:scale(1.08)}
+.carte .ph::after{content:"";position:absolute;inset:auto 0 0 0;height:64px;background:linear-gradient(transparent,rgba(11,13,16,.55))}
+.carte .num{position:absolute;top:14px;left:14px;z-index:2;background:var(--acier);color:var(--e2);font-family:var(--fm);font-weight:700;padding:6px 12px;font-size:14px;letter-spacing:.14em}
+.carte .corps{padding:24px 26px 28px}
+.carte h3{font-size:22px;font-weight:900;margin-bottom:9px}
+.carte p{color:var(--gris);font-size:15.5px}
+.carte ul{list-style:none;margin-top:15px;display:grid;gap:8px}
+.carte li{padding-left:26px;position:relative;font-weight:600;font-size:14.5px}
+.carte li::before{content:"";position:absolute;left:0;top:8px;width:14px;height:4px;background:var(--etincelle)}
+.carte .lien-service{display:inline-block;margin-top:18px;font-weight:800;color:var(--braise);font-size:14.5px;text-transform:uppercase;letter-spacing:.06em}
+.carte .lien-service:hover{color:var(--etincelle)}
+/* ============ ANNONCE FÉVRIER 2027 ============ */
+.annonce{position:relative;overflow:hidden;background:linear-gradient(120deg,#1a1208,var(--acier) 62%);color:var(--blanc)}
+.annonce::before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1590959651373-a3db0f38a961?w=1700&q=80') center/cover;opacity:.34}
+.annonce::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,13,16,.92),rgba(11,13,16,.45) 70%,rgba(11,13,16,.25))}
+.annonce .conteneur{position:relative;z-index:2}
+.annonce-grille{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+@media(max-width:900px){.annonce-grille{grid-template-columns:1fr}}
+.annonce h2{font-size:clamp(32px,4.8vw,56px);font-weight:900;margin:14px 0 16px;max-width:18ch}
+.annonce h2 em{font-style:normal;color:var(--etincelle)}
+.annonce p{color:#e8e1d2;font-size:17px;max-width:58ch}
+.badge-date{background:rgba(11,13,16,.72);border:1px solid rgba(255,160,46,.6);backdrop-filter:blur(8px);padding:30px;text-align:center;box-shadow:var(--ombre)}
+.badge-date .mois{font-family:var(--fm);letter-spacing:.32em;text-transform:uppercase;color:var(--e2);font-size:13px}
+.badge-date .annee{font-family:var(--ft);font-weight:900;font-size:clamp(58px,8vw,84px);line-height:1;margin:8px 0}
+.badge-date p{font-size:15px;color:var(--gc);margin:0 auto}
+.badge-date .btn{margin-top:20px;width:100%;justify-content:center}
+/* ============ PROCESSUS ============ */
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+@media(max-width:980px){.etapes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.etapes{grid-template-columns:1fr}}
+.etape{border-top:3px solid var(--etincelle);padding-top:20px}
+.etape .n{font-family:var(--fm);color:var(--etincelle);letter-spacing:.2em;font-size:13px;font-weight:700}
+.etape h3{font-size:20px;font-weight:900;margin:10px 0 8px}
+.etape p{color:var(--gc);font-size:15px}
+.signes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+@media(max-width:980px){.signes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.signes{grid-template-columns:1fr}}
+.signe{border:1px solid var(--ligne);background:#fff;padding:24px;position:relative;overflow:hidden}
+.signe::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:repeating-linear-gradient(-45deg,var(--etincelle) 0 12px,var(--acier) 12px 24px);transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.signe:hover::after{transform:scaleX(1)}
+.signe b{font-family:var(--ft);font-size:19px;text-transform:uppercase;display:block;margin-bottom:8px}
+.signe p{color:var(--gris);font-size:15px}
+/* ============ PRÉPARATEUR DE DEMANDE ============ */
+.prep{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;margin-top:46px;align-items:start}
+@media(max-width:900px){.prep{grid-template-columns:1fr}}
+.panneau{background:#fff;border:1px solid var(--ligne);box-shadow:var(--od);padding:30px}
+.panneau h3{font-size:21px;font-weight:900;margin-bottom:6px}
+.panneau .sous{color:var(--gris);font-size:14.5px;margin-bottom:22px}
+.champ{margin-bottom:24px}
+.champ>span{display:block;font-weight:700;font-size:15px;margin-bottom:10px}
+.choix{display:flex;flex-wrap:wrap;gap:10px}
+.choix button{border:2px solid var(--ligne);background:var(--blanc);padding:11px 16px;font-family:var(--fx);font-weight:700;font-size:14.5px;cursor:pointer;border-radius:4px;transition:all .2s;color:var(--encre)}
+.choix button:hover{border-color:var(--etincelle)}
+.choix button.actif{background:var(--acier);color:var(--blanc);border-color:var(--acier);box-shadow:inset 0 -4px 0 var(--etincelle)}
+.resultat{background:var(--acier);color:var(--blanc);padding:30px;position:sticky;top:96px;box-shadow:var(--ombre)}
+.resultat h3{font-size:20px;font-weight:900;color:#fff}
+.resultat .ligne-r{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--lc);font-size:15px}
+.resultat .ligne-r span{color:var(--gc)}
+.resultat .ligne-r b{text-align:right}
+.resultat .gros{font-family:var(--ft);font-size:clamp(26px,3.6vw,36px);font-weight:900;color:var(--etincelle);line-height:1.08;margin:18px 0 4px;text-transform:uppercase}
+.resultat p{color:var(--gc);font-size:14px}
+.resultat .btn{width:100%;justify-content:center;margin-top:22px}
+@media(max-width:900px){.resultat{position:static}}
+/* ============ GALERIE ============ */
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+@media(max-width:820px){.galerie{grid-template-columns:repeat(2,1fr)}}
+.galerie figure{overflow:hidden;position:relative;cursor:zoom-in;aspect-ratio:4/3;background:var(--a2)}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.25,1)}
+.galerie figure:hover img{transform:scale(1.08)}
+.galerie figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;background:linear-gradient(transparent,rgba(11,13,16,.88));color:var(--blanc);font-family:var(--fm);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+#lightbox{position:fixed;inset:0;z-index:2000;background:rgba(6,8,11,.94);display:none;align-items:center;justify-content:center;padding:24px}
+#lightbox.ouvert{display:flex}
+#lightbox img{max-width:min(1100px,100%);max-height:88vh;object-fit:contain;box-shadow:var(--ombre)}
+#lbFermer{position:absolute;top:18px;right:18px;background:var(--etincelle);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:22px;font-weight:900;cursor:pointer}
+/* ============ ZONE ============ */
+.zone-grille{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:44px;align-items:center}
+@media(max-width:900px){.zone-grille{grid-template-columns:1fr}}
+.zone-photo{position:relative;overflow:hidden;box-shadow:var(--ombre)}
+.zone-photo img{width:100%;height:100%;min-height:360px;object-fit:cover}
+.zone-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 22px 16px;background:linear-gradient(transparent,rgba(11,13,16,.9));color:var(--blanc);font-family:var(--fm);letter-spacing:.16em;text-transform:uppercase;font-size:12.5px}
+.villes{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.villes span{border:2px solid var(--ligne);background:#fff;padding:9px 15px;font-weight:700;font-size:14.5px;border-radius:99px}
+.villes span.fort{background:var(--acier);color:var(--blanc);border-color:var(--acier);box-shadow:inset 0 -3px 0 var(--etincelle)}
+/* ============ FAQ + FORM ============ */
+.faq{display:grid;gap:14px;margin-top:42px;max-width:860px}
+details{background:#fff;border:1px solid var(--ligne);padding:20px 24px}
+summary{font-family:var(--ft);font-weight:800;text-transform:uppercase;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--etincelle);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--gris);margin-top:12px}
+.form-grille{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;margin-top:46px;align-items:start}
+@media(max-width:900px){.form-grille{grid-template-columns:1fr}}
+.contact-carte{background:var(--a2);border:1px solid var(--lc);padding:30px}
+.contact-carte .ligne-c{padding:14px 0;border-bottom:1px solid var(--lc)}
+.contact-carte span{display:block;font-family:var(--fm);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gc);margin-bottom:4px}
+.contact-carte b{font-size:18px}
+.contact-carte a{color:var(--e2);font-weight:800}
+.contact-carte .btn{margin-top:22px;width:100%;justify-content:center}
+form{background:#fff;color:var(--encre);padding:30px;box-shadow:var(--ombre)}
+form h3{font-size:22px;font-weight:900;margin-bottom:6px}
+form .sous{color:var(--gris);font-size:14.5px;margin-bottom:20px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.f2{grid-template-columns:1fr}}
+form label{display:block;font-weight:700;font-size:14px;margin-bottom:14px}
+form input,form select,form textarea{width:100%;margin-top:6px;border:2px solid var(--ligne);background:var(--blanc);padding:13px 14px;font-family:var(--fx);font-size:16px;border-radius:4px;color:var(--encre)}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--etincelle);outline:none}
+form .btn{width:100%;justify-content:center;border:0;cursor:pointer;font-family:var(--fx)}
+#resume-form{display:none;margin-top:18px;background:#fff3e8;border-left:5px solid var(--etincelle);padding:16px 18px;font-size:15px}
+#resume-form b{text-transform:uppercase;font-family:var(--ft)}
+#resume-form pre{white-space:pre-wrap;font-family:var(--fx);margin:10px 0;font-size:14.5px}
+#resume-form .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#resume-form .actions a,#resume-form .actions button{display:inline-flex;align-items:center;font-weight:800;padding:12px 18px;border-radius:4px;font-size:14.5px;cursor:pointer;border:0;font-family:var(--fx)}
+#btn-copier{background:var(--acier);color:var(--blanc)}
+#btn-messenger-form{background:var(--etincelle);color:#fff}
+footer{background:#07090c;color:var(--gc);padding:52px 0 110px;font-size:14.5px}
+.pied{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+footer b{color:var(--blanc);font-family:var(--ft);text-transform:uppercase}
+footer a{color:var(--e2);font-weight:700}
+.barre-mobile{display:none}
+@media(max-width:820px){
+  section{padding:68px 0}
+  .barre-mobile{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:950;background:rgba(11,13,16,.96);backdrop-filter:blur(10px);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
+  .barre-mobile a{flex:1;text-align:center;font-weight:800;padding:15px 8px;border-radius:4px;font-size:15.5px}
+  .barre-mobile .msg{background:var(--etincelle);color:#fff}
+  .barre-mobile .devis{background:var(--blanc);color:var(--acier)}
+  .hero-contenu{padding-top:128px}
+}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <div class="loader-arc">
+    <svg viewBox="0 0 210 120" fill="none" aria-hidden="true">
+      <g class="torche">
+        <path d="M150 12 L112 58 L124 68 L162 26 Z" fill="#1b212b" stroke="#8fa0b3" stroke-width="2"/>
+        <path d="M112 58 L96 76 L106 84 L124 68 Z" fill="#ff7a00"/>
+        <rect x="146" y="6" width="34" height="16" rx="4" transform="rotate(38 163 14)" fill="#ff4d00"/>
+      </g>
+      <circle class="arc-flash" cx="94" cy="84" r="13" fill="#ffa02e" opacity=".7"/>
+      <circle cx="94" cy="84" r="5" fill="#fff3e0"/>
+      <g fill="#ffa02e">
+        <circle class="etincelle-pt" style="--dx:-46px;--dy:-30px" cx="94" cy="84" r="3"/>
+        <circle class="etincelle-pt" style="--dx:-58px;--dy:8px;animation-delay:.14s" cx="94" cy="84" r="2.6"/>
+        <circle class="etincelle-pt" style="--dx:38px;--dy:-36px;animation-delay:.28s" cx="94" cy="84" r="3"/>
+        <circle class="etincelle-pt" style="--dx:56px;--dy:4px;animation-delay:.42s" cx="94" cy="84" r="2.4"/>
+        <circle class="etincelle-pt" style="--dx:-20px;--dy:-48px;animation-delay:.56s" cx="94" cy="84" r="2.4"/>
+        <circle class="etincelle-pt" style="--dx:16px;--dy:26px;animation-delay:.7s" cx="94" cy="84" r="2.6"/>
+      </g>
+      <path d="M14 104 H196" stroke="#8fa0b3" stroke-width="5"/>
+      <path d="M30 104 q8-9 16 0 q8-9 16 0 q8-9 16 0 q8-9 16 0 q8-9 16 0 q8-9 16 0" stroke="#ff7a00" stroke-width="4" fill="none"/>
+    </svg>
+  </div>
+  <div class="loader-nom">CSI <span>Soudure</span><small>Caron Solutions Industrielles · Estrie</small></div>
+  <div class="cordon-loader"><i></i></div>
+</div>
+
+<header id="entete">
+  <div class="conteneur barre">
+    <a class="logo" href="#haut" aria-label="CSI Soudure Mobile — accueil">
+      <span class="logo-badge">CSI</span>
+      <span><b>Soudure <span>Mobile</span></b><small>Caron Solutions Industrielles</small></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#services">Services</a><a href="#mobile-2027">Mobile 2027</a><a href="#preparer">Préparer ma demande</a><a href="#galerie">Atelier</a><a href="#faq">Questions</a>
+    </nav>
+    <a class="cta-header" href="https://m.me/61591906270585" target="_blank" rel="noopener">Écrire sur Messenger</a>
+  </div>
+</header>
+
+<main id="haut">
+<!-- ============ HERO ============ -->
+<section class="hero" style="padding:0">
+  <div class="hero-fond" id="heroFond"></div>
+  <div class="hero-voile"></div>
+  <div class="hero-grille"></div>
+  <canvas id="etincelles" aria-hidden="true"></canvas>
+  <div class="hero-contenu">
+    <span class="surtitle">Sherbrooke · Estrie · Soudure et fabrication</span>
+    <h1>Le métal brisé, <em>on le remet en service.</em></h1>
+    <p><b>Caron Solutions Industrielles — CSI Soudure Mobile.</b> Soudure, réparation, assemblage et fabrication pour l'équipement de travail et l'équipement de déneigement. Et dès <b>février 2027</b>, un nouveau service de soudure mobile annoncé pour intervenir directement là où votre équipement se trouve.</p>
+    <div class="hero-cta">
+      <a class="btn btn-orange" href="#soumission">Demander une soumission</a>
+      <a class="btn btn-contour" href="#services">Voir les services</a>
+    </div>
+    <div class="hero-faits">
+      <div><b>Soudure</b><span>Réparation et assemblage</span></div>
+      <div><b>Fabrication</b><span>Pièces et structures sur mesure</span></div>
+      <div><b>Équipement</b><span>Travail et déneigement</span></div>
+      <div><b>Février 2027</b><span>Service mobile annoncé</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-piste">
+    <span>Soudure mobile</span><span>·</span><span>Réparation</span><span>·</span><span>Assemblage</span><span>·</span><span>Fabrication</span><span>·</span><span>Équipement de travail</span><span>·</span><span>Équipement de déneigement</span><span>·</span><span>Sherbrooke — Estrie</span><span>·</span>
+    <span>Soudure mobile</span><span>·</span><span>Réparation</span><span>·</span><span>Assemblage</span><span>·</span><span>Fabrication</span><span>·</span><span>Équipement de travail</span><span>·</span><span>Équipement de déneigement</span><span>·</span><span>Sherbrooke — Estrie</span><span>·</span>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="conteneur">
+    <span class="kicker reveal">Services</span>
+    <h2 class="titre reveal">Tout ce qui se soude, se répare et se fabrique</h2>
+    <p class="intro reveal">Un support fissuré, une pièce usée, un assemblage à refaire ou un équipement arrêté en pleine saison : décrivez le problème, envoyez des photos sur Messenger, et on vous dit franchement ce qui peut être fait.</p>
+    <div class="services">
+      <article class="carte reveal">
+        <div class="ph"><span class="num">01</span><img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=1200&q=80" alt="Soudure à l'arc avec gerbe d'étincelles" loading="lazy"></div>
+        <div class="corps">
+          <h3>Soudure et réparation</h3>
+          <p>Fissures, cassures, pièces déformées ou usées : la réparation qui redonne sa solidité à l'acier plutôt que de remplacer la pièce au complet.</p>
+          <ul><li>Réparation de fissures et de cassures</li><li>Renfort de zones affaiblies</li><li>Remise en état de pièces métalliques</li></ul>
+          <a class="lien-service" href="#soumission" data-service="Soudure et réparation">Demander ce service</a>
+        </div>
+      </article>
+      <article class="carte reveal">
+        <div class="ph"><span class="num">02</span><img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=1200&q=80" alt="Tuyauterie et structures métalliques industrielles" loading="lazy"></div>
+        <div class="corps">
+          <h3>Assemblage</h3>
+          <p>Assemblage de structures et d'ensembles métalliques, du support simple à l'ensemble complet prêt à installer.</p>
+          <ul><li>Structures et supports en acier</li><li>Assemblages soudés sur mesure</li><li>Préparation et ajustement des pièces</li></ul>
+          <a class="lien-service" href="#soumission" data-service="Assemblage">Demander ce service</a>
+        </div>
+      </article>
+      <article class="carte reveal">
+        <div class="ph"><span class="num">03</span><img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1200&q=80" alt="Atelier de fabrication métallique" loading="lazy"></div>
+        <div class="corps">
+          <h3>Fabrication sur mesure</h3>
+          <p>Une pièce introuvable, un support qui n'existe pas, une modification à apporter à un équipement : fabrication adaptée à votre besoin réel.</p>
+          <ul><li>Pièces et supports sur mesure</li><li>Modifications d'équipement existant</li><li>Prototypes et pièces uniques</li></ul>
+          <a class="lien-service" href="#soumission" data-service="Fabrication sur mesure">Demander ce service</a>
+        </div>
+      </article>
+      <article class="carte reveal">
+        <div class="ph"><span class="num">04</span><img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?w=1200&q=80" alt="Engrenages et mécanique d'équipement industriel" loading="lazy"></div>
+        <div class="corps">
+          <h3>Équipement de travail</h3>
+          <p>Quand l'équipement arrête, le chantier arrête. Réparation des composantes métalliques de vos équipements de travail pour repartir vite.</p>
+          <ul><li>Bras, supports et châssis</li><li>Pièces d'usure et points d'attache</li><li>Réparations avant la grosse saison</li></ul>
+          <a class="lien-service" href="#soumission" data-service="Réparation d'équipement de travail">Demander ce service</a>
+        </div>
+      </article>
+      <article class="carte reveal">
+        <div class="ph"><span class="num">05</span><img src="https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?w=1200&q=80" alt="Soudeur au travail, masque et étincelles" loading="lazy"></div>
+        <div class="corps">
+          <h3>Équipement de déneigement</h3>
+          <p>Grattes, souffleurs, supports et attaches mis à rude épreuve par l'hiver québécois : réparation et renfort avant que la prochaine bordée arrive.</p>
+          <ul><li>Grattes et lames de déneigement</li><li>Supports, attaches et renforts</li><li>Remise en état hors saison</li></ul>
+          <a class="lien-service" href="#soumission" data-service="Réparation d'équipement de déneigement">Demander ce service</a>
+        </div>
+      </article>
+      <article class="carte reveal">
+        <div class="ph"><span class="num">06</span><img src="https://images.unsplash.com/photo-1590959651373-a3db0f38a961?w=1200&q=80" alt="Soudure mobile sur le terrain" loading="lazy"></div>
+        <div class="corps">
+          <h3>Soudure mobile — dès février 2027</h3>
+          <p>Nouveau service annoncé : la soudure vient à vous. Idéal pour l'équipement trop gros, trop lourd ou impossible à déplacer.</p>
+          <ul><li>Intervention sur votre site</li><li>Équipement immobile ou encombrant</li><li>Signalez votre besoin dès maintenant</li></ul>
+          <a class="lien-service" href="#mobile-2027">En savoir plus</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANNONCE MOBILE 2027 ============ -->
+<section class="annonce" id="mobile-2027">
+  <div class="conteneur">
+    <div class="annonce-grille">
+      <div class="reveal">
+        <span class="kicker">Nouveau service annoncé</span>
+        <h2>La soudure mobile arrive en <em>février 2027</em></h2>
+        <p>CSI Soudure Mobile prépare le lancement de son service de soudure mobile à partir de février 2027. Fini le transport d'équipement lourd jusqu'à l'atelier : l'intervention se fera directement chez vous, sur votre chantier ou dans votre cour, dans le secteur de Sherbrooke et en Estrie.</p>
+        <p style="margin-top:14px">Vous avez déjà un équipement qui attend une réparation impossible à déplacer? Écrivez dès maintenant pour signaler votre besoin et être parmi les premiers servis au lancement.</p>
+        <div class="hero-cta">
+          <a class="btn btn-orange" href="https://m.me/61591906270585" target="_blank" rel="noopener">Signaler mon besoin sur Messenger</a>
+        </div>
+      </div>
+      <div class="badge-date reveal">
+        <div class="mois">Lancement annoncé</div>
+        <div class="annee">FÉV. 2027</div>
+        <p>Service de soudure mobile — Sherbrooke et Estrie. Les demandes reçues d'avance seront traitées en priorité au lancement.</p>
+        <a class="btn btn-orange" href="#soumission">Préparer ma demande</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIGNES ============ -->
+<section>
+  <div class="conteneur">
+    <span class="kicker reveal">Avant que ça casse pour vrai</span>
+    <h2 class="titre reveal">Les signes qu'une réparation s'impose</h2>
+    <p class="intro reveal">Une petite fissure réparée à temps coûte toujours moins cher en temps d'arrêt qu'une pièce arrachée en pleine saison. Surveillez ces signaux sur vos équipements.</p>
+    <div class="signes">
+      <div class="signe reveal"><b>Fissures visibles</b><p>Une ligne fine près d'un cordon de soudure ou d'un point d'attache : c'est là que la prochaine cassure commence.</p></div>
+      <div class="signe reveal"><b>Pièces déformées</b><p>Un support crochi ou une lame tordue force le reste de l'équipement et use les composantes voisines.</p></div>
+      <div class="signe reveal"><b>Jeu et vibrations</b><p>Un assemblage qui bouge ou qui vibre anormalement signale souvent un point de fixation affaibli.</p></div>
+      <div class="signe reveal"><b>Usure avancée</b><p>Épaisseur réduite, trous ovalisés, surfaces grugées : mieux vaut renforcer avant la rupture complète.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESSUS ============ -->
+<section class="sombre">
+  <div class="conteneur">
+    <span class="kicker reveal">Comment ça se passe</span>
+    <h2 class="titre reveal">De la photo à la réparation</h2>
+    <p class="intro reveal">Pas de formulaires compliqués ni d'attente au téléphone : tout commence par un message avec des photos de la pièce ou de l'équipement à réparer.</p>
+    <div class="etapes">
+      <div class="etape reveal"><span class="n">ÉTAPE 01</span><h3>Envoyez des photos</h3><p>Sur Messenger, envoyez des photos nettes de la cassure ou de la pièce, avec une courte description du problème.</p></div>
+      <div class="etape reveal"><span class="n">ÉTAPE 02</span><h3>Évaluation honnête</h3><p>On regarde ce qui peut être réparé, renforcé ou refabriqué, et on vous dit franchement la meilleure option.</p></div>
+      <div class="etape reveal"><span class="n">ÉTAPE 03</span><h3>Soumission claire</h3><p>Vous recevez le détail des travaux proposés avant que quoi que ce soit commence. Aucune surprise.</p></div>
+      <div class="etape reveal"><span class="n">ÉTAPE 04</span><h3>Réparation et retour</h3><p>Les travaux sont réalisés, puis l'équipement repart en service — ou, dès février 2027, la réparation se fait chez vous.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRÉPARATEUR ============ -->
+<section id="preparer">
+  <div class="conteneur">
+    <span class="kicker reveal">Préparateur de demande</span>
+    <h2 class="titre reveal">Décrivez votre besoin en 30 secondes</h2>
+    <p class="intro reveal">Choisissez ce qui correspond à votre situation : le résumé se construit à droite, prêt à joindre à votre demande de soumission plus bas.</p>
+    <div class="prep">
+      <div class="panneau reveal">
+        <h3>Votre situation</h3>
+        <p class="sous">Quatre choix rapides, aucun engagement.</p>
+        <div class="champ"><span>Type de travaux</span>
+          <div class="choix" data-groupe="travaux">
+            <button type="button" class="actif">Réparation</button><button type="button">Assemblage</button><button type="button">Fabrication sur mesure</button><button type="button">Renfort / modification</button>
+          </div>
+        </div>
+        <div class="champ"><span>Équipement concerné</span>
+          <div class="choix" data-groupe="equipement">
+            <button type="button" class="actif">Équipement de travail</button><button type="button">Équipement de déneigement</button><button type="button">Structure / support</button><button type="button">Autre pièce métallique</button>
+          </div>
+        </div>
+        <div class="champ"><span>L'équipement peut-il se déplacer?</span>
+          <div class="choix" data-groupe="mobilite">
+            <button type="button" class="actif">Oui, transportable</button><button type="button">Non, trop gros ou fixe</button><button type="button">À confirmer</button>
+          </div>
+        </div>
+        <div class="champ" style="margin-bottom:0"><span>Échéance souhaitée</span>
+          <div class="choix" data-groupe="echeance">
+            <button type="button">Le plus tôt possible</button><button type="button" class="actif">Dans les prochaines semaines</button><button type="button">Pour février 2027 (mobile)</button><button type="button">Hors saison, sans presse</button>
+          </div>
+        </div>
+      </div>
+      <aside class="resultat reveal" aria-live="polite">
+        <h3>Votre demande en résumé</h3>
+        <div class="ligne-r"><span>Travaux</span><b id="r-travaux">Réparation</b></div>
+        <div class="ligne-r"><span>Équipement</span><b id="r-equipement">Équipement de travail</b></div>
+        <div class="ligne-r"><span>Déplacement</span><b id="r-mobilite">Oui, transportable</b></div>
+        <div class="ligne-r"><span>Échéance</span><b id="r-echeance">Dans les prochaines semaines</b></div>
+        <div class="gros" id="r-verdict">Demande prête à envoyer</div>
+        <p id="r-note">Ajoutez des photos de la pièce à réparer : c'est ce qui permet l'évaluation la plus juste et la plus rapide.</p>
+        <a class="btn btn-orange" href="#soumission">Compléter ma demande</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIE ============ -->
+<section class="sombre" id="galerie">
+  <div class="conteneur">
+    <span class="kicker reveal">L'univers de l'atelier</span>
+    <h2 class="titre reveal">Arc, acier et étincelles</h2>
+    <p class="intro reveal">Un aperçu de l'univers de la soudure et de la fabrication métallique. Touchez une image pour l'agrandir. Pour voir les travaux et les nouvelles de CSI, suivez la page Facebook.</p>
+    <div class="galerie">
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=1200&q=80" alt="Soudure à l'arc, gerbe d'étincelles" loading="lazy"><figcaption>Soudure à l'arc</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?w=1200&q=80" alt="Soudeur portant un masque de protection" loading="lazy"><figcaption>Protection et précision</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1590959651373-a3db0f38a961?w=1200&q=80" alt="Travaux de soudure sur structure métallique" loading="lazy"><figcaption>Structures métalliques</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1200&q=80" alt="Atelier industriel de fabrication" loading="lazy"><figcaption>Fabrication en atelier</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?w=1200&q=80" alt="Engrenages et mécanique lourde" loading="lazy"><figcaption>Mécanique et équipement</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=1200&q=80" alt="Tuyauterie industrielle en acier" loading="lazy"><figcaption>Assemblages industriels</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ZONE ============ -->
+<section id="zone">
+  <div class="conteneur">
+    <span class="kicker reveal">Zone de service</span>
+    <h2 class="titre reveal">Basé à Sherbrooke, au service de l'Estrie</h2>
+    <div class="zone-grille">
+      <figure class="zone-photo reveal">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400&q=80" alt="Structure d'acier en construction" loading="lazy">
+        <figcaption>Sherbrooke · Estrie</figcaption>
+      </figure>
+      <div class="reveal">
+        <p class="intro">Caron Solutions Industrielles dessert le secteur de Sherbrooke et les environs en Estrie. Avec le service de soudure mobile annoncé dès février 2027, les interventions pourront se faire directement sur votre site, sans déplacer l'équipement.</p>
+        <p class="intro" style="margin-top:14px">Votre municipalité n'est pas dans la liste? Écrivez quand même : selon le mandat, le déplacement peut s'organiser.</p>
+        <div class="villes">
+          <span class="fort">Sherbrooke</span><span>Magog</span><span>Coaticook</span><span>Windsor</span><span>East Angus</span><span>Valcourt</span><span>Richmond</span><span>Lennoxville</span><span>Rock Forest</span><span>Bromptonville</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" style="padding-top:20px">
+  <div class="conteneur">
+    <span class="kicker reveal">Questions fréquentes</span>
+    <h2 class="titre reveal">Avant d'écrire</h2>
+    <div class="faq">
+      <details class="reveal"><summary>Comment demander une soumission?</summary><p>Le plus simple : écrivez sur Messenger via la page Facebook de CSI Soudure Mobile, avec des photos de la pièce ou de l'équipement et une courte description. Vous pouvez aussi préparer votre demande avec le formulaire ci-dessous, puis l'envoyer sur Messenger.</p></details>
+      <details class="reveal"><summary>Le service de soudure mobile, c'est pour quand?</summary><p>Le nouveau service de soudure mobile est annoncé à partir de février 2027. Vous pouvez signaler votre besoin dès maintenant pour être parmi les premiers servis au lancement, surtout si votre équipement ne peut pas être déplacé.</p></details>
+      <details class="reveal"><summary>Quels équipements pouvez-vous réparer?</summary><p>Les composantes métalliques d'équipements de travail et d'équipements de déneigement : grattes, supports, attaches, bras, châssis et pièces d'usure. En cas de doute, envoyez des photos : on vous dira franchement si c'est dans nos cordes.</p></details>
+      <details class="reveal"><summary>Faites-vous de la fabrication sur mesure?</summary><p>Oui : pièces uniques, supports, assemblages et modifications d'équipement existant. Décrivez le besoin, les dimensions approximatives et l'usage prévu, et on évalue la faisabilité.</p></details>
+      <details class="reveal"><summary>Quelle zone desservez-vous?</summary><p>Le secteur de Sherbrooke et les environs en Estrie. Pour un mandat plus éloigné, écrivez-nous : selon les travaux, un déplacement peut s'organiser, surtout avec le service mobile dès février 2027.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOUMISSION ============ -->
+<section class="sombre" id="soumission">
+  <div class="conteneur">
+    <span class="kicker reveal">Demande de soumission</span>
+    <h2 class="titre reveal">Parlez-nous de votre projet</h2>
+    <p class="intro reveal">Remplissez le formulaire pour préparer votre demande, puis envoyez-la en un clic sur Messenger avec vos photos. C'est là que tout se passe : réponse directe d'Eric Caron, sans intermédiaire.</p>
+    <div class="form-grille">
+      <div class="contact-carte reveal">
+        <div class="ligne-c"><span>Entreprise</span><b>Caron Solutions Industrielles</b></div>
+        <div class="ligne-c"><span>Nom commercial</span><b>CSI Soudure Mobile</b></div>
+        <div class="ligne-c"><span>Personne-ressource</span><b>Eric Caron</b></div>
+        <div class="ligne-c"><span>Secteur</span><b>Sherbrooke et Estrie</b></div>
+        <div class="ligne-c"><span>Service mobile</span><b>Annoncé dès février 2027</b></div>
+        <div class="ligne-c" style="border-bottom:0"><span>Page Facebook</span><a href="https://www.facebook.com/profile.php?id=61591906270585" target="_blank" rel="noopener">CSI Soudure Mobile sur Facebook</a></div>
+        <a class="btn btn-orange" href="https://m.me/61591906270585" target="_blank" rel="noopener">Écrire sur Messenger</a>
+      </div>
+      <form id="form-soumission" class="reveal" novalidate>
+        <h3>Préparer ma demande</h3>
+        <p class="sous">Ce formulaire prépare votre message. À la fin, vous l'envoyez sur Messenger avec vos photos — rien n'est transmis avant votre envoi.</p>
+        <div class="f2">
+          <label>Votre nom<input type="text" id="f-nom" name="nom" autocomplete="name" placeholder="Ex. : Jean Tremblay" required></label>
+          <label>Entreprise (si applicable)<input type="text" id="f-entreprise" name="entreprise" autocomplete="organization" placeholder="Ex. : Déneigement ABC inc."></label>
+        </div>
+        <div class="f2">
+          <label>Type de travaux
+            <select id="f-type" name="type">
+              <option>Soudure et réparation</option>
+              <option>Assemblage</option>
+              <option>Fabrication sur mesure</option>
+              <option>Réparation d'équipement de travail</option>
+              <option>Réparation d'équipement de déneigement</option>
+              <option>Soudure mobile (dès février 2027)</option>
+              <option>Autre demande</option>
+            </select>
+          </label>
+          <label>Échéance souhaitée
+            <select id="f-echeance" name="echeance">
+              <option>Le plus tôt possible</option>
+              <option selected>Dans les prochaines semaines</option>
+              <option>Pour février 2027 (service mobile)</option>
+              <option>Hors saison, sans presse</option>
+            </select>
+          </label>
+        </div>
+        <label>Ville / secteur<input type="text" id="f-ville" name="ville" placeholder="Ex. : Sherbrooke"></label>
+        <label>Description des travaux<textarea id="f-description" name="description" rows="4" placeholder="Décrivez la pièce ou l'équipement, le problème, les dimensions approximatives..."></textarea></label>
+        <button class="btn btn-orange" type="submit">Préparer mon message</button>
+        <div id="resume-form" role="status">
+          <b>Votre demande est prête</b>
+          <pre id="resume-texte"></pre>
+          <p>Copiez ce message, puis collez-le dans Messenger avec des photos de la pièce ou de l'équipement. C'est l'envoi sur Messenger qui transmet votre demande à Eric Caron.</p>
+          <div class="actions">
+            <button type="button" id="btn-copier">Copier le message</button>
+            <a id="btn-messenger-form" href="https://m.me/61591906270585" target="_blank" rel="noopener">Ouvrir Messenger</a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="cordon" aria-hidden="true"></div>
+<footer>
+  <div class="conteneur pied">
+    <div>
+      <b>CSI Soudure Mobile</b><br>
+      Caron Solutions Industrielles — Eric Caron<br>
+      Soudure, réparation, assemblage et fabrication · Sherbrooke, Estrie
+    </div>
+    <div>
+      <b>Contact</b><br>
+      <a href="https://m.me/61591906270585" target="_blank" rel="noopener">Messenger</a> ·
+      <a href="https://www.facebook.com/profile.php?id=61591906270585" target="_blank" rel="noopener">Page Facebook</a><br>
+      Service de soudure mobile annoncé dès février 2027
+    </div>
+    <div>
+      <b>Services</b><br>
+      Réparation · Assemblage · Fabrication<br>
+      Équipement de travail et de déneigement
+    </div>
+  </div>
+  <div class="conteneur" style="margin-top:30px;font-size:12.5px;opacity:.75">Photos d'ambiance à titre illustratif. Maquette de présentation — les informations de service proviennent des publications de la page Facebook de l'entreprise.</div>
+</footer>
+
+<div class="barre-mobile">
+  <a class="msg" href="https://m.me/61591906270585" target="_blank" rel="noopener">Messenger</a>
+  <a class="devis" href="#soumission">Soumission</a>
+</div>
+
+<div id="lightbox" role="dialog" aria-label="Image agrandie">
+  <button id="lbFermer" aria-label="Fermer">×</button>
+  <img id="lbImage" src="" alt="">
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* Loader : sortie après ~1,4 s, failsafe CSS à 3,2 s */
+  var loader = document.getElementById("loader");
+  function fermerLoader(){ if(loader){ loader.classList.add("sortie"); } }
+  window.addEventListener("load", function(){ setTimeout(fermerLoader, 900); });
+  setTimeout(fermerLoader, 1500);
+
+  /* Header plein au défilement */
+  var entete = document.getElementById("entete");
+  function majEntete(){ entete.classList.toggle("plein", window.scrollY > 40); }
+  window.addEventListener("scroll", majEntete, {passive:true});
+  majEntete();
+
+  /* Parallaxe douce du héros */
+  var fond = document.getElementById("heroFond");
+  var reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(fond && !reduit){
+    window.addEventListener("scroll", function(){
+      var y = window.scrollY;
+      if(y < window.innerHeight){ fond.style.transform = "translateY(" + (y * 0.28) + "px)"; }
+    }, {passive:true});
+  }
+
+  /* Étincelles du héros (canvas) */
+  var canvas = document.getElementById("etincelles");
+  if(canvas && !reduit){
+    var ctx = canvas.getContext("2d");
+    var particules = [];
+    function dimensionner(){ canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; }
+    dimensionner();
+    window.addEventListener("resize", dimensionner);
+    function nouvelle(){
+      return {
+        x: Math.random() * canvas.width,
+        y: canvas.height * (0.45 + Math.random() * 0.55),
+        vx: (Math.random() - 0.5) * 1.6,
+        vy: -(0.6 + Math.random() * 2.2),
+        vie: 0,
+        max: 50 + Math.random() * 90,
+        r: 0.8 + Math.random() * 2.1
+      };
+    }
+    for(var i = 0; i < 70; i++){ var p = nouvelle(); p.vie = Math.random() * p.max; particules.push(p); }
+    function animer(){
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for(var j = 0; j < particules.length; j++){
+        var q = particules[j];
+        q.vie++; q.x += q.vx; q.y += q.vy; q.vy += 0.012;
+        var alpha = Math.max(0, 1 - q.vie / q.max);
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, q.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255," + (140 + Math.floor(alpha * 80)) + ",30," + (alpha * 0.85) + ")";
+        ctx.fill();
+        if(q.vie >= q.max){ particules[j] = nouvelle(); }
+      }
+      if(window.scrollY < window.innerHeight){ requestAnimationFrame(animer); }
+      else { setTimeout(function(){ requestAnimationFrame(animer); }, 400); }
+    }
+    requestAnimationFrame(animer);
+  }
+
+  /* Révélation au défilement */
+  var observateur = new IntersectionObserver(function(entrees){
+    entrees.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add("visible"); observateur.unobserve(e.target); }
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll(".reveal").forEach(function(el){ observateur.observe(el); });
+
+  /* Préparateur de demande */
+  var etat = {
+    travaux: "Réparation",
+    equipement: "Équipement de travail",
+    mobilite: "Oui, transportable",
+    echeance: "Dans les prochaines semaines"
+  };
+  function majResume(){
+    document.getElementById("r-travaux").textContent = etat.travaux;
+    document.getElementById("r-equipement").textContent = etat.equipement;
+    document.getElementById("r-mobilite").textContent = etat.mobilite;
+    document.getElementById("r-echeance").textContent = etat.echeance;
+    var verdict = document.getElementById("r-verdict");
+    var note = document.getElementById("r-note");
+    if(etat.mobilite.indexOf("Non") === 0){
+      verdict.textContent = "Candidat au service mobile";
+      note.textContent = "Équipement impossible à déplacer : c'est exactement le cas visé par le service de soudure mobile annoncé dès février 2027. Signalez votre besoin dès maintenant pour être servi en priorité au lancement.";
+    } else if(etat.echeance.indexOf("février 2027") > -1){
+      verdict.textContent = "À planifier pour février 2027";
+      note.textContent = "Votre échéance correspond au lancement du service mobile. Envoyez votre demande dès maintenant avec des photos pour réserver votre place.";
+    } else if(etat.echeance.indexOf("plus tôt") > -1){
+      verdict.textContent = "Demande prioritaire";
+      note.textContent = "Équipement arrêté ou saison en cours : envoyez des photos nettes sur Messenger dès aujourd'hui pour une évaluation rapide.";
+    } else {
+      verdict.textContent = "Demande prête à envoyer";
+      note.textContent = "Ajoutez des photos de la pièce à réparer : c'est ce qui permet l'évaluation la plus juste et la plus rapide.";
+    }
+  }
+  document.querySelectorAll(".choix").forEach(function(groupe){
+    var cle = groupe.getAttribute("data-groupe");
+    groupe.querySelectorAll("button").forEach(function(bouton){
+      bouton.addEventListener("click", function(){
+        groupe.querySelectorAll("button").forEach(function(b){ b.classList.remove("actif"); });
+        bouton.classList.add("actif");
+        etat[cle] = bouton.textContent.trim();
+        majResume();
+      });
+    });
+  });
+  majResume();
+
+  /* Liens services : pré-remplir le type de travaux */
+  var selectType = document.getElementById("f-type");
+  document.querySelectorAll("[data-service]").forEach(function(lien){
+    lien.addEventListener("click", function(){
+      var valeur = lien.getAttribute("data-service");
+      for(var i = 0; i < selectType.options.length; i++){
+        if(selectType.options[i].text === valeur){ selectType.selectedIndex = i; break; }
+      }
+    });
+  });
+
+  /* Galerie : lightbox */
+  var lightbox = document.getElementById("lightbox");
+  var lbImage = document.getElementById("lbImage");
+  document.querySelectorAll(".galerie figure").forEach(function(figure){
+    figure.addEventListener("click", function(){
+      var img = figure.querySelector("img");
+      lbImage.src = img.src.replace("w=1200", "w=1700");
+      lbImage.alt = img.alt;
+      lightbox.classList.add("ouvert");
+    });
+  });
+  function fermerLightbox(){ lightbox.classList.remove("ouvert"); lbImage.src = ""; }
+  document.getElementById("lbFermer").addEventListener("click", fermerLightbox);
+  lightbox.addEventListener("click", function(e){ if(e.target === lightbox){ fermerLightbox(); } });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ fermerLightbox(); } });
+
+  /* Formulaire : prépare le message, confirmation à l'écran, envoi via Messenger */
+  var formulaire = document.getElementById("form-soumission");
+  formulaire.addEventListener("submit", function(e){
+    e.preventDefault();
+    var nom = document.getElementById("f-nom").value.trim();
+    var entreprise = document.getElementById("f-entreprise").value.trim();
+    var type = selectType.value;
+    var echeance = document.getElementById("f-echeance").value;
+    var ville = document.getElementById("f-ville").value.trim();
+    var description = document.getElementById("f-description").value.trim();
+    if(!nom){
+      document.getElementById("f-nom").focus();
+      document.getElementById("f-nom").style.borderColor = "#ff4d00";
+      return;
+    }
+    var lignes = [];
+    lignes.push("Bonjour Eric, je vous écris pour une demande de soumission.");
+    lignes.push("");
+    lignes.push("Nom : " + nom);
+    if(entreprise){ lignes.push("Entreprise : " + entreprise); }
+    lignes.push("Type de travaux : " + type);
+    lignes.push("Échéance souhaitée : " + echeance);
+    if(ville){ lignes.push("Ville / secteur : " + ville); }
+    if(description){ lignes.push("Description : " + description); }
+    lignes.push("");
+    lignes.push("Je joins des photos de la pièce ou de l'équipement. Merci!");
+    var texte = lignes.join("\n");
+    document.getElementById("resume-texte").textContent = texte;
+    var resume = document.getElementById("resume-form");
+    resume.style.display = "block";
+    resume.scrollIntoView({behavior: "smooth", block: "center"});
+    var btnCopier = document.getElementById("btn-copier");
+    btnCopier.textContent = "Copier le message";
+    btnCopier.onclick = function(){
+      function fait(){ btnCopier.textContent = "Message copié"; }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(texte).then(fait, function(){ btnCopier.textContent = "Sélectionnez le texte ci-dessus"; });
+      } else {
+        btnCopier.textContent = "Sélectionnez le texte ci-dessus";
+      }
+    };
+  });
+})();
+</script>
+</body>
+</html>
