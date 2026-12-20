@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiz Soudure Mobile — Soudure mobile Rive-Sud et Rive-Nord</title>
+<meta name="description" content="Wiz Soudure Mobile : soudure mobile sur la Rive-Sud et la Rive-Nord du Grand Montréal. Soudure, coupe de métal, pièces sur mesure, sandblast et peinture, renforcement.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--noir:#0b0c0e;--charbon:#121317;--panneau:#17191f;--panneau2:#1d2028;--ligne:#2a2d36;--orange:#ff6a00;--ambre:#ffb347;--etincelle:#ffd166;--acier:#9fb0c3;--ivoire:#f4f1ea;--gris:#a9a49b;--radius:18px}
+html{scroll-behavior:smooth}
+body{background:var(--noir);color:var(--ivoire);font-family:'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+::selection{background:var(--orange);color:#140a02}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin:0 auto}
+h1,h2,h3{line-height:1.12;letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--ambre);letter-spacing:.3em;text-transform:uppercase;font-size:11px;font-weight:700}
+.eyebrow:before{content:'';width:34px;height:2px;background:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--orange),#ff8a2a);color:#180b02;font-weight:800;padding:15px 26px;border-radius:99px;font-size:15px;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:0 8px 30px rgba(255,106,0,.35)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(255,106,0,.5)}
+.btn-ghost{background:transparent;color:var(--ivoire);border:1px solid rgba(244,241,234,.4);box-shadow:none}
+.btn-ghost:hover{border-color:var(--orange);color:var(--ambre)}
+section{padding:96px 0}
+.sec-head{max-width:720px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(30px,4.6vw,46px);margin:14px 0 12px}
+.sec-head p{color:var(--gris);font-size:17px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:300;background:#07080a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .65s ease,visibility .65s;overflow:hidden}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+#sparkCanvas{position:absolute;inset:0;width:100%;height:100%}
+.loader-core{position:relative;z-index:2;text-align:center;padding:0 20px}
+.loader-mark{width:96px;height:96px;margin:0 auto 18px;position:relative;animation:arcPulse 1s ease-in-out infinite}
+.loader-mark svg{width:100%;height:100%}
+@keyframes arcPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 6px rgba(255,106,0,.5))}50%{transform:scale(1.1);filter:drop-shadow(0 0 30px rgba(255,150,40,.95))}}
+.loader-name{font-size:clamp(30px,7vw,48px);font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.loader-name span{color:var(--orange)}
+.loader-sub{color:var(--gris);letter-spacing:.34em;text-transform:uppercase;font-size:11px;margin-top:8px}
+.loader-bar{width:min(300px,72vw);height:4px;background:#23262e;border-radius:99px;overflow:hidden;margin:22px auto 0}
+.loader-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--etincelle));border-radius:99px;animation:loadFill 1.5s ease forwards}
+@keyframes loadFill{to{width:100%}}
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,12,14,.87);backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:17px;white-space:nowrap}
+.logo svg{width:36px;height:36px;flex:none}
+.logo span{color:var(--orange)}
+.logo small{display:block;font-size:9px;letter-spacing:.3em;color:var(--gris);font-weight:700}
+nav{display:flex;gap:26px;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--gris);font-weight:600}
+nav a{position:relative;padding:4px 0;transition:color .25s}
+nav a:after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:width .3s}
+nav a:hover{color:var(--ivoire)}nav a:hover:after{width:100%}
+.header-cta{background:var(--orange);color:#180b02;font-weight:800;padding:11px 18px;border-radius:99px;font-size:14px;white-space:nowrap;transition:transform .25s,box-shadow .25s;box-shadow:0 6px 24px rgba(255,106,0,.35)}
+.header-cta:hover{transform:translateY(-2px)}
+.burger{display:none;background:none;border:1px solid var(--ligne);border-radius:10px;width:44px;height:44px;cursor:pointer;flex:none}
+.burger i{display:block;width:20px;height:2px;background:var(--ivoire);margin:4px auto;transition:.3s}
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:flex-end;position:relative;padding:150px 0 80px}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg img{width:100%;height:115%;object-fit:cover;transform:scale(1.07);animation:heroZoom 10s ease forwards;will-change:transform}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero-bg:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,14,.66),rgba(11,12,14,.16) 42%,rgba(11,12,14,.96) 90%),linear-gradient(90deg,rgba(11,12,14,.82),transparent 68%)}
+.hero-in{position:relative;z-index:2;width:min(1180px,92%);margin:0 auto}
+.hero h1{font-size:clamp(42px,7.4vw,84px);font-weight:900;text-transform:uppercase;margin:18px 0 18px;max-width:12ch}
+.hero h1 em{font-style:normal;color:transparent;background:linear-gradient(92deg,var(--orange),var(--etincelle));-webkit-background-clip:text;background-clip:text}
+.hero p.lead{font-size:clamp(16px,2.2vw,20px);color:#ddd6ca;max-width:560px;margin-bottom:32px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(244,241,234,.14);border:1px solid rgba(244,241,234,.14);border-radius:16px;overflow:hidden;max-width:860px;backdrop-filter:blur(8px)}
+.hero-stats div{background:rgba(11,12,14,.62);padding:18px 20px}
+.hero-stats b{display:block;font-size:19px;color:var(--ambre)}
+.hero-stats span{font-size:12.5px;color:var(--gris);letter-spacing:.04em}
+/* MARQUEE */
+.marquee{border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);background:var(--charbon);overflow:hidden;padding:16px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marq 30s linear infinite}
+.marquee-track span{font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:13px;color:var(--gris);padding:0 26px;white-space:nowrap}
+.marquee-track span b{color:var(--orange)}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.svc{grid-column:span 2;background:var(--panneau);border:1px solid var(--ligne);border-radius:var(--radius);overflow:hidden;transition:transform .35s,border-color .35s;position:relative}
+.svc:nth-child(1),.svc:nth-child(2){grid-column:span 3}
+.svc:hover{transform:translateY(-6px);border-color:rgba(255,106,0,.55)}
+.svc .ph{height:190px;overflow:hidden;position:relative}
+.svc:nth-child(1) .ph,.svc:nth-child(2) .ph{height:230px}
+.svc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.svc:hover .ph img{transform:scale(1.08)}
+.svc .ph:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(23,25,31,.92))}
+.svc .num{position:absolute;top:14px;left:16px;z-index:2;background:rgba(11,12,14,.72);border:1px solid rgba(255,106,0,.5);color:var(--ambre);font-weight:800;font-size:12px;letter-spacing:.18em;padding:5px 11px;border-radius:99px}
+.svc .body{padding:24px 24px 26px}
+.svc h3{font-size:21px;margin-bottom:9px}
+.svc p{color:var(--gris);font-size:15px}
+.svc ul{list-style:none;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.svc li{font-size:12.5px;border:1px solid var(--ligne);border-radius:99px;padding:5px 12px;color:#cfc9bd;background:var(--panneau2)}
+/* MOBILE / ZONES */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.split .visual{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--ligne)}
+.split .visual img{width:100%;height:560px;object-fit:cover}
+.split .visual:after{content:'';position:absolute;inset:0;background:linear-gradient(200deg,transparent 55%,rgba(11,12,14,.88))}
+.zone-badge{position:absolute;left:20px;bottom:20px;z-index:2;background:rgba(11,12,14,.78);border:1px solid rgba(255,106,0,.45);border-radius:16px;padding:16px 20px;backdrop-filter:blur(8px)}
+.zone-badge b{color:var(--ambre);font-size:17px;display:block}
+.zone-badge span{color:#d8d2c6;font-size:13.5px}
+.check-list{list-style:none;margin:26px 0 34px;display:grid;gap:16px}
+.check-list li{display:flex;gap:14px;align-items:flex-start}
+.check-list .ic{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,106,0,.14);border:1px solid rgba(255,106,0,.5);display:grid;place-items:center;margin-top:2px}
+.check-list b{display:block;font-size:16.5px}
+.check-list p{color:var(--gris);font-size:15px}
+/* PROCESSUS */
+.process{background:var(--charbon);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{background:var(--panneau);border:1px solid var(--ligne);border-radius:var(--radius);padding:28px 24px;position:relative;transition:transform .35s,border-color .35s}
+.step:hover{transform:translateY(-6px);border-color:rgba(255,106,0,.55)}
+.step .n{font-size:52px;font-weight:900;color:transparent;-webkit-text-stroke:1.5px var(--orange);line-height:1;margin-bottom:16px}
+.step h3{font-size:18px;margin-bottom:8px}
+.step p{color:var(--gris);font-size:14.5px}
+/* CONFIGURATEUR */
+.config{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+.config-box{background:var(--panneau);border:1px solid var(--ligne);border-radius:22px;padding:32px}
+.config-box h3{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--ambre);margin:26px 0 13px}
+.config-box h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--ligne);background:var(--panneau2);color:#ddd6ca;padding:11px 18px;border-radius:99px;cursor:pointer;font-size:14.5px;font-weight:600;transition:.25s;font-family:inherit}
+.chip:hover{border-color:var(--orange)}
+.chip.on{background:linear-gradient(135deg,var(--orange),#ff8a2a);color:#180b02;border-color:transparent;font-weight:800}
+.summary{background:linear-gradient(160deg,#1c1409,#17191f 55%);border:1px solid rgba(255,106,0,.45);border-radius:22px;padding:32px;position:sticky;top:96px}
+.summary h3{font-size:21px;margin-bottom:18px}
+.summary dl{display:grid;gap:13px;margin-bottom:22px}
+.summary .row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed rgba(244,241,234,.16);padding-bottom:11px;font-size:15px}
+.summary dt{color:var(--gris)}
+.summary dd{font-weight:700;text-align:right;color:var(--ambre)}
+.summary p.note{color:var(--gris);font-size:13.5px;margin-bottom:22px}
+/* GALERIE */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gal figure{border-radius:16px;overflow:hidden;border:1px solid var(--ligne);cursor:pointer;position:relative;height:230px}
+.gal figure:first-child{grid-column:span 2;grid-row:span 2;height:auto;min-height:474px}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.gal figure:hover img{transform:scale(1.07)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;background:linear-gradient(180deg,transparent,rgba(11,12,14,.9));font-weight:700;font-size:14.5px;letter-spacing:.03em}
+#lightbox{position:fixed;inset:0;z-index:250;background:rgba(5,6,8,.94);display:none;align-items:center;justify-content:center;padding:24px}
+#lightbox.open{display:flex}
+#lightbox img{max-width:min(1100px,96vw);max-height:86vh;border-radius:16px;border:1px solid var(--ligne)}
+#lightbox button{position:absolute;top:20px;right:20px;width:48px;height:48px;border-radius:50%;border:1px solid var(--ligne);background:var(--panneau);color:var(--ivoire);font-size:20px;cursor:pointer}
+/* FAQ */
+.faq{max-width:820px;margin:0 auto}
+.faq-item{border:1px solid var(--ligne);border-radius:16px;margin-bottom:12px;background:var(--panneau);overflow:hidden}
+.faq-q{width:100%;background:none;border:0;color:var(--ivoire);font-family:inherit;font-size:16.5px;font-weight:700;text-align:left;padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq-q .plus{color:var(--orange);font-size:24px;font-weight:400;transition:transform .3s;flex:none}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-a p{padding:0 24px 22px;color:var(--gris);font-size:15px}
+/* FORM */
+.form-sec{background:var(--charbon);border-top:1px solid var(--ligne)}
+.form-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+form{background:var(--panneau);border:1px solid var(--ligne);border-radius:22px;padding:34px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--gris);margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;background:var(--panneau2);border:1px solid var(--ligne);border-radius:12px;color:var(--ivoire);padding:14px 16px;font-size:15.5px;font-family:inherit;transition:border-color .25s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--orange)}
+.field textarea{min-height:120px;resize:vertical}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-ok{display:none;background:rgba(255,106,0,.1);border:1px solid rgba(255,106,0,.55);border-radius:14px;padding:18px 20px;margin-top:18px;font-size:15px}
+.form-ok.show{display:block}
+footer{border-top:1px solid var(--ligne);padding:52px 0 40px;background:#090a0c}
+.foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.foot p{color:var(--gris);font-size:14px;max-width:420px;margin-top:12px}
+.foot nav{flex-direction:column;gap:10px;display:flex}
+.foot small{display:block;margin-top:36px;color:#6f6a61;font-size:12.5px;border-top:1px solid var(--ligne);padding-top:20px}
+@media(max-width:960px){
+nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(11,12,14,.97);flex-direction:column;padding:20px 4%;gap:18px;border-bottom:1px solid var(--ligne)}
+nav.main.open{display:flex}
+.burger{display:block}
+.header-cta{display:none}
+.svc-grid{grid-template-columns:1fr 1fr}
+.svc,.svc:nth-child(1),.svc:nth-child(2){grid-column:span 1}
+.split,.config,.form-grid{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr 1fr}
+.gal{grid-template-columns:1fr 1fr}
+.hero-stats{grid-template-columns:1fr 1fr}
+.summary{position:static}
+.split .visual img{height:400px}
+}
+@media(max-width:560px){
+section{padding:64px 0}
+.svc-grid,.steps,.gal,.frow{grid-template-columns:1fr}
+.gal figure:first-child{grid-column:span 1;min-height:260px}
+.hero{padding-top:120px}
+.hero h1{font-size:40px}
+.config-box,.summary,form{padding:24px 20px}
+.logo{font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+<canvas id="sparkCanvas"></canvas>
+<div class="loader-core">
+<div class="loader-mark"><svg viewBox="0 0 100 100" fill="none"><path d="M14 26 L32 74 L47 40 L60 74 L86 22" stroke="#ff6a00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="22" r="6" fill="#ffd166"/><path d="M86 6v8M98 14l-6 5M94 34l-7-4" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/></svg></div>
+<div class="loader-name">Wiz <span>Soudure</span></div>
+<div class="loader-sub">Soudure mobile · Rive-Sud · Rive-Nord</div>
+<div class="loader-bar"><i></i></div>
+</div>
+</div>
+
+<header>
+<div class="wrap header-in">
+<a class="logo" href="#top"><svg viewBox="0 0 100 100" fill="none"><path d="M14 26 L32 74 L47 40 L60 74 L86 22" stroke="#ff6a00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="22" r="6" fill="#ffd166"/></svg><span style="color:inherit">Wiz <span>Soudure</span><small>Mobile</small></span></a>
+<nav class="main" id="mainNav">
+<a href="#services">Services</a><a href="#mobile">Sur place</a><a href="#processus">Processus</a><a href="#galerie">Galerie</a><a href="#faq">FAQ</a>
+</nav>
+<a class="header-cta" href="#soumission">Demander une soumission</a>
+<button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+</div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding-top:150px">
+<div class="hero-bg"><img id="heroImg" src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=1920&q=80&auto=format&fit=crop" alt="Soudure avec étincelles dans un atelier de métal"></div>
+<div class="hero-in">
+<span class="eyebrow">Soudure mobile — Grand Montréal</span>
+<h1>On soude <em>chez vous,</em> pas l'inverse.</h1>
+<p class="lead">Wiz Soudure Mobile se déplace sur la Rive-Sud et la Rive-Nord pour vos travaux de soudure, de coupe de métal et de fabrication sur mesure — directement là où le travail se trouve.</p>
+<div class="hero-ctas">
+<a class="btn" href="#soumission">Demander une soumission</a>
+<a class="btn btn-ghost" href="#services">Voir les services</a>
+</div>
+<div class="hero-stats">
+<div><b>Rive-Sud</b><span>Zone de déplacement annoncée</span></div>
+<div><b>Rive-Nord</b><span>Zone de déplacement annoncée</span></div>
+<div><b>Sur mesure</b><span>Conception de pièces</span></div>
+<div><b>Mobile</b><span>Le service vient à vous</span></div>
+</div>
+</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<section id="services">
+<div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">Services</span><h2>Du métal, travaillé de bout en bout</h2><p>Cinq services annoncés, un même objectif : une pièce solide, propre et prête à servir, sans que vous ayez à déplacer votre équipement.</p></div>
+<div class="svc-grid">
+<article class="svc reveal"><div class="ph"><span class="num">01</span><img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=1200&q=80&auto=format&fit=crop" alt="Soudure à l'arc avec étincelles"></div><div class="body"><h3>Soudure</h3><p>Réparations et assemblages soudés sur place : fissures, pièces brisées, structures et équipements en métal qui doivent repartir solides.</p><ul><li>Réparation</li><li>Assemblage</li><li>Sur place</li></ul></div></article>
+<article class="svc reveal"><div class="ph"><span class="num">02</span><img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1200&q=80&auto=format&fit=crop" alt="Travail du métal et machinerie industrielle"></div><div class="body"><h3>Coupe de métal</h3><p>Découpe de pièces métalliques aux dimensions voulues, préparée pour la soudure, l'assemblage ou l'installation.</p><ul><li>Découpe précise</li><li>Préparation</li><li>Sur mesure</li></ul></div></article>
+<article class="svc reveal"><div class="ph"><span class="num">03</span><img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=1200&q=80&auto=format&fit=crop" alt="Fabrication et conception de pièces métalliques"></div><div class="body"><h3>Pièces sur mesure</h3><p>Conception de pièces adaptées à votre besoin quand la pièce d'origine n'existe plus ou ne fait tout simplement pas l'affaire.</p><ul><li>Conception</li><li>Fabrication</li><li>Ajustement</li></ul></div></article>
+<article class="svc reveal"><div class="ph"><span class="num">04</span><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1200&q=80&auto=format&fit=crop" alt="Préparation et finition de surfaces métalliques"></div><div class="body"><h3>Sandblast et peinture</h3><p>Nettoyage au jet abrasif puis peinture : on enlève rouille et vieille finition pour repartir sur une surface propre et protégée.</p><ul><li>Décapage</li><li>Préparation</li><li>Finition</li></ul></div></article>
+<article class="svc reveal"><div class="ph"><span class="num">05</span><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1200&q=80&auto=format&fit=crop" alt="Renforcement de structure métallique"></div><div class="body"><h3>Renforcement</h3><p>Ajout de renforts là où ça force : structures fatiguées, points de faiblesse et pièces qui doivent encaisser davantage.</p><ul><li>Renforts</li><li>Structure</li><li>Durabilité</li></ul></div></article>
+<article class="svc reveal"><div class="ph"><span class="num">+</span><img src="https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?w=1200&q=80&auto=format&fit=crop" alt="Étincelles de travail du métal"></div><div class="body"><h3>Un projet différent ?</h3><p>Décrivez le travail dans le formulaire : si ça se soude, se coupe ou se fabrique en métal, ça vaut la peine de demander.</p><ul><li><a href="#soumission" style="color:var(--ambre);font-weight:700">Décrire mon projet</a></li></ul></div></article>
+</div>
+</div>
+</section>
+
+<section id="mobile" style="padding-top:20px">
+<div class="wrap split">
+<div class="visual reveal">
+<img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?w=1400&q=80&auto=format&fit=crop" alt="Soudeur au travail avec équipement de protection">
+<div class="zone-badge"><b>Rive-Sud · Rive-Nord</b><span>Déplacements annoncés dans le Grand Montréal</span></div>
+</div>
+<div class="reveal">
+<span class="eyebrow">Service mobile</span>
+<h2 style="font-size:clamp(30px,4.6vw,46px);margin:14px 0 12px">Pas besoin de remorquer votre problème jusqu'à un atelier</h2>
+<p style="color:var(--gris);font-size:17px">Une remorque, une structure, un équipement trop gros ou trop lourd à déplacer : le service mobile amène la soudure directement sur votre terrain, votre chantier ou votre cour.</p>
+<ul class="check-list">
+<li><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#ffb347" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>On se déplace chez vous</b><p>Rive-Sud et Rive-Nord du Grand Montréal, selon les zones annoncées.</p></div></li>
+<li><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#ffb347" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Le travail se fait sur place</b><p>Soudure, coupe, renforcement et finition sans démonter ni transporter la pièce.</p></div></li>
+<li><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#ffb347" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Du début à la finition</b><p>De la coupe de métal au sandblast et à la peinture, en passant par la pièce sur mesure.</p></div></li>
+</ul>
+<a class="btn" href="#configurateur">Préparer ma demande</a>
+</div>
+</div>
+</section>
+
+<section class="process" id="processus">
+<div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">Processus</span><h2>Comment ça se passe</h2><p>Quatre étapes simples, de la description du travail jusqu'à la pièce terminée.</p></div>
+<div class="steps">
+<div class="step reveal"><div class="n">1</div><h3>Vous décrivez le travail</h3><p>Le type de pièce, le métal, l'endroit et ce qui doit être fait. Des photos du projet aident toujours à bien comprendre.</p></div>
+<div class="step reveal"><div class="n">2</div><h3>On convient du déplacement</h3><p>Selon votre secteur — Rive-Sud ou Rive-Nord — on planifie le moment où le service mobile passe chez vous.</p></div>
+<div class="step reveal"><div class="n">3</div><h3>Le travail se fait sur place</h3><p>Soudure, coupe, fabrication, renforcement ou finition : le travail avance là où se trouve votre pièce.</p></div>
+<div class="step reveal"><div class="n">4</div><h3>Vous repartez avec du solide</h3><p>Pièce réparée, renforcée ou fabriquée sur mesure, prête à reprendre du service.</p></div>
+</div>
+</div>
+</section>
+
+<section id="configurateur">
+<div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">Préparer ma demande</span><h2>Décrivez votre projet en quelques clics</h2><p>Choisissez ce qui ressemble à votre travail : le résumé se construit au fur et à mesure et se transfère dans le formulaire de soumission.</p></div>
+<div class="config">
+<div class="config-box reveal">
+<h3>Type de travail</h3>
+<div class="chips" data-group="travail">
+<button class="chip on" type="button">Soudure / réparation</button><button class="chip" type="button">Coupe de métal</button><button class="chip" type="button">Pièce sur mesure</button><button class="chip" type="button">Sandblast et peinture</button><button class="chip" type="button">Renforcement</button><button class="chip" type="button">Autre projet métal</button>
+</div>
+<h3>La pièce concernée</h3>
+<div class="chips" data-group="piece">
+<button class="chip on" type="button">Remorque</button><button class="chip" type="button">Structure / cadre</button><button class="chip" type="button">Équipement</button><button class="chip" type="button">Clôture / rampe</button><button class="chip" type="button">Pièce à fabriquer</button><button class="chip" type="button">Autre</button>
+</div>
+<h3>Votre secteur</h3>
+<div class="chips" data-group="secteur">
+<button class="chip on" type="button">Rive-Sud</button><button class="chip" type="button">Rive-Nord</button><button class="chip" type="button">À confirmer</button>
+</div>
+<h3>Échéance souhaitée</h3>
+<div class="chips" data-group="delai">
+<button class="chip on" type="button">Dès que possible</button><button class="chip" type="button">Cette semaine</button><button class="chip" type="button">Pas pressé</button>
+</div>
+</div>
+<aside class="summary reveal">
+<h3>Votre demande</h3>
+<dl>
+<div class="row"><dt>Travail</dt><dd id="sum-travail">Soudure / réparation</dd></div>
+<div class="row"><dt>Pièce</dt><dd id="sum-piece">Remorque</dd></div>
+<div class="row"><dt>Secteur</dt><dd id="sum-secteur">Rive-Sud</dd></div>
+<div class="row"><dt>Échéance</dt><dd id="sum-delai">Dès que possible</dd></div>
+</dl>
+<p class="note">Ce résumé sert à préparer votre demande. Le détail du travail et les conditions se confirment directement avec Wiz Soudure Mobile.</p>
+<button class="btn" id="toForm" type="button" style="width:100%;justify-content:center">Envoyer cette demande</button>
+</aside>
+</div>
+</div>
+</section>
+
+<section id="galerie" style="padding-top:20px">
+<div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">Galerie</span><h2>L'univers du métal</h2><p>Étincelles, arc électrique et acier travaillé : cliquez sur une image pour l'agrandir.</p></div>
+<div class="gal reveal" id="gal">
+<figure><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=1400&q=80&auto=format&fit=crop" alt="Soudure avec gerbe d'étincelles"><figcaption>Soudure</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1620288627223-53302f4e8c74?w=1000&q=80&auto=format&fit=crop" alt="Travail de précision sur métal"><figcaption>Précision</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=1000&q=80&auto=format&fit=crop" alt="Outils et travail d'atelier"><figcaption>Atelier</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=1000&q=80&auto=format&fit=crop" alt="Arc de soudure"><figcaption>Arc électrique</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?w=1000&q=80&auto=format&fit=crop" alt="Étincelles de meulage du métal"><figcaption>Étincelles</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+<div class="wrap">
+<div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center"><span class="eyebrow">Questions fréquentes</span><h2>Avant de demander</h2></div>
+<div class="faq reveal">
+<div class="faq-item"><button class="faq-q" type="button">Quelles zones sont desservies ?<span class="plus">+</span></button><div class="faq-a"><p>Wiz Soudure Mobile annonce des déplacements sur la Rive-Sud et la Rive-Nord du Grand Montréal. Indiquez votre secteur dans la demande pour confirmer le déplacement.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button">Quels travaux peuvent être faits sur place ?<span class="plus">+</span></button><div class="faq-a"><p>Les services annoncés sont la soudure, la coupe de métal, la conception de pièces sur mesure, le sandblast et la peinture, ainsi que le renforcement.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button">Ma pièce est brisée et introuvable. C'est possible ?<span class="plus">+</span></button><div class="faq-a"><p>C'est exactement le genre de situation où la conception de pièces sur mesure sert : décrivez la pièce, ses dimensions approximatives et son usage dans le formulaire.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button">Qu'est-ce que je devrais inclure dans ma demande ?<span class="plus">+</span></button><div class="faq-a"><p>Le type de travail, la pièce concernée, votre secteur et l'échéance souhaitée. Le préparateur de demande ci-dessus assemble tout ça pour vous.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button">Le sandblast et la peinture, ça sert à quoi ?<span class="plus">+</span></button><div class="faq-a"><p>Le sandblast décape rouille et vieille finition au jet abrasif ; la peinture protège ensuite le métal propre. C'est la combinaison pour redonner vie à une pièce fatiguée.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="form-sec" id="soumission">
+<div class="wrap form-grid">
+<div class="reveal">
+<span class="eyebrow">Soumission</span>
+<h2 style="font-size:clamp(30px,4.6vw,46px);margin:14px 0 14px">Parlez-nous de votre projet de métal</h2>
+<p style="color:var(--gris);font-size:17px;margin-bottom:26px">Décrivez le travail, la pièce et votre secteur. Plus la description est précise, plus la réponse sera juste.</p>
+<ul class="check-list">
+<li><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#ffb347" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Soudure mobile</b><p>Le service se déplace sur la Rive-Sud et la Rive-Nord.</p></div></li>
+<li><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#ffb347" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Sur mesure accepté</b><p>Pièces conçues selon votre besoin, du plan à la finition.</p></div></li>
+</ul>
+</div>
+<form id="quoteForm" class="reveal" novalidate>
+<div class="frow">
+<div class="field"><label for="f-nom">Nom</label><input id="f-nom" type="text" placeholder="Votre nom" autocomplete="name"></div>
+<div class="field"><label for="f-secteur">Secteur</label><select id="f-secteur"><option>Rive-Sud</option><option>Rive-Nord</option><option>À confirmer</option></select></div>
+</div>
+<div class="frow">
+<div class="field"><label for="f-travail">Type de travail</label><select id="f-travail"><option>Soudure / réparation</option><option>Coupe de métal</option><option>Pièce sur mesure</option><option>Sandblast et peinture</option><option>Renforcement</option><option>Autre projet métal</option></select></div>
+<div class="field"><label for="f-delai">Échéance souhaitée</label><select id="f-delai"><option>Dès que possible</option><option>Cette semaine</option><option>Pas pressé</option></select></div>
+</div>
+<div class="field"><label for="f-msg">Description du projet</label><textarea id="f-msg" placeholder="Ex. : cadre de remorque fissuré près de l'essieu, à réparer sur place…"></textarea></div>
+<button class="btn" type="submit" style="width:100%;justify-content:center">Demander une soumission</button>
+<div class="form-ok" id="formOk">Merci ! Votre demande est prête. Ceci est une maquette de démonstration : aucun message n'a été envoyé. Le formulaire final acheminerait votre demande directement à Wiz Soudure Mobile.</div>
+</form>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="foot">
+<div>
+<a class="logo" href="#top"><svg viewBox="0 0 100 100" fill="none" width="36" height="36"><path d="M14 26 L32 74 L47 40 L60 74 L86 22" stroke="#ff6a00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="22" r="6" fill="#ffd166"/></svg><span style="color:inherit">Wiz <span>Soudure</span><small>Mobile</small></span></a>
+<p>Soudure mobile sur la Rive-Sud et la Rive-Nord du Grand Montréal : soudure, coupe de métal, pièces sur mesure, sandblast et peinture, renforcement.</p>
+</div>
+<nav>
+<a href="#services">Services</a><a href="#mobile">Service sur place</a><a href="#processus">Processus</a><a href="#galerie">Galerie</a><a href="#soumission">Soumission</a>
+</nav>
+</div>
+<small>Wiz Soudure Mobile — maquette de site web préparée à titre de démonstration. Les photos sont des images d'illustration du travail du métal.</small>
+</div>
+</footer>
+
+<div id="lightbox" role="dialog" aria-label="Image agrandie"><button id="lbClose" aria-label="Fermer">×</button><img id="lbImg" src="" alt="Image agrandie"></div>
+
+<script>
+// Étincelles du loader
+(function(){
+  var canvas=document.getElementById('sparkCanvas');
+  var ctx=canvas.getContext('2d');
+  var W,H,parts=[];
+  function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;}
+  resize();window.addEventListener('resize',resize);
+  function spawn(){
+    var cx=W/2,cy=H/2-70;
+    for(var i=0;i<5;i++){
+      var a=Math.random()*Math.PI*2,sp=1.2+Math.random()*4.2;
+      parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.4,life:1,decay:0.012+Math.random()*0.02,r:1+Math.random()*2.2});
+    }
+  }
+  var running=true;
+  function tick(){
+    if(!running)return;
+    ctx.clearRect(0,0,W,H);
+    spawn();
+    parts=parts.filter(function(p){return p.life>0;});
+    parts.forEach(function(p){
+      p.x+=p.vx;p.y+=p.vy;p.vy+=0.09;p.life-=p.decay;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r*p.life,0,Math.PI*2);
+      ctx.fillStyle='rgba(255,'+Math.floor(140+90*p.life)+',40,'+p.life+')';
+      ctx.shadowColor='rgba(255,140,30,.9)';ctx.shadowBlur=10;
+      ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  }
+  tick();
+  window.__stopSparks=function(){running=false;};
+})();
+// Fermeture du loader (avec failsafe)
+(function(){
+  var done=false;
+  function hide(){
+    if(done)return;done=true;
+    document.getElementById('loader').classList.add('done');
+    if(window.__stopSparks)setTimeout(window.__stopSparks,700);
+  }
+  window.addEventListener('load',function(){setTimeout(hide,1250);});
+  setTimeout(hide,2600);
+})();
+// Menu mobile
+document.getElementById('burger').addEventListener('click',function(){
+  document.getElementById('mainNav').classList.toggle('open');
+});
+document.querySelectorAll('#mainNav a').forEach(function(a){
+  a.addEventListener('click',function(){document.getElementById('mainNav').classList.remove('open');});
+});
+// Marquee
+(function(){
+  var items=['Soudure','Coupe de métal','Pièces sur mesure','Sandblast et peinture','Renforcement','Rive-Sud','Rive-Nord','Service mobile'];
+  var html='';
+  for(var r=0;r<2;r++){items.forEach(function(t){html+='<span>'+t+' <b>◆</b></span>';});}
+  document.getElementById('marqueeTrack').innerHTML=html;
+})();
+// Révélation au défilement
+(function(){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+})();
+// Parallaxe hero
+(function(){
+  var img=document.getElementById('heroImg');
+  var ticking=false;
+  window.addEventListener('scroll',function(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      var y=window.scrollY;
+      if(y<window.innerHeight){img.style.transform='translateY('+(y*0.22)+'px)';}
+      ticking=false;
+    });
+  },{passive:true});
+})();
+// Configurateur
+(function(){
+  var state={travail:'Soudure / réparation',piece:'Remorque',secteur:'Rive-Sud',delai:'Dès que possible'};
+  document.querySelectorAll('.chips').forEach(function(group){
+    var key=group.getAttribute('data-group');
+    group.querySelectorAll('.chip').forEach(function(chip){
+      chip.addEventListener('click',function(){
+        group.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
+        chip.classList.add('on');
+        state[key]=chip.textContent.trim();
+        document.getElementById('sum-'+key).textContent=state[key];
+      });
+    });
+  });
+  document.getElementById('toForm').addEventListener('click',function(){
+    document.getElementById('f-travail').value=state.travail;
+    document.getElementById('f-secteur').value=state.secteur;
+    document.getElementById('f-delai').value=state.delai;
+    var msg=document.getElementById('f-msg');
+    if(!msg.value.trim()){
+      msg.value='Bonjour, je souhaite : '+state.travail.toLowerCase()+' — pièce : '+state.piece.toLowerCase()+'. Secteur : '+state.secteur+'. Échéance : '+state.delai.toLowerCase()+'.';
+    }
+    document.getElementById('soumission').scrollIntoView({behavior:'smooth'});
+  });
+})();
+// Galerie / lightbox
+(function(){
+  var lb=document.getElementById('lightbox'),img=document.getElementById('lbImg');
+  document.querySelectorAll('#gal figure').forEach(function(fig){
+    fig.addEventListener('click',function(){
+      img.src=fig.querySelector('img').src.replace('w=1000','w=1600');
+      lb.classList.add('open');
+    });
+  });
+  function close(){lb.classList.remove('open');img.src='';}
+  document.getElementById('lbClose').addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+// FAQ
+document.querySelectorAll('.faq-item').forEach(function(item){
+  var q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
+  q.addEventListener('click',function(){
+    var open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function(o){o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight='0';});
+    if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}
+  });
+});
+// Formulaire neutralisé (maquette)
+document.getElementById('quoteForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('formOk').classList.add('show');
+  document.getElementById('formOk').scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
