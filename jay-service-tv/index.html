@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jay Service d'installation de TV — Installation TV murale à Montréal | 514-212-1890</title>
+<meta name="description" content="Jay Service d'installation de TV : TV murale toutes grandeurs et XXL 75 à 100 po, supports fixe, inclinable et rotatif, cinéma maison, assemblage IKEA et PAX, stores, gazebos et foyers électriques. 613 avis 5 étoiles, soumissions gratuites, 7 jours sur 7, Grand Montréal, Rive-Nord et Rive-Sud. 514-212-1890.">
+<link rel="icon" href="0.jpg"><style>@font-face{font-family:Inter;font-weight:400;src:url(400.ttf);font-display:swap}@font-face{font-family:Inter;font-weight:500;src:url(500.ttf);font-display:swap}@font-face{font-family:Inter;font-weight:600;src:url(600.ttf);font-display:swap}@font-face{font-family:Inter;font-weight:700;src:url(700.ttf);font-display:swap}@font-face{font-family:Inter;font-weight:800;src:url(800.ttf);font-display:swap}@font-face{font-family:Inter;font-weight:900;src:url(900.ttf);font-display:swap}:root{--noir:#07090f;--n2:#0c1120;--n3:#131c33;--bleu:#0b4fd6;--b2:#2f7bff;--jaune:#ffc400;--j2:#ffd84d;--jp:#fff6d8;--creme:#f7f5ee;--cr2:#efe9da;--encre:#101623;--gris:#5a6474;--gc:#9aa7ba;--ligne:rgba(16,22,35,.13);--lc:rgba(247,245,238,.16);--rayon:18px;--ombre:0 28px 64px rgba(4,8,20,.3);--od:0 14px 36px rgba(4,8,20,.13);--ft:"Archivo",system-ui,sans-serif;--fx:"Inter",system-ui,sans-serif;--fm:"Space Grotesk",ui-monospace,monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:var(--fx);color:var(--encre);background:var(--creme);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}::selection{background:var(--jaune);color:var(--noir)}
+h1,h2,h3,h4{font-family:var(--ft);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase}
+.conteneur{width:min(1240px,92%);margin:0 auto}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px;border-radius:6px}
+/* ===== LOADER ===== */
+#loader{position:fixed;inset:0;z-index:3000;background:radial-gradient(920px 560px at 50% 34%,var(--n3),var(--noir) 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:var(--creme);animation:loaderFailsafe .6s ease 3.2s forwards}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#loader.sortie{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility .55s}
+.loader-abeille{animation:loaderMonte .7s cubic-bezier(.2,.9,.25,1.2) both}
+@keyframes loaderMonte{from{opacity:0;transform:translateY(26px) scale(.92)}to{opacity:1;transform:none}}
+.loader-abeille .aile-g{transform-origin:88px 62px;animation:aileBat .16s ease-in-out infinite alternate}
+.loader-abeille .aile-d{transform-origin:112px 62px;animation:aileBat .16s ease-in-out infinite alternate-reverse}
+@keyframes aileBat{from{transform:rotate(-13deg)}to{transform:rotate(15deg)}}
+.loader-nom{font-family:var(--ft);font-weight:900;font-size:clamp(30px,6vw,46px);text-transform:uppercase;letter-spacing:.01em;text-align:center;line-height:1}
+.loader-nom span{color:var(--jaune)}
+.loader-nom small{display:block;font-family:var(--fm);font-weight:500;font-size:12px;letter-spacing:.42em;color:var(--gc);margin-top:10px}
+.loader-barre{width:min(320px,72vw);height:8px;border-radius:99px;background:rgba(247,245,238,.14);overflow:hidden}
+.loader-barre i{display:block;height:100%;width:0;border-radius:99px;background:repeating-linear-gradient(-45deg,var(--jaune) 0 14px,var(--noir) 14px 28px);animation:loaderCharge 1.5s cubic-bezier(.3,.8,.3,1) forwards}
+@keyframes loaderCharge{to{width:100%}}
+.loader-note{font-family:var(--fm);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gc)}
+/* ===== HEADER ===== */
+.bandeau-maquette{background:var(--noir);color:var(--gc);text-align:center;font-family:var(--fm);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;padding:8px 14px}
+.bandeau-maquette b{color:var(--jaune);font-weight:700}
+header{position:sticky;top:0;z-index:900;background:rgba(7,9,15,.93);backdrop-filter:blur(14px);color:var(--creme);border-bottom:1px solid var(--lc);transition:box-shadow .3s}
+header.defile{box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0;flex-wrap:nowrap}
+.logo{display:flex;align-items:center;gap:12px;flex:none;min-width:0}
+.logo-badge{width:50px;height:50px;flex:none;display:grid;place-items:center}
+.logo-nom{font-family:var(--ft);font-weight:900;font-size:25px;text-transform:uppercase;line-height:.95;white-space:nowrap}
+.logo-nom span{color:var(--jaune)}
+.logo-nom small{display:block;font-family:var(--fm);font-weight:500;font-size:10px;letter-spacing:.3em;color:var(--gc);text-transform:uppercase;margin-top:3px;white-space:nowrap}
+nav.principal{display:flex;gap:30px;font-weight:600;font-size:15.5px}
+nav.principal a{position:relative;padding:4px 0;color:#dbe4f2}
+nav.principal a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--jaune);border-radius:99px;transition:width .3s}
+nav.principal a:hover{color:#fff}nav.principal a:hover::after{width:100%}
+.header-actions{display:flex;align-items:center;gap:12px;flex:none}
+.tel-header{display:inline-flex;align-items:center;gap:9px;background:var(--jaune);color:var(--noir);font-weight:800;font-size:16.5px;padding:11px 20px;border-radius:99px;white-space:nowrap;box-shadow:0 10px 26px rgba(255,196,0,.35);transition:transform .25s,background .25s}
+.tel-header:hover{background:var(--j2);transform:translateY(-2px)}
+.tel-header svg{width:17px;height:17px;flex:none}
+.burger{display:none;width:46px;height:46px;border:1px solid var(--lc);background:transparent;border-radius:12px;cursor:pointer;place-items:center}
+.burger span{display:block;width:20px;height:2px;background:var(--creme);margin:2.6px auto;border-radius:99px}
+.menu-mobile{display:none;background:var(--n2);border-top:1px solid var(--lc);padding:10px 0 20px}
+.menu-mobile.ouvert{display:block}
+.menu-mobile a{display:block;padding:13px 4%;font-family:var(--ft);font-size:26px;font-weight:700;text-transform:uppercase;color:var(--creme);border-bottom:1px solid rgba(247,245,238,.07)}
+.menu-mobile a.tel-mobile{color:var(--jaune)}
+/* ===== COMMUN ===== */
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:16.5px;padding:15px 30px;border-radius:99px;transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer;border:0;font-family:var(--fx)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-jaune{background:var(--jaune);color:var(--noir);box-shadow:0 14px 34px rgba(255,196,0,.4)}
+.btn-jaune:hover{background:var(--j2);transform:translateY(-3px)}
+.btn-fantome{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45)}
+.btn-fantome:hover{border-color:#fff;transform:translateY(-3px)}
+.etiquette{display:inline-flex;align-items:center;gap:10px;font-family:var(--fm);font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--bleu)}
+.etiquette::before{content:"";width:34px;height:3px;background:var(--jaune);border-radius:99px}
+.section{padding:104px 0;position:relative}
+.section-sombre{background:var(--noir);color:var(--creme)}
+.section-creme{background:var(--cr2)}
+.section-bleue{background:linear-gradient(150deg,var(--n2),var(--bleu) 135%);color:var(--creme)}
+.tete-section{max-width:800px;margin-bottom:56px}
+.tete-section.centre{margin-left:auto;margin-right:auto;text-align:center}
+.tete-section.centre .etiquette::after{content:"";width:34px;height:3px;background:var(--jaune);border-radius:99px}
+.section-sombre .etiquette,.section-bleue .etiquette{color:var(--j2)}
+.tete-section h2{font-size:clamp(38px,5.4vw,64px);font-weight:900;margin:16px 0 14px}
+.tete-section h2 em{font-style:normal;color:var(--bleu)}
+.section-sombre .tete-section h2 em,.section-bleue .tete-section h2 em{color:var(--jaune)}
+.tete-section p{font-size:18.5px;color:var(--gris);max-width:660px}
+.section-sombre .tete-section p,.section-bleue .tete-section p{color:#b9c6da}
+.tete-section.centre p{margin:0 auto}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.25,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delai-1{transition-delay:.12s}.reveal-delai-2{transition-delay:.24s}.reveal-delai-3{transition-delay:.36s}.reveal-delai-4{transition-delay:.48s}
+/* ===== HERO ===== */
+.heros{position:relative;background:var(--noir);color:var(--creme);overflow:hidden}
+.heros-fond{position:absolute;inset:-12% 0;z-index:0}
+.heros-fond img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.heros-voile{position:absolute;inset:0;z-index:1;background:linear-gradient(96deg,rgba(7,9,15,.95) 28%,rgba(7,9,15,.68) 58%,rgba(7,9,15,.3)),linear-gradient(0deg,var(--noir) 2%,transparent 36%)}
+.heros-in{position:relative;z-index:2;padding:92px 0 84px}
+.heros-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,196,0,.14);border:1px solid rgba(255,216,77,.55);color:var(--j2);font-family:var(--fm);font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:9px 18px;border-radius:99px}
+.heros-badge i{width:8px;height:8px;border-radius:99px;background:var(--jaune);animation:pulse 1.8s ease infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,196,0,.55)}50%{box-shadow:0 0 0 8px rgba(255,196,0,0)}}
+.heros h1{font-size:clamp(50px,8vw,104px);font-weight:900;margin:26px 0 20px;max-width:940px}
+.heros h1 .surligne{position:relative;color:var(--jaune);white-space:nowrap}
+.heros h1 .surligne svg{position:absolute;left:0;right:0;bottom:-8px;width:100%;height:14px}
+.heros h1 .surligne path{stroke:var(--b2);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;animation:trace 1s .9s cubic-bezier(.4,0,.3,1) forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.heros-sous{font-size:clamp(18px,2.2vw,21.5px);color:#d3ddef;max-width:640px}
+.heros-sous strong{color:#fff}
+.etoiles{color:var(--jaune);letter-spacing:3px;font-size:19px}
+.heros-cta{display:flex;flex-wrap:wrap;gap:16px;margin:38px 0 54px}
+.heros-cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:940px;position:relative;z-index:2}
+.heros-carte{background:rgba(12,17,32,.74);border:1px solid var(--lc);border-radius:var(--rayon);padding:22px 24px;backdrop-filter:blur(10px);transition:transform .3s,border-color .3s}
+.heros-carte:hover{transform:translateY(-5px);border-color:rgba(255,216,77,.65)}
+.heros-carte .valeur{font-family:var(--ft);font-size:34px;font-weight:900;text-transform:uppercase;line-height:1;color:var(--jaune)}
+.heros-carte .valeur span{color:var(--jaune)}
+.heros-carte p{color:#aebbd2;font-size:15px;margin-top:6px}
+.marquee{background:var(--jaune);color:var(--noir);overflow:hidden;padding:15px 0;transform:rotate(-1.1deg) scale(1.02);box-shadow:var(--od);position:relative;z-index:3}
+.marquee-piste{display:flex;width:max-content;animation:marqueeDefile 28s linear infinite}
+.marquee:hover .marquee-piste{animation-play-state:paused}
+.marquee span{font-family:var(--ft);font-size:25px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.marquee span::after{content:"";width:10px;height:10px;background:var(--noir);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+@keyframes marqueeDefile{to{transform:translateX(-50%)}}
+/* ===== SERVICES ===== */
+.grille-services{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.carte-service{position:relative;border-radius:22px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;color:#fff;box-shadow:var(--od);isolation:isolate}
+.carte-service img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.8,.25,1)}
+.carte-service:hover img{transform:scale(1.07)}
+.carte-service::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(7,9,15,.94) 8%,rgba(7,9,15,.44) 52%,rgba(7,9,15,.08))}
+.carte-service-in{padding:32px;width:100%}
+.carte-service .numero{font-family:var(--fm);font-size:13px;font-weight:700;letter-spacing:.3em;color:var(--j2)}
+.carte-service h3{font-size:38px;font-weight:900;margin:8px 0}
+.carte-service p{color:#d8e2f0;font-size:16.5px;max-width:480px}
+.carte-service .puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0}
+.carte-service .puces li{list-style:none;font-size:13.5px;font-weight:600;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:5px 13px;border-radius:99px;backdrop-filter:blur(6px)}
+/* ===== CONFIGURATEUR ===== */
+.config-grille{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:start}
+.config-panneau{background:rgba(247,245,238,.05);border:1px solid var(--lc);border-radius:24px;padding:36px}
+.config-panneau h3{font-size:31px;font-weight:900;margin-bottom:6px}
+.config-panneau>p{color:#b9c6da;font-size:16px;margin-bottom:28px}
+.choix-type{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:30px}
+.choix-type button{background:rgba(247,245,238,.06);border:2px solid var(--lc);color:var(--creme);border-radius:14px;padding:16px 8px;font-family:var(--fx);font-weight:700;font-size:15.5px;cursor:pointer;transition:.25s}
+.choix-type button small{display:block;font-weight:500;color:var(--gc);font-size:13px;margin-top:2px}
+.choix-type button:hover{border-color:rgba(255,216,77,.7)}
+.choix-type button.actif{background:var(--jaune);border-color:var(--jaune);color:var(--noir);box-shadow:0 12px 28px rgba(255,196,0,.32)}
+.choix-type button.actif small{color:#5c4a00}
+.curseur-bloc{margin-bottom:28px}
+.curseur-tete{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.curseur-tete label{font-weight:700;font-size:16.5px}
+.curseur-tete output{font-family:var(--fm);font-weight:700;font-size:19px;color:var(--j2)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--jaune) var(--remplissage,30%),rgba(247,245,238,.16) var(--remplissage,30%));cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:99px;background:#fff;border:7px solid var(--jaune);box-shadow:0 6px 18px rgba(0,0,0,.45);cursor:grab}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:99px;background:#fff;border:7px solid var(--jaune);box-shadow:0 6px 18px rgba(0,0,0,.45);cursor:grab}
+.curseur-bornes{display:flex;justify-content:space-between;font-size:13px;color:var(--gc);margin-top:8px}
+.config-resultat{background:linear-gradient(150deg,var(--n3),var(--n2));border:1px solid rgba(255,216,77,.42);border-radius:24px;padding:38px;position:sticky;top:110px;overflow:hidden}
+.config-resultat::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:repeating-linear-gradient(-45deg,var(--jaune) 0 16px,var(--noir) 16px 32px)}
+.config-resultat .etiquette{margin-top:8px;color:var(--j2)}
+.tv-visuel{margin:28px auto 6px;max-width:420px}
+.tv-ecran{position:relative;margin:0 auto;background:linear-gradient(150deg,#123a7d,#0b4fd6 55%,#2f7bff);border:6px solid #05070c;border-radius:10px;box-shadow:0 24px 50px rgba(0,0,0,.5),inset 0 0 60px rgba(255,255,255,.14);display:grid;place-items:center;color:#fff;font-family:var(--ft);font-weight:900;transition:width .6s cubic-bezier(.3,.9,.3,1),height .6s cubic-bezier(.3,.9,.3,1);overflow:hidden}
+.tv-ecran::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.22) 50%,transparent 58%)}
+.tv-mur{height:10px;background:repeating-linear-gradient(-45deg,var(--jaune) 0 14px,var(--noir) 14px 28px);border-radius:99px;margin-top:16px}
+.config-titre{font-family:var(--ft);font-size:clamp(34px,4.2vw,48px);font-weight:900;text-transform:uppercase;line-height:1.04;margin:20px 0 10px}
+.config-titre span{color:var(--jaune)}
+.config-resultat p{color:#b9c6da;font-size:16.5px}
+.config-details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.config-detail{background:rgba(247,245,238,.06);border:1px solid var(--lc);border-radius:14px;padding:16px 18px}
+.config-detail b{font-family:var(--ft);font-size:26px;font-weight:900;display:block;line-height:1;color:#fff}
+.config-detail span{font-family:var(--fm);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gc)}
+.config-resultat .btn{margin-top:26px;width:100%;justify-content:center}
+/* ===== AVANT / APRES ===== */
+.aa{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--ombre);aspect-ratio:16/8.4;min-height:340px;touch-action:none;user-select:none}
+.aa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+
+.aa-apres{position:absolute;inset:0;clip-path:inset(0 0 0 52%)}
+.aa-etiquette{position:absolute;top:22px;z-index:4;font-family:var(--fm);font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;background:rgba(7,9,15,.8);color:#fff;padding:8px 16px;border-radius:99px;backdrop-filter:blur(6px)}
+.aa-etiquette.gauche{left:22px}.aa-etiquette.droite{right:22px;background:var(--jaune);color:var(--noir)}
+.aa-poignee{position:absolute;top:0;bottom:0;left:52%;width:4px;background:#fff;z-index:5;transform:translateX(-50%);box-shadow:0 0 24px rgba(0,0,0,.5);cursor:ew-resize}
+.aa-poignee::after{content:"";position:absolute;top:50%;left:50%;width:58px;height:58px;transform:translate(-50%,-50%);border-radius:99px;background:var(--jaune);border:4px solid #fff;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.aa-fleches{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:6;color:var(--noir);font-weight:900;font-size:18px;letter-spacing:2px;pointer-events:none}
+.aa-legende{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:20px;color:#b9c6da;font-size:16px}
+.aa-legende strong{color:#fff}
+/* ===== PROCESSUS ===== */
+.parcours{position:relative}
+.parcours-ligne{position:absolute;left:50%;top:8px;bottom:8px;width:4px;transform:translateX(-50%);background:repeating-linear-gradient(0deg,var(--jaune) 0 18px,transparent 18px 34px);opacity:.6;border-radius:99px}
+.etape{display:grid;grid-template-columns:1fr 92px 1fr;align-items:center;margin-bottom:34px;position:relative}
+.etape:last-child{margin-bottom:0}
+.etape-carte{background:#fff;border:1px solid var(--ligne);border-radius:20px;padding:30px 32px;box-shadow:var(--od);transition:transform .3s}
+.etape-carte:hover{transform:translateY(-4px)}
+.etape:nth-child(odd) .etape-carte{grid-column:1;text-align:right}
+.etape:nth-child(even) .etape-carte{grid-column:3}
+.etape-pastille{grid-column:2;justify-self:center;width:72px;height:72px;background:var(--noir);color:var(--jaune);display:grid;place-items:center;font-family:var(--ft);font-size:30px;font-weight:900;border:5px solid var(--creme);box-shadow:0 12px 28px rgba(4,8,20,.3);z-index:2;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.etape-carte h3{font-size:30px;font-weight:900;margin-bottom:7px}
+.etape-carte p{color:var(--gris);font-size:16.5px}
+/* ===== GALERIE ===== */
+.grille-galerie{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:16px}
+.galerie-item{position:relative;border-radius:18px;overflow:hidden;cursor:zoom-in;border:0;padding:0;background:var(--n2);text-align:left;font-family:var(--fx)}
+.galerie-item.grand{grid-column:span 2;grid-row:span 2}
+.galerie-item.large{grid-column:span 2}
+.galerie-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.25,1)}
+.galerie-item:hover img{transform:scale(1.08)}
+.galerie-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 16px;background:linear-gradient(0deg,rgba(7,9,15,.92),transparent);color:#fff;opacity:0;transform:translateY(10px);transition:.4s}
+.galerie-item:hover figcaption,.galerie-item:focus-visible figcaption{opacity:1;transform:none}
+.galerie-item figcaption b{font-family:var(--ft);font-size:24px;text-transform:uppercase;display:block;line-height:1}
+.galerie-item figcaption span{font-size:14px;color:#c8d4e6}
+.lightbox{position:fixed;inset:0;z-index:2000;background:rgba(4,6,12,.95);display:none;place-items:center;padding:28px}
+.lightbox.ouverte{display:grid}
+.lightbox figure{max-width:min(1060px,94vw);text-align:center;margin:0}
+.lightbox img{max-height:76vh;width:100%;object-fit:contain;border-radius:16px;box-shadow:var(--ombre)}
+.lightbox figcaption{color:var(--creme);margin-top:18px;font-family:var(--ft);font-size:30px;font-weight:800;text-transform:uppercase}
+.lightbox figcaption span{display:block;font-family:var(--fx);font-size:15.5px;text-transform:none;color:var(--gc);font-weight:400}
+.lightbox-fermer{position:absolute;top:22px;right:22px;width:52px;height:52px;border-radius:99px;border:1px solid var(--lc);background:rgba(255,255,255,.08);color:#fff;font-size:24px;cursor:pointer}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:99px;border:1px solid var(--lc);background:rgba(255,255,255,.08);color:#fff;font-size:24px;cursor:pointer}
+.lightbox-nav.prec{left:22px}.lightbox-nav.suiv{right:22px}
+/* ===== ZONES / AVIS ===== */
+.zone-grille{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+.zone-photo{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--ombre)}
+.zone-photo img{width:100%;height:520px;object-fit:cover}
+.zone-pin{position:absolute;left:26px;bottom:26px;background:rgba(7,9,15,.88);color:#fff;border-radius:16px;padding:18px 24px;backdrop-filter:blur(8px);border:1px solid var(--lc)}
+.zone-pin b{font-family:var(--ft);font-size:30px;font-weight:900;text-transform:uppercase;display:block;line-height:1}
+.zone-pin span{color:var(--j2);font-family:var(--fm);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase}
+.zone-points{display:grid;gap:14px;margin-top:30px}
+.zone-point{display:flex;gap:16px;background:rgba(247,245,238,.06);border:1px solid var(--lc);border-radius:16px;padding:20px 24px;transition:.3s}
+.zone-point:hover{border-color:rgba(255,216,77,.6);transform:translateX(6px)}
+.zone-point .icone{flex:none;width:48px;height:48px;border-radius:13px;background:rgba(255,196,0,.16);display:grid;place-items:center;color:var(--j2)}
+.zone-point .icone svg{width:24px;height:24px}
+.zone-point h3{font-size:25px;font-weight:900}
+.zone-point p{color:#b9c6da;font-size:15.5px}
+.avis-bande{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.avis-carte{background:#fff;border:1px solid var(--ligne);border-radius:20px;padding:30px;box-shadow:var(--od);text-align:center}
+.avis-carte .gros{font-family:var(--ft);font-size:52px;font-weight:900;line-height:1;color:var(--bleu)}
+.avis-carte .gros span{color:var(--bleu)}
+.avis-carte p{color:var(--gris);font-size:15.5px;margin-top:8px}
+/* ===== FAQ ===== */
+.faq-liste{max-width:880px;margin:0 auto;display:grid;gap:14px}
+.faq-item{background:#fff;border:1px solid var(--ligne);border-radius:18px;overflow:hidden;transition:border-color .3s}
+.faq-item.ouvert{border-color:rgba(255,196,0,.8)}
+.faq-question{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:0;padding:24px 30px;font-family:var(--ft);font-size:26px;font-weight:800;text-transform:uppercase;text-align:left;cursor:pointer;color:var(--encre)}
+.faq-question .signe{flex:none;width:40px;height:40px;border-radius:99px;background:var(--jp);color:var(--encre);display:grid;place-items:center;font-size:24px;font-family:var(--fx);font-weight:700;transition:.35s}
+.faq-item.ouvert .signe{background:var(--jaune);transform:rotate(45deg)}
+.faq-reponse{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.3,.9,.3,1)}
+.faq-reponse p{padding:0 30px 26px;color:var(--gris);font-size:17px;max-width:740px}
+/* ===== SOUMISSION ===== */
+.soumission-grille{display:grid;grid-template-columns:.92fr 1.08fr;gap:54px;align-items:start}
+.soumission-infos .gros-tel{display:block;font-family:var(--ft);font-size:clamp(44px,5.6vw,68px);font-weight:900;line-height:1;color:#fff;margin:18px 0 8px;white-space:nowrap;transition:color .25s}
+.soumission-infos .gros-tel:hover{color:var(--j2)}
+.soumission-infos>p{color:#b9c6da;font-size:17.5px;max-width:480px}
+.info-carte{display:flex;gap:16px;margin-top:18px;background:rgba(247,245,238,.05);border:1px solid var(--lc);border-radius:16px;padding:20px 24px}
+.info-carte .icone{flex:none;width:48px;height:48px;border-radius:13px;background:rgba(255,196,0,.16);display:grid;place-items:center;color:var(--j2)}
+.info-carte .icone svg{width:24px;height:24px}
+.info-carte h3{font-size:24px;font-weight:900}
+.info-carte p{color:#b9c6da;font-size:15.5px}
+.formulaire{background:#fff;color:var(--encre);border-radius:26px;padding:42px;box-shadow:var(--ombre);position:relative;overflow:hidden}
+.formulaire::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:repeating-linear-gradient(-45deg,var(--jaune) 0 16px,var(--noir) 16px 32px)}
+.formulaire h3{font-size:37px;font-weight:900;margin:8px 0 6px}
+.formulaire>p{color:var(--gris);font-size:16px;margin-bottom:28px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.champ{display:grid;gap:7px}
+.champ.plein{grid-column:1/-1}
+.champ label{font-weight:700;font-size:14.5px}
+.champ label span{color:var(--bleu)}
+.champ input,.champ select,.champ textarea{font-family:var(--fx);font-size:16px;color:var(--encre);background:var(--creme);border:2px solid var(--ligne);border-radius:12px;padding:13px 16px;width:100%;transition:border-color .25s,background .25s}
+.champ textarea{resize:vertical;min-height:96px}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--jaune);background:#fff}
+.formulaire .btn{width:100%;justify-content:center;margin-top:22px}
+.form-note{font-size:13.5px;color:var(--gris);text-align:center;margin-top:14px}
+.form-resume{display:none;margin-top:24px;background:var(--noir);color:var(--creme);border-radius:16px;padding:26px 28px}
+.form-resume.visible{display:block;animation:loaderMonte .5s both}
+.form-resume h4{font-size:27px;font-weight:900;color:var(--j2);margin-bottom:12px}
+.form-resume ul{list-style:none;display:grid;gap:7px;font-size:15.5px;color:#d8e2f0;padding:0}
+.form-resume b{color:#fff}
+.form-resume .btn{margin-top:20px}
+/* ===== CTA / FOOTER ===== */
+.cta-final{position:relative;color:#fff;overflow:hidden;text-align:center}
+.cta-final img.fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cta-final::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,9,15,.95),rgba(7,9,15,.64))}
+.cta-final-in{position:relative;z-index:2;padding:120px 0}
+.cta-final h2{font-size:clamp(44px,7vw,86px);font-weight:900;max-width:920px;margin:0 auto}
+.cta-final h2 em{font-style:normal;color:var(--jaune)}
+.cta-final p{color:#d8e2f0;font-size:19px;max-width:620px;margin:20px auto 36px}
+footer{background:var(--noir);color:#b9c6da;padding:70px 0 0;border-top:1px solid var(--lc)}
+.footer-grille{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;padding-bottom:52px}
+.footer-grille h3{color:#fff;font-size:25px;font-weight:900;margin-bottom:16px}
+.footer-grille a{display:block;padding:5px 0;transition:color .25s,transform .25s}
+.footer-grille a:hover{color:var(--j2);transform:translateX(4px)}
+.footer-logo{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.footer-bas{border-top:1px solid var(--lc);padding:22px 0;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--gc)}
+.barre-appel{display:none}
+.retour-haut{position:fixed;right:22px;bottom:22px;z-index:800;width:54px;height:54px;border-radius:99px;border:0;background:var(--noir);color:var(--j2);font-size:22px;cursor:pointer;box-shadow:var(--ombre);opacity:0;visibility:hidden;transform:translateY(14px);transition:.35s}
+.retour-haut.visible{opacity:1;visibility:visible;transform:none}
+.retour-haut:hover{background:var(--jaune);color:var(--noir)}
+@media(max-width:1020px){nav.principal{display:none}.burger{display:grid}.config-grille,.zone-grille,.soumission-grille{grid-template-columns:1fr}.config-resultat{position:static}.grille-galerie{grid-template-columns:repeat(2,1fr)}.footer-grille{grid-template-columns:1fr 1fr}.avis-bande{grid-template-columns:1fr}}
+@media(max-width:680px){.section{padding:72px 0}.logo{gap:8px}.logo-badge{width:38px;height:38px}.logo-nom{font-size:16px}.logo-nom small{font-size:8.5px;letter-spacing:.24em}.header-actions{gap:8px}.burger{width:42px;height:42px}.tel-header{font-size:13.5px;padding:9px 12px}.tel-header svg{display:none}.header-in{gap:10px}.heros-in{padding-top:62px}.heros h1 .surligne{white-space:normal}.heros-cartes{grid-template-columns:1fr}.grille-services{grid-template-columns:1fr}.carte-service{min-height:300px}.config-panneau,.config-resultat,.formulaire{padding:28px 22px}.parcours-ligne{left:36px}.etape{grid-template-columns:72px 1fr;margin-bottom:22px}.etape-pastille{grid-column:1;width:60px;height:60px;font-size:25px}.etape:nth-child(odd) .etape-carte,.etape:nth-child(even) .etape-carte{grid-column:2;text-align:left}.aa{aspect-ratio:auto;height:380px}.grille-galerie{grid-auto-rows:170px}.champs{grid-template-columns:1fr}.zone-photo img{height:360px}.footer-grille{grid-template-columns:1fr}.barre-appel{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:850;background:var(--jaune);color:var(--noir);border-radius:99px;padding:16px 22px;font-weight:800;font-size:17px;align-items:center;justify-content:center;gap:10px;box-shadow:0 18px 42px rgba(255,196,0,.45);white-space:nowrap}.barre-appel svg{width:19px;height:19px}body{padding-bottom:78px}.retour-haut{bottom:92px}.lightbox-nav{display:none}}
+@media(max-width:400px){.logo-nom{font-size:14.5px}.logo-badge{width:34px;height:34px}.tel-header{font-size:12.5px;padding:8px 10px}.burger{width:38px;height:38px}.header-in{gap:7px}}
+
+.loader-abeille-img{width:190px;height:190px;border-radius:50%;object-fit:cover;animation:abeillePulse 1.6s ease-in-out infinite;box-shadow:0 0 60px rgba(255,196,0,.35)}
+@keyframes abeillePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.prix-onglets{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 22px}
+.prix-onglet{border:2px solid rgba(255,196,0,.45);background:transparent;color:inherit;padding:10px 18px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;transition:.2s}
+.prix-onglet.actif{background:#ffc400;color:#07090f;border-color:#ffc400}
+.prix-panneau{display:none}
+.prix-panneau.actif{display:block;animation:fondu .35s ease}
+@keyframes fondu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.prix-liste{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.prix-liste li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:15px 4px;border-bottom:1px solid rgba(128,128,128,.25)}
+.prix-liste li b{font-size:1.25rem;white-space:nowrap;color:#e6a800}
+.prix-liste li span small{display:block;opacity:.72;font-weight:400;margin-top:3px}
+.prix-note{opacity:.75;margin-top:18px;font-size:.95rem}
+.prix-soumission{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:8px}
+.prix-soumission div{border:1px solid rgba(128,128,128,.3);border-radius:14px;padding:18px}
+.prix-soumission b{display:block;margin-bottom:6px}
+:root{--noir:#0a0b0d;--n2:#151619;--n3:#242529;--creme:white;--cr2:#f4f5f6;--bleu:#202124;--b2:#46484d;--ft:Inter,Arial,sans-serif;--fm:var(--ft);--fx:var(--ft);--jaune:#ffca12}
+html{scroll-padding-top:82px}
+.conteneur{width:min(1280px,88%)}
+header{background:#090a0c;color:white}
+.header-in{padding:16px 0}
+.logo-nom{font-size:23px;letter-spacing:-1px;font-style:italic}
+.logo-nom small{font-style:normal;letter-spacing:.22em;color:#ddd;margin-top:6px}
+nav.principal a{color:white;font-size:15px}
+.tel-header,.btn,.prix-onglet{border-radius:9px;box-shadow:none;text-transform:none;letter-spacing:0}
+h2,h3,h4,.config-titre{text-transform:none;letter-spacing:-.045em}
+.tete-section h2{font-size:clamp(35px,4vw,60px)}
+.cover{background:linear-gradient(90deg,#08090bee,rgba(6,7,9,.85) 26%,transparent 60%),url(salon.webp) center center/cover;color:white;display:flex;align-items:center;min-height:clamp(560px,45vw,760px);padding:64px 0}
+.kicker,.etiquette{font-size:13px;text-transform:uppercase;font-weight:700;letter-spacing:.14em;display:flex;align-items:center;gap:13px}
+.kicker{color:var(--jaune)}
+.kicker:before{content:"";width:34px;height:2px;background:currentColor}
+.cover h1{font-size:min(5.55vw,81px);letter-spacing:-.063em;font-weight:800;line-height:1.045;margin:23px 0;text-transform:none}
+.cover h1 span,.rating strong,.band svg{color:var(--jaune)}
+.cover p{font-size:clamp(17px,1.37vw,20px);line-height:1.6;color:#e0e0e0;max-width:min(43%,490px)}
+.actions,.actions a,.rating,.band .conteneur,.band a{display:flex;align-items:center}
+.actions{margin:32px 0;gap:14px}
+.actions a{gap:10px;padding:15px 23px;border-radius:9px;border:1px solid #ffffff85;font-size:16px;font-weight:700;background:#10111388;transition:.2s}
+.actions .gold{background:var(--jaune);color:#090909;border-color:var(--jaune)}
+.actions a:hover{transform:translateY(-3px);border-color:white}
+.actions svg,.band svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.rating{width:fit-content;gap:12px;font-size:15px}
+.rating strong{letter-spacing:2px;font-size:20px}
+.rating span{color:#ddd;border-left:1px solid #ffffff50;line-height:1.2;padding-left:12px}
+.band{background:#101113;color:white;border-top:1px solid #ffffff21}
+.band .conteneur{padding:33px 0;justify-content:space-between}
+.band a{gap:16px;font-weight:700;font-size:18px;line-height:1.45}
+.band a+a{border-left:1px solid #ffffff30;padding-left:4vw}
+.band svg{width:35px;stroke-width:1.55}
+.band small{display:block;font-weight:400;color:#bebfc3;font-size:14px;margin-top:3px}
+.band a:hover{color:var(--jaune)}
+.section{padding:76px 0}
+.numero,.barre-appel,.puces,.carte-service .puces{display:none}
+.carte-service{isolation:isolate;border-radius:14px;min-height:365px}
+.carte-service h3{font-size:29px}
+.carte-service:after{background:linear-gradient(transparent 13%,#090909ed 95%)}
+.prix-liste li b{color:#141414}
+.reveal{opacity:1;transform:none}
+#services .tete-section p{display:none}
+@media(max-width:1100px){.conteneur{width:92%}.band a+a{padding-left:2vw}.band a{font-size:16px;gap:10px}.actions a{padding:14px}.cover p{max-width:48%}}
+@media(max-width:900px){.band .conteneur{display:grid;grid-template-columns:1fr 1fr;gap:26px 0}.band a:nth-child(odd){padding:0;border:0}.cover{background-position:57% center}.cover h1{font-size:6vw}}
+@media(max-width:760px){
+.cover{background:linear-gradient(0deg,#090a0c 0%,#090a0c calc(100% - 53vw),transparent calc(100% - 27vw)),url(salon.webp) right top/auto 58vw no-repeat,#090a0c;padding:49vw 0 32px;min-height:0}
+.cover .conteneur,.band .conteneur{width:90%}
+.cover h1{font-size:10.7vw;margin:14px 0 16px}
+.cover p{max-width:100%;font-size:16px}
+.kicker{font-size:11px;letter-spacing:.1em}
+.actions{margin:24px 0 20px;gap:8px}
+.actions a{flex:1;justify-content:center;padding:15px 3px;white-space:nowrap;font-size:clamp(12px,3.5vw,16px);gap:5px}
+.actions svg{width:17px}
+.rating{gap:8px;font-size:14px}.rating strong{font-size:17px}
+.band a{display:block;font-size:15px}.band a+a{padding-left:5vw}.band small{font-size:13px}.band svg{width:27px}
+.logo-badge img{max-width:100%;height:auto!important}
+.header-in{padding:11px 0}
+.section{padding:52px 0}.prix-liste li b{font-size:16px}
+.carte-service-in{padding:22px}.logo-nom small{letter-spacing:.13em}
+}
+@media(max-width:365px){.tel-header{display:none}.actions svg{display:none}}
+</style>
+<link rel="stylesheet" href="scene.css"><link rel="stylesheet" href="cinema.css"><link rel="stylesheet" href="studio.css"><link rel="preload" href="corner.webp" as="image"></head>
+<body>
+<div id="premiere" aria-label="Introduction Jay Service" role="dialog" aria-modal="true">
+<div class="signature"><div class="bee"><img src="0.jpg" alt=""><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="53" pathLength="100"/></svg></div>
+<b>JAY <i>SERVICE</i></b><small>PRÉSENTE</small></div>
+<button id="skip">Passer l’intro</button></div>
+
+<header id="entete">
+  <div class="conteneur header-in">
+    <a class="logo" href="#haut" aria-label="Jay Service d'installation de TV">
+      <span class="logo-badge"><img src="0.jpg" alt="" style="width:50px;height:50px;border-radius:50%;object-fit:cover;display:block"></span>
+      <span class="logo-nom">Jay <span>Service</span><small>Installation de TV</small></span>
+    </a>
+    <nav class="principal" aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#prix">Tarifs</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#configurateur">Estimateur</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <a class="tel-header" href="tel:+15142121890">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+        514-212-1890
+      </a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="menu-mobile" id="menuMobile" aria-label="Menu mobile">
+    <a href="#services">Services</a>
+    <a href="#prix">Tarifs</a>
+    <a href="#realisations">Réalisations</a>
+    <a href="#configurateur">Estimateur</a>
+    <a href="#faq">FAQ</a>
+    <a class="tel-mobile" href="tel:+15142121890">514-212-1890</a>
+  </nav>
+<div id="progress"></div></header>
+
+<main id="haut">
+<section id="cinema" aria-label="Cinéma interactif">
+<div class="set">
+<div class="wall"></div>
+<div class="mount"><i></i><i></i></div>
+<div class="screen">
+<div class="movie">
+<div class="film"></div><div class="dust"></div>
+<div class="story">
+<div class="overline">Pose TV murale</div>
+<h1>Le cinéma.<br><em>Chez vous.</em></h1>
+<a class="cta" href="#configurateur">Estimer mon projet</a>
+</div>
+</div>
+</div>
+<div class="soundbar"></div>
+<div id="caption" role="status"></div>
+</div>
+<div class="deck">
+<div class="remote">
+<button id="build"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg><span>Voir la pose</span></button>
+<div class="lights" role="group" aria-label="Ambiance LED">
+<span>Ambiance</span>
+<button aria-label="Or" aria-pressed="true" style="--bulb:#ffbe34" data-tone="255,156,15"></button>
+<button aria-label="Bleu" aria-pressed="false" style="--bulb:#4599ff" data-tone="41,105,255"></button>
+<button aria-label="Violet" aria-pressed="false" style="--bulb:#bd78ff" data-tone="168,57,255"></button>
+<button aria-label="Rouge" aria-pressed="false" style="--bulb:#ff5043" data-tone="255,40,15"></button>
+</div>
+<button id="audio" aria-label="Son d’ambiance" aria-pressed="false" title="Son d’ambiance"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="wave" d="m16 10 5 5m0-5-5 5"/></svg></button>
+<button id="full" aria-label="Mode immersif" aria-pressed="false" title="Mode immersif"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</div>
+<a class="cta mobile" href="#configurateur">Estimer mon projet</a>
+<div class="trust"><a href="#avis"><b>★★★★★</b> 613 avis</a><a href="#zones">Grand Montréal</a><a href="#soumission">7 jours sur 7</a></div>
+</div>
+</section>
+  <section class="section" id="configurateur">
+ <div class="conteneur">
+  <div class="tete-section">
+   <span class="etiquette">Estimation en direct</span>
+   <h2>Imaginez <em>votre salon.</em></h2>
+  </div>
+  <div class="studio">
+   <div class="look">
+    <div id="decor" role="img" aria-label="Aperçu de l’installation">
+     <div class="surface"></div>
+     <div class="bundle"><div class="duct"></div><div class="panel"></div><div class="speaker"></div></div>
+     <span id="screenSize">65 po</span>
+    </div>
+    <div class="under"><strong id="roomName"></strong><span>Simulation</span></div>
+    <div class="advies"><b id="recommend"></b><p id="explain"></p></div>
+   </div>
+   <div class="settings">
+    <fieldset ><legend>Avez-vous déjà votre support, ou Jay le fournit ?</legend><div class="pairs"><label><input type="radio" name="supplier" value="client"><span>Je l’ai déjà</span></label><label><input type="radio" name="supplier" value="jay"><span>Jay le fournit</span></label></div></fieldset>
+<fieldset><legend>Type de mur</legend>
+     <div class="pairs">
+      <label><input type="radio" name="wall" value="gypse" checked><span><i></i>Gypse</span></label>
+      <label><input type="radio" name="wall" value="beton"><span><i></i>Béton</span></label>
+      <label><input type="radio" name="wall" value="brique"><span><i></i>Brique</span></label>
+      <label><input type="radio" name="wall" value="ceramique"><span><i></i>Céramique</span></label>
+     </div>
+    </fieldset>
+<fieldset id="mountGroup" hidden><legend>Quel support voulez-vous?</legend><div class="pairs"><label><input type="radio" name="mount" value="fixe"><span>Fixe</span></label><label><input type="radio" name="mount" value="inclinable"><span>Fixe inclinable</span></label><label><input type="radio" name="mount" value="rotatif"><span>Mobile rotatif</span></label></div></fieldset>
+    <label class="sizeLine" for="tailleTv">Taille de la TV <output id="sizeOut">65 po</output></label>
+    <input id="tailleTv" type="range" min="32" max="100" value="65">
+    <div class="bounds"><span>32 po</span><span>100 po</span></div>
+    <fieldset><legend>Emplacement</legend>
+     <div class="pairs">
+      <label><input type="radio" name="place" value="face" checked><span><svg viewBox="0 0 28 24"><path d="M2 22V2h24v20M8 7h12v8H8z"/></svg>De face</span></label>
+      <label><input type="radio" name="place" value="coin"><span><svg viewBox="0 0 28 24"><path d="M2 22V2l12 5 12-5v20M14 7v4m0 7v5M8 11h12v7H8z"/></svg>En coin</span></label>
+     </div>
+    </fieldset>
+    <label class="toggle"><input type="checkbox" id="fire"><span></span>Au-dessus d’un foyer</label>
+    <label class="toggle"><input type="checkbox" id="swing"><span></span>Plusieurs angles de vision</label>
+    <div id="pivotBox" hidden><label class="sizeLine" for="pivot">Orientation de la TV <output id="degrees"></output></label>
+     <input id="pivot" type="range" min="-35" max="35" step="5" value="20"><div class="bounds"><span>Gauche</span><span>Droite</span></div>
+    </div>
+    <label class="toggle"><input type="checkbox" id="duct"><span></span>Cacher les fils</label>
+<fieldset id="coverGroup" hidden><legend>Cache-fils extérieur discret</legend><div class="pairs"><label><input type="radio" name="cover" value="blanc"><span>Blanc · 34,99 $</span></label><label><input type="radio" name="cover" value="noir"><span>Noir · 39,99 $</span></label></div></fieldset>
+<fieldset id="extras"><legend>Options supplémentaires</legend>
+<label><input id="led" type="checkbox">Éclairage LED<b id="ledPrice"></b></label>
+<label><input id="speaker" type="checkbox">Pose de barre de son<b id="barPrice"></b></label>
+<label><input id="shelf" type="checkbox">Tablette double<b id="shelfPrice">59,99 $</b></label></fieldset>
+<fieldset id="barGroup" hidden><legend>Qui fournit le support de la barre de son?</legend><div class="pairs"><label><input type="radio" name="barMount" value="client"><span>Je l’ai déjà</span></label><label><input type="radio" name="barMount" value="jay"><span>Jay le fournit</span></label></div></fieldset>
+<div id="mobileAdvice"></div>
+    <div class="amount">Estimation <b id="total" aria-live="polite"></b></div>
+    <p class="fine"><span id="priceInfo"></span> Jay confirmera le prix et la faisabilité selon votre installation. <a href="#prix">Voir les tarifs</a></p>
+    <a class="btn btn-jaune" href="#soumission" id="sendSetup">Demander cette installation</a>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="section section-creme" id="realisations">
+    <div class="conteneur">
+      <div class="tete-section centre reveal">
+        <span class="etiquette">Avant / après</span>
+        <h2>Un mur, <em>deux versions.</em></h2>
+        <p>Choisissez un projet, puis faites glisser le séparateur pour comparer les deux photos.</p>
+<div id="projects"><button aria-pressed="true">Mur décoratif</button><button aria-pressed="false">TV et barre de son</button></div>
+      </div>
+      <div class="aa reveal" id="avantApres">
+        <div class="aa-avant"><img src="salon-avant.jpg" alt="Mur blanc entre deux fenêtres avant les travaux"></div>
+        <div class="aa-apres" id="aaApres"><img src="salon-apres.jpg" alt="Téléviseur sur mur à lattes de bois"></div>
+        <span class="aa-etiquette gauche">Avant</span>
+        <span class="aa-etiquette droite">Après</span>
+        <div class="aa-poignee" id="aaPoignee"></div>
+        <div class="aa-fleches" id="aaFleches">&lt;&gt;</div>
+      </div>
+      <div class="aa-legende"><span><strong>Même chantier, même mur.</strong> Avant la pose du téléviseur, puis le résultat final.</span><span>613 avis 5 étoiles sur Facebook</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="conteneur">
+      <div class="tete-section reveal">
+        <span class="etiquette">Notre expertise</span>
+        <h2>Nos services d’installation</h2>
+        <p>Un seul appel pour l'écran XXL au mur, le cinéma maison, les meubles assemblés, les stores posés et le gazebo dans la cour. La maison au complet, finie proprement.</p>
+      </div>
+      <div class="grille-services">
+        <article class="carte-service reveal">
+          <img src="2.jpg" alt="Téléviseur grand format fixé au mur d'un salon">
+          <div class="carte-service-in">
+            <span class="numero">01</span>
+            <h3>Installation TV murale</h3>
+            <p>Toutes les grandeurs, jusqu'au XXL de 75 à 100 po. Fixation solide, niveau parfait, cache-fils propre. Supports en vente sur place, pas besoin de courir les magasins.</p>
+            <ul class="puces"><li>TV XXL 75-100 po</li><li>Fixe</li><li>Inclinable</li><li>Rotatif</li><li>Vente de supports</li><li>Cache-fils</li></ul>
+          </div>
+        </article>
+        <article class="carte-service reveal reveal-delai-1">
+          <img src="3.jpg" alt="Cinéma maison avec écran mural et barre de son">
+          <div class="carte-service-in">
+            <span class="numero">02</span>
+            <h3>Cinéma maison et projection</h3>
+            <p>Barre de son, écran de projection et éclairage LED d'ambiance : la pièce devient une vraie salle de cinéma, fils invisibles.</p>
+            <ul class="puces"><li>Barres de son</li><li>Écrans de projection</li><li>Cinéma maison</li><li>LED d'ambiance</li></ul>
+          </div>
+        </article>
+        <article class="carte-service reveal">
+          <img src="4.jpg" alt="Meuble assemblé dans un coin lecture">
+          <div class="carte-service-in">
+            <span class="numero">03</span>
+            <h3>Assemblage de meubles</h3>
+            <p>IKEA, PAX et meubles XXL montés solidement, sans vis en trop ni panneau à l'envers. Salon, chambre, bureau et rangements.</p>
+            <ul class="puces"><li>IKEA</li><li>PAX</li><li>Meubles XXL</li><li>Lits et rangements</li></ul>
+          </div>
+        </article>
+        <article class="carte-service reveal reveal-delai-1">
+          <img src="voilages.jpg" alt="Voilages blancs du plafond au plancher devant une grande fenêtre">
+          <div class="carte-service-in">
+            <span class="numero">04</span>
+            <h3 id="rideaux">Stores, rideaux et murs décoratifs</h3>
+            <p>Stores et tringles posés droits, rideaux qui tombent parfaitement, murs décoratifs qui transforment la pièce autour de votre écran.</p>
+            <ul class="puces"><li>Stores</li><li>Pose de rideaux</li><li>Murs décoratifs</li><li>Habillage du mur TV</li></ul>
+          </div>
+        </article>
+        <article class="carte-service reveal">
+          <img src="6.jpg" alt="Espace extérieur aménagé">
+          <div class="carte-service-in">
+            <span class="numero">05</span>
+            <h3>Gazebos, pergolas et cabanons</h3>
+            <p>Assemblage complet de vos structures extérieures, du gazebo au solarium, montées droites et solides pour durer.</p>
+            <ul class="puces"><li>Gazebos</li><li>Pergolas</li><li>Cabanons</li><li>Solariums</li></ul>
+          </div>
+        </article>
+        <article class="carte-service reveal reveal-delai-1">
+          <img src="7.jpg" alt="Salon chaleureux avec foyer électrique">
+          <div class="carte-service-in">
+            <span class="numero">06</span>
+            <h3>Foyers électriques</h3>
+            <p>Foyer électrique installé sous l'écran ou en pièce maîtresse : la chaleur et l'ambiance, sans les travaux lourds.</p>
+            <ul class="puces"><li>Foyers muraux</li><li>Meubles-foyers</li><li>TV au-dessus du foyer</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="prix">
+    <div class="conteneur">
+      <div class="section-tete reveal">
+        <span class="etiquette">Grille tarifaire</span>
+        <h2>Nos prix, <span>sans surprise</span></h2>
+        <p>Choisissez une catégorie. Installation professionnelle : repérage des montants, fixation sécuritaire, mise à niveau et vérification de la finition.</p>
+      </div>
+      <div class="prix-onglets reveal" role="tablist" aria-label="Catégories de prix">
+        <button type="button" class="prix-onglet actif" data-panneau="p-installation">Installation TV</button>
+        <button type="button" class="prix-onglet" data-panneau="p-supports">Supports</button>
+        <button type="button" class="prix-onglet" data-panneau="p-accessoires">Cache-fils, LED et barres de son</button>
+        <button type="button" class="prix-onglet" data-panneau="p-autres">Autres services</button>
+      </div>
+      <div class="prix-panneau actif reveal" id="p-installation">
+        <ul class="prix-liste">
+          <li><span>Installation TV standard<small>Avec support fourni par le client</small></span><b data-rate="standard">109,99 $</b></li>
+          <li><span>Installation TV 85 po et plus<small>Avec support fourni par le client</small></span><b data-rate="large">à partir de 139,99 $</b></li>
+        </ul>
+        <p class="prix-note">Vous n'avez pas de support? Nous vendons et installons le support adapté à votre écran — voir l'onglet Supports.</p>
+      </div>
+      <div class="prix-panneau" id="p-supports">
+        <p class="prix-note">Le prix de la pose s’ajoute au prix du support. Pour une TV de 65 po, le tarif de 42 à 65 po s’applique.</p>
+        <ul class="prix-liste">
+          <li><span>Support fixe — 42 à 65 po</span><b data-rate="fixe1">139,99 $</b></li>
+          <li><span>Support inclinable — 42 à 65 po</span><b data-rate="inclinable1">149,99 $</b></li>
+          <li><span>Support rotatif (amovible) — 42 à 65 po</span><b data-rate="rotatif1">159,99 $</b></li>
+          <li><span>Support fixe XXL — 65 à 80 po</span><b data-rate="fixe2">149,99 $</b></li>
+          <li><span>Support inclinable XXL — 65 à 80 po</span><b data-rate="inclinable2">159,99 $</b></li>
+          <li><span>Support rotatif XXL — 65 à 80 po</span><b data-rate="rotatif2">189,99 $</b></li>
+          <li><span>Support fixe XXL — 85 po et plus</span><b data-rate="fixe3">199,99 $</b></li>
+          <li><span>Support inclinable XXL — 85 po et plus</span><b data-rate="inclinable3">209,99 $</b></li>
+          <li><span>Support rotatif XXL — 85 po et plus<small>Extension et rotation; le choix dépend du poids et de la compatibilité</small></span><b data-rate="rotatif3">249,99 $</b></li>
+        </ul>
+      </div>
+      <div class="prix-panneau" id="p-accessoires">
+        <ul class="prix-liste">
+          <li><span>Cache-fils extérieur discret — blanc<small>Sans ouverture du mur, finition propre</small></span><b data-rate="blanc">34,99 $</b></li>
+          <li><span>Cache-fils extérieur discret — noir<small>Sans ouverture du mur, finition propre</small></span><b data-rate="noir">39,99 $</b></li>
+          <li><span>Installation LED — TV jusqu’à 65 po<small>Application mobile, détection sonore, environ 5 000 couleurs et effets</small></span><b data-rate="led1">49,99 $</b></li>
+          <li><span>Installation LED — TV 75 po et plus<small>Application mobile, détection sonore, environ 5 000 couleurs et effets</small></span><b data-rate="led2">69,99 $</b></li>
+          <li><span>Barre de son — support du client</span><b data-rate="barClient">49,99 $</b></li>
+          <li><span>Barre de son — support fourni par Jay</span><b data-rate="barJay">89,99 $</b></li>
+          <li><span>Tablette double en vitre noire<small>Tablettes flottantes aussi disponibles, 3 couleurs et 3 dimensions</small></span><b data-rate="shelf">59,99 $</b></li>
+        </ul>
+        <p class="prix-note">Le passage des fils à l'intérieur du mur n'est pas offert comme service régulier; il nécessite un électricien qualifié lorsque requis.</p>
+      </div>
+      <div class="prix-panneau" id="p-autres">
+        <div class="prix-soumission">
+          <div><b>Assemblage de meubles</b>IKEA, PAX, meubles XXL, lits, commodes, bureaux.<br><strong>Soumission gratuite</strong></div>
+          <div><b>Stores et rideaux</b>Stores sur mesure, tringles, rails au plafond.<br><strong>Soumission gratuite</strong></div>
+          <div><b>Gazebos, pergolas et cabanons</b>Assemblage, démontage, remontage, solariums.<br><strong>Soumission gratuite</strong></div>
+          <div><b>Foyers électriques et cinéma maison</b>Foyers, écrans de projection, équipements.<br><strong>Soumission gratuite</strong></div>
+        </div>
+        <p class="prix-note">Envoyez-nous des photos de votre projet : vous recevez votre prix avant qu'on se déplace. Aucun frais caché.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-creme">
+    <div class="conteneur">
+      <div class="tete-section centre reveal">
+        <span class="etiquette">Galerie</span>
+        <h2>Les projets <em>de Jay.</em></h2>
+        <p>Salons, chambres et coins cinéma : l'écran au mur change tout. Cliquez pour agrandir.</p>
+      </div>
+      <div class="grille-galerie" id="galerie">
+        <button type="button" class="galerie-item grand reveal" data-titre="Salon cinéma" data-texte="Écran grand format, fils invisibles"><img src="10.jpg" alt="Salon cinéma avec TV murale"><figcaption><b>Salon cinéma</b><span>Écran grand format, fils invisibles</span></figcaption></button>
+        <button type="button" class="galerie-item reveal reveal-delai-1" data-titre="Assemblage de lit" data-texte="Meubles assemblés sur place"><img src="11.jpg" alt="Assemblage de lit meublé"><figcaption><b>Assemblage de lit</b><span>Meubles assemblés sur place</span></figcaption></button>
+        <button type="button" class="galerie-item reveal" data-titre="Rideaux de chambre" data-texte="Vue d’ensemble de la pose"><img loading="lazy" src="rideaux-chambre.jpg" alt="Rideaux de chambre — Vue d’ensemble de la pose"><figcaption><b>Rideaux de chambre</b><span>Vue d’ensemble de la pose</span></figcaption></button>
+        <button type="button" class="galerie-item reveal" data-titre="Rideaux de chambre" data-texte="Vue de face et détail des plis"><img loading="lazy" src="rideaux-face.jpg" alt="Rideaux de chambre — Vue de face et détail des plis"><figcaption><b>Rideaux de chambre</b><span>Vue de face et détail des plis</span></figcaption></button>
+        <button type="button" class="galerie-item reveal" data-titre="Voilages blancs" data-texte="Pose du plafond au plancher"><img loading="lazy" src="voilages.jpg" alt="Voilages blancs — Pose du plafond au plancher"><figcaption><b>Voilages blancs</b><span>Pose du plafond au plancher</span></figcaption></button>
+        <button type="button" class="galerie-item large reveal" data-titre="Espace de vie ouvert" data-texte="Support rotatif pour tous les angles"><img src="13.jpg" alt="Espace de vie ouvert moderne"><figcaption><b>Espace ouvert</b><span>Full motion pour tous les angles</span></figcaption></button>
+        <button type="button" class="galerie-item reveal reveal-delai-1" data-titre="Ambiance LED" data-texte="Lumière douce derrière l'écran"><img src="14.jpg" alt="Éclairage d'ambiance"><figcaption><b>Ambiance LED</b><span>Lumière douce derrière l'écran</span></figcaption></button>
+        <button type="button" class="galerie-item reveal reveal-delai-2" data-titre="Gazebo" data-texte="Assemblage extérieur"><img src="15.jpg" alt="Gazebo lumineux"><figcaption><b>Gazebo</b><span>Sécuritaire pour toute la famille</span></figcaption></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-bleue" id="zones">
+    <div class="conteneur">
+      <div class="zone-grille">
+        <div class="zone-photo reveal">
+          <img src="16.jpg" alt="Intérieur moderne lumineux">
+          <div class="zone-pin"><span>Basé à</span><b>Montréal</b></div>
+        </div>
+        <div>
+          <div class="tete-section reveal" style="margin-bottom:10px">
+            <span class="etiquette">Zones desservies</span>
+            <h2>On se déplace <em>chez vous</em></h2>
+            <p>Service rapide 7 jours sur 7, soumissions gratuites, du Grand Montréal aux environs.</p>
+          </div>
+          <div class="zone-points">
+            <div class="zone-point reveal"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><h3>Grand Montréal</h3><p>Tous les quartiers, condos et maisons, jusqu'à Vaudreuil.</p></div></div>
+            <div class="zone-point reveal reveal-delai-1"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><h3>Rive-Nord</h3><p>Laval, Repentigny et Saint-Jérôme, sur rendez-vous.</p></div></div>
+            <div class="zone-point reveal reveal-delai-2"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><h3>Rive-Sud</h3><p>Longueuil, Brossard et jusqu'à Granby.</p></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="avis-bande" id="avis" style="margin-top:64px;scroll-margin-top:110px">
+        <div class="avis-carte reveal"><div class="gros"><span data-compteur="613">0</span></div><p>avis clients sur Facebook</p></div>
+        <div class="avis-carte reveal reveal-delai-1"><div class="gros">5<span>/5</span></div><p>note moyenne, des étoiles pleines</p></div>
+        <div class="avis-carte reveal reveal-delai-2"><div class="gros"><span data-compteur="100">0</span><span> %</span></div><p>de clients qui recommandent</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="conteneur">
+      <div class="tete-section centre reveal">
+        <span class="etiquette">Questions fréquentes</span>
+        <h2>Avant de <em>percer le mur</em></h2>
+      </div>
+      <div class="faq-liste">
+        <div class="faq-item reveal"><button type="button" class="faq-question">Fournissez-vous le support mural ?<span class="signe">+</span></button><div class="faq-reponse"><p>Oui, des supports fixes, inclinables et rotatifs sont en vente sur place. Dites-nous la taille de votre écran au téléphone et on apporte le bon modèle.</p></div></div>
+        <div class="faq-item reveal"><button type="button" class="faq-question">Pouvez-vous cacher les fils ?<span class="signe">+</span></button><div class="faq-reponse"><p>Oui, le cache-fils fait partie du service : le résultat est propre, sans câble qui pend sous l'écran.</p></div></div>
+        <div class="faq-item reveal"><button type="button" class="faq-question">Quels secteurs desservez-vous ?<span class="signe">+</span></button><div class="faq-reponse"><p>Le Grand Montréal, la Rive-Nord, la Rive-Sud, Vaudreuil, Repentigny, Granby et Saint-Jérôme. Appelez le 514-212-1890 pour confirmer votre secteur.</p></div></div>
+        <div class="faq-item reveal"><button type="button" class="faq-question">Êtes-vous disponible la fin de semaine ?<span class="signe">+</span></button><div class="faq-reponse"><p>Oui, le service est offert 7 jours sur 7. C'est souvent la fin de semaine que le salon se transforme.</p></div></div>
+        <div class="faq-item reveal"><button type="button" class="faq-question">Installez-vous les très grands écrans ?<span class="signe">+</span></button><div class="faq-reponse"><p>Oui, toutes les grandeurs, y compris les écrans XXL de 75 à 100 po, avec le support adapté au poids et au type de mur.</p></div></div>
+        <div class="faq-item reveal"><button type="button" class="faq-question">La soumission est-elle gratuite ?<span class="signe">+</span></button><div class="faq-reponse"><p>Oui, les soumissions sont gratuites. Appelez le 514-212-1890, 7 jours sur 7, et décrivez votre projet : on vous confirme le prix avant de se déplacer.</p></div></div>
+        <div class="faq-item reveal"><button type="button" class="faq-question">Faites-vous autre chose que les TV ?<span class="signe">+</span></button><div class="faq-reponse"><p>Oui : cinéma maison, barres de son, projection, assemblage IKEA et PAX, stores et rideaux, gazebos, pergolas, cabanons, solariums et foyers électriques. Un seul appel pour plusieurs travaux.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sombre" id="soumission">
+    <div class="conteneur">
+      <div class="soumission-grille">
+        <div class="soumission-infos reveal">
+          <span class="etiquette">Soumission</span>
+          <h2 style="font-size:clamp(38px,5vw,58px);font-weight:900;margin-top:16px">Prêt à accrocher <em style="font-style:normal;color:var(--jaune)">votre écran ?</em></h2>
+          <a class="gros-tel" href="tel:+15142121890">514-212-1890</a>
+          <p>Appelez directement, 7 jours sur 7, ou préparez votre demande avec le formulaire : vous aurez tout en main pour l'appel.</p>
+          <div class="info-carte"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h3>7 jours sur 7</h3><p>Toujours ouvert, soumissions gratuites.</p></div></div>
+          <div class="info-carte"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><h3>Grand Montréal et environs</h3><p>Rive-Nord, Rive-Sud, Vaudreuil, Repentigny, Granby, Saint-Jérôme.</p></div></div>
+          <div class="info-carte"><span class="icone"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span><div><h3>613 avis 5 étoiles</h3><p>100 % de clients qui recommandent.</p></div></div>
+        </div>
+        <form class="formulaire reveal reveal-delai-1" id="formSoumission" novalidate>
+          <span class="etiquette">Demande de soumission</span>
+          <h3>Votre projet</h3>
+          <p>Préparez un texto avec les détails du projet. Vous pourrez y joindre des photos avant l’envoi.</p>
+          <div class="champs">
+            <div class="champ"><label for="fNom">Nom <span>*</span></label><input id="fNom" name="nom" type="text" autocomplete="name" placeholder="Votre nom"></div>
+            <div class="champ"><label for="fTel">Téléphone <span>*</span></label><input id="fTel" name="telephone" type="tel" autocomplete="tel" placeholder="514-000-0000"></div>
+            <div class="champ"><label for="fVille">Ville / secteur</label><input id="fVille" name="ville" type="text" placeholder="Montréal, Laval, Longueuil…"></div>
+            <div class="champ"><label for="fService">Service</label>
+              <select id="fService" name="service">
+                <option>Installation TV murale (incl. XXL 75-100 po)</option>
+                <option>Cinéma maison / barre de son / projection</option>
+                <option>Assemblage de meubles (IKEA, PAX, XXL)</option>
+                <option>Stores et rideaux</option>
+                <option>Éclairage LED / mur décoratif</option>
+                <option>Gazebo / pergola / cabanon / solarium</option>
+                <option>Foyer électrique</option>
+                <option>Autre besoin</option>
+              </select>
+            </div>
+            <div class="champ plein"><label for="fBesoin">Votre besoin</label><textarea id="fBesoin" name="besoin" placeholder="Ex. : TV de 65 po à installer au mur du salon, support rotatif, fils à cacher."></textarea></div>
+          </div>
+          <button class="btn btn-jaune" type="submit">Préparer ma demande</button>
+          <p class="form-note">Vous confirmez l’envoi dans votre application de messagerie.</p>
+          <div class="form-resume" id="formResume" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer><div class="conteneur"><button id="replay">Rejouer l’intro</button></div>
+  <div class="conteneur">
+    <div class="footer-grille">
+      <div>
+        <div class="footer-logo"><img src="0.jpg" alt="Logo Jay Service" style="width:46px;height:46px;border-radius:50%;object-fit:cover;display:block;flex:none">
+          <span class="logo-nom">Jay <span>Service</span><small>Installation de TV</small></span>
+        </div>
+        <p>Installation TV murale, cinéma maison et services à domicile dans le Grand Montréal, sur la Rive-Nord et la Rive-Sud. 613 avis 5 étoiles, soumissions gratuites, 7 jours sur 7.</p>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <a href="#services">Installation TV murale XXL</a>
+        <a href="#services">Cinéma maison et projection</a>
+        <a href="#services">Assemblage IKEA et PAX</a>
+        <a href="#services">Stores, rideaux et murs décoratifs</a>
+        <a href="#services">Gazebos, pergolas et cabanons</a>
+        <a href="#services">Foyers électriques</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <a href="tel:+15142121890">514-212-1890</a>
+        <a href="#zones">Zones desservies</a>
+        <a href="#soumission">Demande de soumission</a>
+        <a href="#faq">Questions fréquentes</a>
+      </div>
+    </div>
+    <div class="footer-bas">
+      <span>Jay Service d'installation de TV — Montréal, Québec</span>
+      <span>Salons du simulateur et visuel spatial générés à titre illustratif.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="barre-appel" href="tel:+15142121890">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+  Appeler le 514-212-1890
+</a>
+<button class="retour-haut" id="retourHaut" aria-label="Retour en haut">↑</button>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo agrandie">
+  <button class="lightbox-fermer" id="lbFermer" aria-label="Fermer">×</button>
+  <button class="lightbox-nav prec" id="lbPrec" aria-label="Photo précédente">‹</button>
+  <figure><img id="lbImage" src="" alt=""><figcaption id="lbTitre"></figcaption></figure>
+  <button class="lightbox-nav suiv" id="lbSuiv" aria-label="Photo suivante">›</button>
+</div>
+
+<script src="intro.js"></script><script>
+(function(){
+"use strict";
+/* Header + retour haut */
+var entete=document.getElementById("entete"),retour=document.getElementById("retourHaut"),fond=document.getElementById("herosFond");
+window.addEventListener("scroll",function(){
+  var y=window.scrollY;
+  entete.classList.toggle("defile",y>10);
+  retour.classList.toggle("visible",y>700);
+  if(fond&&y<900){fond.style.transform="translateY("+(y*0.22)+"px)";}
+},{passive:true});
+retour.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
+/* Menu mobile */
+var burger=document.getElementById("burger"),menu=document.getElementById("menuMobile");
+burger.addEventListener("click",function(){
+  var ouvert=menu.classList.toggle("ouvert");
+  burger.setAttribute("aria-expanded",ouvert?"true":"false");
+});
+menu.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){menu.classList.remove("ouvert");burger.setAttribute("aria-expanded","false");});});
+/* Révélation au défilement */
+var obs=new IntersectionObserver(function(entrees){
+  entrees.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visible");obs.unobserve(e.target);}});
+},{threshold:0.14});
+document.querySelectorAll(".reveal").forEach(function(el){obs.observe(el);});
+/* Compteurs */
+var obsC=new IntersectionObserver(function(entrees){
+  entrees.forEach(function(e){
+    if(!e.isIntersecting)return;
+    obsC.unobserve(e.target);
+    var cible=parseInt(e.target.getAttribute("data-compteur"),10),debut=null;
+    function pas(t){if(!debut)debut=t;var p=Math.min((t-debut)/1300,1);e.target.textContent=Math.round(cible*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(pas);}
+    requestAnimationFrame(pas);
+  });
+},{threshold:0.5});
+document.querySelectorAll("[data-compteur]").forEach(function(el){obsC.observe(el);});
+const progress=document.querySelector('#progress');
+addEventListener('scroll',()=>progress.style.transform='scaleX('+scrollY/(document.documentElement.scrollHeight-innerHeight)+')',{passive:true});
+document.querySelectorAll('.carte-service-in').forEach((card,i)=>{
+ let button=document.createElement('a');
+ button.className='pick';button.href=i?'#soumission':'#configurateur';
+ button.textContent=i?'Choisir ce service':'Configurer ma TV';
+ button.onclick=()=>{
+  document.querySelector('#fService').selectedIndex=[0,1,2,3,5,6][i];
+  let f=document.querySelector('#fBesoin');
+  if(i&&f.value.startsWith('TV de '))f.value=f.value.split('\n').slice(1).join('\n');
+  resume.classList.remove('visible')
+ };
+ card.append(button);
+});
+/* Avant / après */
+var aa=document.getElementById("avantApres"),apres=document.getElementById("aaApres"),
+    poignee=document.getElementById("aaPoignee"),fleches=document.getElementById("aaFleches"),glisse=false;
+function aaPosition(clientX){
+  var r=aa.getBoundingClientRect(),p=(clientX-r.left)/r.width;
+  p=Math.max(0.04,Math.min(0.96,p));
+  aa.setAttribute('aria-valuenow',Math.round(p*100));apres.style.clipPath="inset(0 0 0 "+(p*100)+"%)";
+  poignee.style.left=(p*100)+"%";fleches.style.left=(p*100)+"%";
+}
+aa.tabIndex=0;aa.setAttribute('role','slider');aa.setAttribute('aria-label','Comparaison avant et après');aa.setAttribute('aria-valuenow','52');
+aa.onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();const r=aa.getBoundingClientRect();aaPosition(r.left+r.width*(Number(aa.getAttribute('aria-valuenow'))+(e.key==='ArrowLeft'?-5:5))/100)
+};
+aa.addEventListener("pointerdown" ,function(e){glisse=true;aa.setPointerCapture(e.pointerId);aaPosition(e.clientX);});
+aa.addEventListener("pointermove",function(e){if(glisse)aaPosition(e.clientX);});
+aa.addEventListener("pointerup",function(){glisse=false;});
+aa.addEventListener("pointercancel",function(){glisse=false;});
+/* Galerie + lightbox */
+var items=Array.prototype.slice.call(document.querySelectorAll(".galerie-item")),
+    lb=document.getElementById("lightbox"),lbImg=document.getElementById("lbImage"),
+    lbTitre=document.getElementById("lbTitre"),indexLb=0;
+function ouvrirLb(i){
+  indexLb=(i+items.length)%items.length;
+  var img=items[indexLb].querySelector("img");
+  lbImg.src=img.src.replace("w=1000","w=1600").replace("w=1400","w=1600");
+  lbImg.alt=img.alt;
+  lbTitre.innerHTML=items[indexLb].getAttribute("data-titre")+"<span>"+items[indexLb].getAttribute("data-texte")+"</span>";
+  lb.classList.add("ouverte");document.body.style.overflow="hidden";
+}
+function fermerLb(){lb.classList.remove("ouverte");document.body.style.overflow="";}
+items.forEach(function(it,i){it.addEventListener("click",function(){ouvrirLb(i);});});
+document.getElementById("lbFermer").addEventListener("click",fermerLb);
+document.getElementById("lbPrec").addEventListener("click",function(){ouvrirLb(indexLb-1);});
+document.getElementById("lbSuiv").addEventListener("click",function(){ouvrirLb(indexLb+1);});
+lb.addEventListener("click",function(e){if(e.target===lb)fermerLb();});
+document.addEventListener("keydown",function(e){
+  if(!lb.classList.contains("ouverte"))return;
+  if(e.key==="Escape")fermerLb();
+  if(e.key==="ArrowLeft")ouvrirLb(indexLb-1);
+  if(e.key==="ArrowRight")ouvrirLb(indexLb+1);
+});
+/* FAQ */
+document.querySelectorAll(".faq-item").forEach(function(item){
+  var q=item.querySelector(".faq-question"),r=item.querySelector(".faq-reponse");
+  q.addEventListener("click",function(){
+    var ouvert=item.classList.contains("ouvert");
+    document.querySelectorAll(".faq-item.ouvert").forEach(function(x){x.classList.remove("ouvert");x.querySelector(".faq-reponse").style.maxHeight="0";});
+    if(!ouvert){item.classList.add("ouvert");r.style.maxHeight=r.scrollHeight+"px";}
+  });
+});
+/* Formulaire (maquette) */
+var form=document.getElementById("formSoumission"),resume=document.getElementById("formResume");
+function echapper(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  var nom=document.getElementById("fNom").value.trim(),
+      tel=document.getElementById("fTel").value.trim(),
+      ville=document.getElementById("fVille").value.trim(),
+      service=document.getElementById("fService").value,
+      besoin=document.getElementById("fBesoin").value.trim();
+  if(!nom||!tel){
+    resume.innerHTML="<h4>Il manque un détail</h4><p>Ajoutez votre nom et votre numéro de téléphone pour préparer la demande.</p>";
+    resume.classList.add("visible");return;
+  }
+  resume.innerHTML="<h4>Votre demande est prête, "+echapper(nom.split(" ")[0])+"</h4><ul>"+
+    "<li><b>Service :</b> "+echapper(service)+"</li>"+
+    (ville?"<li><b>Secteur :</b> "+echapper(ville)+"</li>":"")+
+    (besoin?"<li><b>Besoin :</b> "+echapper(besoin)+"</li>":"")+
+    "<li><b>Téléphone :</b> "+echapper(tel)+"</li></ul>"+
+    "<p style='margin-top:15px'>Ouvrez votre application de messagerie pour vérifier et envoyer le texto. Vous pouvez aussi appeler Jay.</p>"+
+    "<a id='sms' class='btn btn-jaune'>Ouvrir le texto</a> <a class='btn' style='color:white' href='tel:+15142121890'>Appeler Jay</a>";
+  const msg=["Bonjour Jay, je souhaite une soumission pour "+service,besoin,ville,nom,tel].filter(Boolean).join("\n");
+  document.querySelector('#sms').href="sms:+15142121890"+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(msg);
+  resume.classList.add("visible");
+  resume.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+form.oninput=()=>resume.classList.remove('visible');
+})();
+</script>
+
+<script>
+(function(){
+  var onglets=document.querySelectorAll('.prix-onglet');
+  onglets.forEach(function(o){
+    o.addEventListener('click',function(){
+      onglets.forEach(function(x){x.classList.remove('actif');});
+      document.querySelectorAll('.prix-panneau').forEach(function(p){p.classList.remove('actif');});
+      o.classList.add('actif');
+      var p=document.getElementById(o.getAttribute('data-panneau'));
+      if(p)p.classList.add('actif');
+    });
+  });
+})();
+</script>
+<script src="cinema.js"></script><script src="studio.js"></script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d209932ace78b8',t:'MTc5NzgwNTI1OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d209932ace78b8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
