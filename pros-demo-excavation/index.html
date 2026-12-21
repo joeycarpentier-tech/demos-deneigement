@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Pros de la Démo et de l'Excavation Inc. — Démolition et excavation à Otterburn Park</title>
+<meta name="description" content="Les Pros de la Démo et de l'Excavation Inc., entrepreneur général et spécialisé en démolition, excavation et terrassement à Otterburn Park, dans la vallée du Richelieu. RBQ 5810-1304-01. Demande de soumission : 514-690-8431.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --charbon:#0e0f11; --charbon2:#15171a; --charbon3:#1d2024; --acier:#2a2e34;
+  --jaune:#ffc400; --jaune2:#ffda4d; --ambre:#e09a00;
+  --craie:#f5f2ea; --craie2:#e9e4d6; --gris:#a7adb6; --gris2:#6d747e;
+  --ligne:rgba(245,242,234,.14); --ligne2:rgba(14,15,17,.13);
+  --r:16px; --ombre:0 26px 60px rgba(0,0,0,.42);
+  --diag:polygon(0 0,100% 0,100% calc(100% - 56px),0 100%);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',system-ui,-apple-system,sans-serif;background:var(--charbon);color:var(--craie);line-height:1.62;overflow-x:hidden}
+h1,h2,h3,.display{font-family:'Barlow Condensed',sans-serif;line-height:1.02;letter-spacing:.01em;text-transform:uppercase}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{width:min(1220px,92%);margin:0 auto}
+::selection{background:var(--jaune);color:var(--charbon)}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+
+/* ============ LOADER : la pelle creuse le terrain ============ */
+#loader{position:fixed;inset:0;z-index:300;background:radial-gradient(900px 520px at 50% 30%,#22252b 0%,var(--charbon) 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .55s ease,visibility .55s;padding:24px}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-scene{width:min(380px,86vw)}
+.loader-scene .arm{transform-origin:196px 58px;animation:creuse 1.2s ease-in-out infinite}
+.loader-scene .bucket{transform-origin:262px 118px;animation:godet 1.2s ease-in-out infinite}
+.loader-scene .dirt{opacity:0;animation:terre 1.2s ease-in-out infinite}
+.loader-scene .dirt.d2{animation-delay:.14s}.loader-scene .dirt.d3{animation-delay:.28s}
+.loader-scene .trench{transform-origin:250px 168px;animation:tranchee 1.2s ease-in-out infinite}
+@keyframes creuse{0%,100%{transform:rotate(0deg)}38%{transform:rotate(9deg)}62%{transform:rotate(-7deg)}}
+@keyframes godet{0%,100%{transform:rotate(0deg)}38%{transform:rotate(24deg)}62%{transform:rotate(-16deg)}}
+@keyframes terre{0%,34%{opacity:0;transform:translateY(0)}55%{opacity:1}82%,100%{opacity:0;transform:translateY(-26px) translateX(-14px)}}
+@keyframes tranchee{0%,100%{transform:scaleX(.55)}50%{transform:scaleX(1)}}
+.loader-logo{text-align:center}
+.loader-logo .l1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(30px,7vw,46px);text-transform:uppercase;line-height:.95}
+.loader-logo .l1 span{color:var(--jaune)}
+.loader-logo .l2{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gris);margin-top:8px}
+.loader-bar{width:min(340px,80vw);height:8px;background:rgba(245,242,234,.12);overflow:hidden;transform:skewX(-18deg)}
+.loader-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--jaune) 0 14px,var(--charbon) 14px 22px);animation:remplir 1.2s ease forwards}
+@keyframes remplir{to{width:100%}}
+.loader-note{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gris2)}
+
+/* ============ HEADER ============ */
+header{position:fixed;top:0;left:0;right:0;z-index:120;padding:16px 0;transition:background .35s,padding .35s,box-shadow .35s}
+header.scrolled{background:rgba(14,15,17,.93);backdrop-filter:blur(14px);padding:9px 0;box-shadow:0 12px 36px rgba(0,0,0,.45)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{display:flex;align-items:center;gap:13px;min-width:0}
+.logo-mark{width:52px;height:52px;flex:0 0 auto;background:var(--jaune);clip-path:polygon(0 0,100% 0,100% 74%,74% 100%,0 100%);display:flex;align-items:center;justify-content:center;color:var(--charbon)}
+.logo-mark svg{width:34px;height:34px}
+.logo-txt{line-height:1.02;min-width:0}
+.logo-txt b{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:800;text-transform:uppercase;display:block;white-space:nowrap}
+.logo-txt b span{color:var(--jaune)}
+.logo-txt small{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);display:block;margin-top:3px}
+nav.main{display:flex;align-items:center;gap:30px}
+nav.main a{font-weight:600;font-size:15px;color:var(--craie2);position:relative;padding:6px 0}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--jaune);transition:width .3s}
+nav.main a:hover{color:#fff}nav.main a:hover::after{width:100%}
+.header-cta{display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15.5px;padding:14px 26px;border:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);transition:transform .25s,background .25s,color .25s;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:0 0 auto}
+.btn-jaune{background:var(--jaune);color:var(--charbon)}
+.btn-jaune:hover{background:var(--jaune2);transform:translateY(-2px)}
+.btn-ghost{background:rgba(245,242,234,.08);color:var(--craie);box-shadow:inset 0 0 0 1.5px rgba(245,242,234,.35)}
+.btn-ghost:hover{background:rgba(245,242,234,.16);transform:translateY(-2px)}
+.btn-noir{background:var(--charbon);color:var(--craie)}
+.btn-noir:hover{background:var(--acier);transform:translateY(-2px)}
+.btn-tel{padding:12px 20px}
+.burger{display:none;background:none;border:0;width:46px;height:46px;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.burger i{display:block;width:26px;height:3px;background:var(--craie);transition:transform .3s,opacity .3s}
+.burger.open i:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.mobile-menu{display:none;background:rgba(14,15,17,.97);backdrop-filter:blur(16px);border-top:1px solid var(--ligne);padding:10px 0 22px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:14px 4%;font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:700;text-transform:uppercase;border-bottom:1px solid var(--ligne)}
+.mobile-menu a span{color:var(--jaune)}
+.mobile-menu .mm-tel{margin:18px 4% 0}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:150px 0 130px;overflow:hidden;clip-path:var(--diag)}
+.hero-bg{position:absolute;inset:-12% 0;background:url('https://images.unsplash.com/photo-1580901368919-7738efb0f87e?q=80&w=2100&auto=format&fit=crop') center/cover;will-change:transform}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(96deg,rgba(10,11,12,.94) 8%,rgba(10,11,12,.78) 46%,rgba(10,11,12,.34) 78%,rgba(10,11,12,.5)),linear-gradient(0deg,rgba(10,11,12,.85),transparent 42%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(245,242,234,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(245,242,234,.045) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(90deg,#000 30%,transparent 85%)}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center;width:min(1220px,92%);margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--jaune)}
+.eyebrow::before{content:"";width:42px;height:3px;background:repeating-linear-gradient(-45deg,var(--jaune) 0 7px,transparent 7px 12px)}
+.hero h1{font-size:clamp(52px,8.4vw,108px);font-weight:800;margin:20px 0 8px}
+.hero h1 .jaune{color:var(--jaune)}
+.hero h1 .contour{color:transparent;-webkit-text-stroke:2px var(--craie)}
+.hero-sub{font-size:clamp(17px,2vw,20.5px);color:var(--craie2);max-width:600px;margin:16px 0 32px}
+.hero-sub b{color:#fff}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;font-size:14.5px;color:var(--gris);font-weight:600}
+.hero-meta span{display:inline-flex;align-items:center;gap:9px}
+.hero-meta svg{width:17px;height:17px;color:var(--jaune);flex:0 0 auto}
+.hero-card{background:rgba(21,23,26,.86);backdrop-filter:blur(12px);border:1px solid var(--ligne);padding:30px 30px 26px;clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%);box-shadow:var(--ombre)}
+.hero-card h2{font-size:27px;margin-bottom:6px}
+.hero-card h2 span{color:var(--jaune)}
+.hero-card p{color:var(--gris);font-size:15px;margin-bottom:20px}
+.mini-form{display:grid;gap:12px}
+.mini-form label{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);display:block;margin-bottom:6px}
+.mini-form input,.mini-form select{width:100%;background:rgba(245,242,234,.06);border:1.5px solid rgba(245,242,234,.2);color:var(--craie);padding:13px 15px;font:inherit;font-size:15.5px;border-radius:0;appearance:none}
+.mini-form select option{color:var(--charbon)}
+.mini-form input:focus,.mini-form select:focus{outline:none;border-color:var(--jaune)}
+.mini-form .btn{justify-content:center;width:100%}
+.hero-card small{display:block;margin-top:14px;color:var(--gris2);font-size:12.5px;line-height:1.5}
+.scroll-hint{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--gris);font-size:11px;letter-spacing:.32em;text-transform:uppercase}
+.scroll-hint i{width:2px;height:44px;background:linear-gradient(var(--jaune),transparent);display:block;animation:descend 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes descend{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* bandeau défilant */
+.marquee{background:var(--jaune);color:var(--charbon);overflow:hidden;padding:13px 0;transform:rotate(-1.1deg) scale(1.02);margin:-34px 0 0;position:relative;z-index:5;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:defile 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:21px;text-transform:uppercase;letter-spacing:.06em;padding:0 26px;display:inline-flex;align-items:center;gap:52px;white-space:nowrap}
+.marquee-track span::after{content:"";width:11px;height:11px;background:var(--charbon);transform:rotate(45deg);flex:0 0 auto}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* ============ SECTIONS ============ */
+section{padding:110px 0}
+.sec-head{max-width:760px;margin-bottom:56px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head.center .eyebrow{justify-content:center}
+.sec-head.center .eyebrow::after{content:"";width:42px;height:3px;background:repeating-linear-gradient(-45deg,var(--jaune) 0 7px,transparent 7px 12px)}
+.sec-head h2{font-size:clamp(40px,5.6vw,66px);font-weight:800;margin:16px 0 14px}
+.sec-head h2 span{color:var(--jaune)}
+.sec-head p{color:var(--gris);font-size:17.5px}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+
+/* intro / identité */
+.intro{background:var(--charbon)}
+.intro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.intro-photos{position:relative;padding-bottom:64px}
+.intro-photos .ph-main{clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%);overflow:hidden}
+.intro-photos .ph-main img{width:100%;height:520px;object-fit:cover;transform:scale(1.06);transition:transform 1.2s ease}
+.intro-photos:hover .ph-main img{transform:scale(1.13)}
+.intro-photos .ph-small{position:absolute;right:-8px;bottom:0;width:52%;border:8px solid var(--charbon);overflow:hidden;box-shadow:var(--ombre)}
+.intro-photos .ph-small img{width:100%;height:230px;object-fit:cover}
+.intro-badge{position:absolute;left:-14px;top:26px;background:var(--jaune);color:var(--charbon);padding:14px 20px;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);box-shadow:var(--ombre);z-index:2}
+.intro-badge b{font-family:'Barlow Condensed',sans-serif;font-size:21px;text-transform:uppercase;display:block;line-height:1}
+.intro-badge small{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.intro-txt h2{font-size:clamp(38px,5vw,60px);font-weight:800;margin:16px 0 18px}
+.intro-txt h2 span{color:var(--jaune)}
+.intro-txt>p{color:var(--gris);font-size:17px;margin-bottom:16px}
+.intro-txt>p b{color:var(--craie)}
+.check-list{list-style:none;display:grid;gap:14px;margin:26px 0 34px}
+.check-list li{display:flex;gap:14px;align-items:flex-start;font-size:16.5px;color:var(--craie2)}
+.check-list .ck{flex:0 0 auto;width:27px;height:27px;background:var(--jaune);color:var(--charbon);display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+.check-list .ck svg{width:15px;height:15px}
+.check-list b{color:#fff}
+.fact-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.fact{border:1px solid var(--ligne);padding:20px 18px;background:var(--charbon2)}
+.fact b{font-family:'Barlow Condensed',sans-serif;font-size:26px;text-transform:uppercase;display:block;line-height:1.05;color:var(--jaune)}
+.fact span{font-size:13.5px;color:var(--gris);display:block;margin-top:6px;line-height:1.45}
+
+/* services */
+.services{background:linear-gradient(180deg,var(--charbon2),var(--charbon));position:relative;overflow:hidden}
+.services::before{content:"EXCAVATION";position:absolute;top:26px;right:-30px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(90px,15vw,210px);color:transparent;-webkit-text-stroke:1.5px rgba(245,242,234,.07);line-height:1;pointer-events:none}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:38px;position:relative;z-index:2}
+.tab{background:transparent;border:1.5px solid rgba(245,242,234,.28);color:var(--craie2);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.05em;padding:12px 24px;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);transition:background .25s,color .25s,border-color .25s}
+.tab:hover{border-color:var(--jaune);color:#fff}
+.tab.active{background:var(--jaune);color:var(--charbon);border-color:var(--jaune)}
+.service-panel{display:none;grid-template-columns:1fr 1fr;gap:0;background:var(--charbon3);border:1px solid var(--ligne);overflow:hidden;position:relative;z-index:2}
+.service-panel.active{display:grid;animation:panelIn .55s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.service-media{position:relative;min-height:440px;overflow:hidden}
+.service-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform 1.4s ease}
+.service-panel:hover .service-media img{transform:scale(1.12)}
+.service-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,rgba(29,32,36,.55)),linear-gradient(0deg,rgba(14,15,17,.55),transparent 45%)}
+.service-num{position:absolute;left:24px;bottom:18px;z-index:2;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:74px;line-height:1;color:transparent;-webkit-text-stroke:2px var(--jaune)}
+.service-body{padding:48px 48px 44px}
+.service-body h3{font-size:40px;font-weight:800;margin-bottom:14px}
+.service-body h3 span{color:var(--jaune)}
+.service-body>p{color:var(--gris);font-size:16.5px;margin-bottom:24px}
+.service-body ul{list-style:none;display:grid;gap:12px;margin-bottom:32px}
+.service-body li{display:flex;gap:12px;align-items:flex-start;color:var(--craie2);font-size:16px}
+.service-body li::before{content:"";flex:0 0 auto;width:10px;height:10px;background:var(--jaune);transform:rotate(45deg);margin-top:8px}
+.cards-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px;position:relative;z-index:2}
+.mini-card{background:var(--charbon2);border:1px solid var(--ligne);padding:30px 26px;transition:transform .35s,border-color .35s;position:relative;overflow:hidden}
+.mini-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:repeating-linear-gradient(-45deg,var(--jaune) 0 12px,var(--charbon) 12px 20px);transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.mini-card:hover{transform:translateY(-8px);border-color:rgba(255,196,0,.5)}
+.mini-card:hover::before{transform:scaleX(1)}
+.mini-card .ic{width:56px;height:56px;background:rgba(255,196,0,.12);color:var(--jaune);display:flex;align-items:center;justify-content:center;margin-bottom:20px;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+.mini-card .ic svg{width:29px;height:29px}
+.mini-card h3{font-size:24px;margin-bottom:9px}
+.mini-card p{color:var(--gris);font-size:15px}
+
+/* galerie */
+.galerie{background:var(--craie);color:var(--charbon)}
+.galerie .sec-head p{color:#565d66}
+.galerie .eyebrow{color:var(--ambre)}
+.g-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.g-filter{background:transparent;border:1.5px solid rgba(14,15,17,.3);color:var(--charbon);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase;padding:10px 22px;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);transition:background .25s,color .25s}
+.g-filter:hover{border-color:var(--charbon)}
+.g-filter.active{background:var(--charbon);color:var(--jaune)}
+.g-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.g-item{position:relative;overflow:hidden;cursor:pointer;border:0;padding:0;background:var(--charbon);text-align:left}
+.g-item.tall{grid-row:span 2}
+.g-item img{width:100%;height:100%;min-height:230px;object-fit:cover;transition:transform .9s ease,filter .5s}
+.g-item.tall img{min-height:476px}
+.g-item:hover img{transform:scale(1.09)}
+.g-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;background:linear-gradient(transparent,rgba(10,11,12,.88));color:var(--craie);opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s}
+.g-item:hover figcaption,.g-item:focus-visible figcaption{opacity:1;transform:none}
+.g-item figcaption b{font-family:'Barlow Condensed',sans-serif;font-size:22px;text-transform:uppercase;display:block;line-height:1.05}
+.g-item figcaption span{font-size:13px;color:var(--jaune);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.g-item.hide{display:none}
+.g-note{margin-top:22px;font-size:13.5px;color:#6d747e}
+
+/* processus sécurité */
+.processus{background:var(--charbon);position:relative;overflow:hidden}
+.processus::before{content:"SÉCURITÉ";position:absolute;bottom:10px;left:-20px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(90px,15vw,200px);color:transparent;-webkit-text-stroke:1.5px rgba(245,242,234,.06);line-height:1;pointer-events:none}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;z-index:2}
+.steps::before{content:"";position:absolute;top:37px;left:4%;right:4%;height:3px;background:rgba(245,242,234,.13)}
+.steps-progress{position:absolute;top:37px;left:4%;height:3px;background:var(--jaune);width:0;transition:width .2s linear;z-index:1}
+.step{position:relative;padding-top:0}
+.step-dot{width:74px;height:74px;background:var(--charbon2);border:2px solid rgba(245,242,234,.25);color:var(--jaune);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:29px;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%);position:relative;z-index:2;transition:background .4s,color .4s,border-color .4s}
+.step.in .step-dot{background:var(--jaune);color:var(--charbon);border-color:var(--jaune)}
+.step h3{font-size:26px;margin:24px 0 10px}
+.step p{color:var(--gris);font-size:15.5px}
+.secu-banner{margin-top:58px;background:linear-gradient(96deg,var(--jaune),var(--jaune2));color:var(--charbon);padding:36px 42px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%);position:relative;z-index:2}
+.secu-banner h3{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+.secu-banner p{font-weight:600;max-width:560px;margin-top:6px}
+</style>
+</head>
+<body>
+<style>
+/* zone */
+.zone{background:linear-gradient(180deg,var(--charbon),var(--charbon2))}
+.zone-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:60px;align-items:center}
+.zone-map{background:var(--charbon3);border:1px solid var(--ligne);padding:26px;clip-path:polygon(0 0,100% 0,100% calc(100% - 30px),calc(100% - 30px) 100%,0 100%)}
+.zone-map svg{width:100%;height:auto;display:block}
+.zone-map .river{fill:none;stroke:#3d6e8f;stroke-width:15;stroke-linecap:round;opacity:.85}
+.zone-map .river-line{fill:none;stroke:rgba(245,242,234,.35);stroke-width:1.6;stroke-dasharray:5 7}
+.zone-map .pin{fill:var(--jaune)}
+.zone-map .pin-ring{fill:none;stroke:var(--jaune);stroke-width:2;opacity:.7;transform-origin:238px 196px;animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{transform:scale(.35);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.zone-map text{font-family:'Barlow Condensed',sans-serif;font-weight:700;fill:var(--craie);text-transform:uppercase}
+.zone-map .small{font-family:'Barlow',sans-serif;font-weight:600;fill:var(--gris);text-transform:none}
+.zone-chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 32px}
+.chip{border:1.5px solid rgba(245,242,234,.28);padding:9px 18px;font-weight:700;font-size:14.5px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
+.chip.hot{background:var(--jaune);color:var(--charbon);border-color:var(--jaune)}
+.zone-txt h2{font-size:clamp(38px,5vw,60px);font-weight:800;margin:16px 0 18px}
+.zone-txt h2 span{color:var(--jaune)}
+.zone-txt p{color:var(--gris);font-size:17px;margin-bottom:16px}
+.zone-txt p b{color:var(--craie)}
+.adresse-card{display:flex;gap:18px;align-items:flex-start;border:1px solid var(--ligne);background:var(--charbon2);padding:24px;margin-top:28px}
+.adresse-card .ic{flex:0 0 auto;width:52px;height:52px;background:var(--jaune);color:var(--charbon);display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%)}
+.adresse-card .ic svg{width:26px;height:26px}
+.adresse-card b{font-family:'Barlow Condensed',sans-serif;font-size:23px;text-transform:uppercase;display:block;line-height:1.1}
+.adresse-card span{color:var(--gris);font-size:15.5px;display:block;margin-top:4px}
+.adresse-card a{color:var(--jaune);font-weight:800}
+
+/* pourquoi / entrepreneur */
+.entrepreneur{position:relative;padding:0;overflow:hidden}
+.entrepreneur-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2100&auto=format&fit=crop') center/cover;will-change:transform}
+.entrepreneur-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,12,.94) 20%,rgba(10,11,12,.72) 60%,rgba(10,11,12,.45))}
+.entrepreneur-in{position:relative;z-index:2;padding:120px 0}
+.entrepreneur h2{font-size:clamp(42px,6vw,74px);font-weight:800;max-width:820px;margin:18px 0 20px}
+.entrepreneur h2 span{color:var(--jaune)}
+.entrepreneur p{color:var(--craie2);font-size:18px;max-width:680px;margin-bottom:18px}
+.rbq-strip{display:inline-flex;flex-wrap:wrap;gap:0;margin-top:26px;border:1.5px solid rgba(255,196,0,.65);background:rgba(14,15,17,.72);backdrop-filter:blur(8px)}
+.rbq-strip div{padding:16px 26px}
+.rbq-strip div+div{border-left:1px solid rgba(255,196,0,.35)}
+.rbq-strip small{display:block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gris);font-weight:800}
+.rbq-strip b{font-family:'Barlow Condensed',sans-serif;font-size:27px;text-transform:uppercase;color:var(--jaune);line-height:1.1}
+
+/* faq */
+.faq{background:var(--charbon)}
+.faq-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.faq-side{position:sticky;top:120px}
+.faq-side h2{font-size:clamp(38px,5vw,58px);font-weight:800;margin:16px 0 16px}
+.faq-side h2 span{color:var(--jaune)}
+.faq-side p{color:var(--gris);font-size:16.5px;margin-bottom:28px}
+.acc{border-top:1px solid var(--ligne)}
+.acc-item{border-bottom:1px solid var(--ligne)}
+.acc-btn{width:100%;background:none;border:0;color:var(--craie);display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:25px 6px;font-family:'Barlow Condensed',sans-serif;font-size:25px;font-weight:700;text-transform:uppercase;line-height:1.15}
+.acc-btn .plus{flex:0 0 auto;width:38px;height:38px;border:1.5px solid rgba(245,242,234,.35);display:flex;align-items:center;justify-content:center;font-family:'Barlow',sans-serif;font-size:24px;font-weight:400;color:var(--jaune);transition:transform .35s,background .35s,color .35s}
+.acc-item.open .acc-btn .plus{transform:rotate(45deg);background:var(--jaune);color:var(--charbon)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.acc-body p{color:var(--gris);font-size:16px;padding:0 6px 27px;max-width:640px}
+.acc-body p b{color:var(--craie)}
+
+/* formulaire */
+.soumission{background:var(--craie);color:var(--charbon);position:relative;overflow:hidden}
+.soumission::before{content:"SOUMISSION";position:absolute;top:18px;left:-16px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(80px,14vw,190px);color:transparent;-webkit-text-stroke:1.5px rgba(14,15,17,.09);line-height:1;pointer-events:none}
+.soumission .eyebrow{color:var(--ambre)}
+.soumission-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:60px;position:relative;z-index:2;align-items:start}
+.soumission-txt h2{font-size:clamp(40px,5.4vw,64px);font-weight:800;margin:16px 0 18px}
+.soumission-txt h2 span{color:var(--ambre)}
+.soumission-txt>p{color:#4c535c;font-size:17px;margin-bottom:28px}
+.contact-rows{display:grid;gap:14px}
+.contact-row{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid rgba(14,15,17,.1);padding:18px 20px;transition:transform .3s,box-shadow .3s}
+a.contact-row:hover{transform:translateX(6px);box-shadow:0 16px 36px rgba(14,15,17,.12)}
+.contact-row .ic{flex:0 0 auto;width:50px;height:50px;background:var(--charbon);color:var(--jaune);display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%)}
+.contact-row .ic svg{width:25px;height:25px}
+.contact-row small{display:block;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:#7a818b;font-weight:800}
+.contact-row b{font-family:'Barlow Condensed',sans-serif;font-size:25px;text-transform:uppercase;line-height:1.1;display:block}
+.contact-row span{color:#565d66;font-size:14.5px;display:block}
+.form-card{background:var(--charbon);color:var(--craie);padding:44px 44px 40px;clip-path:polygon(0 0,100% 0,100% calc(100% - 30px),calc(100% - 30px) 100%,0 100%);box-shadow:var(--ombre)}
+.form-card h3{font-size:34px;font-weight:800;margin-bottom:8px}
+.form-card h3 span{color:var(--jaune)}
+.form-card>p{color:var(--gris);font-size:15px;margin-bottom:28px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);display:block;margin-bottom:8px}
+.field label em{color:var(--jaune);font-style:normal}
+.field input,.field select,.field textarea{width:100%;background:rgba(245,242,234,.06);border:1.5px solid rgba(245,242,234,.2);color:var(--craie);padding:14px 16px;font:inherit;font-size:16px;border-radius:0;appearance:none;transition:border-color .25s,background .25s}
+.field select option{color:var(--charbon)}
+.field textarea{min-height:128px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--jaune);background:rgba(255,196,0,.05)}
+.field .err{display:none;color:#ff8a7a;font-size:13.5px;font-weight:700;margin-top:7px}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#ff8a7a}
+.field.invalid .err{display:block}
+.radio-row{display:flex;flex-wrap:wrap;gap:10px}
+.radio-pill{position:relative}
+.radio-pill input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.radio-pill span{display:inline-block;border:1.5px solid rgba(245,242,234,.3);padding:10px 18px;font-weight:700;font-size:14.5px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);transition:background .25s,color .25s,border-color .25s}
+.radio-pill input:checked+span{background:var(--jaune);color:var(--charbon);border-color:var(--jaune)}
+.radio-pill input:focus-visible+span{outline:3px solid var(--jaune);outline-offset:3px}
+.consent{display:flex;gap:13px;align-items:flex-start;font-size:14.5px;color:var(--gris);margin:22px 0}
+.consent input{width:21px;height:21px;flex:0 0 auto;accent-color:var(--jaune);margin-top:2px;cursor:pointer}
+.form-card .btn{width:100%;justify-content:center;font-size:17px;padding:17px 26px}
+.form-success{display:none;text-align:center;padding:26px 6px 10px}
+.form-success.show{display:block;animation:panelIn .5s ease}
+.form-success .ok{width:82px;height:82px;margin:0 auto 22px;background:var(--jaune);color:var(--charbon);display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)}
+.form-success .ok svg{width:42px;height:42px}
+.form-success h4{font-family:'Barlow Condensed',sans-serif;font-size:34px;text-transform:uppercase;margin-bottom:10px}
+.form-success p{color:var(--gris);font-size:16px;max-width:460px;margin:0 auto 24px}
+.form-success .recap{text-align:left;background:rgba(245,242,234,.06);border:1px solid var(--ligne);padding:20px 22px;margin:0 auto 26px;max-width:500px;font-size:15px;color:var(--craie2)}
+.form-success .recap b{color:var(--jaune)}
+
+/* footer */
+footer{background:#0a0b0c;padding:76px 0 0;border-top:5px solid var(--jaune)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:48px;padding-bottom:56px}
+.footer-grid h4{font-family:'Barlow Condensed',sans-serif;font-size:21px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:20px;color:var(--jaune)}
+.footer-grid p,.footer-grid li{color:var(--gris);font-size:15.5px}
+.footer-grid ul{list-style:none;display:grid;gap:11px}
+.footer-grid a:hover{color:var(--jaune)}
+.footer-brand p{margin-top:18px;max-width:340px}
+.footer-bottom{border-top:1px solid var(--ligne);padding:24px 0;display:flex;flex-wrap:wrap;gap:12px 34px;justify-content:space-between;color:var(--gris2);font-size:13.5px}
+.footer-bottom b{color:var(--gris)}
+.maquet-note{background:rgba(255,196,0,.1);border:1px dashed rgba(255,196,0,.55);color:var(--craie2);padding:15px 20px;font-size:14px;margin-bottom:34px}
+.maquet-note b{color:var(--jaune)}
+
+/* flottants */
+.call-fab{position:fixed;right:20px;bottom:20px;z-index:110;display:none;align-items:center;gap:10px;background:var(--jaune);color:var(--charbon);font-weight:800;padding:15px 22px;clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%);box-shadow:0 18px 42px rgba(0,0,0,.45)}
+.call-fab svg{width:20px;height:20px}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:110;width:54px;height:54px;background:var(--charbon3);color:var(--jaune);border:1.5px solid rgba(255,196,0,.55);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .35s,transform .35s,visibility .35s;clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%)}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top svg{width:23px;height:23px}
+.lightbox{position:fixed;inset:0;z-index:250;background:rgba(8,9,10,.94);display:none;align-items:center;justify-content:center;padding:28px}
+.lightbox.open{display:flex}
+.lightbox figure{max-width:min(1080px,100%);text-align:center}
+.lightbox img{max-height:78vh;width:100%;object-fit:contain;box-shadow:var(--ombre)}
+.lightbox figcaption{color:var(--craie);font-family:'Barlow Condensed',sans-serif;font-size:26px;text-transform:uppercase;margin-top:18px}
+.lightbox figcaption span{color:var(--jaune);display:block;font-family:'Barlow',sans-serif;font-size:13px;font-weight:700;letter-spacing:.2em}
+.lb-btn{position:absolute;top:22px;right:22px;width:54px;height:54px;background:var(--jaune);color:var(--charbon);border:0;font-size:27px;font-weight:800;line-height:1}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;background:rgba(245,242,234,.12);color:var(--craie);border:1.5px solid rgba(245,242,234,.4);font-size:26px}
+.lb-prev{left:18px}.lb-next{right:18px}
+.lb-nav:hover{background:var(--jaune);color:var(--charbon)}
+
+/* responsive */
+@media(max-width:1080px){
+  nav.main{display:none}.burger{display:flex}
+  .hero-in{grid-template-columns:1fr;gap:44px}
+  .hero-card{max-width:520px}
+  .intro-grid,.zone-grid,.faq-grid,.soumission-grid{grid-template-columns:1fr;gap:48px}
+  .faq-side{position:static}
+  .cards-row{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr);gap:42px 24px}
+  .steps::before,.steps-progress{display:none}
+  .g-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .service-panel.active{grid-template-columns:1fr}
+  .service-media{min-height:320px}
+}
+@media(max-width:640px){
+  section{padding:76px 0}
+  .header-cta .btn-tel{display:none}
+  .logo-txt b{font-size:17px;white-space:normal}
+  .logo-txt small{letter-spacing:.18em}
+  .logo-mark{width:44px;height:44px}
+  .hero{padding:128px 0 118px}
+  .hero h1{font-size:clamp(48px,15vw,72px)}
+  .hero-actions .btn{width:100%;justify-content:center}
+  .scroll-hint{display:none}
+  .fact-row{grid-template-columns:1fr}
+  .intro-photos .ph-main img{height:360px}
+  .intro-photos .ph-small img{height:170px}
+  .service-body{padding:34px 26px}
+  .cards-row{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .g-grid{grid-template-columns:1fr}
+  .g-item.tall img{min-height:300px}
+  .form-grid{grid-template-columns:1fr}
+  .form-card{padding:34px 24px 32px}
+  .footer-grid{grid-template-columns:1fr;gap:36px}
+  .rbq-strip{flex-direction:column;width:100%}
+  .rbq-strip div+div{border-left:0;border-top:1px solid rgba(255,196,0,.35)}
+  .call-fab{display:inline-flex}
+  .to-top{bottom:92px}
+  .secu-banner{padding:30px 26px}
+  .lb-nav{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+
+<!-- ============ LOADER ============ -->
+<div id="loader" role="status" aria-label="Chargement du site">
+  <svg class="loader-scene" viewBox="0 0 340 190" aria-hidden="true">
+    <rect x="18" y="166" width="304" height="5" fill="#ffc400"/>
+    <rect x="18" y="174" width="304" height="3" fill="rgba(245,242,234,.22)"/>
+    <ellipse class="trench" cx="250" cy="168" rx="52" ry="7" fill="#000" opacity=".55"/>
+    <g fill="#ffc400">
+      <rect x="52" y="128" width="118" height="30" rx="15" fill="#2a2e34" stroke="#ffc400" stroke-width="3"/>
+      <circle cx="78" cy="143" r="9" fill="#0e0f11" stroke="#ffc400" stroke-width="3"/>
+      <circle cx="112" cy="143" r="9" fill="#0e0f11" stroke="#ffc400" stroke-width="3"/>
+      <circle cx="146" cy="143" r="9" fill="#0e0f11" stroke="#ffc400" stroke-width="3"/>
+      <path d="M66 128 L74 92 L150 92 L162 128 Z"/>
+      <path d="M88 92 L94 58 L138 58 L146 92 Z" fill="#15171a" stroke="#ffc400" stroke-width="3"/>
+      <path d="M99 86 L103 65 L132 65 L137 86 Z" fill="#9fc7dd" opacity=".85"/>
+    </g>
+    <g class="arm">
+      <path d="M150 84 L214 44 L228 58 L168 100 Z" fill="#ffc400"/>
+      <circle cx="158" cy="92" r="9" fill="#0e0f11" stroke="#ffc400" stroke-width="3"/>
+      <path d="M220 50 L272 112 L258 124 L208 64 Z" fill="#ffda4d"/>
+      <circle cx="221" cy="57" r="8" fill="#0e0f11" stroke="#ffc400" stroke-width="3"/>
+      <g class="bucket">
+        <path d="M256 112 L292 128 L282 158 L248 140 Z" fill="#2a2e34" stroke="#ffc400" stroke-width="3"/>
+        <path d="M282 158 L296 154 L288 166 Z M270 152 L282 150 L276 162 Z" fill="#ffc400"/>
+      </g>
+    </g>
+    <circle class="dirt" cx="262" cy="132" r="6" fill="#8a6a42"/>
+    <circle class="dirt d2" cx="276" cy="140" r="4.5" fill="#a07c4e"/>
+    <circle class="dirt d3" cx="250" cy="142" r="3.6" fill="#75582f"/>
+  </svg>
+  <div class="loader-logo">
+    <div class="l1">Les Pros de la <span>Démo</span><br>et de l'Excavation</div>
+    <div class="l2">Otterburn Park — Vallée du Richelieu</div>
+  </div>
+  <div class="loader-bar"><i></i></div>
+  <div class="loader-note">On prépare le terrain</div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header id="siteHeader">
+  <div class="wrap header-in">
+    <a class="logo" href="#accueil" aria-label="Les Pros de la Démo et de l'Excavation Inc. — retour à l'accueil">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38h26"/><rect x="8" y="31" width="19" height="7" rx="3.5"/><path d="M13 31v-8h11l3 8"/><path d="M16 23v-6h7v6"/><path d="M26 25l10-9 5 8"/><path d="M41 24l3 8-7 2-2-6"/></svg>
+      </span>
+      <span class="logo-txt"><b>Les Pros de la <span>Démo</span> et de l'Excavation</b><small>Otterburn Park · RBQ 5810-1304-01</small></span>
+    </a>
+    <nav class="main" aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#realisations">Chantiers</a>
+      <a href="#processus">Sécurité</a>
+      <a href="#zone">Zone desservie</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-jaune btn-tel" href="tel:+15146908431">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+        514-690-8431
+      </a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#realisations">Chantiers</a>
+    <a href="#processus">Processus et sécurité</a>
+    <a href="#zone">Zone desservie</a>
+    <a href="#faq">Questions fréquentes</a>
+    <a href="#soumission">Demande de <span>soumission</span></a>
+    <a class="btn btn-jaune mm-tel" href="tel:+15146908431">Appeler le 514-690-8431</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="accueil" style="padding-top:150px">
+  <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div>
+      <span class="eyebrow">Démolition · Excavation · Terrassement</span>
+      <h1>On démolit.<br>On creuse.<br><span class="contour">On prépare</span><br><span class="jaune">le terrain.</span></h1>
+      <p class="hero-sub"><b>Les Pros de la Démo et de l'Excavation Inc.</b>, entrepreneur général et spécialisé basé à <b>Otterburn Park</b>, dans la vallée du Richelieu. Un seul interlocuteur pour faire tomber l'ancien, creuser juste et laisser un terrain prêt pour la suite.</p>
+      <div class="hero-actions">
+        <a class="btn btn-jaune" href="#soumission">Demander une soumission
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#services">Voir les services</a>
+      </div>
+      <div class="hero-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>Licence RBQ 5810-1304-01</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>370, Bousquet, Otterburn Park</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Contact : Alexandre Côté</span>
+      </div>
+    </div>
+    <div class="hero-card reveal in">
+      <h2>Un projet en tête? <span>Parlons-en.</span></h2>
+      <p>Décrivez le travail en quelques mots : on vous rappelle pour regarder le terrain et la meilleure façon de s'y prendre.</p>
+      <form class="mini-form" id="miniForm" novalidate>
+        <div>
+          <label for="miniType">Type de travaux</label>
+          <select id="miniType" name="type">
+            <option value="Démolition">Démolition</option>
+            <option value="Excavation">Excavation</option>
+            <option value="Terrassement">Terrassement</option>
+            <option value="Projet complet (entrepreneur général)">Projet complet — entrepreneur général</option>
+            <option value="Je ne sais pas encore">Je ne sais pas encore</option>
+          </select>
+        </div>
+        <div>
+          <label for="miniVille">Ville du chantier</label>
+          <input id="miniVille" name="ville" type="text" placeholder="Ex. : Otterburn Park" autocomplete="address-level2">
+        </div>
+        <button class="btn btn-jaune" type="submit">Commencer ma demande</button>
+      </form>
+      <small>Ou appelez directement Alexandre Côté au <a href="tel:+15146908431" style="color:var(--jaune);font-weight:800">514-690-8431</a>.</small>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">Défiler<i></i></div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Démolition</span><span>Excavation</span><span>Terrassement</span><span>Entrepreneur général</span><span>Entrepreneur spécialisé</span><span>Vallée du Richelieu</span><span>RBQ 5810-1304-01</span>
+  </div>
+</div>
+
+<!-- ============ INTRO ============ -->
+<section class="intro" id="entreprise">
+  <div class="wrap intro-grid">
+    <div class="intro-photos reveal">
+      <div class="intro-badge"><b>Otterburn Park</b><small>Vallée du Richelieu</small></div>
+      <div class="ph-main"><img src="https://images.unsplash.com/photo-1621922688758-359fc864071e?q=80&w=1600&auto=format&fit=crop" alt="Bouteur jaune de chantier en gros plan" loading="lazy"></div>
+      <div class="ph-small"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1000&auto=format&fit=crop" alt="Travailleurs sur un chantier de construction" loading="lazy"></div>
+    </div>
+    <div class="intro-txt reveal d1">
+      <span class="eyebrow">L'entreprise</span>
+      <h2>Le gros travail, <span>fait proprement</span></h2>
+      <p>Basée au <b>370, Bousquet, à Otterburn Park (J3H 4J5)</b>, l'entreprise réunit sous un même toit la <b>démolition</b>, l'<b>excavation</b> et le <b>terrassement</b> — comme entrepreneur général et entrepreneur spécialisé, avec la licence <b>RBQ 5810-1304-01</b>.</p>
+      <p>Que le chantier commence par faire tomber une structure ou par préparer un terrain à bâtir, l'approche reste la même : comprendre le terrain, planifier les étapes, exécuter avec méthode et laisser les lieux propres, prêts pour l'étape suivante.</p>
+      <ul class="check-list">
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Un seul interlocuteur</b> — de la démolition au nivellement final, sans courir après trois entrepreneurs.</span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Entrepreneur licencié RBQ</b> — licence 5810-1304-01, général et spécialisé.</span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Ancré dans la vallée du Richelieu</b> — une entreprise locale, qui connaît les terrains du secteur.</span></li>
+      </ul>
+      <div class="fact-row">
+        <div class="fact"><b>3 champs</b><span>Démolition, excavation et terrassement sous un même toit</span></div>
+        <div class="fact"><b>RBQ</b><span>Licence 5810-1304-01 — général et spécialisé</span></div>
+        <div class="fact"><b>Local</b><span>Basé à Otterburn Park, vallée du Richelieu</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Nos services</span>
+      <h2>Trois métiers, <span>un seul chantier</span></h2>
+      <p>La plupart des projets touchent plus d'un métier : on démolit, on creuse, on nivelle. Choisissez un service pour voir comment on s'y prend.</p>
+    </div>
+    <div class="tabs reveal" role="tablist" aria-label="Services">
+      <button class="tab active" role="tab" aria-selected="true" data-panel="panel-demo">Démolition</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="panel-excav">Excavation</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="panel-terra">Terrassement</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="panel-general">Entrepreneur général</button>
+    </div>
+
+    <article class="service-panel active" id="panel-demo">
+      <div class="service-media">
+        <img src="https://images.unsplash.com/photo-1429497419816-9ca5cfb4571a?q=80&w=1600&auto=format&fit=crop" alt="Structure de bâtiment en cours de travaux avec grues" loading="lazy">
+        <span class="service-num">01</span>
+      </div>
+      <div class="service-body">
+        <h3>Démolition <span>contrôlée</span></h3>
+        <p>Faire tomber une structure, ce n'est pas juste pousser dessus : c'est planifier l'ordre des opérations, protéger ce qui doit rester et gérer les débris au fur et à mesure pour garder un chantier propre et sécuritaire.</p>
+        <ul>
+          <li>Démolition de structures et de bâtiments, selon l'ampleur du projet</li>
+          <li>Travail planifié pour protéger les bâtiments et terrains voisins</li>
+          <li>Tri et évacuation des débris au fil des travaux</li>
+          <li>Terrain laissé dégagé, prêt pour l'excavation ou la reconstruction</li>
+        </ul>
+        <a class="btn btn-jaune" href="#soumission" data-service="Démolition">Demander une soumission — démolition</a>
+      </div>
+    </article>
+
+    <article class="service-panel" id="panel-excav">
+      <div class="service-media">
+        <img src="https://images.unsplash.com/photo-1580901368919-7738efb0f87e?q=80&w=1600&auto=format&fit=crop" alt="Pelle mécanique jaune sur un terrain rocheux" loading="lazy">
+        <span class="service-num">02</span>
+      </div>
+      <div class="service-body">
+        <h3>Excavation <span>de précision</span></h3>
+        <p>Creuser au bon endroit, à la bonne profondeur, sans surprises : l'excavation donne le ton à tout ce qui suit. On lit le terrain, on respecte les niveaux et on garde les parois stables du début à la fin.</p>
+        <ul>
+          <li>Excavation pour fondations et préparation de terrains à bâtir</li>
+          <li>Creusage selon les niveaux et les plans du projet</li>
+          <li>Gestion des sols excavés sur le chantier</li>
+          <li>Remblai et compaction quand le projet le demande</li>
+        </ul>
+        <a class="btn btn-jaune" href="#soumission" data-service="Excavation">Demander une soumission — excavation</a>
+      </div>
+    </article>
+
+    <article class="service-panel" id="panel-terra">
+      <div class="service-media">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop" alt="Terrain résidentiel nivelé et gazonné devant une maison" loading="lazy">
+        <span class="service-num">03</span>
+      </div>
+      <div class="service-body">
+        <h3>Terrassement <span>et nivellement</span></h3>
+        <p>Un terrain bien terrassé, c'est l'eau qui s'écoule au bon endroit et une surface prête à recevoir la suite — gazon, entrée, terrasse ou construction. On façonne le terrain selon l'usage prévu.</p>
+        <ul>
+          <li>Nivellement et modelage du terrain selon les pentes voulues</li>
+          <li>Préparation de surfaces pour les aménagements à venir</li>
+          <li>Correction de terrains inégaux ou affaissés</li>
+          <li>Finition propre, prête pour l'étape suivante du projet</li>
+        </ul>
+        <a class="btn btn-jaune" href="#soumission" data-service="Terrassement">Demander une soumission — terrassement</a>
+      </div>
+    </article>
+
+    <article class="service-panel" id="panel-general">
+      <div class="service-media">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1600&auto=format&fit=crop" alt="Plans de construction examinés sur une table de chantier" loading="lazy">
+        <span class="service-num">04</span>
+      </div>
+      <div class="service-body">
+        <h3>Entrepreneur <span>général et spécialisé</span></h3>
+        <p>Licencié comme entrepreneur général et spécialisé (RBQ 5810-1304-01), Les Pros de la Démo et de l'Excavation peut prendre en charge l'ensemble d'un projet qui combine démolition, excavation et terrassement — un seul responsable, du premier coup de pelle au terrain fini.</p>
+        <ul>
+          <li>Coordination des étapes : démolition, excavation, terrassement</li>
+          <li>Un seul interlocuteur pour tout le chantier</li>
+          <li>Planification selon vos plans et votre échéancier</li>
+          <li>Suivi clair, du début des travaux à la remise du terrain</li>
+        </ul>
+        <a class="btn btn-jaune" href="#soumission" data-service="Projet complet (entrepreneur général)">Discuter d'un projet complet</a>
+      </div>
+    </article>
+
+    <div class="cards-row">
+      <div class="mini-card reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span>
+        <h3>Résidentiel</h3>
+        <p>Terrains de maisons, agrandissements et projets de cour : le gros travail fait sans abîmer ce qui entoure le chantier.</p>
+      </div>
+      <div class="mini-card reveal d1">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M2 21h20M16 9h3a1 1 0 0 1 1 1v11"/><path d="M8 7h4M8 11h4M8 15h4"/></svg></span>
+        <h3>Commercial</h3>
+        <p>Bâtiments et terrains commerciaux : démolition et excavation planifiées pour limiter les interruptions autour.</p>
+      </div>
+      <div class="mini-card reveal d2">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span>
+        <h3>Licencié RBQ</h3>
+        <p>Entrepreneur général et spécialisé, licence RBQ 5810-1304-01 : un cadre clair pour vos travaux.</p>
+      </div>
+      <div class="mini-card reveal d3">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <h3>Local</h3>
+        <p>Basé à Otterburn Park, au cœur de la vallée du Richelieu : proche de votre chantier, facile à rejoindre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIE ============ -->
+<section class="galerie" id="realisations">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">En images</span>
+      <h2>Le chantier, <span>de près</span></h2>
+      <p>Pelles, bouteurs, structures et terrains : un aperçu du type de travaux que l'entreprise réalise. Cliquez une photo pour l'agrandir.</p>
+    </div>
+    <div class="g-filters reveal" role="group" aria-label="Filtrer la galerie">
+      <button class="g-filter active" data-filter="tout">Tout</button>
+      <button class="g-filter" data-filter="demo">Démolition</button>
+      <button class="g-filter" data-filter="excav">Excavation</button>
+      <button class="g-filter" data-filter="terra">Terrassement</button>
+    </div>
+    <div class="g-grid" id="gGrid">
+      <button class="g-item tall" data-cat="excav" data-title="Pelle mécanique au travail" data-sub="Excavation">
+        <img src="https://images.unsplash.com/photo-1580901368919-7738efb0f87e?q=80&w=1200&auto=format&fit=crop" alt="Pelle mécanique jaune sur terrain rocheux" loading="lazy">
+        <figcaption><span>Excavation</span><b>Pelle mécanique au travail</b></figcaption>
+      </button>
+      <button class="g-item" data-cat="excav" data-title="Bouteur de chantier" data-sub="Excavation">
+        <img src="https://images.unsplash.com/photo-1621922688758-359fc864071e?q=80&w=1200&auto=format&fit=crop" alt="Bouteur jaune en gros plan" loading="lazy">
+        <figcaption><span>Excavation</span><b>Bouteur de chantier</b></figcaption>
+      </button>
+      <button class="g-item" data-cat="demo" data-title="Structure en travaux" data-sub="Démolition">
+        <img src="https://images.unsplash.com/photo-1429497419816-9ca5cfb4571a?q=80&w=1200&auto=format&fit=crop" alt="Bâtiment en structure avec grues" loading="lazy">
+        <figcaption><span>Démolition</span><b>Structure en travaux</b></figcaption>
+      </button>
+      <button class="g-item" data-cat="terra" data-title="Préparation des fondations" data-sub="Terrassement">
+        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1200&auto=format&fit=crop" alt="Chantier de fondations vu du haut" loading="lazy">
+        <figcaption><span>Terrassement</span><b>Préparation des fondations</b></figcaption>
+      </button>
+      <button class="g-item" data-cat="demo" data-title="Équipe sur le chantier" data-sub="Démolition">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1200&auto=format&fit=crop" alt="Travailleurs en équipement de sécurité sur un chantier" loading="lazy">
+        <figcaption><span>Démolition</span><b>Équipe sur le chantier</b></figcaption>
+      </button>
+      <button class="g-item" data-cat="terra" data-title="Terrain nivelé et fini" data-sub="Terrassement">
+        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80&w=1200&auto=format&fit=crop" alt="Maison avec terrain gazonné nivelé" loading="lazy">
+        <figcaption><span>Terrassement</span><b>Terrain nivelé et fini</b></figcaption>
+      </button>
+      <button class="g-item" data-cat="excav" data-title="Plans et niveaux" data-sub="Excavation">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1200&auto=format&fit=crop" alt="Examen de plans de construction" loading="lazy">
+        <figcaption><span>Excavation</span><b>Plans et niveaux</b></figcaption>
+      </button>
+      <button class="g-item" data-cat="demo" data-title="Chantier en hauteur" data-sub="Démolition">
+        <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?q=80&w=1200&auto=format&fit=crop" alt="Bâtiments en construction avec grues" loading="lazy">
+        <figcaption><span>Démolition</span><b>Chantier en hauteur</b></figcaption>
+      </button>
+    </div>
+    <p class="g-note">Photos d'ambiance de chantier à titre d'illustration de la maquette — elles seront remplacées par les vraies photos de l'entreprise.</p>
+  </div>
+</section>
+
+<!-- ============ PROCESSUS / SÉCURITÉ ============ -->
+<section class="processus" id="processus">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Processus et sécurité</span>
+      <h2>Un chantier <span>bien mené</span>, étape par étape</h2>
+      <p>Démolir et creuser, ça se prépare. Voici le déroulement type d'un projet, de l'appel initial au terrain remis propre.</p>
+    </div>
+    <div class="steps" id="steps">
+      <div class="steps-progress" id="stepsProgress"></div>
+      <div class="step reveal">
+        <div class="step-dot">01</div>
+        <h3>Visite et évaluation</h3>
+        <p>On regarde le terrain, la structure à démolir ou à creuser, les accès pour la machinerie et ce qui doit être protégé autour.</p>
+      </div>
+      <div class="step reveal d1">
+        <div class="step-dot">02</div>
+        <h3>Plan et soumission</h3>
+        <p>Les étapes sont planifiées dans le bon ordre — démolition, excavation, terrassement — et la soumission décrit clairement le travail prévu.</p>
+      </div>
+      <div class="step reveal d2">
+        <div class="step-dot">03</div>
+        <h3>Travaux sécuritaires</h3>
+        <p>Chantier délimité, machinerie opérée avec méthode, débris gérés au fil des travaux : la sécurité des gens et des voisins passe avant la vitesse.</p>
+      </div>
+      <div class="step reveal d3">
+        <div class="step-dot">04</div>
+        <h3>Terrain remis propre</h3>
+        <p>On termine par le nivellement et le nettoyage : vous récupérez un terrain dégagé, prêt pour la prochaine étape de votre projet.</p>
+      </div>
+    </div>
+    <div class="secu-banner reveal">
+      <div>
+        <h3>Une question sur la sécurité de votre chantier?</h3>
+        <p>Accès étroit, structure fragile, voisins proches : parlez-en directement à Alexandre Côté avant de commencer.</p>
+      </div>
+      <a class="btn btn-noir" href="tel:+15146908431">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+        514-690-8431
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ZONE ============ -->
+<section class="zone" id="zone">
+  <div class="wrap zone-grid">
+    <div class="zone-map reveal" aria-label="Carte stylisée de la vallée du Richelieu">
+      <svg viewBox="0 0 520 430" role="img" aria-label="Otterburn Park, dans la vallée du Richelieu">
+        <defs>
+          <pattern id="gridp" width="44" height="44" patternUnits="userSpaceOnUse">
+            <path d="M44 0H0V44" fill="none" stroke="rgba(245,242,234,.07)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="520" height="430" fill="url(#gridp)"/>
+        <path class="river" d="M310,-20 C285,70 330,130 292,205 C258,272 300,340 272,450"/>
+        <path class="river-line" d="M310,-20 C285,70 330,130 292,205 C258,272 300,340 272,450"/>
+        <path d="M60,120 C160,100 230,150 292,205 C350,255 430,250 500,215" fill="none" stroke="rgba(245,242,234,.28)" stroke-width="3" stroke-dasharray="10 8"/>
+        <path d="M40,330 C150,300 210,260 292,205 C360,160 430,165 505,130" fill="none" stroke="rgba(245,242,234,.18)" stroke-width="3" stroke-dasharray="10 8"/>
+        <circle class="pin-ring" cx="238" cy="196" r="16"/>
+        <circle class="pin" cx="238" cy="196" r="11"/>
+        <circle cx="238" cy="196" r="4.5" fill="#0e0f11"/>
+        <text x="238" y="160" font-size="27" text-anchor="middle">Otterburn Park</text>
+        <text class="small" x="238" y="140" font-size="14" text-anchor="middle">370, Bousquet — J3H 4J5</text>
+        <text x="368" y="96" font-size="19" fill="#9fc7dd" transform="rotate(74 368 96)">Rivière Richelieu</text>
+        <text x="92" y="392" font-size="21" fill="rgba(245,242,234,.55)">Vallée du Richelieu</text>
+        <text class="small" x="92" y="414" font-size="14">Montérégie, Québec</text>
+        <circle cx="128" cy="238" r="5" fill="rgba(245,242,234,.5)"/>
+        <circle cx="402" cy="300" r="5" fill="rgba(245,242,234,.5)"/>
+        <circle cx="430" cy="120" r="5" fill="rgba(245,242,234,.5)"/>
+        <circle cx="120" cy="86" r="5" fill="rgba(245,242,234,.5)"/>
+      </svg>
+    </div>
+    <div class="zone-txt reveal d1">
+      <span class="eyebrow">Zone desservie</span>
+      <h2>Basé à Otterburn Park, <span>actif dans la vallée</span></h2>
+      <p>L'entreprise est établie au <b>370, Bousquet, à Otterburn Park</b>, au cœur de la <b>vallée du Richelieu</b>. C'est le terrain de jeu principal pour les projets de démolition, d'excavation et de terrassement.</p>
+      <p>Votre chantier est dans le secteur ou un peu plus loin en Montérégie? Le plus simple : appelez le <b>514-690-8431</b> avec l'adresse du terrain, et on vous dira tout de suite si le projet cadre avec les déplacements de la machinerie.</p>
+      <div class="zone-chips">
+        <span class="chip hot">Otterburn Park</span>
+        <span class="chip">Vallée du Richelieu</span>
+        <span class="chip">Montérégie</span>
+        <span class="chip">Secteurs environnants — à confirmer</span>
+      </div>
+      <div class="adresse-card">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <div>
+          <b>Les Pros de la Démo et de l'Excavation Inc.</b>
+          <span>370, Bousquet, Otterburn Park (Québec) J3H 4J5</span>
+          <span>Alexandre Côté — <a href="tel:+15146908431">514-690-8431</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENTREPRENEUR ============ -->
+<section class="entrepreneur">
+  <div class="entrepreneur-bg" id="entBg" aria-hidden="true"></div>
+  <div class="wrap entrepreneur-in">
+    <span class="eyebrow reveal">Entrepreneur général et spécialisé</span>
+    <h2 class="reveal d1">Du premier coup de pelle <span>au terrain fini</span></h2>
+    <p class="reveal d2">Quand un projet combine démolition, excavation et terrassement, multiplier les entrepreneurs multiplie les délais et les malentendus. Ici, les trois métiers vivent sous le même toit : les étapes s'enchaînent sans temps mort, et une seule personne répond de l'ensemble du chantier.</p>
+    <p class="reveal d2">Vous avez déjà vos plans, ou seulement une idée de ce que le terrain doit devenir? Dans les deux cas, la première étape est la même : un appel et une visite du terrain.</p>
+    <div class="rbq-strip reveal d3">
+      <div><small>Licence RBQ</small><b>5810-1304-01</b></div>
+      <div><small>Statut</small><b>Général et spécialisé</b></div>
+      <div><small>Contact</small><b>Alexandre Côté</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-side reveal">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2>Avant de <span>creuser</span>, on répond</h2>
+      <p>Les questions qui reviennent le plus souvent avant un chantier de démolition, d'excavation ou de terrassement. Pour le reste, un appel règle ça vite.</p>
+      <a class="btn btn-jaune" href="tel:+15146908431">Poser ma question — 514-690-8431</a>
+    </div>
+    <div class="acc reveal d1" id="accordion">
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">Faites-vous la démolition et l'excavation sur le même projet?<span class="plus">+</span></button>
+        <div class="acc-body"><p>Oui, c'est même le cœur de l'entreprise : <b>démolition, excavation et terrassement</b> sont offerts sous un même toit, comme entrepreneur général et spécialisé (RBQ 5810-1304-01). Les étapes s'enchaînent sans attendre un autre entrepreneur.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">Dans quel secteur travaillez-vous?<span class="plus">+</span></button>
+        <div class="acc-body"><p>L'entreprise est basée à <b>Otterburn Park</b> et active dans la <b>vallée du Richelieu</b>. Pour un chantier un peu plus loin en Montérégie, appelez le 514-690-8431 avec l'adresse du terrain : on vous dira si le projet est réalisable selon la machinerie à déplacer.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">Que faut-il préparer avant votre visite?<span class="plus">+</span></button>
+        <div class="acc-body"><p>Idéalement : l'adresse du chantier, une idée du travail souhaité (démolir, creuser, niveler), vos plans si vous en avez, et l'endroit où la machinerie peut accéder au terrain. Le reste se discute sur place, en regardant le terrain ensemble.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">Que deviennent les débris de démolition?<span class="plus">+</span></button>
+        <div class="acc-body"><p>Les débris sont gérés au fil des travaux pour garder le chantier propre et sécuritaire, et le terrain est laissé dégagé à la fin. Les modalités exactes d'évacuation sont précisées dans la soumission, selon la nature des matériaux.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">Comment obtenir une soumission?<span class="plus">+</span></button>
+        <div class="acc-body"><p>Deux façons : remplissez le <b>formulaire ci-dessous</b> avec les détails du projet, ou appelez directement <b>Alexandre Côté au 514-690-8431</b>. Une visite du terrain permet ensuite de préparer une soumission qui reflète le vrai travail à faire.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">L'entreprise est-elle licenciée?<span class="plus">+</span></button>
+        <div class="acc-body"><p>Oui. Les Pros de la Démo et de l'Excavation Inc. détient la licence <b>RBQ 5810-1304-01</b>, comme entrepreneur général et entrepreneur spécialisé.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOUMISSION ============ -->
+<section class="soumission" id="soumission">
+  <div class="wrap soumission-grid">
+    <div class="soumission-txt reveal">
+      <span class="eyebrow">Demande de soumission</span>
+      <h2>Parlez-nous de <span>votre terrain</span></h2>
+      <p>Quelques détails suffisent pour commencer : le type de travaux, la ville du chantier et ce que vous voulez accomplir. On vous rappelle pour la suite.</p>
+      <div class="contact-rows">
+        <a class="contact-row" href="tel:+15146908431">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
+          <span><small>Téléphone</small><b>514-690-8431</b><span>Alexandre Côté</span></span>
+        </a>
+        <div class="contact-row">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <span><small>Adresse</small><b>Otterburn Park</b><span>370, Bousquet, J3H 4J5 — vallée du Richelieu</span></span>
+        </div>
+        <div class="contact-row">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span>
+          <span><small>Licence</small><b>RBQ 5810-1304-01</b><span>Entrepreneur général et spécialisé</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card reveal d1">
+      <form id="quoteForm" novalidate>
+        <h3>Demande de <span>soumission</span></h3>
+        <p>Les champs marqués d'un astérisque sont requis. Vos informations servent uniquement à vous rappeler au sujet de votre projet.</p>
+        <div class="form-grid">
+          <div class="field" data-required>
+            <label for="fNom">Nom complet <em>*</em></label>
+            <input id="fNom" name="nom" type="text" autocomplete="name" placeholder="Votre nom">
+            <span class="err">Veuillez indiquer votre nom.</span>
+          </div>
+          <div class="field" data-required data-type="tel">
+            <label for="fTel">Téléphone <em>*</em></label>
+            <input id="fTel" name="telephone" type="tel" autocomplete="tel" placeholder="514-000-0000">
+            <span class="err">Veuillez indiquer un numéro de téléphone valide.</span>
+          </div>
+          <div class="field" data-type="email">
+            <label for="fCourriel">Courriel</label>
+            <input id="fCourriel" name="courriel" type="email" autocomplete="email" placeholder="vous@exemple.ca">
+            <span class="err">Cette adresse courriel semble incomplète.</span>
+          </div>
+          <div class="field" data-required>
+            <label for="fVille">Ville du chantier <em>*</em></label>
+            <input id="fVille" name="ville" type="text" autocomplete="address-level2" placeholder="Ex. : Otterburn Park">
+            <span class="err">Veuillez indiquer la ville du chantier.</span>
+          </div>
+          <div class="field full" data-required>
+            <label for="fType">Type de travaux <em>*</em></label>
+            <select id="fType" name="type">
+              <option value="">— Choisissez le type de travaux —</option>
+              <option value="Démolition">Démolition</option>
+              <option value="Excavation">Excavation</option>
+              <option value="Terrassement">Terrassement</option>
+              <option value="Projet complet (entrepreneur général)">Projet complet — entrepreneur général</option>
+              <option value="Je ne sais pas encore">Je ne sais pas encore, j'aimerais des conseils</option>
+            </select>
+            <span class="err">Veuillez choisir un type de travaux.</span>
+          </div>
+          <div class="field full">
+            <label>Échéancier souhaité</label>
+            <div class="radio-row" id="echeancier">
+              <label class="radio-pill"><input type="radio" name="echeancier" value="Le plus tôt possible"><span>Le plus tôt possible</span></label>
+              <label class="radio-pill"><input type="radio" name="echeancier" value="Dans les prochaines semaines"><span>Prochaines semaines</span></label>
+              <label class="radio-pill"><input type="radio" name="echeancier" value="Cette saison"><span>Cette saison</span></label>
+              <label class="radio-pill"><input type="radio" name="echeancier" value="Je planifie d'avance"><span>Je planifie d'avance</span></label>
+            </div>
+          </div>
+          <div class="field full" data-required>
+            <label for="fDesc">Description du projet <em>*</em></label>
+            <textarea id="fDesc" name="description" placeholder="Ex. : démolition d'un garage détaché, excavation pour un agrandissement, nivellement complet du terrain arrière..."></textarea>
+            <span class="err">Décrivez brièvement le projet pour qu'on puisse bien vous rappeler.</span>
+          </div>
+        </div>
+        <label class="consent">
+          <input type="checkbox" id="fConsent">
+          <span>J'accepte d'être contacté au sujet de ma demande de soumission. <em style="color:var(--jaune);font-style:normal">*</em></span>
+        </label>
+        <p class="err" id="consentErr" style="display:none;color:#ff8a7a;font-weight:700;margin:-10px 0 16px">Veuillez cocher la case pour qu'on puisse vous rappeler.</p>
+        <button class="btn btn-jaune" type="submit">Envoyer ma demande
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+        </button>
+      </form>
+      <div class="form-success" id="formSuccess" aria-live="polite">
+        <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h4>Demande bien notée</h4>
+        <p>Merci! Voici le résumé de votre demande. Pour parler à Alexandre Côté sans attendre, appelez le 514-690-8431.</p>
+        <div class="recap" id="formRecap"></div>
+        <a class="btn btn-jaune" href="tel:+15146908431">Appeler le 514-690-8431</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="maquet-note"><b>Maquette de démonstration :</b> ce site est une proposition visuelle préparée pour Les Pros de la Démo et de l'Excavation Inc. Les photos sont des images d'ambiance et le formulaire n'envoie pas encore de courriel — ils seront branchés sur les vraies informations de l'entreprise.</div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#accueil">
+          <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38h26"/><rect x="8" y="31" width="19" height="7" rx="3.5"/><path d="M13 31v-8h11l3 8"/><path d="M16 23v-6h7v6"/><path d="M26 25l10-9 5 8"/><path d="M41 24l3 8-7 2-2-6"/></svg></span>
+          <span class="logo-txt"><b>Les Pros de la <span>Démo</span> et de l'Excavation</b><small>Otterburn Park · Vallée du Richelieu</small></span>
+        </a>
+        <p>Entrepreneur général et spécialisé en démolition, excavation et terrassement, basé à Otterburn Park dans la vallée du Richelieu.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Démolition</a></li>
+          <li><a href="#services">Excavation</a></li>
+          <li><a href="#services">Terrassement</a></li>
+          <li><a href="#services">Entrepreneur général</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#entreprise">L'entreprise</a></li>
+          <li><a href="#realisations">Chantiers en images</a></li>
+          <li><a href="#processus">Processus et sécurité</a></li>
+          <li><a href="#zone">Zone desservie</a></li>
+          <li><a href="#soumission">Demande de soumission</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Alexandre Côté</li>
+          <li><a href="tel:+15146908431">514-690-8431</a></li>
+          <li>370, Bousquet<br>Otterburn Park (Québec) J3H 4J5</li>
+          <li>RBQ 5810-1304-01</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="annee">2026</span> <b>Les Pros de la Démo et de l'Excavation Inc.</b> — Tous droits réservés.</span>
+      <span>Démolition · Excavation · Terrassement — Otterburn Park, vallée du Richelieu</span>
+    </div>
+  </div>
+</footer>
+
+<a class="call-fab" href="tel:+15146908431">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+  514-690-8431
+</a>
+<button class="to-top" id="toTop" aria-label="Retour en haut de la page">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo agrandie">
+  <button class="lb-btn" id="lbClose" aria-label="Fermer">×</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Photo précédente">‹</button>
+  <figure>
+    <img id="lbImg" src="" alt="">
+    <figcaption><span id="lbSub"></span><span id="lbTitle" style="font-family:'Barlow Condensed',sans-serif;font-size:26px;letter-spacing:0;color:var(--craie)"></span></figcaption>
+  </figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Photo suivante">›</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* Loader : ~1,2 s puis fondu, avec failsafe absolu */
+  var loader = document.getElementById("loader");
+  var loaderHidden = false;
+  function hideLoader(){
+    if(loaderHidden || !loader) return;
+    loaderHidden = true;
+    loader.classList.add("done");
+    setTimeout(function(){ if(loader.parentNode) loader.parentNode.removeChild(loader); }, 700);
+  }
+  window.addEventListener("load", function(){ setTimeout(hideLoader, 1200); });
+  setTimeout(hideLoader, 2600); /* failsafe si un asset traine */
+  setTimeout(hideLoader, 4500); /* failsafe absolu */
+
+  /* Marquee : dupliquer le contenu pour une boucle sans couture */
+  var track = document.getElementById("marqueeTrack");
+  if(track) track.innerHTML += track.innerHTML;
+
+  /* Header + retour en haut */
+  var header = document.getElementById("siteHeader");
+  var toTop = document.getElementById("toTop");
+  function onScrollHeader(){
+    var y = window.scrollY || window.pageYOffset;
+    if(header) header.classList.toggle("scrolled", y > 40);
+    if(toTop) toTop.classList.toggle("show", y > 700);
+  }
+  window.addEventListener("scroll", onScrollHeader, {passive:true});
+  onScrollHeader();
+  if(toTop) toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+
+  /* Menu mobile */
+  var burger = document.getElementById("burger");
+  var mobileMenu = document.getElementById("mobileMenu");
+  if(burger && mobileMenu){
+    burger.addEventListener("click", function(){
+      var open = mobileMenu.classList.toggle("open");
+      burger.classList.toggle("open", open);
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    });
+    mobileMenu.querySelectorAll("a").forEach(function(a){
+      a.addEventListener("click", function(){
+        mobileMenu.classList.remove("open");
+        burger.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  /* Révélations au défilement */
+  var revealEls = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold:0.14, rootMargin:"0px 0px -40px 0px"});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* Parallaxe douce (hero + bande entrepreneur) */
+  var heroBg = document.getElementById("heroBg");
+  var entBg = document.getElementById("entBg");
+  var ticking = false;
+  function parallax(){
+    var y = window.scrollY || window.pageYOffset;
+    if(heroBg && y < window.innerHeight * 1.2){
+      heroBg.style.transform = "translateY(" + (y * 0.28) + "px)";
+    }
+    if(entBg){
+      var r = entBg.parentElement.getBoundingClientRect();
+      if(r.bottom > 0 && r.top < window.innerHeight){
+        var offset = (r.top + r.height / 2 - window.innerHeight / 2) * -0.12;
+        entBg.style.transform = "translateY(" + offset + "px) scale(1.12)";
+      }
+    }
+    /* Barre de progression des étapes */
+    var steps = document.getElementById("steps");
+    var prog = document.getElementById("stepsProgress");
+    if(steps && prog && window.innerWidth > 1080){
+      var sr = steps.getBoundingClientRect();
+      var total = sr.height + window.innerHeight * 0.4;
+      var done = Math.min(Math.max((window.innerHeight * 0.85 - sr.top) / total, 0), 1);
+      prog.style.width = "calc(" + (done * 92) + "% )";
+      steps.querySelectorAll(".step").forEach(function(step, i){
+        step.classList.toggle("in", done >= (i + 0.4) / 4);
+      });
+    }
+    ticking = false;
+  }
+  window.addEventListener("scroll", function(){
+    if(!ticking){ ticking = true; window.requestAnimationFrame(parallax); }
+  }, {passive:true});
+  parallax();
+
+  /* Onglets services */
+  var tabs = document.querySelectorAll(".tab");
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){ t.classList.remove("active"); t.setAttribute("aria-selected","false"); });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected","true");
+      document.querySelectorAll(".service-panel").forEach(function(p){ p.classList.remove("active"); });
+      var panel = document.getElementById(tab.getAttribute("data-panel"));
+      if(panel) panel.classList.add("active");
+    });
+  });
+
+  /* Pré-remplir le type de travaux depuis les boutons services */
+  var typeSelect = document.getElementById("fType");
+  document.querySelectorAll("[data-service]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(typeSelect) typeSelect.value = btn.getAttribute("data-service");
+    });
+  });
+
+  /* Mini-formulaire hero : transfère vers le grand formulaire */
+  var miniForm = document.getElementById("miniForm");
+  if(miniForm){
+    miniForm.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var t = document.getElementById("miniType");
+      var v = document.getElementById("miniVille");
+      if(typeSelect && t) typeSelect.value = t.value;
+      var villeField = document.getElementById("fVille");
+      if(villeField && v && v.value.trim()) villeField.value = v.value.trim();
+      var target = document.getElementById("soumission");
+      if(target) target.scrollIntoView({behavior:"smooth"});
+      setTimeout(function(){
+        var nom = document.getElementById("fNom");
+        if(nom) nom.focus({preventScroll:true});
+      }, 900);
+    });
+  }
+
+  /* Galerie : filtres + visionneuse */
+  var filters = document.querySelectorAll(".g-filter");
+  var items = Array.prototype.slice.call(document.querySelectorAll(".g-item"));
+  filters.forEach(function(f){
+    f.addEventListener("click", function(){
+      filters.forEach(function(x){ x.classList.remove("active"); });
+      f.classList.add("active");
+      var cat = f.getAttribute("data-filter");
+      items.forEach(function(item){
+        var show = cat === "tout" || item.getAttribute("data-cat") === cat;
+        item.classList.toggle("hide", !show);
+      });
+    });
+  });
+  var lightbox = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbTitle = document.getElementById("lbTitle");
+  var lbSub = document.getElementById("lbSub");
+  var current = 0;
+  function visibleItems(){ return items.filter(function(i){ return !i.classList.contains("hide"); }); }
+  function showLb(index){
+    var vis = visibleItems();
+    if(!vis.length) return;
+    current = (index + vis.length) % vis.length;
+    var item = vis[current];
+    var img = item.querySelector("img");
+    lbImg.src = img.src.replace("w=1200", "w=1800");
+    lbImg.alt = img.alt;
+    lbTitle.textContent = item.getAttribute("data-title") || "";
+    lbSub.textContent = item.getAttribute("data-sub") || "";
+  }
+  items.forEach(function(item){
+    item.addEventListener("click", function(){
+      var vis = visibleItems();
+      showLb(vis.indexOf(item));
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    });
+  });
+  function closeLb(){
+    lightbox.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  document.getElementById("lbClose").addEventListener("click", closeLb);
+  document.getElementById("lbPrev").addEventListener("click", function(){ showLb(current - 1); });
+  document.getElementById("lbNext").addEventListener("click", function(){ showLb(current + 1); });
+  lightbox.addEventListener("click", function(ev){ if(ev.target === lightbox) closeLb(); });
+  document.addEventListener("keydown", function(ev){
+    if(!lightbox.classList.contains("open")) return;
+    if(ev.key === "Escape") closeLb();
+    if(ev.key === "ArrowLeft") showLb(current - 1);
+    if(ev.key === "ArrowRight") showLb(current + 1);
+  });
+
+  /* Accordéon FAQ */
+  document.querySelectorAll(".acc-item").forEach(function(item){
+    var btn = item.querySelector(".acc-btn");
+    var body = item.querySelector(".acc-body");
+    btn.addEventListener("click", function(){
+      var isOpen = item.classList.contains("open");
+      document.querySelectorAll(".acc-item.open").forEach(function(other){
+        other.classList.remove("open");
+        other.querySelector(".acc-body").style.maxHeight = "0px";
+        other.querySelector(".acc-btn").setAttribute("aria-expanded","false");
+      });
+      if(!isOpen){
+        item.classList.add("open");
+        body.style.maxHeight = body.scrollHeight + "px";
+        btn.setAttribute("aria-expanded","true");
+      }
+    });
+  });
+
+  /* Formulaire de soumission : validation complète */
+  var form = document.getElementById("quoteForm");
+  function validateField(field){
+    var input = field.querySelector("input, select, textarea");
+    if(!input) return true;
+    var value = input.value.trim();
+    var ok = true;
+    if(field.hasAttribute("data-required") && !value) ok = false;
+    if(ok && value && field.getAttribute("data-type") === "tel"){
+      ok = value.replace(/[^0-9]/g, "").length >= 10;
+    }
+    if(ok && value && field.getAttribute("data-type") === "email"){
+      ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}/.test(value);
+    }
+    field.classList.toggle("invalid", !ok);
+    return ok;
+  }
+  if(form){
+    form.querySelectorAll(".field").forEach(function(field){
+      var input = field.querySelector("input, select, textarea");
+      if(input){
+        input.addEventListener("blur", function(){ validateField(field); });
+        input.addEventListener("input", function(){
+          if(field.classList.contains("invalid")) validateField(field);
+        });
+      }
+    });
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var allOk = true;
+      var firstBad = null;
+      form.querySelectorAll(".field").forEach(function(field){
+        if(!validateField(field)){
+          allOk = false;
+          if(!firstBad) firstBad = field.querySelector("input, select, textarea");
+        }
+      });
+      var consent = document.getElementById("fConsent");
+      var consentErr = document.getElementById("consentErr");
+      if(consent && !consent.checked){
+        allOk = false;
+        if(consentErr) consentErr.style.display = "block";
+        if(!firstBad) firstBad = consent;
+      } else if(consentErr){
+        consentErr.style.display = "none";
+      }
+      if(!allOk){
+        if(firstBad){ firstBad.focus(); firstBad.scrollIntoView({behavior:"smooth", block:"center"}); }
+        return;
+      }
+      var echeance = form.querySelector("input[name='echeancier']:checked");
+      var recap = document.getElementById("formRecap");
+      function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+      recap.innerHTML =
+        "<div><b>Nom :</b> " + esc(document.getElementById("fNom").value.trim()) + "</div>" +
+        "<div><b>Téléphone :</b> " + esc(document.getElementById("fTel").value.trim()) + "</div>" +
+        "<div><b>Ville du chantier :</b> " + esc(document.getElementById("fVille").value.trim()) + "</div>" +
+        "<div><b>Type de travaux :</b> " + esc(typeSelect.value) + "</div>" +
+        (echeance ? "<div><b>Échéancier :</b> " + esc(echeance.value) + "</div>" : "") +
+        "<div><b>Projet :</b> " + esc(document.getElementById("fDesc").value.trim()) + "</div>";
+      form.style.display = "none";
+      var success = document.getElementById("formSuccess");
+      success.classList.add("show");
+      success.scrollIntoView({behavior:"smooth", block:"center"});
+    });
+  }
+
+  /* Année du pied de page */
+  var annee = document.getElementById("annee");
+  if(annee) annee.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
