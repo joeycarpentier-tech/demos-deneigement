@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PALCOR — Paysagement &amp; Construction | Drummondville</title>
+<meta name="description" content="PALCOR Paysagement & Construction à Drummondville : paysagement et entretien, construction, fondations, agrandissements, rénovations, excavation, drainage, terrassement et déneigement résidentiel et commercial 24/7.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#173b2a; --forest2:#0e2a1e; --moss:#2e6b4a; --leaf:#57a773; --lime:#b7d977;
+  --stone:#e9e4d8; --stone2:#d8d0bf; --paper:#f7f4ec; --ink:#16241c; --muted:#5b6b60;
+  --snow:#eef4f6; --ice:#9fc6d8; --amber:#e0a458; --line:rgba(23,59,42,.14);
+  --shadow:0 24px 60px -18px rgba(14,42,30,.35); --r:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Archivo',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.serif{font-family:'Fraunces',serif;line-height:1.08;letter-spacing:-.01em}
+::selection{background:var(--lime);color:var(--forest2)}
+.wrap{width:min(1180px,92%);margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--moss)}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--leaf)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:999px;font-weight:800;font-size:.95rem;border:2px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s,color .25s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-solid{background:var(--forest);color:#fff;box-shadow:0 14px 30px -10px rgba(14,42,30,.55)}
+.btn-solid:hover{transform:translateY(-3px);background:var(--moss)}
+.btn-lime{background:var(--lime);color:var(--forest2)}
+.btn-lime:hover{transform:translateY(-3px);box-shadow:0 16px 34px -12px rgba(87,167,115,.7)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.45);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-3px)}
+.btn-outline{background:transparent;color:var(--forest);border-color:var(--forest)}
+.btn-outline:hover{background:var(--forest);color:#fff;transform:translateY(-3px)}
+
+/* ===== LOADER ===== */
+#loader{position:fixed;inset:0;z-index:200;background:radial-gradient(900px 600px at 50% 30%,#21503a,var(--forest2) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;color:#fff;transition:opacity .6s ease,visibility .6s}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+#loader canvas{position:absolute;inset:0;width:100%;height:100%}
+.loader-inner{position:relative;text-align:center;padding:0 1rem}
+.loader-mark{width:84px;height:84px;margin:0 auto 1rem;border:2px solid rgba(183,217,119,.5);border-radius:24px;display:grid;place-items:center;background:rgba(255,255,255,.05);animation:markPulse 1.6s ease-in-out infinite}
+.loader-mark svg{width:46px;height:46px}
+@keyframes markPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.loader-logo{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.6rem,9vw,4.2rem);letter-spacing:.14em;line-height:1}
+.loader-logo span{color:var(--lime)}
+.loader-sub{margin-top:.5rem;font-size:.72rem;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.loader-bar{width:min(280px,70vw);height:5px;border-radius:99px;background:rgba(255,255,255,.16);margin:1.6rem auto 0;overflow:hidden}
+.loader-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--leaf),var(--lime));animation:fill 1.15s cubic-bezier(.6,.05,.3,1) forwards}
+@keyframes fill{to{width:100%}}
+.loader-note{margin-top:.8rem;font-size:.8rem;color:rgba(255,255,255,.6)}
+
+/* ===== HEADER ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:90;transition:background .35s,box-shadow .35s,padding .35s;padding:.9rem 0}
+header.scrolled{background:rgba(247,244,236,.94);backdrop-filter:blur(12px);box-shadow:0 10px 34px -14px rgba(14,42,30,.35);padding:.55rem 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:flex;align-items:center;gap:.7rem;color:#fff;transition:color .35s}
+header.scrolled .logo{color:var(--forest)}
+.logo-badge{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,var(--moss),var(--forest2));display:grid;place-items:center;flex:none;box-shadow:0 10px 22px -8px rgba(14,42,30,.6)}
+.logo-badge svg{width:26px;height:26px}
+.logo-name{font-family:'Fraunces',serif;font-weight:900;font-size:1.45rem;letter-spacing:.1em;line-height:1}
+.logo-name span{color:var(--lime)}
+header.scrolled .logo-name span{color:var(--moss)}
+.logo-tag{font-size:.58rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;opacity:.75}
+.nav-links{display:none;gap:1.7rem;font-weight:600;font-size:.92rem;color:#fff;transition:color .35s}
+header.scrolled .nav-links{color:var(--ink)}
+.nav-links a{position:relative;padding:.3rem 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--lime);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:.6rem}
+.nav-phone{display:inline-flex;align-items:center;gap:.5rem;background:var(--lime);color:var(--forest2);font-weight:800;font-size:.9rem;padding:.65rem 1.05rem;border-radius:999px;transition:transform .25s,box-shadow .25s;white-space:nowrap}
+.nav-phone:hover{transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(87,167,115,.8)}
+.nav-phone svg{width:16px;height:16px}
+.burger{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);cursor:pointer;color:#fff}
+header.scrolled .burger{color:var(--forest);border-color:var(--line);background:#fff}
+.burger svg{width:22px;height:22px}
+.mobile-menu{position:fixed;inset:0;z-index:95;background:linear-gradient(160deg,var(--forest),var(--forest2));color:#fff;display:flex;flex-direction:column;justify-content:center;padding:2rem 8%;gap:.4rem;clip-path:circle(0 at calc(100% - 3rem) 3rem);transition:clip-path .55s cubic-bezier(.7,0,.3,1);visibility:hidden}
+.mobile-menu.open{clip-path:circle(150% at calc(100% - 3rem) 3rem);visibility:visible}
+.mobile-menu a{font-family:'Fraunces',serif;font-size:clamp(1.9rem,8vw,2.6rem);font-weight:700;padding:.35rem 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.mobile-menu .mm-close{position:absolute;top:1.2rem;right:1.2rem;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:1.3rem;cursor:pointer}
+.mobile-menu .mm-foot{margin-top:1.6rem;font-size:.95rem;color:rgba(255,255,255,.75)}
+
+/* ===== HERO ===== */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--forest2)}
+.hero-bg{position:absolute;inset:-12% 0;background-size:cover;background-position:center;will-change:transform;transition:opacity 1s ease}
+.hero-bg.summer{background-image:url('https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1800&q=80&auto=format&fit=crop')}
+.hero-bg.winter{background-image:url('https://images.unsplash.com/photo-1418985991508-e47386d96a71?w=1800&q=80&auto=format&fit=crop');opacity:0}
+.hero.winter .hero-bg.winter{opacity:1}
+.hero.winter .hero-bg.summer{opacity:0}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,20,.55) 0%,rgba(10,30,20,.15) 38%,rgba(10,30,20,.88) 88%)}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-content{position:relative;z-index:2;width:min(1180px,92%);margin:0 auto;padding:9.5rem 0 3.2rem}
+.hero-badge{display:inline-flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);padding:.45rem 1rem;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:blink 1.8s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{font-size:clamp(2.7rem,8.5vw,5.6rem);font-weight:900;margin:1.2rem 0 1rem;max-width:13ch}
+.hero h1 em{font-style:italic;color:var(--lime)}
+.hero p.lead{font-size:clamp(1.02rem,2.6vw,1.25rem);max-width:56ch;color:rgba(255,255,255,.9)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.9rem}
+.season-toggle{display:inline-flex;background:rgba(10,30,20,.55);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px;backdrop-filter:blur(8px)}
+.season-toggle button{border:0;background:transparent;color:#fff;font-family:inherit;font-weight:800;font-size:.85rem;padding:.55rem 1.2rem;border-radius:999px;cursor:pointer;transition:background .3s,color .3s;display:inline-flex;align-items:center;gap:.45rem}
+.season-toggle button svg{width:15px;height:15px}
+.season-toggle button.active{background:var(--lime);color:var(--forest2)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:.6rem 2rem;margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.25);font-size:.9rem;color:rgba(255,255,255,.85)}
+.hero-meta strong{color:#fff}
+.scroll-hint{position:absolute;right:1.4rem;bottom:1.4rem;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.45);display:grid;place-items:center;animation:bob 2s ease-in-out infinite;color:#fff}
+.scroll-hint svg{width:18px;height:18px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+/* ===== MARQUEE ===== */
+.marquee{background:var(--forest);color:var(--stone);overflow:hidden;padding:.95rem 0;border-top:3px solid var(--lime)}
+.marquee-track{display:flex;gap:2.6rem;width:max-content;animation:scrollX 30s linear infinite;font-family:'Fraunces',serif;font-weight:700;font-size:1.05rem;letter-spacing:.04em;white-space:nowrap}
+.marquee-track span{display:inline-flex;align-items:center;gap:2.6rem}
+.marquee-track i{width:8px;height:8px;background:var(--lime);border-radius:2px;transform:rotate(45deg);flex:none}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+
+/* ===== SECTIONS ===== */
+section{padding:5.2rem 0}
+.sec-head{max-width:720px;margin-bottom:2.8rem}
+.sec-head h2{font-size:clamp(2rem,5.5vw,3.1rem);font-weight:900;margin:.7rem 0 .8rem}
+.sec-head h2 em{font-style:italic;color:var(--moss)}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+/* intro split */
+.intro-grid{display:grid;gap:2.6rem;align-items:center}
+.intro-media{position:relative}
+.intro-media .main-img{border-radius:26px;height:440px;width:100%;object-fit:cover;box-shadow:var(--shadow)}
+.intro-media .float-img{position:absolute;right:-6px;bottom:-34px;width:52%;height:210px;object-fit:cover;border-radius:20px;border:6px solid var(--paper);box-shadow:var(--shadow)}
+.intro-chip{position:absolute;left:-8px;top:22px;background:#fff;border-radius:16px;padding:.85rem 1.1rem;box-shadow:var(--shadow);display:flex;align-items:center;gap:.8rem}
+.intro-chip .ic{width:42px;height:42px;border-radius:12px;background:var(--stone);display:grid;place-items:center;color:var(--forest)}
+.intro-chip .ic svg{width:22px;height:22px}
+.intro-chip strong{display:block;line-height:1.15}
+.intro-chip small{color:var(--muted)}
+.intro-copy h2{font-size:clamp(2rem,5.5vw,3rem);font-weight:900;margin:.7rem 0 1rem}
+.intro-copy h2 em{font-style:italic;color:var(--moss)}
+.intro-copy p{color:var(--muted);margin-bottom:1rem}
+.check-list{list-style:none;display:grid;gap:.65rem;margin:1.3rem 0 1.8rem}
+.check-list li{display:flex;gap:.7rem;align-items:flex-start;font-weight:600}
+.check-list svg{width:21px;height:21px;flex:none;color:var(--leaf);margin-top:.15rem}
+
+/* stats */
+.stats{background:linear-gradient(140deg,var(--forest),var(--forest2));color:#fff;border-radius:28px;padding:2.6rem clamp(1.4rem,4vw,3rem);display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;position:relative;overflow:hidden}
+.stats::after{content:"PALCOR";position:absolute;right:-1rem;bottom:-2.6rem;font-family:'Fraunces',serif;font-weight:900;font-size:7rem;letter-spacing:.08em;color:rgba(255,255,255,.05);pointer-events:none}
+.stat .num{font-family:'Fraunces',serif;font-size:clamp(2.2rem,6vw,3.4rem);font-weight:900;color:var(--lime);line-height:1}
+.stat .lbl{margin-top:.45rem;color:rgba(255,255,255,.8);font-size:.92rem;max-width:22ch}
+
+/* services */
+.services{background:var(--stone)}
+.svc-grid{display:grid;gap:1.3rem}
+.svc{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 14px 36px -18px rgba(14,42,30,.28);transition:transform .35s,box-shadow .35s;display:flex;flex-direction:column}
+.svc:hover{transform:translateY(-7px);box-shadow:0 30px 50px -20px rgba(14,42,30,.4)}
+.svc-media{position:relative;height:190px;overflow:hidden}
+.svc-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+.svc:hover .svc-media img{transform:scale(1.09)}
+.svc-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,30,20,.55))}
+.svc-num{position:absolute;left:1rem;bottom:.7rem;z-index:2;color:#fff;font-family:'Fraunces',serif;font-weight:900;font-size:1.5rem}
+.svc-season{position:absolute;top:.9rem;right:.9rem;z-index:2;background:rgba(255,255,255,.92);color:var(--forest);font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.32rem .7rem;border-radius:999px}
+.svc-body{padding:1.4rem 1.4rem 1.55rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.svc-body h3{font-size:1.32rem;font-weight:700}
+.svc-body p{color:var(--muted);font-size:.95rem;flex:1}
+.svc-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.svc-tags span{font-size:.74rem;font-weight:700;background:var(--paper);border:1px solid var(--line);color:var(--forest);padding:.28rem .65rem;border-radius:999px}
+.svc-link{margin-top:.6rem;font-weight:800;color:var(--moss);display:inline-flex;align-items:center;gap:.45rem;font-size:.92rem}
+.svc-link svg{width:16px;height:16px;transition:transform .3s}
+.svc-link:hover svg{transform:translateX(4px)}
+
+/* before/after */
+.ba-grid{display:grid;gap:2.6rem;align-items:center}
+.ba{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3;touch-action:none;user-select:none;background:var(--forest2)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .before{filter:saturate(.35) brightness(.72) contrast(.92)}
+.ba .after-wrap{position:absolute;inset:0;overflow:hidden}
+.ba-handle{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 18px rgba(0,0,0,.5);z-index:3;transform:translateX(-50%)}
+.ba-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#fff;color:var(--forest);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.35);cursor:ew-resize}
+.ba-knob svg{width:24px;height:24px}
+.ba-tag{position:absolute;top:1rem;z-index:2;background:rgba(10,30,20,.65);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:.35rem .8rem;border-radius:999px;backdrop-filter:blur(4px)}
+.ba-tag.left{left:1rem}.ba-tag.right{right:1rem}
+.ba-note{font-size:.82rem;color:var(--muted);margin-top:.8rem}
+.season-cards{display:grid;gap:1rem;margin-top:1.6rem}
+.season-card{display:flex;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.15rem 1.25rem;transition:transform .3s,border-color .3s}
+.season-card:hover{transform:translateX(6px);border-color:var(--leaf)}
+.season-card .ic{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center}
+.season-card .ic svg{width:24px;height:24px}
+.season-card.summer .ic{background:#e4f0d8;color:var(--moss)}
+.season-card.winter .ic{background:var(--snow);color:#3d7186}
+.season-card h3{font-size:1.1rem;margin-bottom:.2rem}
+.season-card p{color:var(--muted);font-size:.93rem}
+
+/* gallery */
+.gallery{background:var(--forest2);color:#fff}
+.gallery .sec-head p{color:rgba(255,255,255,.7)}
+.gallery .eyebrow{color:var(--lime)}
+.gal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+.gal-item{position:relative;border-radius:18px;overflow:hidden;cursor:pointer;border:0;padding:0;background:none;text-align:left}
+.gal-item img{width:100%;height:100%;min-height:170px;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+.gal-item:hover img{transform:scale(1.08)}
+.gal-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem 1rem .9rem;background:linear-gradient(180deg,transparent,rgba(8,24,16,.85));color:#fff;font-weight:700;font-size:.92rem}
+.gal-item figcaption small{display:block;font-weight:500;color:rgba(255,255,255,.75);font-size:.8rem}
+.lightbox{position:fixed;inset:0;z-index:120;background:rgba(8,20,14,.94);display:none;align-items:center;justify-content:center;flex-direction:column;gap:1rem;padding:1.4rem}
+.lightbox.open{display:flex}
+.lightbox img{max-height:78vh;width:auto;max-width:100%;border-radius:18px;box-shadow:var(--shadow)}
+.lightbox .lb-cap{color:#fff;font-weight:700;text-align:center}
+.lightbox button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font-size:1.25rem;cursor:pointer}
+.lb-close{top:1.2rem;right:1.2rem}.lb-prev{left:1rem;top:50%;transform:translateY(-50%)}.lb-next{right:1rem;top:50%;transform:translateY(-50%)}
+
+/* process */
+.steps{display:grid;gap:1.2rem;counter-reset:step}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.7rem 1.5rem 1.5rem;transition:transform .3s,box-shadow .3s}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.step .n{font-family:'Fraunces',serif;font-size:2.6rem;font-weight:900;color:var(--stone2);line-height:1}
+.step h3{font-size:1.22rem;margin:.6rem 0 .45rem}
+.step p{color:var(--muted);font-size:.95rem}
+.step::before{content:"";position:absolute;top:0;left:1.5rem;width:44px;height:4px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--leaf),var(--lime))}
+
+/* zone + faq */
+.zone-grid{display:grid;gap:2.6rem}
+.zone-card{background:linear-gradient(150deg,var(--forest),var(--forest2));color:#fff;border-radius:26px;padding:2.2rem;position:relative;overflow:hidden}
+.zone-card::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;border:1px solid rgba(183,217,119,.35);right:-110px;top:-110px;box-shadow:0 0 0 46px rgba(183,217,119,.06),0 0 0 96px rgba(183,217,119,.04)}
+.zone-card h3{font-size:1.7rem;margin-bottom:.6rem;position:relative;z-index:1}
+.zone-card p{color:rgba(255,255,255,.82);position:relative;z-index:1}
+.zone-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.3rem;position:relative;z-index:1}
+.zone-tags span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.38rem .85rem;font-size:.85rem;font-weight:600}
+.zone-tags span.main{background:var(--lime);color:var(--forest2);border-color:var(--lime);font-weight:800}
+.faq-item{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:.8rem;overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:none;border:0;font-family:inherit;font-weight:800;font-size:1rem;text-align:left;padding:1.1rem 1.25rem;cursor:pointer;color:var(--ink)}
+.faq-q .plus{width:30px;height:30px;flex:none;border-radius:50%;background:var(--stone);display:grid;place-items:center;transition:transform .35s,background .35s}
+.faq-q .plus svg{width:15px;height:15px}
+.faq-item.open .plus{transform:rotate(45deg);background:var(--lime)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-a p{padding:0 1.25rem 1.2rem;color:var(--muted);font-size:.95rem}
+
+/* form */
+.contact{background:var(--stone)}
+.contact-grid{display:grid;gap:2.6rem}
+.contact-info h2{font-size:clamp(2rem,5.5vw,3rem);font-weight:900;margin:.7rem 0 1rem}
+.contact-info h2 em{font-style:italic;color:var(--moss)}
+.contact-info>p{color:var(--muted);margin-bottom:1.6rem}
+.info-row{display:flex;gap:1rem;align-items:flex-start;background:#fff;border-radius:16px;padding:1.05rem 1.2rem;margin-bottom:.8rem;border:1px solid var(--line);transition:transform .3s}
+.info-row:hover{transform:translateX(5px)}
+.info-row .ic{width:44px;height:44px;flex:none;border-radius:12px;background:var(--forest);color:var(--lime);display:grid;place-items:center}
+.info-row .ic svg{width:21px;height:21px}
+.info-row small{display:block;color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.info-row strong{font-size:1.05rem}
+form.quote{background:#fff;border-radius:26px;padding:clamp(1.5rem,4vw,2.4rem);box-shadow:var(--shadow)}
+form.quote h3{font-size:1.55rem;margin-bottom:.4rem}
+form.quote>p{color:var(--muted);font-size:.93rem;margin-bottom:1.5rem}
+.f-grid{display:grid;gap:1rem}
+.f-field label{display:block;font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--forest);margin-bottom:.4rem}
+.f-field input,.f-field select,.f-field textarea{width:100%;font-family:inherit;font-size:1rem;padding:.85rem 1rem;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);transition:border-color .25s,box-shadow .25s}
+.f-field input:focus,.f-field select:focus,.f-field textarea:focus{outline:none;border-color:var(--leaf);box-shadow:0 0 0 4px rgba(87,167,115,.18)}
+.f-field textarea{resize:vertical;min-height:110px}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chips button{font-family:inherit;font-size:.85rem;font-weight:700;padding:.5rem .9rem;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--forest);cursor:pointer;transition:all .25s}
+.chips button.sel{background:var(--forest);color:#fff;border-color:var(--forest)}
+.form-note{font-size:.82rem;color:var(--muted);margin-top:1rem}
+.form-success{display:none;background:#e4f0d8;border:1px solid var(--leaf);color:var(--forest2);border-radius:14px;padding:1rem 1.2rem;font-weight:700;margin-top:1.1rem}
+.form-success.show{display:block}
+
+/* footer */
+footer{background:var(--forest2);color:rgba(255,255,255,.78);padding:3.6rem 0 7.5rem}
+.foot-grid{display:grid;gap:2.2rem}
+.foot-brand .logo{color:#fff}
+.foot-brand p{margin-top:1rem;max-width:36ch;font-size:.94rem}
+footer h4{color:#fff;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:1rem}
+.foot-links{list-style:none;display:grid;gap:.55rem;font-size:.95rem}
+.foot-links a:hover{color:var(--lime)}
+.foot-bottom{margin-top:2.8rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;font-size:.85rem}
+.maquettes{color:var(--lime);font-weight:700}
+
+/* floating */
+.call-fab{position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:85;display:flex;gap:.6rem;width:min(480px,92%)}
+.call-fab a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.95rem 1rem;border-radius:999px;font-weight:800;font-size:.95rem;box-shadow:0 18px 38px -12px rgba(8,24,16,.55)}
+.call-fab svg{width:17px;height:17px}
+.call-fab .fab-call{background:var(--lime);color:var(--forest2)}
+.call-fab .fab-quote{background:var(--forest);color:#fff}
+.to-top{position:fixed;right:1.1rem;bottom:5.6rem;z-index:85;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--forest);box-shadow:var(--shadow);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);transition:all .35s}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top svg{width:20px;height:20px}
+
+@media(min-width:640px){
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .gal-grid{grid-template-columns:repeat(3,1fr)}
+  .gal-item.tall{grid-row:span 2}
+  .gal-item.tall img{min-height:100%}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .f-grid.two{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:960px){
+  .nav-links{display:flex}
+  .burger{display:none}
+  .intro-grid{grid-template-columns:1.05fr 1fr;gap:4rem}
+  .svc-grid{grid-template-columns:repeat(4,1fr)}
+  .ba-grid{grid-template-columns:1.1fr 1fr;gap:4rem}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  .zone-grid{grid-template-columns:1fr 1.15fr;gap:3.4rem;align-items:start}
+  .contact-grid{grid-template-columns:1fr 1.15fr;gap:3.6rem;align-items:start}
+  .foot-grid{grid-template-columns:1.6fr 1fr 1fr 1fr}
+  footer{padding-bottom:3rem}
+  .call-fab{display:none}
+  .to-top{bottom:1.4rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <canvas id="loaderCanvas"></canvas>
+  <div class="loader-inner">
+    <div class="loader-mark">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M24 4C14 12 9 20 9 29a15 15 0 0 0 30 0C39 20 34 12 24 4Z" fill="#57a773"/><path d="M24 14v26M24 24c-4 0-7-2-9-6M24 30c4 0 7-2 9-6" stroke="#e9f5d8" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </div>
+    <div class="loader-logo">PAL<span>COR</span></div>
+    <div class="loader-sub">Paysagement &amp; Construction</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <div class="loader-note">Drummondville — quatre saisons, un seul appel</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#accueil" aria-label="PALCOR — accueil">
+      <span class="logo-badge"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4C14 12 9 20 9 29a15 15 0 0 0 30 0C39 20 34 12 24 4Z" fill="#57a773"/><path d="M24 14v26M24 24c-4 0-7-2-9-6M24 30c4 0 7-2 9-6" stroke="#e9f5d8" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      <span><span class="logo-name">PAL<span>COR</span></span><br><span class="logo-tag">Paysagement &amp; Construction</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#saisons">Quatre saisons</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#processus">Processus</a>
+      <a href="#zone">Zone desservie</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:+18195880294">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
+        819-588-0294
+      </a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mm-close" id="mmClose" aria-label="Fermer le menu">×</button>
+  <a href="#services">Services</a>
+  <a href="#saisons">Quatre saisons</a>
+  <a href="#galerie">Galerie</a>
+  <a href="#processus">Processus</a>
+  <a href="#zone">Zone desservie</a>
+  <a href="#soumission">Soumission</a>
+  <div class="mm-foot">PALCOR — Drummondville<br><a href="tel:+18195880294" style="font-family:inherit;font-size:1.1rem;border:0;padding:0;color:var(--lime)">819-588-0294</a></div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="accueil" style="padding:0">
+  <div class="hero-bg summer" data-parallax></div>
+  <div class="hero-bg winter" data-parallax></div>
+  <div class="hero-shade"></div>
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-content">
+    <span class="hero-badge"><span class="dot"></span> Drummondville — résidentiel &amp; commercial</span>
+    <h1 id="heroTitle">Votre terrain, <em>transformé</em> de la fondation au jardin.</h1>
+    <p class="lead" id="heroLead">Paysagement et entretien, construction, fondations, agrandissements, rénovations, excavation, drainage et terrassement — et l'hiver, un déneigement 24/7. Une seule équipe, quatre saisons.</p>
+    <div class="hero-actions">
+      <a class="btn btn-lime" href="#soumission">Demander une soumission
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="tel:+18195880294">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
+        819-588-0294</a>
+      <div class="season-toggle" role="group" aria-label="Choisir la saison">
+        <button id="btnSummer" class="active" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21c-4 0-7-3-7-8V5h8c4 0 6 2.5 6 6 0 5-3 10-7 10Z"/><path d="M12 21c0-6 2-10 6-13"/></svg>
+          Été</button>
+        <button id="btnWinter" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2.5 3M12 2l2.5 3M12 22l-2.5-3M12 22l2.5-3"/></svg>
+          Hiver</button>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <span><strong>Déneigement 24/7</strong> — résidentiel et commercial</span>
+      <span><strong>Un seul appel</strong> — du terrassement à la rénovation</span>
+      <span><strong>Drummondville</strong> et les environs</span>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#apropos" aria-label="Défiler vers le bas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+  </a>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<!-- INTRO -->
+<section id="apropos">
+  <div class="wrap intro-grid">
+    <div class="intro-media reveal">
+      <img class="main-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80&auto=format&fit=crop" alt="Maison avec aménagement paysager soigné" loading="lazy">
+      <img class="float-img" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80&auto=format&fit=crop" alt="Entretien de plates-bandes et de végétaux" loading="lazy">
+      <div class="intro-chip">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+        <span><strong>Déneigement 24/7</strong><small>Résidentiel et commercial</small></span>
+      </div>
+    </div>
+    <div class="intro-copy reveal d1">
+      <span class="eyebrow">PALCOR — Drummondville</span>
+      <h2>Dehors comme dedans, <em>on s'occupe de tout.</em></h2>
+      <p>PALCOR réunit deux métiers sous un même toit : le paysagement et la construction. Résultat : pas besoin de jongler entre plusieurs entrepreneurs pour un projet qui touche à la fois le terrain, la fondation et l'intérieur de la maison.</p>
+      <p>Que ce soit pour entretenir votre terrain, agrandir votre maison, rénover une cuisine ou une salle de bain, ou garder votre entrée dégagée tout l'hiver, vous parlez à la même équipe — du premier appel à la touche finale.</p>
+      <ul class="check-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg>Paysagement, entretien et terrassement complets</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg>Construction, fondations et agrandissements</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg>Rénovations de cuisines et de salles de bain</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg>Excavation, drainage et déneigement 24/7</li>
+      </ul>
+      <a class="btn btn-solid" href="#services">Voir tous les services
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:4.5rem">
+    <div class="stats reveal">
+      <div class="stat"><div class="num"><span data-count="8">0</span></div><div class="lbl">familles de services, du jardin à la fondation</div></div>
+      <div class="stat"><div class="num"><span data-count="4">0</span></div><div class="lbl">saisons couvertes, été comme hiver</div></div>
+      <div class="stat"><div class="num">24/7</div><div class="lbl">déneigement résidentiel et commercial</div></div>
+      <div class="stat"><div class="num"><span data-count="1">0</span></div><div class="lbl">seul appel pour tout le projet</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Nos services</span>
+      <h2>Huit expertises, <em>une seule équipe.</em></h2>
+      <p>Du premier coup de pelle à la dernière finition, PALCOR prend en charge l'ensemble de votre projet — à l'extérieur comme à l'intérieur.</p>
+    </div>
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- QUATRE SAISONS / AVANT-APRÈS -->
+<section id="saisons">
+  <div class="wrap ba-grid">
+    <div class="reveal">
+      <div class="ba" id="baSlider" aria-label="Comparaison avant et après — glissez le curseur">
+        <img class="before" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1400&q=80&auto=format&fit=crop" alt="Terrain avant les travaux d'aménagement" draggable="false">
+        <div class="after-wrap" id="baAfter">
+          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1400&q=80&auto=format&fit=crop" alt="Terrain après les travaux d'aménagement" draggable="false" id="baAfterImg">
+        </div>
+        <span class="ba-tag left">Avant</span>
+        <span class="ba-tag right">Après</span>
+        <div class="ba-handle" id="baHandle">
+          <span class="ba-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+        </div>
+      </div>
+      <p class="ba-note">Glissez le curseur pour comparer. Photo d'illustration de la maquette — vos photos de projets prendront cette place.</p>
+    </div>
+    <div class="reveal d1">
+      <span class="eyebrow">Quatre saisons</span>
+      <h2 class="serif" style="font-size:clamp(2rem,5.5vw,3rem);font-weight:900;margin:.7rem 0 .9rem">L'été on aménage. <em style="color:var(--moss)">L'hiver on dégage.</em></h2>
+      <p style="color:var(--muted)">La plupart des entreprises disparaissent une saison sur deux. PALCOR reste sur votre terrain toute l'année : entretien et projets quand il fait beau, déneigement jour et nuit quand la neige tombe.</p>
+      <div class="season-cards">
+        <div class="season-card summer">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span>
+          <div><h3>Printemps à automne</h3><p>Paysagement et entretien, terrassement, excavation, drainage, construction et rénovations — la saison des projets.</p></div>
+        </div>
+        <div class="season-card winter">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2.5 3M12 2l2.5 3M12 22l-2.5-3M12 22l2.5-3"/></svg></span>
+          <div><h3>Hiver — déneigement 24/7</h3><p>Entrées résidentielles et stationnements commerciaux dégagés jour et nuit, tempête ou pas. Vous partez à l'heure, sans pelleter.</p></div>
+        </div>
+        <div class="season-card">
+          <span class="ic" style="background:var(--stone);color:var(--forest)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg></span>
+          <div><h3>Toute l'année, dedans</h3><p>Cuisines, salles de bain, agrandissements et fondations : les travaux intérieurs avancent peu importe la météo.</p></div>
+        </div>
+      </div>
+      <div style="margin-top:1.7rem;display:flex;flex-wrap:wrap;gap:.8rem">
+        <a class="btn btn-solid" href="tel:+18195880294">Réserver mon déneigement</a>
+        <a class="btn btn-outline" href="#soumission">Planifier un projet</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="gallery" id="galerie">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Galerie</span>
+      <h2>Le genre de résultat <em style="color:var(--lime)">qu'on vise, chaque fois.</em></h2>
+      <p>Aménagements, intérieurs rénovés, chantiers propres. Touchez une photo pour l'agrandir. Photos d'illustration de la maquette.</p>
+    </div>
+    <div class="gal-grid" id="galGrid"></div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Photo agrandie">
+  <button class="lb-close" id="lbClose" aria-label="Fermer">×</button>
+  <button class="lb-prev" id="lbPrev" aria-label="Photo précédente">‹</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-cap" id="lbCap"></div>
+  <button class="lb-next" id="lbNext" aria-label="Photo suivante">›</button>
+</div>
+
+<!-- PROCESSUS -->
+<section id="processus">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Comment ça se passe</span>
+      <h2>Simple, du premier appel <em>à la touche finale.</em></h2>
+      <p>Pas de labyrinthe, pas de surprise : voici le parcours type d'un projet PALCOR, qu'il s'agisse d'un terrassement ou d'un agrandissement.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><h3>Appel et visite</h3><p>Vous nous décrivez le projet au 819-588-0294 ou via le formulaire. On se déplace à Drummondville et dans les environs pour voir le terrain ou la pièce en vrai.</p></div>
+      <div class="step reveal d1"><div class="n">02</div><h3>Soumission claire</h3><p>Vous recevez une soumission détaillée, poste par poste, pour savoir exactement ce qui est inclus avant de décider quoi que ce soit.</p></div>
+      <div class="step reveal d2"><div class="n">03</div><h3>Travaux soignés</h3><p>Excavation, drainage, fondations, finitions : l'équipe avance dans l'ordre, garde le chantier propre et vous tient au courant.</p></div>
+      <div class="step reveal d3"><div class="n">04</div><h3>Suivi saison après saison</h3><p>Entretien du terrain l'été, déneigement 24/7 l'hiver : la relation continue bien après la fin du chantier.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONE + FAQ -->
+<section id="zone" style="padding-top:1rem">
+  <div class="wrap zone-grid">
+    <div class="reveal">
+      <span class="eyebrow">Zone desservie</span>
+      <h2 class="serif" style="font-size:clamp(2rem,5.5vw,2.8rem);font-weight:900;margin:.7rem 0 .9rem">Basés à Drummondville, <em style="color:var(--moss)">actifs dans les environs.</em></h2>
+      <div class="zone-card">
+        <h3>Drummondville et les environs</h3>
+        <p>Projets résidentiels et commerciaux. Vous êtes un peu plus loin et le projet vaut le déplacement ? Appelez-nous, on regarde ça ensemble.</p>
+        <div class="zone-tags">
+          <span class="main">Drummondville</span>
+          <span>Saint-Germain-de-Grantham</span>
+          <span>Saint-Cyrille-de-Wendover</span>
+          <span>Saint-Charles-de-Drummond</span>
+          <span>Wickham</span>
+          <span>Saint-Majorique</span>
+          <span>Et les environs</span>
+        </div>
+        <div style="margin-top:1.6rem;position:relative;z-index:1">
+          <a class="btn btn-lime" href="tel:+18195880294">819-588-0294</a>
+        </div>
+      </div>
+    </div>
+    <div class="reveal d1">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2 class="serif" style="font-size:clamp(1.8rem,5vw,2.5rem);font-weight:900;margin:.7rem 0 1.4rem">On vous répond <em style="color:var(--moss)">sans détour.</em></h2>
+      <div id="faqList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOUMISSION -->
+<section class="contact" id="soumission">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <span class="eyebrow">Demande de soumission</span>
+      <h2>Parlez-nous de <em>votre projet.</em></h2>
+      <p>Terrain à transformer, agrandissement en tête, entrée à déneiger tout l'hiver ? Décrivez le projet en quelques lignes — on vous revient pour la suite. Pour une urgence de déneigement, le téléphone reste le plus rapide, jour et nuit.</p>
+      <a class="info-row" href="tel:+18195880294">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg></span>
+        <span><small>Téléphone — déneigement 24/7</small><strong>819-588-0294</strong></span>
+      </a>
+      <a class="info-row" href="mailto:palcor.canada@outlook.com">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+        <span><small>Courriel</small><strong>palcor.canada@outlook.com</strong></span>
+      </a>
+      <div class="info-row">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg></span>
+        <span><small>Secteur</small><strong>Drummondville et les environs</strong></span>
+      </div>
+      <div class="info-row">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+        <span><small>Disponibilité</small><strong>Déneigement jour et nuit, 7 jours sur 7</strong></span>
+      </div>
+    </div>
+
+    <form class="quote reveal d1" id="quoteForm" novalidate>
+      <h3>Formulaire de soumission</h3>
+      <p>Quelques infos suffisent pour démarrer. On vous rappelle pour planifier la visite.</p>
+      <div class="f-grid two">
+        <div class="f-field"><label for="fName">Nom complet</label><input id="fName" name="name" type="text" placeholder="Votre nom" required autocomplete="name"></div>
+        <div class="f-field"><label for="fPhone">Téléphone</label><input id="fPhone" name="phone" type="tel" placeholder="819-000-0000" required autocomplete="tel"></div>
+      </div>
+      <div class="f-grid" style="margin-top:1rem">
+        <div class="f-field"><label for="fEmail">Courriel</label><input id="fEmail" name="email" type="email" placeholder="vous@exemple.ca" autocomplete="email"></div>
+        <div class="f-field"><label for="fCity">Ville / secteur</label><input id="fCity" name="city" type="text" placeholder="Drummondville"></div>
+        <div class="f-field">
+          <label>Type de projet</label>
+          <div class="chips" id="projectChips">
+            <button type="button">Paysagement / entretien</button>
+            <button type="button">Construction / agrandissement</button>
+            <button type="button">Fondations</button>
+            <button type="button">Cuisine / salle de bain</button>
+            <button type="button">Excavation / drainage</button>
+            <button type="button">Terrassement</button>
+            <button type="button">Déneigement</button>
+            <button type="button">Autre</button>
+          </div>
+        </div>
+        <div class="f-field"><label for="fWhen">Échéancier souhaité</label>
+          <select id="fWhen" name="when">
+            <option>Le plus tôt possible</option>
+            <option>Ce printemps / cet été</option>
+            <option>Cet automne</option>
+            <option>Pour la saison de déneigement</option>
+            <option>Je magasine, pas pressé</option>
+          </select>
+        </div>
+        <div class="f-field"><label for="fMsg">Décrivez votre projet</label>
+          <textarea id="fMsg" name="message" placeholder="Ex. : agrandissement arrière avec fondations, ou contrat de déneigement pour une entrée double…"></textarea>
+        </div>
+      </div>
+      <button class="btn btn-solid" type="submit" style="width:100%;justify-content:center;margin-top:1.4rem">Envoyer ma demande
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg>
+      </button>
+      <div class="form-success" id="formSuccess">Merci ! Votre demande est prête. Sur le site officiel, elle partirait directement à PALCOR — en attendant, appelez le 819-588-0294 ou écrivez à palcor.canada@outlook.com.</div>
+      <p class="form-note">Maquette de démonstration : ce formulaire n'envoie rien pour le moment. Sur votre site officiel, chaque demande arriverait directement dans votre boîte courriel.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#accueil">
+          <span class="logo-badge"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4C14 12 9 20 9 29a15 15 0 0 0 30 0C39 20 34 12 24 4Z" fill="#57a773"/><path d="M24 14v26M24 24c-4 0-7-2-9-6M24 30c4 0 7-2 9-6" stroke="#e9f5d8" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+          <span><span class="logo-name">PAL<span>COR</span></span><br><span class="logo-tag">Paysagement &amp; Construction</span></span>
+        </a>
+        <p>Paysagement, construction et déneigement à Drummondville. Une seule équipe, quatre saisons, du terrain à la fondation.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul class="foot-links">
+          <li><a href="#services">Paysagement &amp; entretien</a></li>
+          <li><a href="#services">Construction &amp; agrandissements</a></li>
+          <li><a href="#services">Fondations</a></li>
+          <li><a href="#services">Cuisines &amp; salles de bain</a></li>
+          <li><a href="#services">Excavation &amp; drainage</a></li>
+          <li><a href="#services">Déneigement 24/7</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul class="foot-links">
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#saisons">Quatre saisons</a></li>
+          <li><a href="#galerie">Galerie</a></li>
+          <li><a href="#processus">Processus</a></li>
+          <li><a href="#zone">Zone desservie</a></li>
+          <li><a href="#soumission">Soumission</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="foot-links">
+          <li><a href="tel:+18195880294">819-588-0294</a></li>
+          <li><a href="mailto:palcor.canada@outlook.com">palcor.canada@outlook.com</a></li>
+          <li>Drummondville et les environs</li>
+          <li>Déneigement : 24 h sur 24, 7 j sur 7</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> PALCOR Paysagement &amp; Construction — Drummondville</span>
+      <span class="maquettes">Maquette personnalisée préparée pour PALCOR</span>
+    </div>
+  </div>
+</footer>
+
+<div class="call-fab">
+  <a class="fab-call" href="tel:+18195880294">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
+    Appeler</a>
+  <a class="fab-quote" href="#soumission">Soumission</a>
+</div>
+<button class="to-top" id="toTop" aria-label="Retour en haut">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M6 10l6-6 6 6"/></svg>
+</button>
+
+<script>
+(function(){
+  "use strict";
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Loader : feuilles qui tombent + failsafe ---------- */
+  var loader = document.getElementById("loader");
+  var loaderDone = false;
+  function hideLoader(){
+    if (loaderDone || !loader) return;
+    loaderDone = true;
+    loader.classList.add("done");
+    setTimeout(function(){ if (loader.parentNode) loader.parentNode.removeChild(loader); }, 750);
+  }
+  window.addEventListener("load", function(){ setTimeout(hideLoader, 1150); });
+  setTimeout(hideLoader, 2600); /* failsafe si un asset traîne */
+  setTimeout(hideLoader, 4200); /* failsafe absolu */
+
+  function particleField(canvas, mode){
+    if (!canvas || !canvas.getContext) return null;
+    var ctx = canvas.getContext("2d");
+    var W = 0, H = 0, parts = [], raf = null, running = true;
+    function resize(){
+      W = canvas.width = canvas.offsetWidth || window.innerWidth;
+      H = canvas.height = canvas.offsetHeight || window.innerHeight;
+    }
+    function spawn(init){
+      return {
+        x: Math.random() * W,
+        y: init ? Math.random() * H : -20,
+        r: mode === "snow" ? 1.4 + Math.random() * 2.8 : 4 + Math.random() * 6,
+        vy: mode === "snow" ? .5 + Math.random() * 1.1 : .45 + Math.random() * .8,
+        vx: (Math.random() - .5) * .7,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - .5) * .03,
+        sway: Math.random() * Math.PI * 2,
+        alpha: .35 + Math.random() * .55
+      };
+    }
+    function init(){
+      resize();
+      parts = [];
+      var n = Math.min(70, Math.max(28, Math.floor(W / 22)));
+      for (var i = 0; i < n; i++) parts.push(spawn(true));
+    }
+    function drawLeaf(p){
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.r > 7 ? "#57a773" : "#b7d977";
+      ctx.beginPath();
+      ctx.moveTo(0, -p.r);
+      ctx.quadraticCurveTo(p.r, -p.r * .2, 0, p.r);
+      ctx.quadraticCurveTo(-p.r, -p.r * .2, 0, -p.r);
+      ctx.fill();
+      ctx.restore();
+    }
+    function drawSnow(p){
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    function tick(){
+      if (!running) return;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < parts.length; i++){
+        var p = parts[i];
+        p.sway += .012;
+        p.x += p.vx + Math.sin(p.sway) * .45;
+        p.y += p.vy;
+        p.rot += p.vr;
+        if (p.y > H + 24 || p.x < -30 || p.x > W + 30) parts[i] = spawn(false);
+        if (mode === "snow") drawSnow(p); else drawLeaf(p);
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    init();
+    tick();
+    window.addEventListener("resize", init);
+    return {
+      setMode: function(m){ mode = m; init(); },
+      stop: function(){ running = false; if (raf) cancelAnimationFrame(raf); }
+    };
+  }
+  var loaderField = particleField(document.getElementById("loaderCanvas"), "leaf");
+  setTimeout(function(){ if (loaderField) loaderField.stop(); }, 3400);
+  var heroField = particleField(document.getElementById("heroCanvas"), "leaf");
+
+  /* ---------- Bascule été / hiver ---------- */
+  var hero = document.querySelector(".hero");
+  var btnSummer = document.getElementById("btnSummer");
+  var btnWinter = document.getElementById("btnWinter");
+  var heroTitle = document.getElementById("heroTitle");
+  var heroLead = document.getElementById("heroLead");
+  var copy = {
+    summer: {
+      title: "Votre terrain, <em>transformé</em> de la fondation au jardin.",
+      lead: "Paysagement et entretien, construction, fondations, agrandissements, rénovations, excavation, drainage et terrassement — et l'hiver, un déneigement 24/7. Une seule équipe, quatre saisons."
+    },
+    winter: {
+      title: "La neige tombe. <em>Votre entrée reste dégagée.</em>",
+      lead: "Déneigement résidentiel et commercial 24 h sur 24, 7 jours sur 7, à Drummondville et dans les environs. Réservez votre place avant la prochaine tempête : 819-588-0294."
+    }
+  };
+  function setSeason(winter){
+    if (!hero) return;
+    hero.classList.toggle("winter", winter);
+    if (btnSummer) btnSummer.classList.toggle("active", !winter);
+    if (btnWinter) btnWinter.classList.toggle("active", winter);
+    var c = winter ? copy.winter : copy.summer;
+    if (heroTitle) heroTitle.innerHTML = c.title;
+    if (heroLead) heroLead.textContent = c.lead;
+    if (heroField) heroField.setMode(winter ? "snow" : "leaf");
+  }
+  if (btnSummer) btnSummer.addEventListener("click", function(){ setSeason(false); });
+  if (btnWinter) btnWinter.addEventListener("click", function(){ setSeason(true); });
+
+  /* ---------- Header + retour en haut + parallaxe ---------- */
+  var header = document.getElementById("header");
+  var toTop = document.getElementById("toTop");
+  var parallaxEls = document.querySelectorAll("[data-parallax]");
+  var ticking = false;
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    if (header) header.classList.toggle("scrolled", y > 60);
+    if (toTop) toTop.classList.toggle("show", y > 700);
+    if (y < window.innerHeight * 1.2){
+      for (var i = 0; i < parallaxEls.length; i++){
+        parallaxEls[i].style.transform = "translateY(" + (y * .28) + "px)";
+      }
+    }
+    ticking = false;
+  }
+  window.addEventListener("scroll", function(){
+    if (!ticking){ ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+  if (toTop) toTop.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  /* ---------- Menu mobile ---------- */
+  var burger = document.getElementById("burger");
+  var mobileMenu = document.getElementById("mobileMenu");
+  var mmClose = document.getElementById("mmClose");
+  function toggleMenu(open){
+    if (!mobileMenu) return;
+    mobileMenu.classList.toggle("open", open);
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  if (burger) burger.addEventListener("click", function(){ toggleMenu(true); });
+  if (mmClose) mmClose.addEventListener("click", function(){ toggleMenu(false); });
+  if (mobileMenu){
+    var mmLinks = mobileMenu.querySelectorAll("a");
+    for (var i = 0; i < mmLinks.length; i++){
+      mmLinks[i].addEventListener("click", function(){ toggleMenu(false); });
+    }
+  }
+
+  /* ---------- Marquee ---------- */
+  var servicesNames = ["Paysagement", "Entretien", "Construction", "Fondations", "Agrandissements", "Cuisines", "Salles de bain", "Excavation", "Drainage", "Terrassement", "Déneigement 24/7"];
+  var track = document.getElementById("marqueeTrack");
+  if (track){
+    var chunk = "";
+    for (var s = 0; s < servicesNames.length; s++){
+      chunk += "<span>" + servicesNames[s] + " <i></i></span>";
+    }
+    track.innerHTML = chunk + chunk;
+  }
+
+  /* ---------- Cartes services ---------- */
+  var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var svcData = [
+    { n:"01", season:"Été", img:"photo-1558904541-efa843a96f01", alt:"Aménagement paysager résidentiel",
+      t:"Paysagement & entretien", d:"Aménagement de terrains, plates-bandes, pelouse et entretien saisonnier pour une cour dont vous profitez au lieu de la subir.",
+      tags:["Aménagement","Entretien","Plates-bandes"] },
+    { n:"02", season:"Toute l'année", img:"photo-1541888946425-d81bb19240f5", alt:"Chantier de construction résidentielle",
+      t:"Construction", d:"Projets de construction résidentielle et commerciale menés de la structure aux finitions, avec un chantier propre et suivi.",
+      tags:["Résidentiel","Commercial","Finitions"] },
+    { n:"03", season:"Toute l'année", img:"photo-1504307651254-35680f356dfd", alt:"Travaux de structure et de fondations",
+      t:"Fondations", d:"Fondations neuves et travaux liés à la base de votre bâtiment — la partie invisible qui fait tenir tout le reste, des années durant.",
+      tags:["Neuves","Réparations","Structure"] },
+    { n:"04", season:"Toute l'année", img:"photo-1600585154340-be6161a56a0c", alt:"Maison agrandie avec cour aménagée",
+      t:"Agrandissements", d:"Plus d'espace sans déménager : agrandissements pensés pour s'intégrer à la maison existante, fondations comprises.",
+      tags:["Ajouts","Garages","Rallonges"] },
+    { n:"05", season:"Toute l'année", img:"photo-1600585152220-90363fe7e115", alt:"Cuisine rénovée lumineuse",
+      t:"Cuisines & salles de bain", d:"Rénovations de cuisines et de salles de bain, du démolissage contrôlé aux finitions qui changent le quotidien.",
+      tags:["Cuisines","Salles de bain","Rénovation"] },
+    { n:"06", season:"Été", img:"photo-1581094794329-c8112a89af12", alt:"Travaux d'excavation sur un chantier",
+      t:"Excavation & drainage", d:"Excavation, drainage de terrain et correction des pentes pour éloigner l'eau de vos fondations, pour de bon.",
+      tags:["Excavation","Drainage","Pentes"] },
+    { n:"07", season:"Été", img:"photo-1416879595882-3373a0480b5b", alt:"Terrassement et préparation de terrain",
+      t:"Terrassement", d:"Nivellement, préparation de terrain et mise en forme avant pelouse, pavé ou construction — la base d'un beau résultat.",
+      tags:["Nivellement","Préparation","Remblai"] },
+    { n:"08", season:"Hiver 24/7", img:"photo-1418985991508-e47386d96a71", alt:"Paysage enneigé au Québec",
+      t:"Déneigement 24/7", d:"Entrées résidentielles et stationnements commerciaux dégagés jour et nuit, 7 jours sur 7, tout l'hiver.",
+      tags:["Résidentiel","Commercial","Jour et nuit"] }
+  ];
+  var svcGrid = document.getElementById("svcGrid");
+  if (svcGrid){
+    var html = "";
+    for (var k = 0; k < svcData.length; k++){
+      var v = svcData[k];
+      var tags = "";
+      for (var t = 0; t < v.tags.length; t++) tags += "<span>" + v.tags[t] + "</span>";
+      html += '<article class="svc reveal d' + (k % 4) + '">'
+        + '<div class="svc-media"><img src="https://images.unsplash.com/' + v.img + '?w=900&q=80&auto=format&fit=crop" alt="' + v.alt + '" loading="lazy">'
+        + '<span class="svc-season">' + v.season + '</span><span class="svc-num">' + v.n + '</span></div>'
+        + '<div class="svc-body"><h3>' + v.t + '</h3><p>' + v.d + '</p>'
+        + '<div class="svc-tags">' + tags + '</div>'
+        + '<a class="svc-link" href="#soumission">Demander une soumission ' + arrow + '</a></div></article>';
+    }
+    svcGrid.innerHTML = html;
+  }
+
+  /* ---------- Galerie + lightbox ---------- */
+  var galData = [
+    { img:"photo-1600566753086-00f18fb6b3ea", t:"Aménagement extérieur", s:"Terrassement et verdure", tall:true },
+    { img:"photo-1600585152220-90363fe7e115", t:"Cuisine rénovée", s:"Finitions modernes" },
+    { img:"photo-1620626011761-996317b8d101", t:"Salle de bain", s:"Rénovation complète" },
+    { img:"photo-1416879595882-3373a0480b5b", t:"Entretien paysager", s:"Plates-bandes soignées" },
+    { img:"photo-1541888946425-d81bb19240f5", t:"Chantier en cours", s:"Construction et fondations", tall:true },
+    { img:"photo-1600607687939-ce8a6c25118c", t:"Intérieur agrandi", s:"Espace de vie lumineux" },
+    { img:"photo-1556911220-bff31c812dba", t:"Cuisine familiale", s:"Rénovation sur mesure" },
+    { img:"photo-1418985991508-e47386d96a71", t:"Hiver québécois", s:"Déneigement 24/7" },
+    { img:"photo-1558904541-efa843a96f01", t:"Cour arrière", s:"Paysagement complet" }
+  ];
+  var galGrid = document.getElementById("galGrid");
+  var lightbox = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbCap = document.getElementById("lbCap");
+  var lbIndex = 0;
+  function imgUrl(id, w){ return "https://images.unsplash.com/" + id + "?w=" + w + "&q=80&auto=format&fit=crop"; }
+  if (galGrid){
+    var g = "";
+    for (var j = 0; j < galData.length; j++){
+      var p = galData[j];
+      g += '<button type="button" class="gal-item reveal d' + (j % 3) + (p.tall ? " tall" : "") + '" data-lb="' + j + '">'
+        + '<img src="' + imgUrl(p.img, 900) + '" alt="' + p.t + '" loading="lazy">'
+        + '<figcaption>' + p.t + '<small>' + p.s + '</small></figcaption></button>';
+    }
+    galGrid.innerHTML = g;
+  }
+  function openLb(i){
+    lbIndex = (i + galData.length) % galData.length;
+    if (lbImg){ lbImg.src = imgUrl(galData[lbIndex].img, 1600); lbImg.alt = galData[lbIndex].t; }
+    if (lbCap) lbCap.textContent = galData[lbIndex].t + " — " + galData[lbIndex].s;
+    if (lightbox) lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLb(){
+    if (lightbox) lightbox.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  if (galGrid){
+    galGrid.addEventListener("click", function(e){
+      var btn = e.target.closest ? e.target.closest("[data-lb]") : null;
+      if (btn) openLb(parseInt(btn.getAttribute("data-lb"), 10));
+    });
+  }
+  var lbClose = document.getElementById("lbClose");
+  var lbPrev = document.getElementById("lbPrev");
+  var lbNext = document.getElementById("lbNext");
+  if (lbClose) lbClose.addEventListener("click", closeLb);
+  if (lbPrev) lbPrev.addEventListener("click", function(){ openLb(lbIndex - 1); });
+  if (lbNext) lbNext.addEventListener("click", function(){ openLb(lbIndex + 1); });
+  if (lightbox) lightbox.addEventListener("click", function(e){ if (e.target === lightbox) closeLb(); });
+  document.addEventListener("keydown", function(e){
+    if (!lightbox || !lightbox.classList.contains("open")) return;
+    if (e.key === "Escape") closeLb();
+    if (e.key === "ArrowLeft") openLb(lbIndex - 1);
+    if (e.key === "ArrowRight") openLb(lbIndex + 1);
+  });
+
+  /* ---------- Avant / après ---------- */
+  var ba = document.getElementById("baSlider");
+  var baAfter = document.getElementById("baAfter");
+  var baAfterImg = document.getElementById("baAfterImg");
+  var baHandle = document.getElementById("baHandle");
+  function setBa(pct){
+    pct = Math.max(4, Math.min(96, pct));
+    if (baAfter) baAfter.style.clipPath = "inset(0 0 0 " + pct + "%)";
+    if (baHandle) baHandle.style.left = pct + "%";
+  }
+  if (ba){
+    setBa(55);
+    var dragging = false;
+    function baFromEvent(e){
+      var rect = ba.getBoundingClientRect();
+      var x = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
+      setBa(((x - rect.left) / rect.width) * 100);
+    }
+    ba.addEventListener("pointerdown", function(e){ dragging = true; baFromEvent(e); });
+    window.addEventListener("pointermove", function(e){ if (dragging) baFromEvent(e); });
+    window.addEventListener("pointerup", function(){ dragging = false; });
+    /* petite animation de démonstration à l'arrivée dans l'écran */
+    var baSeen = false;
+    var baObs = new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting && !baSeen){
+        baSeen = true;
+        var start = null;
+        function anim(ts){
+          if (!start) start = ts;
+          var t = Math.min(1, (ts - start) / 1600);
+          var wave = 55 + Math.sin(t * Math.PI * 2) * 22 * (1 - t);
+          setBa(wave);
+          if (t < 1 && !dragging) requestAnimationFrame(anim); else if (!dragging) setBa(55);
+        }
+        requestAnimationFrame(anim);
+        baObs.disconnect();
+      }
+    }, { threshold: .4 });
+    baObs.observe(ba);
+  }
+
+  /* ---------- FAQ ---------- */
+  var faqData = [
+    { q:"Faites-vous le résidentiel et le commercial ?",
+      a:"Oui, les deux. Paysagement, construction et déneigement sont offerts autant aux propriétaires de maison qu'aux commerces de Drummondville et des environs." },
+    { q:"Le déneigement est vraiment 24/7 ?",
+      a:"Oui : jour et nuit, 7 jours sur 7, pour les entrées résidentielles comme les stationnements commerciaux. En cas de tempête, appelez le 819-588-0294." },
+    { q:"Pouvez-vous prendre un projet de A à Z ?",
+      a:"C'est justement la force de PALCOR : excavation, drainage, fondations, construction, finitions intérieures et aménagement du terrain peuvent relever de la même équipe, sans multiplier les entrepreneurs." },
+    { q:"Comment obtenir une soumission ?",
+      a:"Appelez le 819-588-0294, écrivez à palcor.canada@outlook.com ou remplissez le formulaire ci-dessous. On planifie une visite pour voir le projet en vrai avant de chiffrer quoi que ce soit." },
+    { q:"Quels secteurs desservez-vous ?",
+      a:"Drummondville et les environs. Pour un projet un peu plus éloigné, appelez-nous : selon l'ampleur des travaux, le déplacement peut très bien valoir la peine." }
+  ];
+  var faqList = document.getElementById("faqList");
+  if (faqList){
+    var f = "";
+    for (var q = 0; q < faqData.length; q++){
+      f += '<div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">'
+        + faqData[q].q
+        + '<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>'
+        + '<div class="faq-a"><p>' + faqData[q].a + '</p></div></div>';
+    }
+    faqList.innerHTML = f;
+    faqList.addEventListener("click", function(e){
+      var btn = e.target.closest ? e.target.closest(".faq-q") : null;
+      if (!btn) return;
+      var item = btn.parentNode;
+      var answer = item.querySelector(".faq-a");
+      var isOpen = item.classList.contains("open");
+      var items = faqList.querySelectorAll(".faq-item");
+      for (var i = 0; i < items.length; i++){
+        items[i].classList.remove("open");
+        items[i].querySelector(".faq-a").style.maxHeight = "0px";
+        items[i].querySelector(".faq-q").setAttribute("aria-expanded", "false");
+      }
+      if (!isOpen){
+        item.classList.add("open");
+        answer.style.maxHeight = answer.scrollHeight + "px";
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  }
+
+  /* ---------- Formulaire : chips + envoi simulé ---------- */
+  var chips = document.getElementById("projectChips");
+  if (chips){
+    chips.addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest("button") : null;
+      if (!b) return;
+      var all = chips.querySelectorAll("button");
+      for (var i = 0; i < all.length; i++) all[i].classList.remove("sel");
+      b.classList.add("sel");
+    });
+  }
+  var form = document.getElementById("quoteForm");
+  if (form){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var name = document.getElementById("fName");
+      var phone = document.getElementById("fPhone");
+      var valid = true;
+      [name, phone].forEach(function(field){
+        if (!field) return;
+        if (!field.value.trim()){
+          valid = false;
+          field.style.borderColor = "#c0392b";
+          field.addEventListener("input", function(){ field.style.borderColor = ""; }, { once: true });
+        }
+      });
+      if (!valid){
+        if (name && !name.value.trim()) name.focus(); else if (phone) phone.focus();
+        return;
+      }
+      var success = document.getElementById("formSuccess");
+      if (success){
+        success.classList.add("show");
+        success.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+  }
+
+  /* ---------- Révélations au défilement + compteurs ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add("in");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function(el){ obs.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  var counters = document.querySelectorAll("[data-count]");
+  function animateCount(el){
+    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+    var start = null;
+    function step(ts){
+      if (!start) start = ts;
+      var t = Math.min(1, (ts - start) / 1100);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ("IntersectionObserver" in window && counters.length){
+    var cObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          animateCount(entry.target);
+          cObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .6 });
+    counters.forEach(function(el){ cObs.observe(el); });
+  } else {
+    counters.forEach(function(el){ el.textContent = el.getAttribute("data-count"); });
+  }
+})();
+</script>
+</body>
+</html>
