@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omnium Construction — Entrepreneur général à Ormstown, Montérégie</title>
+<meta name="description" content="Omnium Construction, entrepreneur général à Ormstown en Montérégie. Cuisine, salle de bain, sous-sol et agrandissement. RBQ 5681-7406-01.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--nuit:#0a1526; --nuit2:#0e1e36; --nuit3:#132a4a; --ardoise:#24344d;
+--cuivre:#c47a3a; --cuivre2:#e0a05c; --cuivre3:#f0c48a; --bois:#8a5a33;
+--ivoire:#f6f1e7; --ivoire2:#efe6d6; --sable:#e3d5bc; --encre:#17233a; --gris:#5d6a80;
+--ligne:rgba(10,21,38,.13); --ligne-claire:rgba(246,241,231,.16);
+--ombre:0 28px 70px -22px rgba(10,21,38,.45); --ombre2:0 16px 42px -16px rgba(10,21,38,.35);
+--r:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,-apple-system,sans-serif;background:var(--ivoire);color:var(--encre);line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.display{font-family:'Marcellus',Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:.01em}
+::selection{background:var(--cuivre);color:#fff}
+.wrap{width:min(1200px,92%);margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.7rem;font-weight:900;letter-spacing:.26em;text-transform:uppercase;color:var(--cuivre)}
+.eyebrow::before{content:"";width:36px;height:2px;background:linear-gradient(90deg,var(--cuivre),var(--cuivre3))}
+.eyebrow.claire{color:var(--cuivre3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.7rem;border-radius:999px;font-weight:900;font-size:.95rem;border:2px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s,color .25s;white-space:nowrap;font-family:inherit}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-cuivre{background:linear-gradient(135deg,var(--cuivre2),var(--cuivre));color:#fff;box-shadow:0 16px 34px -12px rgba(196,122,58,.75)}
+.btn-cuivre:hover{transform:translateY(-3px);box-shadow:0 22px 40px -12px rgba(196,122,58,.85)}
+.btn-ghost{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.42);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.18);transform:translateY(-3px)}
+.btn-nuit{background:var(--nuit);color:var(--ivoire)}
+.btn-nuit:hover{background:var(--nuit3);transform:translateY(-3px)}
+.btn-outline{background:transparent;color:var(--nuit);border-color:var(--nuit)}
+.btn-outline:hover{background:var(--nuit);color:var(--ivoire);transform:translateY(-3px)}
+.section{padding:clamp(4.5rem,9vw,7.5rem) 0;position:relative}
+.section-head{max-width:760px;margin-bottom:3rem}
+.section-head.centre{margin-left:auto;margin-right:auto;text-align:center}
+.section-head.centre .eyebrow::after{content:"";width:36px;height:2px;background:linear-gradient(90deg,var(--cuivre3),var(--cuivre))}
+.section-head h2{font-size:clamp(2.1rem,5vw,3.4rem);margin:.85rem 0 .9rem;color:var(--nuit)}
+.section-head p{color:var(--gris);font-size:1.06rem}
+.sombre .section-head h2{color:var(--ivoire)}
+.sombre .section-head p{color:rgba(246,241,231,.72)}
+/* ================= LOADER ================= */
+#loader{position:fixed;inset:0;z-index:300;background:radial-gradient(1000px 640px at 50% 28%,#1a3358,var(--nuit) 72%);display:flex;align-items:center;justify-content:center;color:var(--ivoire);transition:opacity .65s ease,visibility .65s;animation:loaderFailsafe .8s ease 4s forwards}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#loader canvas{position:absolute;inset:0;width:100%;height:100%}
+.loader-inner{position:relative;text-align:center;padding:0 1rem;animation:loaderIn .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes loaderIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.loader-mark{width:104px;height:104px;margin:0 auto 1.2rem;display:grid;place-items:center;position:relative}
+.loader-mark svg{width:104px;height:104px;overflow:visible}
+.loader-mark .anneau{transform-origin:50% 50%;animation:anneauTourne 7s linear infinite}
+@keyframes anneauTourne{to{transform:rotate(360deg)}}
+.loader-logo{font-family:'Marcellus',serif;font-size:clamp(2.5rem,9vw,4.3rem);letter-spacing:.22em;line-height:1;text-indent:.22em}
+.loader-logo span{color:var(--cuivre2)}
+.loader-sub{margin-top:.65rem;font-size:.7rem;font-weight:900;letter-spacing:.42em;text-transform:uppercase;color:rgba(246,241,231,.72);text-indent:.42em}
+.loader-bar{width:min(300px,72vw);height:4px;border-radius:99px;background:rgba(246,241,231,.16);margin:1.8rem auto 0;overflow:hidden}
+.loader-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--bois),var(--cuivre2),var(--cuivre3));animation:loaderFill 1.5s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes loaderFill{0%{width:0}55%{width:68%}100%{width:100%}}
+.loader-note{margin-top:1rem;font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:rgba(246,241,231,.5)}
+/* ================= HEADER ================= */
+header{position:fixed;top:0;left:0;right:0;z-index:120;transition:background .35s,box-shadow .35s,padding .35s;padding:1.05rem 0}
+header.scrolled{background:rgba(10,21,38,.92);backdrop-filter:blur(14px);box-shadow:0 14px 40px -18px rgba(0,0,0,.65);padding:.65rem 0}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:.8rem;color:#fff;min-width:0;flex:none}
+.brand svg{width:46px;height:46px;flex:none}
+.brand-nom{font-family:'Marcellus',serif;font-size:1.28rem;letter-spacing:.16em;line-height:1;white-space:nowrap}
+.brand-nom span{color:var(--cuivre2)}
+.brand-sous{font-size:.58rem;font-weight:900;letter-spacing:.34em;text-transform:uppercase;color:rgba(246,241,231,.68);margin-top:.3rem;white-space:nowrap}
+nav.main{display:flex;gap:2rem;align-items:center}
+nav.main a{color:rgba(246,241,231,.86);font-weight:700;font-size:.92rem;position:relative;padding:.3rem 0;white-space:nowrap}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--cuivre2);transition:width .3s}
+nav.main a:hover{color:#fff}
+nav.main a:hover::after{width:100%}
+.header-cta{padding:.72rem 1.35rem;font-size:.9rem;flex:none}
+.burger{display:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.35);border-radius:12px;width:46px;height:46px;cursor:pointer;flex:none;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.burger span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:transform .3s,opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:0;z-index:115;background:linear-gradient(160deg,var(--nuit2),var(--nuit));padding:7.5rem 8% 3rem;flex-direction:column;gap:.4rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:var(--ivoire);font-family:'Marcellus',serif;font-size:2rem;padding:.55rem 0;border-bottom:1px solid var(--ligne-claire)}
+.mobile-menu a small{display:block;font-family:'Manrope',sans-serif;font-size:.72rem;font-weight:900;letter-spacing:.26em;text-transform:uppercase;color:var(--cuivre2);margin-bottom:.15rem}
+.mobile-menu .btn{margin-top:1.6rem;align-self:flex-start}
+/* ================= HERO ================= */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--nuit)}
+.hero-bg{position:absolute;inset:-12% 0;background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1900&q=80&auto=format&fit=crop') center/cover no-repeat;will-change:transform;transform:scale(1.06)}
+.hero-voile{position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,21,38,.93) 0%,rgba(10,21,38,.78) 42%,rgba(10,21,38,.32) 72%,rgba(10,21,38,.45) 100%),linear-gradient(to top,rgba(10,21,38,.92),transparent 46%)}
+.hero-grille{position:absolute;inset:0;background-image:linear-gradient(rgba(246,241,231,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(246,241,231,.045) 1px,transparent 1px);background-size:84px 84px;mask-image:radial-gradient(80% 70% at 30% 60%,#000,transparent)}
+.hero-in{position:relative;z-index:2;width:min(1200px,92%);margin:0 auto;padding:10.5rem 0 0}
+.hero-badge{display:inline-flex;align-items:center;gap:.6rem;background:rgba(246,241,231,.1);border:1px solid rgba(246,241,231,.28);backdrop-filter:blur(8px);border-radius:999px;padding:.5rem 1.05rem;font-size:.74rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--cuivre2);animation:pulseDot 2s ease-in-out infinite;flex:none}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(224,160,92,.55)}50%{box-shadow:0 0 0 8px rgba(224,160,92,0)}}
+.hero h1{font-size:clamp(2.9rem,8.2vw,6.1rem);margin:1.5rem 0 1.3rem;max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--cuivre2);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.09em;background:linear-gradient(90deg,var(--cuivre),transparent);border-radius:99px}
+.hero-lead{max-width:600px;font-size:clamp(1.02rem,2vw,1.22rem);color:rgba(246,241,231,.86)}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.3rem}
+.hero-preuves{display:flex;gap:0;flex-wrap:wrap;margin-top:3.4rem;border-top:1px solid rgba(246,241,231,.2)}
+.preuve{padding:1.35rem 2.2rem 1.6rem 0;margin-right:2.2rem;border-right:1px solid rgba(246,241,231,.14)}
+.preuve:last-child{border-right:none;margin-right:0}
+.preuve b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:2rem;line-height:1;color:#fff}
+.preuve b span{color:var(--cuivre2)}
+.preuve small{display:block;margin-top:.45rem;font-size:.7rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,241,231,.62)}
+.hero-carte{position:absolute;right:4%;bottom:9rem;z-index:3;width:min(330px,32vw);background:rgba(14,30,54,.72);border:1px solid rgba(246,241,231,.22);backdrop-filter:blur(14px);border-radius:var(--r);padding:1.5rem;box-shadow:var(--ombre)}
+.hero-carte h3{font-size:1.25rem;margin-bottom:.5rem}
+.hero-carte p{font-size:.9rem;color:rgba(246,241,231,.78)}
+.hero-carte ul{list-style:none;margin-top:1rem;display:grid;gap:.55rem}
+.hero-carte li{display:flex;gap:.6rem;align-items:center;font-size:.88rem;font-weight:700}
+.hero-carte li svg{width:17px;height:17px;flex:none;color:var(--cuivre2)}
+.scroll-indice{position:absolute;left:50%;bottom:1.4rem;transform:translateX(-50%);z-index:3;color:rgba(246,241,231,.65);font-size:.66rem;font-weight:900;letter-spacing:.34em;text-transform:uppercase;text-align:center}
+.scroll-indice::after{content:"";display:block;width:1px;height:38px;margin:.55rem auto 0;background:linear-gradient(var(--cuivre2),transparent);animation:scrollFil 2.2s ease-in-out infinite}
+@keyframes scrollFil{0%,100%{transform:scaleY(.55);transform-origin:top}50%{transform:scaleY(1)}}
+/* bandeau défilant */
+.bandeau{background:var(--nuit);color:var(--ivoire);overflow:hidden;padding:1.05rem 0;border-top:1px solid rgba(224,160,92,.35);border-bottom:1px solid rgba(224,160,92,.35)}
+.bandeau-piste{display:flex;gap:3.2rem;width:max-content;animation:defile 34s linear infinite}
+.bandeau:hover .bandeau-piste{animation-play-state:paused}
+@keyframes defile{to{transform:translateX(-50%)}}
+.bandeau span{display:inline-flex;align-items:center;gap:3.2rem;font-family:'Marcellus',serif;font-size:1.05rem;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+.bandeau i{width:7px;height:7px;background:var(--cuivre2);transform:rotate(45deg);flex:none}
+/* révélations */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+.reveal-gauche{opacity:0;transform:translateX(-44px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal-droite{opacity:0;transform:translateX(44px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal-gauche.visible,.reveal-droite.visible{opacity:1;transform:none}
+/* ================= INTRO / SIGNATURE ================= */
+.intro-grille{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2.5rem,6vw,5.5rem);align-items:center}
+.intro-texte h2{font-size:clamp(2.1rem,4.6vw,3.3rem);color:var(--nuit);margin:.85rem 0 1.1rem}
+.intro-texte p{color:var(--gris);margin-bottom:1.05rem;font-size:1.03rem}
+.intro-texte p strong{color:var(--nuit)}
+.signature-points{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:1.9rem}
+.point{background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:1.25rem;transition:transform .3s,box-shadow .3s}
+.point:hover{transform:translateY(-5px);box-shadow:var(--ombre2)}
+.point .icone{width:46px;height:46px;border-radius:14px;background:linear-gradient(140deg,var(--nuit2),var(--nuit3));display:grid;place-items:center;margin-bottom:.85rem}
+.point .icone svg{width:23px;height:23px;color:var(--cuivre2)}
+.point h3{font-size:1.12rem;color:var(--nuit);margin-bottom:.35rem}
+.point p{font-size:.9rem;margin:0}
+.intro-visuel{position:relative}
+.intro-photo{border-radius:28px;overflow:hidden;box-shadow:var(--ombre);aspect-ratio:4/5}
+.intro-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.intro-visuel:hover .intro-photo img{transform:scale(1.05)}
+.intro-cadre{position:absolute;inset:-18px auto auto -18px;width:130px;height:130px;border-top:3px solid var(--cuivre);border-left:3px solid var(--cuivre);border-top-left-radius:28px;pointer-events:none}
+.intro-pastille{position:absolute;left:-1.4rem;bottom:2.2rem;background:var(--nuit);color:var(--ivoire);border-radius:20px;padding:1.3rem 1.5rem;box-shadow:var(--ombre);max-width:270px}
+.intro-pastille b{font-family:'Marcellus',serif;font-weight:400;font-size:2.1rem;display:block;line-height:1}
+.intro-pastille b span{color:var(--cuivre2)}
+.intro-pastille small{display:block;margin-top:.45rem;color:rgba(246,241,231,.7);font-size:.82rem;line-height:1.45}
+.intro-mini{position:absolute;right:-1rem;top:2rem;width:44%;border-radius:20px;overflow:hidden;border:6px solid var(--ivoire);box-shadow:var(--ombre2);aspect-ratio:4/3}
+.intro-mini img{width:100%;height:100%;object-fit:cover}
+/* ================= SERVICES ================= */
+.services{background:linear-gradient(180deg,var(--nuit) 0%,var(--nuit2) 100%);color:var(--ivoire);overflow:hidden}
+.services::before{content:"OMNIUM";position:absolute;top:1.5rem;right:-1rem;font-family:'Marcellus',serif;font-size:clamp(6rem,17vw,15rem);letter-spacing:.08em;color:transparent;-webkit-text-stroke:1px rgba(246,241,231,.07);pointer-events:none;line-height:1}
+.onglets{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:2.4rem;position:relative;z-index:2}
+.onglet{background:rgba(246,241,231,.06);border:1px solid rgba(246,241,231,.22);color:var(--ivoire);border-radius:999px;padding:.78rem 1.45rem;font-family:inherit;font-weight:900;font-size:.92rem;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:.55rem}
+.onglet svg{width:17px;height:17px}
+.onglet:hover{border-color:var(--cuivre2);transform:translateY(-2px)}
+.onglet.actif{background:linear-gradient(135deg,var(--cuivre2),var(--cuivre));border-color:transparent;color:#fff;box-shadow:0 14px 30px -12px rgba(196,122,58,.8)}
+.service-panneau{display:none;grid-template-columns:1.08fr .92fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;position:relative;z-index:2}
+.service-panneau.actif{display:grid;animation:panneauIn .65s cubic-bezier(.2,.7,.2,1) both}
+@keyframes panneauIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.service-photo{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--ombre);aspect-ratio:16/11}
+.service-photo img{width:100%;height:100%;object-fit:cover}
+.service-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,21,38,.55),transparent 52%)}
+.service-etiquette{position:absolute;left:1.3rem;bottom:1.3rem;z-index:2;background:rgba(10,21,38,.72);backdrop-filter:blur(10px);border:1px solid rgba(246,241,231,.25);border-radius:999px;padding:.55rem 1.1rem;font-size:.74rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.service-texte .num{font-family:'Marcellus',serif;font-size:4.6rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(224,160,92,.65)}
+.service-texte h3{font-size:clamp(1.9rem,3.6vw,2.7rem);margin:.6rem 0 .9rem}
+.service-texte>p{color:rgba(246,241,231,.76);margin-bottom:1.4rem}
+.service-liste{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.75rem 1.4rem;margin-bottom:2rem}
+.service-liste li{display:flex;gap:.6rem;align-items:flex-start;font-size:.94rem;font-weight:700;color:rgba(246,241,231,.9)}
+.service-liste svg{width:18px;height:18px;flex:none;color:var(--cuivre2);margin-top:.18rem}
+.cartes-services{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3.6rem;position:relative;z-index:2}
+.carte-service{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;cursor:pointer;border:1px solid rgba(246,241,231,.14);text-align:left;padding:0;background:var(--nuit3);font-family:inherit;color:#fff}
+.carte-service img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1);opacity:.82}
+.carte-service::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,21,38,.94) 8%,rgba(10,21,38,.25) 55%,transparent)}
+.carte-service:hover img{transform:scale(1.09)}
+.carte-service .cs-in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:1.35rem}
+.carte-service .cs-num{font-size:.7rem;font-weight:900;letter-spacing:.26em;color:var(--cuivre3);text-transform:uppercase}
+.carte-service h3{font-size:1.45rem;margin:.35rem 0 .4rem}
+.carte-service p{font-size:.86rem;color:rgba(246,241,231,.75);line-height:1.5}
+.carte-service .cs-fleche{margin-top:.9rem;width:40px;height:40px;border-radius:50%;border:1px solid rgba(246,241,231,.45);display:grid;place-items:center;transition:all .3s}
+.carte-service .cs-fleche svg{width:17px;height:17px}
+.carte-service:hover .cs-fleche{background:var(--cuivre);border-color:var(--cuivre);transform:rotate(-38deg)}
+</style>
+</head>
+<body>
+<style>
+/* ================= AVANT / APRES ================= */
+.avantapres{background:var(--ivoire2)}
+.aa-grille{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2.5rem,6vw,5rem);align-items:center}
+.aa-texte h2{font-size:clamp(2.1rem,4.6vw,3.3rem);color:var(--nuit);margin:.85rem 0 1.1rem}
+.aa-texte p{color:var(--gris);margin-bottom:1rem}
+.aa-etapes{list-style:none;margin-top:1.7rem;display:grid;gap:1rem}
+.aa-etapes li{display:flex;gap:1rem;align-items:flex-start;background:rgba(255,255,255,.65);border:1px solid var(--ligne);border-radius:16px;padding:1.05rem 1.2rem}
+.aa-etapes b{font-family:'Marcellus',serif;font-weight:400;font-size:1.35rem;color:var(--cuivre);line-height:1.2;flex:none}
+.aa-etapes h3{font-size:1.02rem;font-family:'Manrope',sans-serif;font-weight:900;color:var(--nuit)}
+.aa-etapes p{font-size:.88rem;margin:0}
+.aa-scene{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--ombre);aspect-ratio:16/11;user-select:none;touch-action:none;background:var(--nuit)}
+.aa-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.aa-avant{filter:grayscale(.88) sepia(.32) brightness(.72) contrast(.92)}
+.aa-apres-couche{position:absolute;inset:0;clip-path:inset(0 0 0 54%)}
+.aa-apres-couche img{filter:saturate(1.12) contrast(1.04)}
+.aa-ligne{position:absolute;top:0;bottom:0;left:54%;width:3px;background:#fff;transform:translateX(-50%);box-shadow:0 0 24px rgba(0,0,0,.5);z-index:3}
+.aa-poignee{position:absolute;top:50%;left:54%;transform:translate(-50%,-50%);z-index:4;width:58px;height:58px;border-radius:50%;background:linear-gradient(140deg,var(--cuivre2),var(--cuivre));border:3px solid #fff;display:grid;place-items:center;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.45);cursor:ew-resize}
+.aa-poignee svg{width:26px;height:26px}
+.aa-tag{position:absolute;top:1.2rem;z-index:3;background:rgba(10,21,38,.72);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(246,241,231,.3);padding:.45rem 1rem;border-radius:999px;font-size:.72rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+.aa-tag.avant{left:1.2rem}.aa-tag.apres{right:1.2rem;background:rgba(196,122,58,.88)}
+.aa-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+.aa-note{margin-top:1rem;font-size:.82rem;color:var(--gris);text-align:center;font-weight:700}
+/* ================= GALERIE ================= */
+.galerie-filtres{display:flex;gap:.65rem;flex-wrap:wrap;margin-bottom:2.2rem}
+.filtre{background:#fff;border:1.5px solid var(--ligne);color:var(--nuit);border-radius:999px;padding:.68rem 1.3rem;font-family:inherit;font-weight:900;font-size:.88rem;cursor:pointer;transition:all .28s}
+.filtre:hover{border-color:var(--cuivre);transform:translateY(-2px)}
+.filtre.actif{background:var(--nuit);color:var(--ivoire);border-color:var(--nuit)}
+.galerie{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:1.1rem}
+.g-item{position:relative;border-radius:20px;overflow:hidden;cursor:pointer;border:none;padding:0;background:var(--nuit3);font-family:inherit;text-align:left}
+.g-item.grand{grid-column:span 2;grid-row:span 2}
+.g-item.large{grid-column:span 2}
+.g-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.g-item::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,21,38,.88),transparent 55%);opacity:.85;transition:opacity .35s}
+.g-item:hover img{transform:scale(1.08)}
+.g-item:hover::after{opacity:1}
+.g-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:1.2rem;color:#fff;transform:translateY(6px);transition:transform .35s}
+.g-item:hover .g-cap{transform:none}
+.g-cap small{font-size:.66rem;font-weight:900;letter-spacing:.24em;text-transform:uppercase;color:var(--cuivre3)}
+.g-cap h3{font-size:1.28rem;margin-top:.25rem}
+.g-item.masque{display:none}
+.lightbox{position:fixed;inset:0;z-index:250;background:rgba(6,12,24,.94);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:2rem}
+.lightbox.open{display:flex}
+.lightbox figure{max-width:min(1060px,94vw);text-align:center}
+.lightbox img{max-height:78vh;width:100%;object-fit:contain;border-radius:20px;box-shadow:var(--ombre)}
+.lightbox figcaption{color:var(--ivoire);margin-top:1.1rem;font-family:'Marcellus',serif;font-size:1.4rem}
+.lightbox figcaption small{display:block;font-family:'Manrope',sans-serif;font-size:.72rem;font-weight:900;letter-spacing:.26em;text-transform:uppercase;color:var(--cuivre2);margin-bottom:.3rem}
+.lb-btn{position:absolute;top:1.4rem;width:52px;height:52px;border-radius:50%;background:rgba(246,241,231,.1);border:1px solid rgba(246,241,231,.35);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .25s}
+.lb-btn:hover{background:var(--cuivre)}
+.lb-btn svg{width:22px;height:22px}
+.lb-fermer{right:1.4rem}.lb-prec{left:1.4rem;top:50%}.lb-suiv{right:1.4rem;top:50%}
+/* ================= PROCESSUS ================= */
+.processus{background:linear-gradient(180deg,var(--nuit2),var(--nuit));color:var(--ivoire);overflow:hidden}
+.processus::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;background:radial-gradient(60% 100% at 50% 100%,rgba(196,122,58,.28),transparent 70%);pointer-events:none}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;position:relative;z-index:2}
+.etapes::before{content:"";position:absolute;top:44px;left:6%;right:6%;height:2px;background:repeating-linear-gradient(90deg,rgba(224,160,92,.55) 0 9px,transparent 9px 18px)}
+.etape{background:rgba(246,241,231,.05);border:1px solid rgba(246,241,231,.14);border-radius:22px;padding:2rem 1.6rem;backdrop-filter:blur(6px);transition:transform .35s,border-color .35s,background .35s;position:relative}
+.etape:hover{transform:translateY(-8px);border-color:rgba(224,160,92,.6);background:rgba(246,241,231,.09)}
+.etape-num{width:88px;height:88px;border-radius:50%;margin-bottom:1.4rem;display:grid;place-items:center;background:var(--nuit);border:2px solid rgba(224,160,92,.55);position:relative;z-index:2}
+.etape-num b{font-family:'Marcellus',serif;font-weight:400;font-size:2rem;color:var(--cuivre2)}
+.etape h3{font-size:1.42rem;margin-bottom:.6rem}
+.etape p{font-size:.92rem;color:rgba(246,241,231,.72)}
+.etape .duree{display:inline-block;margin-top:1.1rem;font-size:.7rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--cuivre3);border:1px solid rgba(224,160,92,.45);padding:.4rem .85rem;border-radius:999px}
+.processus-cta{margin-top:3.2rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;background:linear-gradient(120deg,rgba(196,122,58,.22),rgba(246,241,231,.05));border:1px solid rgba(224,160,92,.4);border-radius:24px;padding:2rem 2.4rem;position:relative;z-index:2}
+.processus-cta h3{font-size:clamp(1.5rem,3vw,2.1rem);max-width:22ch}
+.processus-cta p{color:rgba(246,241,231,.74);margin-top:.4rem;max-width:52ch}
+/* ================= PLANIFICATEUR ================= */
+.planif-grille{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,5rem);align-items:start}
+.planif-texte h2{font-size:clamp(2.1rem,4.6vw,3.3rem);color:var(--nuit);margin:.85rem 0 1.1rem}
+.planif-texte p{color:var(--gris);margin-bottom:1rem}
+.planif-photo{border-radius:24px;overflow:hidden;box-shadow:var(--ombre2);aspect-ratio:16/10;margin-top:1.8rem}
+.planif-photo img{width:100%;height:100%;object-fit:cover}
+.planif-carte{background:#fff;border:1px solid var(--ligne);border-radius:26px;box-shadow:var(--ombre2);padding:clamp(1.6rem,4vw,2.4rem)}
+.planif-carte h3{font-size:1.55rem;color:var(--nuit);margin-bottom:.4rem}
+.planif-carte>p{color:var(--gris);font-size:.93rem;margin-bottom:1.6rem}
+.choix-label{font-size:.72rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--cuivre);margin:1.5rem 0 .8rem}
+.choix-label:first-of-type{margin-top:0}
+.choix-grille{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.choix{background:var(--ivoire);border:2px solid var(--ligne);border-radius:15px;padding:.95rem 1rem;font-family:inherit;font-weight:900;font-size:.92rem;color:var(--nuit);cursor:pointer;text-align:left;transition:all .25s;display:flex;align-items:center;gap:.6rem}
+.choix svg{width:19px;height:19px;flex:none;color:var(--cuivre)}
+.choix:hover{border-color:var(--cuivre2);transform:translateY(-2px)}
+.choix.actif{background:var(--nuit);color:var(--ivoire);border-color:var(--nuit)}
+.choix.actif svg{color:var(--cuivre2)}
+.planif-resume{margin-top:1.8rem;background:linear-gradient(140deg,var(--nuit2),var(--nuit));color:var(--ivoire);border-radius:18px;padding:1.4rem 1.5rem}
+.planif-resume small{font-size:.68rem;font-weight:900;letter-spacing:.26em;text-transform:uppercase;color:var(--cuivre3)}
+.planif-resume p{margin-top:.5rem;font-size:.98rem;color:rgba(246,241,231,.9)}
+.planif-resume .btn{margin-top:1.15rem;width:100%}
+/* ================= ZONE ================= */
+.zone{background:var(--nuit);color:var(--ivoire);overflow:hidden}
+.zone-grille{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,5rem);align-items:center;position:relative;z-index:2}
+.zone h2{font-size:clamp(2.1rem,4.6vw,3.3rem);margin:.85rem 0 1.1rem}
+.zone p{color:rgba(246,241,231,.74);margin-bottom:1rem}
+.villes{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.7rem}
+.ville{border:1px solid rgba(246,241,231,.28);border-radius:999px;padding:.55rem 1.1rem;font-weight:800;font-size:.88rem;transition:all .28s;cursor:default}
+.ville:hover{background:var(--cuivre);border-color:var(--cuivre);transform:translateY(-3px)}
+.ville.principale{background:linear-gradient(135deg,var(--cuivre2),var(--cuivre));border-color:transparent;color:#fff}
+.zone-visuel{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--ombre);aspect-ratio:4/3}
+.zone-visuel img{width:100%;height:100%;object-fit:cover}
+.zone-visuel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,21,38,.82),transparent 55%)}
+.zone-pin{position:absolute;left:1.5rem;bottom:1.5rem;z-index:2;display:flex;gap:1rem;align-items:center}
+.zone-pin .pin{width:54px;height:54px;border-radius:50%;background:linear-gradient(140deg,var(--cuivre2),var(--cuivre));display:grid;place-items:center;flex:none;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.zone-pin .pin svg{width:26px;height:26px;color:#fff}
+.zone-pin b{font-family:'Marcellus',serif;font-weight:400;font-size:1.5rem;display:block;line-height:1.1}
+.zone-pin small{color:rgba(246,241,231,.75);font-weight:700;font-size:.85rem}
+.zone-radar{position:absolute;top:16%;right:14%;width:170px;height:170px;border:1.5px solid rgba(224,160,92,.55);border-radius:50%;z-index:2;animation:radar 3.4s ease-out infinite}
+.zone-radar::before,.zone-radar::after{content:"";position:absolute;inset:22%;border:1.5px solid rgba(224,160,92,.45);border-radius:50%}
+.zone-radar::after{inset:42%;background:var(--cuivre2);border:none}
+@keyframes radar{0%{transform:scale(.72);opacity:.95}100%{transform:scale(1.18);opacity:.25}}
+/* ================= FAQ ================= */
+.faq-grille{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2.5rem,6vw,5rem);align-items:start}
+.faq-texte h2{font-size:clamp(2.1rem,4.6vw,3.2rem);color:var(--nuit);margin:.85rem 0 1.1rem}
+.faq-texte p{color:var(--gris);margin-bottom:1.6rem}
+.faq-item{background:#fff;border:1px solid var(--ligne);border-radius:18px;margin-bottom:.9rem;overflow:hidden;transition:box-shadow .3s,border-color .3s}
+.faq-item.open{border-color:rgba(196,122,58,.55);box-shadow:var(--ombre2)}
+.faq-q{width:100%;background:none;border:none;font-family:inherit;text-align:left;padding:1.3rem 1.5rem;font-weight:900;font-size:1.02rem;color:var(--nuit);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.2rem}
+.faq-q .plus{width:36px;height:36px;flex:none;border-radius:50%;background:var(--ivoire2);display:grid;place-items:center;transition:all .35s}
+.faq-q .plus svg{width:17px;height:17px;color:var(--cuivre)}
+.faq-item.open .plus{background:var(--cuivre);transform:rotate(45deg)}
+.faq-item.open .plus svg{color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.7,.2,1)}
+.faq-a p{padding:0 1.5rem 1.4rem;color:var(--gris);font-size:.96rem}
+/* ================= FORMULAIRE ================= */
+.contact{position:relative;color:#fff;overflow:hidden;background:var(--nuit)}
+.contact-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1800&q=80&auto=format&fit=crop') center/cover no-repeat;opacity:.34}
+.contact-voile{position:absolute;inset:0;background:linear-gradient(105deg,rgba(10,21,38,.97) 30%,rgba(10,21,38,.78) 65%,rgba(10,21,38,.55))}
+.contact-grille{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2.5rem,6vw,5rem);position:relative;z-index:2;align-items:start}
+.contact h2{font-size:clamp(2.3rem,5vw,3.7rem);margin:.85rem 0 1.1rem}
+.contact h2 em{font-style:normal;color:var(--cuivre2)}
+.contact .lead{color:rgba(246,241,231,.8);font-size:1.05rem;max-width:52ch}
+.contact-points{list-style:none;margin-top:2.2rem;display:grid;gap:1.15rem}
+.contact-points li{display:flex;gap:1rem;align-items:flex-start}
+.contact-points .icone{width:48px;height:48px;flex:none;border-radius:15px;background:rgba(246,241,231,.09);border:1px solid rgba(246,241,231,.22);display:grid;place-items:center}
+.contact-points .icone svg{width:22px;height:22px;color:var(--cuivre2)}
+.contact-points b{display:block;font-size:1rem}
+.contact-points span{color:rgba(246,241,231,.68);font-size:.9rem}
+.form-carte{background:rgba(246,241,231,.97);color:var(--encre);border-radius:26px;padding:clamp(1.7rem,4vw,2.5rem);box-shadow:var(--ombre)}
+.form-carte h3{font-size:1.65rem;color:var(--nuit);margin-bottom:.35rem}
+.form-carte>p{color:var(--gris);font-size:.93rem;margin-bottom:1.7rem}
+.champ{margin-bottom:1.15rem}
+.champ label{display:block;font-size:.74rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--nuit);margin-bottom:.5rem}
+.champ input,.champ select,.champ textarea{width:100%;font-family:inherit;font-size:1rem;padding:.92rem 1.05rem;border:2px solid var(--ligne);border-radius:14px;background:#fff;color:var(--encre);transition:border-color .25s,box-shadow .25s;appearance:none}
+.champ textarea{resize:vertical;min-height:118px}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--cuivre);box-shadow:0 0 0 4px rgba(196,122,58,.16)}
+.champs-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-carte .btn{width:100%;padding:1.08rem;font-size:1rem}
+.form-note{margin-top:1rem;font-size:.8rem;color:var(--gris);text-align:center}
+.form-succes{display:none;text-align:center;padding:2.2rem .5rem}
+.form-succes.visible{display:block;animation:panneauIn .6s ease both}
+.succes-icone{width:84px;height:84px;margin:0 auto 1.3rem;border-radius:50%;background:linear-gradient(140deg,var(--cuivre2),var(--cuivre));display:grid;place-items:center;box-shadow:0 18px 38px -12px rgba(196,122,58,.8)}
+.succes-icone svg{width:40px;height:40px;color:#fff}
+.form-succes h3{margin-bottom:.6rem}
+.form-succes p{color:var(--gris);max-width:42ch;margin:0 auto}
+/* ================= PIED DE PAGE ================= */
+footer{background:#060f1e;color:rgba(246,241,231,.74);padding:4.5rem 0 0}
+.footer-grille{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:2.8rem;padding-bottom:3.2rem}
+.footer-brand{display:flex;align-items:center;gap:.8rem;color:#fff;margin-bottom:1.1rem}
+.footer-brand svg{width:48px;height:48px}
+.footer-col h4{color:#fff;font-size:.78rem;font-weight:900;letter-spacing:.24em;text-transform:uppercase;margin-bottom:1.15rem}
+.footer-col ul{list-style:none;display:grid;gap:.65rem}
+.footer-col a{transition:color .25s,padding-left .25s}
+.footer-col a:hover{color:var(--cuivre2);padding-left:.35rem}
+.footer-col p{font-size:.93rem;line-height:1.7}
+.rbq-carte{border:1px solid rgba(224,160,92,.45);background:rgba(196,122,58,.1);border-radius:16px;padding:1.15rem 1.25rem}
+.rbq-carte small{display:block;font-size:.66rem;font-weight:900;letter-spacing:.26em;text-transform:uppercase;color:var(--cuivre3)}
+.rbq-carte b{display:block;color:#fff;font-size:1.12rem;margin:.3rem 0;letter-spacing:.04em}
+.rbq-carte span{font-size:.84rem}
+.footer-bas{border-top:1px solid rgba(246,241,231,.12);padding:1.5rem 0;display:flex;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;font-size:.84rem}
+.footer-bas .discret{color:rgba(246,241,231,.45)}
+/* retour haut */
+.haut{position:fixed;right:1.3rem;bottom:1.3rem;z-index:110;width:54px;height:54px;border-radius:50%;background:linear-gradient(140deg,var(--cuivre2),var(--cuivre));color:#fff;border:none;cursor:pointer;display:grid;place-items:center;box-shadow:0 16px 36px -10px rgba(196,122,58,.85);opacity:0;visibility:hidden;transform:translateY(16px);transition:all .35s}
+.haut.visible{opacity:1;visibility:visible;transform:none}
+.haut:hover{transform:translateY(-4px)}
+.haut svg{width:22px;height:22px}
+/* ================= RESPONSIVE ================= */
+@media(max-width:1080px){
+nav.main{display:none}
+.burger{display:flex}
+.hero-carte{display:none}
+.cartes-services{grid-template-columns:repeat(2,1fr)}
+.etapes{grid-template-columns:repeat(2,1fr)}
+.etapes::before{display:none}
+.galerie{grid-template-columns:repeat(2,1fr)}
+.footer-grille{grid-template-columns:1fr 1fr}
+}
+@media(max-width:820px){
+.intro-grille,.service-panneau.actif,.aa-grille,.planif-grille,.zone-grille,.faq-grille,.contact-grille{grid-template-columns:1fr}
+.intro-pastille{left:1rem}
+.intro-mini{display:none}
+.preuve{padding-right:1.2rem;margin-right:1.2rem}
+.preuve b{font-size:1.55rem}
+.service-liste{grid-template-columns:1fr}
+.scroll-indice{display:none}
+}
+@media(max-width:560px){
+header{padding:.8rem 0}
+.brand svg{width:38px;height:38px}
+.brand-nom{font-size:1.02rem;letter-spacing:.12em}
+.brand-sous{font-size:.5rem;letter-spacing:.26em}
+.header-cta{padding:.62rem 1rem;font-size:.82rem}
+.burger{width:42px;height:42px}
+.hero-in{padding-top:8.2rem}
+.hero-actions .btn{flex:1;padding:.95rem 1rem}
+.hero-preuves{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.preuve{border-right:none;padding:1.1rem .6rem 1.2rem 0;margin:0}
+.cartes-services{grid-template-columns:1fr 1fr;gap:.8rem}
+.carte-service h3{font-size:1.12rem}
+.carte-service p{display:none}
+.galerie{grid-auto-rows:180px;gap:.8rem}
+.g-item.grand{grid-column:span 2}
+.etapes{grid-template-columns:1fr}
+.choix-grille,.champs-2,.signature-points{grid-template-columns:1fr}
+.footer-grille{grid-template-columns:1fr}
+.onglet{padding:.68rem 1.05rem;font-size:.85rem}
+.aa-poignee{width:50px;height:50px}
+.processus-cta{padding:1.6rem}
+.lb-prec{left:.6rem}.lb-suiv{right:.6rem}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+html{scroll-behavior:auto}
+.reveal,.reveal-gauche,.reveal-droite{opacity:1;transform:none}
+#loader{display:none}
+}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="gradCuivre" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f0c48a"/><stop offset=".55" stop-color="#c47a3a"/><stop offset="1" stop-color="#8a5a33"/>
+</linearGradient>
+<symbol id="logo-omnium" viewBox="0 0 100 100">
+<path d="M50 5a45 45 0 1 1-31.8 13.2" fill="none" stroke="url(#gradCuivre)" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M50 15.5a34.5 34.5 0 1 0 24.4 10.1" fill="none" stroke="rgba(246,241,231,.55)" stroke-width="2" stroke-linecap="round"/>
+<path d="M27 50 L50 30 L73 50" fill="none" stroke="#f6f1e7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 47v24M66 47v24" stroke="#f6f1e7" stroke-width="5" stroke-linecap="round"/>
+<path d="M50 44v27" stroke="url(#gradCuivre)" stroke-width="5" stroke-linecap="round"/>
+<rect x="45.5" y="20" width="9" height="9" rx="1.5" transform="rotate(45 50 24.5)" fill="url(#gradCuivre)"/>
+<path d="M28 78h44M35 85h30" stroke="url(#gradCuivre)" stroke-width="4" stroke-linecap="round"/>
+</symbol>
+<symbol id="ic-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-fleche" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-cuisine" viewBox="0 0 24 24"><path d="M4 10h16M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M5 10v10h14V10M5 15h14M9 12.5h.01M15 12.5h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-bain" viewBox="0 0 24 24"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2zM6 12V6a2 2 0 0 1 4 0M7 21l-1 1M17 21l1 1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-soussol" viewBox="0 0 24 24"><path d="M4 20h16M6 20v-4h4v-4h4V8h4V4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-agrand" viewBox="0 0 24 24"><path d="M3 11l7-7 7 7M6 9.5V20h7M17 14v7M13.5 17.5h7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></symbol>
+<symbol id="ic-bouclier" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-plan" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM5 8h14M9 8v13M9 13h10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+<symbol id="ic-outil" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 1 5.3-3.8l-2.9 2.9 1.4 2.4 3.2-.7a4 4 0 0 1-5.2 4L7 20.2a2.1 2.1 0 0 1-3-3l9-9a4 4 0 0 1 1.5-1.7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+<symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="ic-haut" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+<!-- ============ LOADER ============ -->
+<div id="loader" role="status" aria-label="Chargement du site Omnium Construction">
+<canvas id="loaderCanvas" aria-hidden="true"></canvas>
+<div class="loader-inner">
+<div class="loader-mark">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+<g class="anneau"><circle cx="50" cy="50" r="47" fill="none" stroke="rgba(224,160,92,.4)" stroke-width="1.4" stroke-dasharray="4 7"/></g>
+<use href="#logo-omnium" width="100" height="100"></use>
+</svg>
+</div>
+<div class="loader-logo">OMNIUM</div>
+<div class="loader-sub">Construction — Ormstown</div>
+<div class="loader-bar"><div class="loader-fill"></div></div>
+<div class="loader-note">On prépare votre visite</div>
+</div>
+</div>
+<!-- ============ HEADER ============ -->
+<header id="header">
+<div class="wrap header-in">
+<a class="brand" href="#accueil" aria-label="Omnium Construction — retour à l'accueil">
+<svg aria-hidden="true"><use href="#logo-omnium"></use></svg>
+<span>
+<span class="brand-nom">OMNIUM</span>
+<span class="brand-sous" style="display:block">Construction · Ormstown</span>
+</span>
+</a>
+<nav class="main" aria-label="Navigation principale">
+<a href="#services">Services</a>
+<a href="#realisations">Réalisations</a>
+<a href="#processus">Processus</a>
+<a href="#zone">Zone desservie</a>
+<a href="#faq">Questions</a>
+</nav>
+<a class="btn btn-cuivre header-cta" href="#projet">Mon projet</a>
+<button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+<a href="#services"><small>Ce qu'on construit</small>Services</a>
+<a href="#realisations"><small>Inspiration</small>Réalisations</a>
+<a href="#processus"><small>Étape par étape</small>Processus</a>
+<a href="#zone"><small>Montérégie</small>Zone desservie</a>
+<a href="#faq"><small>Bon à savoir</small>Questions</a>
+<a class="btn btn-cuivre" href="#projet">Démarrer mon projet <svg aria-hidden="true"><use href="#ic-fleche"></use></svg></a>
+</div>
+<!-- ============ HERO ============ -->
+<section class="hero" id="accueil">
+<div class="hero-bg" id="heroBg"></div>
+<div class="hero-voile"></div>
+<div class="hero-grille"></div>
+<div class="hero-in">
+<span class="hero-badge reveal visible"><i></i> Entrepreneur général — Ormstown, Montérégie</span>
+<h1>On construit la maison que vous <em>imaginez</em>.</h1>
+<p class="hero-lead">Cuisine, salle de bain, sous-sol, agrandissement : Omnium Construction transforme les maisons de la Montérégie depuis 2013, avec un seul interlocuteur du premier croquis à la dernière finition.</p>
+<div class="hero-actions">
+<a class="btn btn-cuivre" href="#projet">Décrire mon projet <svg aria-hidden="true"><use href="#ic-fleche"></use></svg></a>
+<a class="btn btn-ghost" href="#services">Découvrir nos services</a>
+</div>
+<div class="hero-preuves">
+<div class="preuve"><b><span data-compteur="340">0</span><span>+</span></b><small>Projets réalisés</small></div>
+<div class="preuve"><b>Depuis <span data-compteur="2013">0</span></b><small>En Montérégie</small></div>
+<div class="preuve"><b>RBQ</b><small>Licence 5681-7406-01</small></div>
+<div class="preuve"><b>4</b><small>Expertises sous un toit</small></div>
+</div>
+</div>
+<aside class="hero-carte">
+<h3>Un projet en tête ?</h3>
+<p>Décrivez-le en deux minutes. On revient vers vous pour en discuter, sans pression.</p>
+<ul>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Rencontre à domicile ou virtuelle</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Plan clair avant de commencer</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Chantier propre et suivi serré</li>
+</ul>
+</aside>
+<div class="scroll-indice">Défiler</div>
+</section>
+<!-- ============ BANDEAU ============ -->
+<div class="bandeau" aria-hidden="true">
+<div class="bandeau-piste" id="bandeauPiste">
+<span>Cuisine <i></i></span><span>Salle de bain <i></i></span><span>Sous-sol <i></i></span><span>Agrandissement <i></i></span><span>Ormstown <i></i></span><span>Montérégie <i></i></span><span>Depuis 2013 <i></i></span><span>340+ projets <i></i></span>
+</div>
+</div>
+<!-- ============ INTRO ============ -->
+<section class="section" id="apropos">
+<div class="wrap intro-grille">
+<div class="intro-texte reveal-gauche">
+<span class="eyebrow">La signature Omnium</span>
+<h2>Un entrepreneur général, pas un casse-tête de sous-traitants.</h2>
+<p>Depuis <strong>2013</strong>, Omnium Construction accompagne les propriétaires d'Ormstown et des environs dans leurs projets de rénovation et d'agrandissement. Plus de <strong>340 projets réalisés</strong>, et la même façon de faire : écouter, planifier, construire proprement.</p>
+<p>Vous parlez à la même équipe du début à la fin. On coordonne les corps de métier, on protège vos planchers, on vous tient au courant — et on livre une pièce dont vous êtes fier chaque matin.</p>
+<div class="signature-points">
+<div class="point">
+<div class="icone"><svg aria-hidden="true"><use href="#ic-bouclier"></use></svg></div>
+<h3>Licence RBQ active</h3>
+<p>Entrepreneur général licencié, RBQ 5681-7406-01.</p>
+</div>
+<div class="point">
+<div class="icone"><svg aria-hidden="true"><use href="#ic-plan"></use></svg></div>
+<h3>Plan avant travaux</h3>
+<p>Étapes, matériaux et échéancier clarifiés avant le premier coup de marteau.</p>
+</div>
+<div class="point">
+<div class="icone"><svg aria-hidden="true"><use href="#ic-outil"></use></svg></div>
+<h3>Finitions soignées</h3>
+<p>Le détail qui paraît : joints nets, alignements justes, surfaces impeccables.</p>
+</div>
+<div class="point">
+<div class="icone"><svg aria-hidden="true"><use href="#ic-pin"></use></svg></div>
+<h3>Ancré en Montérégie</h3>
+<p>Basés à Ormstown, on connaît les maisons et les municipalités du coin.</p>
+</div>
+</div>
+</div>
+<div class="intro-visuel reveal-droite">
+<div class="intro-cadre"></div>
+<div class="intro-photo"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1100&q=80&auto=format&fit=crop" alt="Intérieur lumineux rénové avec escalier et finitions en bois" loading="lazy"></div>
+<div class="intro-mini"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80&auto=format&fit=crop" alt="Chantier de construction en cours" loading="lazy"></div>
+<div class="intro-pastille"><b>340<span>+</span></b><small>projets réalisés depuis 2013, de la cuisine de rêve à l'agrandissement complet.</small></div>
+</div>
+</div>
+</section>
+<!-- ============ SERVICES ============ -->
+<section class="section services sombre" id="services">
+<div class="wrap">
+<div class="section-head reveal">
+<span class="eyebrow claire">Nos services</span>
+<h2>Quatre expertises, une seule équipe.</h2>
+<p>Choisissez un service pour voir ce qu'on peut faire chez vous. Chaque projet commence par une conversation — pas par une pression de vente.</p>
+</div>
+<div class="onglets reveal" role="tablist" aria-label="Choisir un service">
+<button class="onglet actif" data-service="cuisine" role="tab" aria-selected="true"><svg aria-hidden="true"><use href="#ic-cuisine"></use></svg> Cuisine</button>
+<button class="onglet" data-service="bain" role="tab" aria-selected="false"><svg aria-hidden="true"><use href="#ic-bain"></use></svg> Salle de bain</button>
+<button class="onglet" data-service="soussol" role="tab" aria-selected="false"><svg aria-hidden="true"><use href="#ic-soussol"></use></svg> Sous-sol</button>
+<button class="onglet" data-service="agrandissement" role="tab" aria-selected="false"><svg aria-hidden="true"><use href="#ic-agrand"></use></svg> Agrandissement</button>
+</div>
+<div class="service-panneau actif" data-panneau="cuisine">
+<div class="service-photo">
+<img src="https://images.unsplash.com/photo-1556912167-f556f1f39fdf?w=1400&q=80&auto=format&fit=crop" alt="Cuisine moderne avec îlot central et armoires contemporaines" loading="lazy">
+<span class="service-etiquette">Cuisine sur mesure</span>
+</div>
+<div class="service-texte">
+<div class="num">01</div>
+<h3>La cuisine où tout le monde se rassemble</h3>
+<p>On repense la circulation, on ouvre les murs quand c'est possible et on installe des armoires pensées pour votre façon de cuisiner. Le résultat : une pièce lumineuse, fonctionnelle, qui donne envie de rester à table.</p>
+<ul class="service-liste">
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Armoires et îlot central</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Comptoirs et dosserets</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Ouverture de murs porteurs</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Planchers et éclairage</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Plomberie et électricité coordonnées</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Rangements intelligents</li>
+</ul>
+<a class="btn btn-cuivre" href="#projet" data-projet-choix="Cuisine">Parler de ma cuisine <svg aria-hidden="true"><use href="#ic-fleche"></use></svg></a>
+</div>
+</div>
+<div class="service-panneau" data-panneau="bain">
+<div class="service-photo">
+<img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=1400&q=80&auto=format&fit=crop" alt="Salle de bain moderne avec douche vitrée et céramique" loading="lazy">
+<span class="service-etiquette">Salle de bain spa</span>
+</div>
+<div class="service-texte">
+<div class="num">02</div>
+<h3>Une salle de bain qui commence bien la journée</h3>
+<p>Douche en céramique, bain autoportant, plancher chauffant : on transforme la pièce la plus utilisée de la maison en petit refuge, avec une étanchéité impeccable derrière chaque surface.</p>
+<ul class="service-liste">
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Douches en céramique</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Bains autoportants</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Planchers chauffants</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Vanités et robinetterie</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Étanchéité et ventilation</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Accessibilité et sécurité</li>
+</ul>
+<a class="btn btn-cuivre" href="#projet" data-projet-choix="Salle de bain">Parler de ma salle de bain <svg aria-hidden="true"><use href="#ic-fleche"></use></svg></a>
+</div>
+</div>
+<div class="service-panneau" data-panneau="soussol">
+<div class="service-photo">
+<img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1400&q=80&auto=format&fit=crop" alt="Salon familial aménagé avec canapé et éclairage chaleureux" loading="lazy">
+<span class="service-etiquette">Sous-sol habitable</span>
+</div>
+<div class="service-texte">
+<div class="num">03</div>
+<h3>Le sous-sol devient votre pièce préférée</h3>
+<p>Salle familiale, bureau, chambre d'invités ou coin cinéma : on finit votre sous-sol au complet — isolation, divisions, électricité, plomberie et finitions — pour gagner de vrais pieds carrés habitables.</p>
+<ul class="service-liste">
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Salles familiales</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Bureaux à domicile</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Chambres et salles de bain</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Isolation et insonorisation</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Escaliers et garde-corps</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Rangements intégrés</li>
+</ul>
+<a class="btn btn-cuivre" href="#projet" data-projet-choix="Sous-sol">Parler de mon sous-sol <svg aria-hidden="true"><use href="#ic-fleche"></use></svg></a>
+</div>
+</div>
+<div class="service-panneau" data-panneau="agrandissement">
+<div class="service-photo">
+<img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1400&q=80&auto=format&fit=crop" alt="Maison agrandie avec grande fenestration au crépuscule" loading="lazy">
+<span class="service-etiquette">Agrandissement</span>
+</div>
+<div class="service-texte">
+<div class="num">04</div>
+<h3>Plus d'espace, sans déménager</h3>
+<p>La famille grandit, la maison aussi. Ajout latéral, étage supplémentaire ou pièce quatre saisons : on agrandit en harmonie avec l'existant, de la fondation à la toiture.</p>
+<ul class="service-liste">
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Ajouts latéraux et arrière</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Étages supplémentaires</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Fondations et structure</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Toiture et revêtement</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Suites principales</li>
+<li><svg aria-hidden="true"><use href="#ic-check"></use></svg> Pièces quatre saisons</li>
+</ul>
+<a class="btn btn-cuivre" href="#projet" data-projet-choix="Agrandissement">Parler de mon agrandissement <svg aria-hidden="true"><use href="#ic-fleche"></use></svg></a>
+</div>
+</div>
+<div class="cartes-services">
+<button class="carte-service reveal" data-aller-service="cuisine" type="button">
+<img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=900&q=80&auto=format&fit=crop" alt="Cuisine lumineuse avec comptoirs en bois" loading="lazy">
+<span class="cs-in"><span class="cs-num">Service 01</span><h3>Cuisine</h3><p>Armoires, îlots et espaces ouverts pensés pour cuisiner et recevoir.</p><span class="cs-fleche"><svg aria-hidden="true"><use href="#ic-fleche"></use></svg></span></span>
+</button>
+<button class="carte-service reveal d1" data-aller-service="bain" type="button">
+<img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=900&q=80&auto=format&fit=crop" alt="Salle de bain élégante avec bain et miroir rond" loading="lazy">
+<span class="cs-in"><span class="cs-num">Service 02</span><h3>Salle de bain</h3><p>Douches, bains et finitions qui transforment la routine en rituel.</p><span class="cs-fleche"><svg aria-hidden="true"><use href="#ic-fleche"></use></svg></span></span>
+</button>
+<button class="carte-service reveal d2" data-aller-service="soussol" type="button">
+<img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=900&q=80&auto=format&fit=crop" alt="Coin salon confortable aménagé au sous-sol" loading="lazy">
+<span class="cs-in"><span class="cs-num">Service 03</span><h3>Sous-sol</h3><p>Des pieds carrés cachés qui deviennent de vraies pièces de vie.</p><span class="cs-fleche"><svg aria-hidden="true"><use href="#ic-fleche"></use></svg></span></span>
+</button>
+<button class="carte-service reveal d3" data-aller-service="agrandissement" type="button">
+<img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900&q=80&auto=format&fit=crop" alt="Maison contemporaine agrandie avec cour arrière" loading="lazy">
+<span class="cs-in"><span class="cs-num">Service 04</span><h3>Agrandissement</h3><p>Ajoutez la pièce qui manque, en harmonie avec votre maison.</p><span class="cs-fleche"><svg aria-hidden="true"><use href="#ic-fleche"></use></svg></span></span>
+</button>
+</div>
+</div>
+</section>
+<!-- ============ AVANT / APRES ============ -->
+<section class="section avantapres" id="transformation">
+<div class="wrap aa-grille">
+<div class="aa-texte reveal-gauche">
+<span class="eyebrow">La transformation</span>
+<h2>Glissez. Imaginez votre pièce, demain.</h2>
+<p>Chaque projet Omnium commence par une vision claire de l'après. Faites glisser le curseur pour passer de la pièce fatiguée à la pièce repensée — c'est exactement le chemin qu'on parcourt ensemble, étape par étape.</p>
+<ul class="aa-etapes">
+<li><b>1</b><div><h3>On regarde l'existant</h3><p>Mesures, structure, plomberie, électricité : on comprend la pièce avant de la rêver.</p></div></li>
+<li><b>2</b><div><h3>On dessine l'après</h3><p>Disposition, matériaux et finitions choisis avec vous, selon votre budget et vos goûts.</p></div></li>
+<li><b>3</b><div><h3>On construit proprement</h3><p>Chantier protégé, échéancier suivi, finitions vérifiées avec vous à la livraison.</p></div></li>
+</ul>
+</div>
+<div class="reveal-droite">
+<div class="aa-scene" id="aaScene">
+<img class="aa-avant" src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1400&q=80&auto=format&fit=crop" alt="Cuisine avant rénovation, tons ternes" loading="lazy">
+<div class="aa-apres-couche" id="aaApres">
+<img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1400&q=80&auto=format&fit=crop" alt="Même cuisine après rénovation, lumineuse et chaleureuse" loading="lazy">
+</div>
+<span class="aa-tag avant">Avant</span>
+<span class="aa-tag apres">Après</span>
+<div class="aa-ligne" id="aaLigne"></div>
+<div class="aa-poignee" id="aaPoignee" aria-hidden="true">
+<svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+<input class="aa-range" id="aaRange" type="range" min="4" max="96" value="54" aria-label="Curseur avant après">
+</div>
+<p class="aa-note">Faites glisser le curseur — illustration d'ambiance, votre projet sera dessiné sur mesure.</p>
+</div>
+</div>
+</section>
+<!-- ============ GALERIE ============ -->
+<section class="section" id="realisations">
+<div class="wrap">
+<div class="section-head reveal">
+<span class="eyebrow">Inspiration</span>
+<h2>Des espaces qui donnent des idées.</h2>
+<p>Parcourez les ambiances par type de projet et cliquez sur une image pour l'agrandir. Repérez ce qui vous parle : on partira de là pour dessiner le vôtre.</p>
+</div>
+<div class="galerie-filtres reveal" role="group" aria-label="Filtrer la galerie">
+<button class="filtre actif" data-filtre="tout" type="button">Tout voir</button>
+<button class="filtre" data-filtre="cuisine" type="button">Cuisines</button>
+<button class="filtre" data-filtre="bain" type="button">Salles de bain</button>
+<button class="filtre" data-filtre="soussol" type="button">Sous-sols</button>
+<button class="filtre" data-filtre="agrandissement" type="button">Agrandissements</button>
+</div>
+<div class="galerie" id="galerie">
+<button class="g-item grand" data-cat="cuisine" data-titre="Cuisine ouverte sur le séjour" type="button">
+<img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=1400&q=80&auto=format&fit=crop" alt="Cuisine haut de gamme ouverte sur le séjour" loading="lazy">
+<span class="g-cap"><small>Cuisine</small><h3>Ouverte sur le séjour</h3></span>
+</button>
+<button class="g-item" data-cat="bain" data-titre="Douche vitrée et céramique" type="button">
+<img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=900&q=80&auto=format&fit=crop" alt="Salle de bain avec douche vitrée" loading="lazy">
+<span class="g-cap"><small>Salle de bain</small><h3>Douche vitrée</h3></span>
+</button>
+<button class="g-item" data-cat="soussol" data-titre="Salon familial au sous-sol" type="button">
+<img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=80&auto=format&fit=crop" alt="Salon familial chaleureux" loading="lazy">
+<span class="g-cap"><small>Sous-sol</small><h3>Salon familial</h3></span>
+</button>
+<button class="g-item large" data-cat="agrandissement" data-titre="Agrandissement avec fenestration généreuse" type="button">
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400&q=80&auto=format&fit=crop" alt="Maison moderne avec grande fenestration" loading="lazy">
+<span class="g-cap"><small>Agrandissement</small><h3>Fenestration généreuse</h3></span>
+</button>
+<button class="g-item" data-cat="cuisine" data-titre="Îlot central convivial" type="button">
+<img src="https://images.unsplash.com/photo-1556912167-f556f1f39fdf?w=900&q=80&auto=format&fit=crop" alt="Cuisine avec îlot central" loading="lazy">
+<span class="g-cap"><small>Cuisine</small><h3>Îlot convivial</h3></span>
+</button>
+<button class="g-item" data-cat="bain" data-titre="Bain autoportant et bois" type="button">
+<img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=900&q=80&auto=format&fit=crop" alt="Salle de bain avec bain et accents de bois" loading="lazy">
+<span class="g-cap"><small>Salle de bain</small><h3>Bain et bois</h3></span>
+</button>
+<button class="g-item" data-cat="soussol" data-titre="Chambre d'invités au sous-sol" type="button">
+<img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?w=900&q=80&auto=format&fit=crop" alt="Chambre confortable et lumineuse" loading="lazy">
+<span class="g-cap"><small>Sous-sol</small><h3>Chambre d'invités</h3></span>
+</button>
+<button class="g-item large" data-cat="agrandissement" data-titre="Suite principale ajoutée" type="button">
+<img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1400&q=80&auto=format&fit=crop" alt="Intérieur spacieux d'une suite principale" loading="lazy">
+<span class="g-cap"><small>Agrandissement</small><h3>Suite principale</h3></span>
+</button>
+<button class="g-item" data-cat="cuisine" data-titre="Cuisine bois et lumière" type="button">
+<img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=900&q=80&auto=format&fit=crop" alt="Cuisine en bois baignée de lumière" loading="lazy">
+<span class="g-cap"><small>Cuisine</small><h3>Bois et lumière</h3></span>
+</button>
+<button class="g-item" data-cat="agrandissement" data-titre="Maison transformée au crépuscule" type="button">
+<img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900&q=80&auto=format&fit=crop" alt="Maison agrandie éclairée au crépuscule" loading="lazy">
+<span class="g-cap"><small>Agrandissement</small><h3>Au crépuscule</h3></span>
+</button>
+</div>
+</div>
+</section>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image agrandie">
+<button class="lb-btn lb-fermer" id="lbFermer" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+<button class="lb-btn lb-prec" id="lbPrec" aria-label="Image précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<figure>
+<img id="lbImg" src="" alt="">
+<figcaption><small id="lbCat"></small><span id="lbTitre"></span></figcaption>
+</figure>
+<button class="lb-btn lb-suiv" id="lbSuiv" aria-label="Image suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<!-- ============ PROCESSUS ============ -->
+<section class="section processus sombre" id="processus">
+<div class="wrap">
+<div class="section-head centre reveal">
+<span class="eyebrow claire">Notre processus</span>
+<h2>Quatre étapes, zéro surprise.</h2>
+<p>De la première conversation à la livraison, vous savez toujours où en est votre projet — et ce qui s'en vient.</p>
+</div>
+<div class="etapes">
+<article class="etape reveal">
+<div class="etape-num"><b>1</b></div>
+<h3>Rencontre</h3>
+<p>On visite les lieux, on écoute vos idées, vos contraintes et vos priorités. On vous dit franchement ce qui est possible.</p>
+<span class="duree">Première semaine</span>
+</article>
+<article class="etape reveal d1">
+<div class="etape-num"><b>2</b></div>
+<h3>Plan et soumission</h3>
+<p>Disposition, matériaux, étapes et échéancier : tout est écrit et expliqué avant que vous signiez quoi que ce soit.</p>
+<span class="duree">Sans engagement</span>
+</article>
+<article class="etape reveal d2">
+<div class="etape-num"><b>3</b></div>
+<h3>Construction</h3>
+<p>Chantier protégé et tenu propre, corps de métier coordonnés, nouvelles régulières sur l'avancement des travaux.</p>
+<span class="duree">Suivi serré</span>
+</article>
+<article class="etape reveal d3">
+<div class="etape-num"><b>4</b></div>
+<h3>Livraison</h3>
+<p>On fait le tour ensemble, on ajuste les derniers détails et on vous laisse profiter de votre nouvel espace.</p>
+<span class="duree">Visite finale</span>
+</article>
+</div>
+<div class="processus-cta reveal">
+<div>
+<h3>Votre projet mérite un plan clair avant le premier coup de marteau.</h3>
+<p>Décrivez-nous ce que vous imaginez : on vous revient pour en discuter et vous guider dans les prochaines étapes.</p>
+</div>
+<a class="btn btn-cuivre" href="#projet">Commencer la conversation <svg aria-hidden="true"><use href="#ic-fleche"></use></svg></a>
+</div>
+</div>
+</section>
+<!-- ============ PLANIFICATEUR ============ -->
+<section class="section" id="planificateur">
+<div class="wrap planif-grille">
+<div class="planif-texte reveal-gauche">
+<span class="eyebrow">Préparez votre projet</span>
+<h2>Trois réponses, et on comprend déjà votre projet.</h2>
+<p>Pas besoin d'avoir tout décidé. Indiquez le type de projet, votre horizon et ce qui compte le plus pour vous : le résumé se construit tout seul et se glisse dans votre demande.</p>
+<p>C'est exactement le genre d'information qui rend la première rencontre productive — on arrive chez vous avec des idées, pas avec des questions génériques.</p>
+<div class="planif-photo">
+<img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=80&auto=format&fit=crop" alt="Plans d'architecture et esquisses de projet" loading="lazy">
+</div>
+</div>
+<div class="planif-carte reveal-droite">
+<h3>Mon projet en bref</h3>
+<p>Choisissez une option dans chaque groupe. Le résumé se met à jour instantanément.</p>
+<div class="choix-label">Type de projet</div>
+<div class="choix-grille" data-groupe="type">
+<button class="choix actif" type="button" data-valeur="une cuisine"><svg aria-hidden="true"><use href="#ic-cuisine"></use></svg> Cuisine</button>
+<button class="choix" type="button" data-valeur="une salle de bain"><svg aria-hidden="true"><use href="#ic-bain"></use></svg> Salle de bain</button>
+<button class="choix" type="button" data-valeur="un sous-sol"><svg aria-hidden="true"><use href="#ic-soussol"></use></svg> Sous-sol</button>
+<button class="choix" type="button" data-valeur="un agrandissement"><svg aria-hidden="true"><use href="#ic-agrand"></use></svg> Agrandissement</button>
+</div>
+<div class="choix-label">Horizon souhaité</div>
+<div class="choix-grille" data-groupe="horizon">
+<button class="choix actif" type="button" data-valeur="dès que possible">Dès que possible</button>
+<button class="choix" type="button" data-valeur="dans les prochains mois">Prochains mois</button>
+<button class="choix" type="button" data-valeur="cette année">Cette année</button>
+<button class="choix" type="button" data-valeur="je planifie à l'avance">Je planifie</button>
+</div>
+<div class="choix-label">Votre priorité</div>
+<div class="choix-grille" data-groupe="priorite">
+<button class="choix actif" type="button" data-valeur="la qualité des finitions">Finitions</button>
+<button class="choix" type="button" data-valeur="un échéancier respecté">Échéancier</button>
+<button class="choix" type="button" data-valeur="le meilleur rapport qualité-investissement">Rapport qualité</button>
+<button class="choix" type="button" data-valeur="un design qui se démarque">Design</button>
+</div>
+<div class="planif-resume">
+<small>Votre résumé</small>
+<p id="planifResume">Je souhaite rénover une cuisine, dès que possible, avec comme priorité la qualité des finitions.</p>
+<a class="btn btn-cuivre" href="#projet" id="planifBouton">Envoyer ce résumé avec ma demande <svg aria-hidden="true"><use href="#ic-fleche"></use></svg></a>
+</div>
+</div>
+</div>
+</section>
+<!-- ============ ZONE ============ -->
+<section class="section zone sombre" id="zone">
+<div class="wrap zone-grille">
+<div class="reveal-gauche">
+<span class="eyebrow claire">Zone desservie</span>
+<h2>Basés à Ormstown, actifs partout en Montérégie.</h2>
+<p>On connaît les maisons du Haut-Saint-Laurent et des environs : leurs structures, leurs municipalités, leurs permis. Cette proximité, c'est un chantier mieux coordonné et une équipe qui répond présent.</p>
+<p>Votre municipalité n'est pas dans la liste ? Écrivez-nous quand même : selon le projet, on se déplace volontiers dans la région.</p>
+<div class="villes">
+<span class="ville principale">Ormstown</span>
+<span class="ville">Saint-Chrysostome</span>
+<span class="ville">Huntingdon</span>
+<span class="ville">Franklin</span>
+<span class="ville">Saint-Anicet</span>
+<span class="ville">Howick</span>
+<span class="ville">Très-Saint-Sacrement</span>
+<span class="ville">Sainte-Martine</span>
+<span class="ville">Saint-Urbain-Premier</span>
+<span class="ville">Valleyfield</span>
+<span class="ville">Beauharnois</span>
+<span class="ville">Saint-Rémi</span>
+</div>
+</div>
+<div class="zone-visuel reveal-droite">
+<img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=1200&q=80&auto=format&fit=crop" alt="Maison familiale en Montérégie" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1200&q=80&auto=format&fit=crop'">
+<div class="zone-radar" aria-hidden="true"></div>
+<div class="zone-pin">
+<span class="pin"><svg aria-hidden="true"><use href="#ic-pin"></use></svg></span>
+<span><b>Ormstown</b><small>Montérégie, Québec</small></span>
+</div>
+</div>
+</div>
+</section>
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+<div class="wrap faq-grille">
+<div class="faq-texte reveal-gauche">
+<span class="eyebrow">Questions fréquentes</span>
+<h2>Ce que les propriétaires nous demandent le plus.</h2>
+<p>Une autre question en tête ? Posez-la directement dans le formulaire de demande de projet : on vous répond personnellement.</p>
+<a class="btn btn-nuit" href="#projet">Poser ma question <svg aria-hidden="true"><use href="#ic-fleche"></use></svg></a>
+</div>
+<div class="reveal-droite">
+<div class="faq-item">
+<button class="faq-q" type="button">Êtes-vous un entrepreneur licencié ?<span class="plus"><svg aria-hidden="true"><use href="#ic-plus"></use></svg></span></button>
+<div class="faq-a"><p>Oui. Omnium Construction est un entrepreneur général détenteur d'une licence RBQ active, numéro 5681-7406-01. C'est votre assurance que les travaux sont réalisés selon les règles de l'art et les normes en vigueur au Québec.</p></div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">Quels types de projets réalisez-vous ?<span class="plus"><svg aria-hidden="true"><use href="#ic-plus"></use></svg></span></button>
+<div class="faq-a"><p>Nos quatre expertises : cuisines, salles de bain, finition de sous-sols et agrandissements. Depuis 2013, plus de 340 projets ont été réalisés dans la région d'Ormstown et en Montérégie.</p></div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">Comment se déroule la première rencontre ?<span class="plus"><svg aria-hidden="true"><use href="#ic-plus"></use></svg></span></button>
+<div class="faq-a"><p>On se déplace chez vous, on écoute votre projet, on prend les mesures et on discute des options. Vous recevez ensuite une soumission détaillée et expliquée, sans engagement de votre part.</p></div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">Pouvez-vous coordonner tous les corps de métier ?<span class="plus"><svg aria-hidden="true"><use href="#ic-plus"></use></svg></span></button>
+<div class="faq-a"><p>C'est le rôle d'un entrepreneur général : plomberie, électricité, menuiserie et finitions sont coordonnés par notre équipe. Vous avez un seul interlocuteur du début à la fin du chantier.</p></div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">Combien de temps prend un projet typique ?<span class="plus"><svg aria-hidden="true"><use href="#ic-plus"></use></svg></span></button>
+<div class="faq-a"><p>Ça dépend de l'ampleur : une salle de bain se compte en semaines, un agrandissement en mois. Dès la soumission, vous recevez un échéancier réaliste — et on vous tient au courant de chaque étape.</p></div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button">Dans quelles municipalités travaillez-vous ?<span class="plus"><svg aria-hidden="true"><use href="#ic-plus"></use></svg></span></button>
+<div class="faq-a"><p>Nous sommes basés à Ormstown et nous desservons la Montérégie, notamment le Haut-Saint-Laurent et les environs. Décrivez-nous votre projet : si on peut s'y rendre, on vous le dira franchement.</p></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============ FORMULAIRE ============ -->
+<section class="section contact" id="projet">
+<div class="contact-bg" id="contactBg"></div>
+<div class="contact-voile"></div>
+<div class="wrap contact-grille">
+<div class="reveal-gauche">
+<span class="eyebrow claire">Demande de projet</span>
+<h2>Racontez-nous la pièce que vous <em>imaginez</em>.</h2>
+<p class="lead">Deux minutes pour décrire votre projet, et on revient vers vous pour en discuter. Pas de pression, pas d'engagement — juste une vraie conversation avec un entrepreneur de votre région.</p>
+<ul class="contact-points">
+<li>
+<span class="icone"><svg aria-hidden="true"><use href="#ic-pin"></use></svg></span>
+<span><b>Ormstown, Montérégie</b><span>Entrepreneur général de proximité, depuis 2013.</span></span>
+</li>
+<li>
+<span class="icone"><svg aria-hidden="true"><use href="#ic-bouclier"></use></svg></span>
+<span><b>Licence RBQ 5681-7406-01</b><span>Entrepreneur général licencié et actif.</span></span>
+</li>
+<li>
+<span class="icone"><svg aria-hidden="true"><use href="#ic-check"></use></svg></span>
+<span><b>340+ projets réalisés</b><span>Cuisines, salles de bain, sous-sols et agrandissements.</span></span>
+</li>
+</ul>
+</div>
+<div class="form-carte reveal-droite">
+<form id="formProjet" novalidate>
+<h3>Décrivez votre projet</h3>
+<p>Les champs marqués d'un astérisque sont requis. Vos informations servent uniquement à vous recontacter.</p>
+<div class="champs-2">
+<div class="champ">
+<label for="nom">Votre nom *</label>
+<input id="nom" name="nom" type="text" placeholder="Ex. : Marie Tremblay" autocomplete="name" required>
+</div>
+<div class="champ">
+<label for="ville">Votre municipalité *</label>
+<input id="ville" name="ville" type="text" placeholder="Ex. : Ormstown" autocomplete="address-level2" required>
+</div>
+</div>
+<div class="champ">
+<label for="courriel">Votre courriel *</label>
+<input id="courriel" name="courriel" type="email" placeholder="vous@exemple.ca" autocomplete="email" required>
+</div>
+<div class="champs-2">
+<div class="champ">
+<label for="typeProjet">Type de projet *</label>
+<select id="typeProjet" name="typeProjet" required>
+<option value="">Choisir…</option>
+<option>Cuisine</option>
+<option>Salle de bain</option>
+<option>Sous-sol</option>
+<option>Agrandissement</option>
+<option>Autre projet</option>
+</select>
+</div>
+<div class="champ">
+<label for="horizon">Horizon souhaité</label>
+<select id="horizon" name="horizon">
+<option>Dès que possible</option>
+<option>Dans les prochains mois</option>
+<option>Cette année</option>
+<option>Je planifie à l'avance</option>
+</select>
+</div>
+</div>
+<div class="champ">
+<label for="message">Votre projet en quelques mots *</label>
+<textarea id="message" name="message" placeholder="Ex. : On veut ouvrir la cuisine sur la salle à manger, avec un grand îlot pour recevoir la famille…" required></textarea>
+</div>
+<button class="btn btn-cuivre" type="submit">Envoyer ma demande <svg aria-hidden="true"><use href="#ic-fleche"></use></svg></button>
+<p class="form-note">Réponse personnelle de l'équipe Omnium Construction, à Ormstown.</p>
+</form>
+<div class="form-succes" id="formSucces" role="status">
+<div class="succes-icone"><svg aria-hidden="true"><use href="#ic-check"></use></svg></div>
+<h3>Merci, votre demande est bien reçue.</h3>
+<p id="succesTexte">On prend le temps de la lire et on revient vers vous très bientôt pour discuter de votre projet.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ============ PIED DE PAGE ============ -->
+<footer>
+<div class="wrap">
+<div class="footer-grille">
+<div class="footer-col">
+<div class="footer-brand">
+<svg aria-hidden="true"><use href="#logo-omnium"></use></svg>
+<span>
+<span class="brand-nom">OMNIUM</span>
+<span class="brand-sous" style="display:block">Construction · Ormstown</span>
+</span>
+</div>
+<p>Entrepreneur général en Montérégie depuis 2013. Cuisine, salle de bain, sous-sol et agrandissement — plus de 340 projets réalisés avec le souci du détail.</p>
+</div>
+<div class="footer-col">
+<h4>Services</h4>
+<ul>
+<li><a href="#services">Cuisine</a></li>
+<li><a href="#services">Salle de bain</a></li>
+<li><a href="#services">Sous-sol</a></li>
+<li><a href="#services">Agrandissement</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Explorer</h4>
+<ul>
+<li><a href="#apropos">La signature Omnium</a></li>
+<li><a href="#realisations">Inspiration</a></li>
+<li><a href="#processus">Notre processus</a></li>
+<li><a href="#zone">Zone desservie</a></li>
+<li><a href="#projet">Demande de projet</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Licence</h4>
+<div class="rbq-carte">
+<small>Entrepreneur général</small>
+<b>RBQ 5681-7406-01</b>
+<span>9282-3095 Québec inc. — licence active.<br>Basés à Ormstown, Montérégie.</span>
+</div>
+</div>
+</div>
+<div class="footer-bas">
+<span>© <span id="annee">2026</span> Omnium Construction — Ormstown, Montérégie. Tous droits réservés.</span>
+<span class="discret">Maquette de présentation — photos illustratives.</span>
+</div>
+</div>
+</footer>
+<button class="haut" id="boutonHaut" aria-label="Retour en haut de la page"><svg aria-hidden="true"><use href="#ic-haut"></use></svg></button>
+<script>
+(function () {
+'use strict';
+/* ---------- Loader : particules cuivrées + sortie garantie ---------- */
+var loader = document.getElementById('loader');
+var canvas = document.getElementById('loaderCanvas');
+var rafId = null;
+if (canvas && canvas.getContext) {
+var ctx = canvas.getContext('2d');
+var particules = [];
+var redimensionner = function () {
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+};
+redimensionner();
+window.addEventListener('resize', redimensionner);
+for (var i = 0; i < 70; i++) {
+particules.push({
+x: Math.random(), y: Math.random(),
+r: Math.random() * 2.2 + 0.6,
+vx: (Math.random() - 0.5) * 0.00045,
+vy: -(Math.random() * 0.0009 + 0.0003),
+a: Math.random() * 0.55 + 0.15
+});
+}
+var dessiner = function () {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+particules.forEach(function (p) {
+p.x += p.vx; p.y += p.vy;
+if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+if (p.x < -0.02) p.x = 1.02;
+if (p.x > 1.02) p.x = -0.02;
+ctx.beginPath();
+ctx.arc(p.x * canvas.width, p.y * canvas.height, p.r, 0, Math.PI * 2);
+ctx.fillStyle = 'rgba(224,160,92,' + p.a + ')';
+ctx.fill();
+});
+rafId = window.requestAnimationFrame(dessiner);
+};
+dessiner();
+}
+var fermerLoader = function () {
+if (!loader || loader.classList.contains('done')) return;
+loader.classList.add('done');
+if (rafId) window.cancelAnimationFrame(rafId);
+window.setTimeout(function () {
+if (loader.parentNode) loader.parentNode.removeChild(loader);
+}, 900);
+};
+window.setTimeout(fermerLoader, 1650);
+window.addEventListener('load', function () { window.setTimeout(fermerLoader, 500); });
+window.setTimeout(fermerLoader, 3200);
+/* ---------- Header + retour en haut ---------- */
+var header = document.getElementById('header');
+var boutonHaut = document.getElementById('boutonHaut');
+var heroBg = document.getElementById('heroBg');
+var contactBg = document.getElementById('contactBg');
+var ticking = false;
+var surDefilement = function () {
+var y = window.scrollY || window.pageYOffset;
+if (header) header.classList.toggle('scrolled', y > 40);
+if (boutonHaut) boutonHaut.classList.toggle('visible', y > 700);
+if (heroBg && y < window.innerHeight * 1.2) {
+heroBg.style.transform = 'scale(1.06) translateY(' + (y * 0.22) + 'px)';
+}
+if (contactBg) {
+var rect = contactBg.parentElement.getBoundingClientRect();
+if (rect.top < window.innerHeight && rect.bottom > 0) {
+var decalage = (rect.top - window.innerHeight / 2) * -0.06;
+contactBg.style.transform = 'translateY(' + decalage + 'px) scale(1.08)';
+}
+}
+ticking = false;
+};
+window.addEventListener('scroll', function () {
+if (!ticking) { ticking = true; window.requestAnimationFrame(surDefilement); }
+}, { passive: true });
+surDefilement();
+if (boutonHaut) {
+boutonHaut.addEventListener('click', function () {
+window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+}
+/* ---------- Menu mobile ---------- */
+var burger = document.getElementById('burger');
+var mobileMenu = document.getElementById('mobileMenu');
+var basculerMenu = function (forcer) {
+var ouvrir = typeof forcer === 'boolean' ? forcer : !mobileMenu.classList.contains('open');
+mobileMenu.classList.toggle('open', ouvrir);
+burger.classList.toggle('open', ouvrir);
+burger.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+document.body.style.overflow = ouvrir ? 'hidden' : '';
+};
+if (burger && mobileMenu) {
+burger.addEventListener('click', function () { basculerMenu(); });
+mobileMenu.querySelectorAll('a').forEach(function (lien) {
+lien.addEventListener('click', function () { basculerMenu(false); });
+});
+}
+/* ---------- Bandeau défilant : duplication pour boucle fluide ---------- */
+var piste = document.getElementById('bandeauPiste');
+if (piste) piste.innerHTML += piste.innerHTML;
+/* ---------- Révélations au défilement ---------- */
+var cibles = document.querySelectorAll('.reveal, .reveal-gauche, .reveal-droite');
+if ('IntersectionObserver' in window) {
+var observateur = new IntersectionObserver(function (entrees) {
+entrees.forEach(function (entree) {
+if (entree.isIntersecting) {
+entree.target.classList.add('visible');
+observateur.unobserve(entree.target);
+}
+});
+}, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+cibles.forEach(function (el) { observateur.observe(el); });
+} else {
+cibles.forEach(function (el) { el.classList.add('visible'); });
+}
+/* ---------- Compteurs animés ---------- */
+var compteurs = document.querySelectorAll('[data-compteur]');
+var animerCompteur = function (el) {
+var cible = parseInt(el.getAttribute('data-compteur'), 10);
+var duree = 1600;
+var debut = null;
+var pas = function (horodatage) {
+if (!debut) debut = horodatage;
+var progression = Math.min((horodatage - debut) / duree, 1);
+var adouci = 1 - Math.pow(1 - progression, 3);
+el.textContent = Math.round(cible * adouci).toString();
+if (progression < 1) window.requestAnimationFrame(pas);
+};
+window.requestAnimationFrame(pas);
+};
+if ('IntersectionObserver' in window && compteurs.length) {
+var obsCompteurs = new IntersectionObserver(function (entrees) {
+entrees.forEach(function (entree) {
+if (entree.isIntersecting) {
+animerCompteur(entree.target);
+obsCompteurs.unobserve(entree.target);
+}
+});
+}, { threshold: 0.5 });
+compteurs.forEach(function (el) { obsCompteurs.observe(el); });
+} else {
+compteurs.forEach(function (el) { el.textContent = el.getAttribute('data-compteur'); });
+}
+/* ---------- Onglets services ---------- */
+var onglets = document.querySelectorAll('.onglet');
+var panneaux = document.querySelectorAll('.service-panneau');
+var activerService = function (nom) {
+onglets.forEach(function (onglet) {
+var actif = onglet.getAttribute('data-service') === nom;
+onglet.classList.toggle('actif', actif);
+onglet.setAttribute('aria-selected', actif ? 'true' : 'false');
+});
+panneaux.forEach(function (panneau) {
+panneau.classList.toggle('actif', panneau.getAttribute('data-panneau') === nom);
+});
+};
+onglets.forEach(function (onglet) {
+onglet.addEventListener('click', function () {
+activerService(onglet.getAttribute('data-service'));
+});
+});
+document.querySelectorAll('[data-aller-service]').forEach(function (carte) {
+carte.addEventListener('click', function () {
+activerService(carte.getAttribute('data-aller-service'));
+var section = document.getElementById('services');
+if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+});
+/* ---------- Pré-remplissage du type de projet ---------- */
+var selectType = document.getElementById('typeProjet');
+document.querySelectorAll('[data-projet-choix]').forEach(function (lien) {
+lien.addEventListener('click', function () {
+if (selectType) selectType.value = lien.getAttribute('data-projet-choix');
+});
+});
+/* ---------- Avant / après draggable ---------- */
+var aaRange = document.getElementById('aaRange');
+var aaApres = document.getElementById('aaApres');
+var aaLigne = document.getElementById('aaLigne');
+var aaPoignee = document.getElementById('aaPoignee');
+var majAvantApres = function (valeur) {
+if (aaApres) aaApres.style.clipPath = 'inset(0 0 0 ' + valeur + '%)';
+if (aaLigne) aaLigne.style.left = valeur + '%';
+if (aaPoignee) aaPoignee.style.left = valeur + '%';
+};
+if (aaRange) {
+aaRange.addEventListener('input', function () { majAvantApres(aaRange.value); });
+majAvantApres(aaRange.value);
+var aaAnime = false;
+var scene = document.getElementById('aaScene');
+if (scene && 'IntersectionObserver' in window) {
+var obsAA = new IntersectionObserver(function (entrees) {
+entrees.forEach(function (entree) {
+if (entree.isIntersecting && !aaAnime) {
+aaAnime = true;
+var debut = null;
+var balayer = function (horodatage) {
+if (!debut) debut = horodatage;
+var t = Math.min((horodatage - debut) / 1900, 1);
+var valeur = 54 + Math.sin(t * Math.PI * 2) * 20 * (1 - t);
+aaRange.value = valeur;
+majAvantApres(valeur);
+if (t < 1) window.requestAnimationFrame(balayer);
+else { aaRange.value = 54; majAvantApres(54); }
+};
+window.requestAnimationFrame(balayer);
+obsAA.unobserve(scene);
+}
+});
+}, { threshold: 0.4 });
+obsAA.observe(scene);
+}
+}
+/* ---------- Galerie : filtres + lightbox ---------- */
+var filtres = document.querySelectorAll('.filtre');
+var items = Array.prototype.slice.call(document.querySelectorAll('.g-item'));
+filtres.forEach(function (filtre) {
+filtre.addEventListener('click', function () {
+filtres.forEach(function (f) { f.classList.remove('actif'); });
+filtre.classList.add('actif');
+var cat = filtre.getAttribute('data-filtre');
+items.forEach(function (item) {
+var montrer = cat === 'tout' || item.getAttribute('data-cat') === cat;
+item.classList.toggle('masque', !montrer);
+});
+});
+});
+var lightbox = document.getElementById('lightbox');
+var lbImg = document.getElementById('lbImg');
+var lbCat = document.getElementById('lbCat');
+var lbTitre = document.getElementById('lbTitre');
+var lbIndex = 0;
+var itemsVisibles = function () {
+return items.filter(function (item) { return !item.classList.contains('masque'); });
+};
+var afficherLB = function (index) {
+var visibles = itemsVisibles();
+if (!visibles.length) return;
+lbIndex = ((index % visibles.length) + visibles.length) % visibles.length;
+var item = visibles[lbIndex];
+var img = item.querySelector('img');
+lbImg.src = img.src.replace('w=900', 'w=1600').replace('w=1400', 'w=1600');
+lbImg.alt = img.alt;
+lbCat.textContent = item.querySelector('.g-cap small').textContent;
+lbTitre.textContent = item.getAttribute('data-titre');
+};
+var ouvrirLB = function (item) {
+var visibles = itemsVisibles();
+afficherLB(visibles.indexOf(item));
+lightbox.classList.add('open');
+document.body.style.overflow = 'hidden';
+};
+var fermerLB = function () {
+lightbox.classList.remove('open');
+document.body.style.overflow = '';
+};
+items.forEach(function (item) {
+item.addEventListener('click', function () { ouvrirLB(item); });
+});
+var lbFermer = document.getElementById('lbFermer');
+var lbPrec = document.getElementById('lbPrec');
+var lbSuiv = document.getElementById('lbSuiv');
+if (lbFermer) lbFermer.addEventListener('click', fermerLB);
+if (lbPrec) lbPrec.addEventListener('click', function () { afficherLB(lbIndex - 1); });
+if (lbSuiv) lbSuiv.addEventListener('click', function () { afficherLB(lbIndex + 1); });
+if (lightbox) {
+lightbox.addEventListener('click', function (e) {
+if (e.target === lightbox) fermerLB();
+});
+}
+document.addEventListener('keydown', function (e) {
+if (!lightbox || !lightbox.classList.contains('open')) return;
+if (e.key === 'Escape') fermerLB();
+if (e.key === 'ArrowLeft') afficherLB(lbIndex - 1);
+if (e.key === 'ArrowRight') afficherLB(lbIndex + 1);
+});
+/* ---------- FAQ accordéon ---------- */
+document.querySelectorAll('.faq-item').forEach(function (item) {
+var question = item.querySelector('.faq-q');
+var reponse = item.querySelector('.faq-a');
+question.addEventListener('click', function () {
+var etaitOuvert = item.classList.contains('open');
+document.querySelectorAll('.faq-item.open').forEach(function (autre) {
+autre.classList.remove('open');
+autre.querySelector('.faq-a').style.maxHeight = '0px';
+});
+if (!etaitOuvert) {
+item.classList.add('open');
+reponse.style.maxHeight = reponse.scrollHeight + 'px';
+}
+});
+});
+/* ---------- Planificateur de projet ---------- */
+var etatPlanif = { type: 'une cuisine', horizon: 'dès que possible', priorite: 'la qualité des finitions' };
+var resume = document.getElementById('planifResume');
+var majResume = function () {
+if (!resume) return;
+resume.textContent = 'Je souhaite rénover ' + etatPlanif.type + ', ' + etatPlanif.horizon +
+', avec comme priorité ' + etatPlanif.priorite + '.';
+};
+document.querySelectorAll('.choix-grille').forEach(function (groupe) {
+var nomGroupe = groupe.getAttribute('data-groupe');
+groupe.querySelectorAll('.choix').forEach(function (choix) {
+choix.addEventListener('click', function () {
+groupe.querySelectorAll('.choix').forEach(function (c) { c.classList.remove('actif'); });
+choix.classList.add('actif');
+etatPlanif[nomGroupe] = choix.getAttribute('data-valeur');
+majResume();
+});
+});
+});
+majResume();
+var planifBouton = document.getElementById('planifBouton');
+if (planifBouton) {
+planifBouton.addEventListener('click', function () {
+var message = document.getElementById('message');
+var correspondance = {
+'une cuisine': 'Cuisine',
+'une salle de bain': 'Salle de bain',
+'un sous-sol': 'Sous-sol',
+'un agrandissement': 'Agrandissement'
+};
+if (selectType && correspondance[etatPlanif.type]) {
+selectType.value = correspondance[etatPlanif.type];
+}
+if (message && resume && !message.value.trim()) {
+message.value = resume.textContent;
+}
+});
+}
+/* ---------- Formulaire de demande de projet ---------- */
+var form = document.getElementById('formProjet');
+var succes = document.getElementById('formSucces');
+var succesTexte = document.getElementById('succesTexte');
+if (form) {
+form.addEventListener('submit', function (e) {
+e.preventDefault();
+var nom = document.getElementById('nom');
+var ville = document.getElementById('ville');
+var courriel = document.getElementById('courriel');
+var message = document.getElementById('message');
+var champsRequis = [nom, ville, courriel, selectType, message];
+var premierInvalide = null;
+champsRequis.forEach(function (champ) {
+if (!champ) return;
+var invalide = !champ.value.trim() ||
+(champ === courriel && (champ.value.trim().indexOf('@') < 1 || champ.value.trim().lastIndexOf('.') < champ.value.trim().indexOf('@') + 2));
+champ.style.borderColor = invalide ? '#c0392b' : '';
+if (invalide && !premierInvalide) premierInvalide = champ;
+});
+if (premierInvalide) {
+premierInvalide.focus();
+premierInvalide.scrollIntoView({ behavior: 'smooth', block: 'center' });
+return;
+}
+var prenom = nom.value.trim().split(' ')[0];
+if (succesTexte) {
+succesTexte.textContent = 'Merci ' + prenom + ' ! Votre demande pour votre projet à ' +
+ville.value.trim() + ' est bien notée. L\u2019équipe d\u2019Omnium Construction revient vers vous très bientôt pour en discuter.';
+}
+form.style.display = 'none';
+if (succes) succes.classList.add('visible');
+});
+form.querySelectorAll('input, select, textarea').forEach(function (champ) {
+champ.addEventListener('input', function () { champ.style.borderColor = ''; });
+champ.addEventListener('change', function () { champ.style.borderColor = ''; });
+});
+}
+/* ---------- Année courante ---------- */
+var annee = document.getElementById('annee');
+if (annee) annee.textContent = new Date().getFullYear().toString();
+})();
+</script>
+</body>
+</html>
