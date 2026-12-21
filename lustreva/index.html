@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lustreva Cleaning Services — Nettoyage résidentiel et commercial à Montréal et sur la Rive-Sud</title>
+<meta name="description" content="Lustreva Cleaning Services : nettoyage résidentiel et commercial, nettoyage vapeur, grand ménage, emménagement et déménagement. Montréal et Rive-Sud. 514-238-4904.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivoire:#f8f6f0; --ivoire2:#fffdf8; --turq:#0b5563; --turq2:#0e7c86; --aqua:#2fbfae;
+  --aqua-clair:#d9f2ee; --lumiere:#f2c879; --encre:#17323a; --gris:#5b7078; --ligne:#dce8e4;
+  --ombre:0 24px 60px rgba(11,85,99,.16); --ombre2:0 10px 30px rgba(11,85,99,.12);
+  --r:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--ivoire);color:var(--encre);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;line-height:1.12;font-weight:600}
+.wrap{width:min(1200px,92%);margin:0 auto}
+section{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;font-weight:800;color:var(--turq2)}
+.eyebrow::before{content:"";width:34px;height:2px;background:linear-gradient(90deg,var(--aqua),var(--lumiere));border-radius:2px}
+.titre{font-size:clamp(2rem,4.6vw,3.4rem);margin:.7rem 0 1rem}
+.titre em{font-style:italic;color:var(--turq2)}
+.lead{color:var(--gris);font-size:1.06rem;max-width:640px}
+.btn{display:inline-flex;align-items:center;gap:.6rem;background:linear-gradient(135deg,var(--turq),var(--turq2));color:#fff;font-weight:700;padding:.95rem 1.7rem;border-radius:999px;border:0;cursor:pointer;font-size:.98rem;box-shadow:0 14px 30px rgba(14,124,134,.35);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 20px 38px rgba(14,124,134,.42)}
+.btn.clair{background:#fff;color:var(--turq);box-shadow:var(--ombre2)}
+.btn.contour{background:transparent;color:var(--turq);border:2px solid var(--turq2);box-shadow:none}
+.btn.contour:hover{background:var(--aqua-clair)}
+/* ---------- LOADER ---------- */
+#loader{position:fixed;inset:0;z-index:9999;background:radial-gradient(900px 600px at 50% 30%,#126b7c 0%,var(--turq) 55%,#073b46 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;transition:opacity .6s ease,visibility .6s}
+#loader.fini{opacity:0;visibility:hidden;pointer-events:none}
+.loader-logo{font-family:'Fraunces',serif;font-size:clamp(2.6rem,8vw,4.4rem);color:#fff;letter-spacing:.02em;position:relative;overflow:hidden;padding:0 .4em}
+.loader-logo span{color:var(--aqua)}
+.loader-logo::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:brillance 1.15s ease-in-out infinite}
+@keyframes brillance{0%{left:-80%}100%{left:130%}}
+.loader-sous{color:#bfe6df;text-transform:uppercase;letter-spacing:.34em;font-size:.68rem;font-weight:700}
+.loader-vague{width:min(320px,70vw);height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.loader-vague i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--aqua),#9fe8dc,var(--lumiere));animation:remplir 1.2s ease forwards}
+@keyframes remplir{to{width:100%}}
+.loader-bulles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.loader-bulles i{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.9),rgba(255,255,255,.12) 60%);animation:monter linear infinite;opacity:.7}
+@keyframes monter{to{transform:translateY(-115vh) translateX(24px)}}
+/* ---------- HEADER ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:900;transition:background .3s,box-shadow .3s,padding .3s;padding:1.05rem 0}
+header.defile{background:rgba(255,253,248,.94);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(11,85,99,.12);padding:.65rem 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-family:'Fraunces',serif;font-size:1.75rem;font-weight:700;color:#fff;transition:color .3s;line-height:1}
+.logo span{color:var(--aqua)}
+.logo small{display:block;font-family:'Inter',sans-serif;font-size:.56rem;letter-spacing:.32em;text-transform:uppercase;font-weight:700;opacity:.85;margin-top:.2rem}
+header.defile .logo{color:var(--turq)}
+.liens{display:flex;gap:1.9rem;font-weight:600;font-size:.94rem;color:#fff}
+header.defile .liens{color:var(--encre)}
+.liens a{position:relative;padding:.2rem 0}
+.liens a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--aqua);transition:width .3s}
+.liens a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:.8rem}
+.tel-header{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:.6rem 1.05rem;border-radius:999px;backdrop-filter:blur(6px);transition:.3s;white-space:nowrap}
+.tel-header:hover{background:var(--aqua);border-color:var(--aqua)}
+header.defile .tel-header{color:var(--turq);background:var(--aqua-clair);border-color:transparent}
+header.defile .tel-header:hover{background:var(--turq2);color:#fff}
+.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;position:relative;z-index:1001}
+.burger i{display:block;width:26px;height:3px;background:#fff;margin:5px auto;border-radius:3px;transition:.3s}
+header.defile .burger i{background:var(--turq)}
+.menu-mobile{position:fixed;inset:0;background:linear-gradient(160deg,var(--turq),#073b46);z-index:950;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;opacity:0;visibility:hidden;transition:.4s}
+.menu-mobile.ouvert{opacity:1;visibility:visible}
+.menu-mobile a{color:#fff;font-family:'Fraunces',serif;font-size:1.9rem}
+.menu-mobile .tel-header{font-family:'Inter',sans-serif;font-size:1.05rem;margin-top:1rem}
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;display:flex;align-items:center;color:#fff;padding:8.5rem 0 5rem;overflow:hidden}
+.hero-fond{position:absolute;inset:-12% 0;background:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2000&auto=format&fit=crop') center/cover;will-change:transform}
+.hero-fond::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(5,48,58,.88) 0%,rgba(8,74,88,.72) 46%,rgba(14,124,134,.28) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(8px);padding:.5rem 1.1rem;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.04em}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 0 rgba(47,191,174,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(47,191,174,0)}100%{box-shadow:0 0 0 0 rgba(47,191,174,0)}}
+.hero h1{font-size:clamp(2.7rem,6.4vw,5rem);max-width:760px;margin:1.4rem 0 1.2rem}
+.hero h1 em{font-style:italic;color:#8fe3d4}
+.hero p{font-size:1.14rem;max-width:590px;color:#e3f2ef}
+.hero-cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem}
+.hero-preuves{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2.6rem}
+.hero-preuves span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(6px);border-radius:999px;padding:.45rem 1rem;font-size:.85rem;font-weight:600}
+.anim-hero{opacity:0;transform:translateY(34px);animation:montee .9s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}.d5{animation-delay:.78s}
+@keyframes montee{to{opacity:1;transform:none}}
+.hero-carte{position:absolute;right:4%;bottom:7%;z-index:2;background:rgba(255,253,248,.96);color:var(--encre);border-radius:var(--r);padding:1.3rem 1.5rem;max-width:320px;box-shadow:var(--ombre);animation:flotte 5s ease-in-out infinite}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero-carte h3{font-size:1.15rem;color:var(--turq);margin-bottom:.35rem}
+.hero-carte p{font-size:.9rem;color:var(--gris)}
+.hero-carte a{display:inline-block;margin-top:.7rem;font-weight:800;color:var(--turq2)}
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.rd1{transition-delay:.08s}.rd2{transition-delay:.16s}.rd3{transition-delay:.24s}.rd4{transition-delay:.32s}
+/* ---------- BANDEAU ---------- */
+.bandeau{background:var(--turq);color:#dff3ef;overflow:hidden;padding:1rem 0}
+.bandeau-piste{display:flex;gap:3.2rem;width:max-content;animation:defiler 30s linear infinite;font-family:'Fraunces',serif;font-size:1.08rem;white-space:nowrap}
+.bandeau:hover .bandeau-piste{animation-play-state:paused}
+.bandeau-piste span{display:flex;align-items:center;gap:3.2rem}
+.bandeau-piste b{color:var(--lumiere);font-weight:400}
+@keyframes defiler{to{transform:translateX(-50%)}}
+/* ---------- INTRO / ENGAGEMENTS ---------- */
+.intro{padding:6.5rem 0 5rem}
+.intro-grille{display:grid;grid-template-columns:1.05fr .95fr;gap:4rem;align-items:center}
+.intro-photos{position:relative;min-height:520px}
+.intro-photos .ph1{position:absolute;left:0;top:0;width:74%;height:78%;object-fit:cover;border-radius:26px;box-shadow:var(--ombre)}
+.intro-photos .ph2{position:absolute;right:0;bottom:0;width:56%;height:52%;object-fit:cover;border-radius:26px;border:8px solid var(--ivoire);box-shadow:var(--ombre)}
+.intro-pastille{position:absolute;left:-14px;bottom:52px;background:#fff;border-radius:18px;box-shadow:var(--ombre2);padding:1rem 1.25rem;display:flex;gap:.85rem;align-items:center;animation:flotte 6s ease-in-out infinite}
+.intro-pastille .rond{width:46px;height:46px;border-radius:50%;background:var(--aqua-clair);display:grid;place-items:center;flex:none}
+.intro-pastille strong{display:block;color:var(--turq);line-height:1.25}
+.intro-pastille small{color:var(--gris)}
+.engagements{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:2.2rem}
+.engagement{background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:1.25rem;transition:transform .3s,box-shadow .3s}
+.engagement:hover{transform:translateY(-5px);box-shadow:var(--ombre2)}
+.engagement h3{font-size:1.08rem;color:var(--turq);margin:.65rem 0 .3rem}
+.engagement p{font-size:.92rem;color:var(--gris)}
+.icone{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--aqua-clair),#fff);display:grid;place-items:center;color:var(--turq2)}
+.icone svg,.rond svg{width:24px;height:24px}
+.note-engagement{margin-top:1.2rem;font-size:.85rem;color:var(--gris);border-left:3px solid var(--lumiere);padding-left:.9rem}
+/* ---------- SERVICES / ONGLETS ---------- */
+.services{padding:6.5rem 0;background:linear-gradient(180deg,#eef6f3,var(--ivoire))}
+.services-tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem}
+.onglets{display:inline-flex;background:#fff;border:1px solid var(--ligne);border-radius:999px;padding:.35rem;box-shadow:var(--ombre2)}
+.onglets button{border:0;background:transparent;font:inherit;font-weight:700;color:var(--gris);padding:.75rem 1.6rem;border-radius:999px;cursor:pointer;transition:.3s}
+.onglets button.actif{background:linear-gradient(135deg,var(--turq),var(--turq2));color:#fff;box-shadow:0 10px 22px rgba(14,124,134,.35)}
+.panneau{display:none;margin-top:3rem}
+.panneau.actif{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;animation:fondu .55s ease}
+@keyframes fondu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.panneau-img{position:relative}
+.panneau-img img{width:100%;height:520px;object-fit:cover;border-radius:28px;box-shadow:var(--ombre)}
+.panneau-img figcaption{position:absolute;left:18px;bottom:18px;background:rgba(7,59,70,.82);color:#fff;backdrop-filter:blur(6px);padding:.65rem 1.1rem;border-radius:999px;font-size:.85rem;font-weight:700}
+.liste-check{list-style:none;margin:1.4rem 0 2rem;display:grid;gap:.8rem}
+.liste-check li{display:flex;gap:.75rem;align-items:flex-start}
+.liste-check li::before{content:"";flex:none;width:24px;height:24px;margin-top:.12rem;border-radius:50%;background:var(--aqua-clair) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e7c86' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5 9.5 18 20 6'/%3E%3C/svg%3E") center/14px no-repeat}
+.cartes-services{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3.5rem}
+.carte-svc{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--ligne);transition:transform .35s,box-shadow .35s}
+.carte-svc:hover{transform:translateY(-8px);box-shadow:var(--ombre)}
+.carte-svc .img-zone{height:200px;overflow:hidden}
+.carte-svc img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.carte-svc:hover img{transform:scale(1.09)}
+.carte-svc .corps{padding:1.5rem}
+.carte-svc h3{font-size:1.28rem;color:var(--turq);margin-bottom:.45rem}
+.carte-svc p{color:var(--gris);font-size:.94rem}
+.carte-svc .lien{display:inline-block;margin-top:1rem;font-weight:800;color:var(--turq2)}
+.carte-svc .lien:hover{text-decoration:underline}
+/* ---------- AVANT / APRES ---------- */
+.avant-apres{padding:6.5rem 0;background:radial-gradient(800px 500px at 85% 0%,#126b7c,var(--turq) 55%,#073b46);color:#fff;overflow:hidden}
+.avant-apres .lead{color:#c8e6e0}
+.avant-apres .titre em{color:#8fe3d4}
+.aa-grille{display:grid;grid-template-columns:.85fr 1.15fr;gap:3.5rem;align-items:center;margin-top:1rem}
+.aa-cadre{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 34px 70px rgba(0,0,0,.35);aspect-ratio:4/3;touch-action:none;cursor:ew-resize;user-select:none}
+.aa-cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.aa-avant{filter:grayscale(.75) brightness(.62) contrast(.92)}
+.aa-apres-zone{position:absolute;inset:0;overflow:hidden;width:58%}
+.aa-apres-zone img{width:100vw;max-width:none}
+.aa-ligne{position:absolute;top:0;bottom:0;left:58%;width:3px;background:#fff;transform:translateX(-50%);box-shadow:0 0 18px rgba(0,0,0,.5)}
+.aa-poignee{position:absolute;top:50%;left:58%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;color:var(--turq);display:grid;place-items:center;font-weight:800;box-shadow:0 12px 28px rgba(0,0,0,.35);font-size:1.05rem}
+.aa-etiquette{position:absolute;top:16px;padding:.4rem 1rem;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(7,59,70,.75);backdrop-filter:blur(5px)}
+.aa-etiquette.g{left:16px}.aa-etiquette.d{right:16px;background:var(--aqua);color:#073b46}
+.aa-points{display:grid;gap:1rem;margin-top:1.8rem}
+.aa-point{display:flex;gap:1rem;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:1.1rem 1.25rem;backdrop-filter:blur(6px)}
+.aa-point strong{color:#8fe3d4}
+.aa-point p{color:#dff3ef;font-size:.94rem}
+.aa-note{margin-top:1.1rem;font-size:.82rem;color:#a9d4cc}
+/* ---------- GALERIE ---------- */
+.galerie{padding:6.5rem 0 5.5rem}
+.galerie-grille{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:1rem;margin-top:2.6rem}
+.galerie-grille figure{border-radius:20px;overflow:hidden;position:relative;cursor:pointer}
+.galerie-grille figure.grand{grid-column:span 2;grid-row:span 2}
+.galerie-grille figure.large{grid-column:span 2}
+.galerie-grille img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.galerie-grille figure:hover img{transform:scale(1.08)}
+.galerie-grille figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem 1.1rem .9rem;color:#fff;font-weight:700;font-size:.92rem;background:linear-gradient(transparent,rgba(7,59,70,.82));opacity:0;transform:translateY(8px);transition:.4s}
+.galerie-grille figure:hover figcaption{opacity:1;transform:none}
+.lightbox{position:fixed;inset:0;z-index:1200;background:rgba(5,38,46,.93);display:none;align-items:center;justify-content:center;padding:4vw}
+.lightbox.ouverte{display:flex}
+.lightbox img{max-width:min(1050px,94vw);max-height:84vh;border-radius:18px;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.lightbox button{position:absolute;top:22px;right:22px;width:50px;height:50px;border-radius:50%;border:0;background:#fff;color:var(--turq);font-size:1.35rem;cursor:pointer;font-weight:700}
+.lightbox p{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:#dff3ef;font-weight:600}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <div class="loader-bulles" id="loaderBulles"></div>
+  <div class="loader-logo">Lustre<span>va</span></div>
+  <div class="loader-sous">Cleaning Services</div>
+  <div class="loader-vague"><i></i></div>
+</div>
+
+<header id="entete">
+  <div class="wrap nav">
+    <a class="logo" href="#accueil">Lustre<span>va</span><small>Cleaning Services</small></a>
+    <nav class="liens" aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#difference">La différence</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#processus">Processus</a>
+      <a href="#zone">Zone desservie</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="tel-header" href="tel:+15142384904">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+        514-238-4904
+      </a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="menu-mobile" id="menuMobile">
+  <a href="#services">Services</a>
+  <a href="#difference">La différence</a>
+  <a href="#galerie">Galerie</a>
+  <a href="#processus">Processus</a>
+  <a href="#zone">Zone desservie</a>
+  <a href="#soumission">Soumission</a>
+  <a class="tel-header" href="tel:+15142384904">514-238-4904</a>
+</div>
+
+<section class="hero" id="accueil">
+  <div class="hero-fond" id="heroFond"></div>
+  <div class="wrap">
+    <span class="hero-badge anim-hero d1"><i></i> Montréal et Rive-Sud — résidentiel et commercial</span>
+    <h1 class="anim-hero d2">Un espace qui <em>respire</em>, une brillance qui se remarque.</h1>
+    <p class="anim-hero d3">Lustreva Cleaning Services prend soin de votre maison, de votre condo et de vos locaux commerciaux : ménage régulier, grand ménage, nettoyage vapeur et remise en état avant ou après un déménagement.</p>
+    <div class="hero-cta anim-hero d4">
+      <a class="btn" href="#soumission">Demander une soumission</a>
+      <a class="btn clair" href="#services">Découvrir les services</a>
+    </div>
+    <div class="hero-preuves anim-hero d5">
+      <span>Reliable &amp; Insured</span>
+      <span>Produits éco selon l'engagement Lustreva</span>
+      <span>Nettoyage vapeur</span>
+      <span>Emménagement / déménagement</span>
+    </div>
+  </div>
+  <aside class="hero-carte anim-hero d5">
+    <h3>Parlez à Lustreva dès aujourd'hui</h3>
+    <p>Un appel suffit pour décrire votre espace et planifier la visite qui vous convient.</p>
+    <a href="tel:+15142384904">514-238-4904 →</a>
+  </aside>
+</section>
+
+<div class="bandeau" aria-hidden="true">
+  <div class="bandeau-piste" id="bandeauPiste">
+    <span>Ménage résidentiel <b>·</b> Nettoyage commercial <b>·</b> Nettoyage vapeur <b>·</b> Grand ménage <b>·</b> Emménagement <b>·</b> Déménagement <b>·</b> Montréal <b>·</b> Rive-Sud <b>·</b></span>
+  </div>
+</div>
+
+<section class="intro" id="apropos">
+  <div class="wrap intro-grille">
+    <div>
+      <span class="eyebrow reveal">Bienvenue chez Lustreva</span>
+      <h2 class="titre reveal rd1">Le propre, fait avec <em>soin</em> — pas à la va-vite.</h2>
+      <p class="lead reveal rd2">Que ce soit pour retrouver une maison apaisante après une semaine chargée ou pour offrir à vos clients des locaux impeccables, Lustreva adapte chaque visite à votre espace, à vos priorités et à votre rythme.</p>
+      <div class="engagements">
+        <article class="engagement reveal rd1">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div>
+          <h3>Reliable &amp; Insured</h3>
+          <p>L'engagement affiché par Lustreva : un service fiable et assuré, pour entrer chez vous en toute confiance.</p>
+        </article>
+        <article class="engagement reveal rd2">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 12-10 1 8-1 14-5 17z"/><path d="M4 21c3-6 7-10 12-13"/></svg></div>
+          <h3>Produits éco</h3>
+          <p>Lustreva met de l'avant des produits éco : un air intérieur plus sain pour votre famille, vos animaux et vos équipes.</p>
+        </article>
+        <article class="engagement reveal rd3">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+          <h3>Attention au détail</h3>
+          <p>Plinthes, interrupteurs, robinetterie, traces sur les vitres : ce sont les finitions qui font la différence.</p>
+        </article>
+        <article class="engagement reveal rd4">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+          <h3>Horaire flexible</h3>
+          <p>Visite unique ou entretien récurrent : on planifie selon votre réalité, à Montréal comme sur la Rive-Sud.</p>
+        </article>
+      </div>
+      <p class="note-engagement reveal">Les mentions « Reliable &amp; Insured » et « produits éco » reprennent les engagements présentés par Lustreva sur son dépliant. Demandez les détails lors de votre soumission.</p>
+    </div>
+    <div class="intro-photos reveal rd2">
+      <img class="ph1" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1400&auto=format&fit=crop" alt="Professionnelle du nettoyage à l'oeuvre dans un intérieur lumineux">
+      <img class="ph2" src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?q=80&w=1100&auto=format&fit=crop" alt="Produits et accessoires de nettoyage prêts à l'emploi">
+      <div class="intro-pastille">
+        <div class="rond"><svg viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><strong>Montréal et Rive-Sud</strong><small>Résidentiel et commercial</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="services-tete">
+      <div>
+        <span class="eyebrow reveal">Nos services</span>
+        <h2 class="titre reveal rd1">Résidentiel ou commercial,<br>le même <em>niveau d'exigence</em>.</h2>
+      </div>
+      <div class="onglets reveal rd2" role="tablist" aria-label="Choisir le type de service">
+        <button class="actif" data-onglet="residentiel" role="tab" aria-selected="true">Résidentiel</button>
+        <button data-onglet="commercial" role="tab" aria-selected="false">Commercial</button>
+      </div>
+    </div>
+
+    <div class="panneau actif" id="panneau-residentiel">
+      <figure class="panneau-img">
+        <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=1500&auto=format&fit=crop" alt="Salon lumineux et impeccable après un ménage résidentiel">
+        <figcaption>Maison, condo et appartement</figcaption>
+      </figure>
+      <div>
+        <h3 class="serif" style="font-size:1.9rem;color:var(--turq)">Retrouvez votre chez-vous, en mieux.</h3>
+        <p class="lead" style="margin-top:.7rem">Un ménage régulier qui suit votre rythme de vie, ou une grande remise en état quand la maison en a vraiment besoin.</p>
+        <ul class="liste-check">
+          <li>Cuisine dégraissée : comptoirs, électroménagers, éviers et robinetterie polis</li>
+          <li>Salles de bain désinfectées : douche, baignoire, toilette, miroirs sans traces</li>
+          <li>Planchers aspirés et lavés, selon le type de surface</li>
+          <li>Poussière sur les meubles, plinthes, cadres et surfaces en hauteur</li>
+          <li>Chambres rafraîchies et espaces de vie remis en ordre</li>
+        </ul>
+        <a class="btn" href="#soumission">Planifier mon ménage</a>
+      </div>
+    </div>
+
+    <div class="panneau" id="panneau-commercial">
+      <figure class="panneau-img">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1500&auto=format&fit=crop" alt="Bureaux modernes propres et accueillants">
+        <figcaption>Bureaux, commerces et locaux</figcaption>
+      </figure>
+      <div>
+        <h3 class="serif" style="font-size:1.9rem;color:var(--turq)">Des locaux qui inspirent confiance.</h3>
+        <p class="lead" style="margin-top:.7rem">Vos clients jugent votre entreprise dès la porte d'entrée. Lustreva garde vos espaces nets, visite après visite.</p>
+        <ul class="liste-check">
+          <li>Bureaux, salles de réunion et aires d'accueil entretenus</li>
+          <li>Sanitaires nettoyés et réapprovisionnés selon l'entente</li>
+          <li>Vitres intérieures, portes et surfaces de contact désinfectées</li>
+          <li>Cuisinettes et aires de pause remises en état</li>
+          <li>Horaire adapté à vos heures d'ouverture</li>
+        </ul>
+        <a class="btn" href="#soumission">Demander une visite d'évaluation</a>
+      </div>
+    </div>
+
+    <div class="cartes-services">
+      <article class="carte-svc reveal rd1">
+        <div class="img-zone"><img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?q=80&w=1100&auto=format&fit=crop" alt="Nettoyage en profondeur d'une surface"></div>
+        <div class="corps">
+          <h3>Nettoyage vapeur</h3>
+          <p>La vapeur déloge la saleté incrustée sur les planchers, les joints et les surfaces lavables, en limitant le recours aux produits chimiques.</p>
+          <a class="lien" href="#soumission">Ajouter à ma demande →</a>
+        </div>
+      </article>
+      <article class="carte-svc reveal rd2">
+        <div class="img-zone"><img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?q=80&w=1100&auto=format&fit=crop" alt="Accessoires de grand ménage soigneusement préparés"></div>
+        <div class="corps">
+          <h3>Grand ménage</h3>
+          <p>Le ménage en profondeur, pièce par pièce : intérieur des électroménagers, armoires, fenêtres, plinthes et tous les recoins oubliés.</p>
+          <a class="lien" href="#soumission">Ajouter à ma demande →</a>
+        </div>
+      </article>
+      <article class="carte-svc reveal rd3">
+        <div class="img-zone"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1100&auto=format&fit=crop" alt="Appartement vide et propre prêt pour un emménagement"></div>
+        <div class="corps">
+          <h3>Emménagement / déménagement</h3>
+          <p>Arrivez dans un logement impeccable ou remettez les clés l'esprit tranquille : cuisine, salles de bain et planchers remis à neuf.</p>
+          <a class="lien" href="#soumission">Ajouter à ma demande →</a>
+        </div>
+      </article>
+      <article class="carte-svc reveal rd1">
+        <div class="img-zone"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&w=1100&auto=format&fit=crop" alt="Cuisine éclatante après nettoyage"></div>
+        <div class="corps">
+          <h3>Ménage régulier</h3>
+          <p>Chaque semaine, aux deux semaines ou chaque mois : une maison constamment propre, sans y penser.</p>
+          <a class="lien" href="#soumission">Ajouter à ma demande →</a>
+        </div>
+      </article>
+      <article class="carte-svc reveal rd2">
+        <div class="img-zone"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1100&auto=format&fit=crop" alt="Espace de travail commercial bien entretenu"></div>
+        <div class="corps">
+          <h3>Entretien commercial</h3>
+          <p>Un entretien planifié pour bureaux et commerces, avec une liste de tâches claire et constante d'une visite à l'autre.</p>
+          <a class="lien" href="#soumission">Ajouter à ma demande →</a>
+        </div>
+      </article>
+      <article class="carte-svc reveal rd3">
+        <div class="img-zone"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1100&auto=format&fit=crop" alt="Salle de bain brillante et sans traces"></div>
+        <div class="corps">
+          <h3>Remise en état ciblée</h3>
+          <p>Après des rénovations, avant de recevoir, ou simplement quand une pièce a besoin d'un coup de neuf : on s'en occupe.</p>
+          <a class="lien" href="#soumission">Ajouter à ma demande →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="avant-apres" id="difference">
+  <div class="wrap">
+    <span class="eyebrow reveal" style="color:#8fe3d4">La différence Lustreva</span>
+    <h2 class="titre reveal rd1">Glissez le curseur,<br>voyez la <em>lumière revenir</em>.</h2>
+    <div class="aa-grille">
+      <div>
+        <p class="lead reveal">Un bon ménage ne se voit pas seulement : il se ressent. L'air semble plus léger, les surfaces réfléchissent la lumière, et chaque pièce redevient un endroit où l'on a envie de rester.</p>
+        <div class="aa-points">
+          <div class="aa-point reveal rd1"><div><strong>Avant</strong><p>Poussière accumulée, traces sur les surfaces, pièces qui semblent plus sombres qu'elles ne le sont.</p></div></div>
+          <div class="aa-point reveal rd2"><div><strong>Après</strong><p>Surfaces nettes, vitres claires, planchers qui brillent : l'espace retrouve sa pleine luminosité.</p></div></div>
+          <div class="aa-point reveal rd3"><div><strong>Le détail qui compte</strong><p>Les finitions — robinetterie polie, plinthes dépoussiérées, coins oubliés — font toute la perception du propre.</p></div></div>
+        </div>
+        <p class="aa-note reveal">Visualisation illustrative du contraste avant / après, réalisée à partir d'une même photo.</p>
+      </div>
+      <div class="aa-cadre reveal rd2" id="aaCadre" role="slider" aria-label="Comparaison avant après" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58" tabindex="0">
+        <img class="aa-avant" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600&auto=format&fit=crop" alt="">
+        <div class="aa-apres-zone" id="aaApres"><img id="aaApresImg" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600&auto=format&fit=crop" alt="Salon lumineux et impeccable"></div>
+        <span class="aa-etiquette g">Avant</span>
+        <span class="aa-etiquette d">Après</span>
+        <div class="aa-ligne" id="aaLigne"></div>
+        <div class="aa-poignee" id="aaPoignee">‹ ›</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="galerie" id="galerie">
+  <div class="wrap">
+    <span class="eyebrow reveal">Galerie</span>
+    <h2 class="titre reveal rd1">Des espaces qui <em>respirent</em> le propre.</h2>
+    <p class="lead reveal rd2">Cuisines éclatantes, salles de bain sans traces, bureaux accueillants : cliquez sur une image pour l'agrandir.</p>
+    <div class="galerie-grille">
+      <figure class="grand reveal" data-legende="Salon lumineux, prêt à recevoir"><img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?q=80&w=1400&auto=format&fit=crop" alt="Salon moderne lumineux"><figcaption>Salon lumineux, prêt à recevoir</figcaption></figure>
+      <figure class="reveal rd1" data-legende="Salle de bain brillante"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?q=80&w=1000&auto=format&fit=crop" alt="Salle de bain moderne et propre"><figcaption>Salle de bain brillante</figcaption></figure>
+      <figure class="reveal rd2" data-legende="Chambre rafraîchie"><img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?q=80&w=1000&auto=format&fit=crop" alt="Chambre propre et apaisante"><figcaption>Chambre rafraîchie</figcaption></figure>
+      <figure class="large reveal rd1" data-legende="Espaces commerciaux accueillants"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=1400&auto=format&fit=crop" alt="Bureaux commerciaux bien entretenus"><figcaption>Espaces commerciaux accueillants</figcaption></figure>
+      <figure class="reveal" data-legende="Cuisine dégraissée et polie"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=1000&auto=format&fit=crop" alt="Cuisine et aire de vie impeccables"><figcaption>Cuisine dégraissée et polie</figcaption></figure>
+      <figure class="reveal rd1" data-legende="Condo prêt pour l'emménagement"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000&auto=format&fit=crop" alt="Condo propre et lumineux"><figcaption>Condo prêt pour l'emménagement</figcaption></figure>
+      <figure class="reveal rd2" data-legende="Douche et robinetterie sans traces"><img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?q=80&w=1000&auto=format&fit=crop" alt="Douche propre avec robinetterie brillante"><figcaption>Douche et robinetterie sans traces</figcaption></figure>
+      <figure class="reveal rd3" data-legende="Maison entretenue avec soin"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop" alt="Maison bien entretenue"><figcaption>Maison entretenue avec soin</figcaption></figure>
+    </div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Image agrandie">
+  <button id="lightboxFermer" aria-label="Fermer">×</button>
+  <img id="lightboxImg" src="" alt="">
+  <p id="lightboxLegende"></p>
+</div>
+
+<style>
+/* ---------- ESTIMATEUR + CHECKLIST ---------- */
+.outils{padding:6.5rem 0;background:linear-gradient(180deg,var(--ivoire),#eef6f3)}
+.outils-grille{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;margin-top:2.8rem}
+.outil{background:#fff;border:1px solid var(--ligne);border-radius:28px;padding:2.2rem;box-shadow:var(--ombre2)}
+.outil h3{font-size:1.55rem;color:var(--turq);margin-bottom:.5rem}
+.outil>p{color:var(--gris);font-size:.95rem;margin-bottom:1.6rem}
+.champ{margin-bottom:1.35rem}
+.champ label{display:block;font-weight:700;font-size:.9rem;margin-bottom:.55rem}
+.champ .valeur{color:var(--turq2);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--turq2);height:28px;cursor:pointer}
+.choix{display:flex;flex-wrap:wrap;gap:.55rem}
+.choix button{font:inherit;font-weight:600;font-size:.9rem;border:2px solid var(--ligne);background:#fff;color:var(--gris);border-radius:999px;padding:.55rem 1.1rem;cursor:pointer;transition:.25s}
+.choix button:hover{border-color:var(--aqua)}
+.choix button.actif{background:var(--turq2);border-color:var(--turq2);color:#fff}
+.resultat{background:linear-gradient(135deg,var(--turq),var(--turq2));color:#fff;border-radius:18px;padding:1.4rem 1.5rem;margin-top:1.6rem}
+.resultat small{text-transform:uppercase;letter-spacing:.14em;font-size:.68rem;font-weight:800;color:#9fe8dc}
+.resultat strong{display:block;font-family:'Fraunces',serif;font-size:1.7rem;line-height:1.2;margin:.3rem 0}
+.resultat p{font-size:.9rem;color:#dff3ef}
+.checklist{list-style:none;display:grid;gap:.65rem}
+.checklist li{display:flex;gap:.8rem;align-items:center;background:var(--ivoire);border:1px solid var(--ligne);border-radius:14px;padding:.85rem 1.05rem;cursor:pointer;transition:.25s;font-weight:600;font-size:.95rem}
+.checklist li:hover{border-color:var(--aqua)}
+.checklist .case{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--turq2);display:grid;place-items:center;color:#fff;font-size:.85rem;transition:.25s}
+.checklist li.fait{color:var(--gris)}
+.checklist li.fait .case{background:var(--aqua) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5 9.5 18 20 6'/%3E%3C/svg%3E") center/15px no-repeat;border-color:var(--aqua)}
+.checklist li.fait span{text-decoration:line-through}
+.progres{height:10px;background:var(--aqua-clair);border-radius:99px;overflow:hidden;margin:1.4rem 0 .6rem}
+.progres i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--aqua),var(--turq2));border-radius:99px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.progres-texte{font-size:.88rem;color:var(--gris);font-weight:600}
+/* ---------- PROCESSUS ---------- */
+.processus{padding:6.5rem 0}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:3rem;counter-reset:etape}
+.etape{background:#fff;border:1px solid var(--ligne);border-radius:var(--r);padding:2rem 1.6rem;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.etape:hover{transform:translateY(-7px);box-shadow:var(--ombre)}
+.etape::before{counter-increment:etape;content:"0" counter(etape);font-family:'Fraunces',serif;font-size:3.4rem;color:var(--aqua-clair);position:absolute;top:.4rem;right:1rem;line-height:1}
+.etape h3{font-size:1.22rem;color:var(--turq);margin:.9rem 0 .45rem;position:relative}
+.etape p{color:var(--gris);font-size:.93rem;position:relative}
+/* ---------- ECO / BANDE IMAGE ---------- */
+.eco{padding:7rem 0;color:#fff;overflow:hidden}
+.eco-fond{position:absolute;inset:-14% 0;background:url('https://images.unsplash.com/photo-1528740561666-dc2479dc08ab?q=80&w=2000&auto=format&fit=crop') center/cover;will-change:transform}
+.eco-fond::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(5,48,58,.92),rgba(11,85,99,.72) 55%,rgba(14,124,134,.35))}
+.eco .wrap{position:relative;z-index:2}
+.eco .lead{color:#dff3ef}
+.eco .titre em{color:#8fe3d4}
+.eco-cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:2.8rem}
+.eco-carte{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(10px);border-radius:20px;padding:1.6rem;transition:transform .3s,background .3s}
+.eco-carte:hover{transform:translateY(-6px);background:rgba(255,255,255,.17)}
+.eco-carte h3{font-size:1.18rem;margin:.8rem 0 .4rem}
+.eco-carte p{color:#dff3ef;font-size:.93rem}
+.eco-carte .icone{background:rgba(255,255,255,.16);color:#8fe3d4}
+/* ---------- ZONE ---------- */
+.zone{padding:6.5rem 0}
+.zone-grille{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.villes{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+.villes span{background:#fff;border:1.5px solid var(--ligne);border-radius:999px;padding:.5rem 1.05rem;font-weight:600;font-size:.9rem;transition:.25s;cursor:default}
+.villes span:hover{background:var(--turq2);border-color:var(--turq2);color:#fff;transform:translateY(-2px)}
+.zone-img{position:relative}
+.zone-img img{width:100%;height:480px;object-fit:cover;border-radius:28px;box-shadow:var(--ombre)}
+.zone-carte{position:absolute;left:20px;bottom:20px;background:rgba(255,253,248,.96);border-radius:18px;padding:1.1rem 1.35rem;box-shadow:var(--ombre2);max-width:300px}
+.zone-carte strong{color:var(--turq);display:block}
+.zone-carte p{font-size:.88rem;color:var(--gris)}
+.zone-carte a{font-weight:800;color:var(--turq2)}
+/* ---------- FAQ ---------- */
+.faq{padding:6rem 0;background:#eef6f3}
+.faq-liste{max-width:820px;margin:2.6rem auto 0;display:grid;gap:.9rem}
+.faq-item{background:#fff;border:1px solid var(--ligne);border-radius:18px;overflow:hidden}
+.faq-item button{width:100%;background:none;border:0;font:inherit;font-weight:700;text-align:left;padding:1.25rem 1.5rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--encre)}
+.faq-item button .signe{flex:none;width:32px;height:32px;border-radius:50%;background:var(--aqua-clair);color:var(--turq);display:grid;place-items:center;font-size:1.15rem;transition:transform .35s}
+.faq-item.ouvert button .signe{transform:rotate(45deg);background:var(--turq2);color:#fff}
+.faq-reponse{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-reponse p{padding:0 1.5rem 1.35rem;color:var(--gris)}
+/* ---------- SOUMISSION ---------- */
+.soumission{padding:6.5rem 0;background:radial-gradient(900px 560px at 10% 0%,#126b7c,var(--turq) 55%,#073b46);color:#fff}
+.soumission .lead{color:#c8e6e0}
+.soumission .titre em{color:#8fe3d4}
+.soum-grille{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.5rem;margin-top:1rem;align-items:start}
+.contact-bloc{display:grid;gap:1rem;margin-top:2rem}
+.contact-ligne{display:flex;gap:1rem;align-items:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:1.1rem 1.3rem;transition:background .3s,transform .3s}
+a.contact-ligne:hover{background:rgba(255,255,255,.16);transform:translateX(5px)}
+.contact-ligne .icone{background:rgba(255,255,255,.15);color:#8fe3d4;flex:none}
+.contact-ligne small{display:block;text-transform:uppercase;letter-spacing:.13em;font-size:.66rem;font-weight:800;color:#9fe8dc}
+.contact-ligne strong{font-size:1.06rem}
+form{background:var(--ivoire2);color:var(--encre);border-radius:28px;padding:2.4rem;box-shadow:0 36px 80px rgba(0,0,0,.32)}
+form h3{font-size:1.6rem;color:var(--turq);margin-bottom:.4rem}
+form .sous{color:var(--gris);font-size:.93rem;margin-bottom:1.7rem}
+.form-grille{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.form-champ{display:grid;gap:.42rem}
+.form-champ.plein{grid-column:1/-1}
+.form-champ label{font-weight:700;font-size:.88rem}
+.form-champ input,.form-champ select,.form-champ textarea{font:inherit;padding:.85rem 1rem;border:1.5px solid var(--ligne);border-radius:13px;background:#fff;color:var(--encre);width:100%;transition:border-color .25s,box-shadow .25s}
+.form-champ input:focus,.form-champ select:focus,.form-champ textarea:focus{outline:none;border-color:var(--turq2);box-shadow:0 0 0 4px rgba(47,191,174,.2)}
+.form-champ textarea{resize:vertical;min-height:110px}
+form .btn{width:100%;justify-content:center;margin-top:1.5rem;font-size:1.02rem;padding:1.05rem}
+.form-note{font-size:.82rem;color:var(--gris);margin-top:1rem;text-align:center}
+.form-succes{display:none;background:var(--aqua-clair);border:1.5px solid var(--aqua);color:var(--turq);border-radius:14px;padding:1.1rem 1.3rem;margin-top:1.3rem;font-weight:600}
+.form-succes.visible{display:block;animation:fondu .5s ease}
+/* ---------- CTA + FOOTER ---------- */
+.cta-final{padding:6rem 0;text-align:center;background:var(--ivoire)}
+.cta-final .titre{max-width:720px;margin-left:auto;margin-right:auto}
+.cta-final .lead{margin:0 auto 2.2rem}
+footer{background:#073b46;color:#c8e6e0;padding:4rem 0 2rem}
+.footer-grille{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:3rem;padding-bottom:2.6rem;border-bottom:1px solid rgba(255,255,255,.14)}
+footer .logo{color:#fff}
+footer p{font-size:.93rem;margin-top:1rem;max-width:340px}
+footer h4{color:#fff;font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:1rem}
+footer ul{list-style:none;display:grid;gap:.6rem;font-size:.94rem}
+footer ul a:hover{color:#8fe3d4}
+.footer-bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-top:1.6rem;font-size:.85rem;color:#8fb8b1}
+.maquette{background:rgba(242,200,121,.14);border:1px solid rgba(242,200,121,.4);color:#f2d9a7;border-radius:12px;padding:.8rem 1.1rem;font-size:.85rem;margin-top:1.6rem}
+.appel-flottant{position:fixed;right:18px;bottom:18px;z-index:800;display:none;align-items:center;gap:.55rem;background:linear-gradient(135deg,var(--turq),var(--turq2));color:#fff;font-weight:800;padding:.95rem 1.4rem;border-radius:999px;box-shadow:0 18px 40px rgba(7,59,70,.45)}
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1020px){
+  .liens{display:none}
+  .burger{display:block}
+  .intro-grille,.panneau.actif,.aa-grille,.outils-grille,.zone-grille,.soum-grille{grid-template-columns:1fr}
+  .cartes-services,.eco-cartes{grid-template-columns:1fr 1fr}
+  .etapes{grid-template-columns:1fr 1fr}
+  .hero-carte{display:none}
+  .galerie-grille{grid-template-columns:1fr 1fr}
+  .footer-grille{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .tel-header{padding:.55rem .85rem;font-size:.9rem}
+  .logo{font-size:1.45rem}
+  .hero{padding-top:7.5rem}
+  .engagements,.cartes-services,.eco-cartes,.etapes,.form-grille{grid-template-columns:1fr}
+  .intro-photos{min-height:400px}
+  .intro-pastille{left:8px;bottom:16px}
+  .panneau-img img{height:330px}
+  .galerie-grille{grid-auto-rows:170px}
+  .galerie-grille figure.grand{grid-column:span 2}
+  form{padding:1.7rem 1.3rem}
+  .outil{padding:1.7rem 1.3rem}
+  .onglets button{padding:.7rem 1.1rem}
+  .appel-flottant{display:inline-flex}
+  .footer-grille{grid-template-columns:1fr}
+  .zone-img img{height:340px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal,.anim-hero{opacity:1;transform:none}
+}
+</style>
+
+<section class="outils" id="preparer">
+  <div class="wrap">
+    <span class="eyebrow reveal">Préparez votre visite</span>
+    <h2 class="titre reveal rd1">Deux petits outils,<br>pour arriver <em>prêt</em>.</h2>
+    <div class="outils-grille">
+      <div class="outil reveal rd1">
+        <h3>Estimez la durée de votre ménage</h3>
+        <p>Indiquez la taille de votre espace et le type de visite : vous obtenez une idée du temps à prévoir. La durée réelle sera confirmée lors de la soumission.</p>
+        <div class="champ">
+          <label>Type de visite</label>
+          <div class="choix" id="choixType">
+            <button class="actif" data-facteur="1">Ménage régulier</button>
+            <button data-facteur="1.7">Grand ménage</button>
+            <button data-facteur="1.5">Nettoyage vapeur</button>
+            <button data-facteur="1.9">Emménagement / déménagement</button>
+          </div>
+        </div>
+        <div class="champ">
+          <label for="pieces">Nombre de pièces : <span class="valeur" id="piecesValeur">5</span></label>
+          <input type="range" id="pieces" min="1" max="14" value="5" step="1">
+        </div>
+        <div class="champ">
+          <label for="sallesBain">Salles de bain : <span class="valeur" id="sallesBainValeur">1</span></label>
+          <input type="range" id="sallesBain" min="1" max="5" value="1" step="1">
+        </div>
+        <div class="champ">
+          <label>État général de l'espace</label>
+          <div class="choix" id="choixEtat">
+            <button data-facteur="0.85">Déjà bien entretenu</button>
+            <button class="actif" data-facteur="1">Entretien normal</button>
+            <button data-facteur="1.35">Besoin d'un vrai coup de neuf</button>
+          </div>
+        </div>
+        <div class="resultat" aria-live="polite">
+          <small>Durée estimée de la visite</small>
+          <strong id="dureeEstimee">Environ 2 h 30</strong>
+          <p id="dureeDetail">Pour un ménage régulier de 5 pièces et 1 salle de bain, en entretien normal.</p>
+        </div>
+      </div>
+      <div class="outil reveal rd2">
+        <h3>Avant notre arrivée</h3>
+        <p>Cochez ce qui est fait : quelques minutes de préparation permettent à l'équipe de se concentrer sur le nettoyage en profondeur.</p>
+        <ul class="checklist" id="checklist">
+          <li><span class="case"></span><span>Dégager les comptoirs de cuisine et de salle de bain</span></li>
+          <li><span class="case"></span><span>Ranger les objets personnels et les jouets au sol</span></li>
+          <li><span class="case"></span><span>Prévoir un accès facile à l'entrée et au stationnement</span></li>
+          <li><span class="case"></span><span>Signaler les surfaces délicates ou les zones prioritaires</span></li>
+          <li><span class="case"></span><span>Mettre les animaux à l'aise dans une pièce fermée, au besoin</span></li>
+          <li><span class="case"></span><span>Préparer la liste de vos demandes particulières</span></li>
+        </ul>
+        <div class="progres"><i id="progresBarre"></i></div>
+        <p class="progres-texte" id="progresTexte">0 sur 6 — on commence quand vous voulez.</p>
+        <a class="btn contour" href="#soumission" style="margin-top:1.3rem">Passer à la soumission</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="processus" id="processus">
+  <div class="wrap">
+    <span class="eyebrow reveal">Comment ça se passe</span>
+    <h2 class="titre reveal rd1">Simple, du premier appel<br>à la <em>dernière finition</em>.</h2>
+    <div class="etapes">
+      <article class="etape reveal rd1">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></div>
+        <h3>Vous nous décrivez l'espace</h3>
+        <p>Par téléphone au 514-238-4904 ou avec le formulaire : type de lieu, taille, priorités et fréquence souhaitée.</p>
+      </article>
+      <article class="etape reveal rd2">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div>
+        <h3>On planifie ensemble</h3>
+        <p>Une date et une plage horaire qui respectent votre horaire, à la maison comme au bureau.</p>
+      </article>
+      <article class="etape reveal rd3">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+        <h3>Lustreva s'en occupe</h3>
+        <p>Nettoyage méthodique, pièce par pièce, avec les produits éco mis de l'avant par l'entreprise.</p>
+      </article>
+      <article class="etape reveal rd4">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h3>Vous profitez du résultat</h3>
+        <p>Un espace net et lumineux, prêt à vivre ou à recevoir vos clients — et la tranquillité d'esprit qui vient avec.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="eco" id="eco">
+  <div class="eco-fond" id="ecoFond"></div>
+  <div class="wrap">
+    <span class="eyebrow reveal" style="color:#8fe3d4">L'engagement Lustreva</span>
+    <h2 class="titre reveal rd1">Propre pour vos espaces,<br><em>doux</em> pour votre intérieur.</h2>
+    <p class="lead reveal rd2">Sur son dépliant, Lustreva se présente comme « Reliable &amp; Insured » et met de l'avant des produits éco. Voici ce que ces engagements signifient pour vous, au quotidien.</p>
+    <div class="eco-cartes">
+      <article class="eco-carte reveal rd1">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 12-10 1 8-1 14-5 17z"/><path d="M4 21c3-6 7-10 12-13"/></svg></div>
+        <h3>Produits éco</h3>
+        <p>Des produits choisis pour nettoyer efficacement tout en ménageant l'air intérieur, les surfaces et les occupants sensibles.</p>
+      </article>
+      <article class="eco-carte reveal rd2">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div>
+        <h3>Fiable et assuré</h3>
+        <p>« Reliable &amp; Insured » : l'engagement affiché par Lustreva pour que vous confiez vos clés et vos locaux en confiance.</p>
+      </article>
+      <article class="eco-carte reveal rd3">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M7 2v2M11 2v2"/></svg></div>
+        <h3>La vapeur en renfort</h3>
+        <p>Le nettoyage vapeur déloge la saleté incrustée avec la chaleur de l'eau, un complément naturel aux produits éco.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="zone" id="zone">
+  <div class="wrap zone-grille">
+    <div>
+      <span class="eyebrow reveal">Zone desservie</span>
+      <h2 class="titre reveal rd1">Montréal et la Rive-Sud,<br><em>près de chez vous</em>.</h2>
+      <p class="lead reveal rd2">Lustreva Cleaning Services dessert Montréal et la Rive-Sud, pour les résidences comme pour les commerces. Votre secteur n'apparaît pas ci-dessous ? Appelez-nous : selon l'horaire et le type de visite, un déplacement peut être possible.</p>
+      <div class="villes reveal rd3">
+        <span>Montréal</span><span>Longueuil</span><span>Brossard</span><span>Saint-Hubert</span>
+        <span>Greenfield Park</span><span>LeMoyne</span><span>Saint-Lambert</span><span>Boucherville</span>
+        <span>Sainte-Julie</span><span>Saint-Bruno-de-Montarville</span><span>La Prairie</span><span>Candiac</span>
+        <span>Saint-Constant</span><span>Delson</span><span>Châteauguay</span><span>Verdun</span>
+        <span>Le Plateau-Mont-Royal</span><span>Rosemont</span><span>Saint-Henri</span><span>Griffintown</span>
+      </div>
+    </div>
+    <div class="zone-img reveal rd2">
+      <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?q=80&w=1500&auto=format&fit=crop" alt="Matériel de nettoyage professionnel prêt pour la route">
+      <div class="zone-carte">
+        <strong>Un doute sur votre secteur ?</strong>
+        <p>Un appel de deux minutes suffit pour vérifier.</p>
+        <a href="tel:+15142384904">514-238-4904 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div style="text-align:center">
+      <span class="eyebrow reveal" style="justify-content:center">Questions fréquentes</span>
+      <h2 class="titre reveal rd1">Ce que les clients <em>demandent</em> souvent</h2>
+    </div>
+    <div class="faq-liste">
+      <div class="faq-item reveal">
+        <button type="button">Quels types d'espaces nettoyez-vous ?<span class="signe">+</span></button>
+        <div class="faq-reponse"><p>Des résidences — maisons, condos et appartements — ainsi que des espaces commerciaux comme des bureaux et des commerces, à Montréal et sur la Rive-Sud.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button">Offrez-vous le nettoyage avant ou après un déménagement ?<span class="signe">+</span></button>
+        <div class="faq-reponse"><p>Oui. Le service d'emménagement et de déménagement couvre la cuisine, les salles de bain, les planchers et les surfaces, pour arriver dans un logement impeccable ou remettre les clés l'esprit tranquille.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button">En quoi consiste le nettoyage vapeur ?<span class="signe">+</span></button>
+        <div class="faq-reponse"><p>La vapeur chaude déloge la saleté incrustée sur les planchers, les joints et plusieurs surfaces lavables. C'est un complément efficace qui limite le recours aux produits chimiques. Demandez si votre surface s'y prête lors de la soumission.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button">Utilisez-vous des produits éco ?<span class="signe">+</span></button>
+        <div class="faq-reponse"><p>C'est l'engagement mis de l'avant par Lustreva sur son dépliant, avec la mention « Reliable &amp; Insured ». Si vous avez des sensibilités particulières ou des produits précis à éviter, mentionnez-le dans votre demande : l'équipe en tiendra compte.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button">Puis-je demander un ménage récurrent ?<span class="signe">+</span></button>
+        <div class="faq-reponse"><p>Oui, le ménage régulier peut être planifié selon le rythme qui vous convient — par exemple chaque semaine, aux deux semaines ou chaque mois — pour la maison comme pour les locaux commerciaux.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button">Comment obtenir une soumission ?<span class="signe">+</span></button>
+        <div class="faq-reponse"><p>Appelez au 514-238-4904, écrivez à lustreva.cleaning@gmail.com ou remplissez le formulaire ci-dessous en décrivant votre espace et le type de visite souhaité. Plus la description est précise, plus la réponse sera juste.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soumission" id="soumission">
+  <div class="wrap">
+    <span class="eyebrow reveal" style="color:#8fe3d4">Demande de soumission</span>
+    <h2 class="titre reveal rd1">Parlez-nous de <em>votre espace</em>.</h2>
+    <div class="soum-grille">
+      <div>
+        <p class="lead reveal">Décrivez votre maison, votre condo ou vos locaux, le type de nettoyage souhaité et vos priorités. Lustreva vous reviendra pour planifier la suite.</p>
+        <div class="contact-bloc">
+          <a class="contact-ligne reveal rd1" href="tel:+15142384904">
+            <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></div>
+            <div><small>Téléphone</small><strong>514-238-4904</strong></div>
+          </a>
+          <a class="contact-ligne reveal rd2" href="mailto:lustreva.cleaning@gmail.com">
+            <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+            <div><small>Courriel</small><strong>lustreva.cleaning@gmail.com</strong></div>
+          </a>
+          <div class="contact-ligne reveal rd3">
+            <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><small>Zone desservie</small><strong>Montréal et Rive-Sud</strong></div>
+          </div>
+          <div class="contact-ligne reveal rd4">
+            <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div>
+            <div><small>Engagement affiché</small><strong>Reliable &amp; Insured — produits éco</strong></div>
+          </div>
+        </div>
+      </div>
+      <form id="formSoumission" class="reveal rd2" novalidate>
+        <h3>Demande de soumission</h3>
+        <p class="sous">Quelques informations suffisent pour préparer votre visite. Aucune obligation de votre part.</p>
+        <div class="form-grille">
+          <div class="form-champ">
+            <label for="nom">Nom complet *</label>
+            <input id="nom" name="nom" type="text" placeholder="Votre nom" required autocomplete="name">
+          </div>
+          <div class="form-champ">
+            <label for="telephone">Téléphone *</label>
+            <input id="telephone" name="telephone" type="tel" placeholder="514-000-0000" required autocomplete="tel">
+          </div>
+          <div class="form-champ plein">
+            <label for="courriel">Courriel</label>
+            <input id="courriel" name="courriel" type="email" placeholder="vous@exemple.ca" autocomplete="email">
+          </div>
+          <div class="form-champ">
+            <label for="typeEspace">Type d'espace</label>
+            <select id="typeEspace" name="typeEspace">
+              <option>Maison</option>
+              <option>Condo / appartement</option>
+              <option>Bureau</option>
+              <option>Commerce / local</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="form-champ">
+            <label for="typeService">Service souhaité</label>
+            <select id="typeService" name="typeService">
+              <option>Ménage régulier</option>
+              <option>Grand ménage</option>
+              <option>Nettoyage vapeur</option>
+              <option>Emménagement</option>
+              <option>Déménagement</option>
+              <option>Entretien commercial</option>
+              <option>Remise en état ciblée</option>
+            </select>
+          </div>
+          <div class="form-champ">
+            <label for="ville">Ville / secteur</label>
+            <input id="ville" name="ville" type="text" placeholder="Ex. : Brossard">
+          </div>
+          <div class="form-champ">
+            <label for="frequence">Fréquence souhaitée</label>
+            <select id="frequence" name="frequence">
+              <option>Visite unique</option>
+              <option>Chaque semaine</option>
+              <option>Aux deux semaines</option>
+              <option>Chaque mois</option>
+              <option>À discuter</option>
+            </select>
+          </div>
+          <div class="form-champ">
+            <label for="dateSouhaitee">Date souhaitée</label>
+            <input id="dateSouhaitee" name="dateSouhaitee" type="date">
+          </div>
+          <div class="form-champ">
+            <label for="taille">Taille approximative</label>
+            <select id="taille" name="taille">
+              <option>Studio / 3 et demi</option>
+              <option>4 et demi / 5 et demi</option>
+              <option>Maison — 3 chambres ou moins</option>
+              <option>Maison — 4 chambres et plus</option>
+              <option>Local commercial</option>
+            </select>
+          </div>
+          <div class="form-champ plein">
+            <label for="message">Vos priorités et demandes particulières</label>
+            <textarea id="message" name="message" placeholder="Ex. : insister sur la cuisine et les salles de bain, présence d'un chien, surfaces délicates à signaler..."></textarea>
+          </div>
+        </div>
+        <button class="btn" type="submit">Envoyer ma demande</button>
+        <div class="form-succes" id="formSucces" role="status"></div>
+        <p class="form-note">Maquette de démonstration : ce formulaire n'envoie pas encore de message. Pour joindre Lustreva, appelez au 514-238-4904 ou écrivez à lustreva.cleaning@gmail.com.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="wrap">
+    <span class="eyebrow reveal" style="justify-content:center">Lustreva Cleaning Services</span>
+    <h2 class="titre reveal rd1">Votre espace mérite de <em>briller</em> à nouveau.</h2>
+    <p class="lead reveal rd2">Maison, condo ou locaux commerciaux, à Montréal et sur la Rive-Sud : un appel suffit pour commencer.</p>
+    <div class="reveal rd3" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center">
+      <a class="btn" href="tel:+15142384904">Appeler le 514-238-4904</a>
+      <a class="btn contour" href="#soumission">Remplir le formulaire</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grille">
+      <div>
+        <a class="logo" href="#accueil">Lustre<span>va</span><small>Cleaning Services</small></a>
+        <p>Nettoyage résidentiel et commercial à Montréal et sur la Rive-Sud. Ménage régulier, grand ménage, nettoyage vapeur, emménagement et déménagement.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Ménage résidentiel</a></li>
+          <li><a href="#services">Nettoyage commercial</a></li>
+          <li><a href="#services">Nettoyage vapeur</a></li>
+          <li><a href="#services">Grand ménage</a></li>
+          <li><a href="#services">Emménagement / déménagement</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+15142384904">514-238-4904</a></li>
+          <li><a href="mailto:lustreva.cleaning@gmail.com">lustreva.cleaning@gmail.com</a></li>
+          <li>Montréal et Rive-Sud</li>
+          <li><a href="#soumission">Demande de soumission</a></li>
+          <li><a href="#faq">Questions fréquentes</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="maquette">Maquette de démonstration réalisée pour présenter un concept de site web à Lustreva Cleaning Services. Les photos sont des images d'illustration. Les mentions « Reliable &amp; Insured » et « produits éco » reprennent les engagements présentés par l'entreprise sur son dépliant.</p>
+    <div class="footer-bas">
+      <span>© <span id="annee"></span> Lustreva Cleaning Services — Montréal et Rive-Sud</span>
+      <span>514-238-4904 · lustreva.cleaning@gmail.com</span>
+    </div>
+  </div>
+</footer>
+<a class="appel-flottant" href="tel:+15142384904">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+  514-238-4904
+</a>
+
+<script>
+(function(){
+  "use strict";
+  /* ---------- LOADER : bulles + sortie garantie ---------- */
+  var loader = document.getElementById('loader');
+  var bulles = document.getElementById('loaderBulles');
+  if (bulles) {
+    for (var i = 0; i < 26; i++) {
+      var b = document.createElement('i');
+      var taille = 6 + Math.random() * 26;
+      b.style.width = taille + 'px';
+      b.style.height = taille + 'px';
+      b.style.left = (Math.random() * 100) + '%';
+      b.style.animationDuration = (1.6 + Math.random() * 2.2) + 's';
+      b.style.animationDelay = (Math.random() * 0.9) + 's';
+      bulles.appendChild(b);
+    }
+  }
+  var loaderFerme = false;
+  function fermerLoader(){
+    if (loaderFerme || !loader) return;
+    loaderFerme = true;
+    loader.classList.add('fini');
+    setTimeout(function(){ if (loader.parentNode) loader.parentNode.removeChild(loader); }, 750);
+  }
+  window.addEventListener('load', function(){ setTimeout(fermerLoader, 1150); });
+  setTimeout(fermerLoader, 2400); /* failsafe : jamais bloqué sur le loader */
+
+  /* ---------- BANDEAU : duplication pour boucle continue ---------- */
+  var piste = document.getElementById('bandeauPiste');
+  if (piste) piste.innerHTML += piste.innerHTML;
+
+  /* ---------- HEADER + PARALLAXE ---------- */
+  var entete = document.getElementById('entete');
+  var heroFond = document.getElementById('heroFond');
+  var ecoFond = document.getElementById('ecoFond');
+  var ticking = false;
+  function surDefilement(){
+    var y = window.scrollY || window.pageYOffset;
+    if (entete) entete.classList.toggle('defile', y > 60);
+    if (heroFond && y < window.innerHeight * 1.2) {
+      heroFond.style.transform = 'translateY(' + (y * 0.32) + 'px) scale(1.05)';
+    }
+    if (ecoFond) {
+      var rect = ecoFond.parentElement.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        var progression = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+        ecoFond.style.transform = 'translateY(' + ((progression - 0.5) * 90) + 'px)';
+      }
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking) { ticking = true; window.requestAnimationFrame(surDefilement); }
+  }, { passive: true });
+  surDefilement();
+
+  /* ---------- MENU MOBILE ---------- */
+  var burger = document.getElementById('burger');
+  var menuMobile = document.getElementById('menuMobile');
+  if (burger && menuMobile) {
+    burger.addEventListener('click', function(){
+      var ouvert = menuMobile.classList.toggle('ouvert');
+      document.body.style.overflow = ouvert ? 'hidden' : '';
+    });
+    menuMobile.querySelectorAll('a').forEach(function(lien){
+      lien.addEventListener('click', function(){
+        menuMobile.classList.remove('ouvert');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+
+  /* ---------- RÉVÉLATIONS AU DÉFILEMENT ---------- */
+  var observateur = new IntersectionObserver(function(entrees){
+    entrees.forEach(function(entree){
+      if (entree.isIntersecting) {
+        entree.target.classList.add('visible');
+        observateur.unobserve(entree.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el){ observateur.observe(el); });
+
+  /* ---------- ONGLETS SERVICES ---------- */
+  var boutonsOnglets = document.querySelectorAll('[data-onglet]');
+  boutonsOnglets.forEach(function(bouton){
+    bouton.addEventListener('click', function(){
+      boutonsOnglets.forEach(function(b){
+        b.classList.toggle('actif', b === bouton);
+        b.setAttribute('aria-selected', b === bouton ? 'true' : 'false');
+      });
+      document.querySelectorAll('.panneau').forEach(function(p){
+        p.classList.toggle('actif', p.id === 'panneau-' + bouton.getAttribute('data-onglet'));
+      });
+    });
+  });
+
+  /* ---------- AVANT / APRÈS ---------- */
+  var cadre = document.getElementById('aaCadre');
+  var zoneApres = document.getElementById('aaApres');
+  var imgApres = document.getElementById('aaApresImg');
+  var ligne = document.getElementById('aaLigne');
+  var poignee = document.getElementById('aaPoignee');
+  function ajusterApres(){
+    if (cadre && imgApres) imgApres.style.width = cadre.clientWidth + 'px';
+  }
+  function placerCurseur(pourcentage){
+    pourcentage = Math.max(4, Math.min(96, pourcentage));
+    if (zoneApres) zoneApres.style.width = pourcentage + '%';
+    if (ligne) ligne.style.left = pourcentage + '%';
+    if (poignee) poignee.style.left = pourcentage + '%';
+    if (cadre) cadre.setAttribute('aria-valuenow', Math.round(pourcentage));
+  }
+  if (cadre) {
+    var glisse = false;
+    function depuisEvenement(e){
+      var rect = cadre.getBoundingClientRect();
+      var x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+      placerCurseur((x / rect.width) * 100);
+    }
+    cadre.addEventListener('pointerdown', function(e){ glisse = true; cadre.setPointerCapture(e.pointerId); depuisEvenement(e); });
+    cadre.addEventListener('pointermove', function(e){ if (glisse) depuisEvenement(e); });
+    cadre.addEventListener('pointerup', function(){ glisse = false; });
+    cadre.addEventListener('pointercancel', function(){ glisse = false; });
+    cadre.addEventListener('keydown', function(e){
+      var actuel = parseFloat(cadre.getAttribute('aria-valuenow')) || 58;
+      if (e.key === 'ArrowLeft') { placerCurseur(actuel - 4); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { placerCurseur(actuel + 4); e.preventDefault(); }
+    });
+    window.addEventListener('resize', ajusterApres);
+    ajusterApres();
+    /* Petit mouvement d'invitation quand la section devient visible */
+    var dejaAnime = false;
+    new IntersectionObserver(function(entrees){
+      if (entrees[0].isIntersecting && !dejaAnime) {
+        dejaAnime = true;
+        var debut = null;
+        function animer(t){
+          if (!debut) debut = t;
+          var p = Math.min(1, (t - debut) / 1400);
+          placerCurseur(58 + Math.sin(p * Math.PI * 2) * 16 * (1 - p));
+          if (p < 1) window.requestAnimationFrame(animer);
+          else placerCurseur(58);
+        }
+        window.requestAnimationFrame(animer);
+      }
+    }, { threshold: 0.4 }).observe(cadre);
+  }
+
+  /* ---------- LIGHTBOX GALERIE ---------- */
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxLegende = document.getElementById('lightboxLegende');
+  function fermerLightbox(){
+    if (lightbox) lightbox.classList.remove('ouverte');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.galerie-grille figure').forEach(function(figure){
+    figure.addEventListener('click', function(){
+      var img = figure.querySelector('img');
+      if (!img || !lightbox) return;
+      lightboxImg.src = img.src.replace('w=1000', 'w=1600').replace('w=1400', 'w=1600');
+      lightboxImg.alt = img.alt;
+      lightboxLegende.textContent = figure.getAttribute('data-legende') || '';
+      lightbox.classList.add('ouverte');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  var fermerBtn = document.getElementById('lightboxFermer');
+  if (fermerBtn) fermerBtn.addEventListener('click', fermerLightbox);
+  if (lightbox) lightbox.addEventListener('click', function(e){ if (e.target === lightbox) fermerLightbox(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') fermerLightbox(); });
+
+  /* ---------- ESTIMATEUR DE DURÉE (sans prix) ---------- */
+  var pieces = document.getElementById('pieces');
+  var sallesBain = document.getElementById('sallesBain');
+  var facteurType = 1, facteurEtat = 1, nomType = 'ménage régulier', nomEtat = 'entretien normal';
+  function brancherChoix(id, rappel){
+    var conteneur = document.getElementById(id);
+    if (!conteneur) return;
+    conteneur.querySelectorAll('button').forEach(function(bouton){
+      bouton.addEventListener('click', function(){
+        conteneur.querySelectorAll('button').forEach(function(b){ b.classList.toggle('actif', b === bouton); });
+        rappel(parseFloat(bouton.getAttribute('data-facteur')), bouton.textContent.trim().toLowerCase());
+        calculerDuree();
+      });
+    });
+  }
+  brancherChoix('choixType', function(f, nom){ facteurType = f; nomType = nom; });
+  brancherChoix('choixEtat', function(f, nom){ facteurEtat = f; nomEtat = nom; });
+  function formaterDuree(minutes){
+    minutes = Math.round(minutes / 15) * 15;
+    var h = Math.floor(minutes / 60), m = minutes % 60;
+    if (h === 0) return 'Environ ' + m + ' minutes';
+    return 'Environ ' + h + ' h' + (m ? ' ' + (m < 10 ? '0' : '') + m : '');
+  }
+  function calculerDuree(){
+    if (!pieces || !sallesBain) return;
+    var nbPieces = parseInt(pieces.value, 10);
+    var nbBains = parseInt(sallesBain.value, 10);
+    document.getElementById('piecesValeur').textContent = nbPieces;
+    document.getElementById('sallesBainValeur').textContent = nbBains;
+    var minutes = (45 + nbPieces * 22 + nbBains * 35) * facteurType * facteurEtat;
+    document.getElementById('dureeEstimee').textContent = formaterDuree(minutes);
+    document.getElementById('dureeDetail').textContent =
+      'Pour un ' + nomType + ' de ' + nbPieces + (nbPieces > 1 ? ' pièces' : ' pièce') +
+      ' et ' + nbBains + (nbBains > 1 ? ' salles de bain' : ' salle de bain') +
+      ', état : ' + nomEtat + '. Durée indicative, confirmée lors de la soumission.';
+  }
+  if (pieces) pieces.addEventListener('input', calculerDuree);
+  if (sallesBain) sallesBain.addEventListener('input', calculerDuree);
+  calculerDuree();
+
+  /* ---------- CHECKLIST DE PRÉPARATION ---------- */
+  var items = document.querySelectorAll('#checklist li');
+  var barre = document.getElementById('progresBarre');
+  var progresTexte = document.getElementById('progresTexte');
+  function majChecklist(){
+    var faits = document.querySelectorAll('#checklist li.fait').length;
+    if (barre) barre.style.width = (items.length ? (faits / items.length) * 100 : 0) + '%';
+    if (progresTexte) {
+      progresTexte.textContent = faits + ' sur ' + items.length + ' — ' +
+        (faits === 0 ? 'on commence quand vous voulez.' :
+         faits === items.length ? 'tout est prêt, belle visite en perspective.' :
+         'beau travail, il ne reste presque rien.');
+    }
+  }
+  items.forEach(function(item){
+    item.addEventListener('click', function(){
+      item.classList.toggle('fait');
+      item.querySelector('.case').textContent = '';
+      majChecklist();
+    });
+  });
+  majChecklist();
+
+  /* ---------- FAQ ACCORDÉON ---------- */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var bouton = item.querySelector('button');
+    var reponse = item.querySelector('.faq-reponse');
+    bouton.addEventListener('click', function(){
+      var ouvert = item.classList.contains('ouvert');
+      document.querySelectorAll('.faq-item.ouvert').forEach(function(autre){
+        autre.classList.remove('ouvert');
+        autre.querySelector('.faq-reponse').style.maxHeight = '0px';
+      });
+      if (!ouvert) {
+        item.classList.add('ouvert');
+        reponse.style.maxHeight = reponse.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ---------- FORMULAIRE (maquette) ---------- */
+  var formulaire = document.getElementById('formSoumission');
+  if (formulaire) {
+    formulaire.addEventListener('submit', function(e){
+      e.preventDefault();
+      var nom = document.getElementById('nom').value.trim();
+      var telephone = document.getElementById('telephone').value.trim();
+      var succes = document.getElementById('formSucces');
+      if (!nom || !telephone) {
+        succes.textContent = 'Veuillez indiquer au moins votre nom et votre numéro de téléphone pour que Lustreva puisse vous joindre.';
+        succes.classList.add('visible');
+        return;
+      }
+      var service = document.getElementById('typeService').value;
+      succes.textContent = 'Merci ' + nom.split(' ')[0] + ' ! Votre demande (' + service.toLowerCase() + ') est prête. Maquette de démonstration : pour l\'envoyer réellement, appelez au 514-238-4904 ou écrivez à lustreva.cleaning@gmail.com.';
+      succes.classList.add('visible');
+      succes.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  var annee = document.getElementById('annee');
+  if (annee) annee.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
