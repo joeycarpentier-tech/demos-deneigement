@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSD Maçonnerie inc. — Maçonnerie à Sherbrooke, Estrie et Centre-du-Québec</title>
+<meta name="description" content="JSD Maçonnerie inc. à Sherbrooke : rénovation, restauration de bâtiment ancestral, construction neuve, rejointoiement, cheminée, foyer, allège, linteau et ventre-de-bœuf. Résidentiel et commercial en Estrie et au Centre-du-Québec. RBQ 5862-9734-01.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --anthracite:#17140f;--charbon:#201c16;--panneau:#262119;--panneau2:#2e2820;
+  --ligne:#3d362b;--calcaire:#ece3d2;--sable:#cfc2a8;--gris:#a89c87;
+  --terre:#c0532b;--terre2:#d97a45;--cuivre:#c98a52;--mortier:#8f8474;
+  --radius:18px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--anthracite);color:var(--calcaire);font-family:'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+::selection{background:var(--terre);color:#fff7ec}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin:0 auto}
+h1,h2,h3{line-height:1.12;letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--cuivre);letter-spacing:.3em;text-transform:uppercase;font-size:11px;font-weight:700}
+.eyebrow:before{content:'';width:34px;height:2px;background:var(--terre)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--terre),var(--terre2));color:#fff6ea;font-weight:800;padding:15px 26px;border-radius:99px;font-size:15px;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:0 8px 30px rgba(192,83,43,.38)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(192,83,43,.5)}
+.btn-ghost{background:rgba(23,20,15,.45);color:var(--calcaire);border:1px solid rgba(236,227,210,.45);box-shadow:none;backdrop-filter:blur(6px)}
+.btn-ghost:hover{border-color:var(--terre2);color:var(--terre2)}
+section{padding:96px 0}
+.sec-head{max-width:740px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(30px,4.6vw,46px);margin:14px 0 12px}
+.sec-head p{color:var(--gris);font-size:17px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+/* joint de mortier décoratif */
+.joint{height:14px;background:
+  repeating-linear-gradient(90deg,transparent 0 58px,rgba(236,227,210,.14) 58px 60px),
+  linear-gradient(180deg,transparent 6px,rgba(236,227,210,.14) 6px 8px,transparent 8px);
+  opacity:.7}
+/* ============ LOADER : les briques s'assemblent ============ */
+#loader{position:fixed;inset:0;z-index:300;background:#100e0a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .65s ease,visibility .65s;overflow:hidden}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+#loader:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 42%,rgba(192,83,43,.16),transparent 70%)}
+.loader-core{position:relative;z-index:2;text-align:center;padding:0 20px}
+.brickwall{width:190px;margin:0 auto 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.brickwall i{display:block;height:22px;border-radius:3px;background:linear-gradient(135deg,var(--terre2),var(--terre));opacity:0;transform:translateY(-46px) rotate(-4deg);animation:brickDrop .55s cubic-bezier(.2,1.4,.4,1) forwards;box-shadow:inset 0 -3px 0 rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.18)}
+.brickwall i.stone{background:linear-gradient(135deg,#9b8f78,#6f6450)}
+.brickwall i:nth-child(1){animation-delay:.02s}.brickwall i:nth-child(2){animation-delay:.09s}
+.brickwall i:nth-child(3){animation-delay:.16s}.brickwall i:nth-child(4){animation-delay:.23s}
+.brickwall i:nth-child(5){animation-delay:.30s}.brickwall i:nth-child(6){animation-delay:.37s}
+.brickwall i:nth-child(7){animation-delay:.44s}.brickwall i:nth-child(8){animation-delay:.51s}
+.brickwall i:nth-child(9){animation-delay:.58s}.brickwall i:nth-child(10){animation-delay:.65s}
+.brickwall i:nth-child(11){animation-delay:.72s}.brickwall i:nth-child(12){animation-delay:.79s}
+@keyframes brickDrop{to{opacity:1;transform:translateY(0) rotate(0)}}
+.loader-name{font-size:clamp(34px,8vw,54px);font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.loader-name span{color:var(--terre2)}
+.loader-sub{color:var(--gris);letter-spacing:.36em;text-transform:uppercase;font-size:11px;margin-top:8px}
+.loader-bar{width:min(300px,72vw);height:4px;background:#2b251c;border-radius:99px;overflow:hidden;margin:24px auto 0}
+.loader-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--terre),var(--cuivre));border-radius:99px;animation:loadFill 1.5s ease forwards}
+@keyframes loadFill{to{width:100%}}
+/* ============ HEADER ============ */
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(23,20,15,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:17px;white-space:nowrap}
+.logo svg{width:38px;height:38px;flex:none}
+.logo span{color:var(--terre2)}
+.logo small{display:block;font-size:9px;letter-spacing:.3em;color:var(--gris);font-weight:700}
+nav{display:flex;gap:26px;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--gris);font-weight:600}
+nav a{position:relative;padding:4px 0;transition:color .25s}
+nav a:after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--terre);transition:width .3s}
+nav a:hover{color:var(--calcaire)}nav a:hover:after{width:100%}
+.header-cta{background:var(--terre);color:#fff6ea;font-weight:800;padding:11px 18px;border-radius:99px;font-size:14px;white-space:nowrap;transition:transform .25s,box-shadow .25s;box-shadow:0 6px 24px rgba(192,83,43,.35)}
+.header-cta:hover{transform:translateY(-2px)}
+.burger{display:none;background:none;border:1px solid var(--ligne);border-radius:10px;width:44px;height:44px;cursor:pointer;flex:none}
+.burger i{display:block;width:20px;height:2px;background:var(--calcaire);margin:4px auto;transition:.3s}
+/* ============ HERO ============ */
+.hero{min-height:100svh;display:flex;align-items:flex-end;position:relative;padding:150px 0 84px}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg img{width:100%;height:118%;object-fit:cover;transform:scale(1.08);animation:heroZoom 11s ease forwards;will-change:transform}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero-bg:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,20,15,.72),rgba(23,20,15,.18) 42%,rgba(23,20,15,.97) 92%),linear-gradient(90deg,rgba(23,20,15,.85),transparent 70%)}
+.hero-in{position:relative;z-index:2;width:min(1180px,92%);margin:0 auto}
+.hero h1{font-size:clamp(40px,7.2vw,82px);font-weight:900;text-transform:uppercase;margin:18px 0 18px;max-width:13ch}
+.hero h1 em{font-style:normal;color:transparent;background:linear-gradient(92deg,var(--terre2),var(--cuivre));-webkit-background-clip:text;background-clip:text}
+.hero p.lead{font-size:clamp(16px,2.2vw,20px);color:#e2d8c4;max-width:580px;margin-bottom:32px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.hero-facts{display:flex;gap:0;flex-wrap:wrap;border-top:1px solid rgba(236,227,210,.22)}
+.hero-facts div{padding:18px 30px 4px 0;margin-right:30px}
+.hero-facts b{display:block;font-size:19px;color:var(--calcaire)}
+.hero-facts span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+/* ============ MARQUEE ============ */
+.marquee{border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);background:var(--charbon);overflow:hidden;padding:16px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marquee 34s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sable);white-space:nowrap}
+.marquee-track span:after{content:'';width:26px;height:11px;border-radius:2px;background:linear-gradient(135deg,var(--terre2),var(--terre));box-shadow:inset 0 -2px 0 rgba(0,0,0,.3)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* ============ SERVICES ============ */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc{background:linear-gradient(165deg,var(--panneau2),var(--panneau));border:1px solid var(--ligne);border-radius:var(--radius);padding:28px 24px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.svc:before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--terre),var(--cuivre));transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.svc:hover{transform:translateY(-5px);border-color:#574c3a}
+.svc:hover:before{transform:scaleX(1)}
+.svc .ico{width:52px;height:52px;border-radius:14px;background:rgba(192,83,43,.14);border:1px solid rgba(217,122,69,.35);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.svc .ico svg{width:27px;height:27px;stroke:var(--terre2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{font-size:18px;margin-bottom:8px}
+.svc p{color:var(--gris);font-size:14.5px}
+/* ============ SÉLECTEUR DE TRAVAIL ============ */
+.selector{background:var(--charbon);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.chip{background:var(--panneau);border:1px solid var(--ligne);color:var(--sable);font-weight:700;font-size:14px;padding:11px 19px;border-radius:99px;cursor:pointer;transition:.25s;font-family:inherit}
+.chip:hover{border-color:var(--terre2);color:var(--calcaire)}
+.chip.on{background:linear-gradient(135deg,var(--terre),var(--terre2));border-color:transparent;color:#fff6ea;box-shadow:0 8px 24px rgba(192,83,43,.35)}
+.sel-panel{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:stretch}
+.sel-img{border-radius:var(--radius);overflow:hidden;border:1px solid var(--ligne);min-height:320px;position:relative}
+.sel-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:opacity .45s ease,transform 6s ease}
+.sel-img img.swap{opacity:0;transform:scale(1.06)}
+.sel-body{background:linear-gradient(165deg,var(--panneau2),var(--panneau));border:1px solid var(--ligne);border-radius:var(--radius);padding:34px}
+.sel-body h3{font-size:26px;margin-bottom:12px}
+.sel-body p{color:var(--gris);margin-bottom:18px}
+.sel-body ul{list-style:none;margin-bottom:26px}
+.sel-body li{padding:8px 0 8px 30px;position:relative;color:var(--sable);border-bottom:1px dashed rgba(236,227,210,.12)}
+.sel-body li:before{content:'';position:absolute;left:2px;top:15px;width:16px;height:8px;border-radius:2px;background:linear-gradient(135deg,var(--terre2),var(--terre))}
+/* ============ AVANT / APRÈS ============ */
+.ba-wrap{max-width:920px;margin:0 auto}
+.ba{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--ligne);aspect-ratio:16/10;user-select:none;touch-action:none;cursor:ew-resize;background:var(--panneau)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .avant{filter:grayscale(.85) sepia(.45) brightness(.72) contrast(.95)}
+.ba .apres-clip{position:absolute;inset:0;overflow:hidden}
+.ba .apres-clip img{width:100%;height:100%}
+.ba-handle{position:absolute;top:0;bottom:0;width:3px;background:var(--terre2);z-index:3;box-shadow:0 0 18px rgba(0,0,0,.6)}
+.ba-handle i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--terre);border:2px solid #fff3e2;display:flex;align-items:center;justify-content:center;font-style:normal;color:#fff6ea;font-weight:900;font-size:15px;letter-spacing:1px}
+.ba-tag{position:absolute;top:16px;z-index:2;background:rgba(16,14,10,.78);border:1px solid rgba(236,227,210,.3);color:var(--calcaire);font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;padding:7px 14px;border-radius:99px}
+.ba-tag.g{left:16px}.ba-tag.d{right:16px}
+.ba-note{text-align:center;color:var(--gris);font-size:14px;margin-top:16px}
+/* ============ PROCESSUS ============ */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+.step{background:var(--panneau);border:1px solid var(--ligne);border-radius:var(--radius);padding:30px 24px;position:relative}
+.step b.num{font-size:52px;font-weight:900;color:transparent;-webkit-text-stroke:1.5px rgba(217,122,69,.65);display:block;line-height:1;margin-bottom:16px}
+.step h3{font-size:18px;margin-bottom:8px}
+.step p{color:var(--gris);font-size:14.5px}
+.step:after{content:'';position:absolute;top:52px;right:-16px;width:14px;height:2px;background:repeating-linear-gradient(90deg,var(--terre2) 0 4px,transparent 4px 8px)}
+.step:last-child:after{display:none}
+/* ============ TERRITOIRES ============ */
+.terr{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.terr-card{border-radius:var(--radius);overflow:hidden;border:1px solid var(--ligne);position:relative;min-height:300px;display:flex;align-items:flex-end}
+.terr-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.terr-card:hover img{transform:scale(1.06)}
+.terr-card:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(16,14,10,.92))}
+.terr-in{position:relative;z-index:2;padding:30px}
+.terr-in h3{font-size:28px;margin-bottom:6px}
+.terr-in p{color:#ddd2bc;font-size:15px;max-width:42ch}
+/* ============ GALERIE ============ */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gal figure{border-radius:14px;overflow:hidden;border:1px solid var(--ligne);cursor:zoom-in;position:relative;aspect-ratio:4/3}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.gal figure:hover img{transform:scale(1.08)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;background:linear-gradient(180deg,transparent,rgba(16,14,10,.88));font-size:13px;font-weight:700;letter-spacing:.06em}
+.gal-note{color:var(--gris);font-size:13.5px;margin-top:16px}
+#lightbox{position:fixed;inset:0;z-index:200;background:rgba(10,9,6,.94);display:none;align-items:center;justify-content:center;padding:24px}
+#lightbox.open{display:flex}
+#lightbox img{max-width:min(1100px,100%);max-height:86vh;border-radius:14px;border:1px solid var(--ligne)}
+#lbClose{position:absolute;top:20px;right:22px;width:48px;height:48px;border-radius:50%;background:var(--panneau);border:1px solid var(--ligne);color:var(--calcaire);font-size:20px;cursor:pointer}
+/* ============ FAQ ============ */
+.faq-item{border:1px solid var(--ligne);border-radius:14px;background:var(--panneau);margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;background:none;border:0;color:var(--calcaire);font-family:inherit;font-size:16.5px;font-weight:700;text-align:left;padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-q i{font-style:normal;color:var(--terre2);font-size:24px;font-weight:400;transition:transform .3s;flex:none}
+.faq-item.open .faq-q i{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-a p{padding:0 24px 22px;color:var(--gris)}
+/* ============ FORMULAIRE ============ */
+.form-sec{background:var(--charbon);border-top:1px solid var(--ligne)}
+.form-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:start}
+.contact-card{background:linear-gradient(165deg,var(--panneau2),var(--panneau));border:1px solid var(--ligne);border-radius:var(--radius);padding:34px}
+.contact-card h3{font-size:24px;margin-bottom:18px}
+.contact-line{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed rgba(236,227,210,.14)}
+.contact-line:last-child{border-bottom:0}
+.contact-line svg{width:22px;height:22px;stroke:var(--terre2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;margin-top:3px}
+.contact-line b{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.contact-line a,.contact-line span{font-size:17px;font-weight:700}
+form{background:linear-gradient(165deg,var(--panneau2),var(--panneau));border:1px solid var(--ligne);border-radius:var(--radius);padding:34px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f-group{margin-bottom:16px}
+label{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-bottom:8px}
+input,select,textarea{width:100%;background:var(--anthracite);border:1px solid var(--ligne);border-radius:12px;color:var(--calcaire);font-family:inherit;font-size:15.5px;padding:14px 16px;transition:border-color .25s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--terre2)}
+textarea{resize:vertical;min-height:110px}
+.form-sum{background:rgba(192,83,43,.1);border:1px dashed rgba(217,122,69,.5);border-radius:12px;padding:16px 18px;font-size:14.5px;color:var(--sable);margin-bottom:20px;display:none}
+.form-sum.show{display:block}
+.form-sum b{color:var(--calcaire)}
+#formOk{display:none;background:rgba(90,140,70,.14);border:1px solid rgba(140,190,110,.5);border-radius:12px;padding:18px;color:#cfe6bd;font-size:15px;margin-top:18px}
+#formOk.show{display:block}
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--ligne);padding:56px 0 110px;background:#120f0b}
+.foot-grid{display:flex;justify-content:space-between;gap:34px;flex-wrap:wrap}
+footer p{color:var(--gris);font-size:14px;max-width:46ch;margin-top:14px}
+.foot-links{display:flex;flex-direction:column;gap:9px;font-size:14.5px;color:var(--sable)}
+.foot-links b{color:var(--calcaire);letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-bottom:4px}
+.foot-links a:hover{color:var(--terre2)}
+.foot-bottom{margin-top:44px;padding-top:22px;border-top:1px solid rgba(236,227,210,.1);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--gris);font-size:13px}
+/* barre d'appel mobile */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:none;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(18,15,11,.94);backdrop-filter:blur(12px);border-top:1px solid var(--ligne)}
+.callbar a{flex:1;text-align:center;font-weight:800;font-size:15px;padding:15px 10px;border-radius:99px}
+.callbar .call{background:linear-gradient(135deg,var(--terre),var(--terre2));color:#fff6ea}
+.callbar .quote{border:1px solid rgba(236,227,210,.4);color:var(--calcaire)}
+/* ============ RESPONSIVE ============ */
+@media(max-width:1020px){
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .step:after{display:none}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .sel-panel,.form-grid{grid-template-columns:1fr}
+  .sel-img{min-height:260px}
+}
+@media(max-width:760px){
+  section{padding:66px 0}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(23,20,15,.98);border-bottom:1px solid var(--ligne);padding:10px 4%}
+  nav.open{display:flex}
+  nav a{padding:14px 6px;border-bottom:1px solid rgba(236,227,210,.08);font-size:15px}
+  .burger{display:block}
+  .header-cta{display:none}
+  .hero{padding:128px 0 66px}
+  .terr{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  .callbar{display:flex}
+  .hero-facts div{padding-right:18px;margin-right:18px}
+  form,.contact-card,.sel-body{padding:26px 20px}
+}
+@media(max-width:480px){
+  .svc-grid,.steps{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr;gap:10px}
+  .logo{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-core">
+    <div class="brickwall" aria-hidden="true">
+      <i></i><i class="stone"></i><i></i><i></i>
+      <i class="stone"></i><i></i><i></i><i class="stone"></i>
+      <i></i><i></i><i class="stone"></i><i></i>
+    </div>
+    <div class="loader-name">JSD <span>Maçonnerie</span></div>
+    <div class="loader-sub">Sherbrooke — Estrie</div>
+    <div class="loader-bar"><i></i></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#top" aria-label="JSD Maçonnerie inc. — accueil">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="8" width="19" height="9" rx="1.5" fill="#d97a45"/><rect x="26" y="8" width="19" height="9" rx="1.5" fill="#c0532b"/><rect x="3" y="20" width="9" height="9" rx="1.5" fill="#c0532b"/><rect x="15" y="20" width="19" height="9" rx="1.5" fill="#d97a45"/><rect x="37" y="20" width="8" height="9" rx="1.5" fill="#8f8474"/><rect x="3" y="32" width="19" height="9" rx="1.5" fill="#8f8474"/><rect x="26" y="32" width="19" height="9" rx="1.5" fill="#d97a45"/></svg>
+      <span style="color:inherit">JSD <span>Maçonnerie</span><small>Sherbrooke — Estrie</small></span>
+    </a>
+    <nav id="mainNav">
+      <a href="#services">Services</a>
+      <a href="#travaux">Travaux</a>
+      <a href="#processus">Processus</a>
+      <a href="#territoires">Territoires</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="header-cta" href="tel:8192120257">819-212-0257</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" style="padding-top:150px">
+  <div class="hero-bg">
+    <img id="heroImg" src="https://images.unsplash.com/photo-1448630360428-65456885c650?w=1800&q=80&auto=format&fit=crop" alt="Bâtiment en brique sombre — image d'illustration">
+  </div>
+  <div class="hero-in">
+    <span class="eyebrow">Maçonnerie — Sherbrooke</span>
+    <h1>La brique et la pierre, <em>bâties pour durer</em></h1>
+    <p class="lead">Rénovation, restauration de bâtiment ancestral, construction neuve et rejointoiement. JSD Maçonnerie inc. travaille le résidentiel et le commercial en Estrie et au Centre-du-Québec.</p>
+    <div class="hero-ctas">
+      <a class="btn" href="#soumission">Demander une soumission</a>
+      <a class="btn btn-ghost" href="tel:8192120257">Appeler le 819-212-0257</a>
+    </div>
+    <div class="hero-facts">
+      <div><b>Estrie</b><span>Territoire desservi</span></div>
+      <div><b>Centre-du-Québec</b><span>Territoire desservi</span></div>
+      <div><b>Résidentiel et commercial</b><span>Types de projets</span></div>
+      <div><b>RBQ 5862-9734-01</b><span>Licence d'entrepreneur</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Services</span>
+      <h2>Tout ce qui se monte, se répare et se restaure en maçonnerie</h2>
+      <p>De la réfection d'une cheminée à la restauration complète d'un bâtiment ancestral, chaque ouvrage est repris joint par joint, dans les règles du métier.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div>
+        <h3>Rénovation</h3>
+        <p>Remise en état de parements de brique et de pierre : sections endommagées reprises, éléments remplacés et finition harmonisée avec l'existant.</p>
+      </article>
+      <article class="svc reveal d1">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 21V8l8-4 8 4v13M4 21h16M9 21v-5a3 3 0 0 1 6 0v5M12 8v.01"/></svg></div>
+        <h3>Bâtiment ancestral</h3>
+        <p>Restauration de bâtiments patrimoniaux et anciens, dans le respect des matériaux et des techniques d'origine.</p>
+      </article>
+      <article class="svc reveal d2">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="15" width="8" height="5"/><rect x="13" y="15" width="8" height="5"/><rect x="8" y="9" width="8" height="5"/><rect x="3" y="3" width="8" height="5"/><rect x="13" y="3" width="8" height="5"/></svg></div>
+        <h3>Construction neuve</h3>
+        <p>Parements et ouvrages de maçonnerie pour constructions neuves, résidentielles et commerciales.</p>
+      </article>
+      <article class="svc reveal d3">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18M8 7v5M16 12v5M8 17v4M16 3v4"/></svg></div>
+        <h3>Rejointoiement</h3>
+        <p>Retrait des joints dégradés et reprise au mortier neuf pour redonner étanchéité et tenue au parement, et freiner l'infiltration d'eau.</p>
+      </article>
+      <article class="svc reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 21V10h6v11M7 10h10M5 21h14M12 3c1.2 1.6 1.2 2.8 0 4-1.2-1.2-1.2-2.4 0-4z"/></svg></div>
+        <h3>Cheminée et foyer</h3>
+        <p>Réfection et réparation de cheminées et de foyers : couronnement, joints, briques éclatées et ventre-de-bœuf repris avant que les dégâts s'étendent.</p>
+      </article>
+      <article class="svc reveal d1">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14M2 20h20M4 9h16M12 9v11"/></svg></div>
+        <h3>Allège et linteau</h3>
+        <p>Remplacement et réparation des allèges et des linteaux au-dessus des ouvertures, là où l'eau et le gel font le plus de dommages.</p>
+      </article>
+      <article class="svc reveal d2">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Réparation de joints</h3>
+        <p>Joints fissurés, effrités ou ouverts : réparation ciblée pour protéger la structure et éviter les infiltrations.</p>
+      </article>
+      <article class="svc reveal d3">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V11M18 21V11M6 11c2-3 10-3 12 0M9 21v-7M15 21v-7"/></svg></div>
+        <h3>Ventre-de-bœuf</h3>
+        <p>Correction des renflements de parement : démontage de la section affectée, reprise des ancrages et remontage au niveau.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="joint" aria-hidden="true"></div>
+
+<!-- SÉLECTEUR DE TRAVAIL -->
+<section class="selector" id="travaux">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Votre projet</span>
+      <h2>Quel travail avez-vous en tête ?</h2>
+      <p>Choisissez le type d'ouvrage : on vous montre ce que ça implique, puis vous pouvez envoyer votre demande en un clic.</p>
+    </div>
+    <div class="chips reveal" id="chips" role="tablist" aria-label="Types de travaux"></div>
+    <div class="sel-panel reveal">
+      <div class="sel-img"><img id="selImg" src="" alt="Image d'illustration du type de travail choisi"></div>
+      <div class="sel-body">
+        <h3 id="selTitle"></h3>
+        <p id="selText"></p>
+        <ul id="selList"></ul>
+        <button class="btn" id="selCta" type="button">Demander une soumission pour ce travail</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVANT / APRÈS -->
+<section id="avant-apres">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+      <span class="eyebrow" style="justify-content:center">Avant / après</span>
+      <h2>Glissez pour voir la différence</h2>
+      <p>Un rejointoiement et une réfection bien faits changent l'allure d'un bâtiment — et surtout, ils arrêtent l'eau avant qu'elle ne s'installe dans le mur.</p>
+    </div>
+    <div class="ba-wrap reveal">
+      <div class="ba" id="ba">
+        <img class="avant" src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=1400&q=80&auto=format&fit=crop" alt="Maison de pierre avant réfection — illustration">
+        <div class="apres-clip" id="baClip">
+          <img id="baApres" src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=1400&q=80&auto=format&fit=crop" alt="Maison de pierre après réfection — illustration">
+        </div>
+        <span class="ba-tag g">Avant</span>
+        <span class="ba-tag d">Après</span>
+        <div class="ba-handle" id="baHandle"><i>&lt;&gt;</i></div>
+      </div>
+      <p class="ba-note">Illustration interactive — image d'illustration, pas un chantier de l'entreprise.</p>
+    </div>
+  </div>
+</section>
+
+<div class="joint" aria-hidden="true"></div>
+
+<!-- PROCESSUS -->
+<section id="processus">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Processus</span>
+      <h2>De l'appel au dernier joint</h2>
+      <p>Une démarche simple et claire, du premier contact jusqu'à la finition.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <b class="num">01</b>
+        <h3>Appel et description</h3>
+        <p>Vous décrivez l'ouvrage : cheminée, parement, joints, bâtiment ancestral. Photos à l'appui si vous en avez.</p>
+      </article>
+      <article class="step reveal d1">
+        <b class="num">02</b>
+        <h3>Visite et évaluation</h3>
+        <p>Déplacement sur place en Estrie ou au Centre-du-Québec pour évaluer l'état réel de la maçonnerie.</p>
+      </article>
+      <article class="step reveal d2">
+        <b class="num">03</b>
+        <h3>Soumission détaillée</h3>
+        <p>Les travaux proposés sont expliqués clairement, étape par étape, avant le début du chantier.</p>
+      </article>
+      <article class="step reveal d3">
+        <b class="num">04</b>
+        <h3>Travaux et finition</h3>
+        <p>Exécution soignée, joints tirés proprement et chantier laissé en ordre à la fin des travaux.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TERRITOIRES -->
+<section id="territoires" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Territoires desservis</span>
+      <h2>Basée à Sherbrooke, active dans deux régions</h2>
+      <p>JSD Maçonnerie inc. dessert l'Estrie et le Centre-du-Québec, pour des projets résidentiels et commerciaux.</p>
+    </div>
+    <div class="terr">
+      <article class="terr-card reveal">
+        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1200&q=80&auto=format&fit=crop" alt="Grande maison de style ancestral — image d'illustration">
+        <div class="terr-in">
+          <h3>Estrie</h3>
+          <p>Sherbrooke et les environs : rénovation, restauration ancestrale, cheminées et rejointoiement.</p>
+        </div>
+      </article>
+      <article class="terr-card reveal d1">
+        <img src="https://images.unsplash.com/photo-1605146769289-440113cc3d00?w=1200&q=80&auto=format&fit=crop" alt="Maisons de brique dans un quartier résidentiel — image d'illustration">
+        <div class="terr-in">
+          <h3>Centre-du-Québec</h3>
+          <p>Construction neuve, parements de brique et de pierre, réparations et ouvrages commerciaux.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Galerie</span>
+      <h2>La maçonnerie sous toutes ses formes</h2>
+      <p>Brique, pierre, foyer, bâtiment ancestral ou construction neuve : le matériau traverse les époques quand il est bien entretenu.</p>
+    </div>
+    <div class="gal reveal" id="gal">
+      <figure><img src="https://images.unsplash.com/photo-1448630360428-65456885c650?w=900&q=80&auto=format&fit=crop" alt="Parement de brique sombre" loading="lazy"><figcaption>Parement de brique</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=900&q=80&auto=format&fit=crop" alt="Maison avec éléments de pierre" loading="lazy"><figcaption>Pierre et parement</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=900&q=80&auto=format&fit=crop" alt="Foyer dans un salon" loading="lazy"><figcaption>Foyer</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=900&q=80&auto=format&fit=crop" alt="Maison de style ancestral" loading="lazy"><figcaption>Bâtiment ancestral</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=900&q=80&auto=format&fit=crop" alt="Maison moderne avec parement de brique" loading="lazy"><figcaption>Construction neuve</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=900&q=80&auto=format&fit=crop" alt="Intérieur commercial en brique" loading="lazy"><figcaption>Commercial</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=900&q=80&auto=format&fit=crop" alt="Maison de pierre au crépuscule" loading="lazy"><figcaption>Résidentiel</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80&auto=format&fit=crop" alt="Ouvriers sur un chantier de construction" loading="lazy"><figcaption>Chantier</figcaption></figure>
+    </div>
+    <p class="gal-note">Images d'illustration — elles montrent des types d'ouvrages de maçonnerie, pas des chantiers réalisés par l'entreprise.</p>
+  </div>
+</section>
+
+<div id="lightbox" role="dialog" aria-label="Photo agrandie">
+  <button id="lbClose" aria-label="Fermer">&times;</button>
+  <img id="lbImg" src="" alt="Photo de la galerie agrandie">
+</div>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2>Avant de nous appeler</h2>
+    </div>
+    <div class="reveal">
+      <div class="faq-item">
+        <button class="faq-q" type="button">Quels territoires desservez-vous ?<i>+</i></button>
+        <div class="faq-a"><p>JSD Maçonnerie inc. est basée à Sherbrooke et dessert l'Estrie ainsi que le Centre-du-Québec, pour des projets résidentiels et commerciaux.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Comment savoir si mes joints ont besoin d'être refaits ?<i>+</i></button>
+        <div class="faq-a"><p>Joints fissurés, effrités, creusés ou qui se détachent en poudre au toucher : ce sont des signes que le mortier ne protège plus le parement. Un rejointoiement à temps évite les infiltrations d'eau et les dégâts plus coûteux dans le mur.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Faites-vous la réfection de cheminées ?<i>+</i></button>
+        <div class="faq-a"><p>Oui : réfection et réparation de cheminées et de foyers, incluant les joints, les briques endommagées et les ventre-de-bœuf. C'est un des ouvrages les plus demandés, surtout avant la saison de chauffage.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Travaillez-vous sur les bâtiments ancestraux ?<i>+</i></button>
+        <div class="faq-a"><p>Oui, la restauration de bâtiment ancestral fait partie des services offerts, avec le souci de respecter les matériaux et l'allure d'origine du bâtiment.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">L'entreprise détient-elle une licence RBQ ?<i>+</i></button>
+        <div class="faq-a"><p>Oui : JSD Maçonnerie inc. détient la licence RBQ 5862-9734-01.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Comment demander une soumission ?<i>+</i></button>
+        <div class="faq-a"><p>Par téléphone au 819-212-0257 ou avec le formulaire ci-dessous. Décrivez l'ouvrage et la ville du projet : on vous recontacte pour la suite.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOUMISSION -->
+<section class="form-sec" id="soumission">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Soumission</span>
+      <h2>Parlez-nous de votre projet</h2>
+      <p>Un appel ou le formulaire : décrivez l'ouvrage, on s'occupe du reste.</p>
+    </div>
+    <div class="form-grid">
+      <aside class="contact-card reveal">
+        <h3>JSD Maçonnerie inc.</h3>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          <div><b>Téléphone</b><a href="tel:8192120257">819-212-0257</a></div>
+        </div>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <div><b>Base</b><span>Sherbrooke, Estrie</span></div>
+        </div>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+          <div><b>Territoires</b><span>Estrie et Centre-du-Québec</span></div>
+        </div>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          <div><b>Licence</b><span>RBQ 5862-9734-01</span></div>
+        </div>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
+          <div><b>Projets</b><span>Résidentiel et commercial</span></div>
+        </div>
+      </aside>
+      <form id="quoteForm" class="reveal d1" novalidate>
+        <div class="f-row">
+          <div class="f-group">
+            <label for="f-nom">Nom complet</label>
+            <input id="f-nom" type="text" autocomplete="name" placeholder="Votre nom">
+          </div>
+          <div class="f-group">
+            <label for="f-tel">Téléphone</label>
+            <input id="f-tel" type="tel" autocomplete="tel" placeholder="819-000-0000">
+          </div>
+        </div>
+        <div class="f-row">
+          <div class="f-group">
+            <label for="f-travail">Type de travail</label>
+            <select id="f-travail">
+              <option value="">Choisir…</option>
+              <option>Rénovation de parement</option>
+              <option>Restauration de bâtiment ancestral</option>
+              <option>Construction neuve</option>
+              <option>Rejointoiement</option>
+              <option>Cheminée ou foyer</option>
+              <option>Allège ou linteau</option>
+              <option>Réparation de joints</option>
+              <option>Ventre-de-bœuf</option>
+              <option>Autre projet de maçonnerie</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label for="f-ville">Ville du projet</label>
+            <input id="f-ville" type="text" placeholder="Ex. Sherbrooke">
+          </div>
+        </div>
+        <div class="f-row">
+          <div class="f-group">
+            <label for="f-type">Type de bâtiment</label>
+            <select id="f-type">
+              <option value="">Choisir…</option>
+              <option>Résidentiel</option>
+              <option>Commercial</option>
+              <option>Bâtiment ancestral</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label for="f-delai">Échéance souhaitée</label>
+            <select id="f-delai">
+              <option value="">Choisir…</option>
+              <option>Le plus tôt possible</option>
+              <option>Dans les prochaines semaines</option>
+              <option>Planification à venir</option>
+              <option>Je m'informe pour l'instant</option>
+            </select>
+          </div>
+        </div>
+        <div class="f-group">
+          <label for="f-msg">Description du projet</label>
+          <textarea id="f-msg" placeholder="Décrivez l'ouvrage : état des joints, hauteur, accès, ce que vous avez remarqué…"></textarea>
+        </div>
+        <div class="form-sum" id="formSum"></div>
+        <button class="btn" type="submit" style="width:100%;justify-content:center">Envoyer ma demande</button>
+        <div id="formOk">Merci ! Votre demande est prête. Pour la transmettre tout de suite, appelez le <a href="tel:8192120257" style="font-weight:800;text-decoration:underline">819-212-0257</a>.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="8" width="19" height="9" rx="1.5" fill="#d97a45"/><rect x="26" y="8" width="19" height="9" rx="1.5" fill="#c0532b"/><rect x="3" y="20" width="9" height="9" rx="1.5" fill="#c0532b"/><rect x="15" y="20" width="19" height="9" rx="1.5" fill="#d97a45"/><rect x="37" y="20" width="8" height="9" rx="1.5" fill="#8f8474"/><rect x="3" y="32" width="19" height="9" rx="1.5" fill="#8f8474"/><rect x="26" y="32" width="19" height="9" rx="1.5" fill="#d97a45"/></svg>
+          <span style="color:inherit">JSD <span>Maçonnerie</span><small>Sherbrooke — Estrie</small></span>
+        </a>
+        <p>Maçonnerie résidentielle et commerciale : rénovation, restauration ancestrale, construction neuve, rejointoiement, cheminée et foyer.</p>
+      </div>
+      <div class="foot-links">
+        <b>Services</b>
+        <a href="#services">Rénovation</a>
+        <a href="#services">Bâtiment ancestral</a>
+        <a href="#services">Rejointoiement</a>
+        <a href="#services">Cheminée et foyer</a>
+      </div>
+      <div class="foot-links">
+        <b>Contact</b>
+        <a href="tel:8192120257">819-212-0257</a>
+        <span>Sherbrooke, Estrie</span>
+        <span>Estrie et Centre-du-Québec</span>
+        <a href="#soumission">Demander une soumission</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>JSD Maçonnerie inc. — RBQ 5862-9734-01</span>
+      <span>Maquette de démonstration</span>
+    </div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="call" href="tel:8192120257">Appeler</a>
+  <a class="quote" href="#soumission">Soumission</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* ---------- LOADER : disparition + failsafe ---------- */
+  var loader = document.getElementById("loader");
+  function hideLoader(){ if(loader){ loader.classList.add("done"); } }
+  window.addEventListener("load", function(){ setTimeout(hideLoader, 1350); });
+  setTimeout(hideLoader, 2600); /* failsafe si le chargement traîne */
+
+  /* ---------- MENU MOBILE ---------- */
+  var burger = document.getElementById("burger");
+  var nav = document.getElementById("mainNav");
+  if(burger && nav){
+    burger.addEventListener("click", function(){ nav.classList.toggle("open"); });
+    nav.addEventListener("click", function(e){
+      if(e.target && e.target.tagName === "A"){ nav.classList.remove("open"); }
+    });
+  }
+
+  /* ---------- MARQUEE ---------- */
+  var services = ["Rénovation","Bâtiment ancestral","Construction neuve","Rejointoiement","Cheminée","Foyer","Allège","Linteau","Réparation de joints","Ventre-de-bœuf","Résidentiel","Commercial"];
+  var track = document.getElementById("marqueeTrack");
+  if(track){
+    var html = "";
+    for(var r = 0; r < 2; r++){
+      for(var i = 0; i < services.length; i++){
+        html += "<span>" + services[i] + "</span>";
+      }
+    }
+    track.innerHTML = html;
+  }
+
+  /* ---------- RÉVÉLATION AU SCROLL ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---------- PARALLAXE HERO ---------- */
+  var heroImg = document.getElementById("heroImg");
+  var ticking = false;
+  window.addEventListener("scroll", function(){
+    if(ticking || !heroImg){ return; }
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      if(y < window.innerHeight){
+        heroImg.style.transform = "translateY(" + (y * 0.22) + "px)";
+      }
+      ticking = false;
+    });
+  }, { passive: true });
+
+  /* ---------- SÉLECTEUR DE TRAVAIL ---------- */
+  var TRAVAUX = [
+    {
+      id: "cheminee", label: "Cheminée / foyer", form: "Cheminée ou foyer",
+      img: "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=1200&q=80&auto=format&fit=crop",
+      title: "Réfection de cheminée et de foyer",
+      text: "La cheminée est l'ouvrage le plus exposé de la maison : pluie, gel et chaleur y travaillent les joints saison après saison. Une réfection à temps protège le toit, le parement et l'intérieur.",
+      points: ["Joints repris et briques endommagées remplacées","Ventre-de-bœuf et sections affaiblies corrigés","Foyer intérieur réparé et remis en état"]
+    },
+    {
+      id: "rejointoiement", label: "Rejointoiement", form: "Rejointoiement",
+      img: "https://images.unsplash.com/photo-1448630360428-65456885c650?w=1200&q=80&auto=format&fit=crop",
+      title: "Rejointoiement de parement",
+      text: "Quand le mortier s'effrite, l'eau entre dans le mur et le gel fait le reste. Le rejointoiement retire les joints dégradés et les reprend au mortier neuf, joint par joint.",
+      points: ["Retrait des joints dégradés en profondeur","Mortier neuf tiré proprement, fini régulier","Étanchéité du parement restaurée"]
+    },
+    {
+      id: "ancestral", label: "Bâtiment ancestral", form: "Restauration de bâtiment ancestral",
+      img: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1200&q=80&auto=format&fit=crop",
+      title: "Restauration de bâtiment ancestral",
+      text: "Les bâtiments anciens demandent une approche différente : matériaux compatibles, gestes mesurés et respect de l'allure d'origine. L'objectif : prolonger la vie du bâtiment sans effacer son caractère.",
+      points: ["Évaluation de l'état des murs et des joints","Réparations ciblées plutôt que remplacement systématique","Finition harmonisée avec l'existant"]
+    },
+    {
+      id: "renovation", label: "Rénovation", form: "Rénovation de parement",
+      img: "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=1200&q=80&auto=format&fit=crop",
+      title: "Rénovation de parement",
+      text: "Sections de brique ou de pierre endommagées, allèges et linteaux fatigués, joints ouverts : la rénovation remet le parement en état avant que les dommages ne gagnent la structure.",
+      points: ["Sections endommagées démontées et remontées","Allèges et linteaux réparés ou remplacés","Réparation de joints et de fissures"]
+    },
+    {
+      id: "neuve", label: "Construction neuve", form: "Construction neuve",
+      img: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1200&q=80&auto=format&fit=crop",
+      title: "Maçonnerie de construction neuve",
+      text: "Parements de brique et de pierre pour constructions neuves, du résidentiel au commercial, montés au niveau et tirés au cordeau dès le premier rang.",
+      points: ["Parements de brique et de pierre","Résidentiel et commercial","Coordination avec les autres corps de métier du chantier"]
+    },
+    {
+      id: "commercial", label: "Commercial", form: "Autre projet de maçonnerie",
+      img: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1200&q=80&auto=format&fit=crop",
+      title: "Projets commerciaux",
+      text: "Entretien, réparation et ouvrages de maçonnerie pour bâtiments commerciaux en Estrie et au Centre-du-Québec, avec une planification qui tient compte de vos opérations.",
+      points: ["Réparations et rejointoiement de façades","Ouvrages intérieurs et extérieurs","Licence RBQ 5862-9734-01"]
+    }
+  ];
+  var chipsBox = document.getElementById("chips");
+  var selImg = document.getElementById("selImg");
+  var selTitle = document.getElementById("selTitle");
+  var selText = document.getElementById("selText");
+  var selList = document.getElementById("selList");
+  var selCta = document.getElementById("selCta");
+  var current = TRAVAUX[0];
+  function showTravail(t, animate){
+    current = t;
+    if(animate && selImg){
+      selImg.classList.add("swap");
+      setTimeout(function(){
+        selImg.src = t.img;
+        selImg.onload = function(){ selImg.classList.remove("swap"); };
+        setTimeout(function(){ selImg.classList.remove("swap"); }, 500);
+      }, 220);
+    } else if(selImg){
+      selImg.src = t.img;
+    }
+    if(selTitle){ selTitle.textContent = t.title; }
+    if(selText){ selText.textContent = t.text; }
+    if(selList){
+      selList.innerHTML = "";
+      t.points.forEach(function(p){
+        var li = document.createElement("li");
+        li.textContent = p;
+        selList.appendChild(li);
+      });
+    }
+    if(chipsBox){
+      var btns = chipsBox.querySelectorAll(".chip");
+      btns.forEach(function(b){
+        b.classList.toggle("on", b.getAttribute("data-id") === t.id);
+        b.setAttribute("aria-selected", b.getAttribute("data-id") === t.id ? "true" : "false");
+      });
+    }
+  }
+  if(chipsBox){
+    TRAVAUX.forEach(function(t){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = t.label;
+      b.setAttribute("data-id", t.id);
+      b.setAttribute("role", "tab");
+      b.addEventListener("click", function(){ showTravail(t, true); });
+      chipsBox.appendChild(b);
+    });
+    showTravail(TRAVAUX[0], false);
+  }
+  if(selCta){
+    selCta.addEventListener("click", function(){
+      var sel = document.getElementById("f-travail");
+      if(sel){ sel.value = current.form; updateSummary(); }
+      var target = document.getElementById("soumission");
+      if(target){ target.scrollIntoView({ behavior: "smooth" }); }
+    });
+  }
+
+  /* ---------- AVANT / APRÈS DRAGGABLE ---------- */
+  var ba = document.getElementById("ba");
+  var baClip = document.getElementById("baClip");
+  var baHandle = document.getElementById("baHandle");
+  var baApres = document.getElementById("baApres");
+  function setBA(pct){
+    pct = Math.max(4, Math.min(96, pct));
+    if(baClip){ baClip.style.clipPath = "inset(0 0 0 " + pct + "%)"; }
+    if(baHandle){ baHandle.style.left = pct + "%"; }
+  }
+  function baFromEvent(e){
+    if(!ba){ return; }
+    var rect = ba.getBoundingClientRect();
+    var x = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
+    setBA(((x - rect.left) / rect.width) * 100);
+  }
+  if(ba){
+    setBA(50);
+    var dragging = false;
+    ba.addEventListener("pointerdown", function(e){ dragging = true; baFromEvent(e); });
+    window.addEventListener("pointermove", function(e){ if(dragging){ baFromEvent(e); } });
+    window.addEventListener("pointerup", function(){ dragging = false; });
+    ba.addEventListener("touchmove", function(e){ baFromEvent(e); }, { passive: true });
+    /* petite animation d'invitation à la première apparition */
+    if("IntersectionObserver" in window){
+      var baIo = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){
+            baIo.unobserve(ba);
+            var start = null;
+            function anim(ts){
+              if(!start){ start = ts; }
+              var p = Math.min(1, (ts - start) / 1400);
+              setBA(50 + Math.sin(p * Math.PI * 2) * 16 * (1 - p));
+              if(p < 1){ requestAnimationFrame(anim); } else { setBA(50); }
+            }
+            requestAnimationFrame(anim);
+          }
+        });
+      }, { threshold: 0.4 });
+      baIo.observe(ba);
+    }
+  }
+
+  /* ---------- GALERIE / LIGHTBOX ---------- */
+  var lightbox = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbClose = document.getElementById("lbClose");
+  var gal = document.getElementById("gal");
+  if(gal && lightbox && lbImg){
+    gal.addEventListener("click", function(e){
+      var img = e.target.closest ? e.target.closest("figure") : null;
+      if(!img){ return; }
+      var src = img.querySelector("img");
+      if(src){
+        lbImg.src = src.src.replace("w=900", "w=1600");
+        lightbox.classList.add("open");
+      }
+    });
+    function closeLb(){ lightbox.classList.remove("open"); lbImg.src = ""; }
+    if(lbClose){ lbClose.addEventListener("click", closeLb); }
+    lightbox.addEventListener("click", function(e){ if(e.target === lightbox){ closeLb(); } });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ closeLb(); } });
+  }
+
+  /* ---------- FAQ ---------- */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var q = item.querySelector(".faq-q");
+    var a = item.querySelector(".faq-a");
+    if(!q || !a){ return; }
+    q.addEventListener("click", function(){
+      var open = item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function(o){
+        o.classList.remove("open");
+        var oa = o.querySelector(".faq-a");
+        if(oa){ oa.style.maxHeight = "0px"; }
+      });
+      if(!open){
+        item.classList.add("open");
+        a.style.maxHeight = a.scrollHeight + "px";
+      }
+    });
+  });
+
+  /* ---------- FORMULAIRE : résumé vivant + confirmation ---------- */
+  var form = document.getElementById("quoteForm");
+  var formSum = document.getElementById("formSum");
+  var formOk = document.getElementById("formOk");
+  function val(id){
+    var el = document.getElementById(id);
+    return el ? el.value.trim() : "";
+  }
+  function updateSummary(){
+    if(!formSum){ return; }
+    var travail = val("f-travail");
+    var ville = val("f-ville");
+    var type = val("f-type");
+    var delai = val("f-delai");
+    if(!travail && !ville && !type && !delai){
+      formSum.classList.remove("show");
+      formSum.innerHTML = "";
+      return;
+    }
+    var parts = [];
+    if(travail){ parts.push("<b>" + travail + "</b>"); }
+    if(type){ parts.push(type.toLowerCase()); }
+    if(ville){ parts.push("à <b>" + ville + "</b>"); }
+    if(delai){ parts.push("échéance : " + delai.toLowerCase()); }
+    formSum.innerHTML = "Votre demande : " + parts.join(" — ") + ".";
+    formSum.classList.add("show");
+  }
+  ["f-travail","f-ville","f-type","f-delai"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el){
+      el.addEventListener("change", updateSummary);
+      el.addEventListener("input", updateSummary);
+    }
+  });
+  if(form){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      updateSummary();
+      if(formOk){
+        formOk.classList.add("show");
+        formOk.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
