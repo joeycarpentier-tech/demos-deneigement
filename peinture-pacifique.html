@@ -80,7 +80,7 @@ nav.main a:hover{opacity:1}nav.main a:hover::after{width:100%}
 .hero{min-height:100svh;display:flex;align-items:flex-end;position:relative;color:#fff;overflow:hidden;background:var(--dark)}
 .hero-bg{position:absolute;inset:-12% 0;background-size:cover;background-position:center;will-change:transform}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,32,47,.94) 18%,rgba(6,32,47,.52) 58%,rgba(240,118,92,.26)),linear-gradient(to top,rgba(6,32,47,.92),transparent 55%)}
-.hero-in{position:relative;z-index:2;padding:9.5rem 0 4.5rem;width:100%}
+.hero-in{position:relative;z-index:2;padding:9.5rem 0 4.5rem}
 .hero-badge{display:inline-flex;gap:.55rem;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);padding:.45rem 1rem;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--acc2);animation:pulse 1.8s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--acc2)}50%{box-shadow:0 0 0 7px transparent}}
@@ -296,27 +296,31 @@ body{padding-bottom:76px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 .hero h1{letter-spacing:-.01em}.marquee{background:linear-gradient(90deg,#0e5a7d,#12809e 55%,#f0765c);transform:rotate(.45deg) scale(1.02)}.svc-media img{filter:contrast(1.03) saturate(1.05)}.loader-logo{letter-spacing:.1em;text-indent:.1em}
-/* MOBILE FIX 2026-12-22 — retour DEC Électrique, appliqué aux lots 371-375 */
+
+/* MOBILE FIX 2026-12-22 v2 — retour Joey Go-Clim : texte serre dans l'ecran */
 @media(max-width:760px){
 html,body{overflow-x:hidden;max-width:100%}
-.wrap{width:calc(100% - 32px)}
+.wrap{width:calc(100% - 40px);max-width:calc(100% - 40px)}
 header{padding:.7rem 0}
+header.scrolled{color:var(--ink)}
+header.scrolled .burger{color:var(--ink)}
 .brand{gap:.55rem;min-width:0}
 .brand-mark{width:40px;height:40px;border-radius:12px;font-size:.72rem}
-.brand>span:last-child{font-size:.92rem;line-height:1.15;white-space:nowrap}
+.brand>span:last-child{font-size:.92rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand small{font-size:.54rem;letter-spacing:.18em}
 .burger{padding:.55rem;flex:none}
 .hero{min-height:0}
 .hero-bg{inset:0;background-position:center}
-.hero-in{padding:7.2rem 0 2.6rem}
-.hero-badge{font-size:.66rem;letter-spacing:.08em;padding:.42rem .8rem;max-width:100%}
-.hero h1{font-size:2.35rem;line-height:1.04;max-width:11ch;margin:1rem 0 .85rem}
-.hero p.lead{font-size:1rem;line-height:1.58}
-.hero-actions{flex-direction:column;gap:.75rem;margin-top:1.5rem}
-.hero-actions .btn{width:100%;min-height:54px;white-space:normal;text-align:center;padding:.95rem 1rem}
-.hero-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:2rem;padding-top:1.15rem}
-.hero-meta div b{font-size:1.22rem}
-.hero-meta div span{font-size:.62rem;letter-spacing:.08em;line-height:1.35;display:block;margin-top:.25rem}
+.hero-in{width:calc(100% - 40px);padding:7.2rem 0 2.6rem}
+.hero .wrap{padding-top:7.2rem;padding-bottom:2.6rem}
+.hero-badge{font-size:.66rem;letter-spacing:.08em;padding:.5rem .85rem;max-width:100%;white-space:normal;line-height:1.45;border-radius:20px}
+.hero h1{font-size:2.3rem;line-height:1.05;max-width:100%;margin:1rem 0 .85rem;overflow-wrap:break-word}
+.hero p.lead,.hero-sous{font-size:1rem;line-height:1.58;max-width:100%}
+.hero-actions,.hero-cta{flex-direction:column;align-items:stretch;gap:.75rem;margin-top:1.5rem}
+.hero-actions .btn,.hero-cta .btn,.hero-cta a{width:100%;min-height:54px;white-space:normal;text-align:center;padding:.95rem 1rem;box-sizing:border-box}
+.hero-meta,.hero-preuves{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.25rem;margin-top:2rem;padding-top:1.15rem}
+.hero-meta div b,.hero-preuves b{font-size:1.22rem}
+.hero-meta div span,.hero-preuves span{font-size:.62rem;letter-spacing:.08em;line-height:1.35;display:block;margin-top:.25rem}
 .marquee{transform:none}
 .section{padding:3.6rem 0}
 .section-head{margin-bottom:2rem}
@@ -362,11 +366,9 @@ form.quote{padding:1.5rem 1.15rem}
 }
 @media(max-width:400px){
 .hero h1{font-size:2.08rem}
-.hero-meta{grid-template-columns:1fr 1fr}
 .brand>span:last-child{font-size:.85rem}
 .gallery{grid-auto-rows:132px}
 }
-
 </style>
 </head>
 <body>

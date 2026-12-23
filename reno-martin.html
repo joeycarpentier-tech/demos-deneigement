@@ -189,6 +189,79 @@ nav.main a:hover::after{width:100%}
 .carte-service .cs-fleche{margin-top:.9rem;width:40px;height:40px;border-radius:50%;border:1px solid rgba(247,243,234,.45);display:grid;place-items:center;transition:all .3s}
 .carte-service .cs-fleche svg{width:17px;height:17px}
 .carte-service:hover .cs-fleche{background:var(--cuivre);border-color:var(--cuivre);transform:rotate(-38deg)}
+
+/* MOBILE FIX 2026-12-22 v2 — retour Joey Go-Clim : texte serre dans l'ecran */
+@media(max-width:760px){
+html,body{overflow-x:hidden;max-width:100%}
+.wrap{width:calc(100% - 40px);max-width:calc(100% - 40px)}
+header{padding:.7rem 0}
+header.scrolled{color:var(--ink)}
+header.scrolled .burger{color:var(--ink)}
+.brand{gap:.55rem;min-width:0}
+.brand-mark{width:40px;height:40px;border-radius:12px;font-size:.72rem}
+.brand>span:last-child{font-size:.92rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{font-size:.54rem;letter-spacing:.18em}
+.burger{padding:.55rem;flex:none}
+.hero{min-height:0}
+.hero-bg{inset:0;background-position:center}
+.hero-in{width:calc(100% - 40px);padding:7.2rem 0 2.6rem}
+.hero .wrap{padding-top:7.2rem;padding-bottom:2.6rem}
+.hero-badge{font-size:.66rem;letter-spacing:.08em;padding:.5rem .85rem;max-width:100%;white-space:normal;line-height:1.45;border-radius:20px}
+.hero h1{font-size:2.3rem;line-height:1.05;max-width:100%;margin:1rem 0 .85rem;overflow-wrap:break-word}
+.hero p.lead,.hero-sous{font-size:1rem;line-height:1.58;max-width:100%}
+.hero-actions,.hero-cta{flex-direction:column;align-items:stretch;gap:.75rem;margin-top:1.5rem}
+.hero-actions .btn,.hero-cta .btn,.hero-cta a{width:100%;min-height:54px;white-space:normal;text-align:center;padding:.95rem 1rem;box-sizing:border-box}
+.hero-meta,.hero-preuves{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.25rem;margin-top:2rem;padding-top:1.15rem}
+.hero-meta div b,.hero-preuves b{font-size:1.22rem}
+.hero-meta div span,.hero-preuves span{font-size:.62rem;letter-spacing:.08em;line-height:1.35;display:block;margin-top:.25rem}
+.marquee{transform:none}
+.section{padding:3.6rem 0}
+.section-head{margin-bottom:2rem}
+.section-head h2{font-size:1.95rem;line-height:1.12}
+.section-head p{font-size:1rem}
+.eyebrow{font-size:.64rem;letter-spacing:.18em}
+.eyebrow::before,.section-head.centre .eyebrow::after{width:24px}
+.split,.detail-row,.tool,.contact-grid{gap:2rem}
+.split h2{font-size:1.9rem}
+.split-media .main-img{height:330px}
+.split-media .float-img{width:58%;height:170px;right:10px;bottom:-18px;border-width:5px}
+.exp-chip{left:10px;top:12px;padding:.75rem .9rem}
+.exp-chip b{font-size:1.3rem}
+.detail-row{padding:2.4rem 0}
+.detail-media{height:300px}
+.detail-txt h3{font-size:1.55rem}
+.svc-body,.why,.step{padding:1.35rem 1.2rem 1.5rem}
+.tool-preview{min-height:260px}
+.tool-panel{padding:1.5rem 1.2rem}
+.chips{gap:.5rem}
+.chip{flex:1 1 42%;min-height:48px;padding:.65rem .7rem}
+.ba{height:320px}
+.ba-tag{top:12px;font-size:.66rem;padding:.38rem .7rem}
+.ba-tag.g{left:12px}.ba-tag.d{right:12px}
+.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:.7rem}
+.g-item figcaption{opacity:1;transform:none;font-size:.78rem;padding:1.6rem .75rem .7rem}
+.faq-q{padding:1.05rem 1.1rem;font-size:.96rem}
+.faq-a p{padding:0 1.1rem 1.15rem}
+.cta-band{padding:2.2rem 1.3rem}
+.cta-in h2{font-size:1.85rem}
+.cta-band .btn{width:100%;white-space:normal;min-height:54px}
+.c-card{padding:1rem}
+.c-card b{font-size:.98rem}
+form.quote{padding:1.5rem 1.15rem}
+.f-group input,.f-group select,.f-group textarea{font-size:16px}
+.footer-grid{gap:1.8rem}
+.reveal.gauche,.reveal.droite{transform:translateY(24px)}
+.loader-logo{font-size:2rem;letter-spacing:.1em;text-indent:.1em}
+.loader-sub{letter-spacing:.24em;text-indent:.24em}
+.loader-mark,.loader-mark svg{width:86px;height:86px}
+.call-bar{left:10px;right:10px;bottom:10px}
+.call-bar a{min-height:52px;display:flex;align-items:center;justify-content:center;padding:.8rem .5rem}
+}
+@media(max-width:400px){
+.hero h1{font-size:2.08rem}
+.brand>span:last-child{font-size:.85rem}
+.gallery{grid-auto-rows:132px}
+}
 </style>
 </head>
 <body>
