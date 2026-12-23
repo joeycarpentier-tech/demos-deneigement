@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CT Movers Montreal — Déménagement, transport et livraison à Montréal</title>
+<meta name="description" content="CT Movers Montreal : déménagement, transport et livraison à Montréal. Appelez le 438-795-0717 ou écrivez à cargotaxi.online@gmail.com.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f8ff;--bg2:#e3ecfd;--ink:#0c1a33;--mut:#54657f;--acc:#0b4fd6;--acc2:#2f7bff;--acc3:#9ec2ff;--line:rgba(12,26,51,.13);--card:#ffffff;--dark:#071a3d;--dark2:#0d2c63;--rad:14px;--ombre:0 30px 70px -24px rgba(0,0,0,.45);--ombre2:0 16px 42px -16px rgba(0,0,0,.35)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.display{font-family:'Sora',sans-serif;line-height:1.07;font-weight:700}
+::selection{background:var(--acc);color:#fff}
+.wrap{width:min(1220px,92%);margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:.65rem;font-size:.7rem;font-weight:900;letter-spacing:.28em;text-transform:uppercase;color:var(--acc)}
+.eyebrow::before{content:"";width:38px;height:2px;background:linear-gradient(90deg,var(--acc),var(--acc3))}
+.eyebrow.claire{color:var(--acc3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:1rem 1.8rem;border-radius:999px;font-weight:900;font-size:.95rem;border:2px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s,color .25s;white-space:nowrap;font-family:inherit}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-acc{background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;box-shadow:0 16px 34px -12px var(--acc)}
+.btn-acc:hover{transform:translateY(-3px);box-shadow:0 24px 44px -12px var(--acc)}
+.btn-ghost{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.45);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.18);transform:translateY(-3px)}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-dark:hover{background:var(--dark2);transform:translateY(-3px)}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-outline:hover{background:var(--ink);color:var(--bg);transform:translateY(-3px)}
+.section{padding:clamp(4.5rem,9vw,7.5rem) 0;position:relative}
+.section-head{max-width:780px;margin-bottom:3rem}
+.section-head.centre{margin-left:auto;margin-right:auto;text-align:center}
+.section-head.centre .eyebrow::after{content:"";width:38px;height:2px;background:linear-gradient(90deg,var(--acc3),var(--acc))}
+.section-head h2{font-size:clamp(2.1rem,5vw,3.5rem);margin:.85rem 0 .9rem}
+.section-head p{color:var(--mut);font-size:1.06rem}
+.sombre{background:var(--dark);color:#f4f1ea}
+.sombre .section-head p{color:rgba(244,241,234,.72)}
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:400;background:radial-gradient(1000px 640px at 50% 26%,var(--dark2),var(--dark) 74%);display:flex;align-items:center;justify-content:center;color:#fff;transition:opacity .65s ease,visibility .65s;animation:loaderFailsafe .8s ease 4.2s forwards}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#loader canvas{position:absolute;inset:0;width:100%;height:100%}
+.loader-inner{position:relative;text-align:center;padding:0 1rem;animation:loaderIn .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes loaderIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.loader-mark{width:110px;height:110px;margin:0 auto 1.2rem;display:grid;place-items:center;position:relative}
+.loader-mark svg{width:110px;height:110px;overflow:visible}
+.loader-mark .anneau{transform-origin:50% 50%;animation:anneauTourne 7s linear infinite}
+@keyframes anneauTourne{to{transform:rotate(360deg)}}
+.loader-logo{font-family:'Sora',sans-serif;font-size:clamp(2.2rem,8vw,4rem);letter-spacing:.18em;line-height:1.05;text-indent:.18em;text-transform:uppercase}
+.loader-logo span{color:var(--acc2)}
+.loader-sub{margin-top:.7rem;font-size:.68rem;font-weight:900;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.72);text-indent:.42em}
+.loader-bar{width:min(310px,72vw);height:4px;border-radius:99px;background:rgba(255,255,255,.16);margin:1.9rem auto 0;overflow:hidden}
+.loader-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3));animation:loaderFill 1.55s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes loaderFill{0%{width:0}55%{width:68%}100%{width:100%}}
+.loader-note{margin-top:1rem;font-size:.7rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:150;transition:background .35s,box-shadow .35s,padding .35s;padding:1.05rem 0;color:#fff}
+header.scrolled{background:rgba(7,26,61,.94);backdrop-filter:blur(14px);box-shadow:0 14px 40px -18px rgba(0,0,0,.65);padding:.62rem 0}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.75rem;font-weight:900;letter-spacing:.04em}
+.brand-mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;font-family:'Sora',sans-serif;font-size:1.05rem;box-shadow:0 12px 26px -10px var(--acc);flex:none}
+.brand small{display:block;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;opacity:.75;font-weight:800}
+nav.main{display:flex;gap:1.7rem;font-weight:700;font-size:.92rem}
+nav.main a{opacity:.88;position:relative;padding:.3rem 0}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--acc2);transition:width .3s}
+nav.main a:hover{opacity:1}nav.main a:hover::after{width:100%}
+.header-cta{display:flex;align-items:center;gap:.8rem}
+.header-tel{font-weight:900;white-space:nowrap}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer;padding:.4rem}
+.burger svg{width:28px;height:28px}
+.mobile-nav{display:none;position:fixed;inset:0;z-index:140;background:var(--dark);color:#fff;padding:7rem 8% 3rem;flex-direction:column;gap:1.2rem;font-size:1.5rem;font-family:'Sora',sans-serif}
+.mobile-nav.open{display:flex}
+.mobile-nav a{border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:.8rem}
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:flex-end;position:relative;color:#fff;overflow:hidden;background:var(--dark)}
+.hero-bg{position:absolute;inset:-12% 0;background-size:cover;background-position:center;will-change:transform}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(7,26,61,.96) 18%,rgba(11,79,214,.48) 62%,rgba(158,194,255,.30)),linear-gradient(to top,rgba(7,26,61,.94),transparent 55%)}
+.hero-in{position:relative;z-index:2;padding:9.5rem 0 4.5rem}
+.hero-badge{display:inline-flex;gap:.55rem;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);padding:.45rem 1rem;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--acc2);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--acc2)}50%{box-shadow:0 0 0 7px transparent}}
+.hero h1{font-size:clamp(2.7rem,7.2vw,5.6rem);max-width:13ch;margin:1.3rem 0 1.1rem;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--acc2)}
+.hero p.lead{font-size:clamp(1.05rem,2vw,1.28rem);max-width:620px;color:rgba(255,255,255,.86)}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.1rem}
+.hero-meta{display:flex;gap:2.2rem;flex-wrap:wrap;margin-top:3.2rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.22)}
+.hero-meta div b{display:block;font-family:'Sora',sans-serif;font-size:1.55rem;line-height:1}
+.hero-meta div span{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;opacity:.75;font-weight:700}
+.scroll-hint{position:absolute;right:4%;bottom:2.2rem;z-index:3;writing-mode:vertical-rl;letter-spacing:.34em;font-size:.66rem;text-transform:uppercase;font-weight:800;opacity:.75;display:flex;align-items:center;gap:.8rem}
+.scroll-hint::after{content:"";width:1px;height:56px;background:linear-gradient(var(--acc2),transparent);animation:hintDrop 2s infinite}
+@keyframes hintDrop{0%{transform:scaleY(.3);transform-origin:top}60%,100%{transform:scaleY(1)}}
+/* MARQUEE */
+.marquee{background:var(--acc);color:#fff;overflow:hidden;padding:.95rem 0;transform:rotate(-.6deg) scale(1.02);box-shadow:var(--ombre2)}
+.marquee-track{display:flex;gap:2.6rem;width:max-content;animation:marquee 30s linear infinite;font-family:'Sora',sans-serif;font-size:1.08rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.marquee-track span{display:flex;align-items:center;gap:2.6rem}
+.marquee-track i{width:8px;height:8px;background:#fff;border-radius:2px;transform:rotate(45deg);flex:none}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+.reveal.gauche{transform:translateX(-44px)}
+.reveal.droite{transform:translateX(44px)}
+.reveal.zoom{transform:scale(.94)}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+/* INTRO SPLIT */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.split-media{position:relative}
+.split-media .main-img{border-radius:var(--rad);height:560px;width:100%;object-fit:cover;box-shadow:var(--ombre)}
+.split-media .float-img{position:absolute;right:-24px;bottom:-34px;width:52%;height:250px;object-fit:cover;border-radius:var(--rad);border:8px solid var(--bg);box-shadow:var(--ombre)}
+.exp-chip{position:absolute;left:-18px;top:26px;background:var(--dark);color:#fff;border-radius:18px;padding:1rem 1.25rem;box-shadow:var(--ombre2);animation:flotte 5s ease-in-out infinite}
+.exp-chip b{font-family:'Sora',sans-serif;font-size:1.7rem;display:block;line-height:1;color:var(--acc2)}
+.exp-chip span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;opacity:.8}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.check-list{list-style:none;margin:1.6rem 0 2rem;display:grid;gap:.85rem}
+.check-list li{display:flex;gap:.8rem;align-items:flex-start;font-weight:600}
+.check-list svg{width:22px;height:22px;flex:none;color:var(--acc);margin-top:.15rem}
+.split p{color:var(--mut);margin-top:1rem;font-size:1.04rem}
+.split h2{font-size:clamp(2rem,4.6vw,3.2rem);margin-top:.8rem}
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;transition:transform .35s,box-shadow .35s;position:relative;display:flex;flex-direction:column}
+.svc:hover{transform:translateY(-8px);box-shadow:var(--ombre)}
+.svc-media{height:210px;overflow:hidden;position:relative}
+.svc-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.svc:hover .svc-media img{transform:scale(1.09)}
+.svc-num{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(6px);font-weight:900;font-size:.75rem;letter-spacing:.18em;padding:.35rem .7rem;border-radius:999px}
+.svc-body{padding:1.6rem 1.6rem 1.8rem;display:flex;flex-direction:column;flex:1}
+.svc-icon{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--acc2),var(--acc));display:grid;place-items:center;color:#fff;margin-top:-3.4rem;position:relative;z-index:2;box-shadow:0 14px 28px -10px var(--acc);border:4px solid var(--card)}
+.svc-icon svg{width:26px;height:26px}
+.svc h3{font-size:1.38rem;margin:1rem 0 .55rem}
+.svc p{color:var(--mut);font-size:.97rem;flex:1}
+.svc ul{list-style:none;margin-top:1rem;display:grid;gap:.4rem;font-size:.9rem;font-weight:700}
+.svc ul li{display:flex;gap:.55rem;align-items:center}
+.svc ul li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--acc);transform:rotate(45deg);flex:none}
+.svc a.more{margin-top:1.3rem;font-weight:900;color:var(--acc);display:inline-flex;gap:.45rem;align-items:center}
+.svc a.more svg{width:16px;height:16px;transition:transform .3s}
+.svc a.more:hover svg{transform:translateX(4px)}
+/* DETAIL ROWS */
+.detail-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;padding:3.2rem 0;border-top:1px solid var(--line)}
+.detail-row:first-of-type{border-top:0}
+.detail-row.inverse .detail-media{order:2}
+.detail-media{position:relative;border-radius:var(--rad);overflow:hidden;height:430px;box-shadow:var(--ombre2)}
+.detail-media img{width:100%;height:115%;object-fit:cover;will-change:transform}
+.detail-media figcaption{position:absolute;left:16px;bottom:16px;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(8px);padding:.5rem .95rem;border-radius:999px;font-size:.8rem;font-weight:800;letter-spacing:.06em}
+.detail-txt h3{font-size:clamp(1.7rem,3.4vw,2.4rem);margin:.7rem 0 .8rem}
+.detail-txt p{color:var(--mut)}
+.detail-points{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.5rem}
+.detail-points div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem}
+.detail-points b{display:block;font-size:.95rem}
+.detail-points span{color:var(--mut);font-size:.88rem}
+/* PROCESS */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;counter-reset:step}
+.step{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:var(--rad);padding:2rem 1.6rem;position:relative;overflow:hidden;transition:transform .35s,background .35s}
+.step:hover{transform:translateY(-6px);background:rgba(255,255,255,.09)}
+.step::before{counter-increment:step;content:"0" counter(step);font-family:'Sora',sans-serif;font-size:4.4rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--acc2);opacity:.85;display:block;margin-bottom:1.1rem}
+.step h3{font-size:1.25rem;margin-bottom:.5rem}
+.step p{color:rgba(244,241,234,.72);font-size:.95rem}
+.step::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc3));transition:width .5s}
+.step:hover::after{width:100%}
+/* TOOL */
+.tool{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--rad) + 8px);box-shadow:var(--ombre);overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr}
+.tool-preview{position:relative;min-height:480px;overflow:hidden;background:var(--dark)}
+.tool-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,filter .6s,transform 6s}
+.tool-preview:hover img{transform:scale(1.05)}
+.tool-overlay{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .35s;pointer-events:none}
+.tool-badge{position:absolute;left:20px;bottom:20px;z-index:3;background:rgba(0,0,0,.6);color:#fff;backdrop-filter:blur(8px);border-radius:16px;padding:.85rem 1.15rem}
+.tool-badge b{font-family:'Sora',sans-serif;font-size:1.5rem;display:block;line-height:1.1;color:var(--acc3)}
+.tool-badge span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;opacity:.85}
+.tool-panel{padding:clamp(1.8rem,4vw,3rem)}
+.tool-panel h3{font-size:1.7rem;margin:.6rem 0 .6rem}
+.tool-panel>p{color:var(--mut);font-size:.98rem}
+.tool-group{margin-top:1.7rem}
+.tool-group>span{display:block;font-size:.72rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:.6rem 1.05rem;border-radius:999px;font-weight:800;font-size:.9rem;cursor:pointer;font-family:inherit;transition:all .25s}
+.chip:hover{border-color:var(--acc)}
+.chip.actif{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 12px 24px -10px var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc);height:34px;cursor:pointer}
+.range-labels{display:flex;justify-content:space-between;font-size:.78rem;font-weight:800;color:var(--mut)}
+.meter{height:14px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:.6rem;border:1px solid var(--line)}
+.meter-fill{height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.tool-result{margin-top:1.7rem;background:var(--bg2);border:1px dashed var(--acc);border-radius:18px;padding:1.2rem 1.3rem}
+.tool-result b{display:block;margin-bottom:.3rem}
+.tool-result p{color:var(--mut);font-size:.94rem}
+.tool-panel .btn{margin-top:1.5rem;width:100%}
+/* AVANT APRES */
+.ba{position:relative;border-radius:calc(var(--rad) + 8px);overflow:hidden;height:520px;box-shadow:var(--ombre);--pos:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .apres{clip-path:inset(0 0 0 var(--pos))}
+.ba .avant-img{filter:saturate(.45) brightness(.72) contrast(.92)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#fff;transform:translateX(-50%);z-index:4;box-shadow:0 0 24px rgba(0,0,0,.5)}
+.ba-handle{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);z-index:5;width:54px;height:54px;border-radius:50%;background:#fff;color:var(--dark);display:grid;place-items:center;box-shadow:var(--ombre2);pointer-events:none}
+.ba-handle svg{width:26px;height:26px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6;margin:0}
+.ba-tag{position:absolute;top:20px;z-index:3;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(6px);padding:.45rem 1rem;border-radius:999px;font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.ba-tag.g{left:20px}.ba-tag.d{right:20px}
+.ba-note{margin-top:1rem;color:var(--mut);font-size:.88rem;text-align:center}
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:1rem}
+.g-item{border-radius:var(--rad);overflow:hidden;position:relative;cursor:zoom-in;border:0;padding:0;background:var(--dark)}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.g-item:hover img{transform:scale(1.1)}
+.g-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1.1rem .95rem;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-weight:800;font-size:.9rem;text-align:left;opacity:0;transform:translateY(8px);transition:all .4s}
+.g-item:hover figcaption{opacity:1;transform:none}
+.g-item.large{grid-column:span 2;grid-row:span 2}
+.g-item.wide{grid-column:span 2}
+.lightbox{position:fixed;inset:0;z-index:300;background:rgba(5,5,8,.93);display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+.lightbox.open{display:flex}
+.lightbox img{max-height:88vh;max-width:100%;border-radius:18px;box-shadow:var(--ombre)}
+.lightbox button{position:absolute;top:22px;right:22px;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font-size:1.3rem;cursor:pointer}
+.lightbox p{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#fff;font-weight:700}
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.why{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:1.9rem 1.6rem;transition:transform .35s,box-shadow .35s}
+.why:hover{transform:translateY(-6px);box-shadow:var(--ombre2)}
+.why-icon{width:56px;height:56px;border-radius:18px;background:var(--bg2);display:grid;place-items:center;color:var(--acc);margin-bottom:1.1rem}
+.why-icon svg{width:28px;height:28px}
+.why h3{font-size:1.18rem;margin-bottom:.45rem}
+.why p{color:var(--mut);font-size:.94rem}
+/* FAQ */
+.faq{max-width:860px;margin:0 auto;display:grid;gap:.9rem}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.faq-q{width:100%;background:none;border:0;padding:1.25rem 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;font-weight:900;font-size:1.02rem;color:var(--ink);cursor:pointer;text-align:left}
+.faq-q svg{width:22px;height:22px;flex:none;color:var(--acc);transition:transform .35s}
+.faq-item.open .faq-q svg{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-a p{padding:0 1.5rem 1.4rem;color:var(--mut)}
+/* CTA / CONTACT */
+.cta-band{position:relative;border-radius:calc(var(--rad) + 10px);overflow:hidden;color:#fff;padding:clamp(2.6rem,6vw,4.5rem);background:var(--dark)}
+.cta-band img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34}
+.cta-band::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--dark) 30%,transparent)}
+.cta-in{position:relative;z-index:2;max-width:640px}
+.cta-in h2{font-size:clamp(2rem,4.6vw,3.2rem);margin:.8rem 0 .9rem}
+.cta-in p{color:rgba(255,255,255,.84)}
+.contact-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.contact-cards{display:grid;gap:1rem;margin-top:1.8rem}
+.c-card{display:flex;gap:1.05rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.15rem 1.3rem;transition:transform .3s,box-shadow .3s}
+a.c-card:hover{transform:translateX(6px);box-shadow:var(--ombre2)}
+.c-icon{width:50px;height:50px;flex:none;border-radius:15px;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;display:grid;place-items:center}
+.c-icon svg{width:24px;height:24px}
+.c-card small{display:block;font-size:.68rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.c-card b{font-size:1.05rem;word-break:break-word}
+form.quote{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--rad) + 6px);padding:clamp(1.8rem,4vw,2.8rem);box-shadow:var(--ombre2)}
+form.quote h3{font-size:1.6rem;margin-bottom:.4rem}
+form.quote>p{color:var(--mut);margin-bottom:1.6rem;font-size:.96rem}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.f-group{margin-bottom:1rem}
+.f-group label{display:block;font-size:.74rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:.45rem}
+.f-group input,.f-group select,.f-group textarea{width:100%;padding:.92rem 1.05rem;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:1rem;transition:border-color .25s}
+.f-group input:focus,.f-group select:focus,.f-group textarea:focus{outline:none;border-color:var(--acc)}
+form.quote .btn{width:100%}
+.form-note{font-size:.83rem;color:var(--mut);text-align:center;margin-top:.9rem}
+/* FOOTER */
+footer{background:var(--dark);color:rgba(255,255,255,.78);padding:4.5rem 0 2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:2.8rem;border-bottom:1px solid rgba(255,255,255,.13)}
+footer h4{color:#fff;font-family:'Sora',sans-serif;font-size:1.1rem;margin-bottom:1rem;letter-spacing:.04em}
+footer ul{list-style:none;display:grid;gap:.55rem;font-size:.94rem}
+footer a:hover{color:var(--acc2)}
+.footer-brand p{margin-top:1rem;max-width:340px;font-size:.95rem}
+.footer-bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.7rem;font-size:.85rem;opacity:.85}
+.to-top{position:fixed;right:22px;bottom:22px;z-index:130;width:52px;height:52px;border-radius:50%;border:0;background:var(--acc);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:var(--ombre2);opacity:0;pointer-events:none;transform:translateY(14px);transition:all .35s}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top svg{width:24px;height:24px}
+.call-bar{display:none}
+@media(max-width:1020px){
+nav.main,.header-tel{display:none}.burger{display:block}
+.services-grid{grid-template-columns:repeat(2,1fr)}
+.process,.why-grid{grid-template-columns:repeat(2,1fr)}
+.gallery{grid-template-columns:repeat(2,1fr)}
+.footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+.split,.detail-row,.tool,.contact-grid{grid-template-columns:1fr}
+.detail-row.inverse .detail-media{order:0}
+.split-media .main-img{height:400px}.split-media .float-img{right:8px;bottom:-24px}
+.services-grid,.process,.why-grid{grid-template-columns:1fr}
+.f-row{grid-template-columns:1fr}
+.gallery{grid-auto-rows:190px}
+.g-item.large{grid-column:span 2;grid-row:span 1}
+.ba{height:380px}.tool-preview{min-height:320px}
+.hero-in{padding-top:8rem}.scroll-hint{display:none}
+.header-cta .btn{display:none}
+.call-bar{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:135;gap:.7rem}
+.call-bar a{flex:1;text-align:center;padding:1rem;border-radius:16px;font-weight:900;box-shadow:var(--ombre2)}
+.call-bar .cb-call{background:var(--acc);color:#fff}
+.call-bar .cb-quote{background:var(--dark);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.to-top{bottom:92px}
+body{padding-bottom:76px}
+.detail-points{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+.marquee{background:linear-gradient(90deg,#0b4fd6,#2f7bff 60%,#487ed6)}.hero h1{letter-spacing:-.01em}.brand-mark.logo-img{background:#fff;padding:0;overflow:hidden}.brand-mark.logo-img img{width:100%;height:100%;object-fit:cover;display:block}.loader-mark.logo-img{width:132px;height:132px}.loader-mark.logo-img img{width:132px;height:132px;object-fit:cover;border-radius:28px;box-shadow:0 24px 60px -18px rgba(0,0,0,.7);animation:flotte 5s ease-in-out infinite}
+
+/* MOBILE FIX 2026-12-22 v2 — retour Joey Go-Clim : texte serre dans l'ecran */
+@media(max-width:760px){
+html,body{overflow-x:hidden;max-width:100%}
+.wrap{width:calc(100% - 40px);max-width:calc(100% - 40px)}
+header{padding:.7rem 0}
+header.scrolled{color:var(--ink)}
+header.scrolled .burger{color:var(--ink)}
+.brand{gap:.55rem;min-width:0}
+.brand-mark{width:40px;height:40px;border-radius:12px;font-size:.72rem}
+.brand>span:last-child{font-size:.92rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{font-size:.54rem;letter-spacing:.18em}
+.burger{padding:.55rem;flex:none}
+.hero{min-height:0}
+.hero-bg{inset:0;background-position:center}
+.hero-in{width:calc(100% - 40px);padding:7.2rem 0 2.6rem}
+.hero .wrap{padding-top:7.2rem;padding-bottom:2.6rem}
+.hero-badge{font-size:.66rem;letter-spacing:.08em;padding:.5rem .85rem;max-width:100%;white-space:normal;line-height:1.45;border-radius:20px}
+.hero h1{font-size:2.3rem;line-height:1.05;max-width:100%;margin:1rem 0 .85rem;overflow-wrap:break-word}
+.hero p.lead,.hero-sous{font-size:1rem;line-height:1.58;max-width:100%}
+.hero-actions,.hero-cta{flex-direction:column;align-items:stretch;gap:.75rem;margin-top:1.5rem}
+.hero-actions .btn,.hero-cta .btn,.hero-cta a{width:100%;min-height:54px;white-space:normal;text-align:center;padding:.95rem 1rem;box-sizing:border-box}
+.hero-meta,.hero-preuves{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.25rem;margin-top:2rem;padding-top:1.15rem}
+.hero-meta div b,.hero-preuves b{font-size:1.22rem}
+.hero-meta div span,.hero-preuves span{font-size:.62rem;letter-spacing:.08em;line-height:1.35;display:block;margin-top:.25rem}
+.marquee{transform:none}
+.section{padding:3.6rem 0}
+.section-head{margin-bottom:2rem}
+.section-head h2{font-size:1.95rem;line-height:1.12}
+.section-head p{font-size:1rem}
+.eyebrow{font-size:.64rem;letter-spacing:.18em}
+.eyebrow::before,.section-head.centre .eyebrow::after{width:24px}
+.split,.detail-row,.tool,.contact-grid{gap:2rem}
+.split h2{font-size:1.9rem}
+.split-media .main-img{height:330px}
+.split-media .float-img{width:58%;height:170px;right:10px;bottom:-18px;border-width:5px}
+.exp-chip{left:10px;top:12px;padding:.75rem .9rem}
+.exp-chip b{font-size:1.3rem}
+.detail-row{padding:2.4rem 0}
+.detail-media{height:300px}
+.detail-txt h3{font-size:1.55rem}
+.svc-body,.why,.step{padding:1.35rem 1.2rem 1.5rem}
+.tool-preview{min-height:260px}
+.tool-panel{padding:1.5rem 1.2rem}
+.chips{gap:.5rem}
+.chip{flex:1 1 42%;min-height:48px;padding:.65rem .7rem}
+.ba{height:320px}
+.ba-tag{top:12px;font-size:.66rem;padding:.38rem .7rem}
+.ba-tag.g{left:12px}.ba-tag.d{right:12px}
+.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:.7rem}
+.g-item figcaption{opacity:1;transform:none;font-size:.78rem;padding:1.6rem .75rem .7rem}
+.faq-q{padding:1.05rem 1.1rem;font-size:.96rem}
+.faq-a p{padding:0 1.1rem 1.15rem}
+.cta-band{padding:2.2rem 1.3rem}
+.cta-in h2{font-size:1.85rem}
+.cta-band .btn{width:100%;white-space:normal;min-height:54px}
+.c-card{padding:1rem}
+.c-card b{font-size:.98rem}
+form.quote{padding:1.5rem 1.15rem}
+.f-group input,.f-group select,.f-group textarea{font-size:16px}
+.footer-grid{gap:1.8rem}
+.reveal.gauche,.reveal.droite{transform:translateY(24px)}
+.loader-logo{font-size:2rem;letter-spacing:.1em;text-indent:.1em}
+.loader-sub{letter-spacing:.24em;text-indent:.24em}
+.loader-mark,.loader-mark svg{width:86px;height:86px}
+.call-bar{left:10px;right:10px;bottom:10px}
+.call-bar a{min-height:52px;display:flex;align-items:center;justify-content:center;padding:.8rem .5rem}
+}
+@media(max-width:400px){
+.hero h1{font-size:2.08rem}
+.brand>span:last-child{font-size:.85rem}
+.gallery{grid-auto-rows:132px}
+}
+
+</style>
+</head>
+<body>
+<div id="loader" role="status" aria-label="Chargement">
+<canvas id="loaderCanvas"></canvas>
+<div class="loader-inner">
+<div class="loader-mark logo-img"><img src="data:image/jpeg;base64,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" alt="Logo CT Movers"></div>
+<div class="loader-logo">CT <span>MOVERS</span></div>
+<div class="loader-sub">Déménagement — Transport — Livraison · Montréal</div>
+<div class="loader-bar"><div class="loader-fill"></div></div>
+<div class="loader-note">Chargement de l’experience</div>
+</div>
+</div>
+<header id="header"><div class="wrap header-in">
+<a class="brand" href="#top"><span class="brand-mark logo-img"><img src="data:image/jpeg;base64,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" alt="Logo CT Movers"></span><span>CT Movers<small>Montreal · Déménagement</small></span></a>
+<nav class="main"><a href="#apropos">À propos</a><a href="#services">Services</a><a href="#outil">Planificateur</a><a href="#realisations">Réalisations</a><a href="#faq">Questions</a></nav>
+<div class="header-cta"><a class="header-tel" href="tel:+14387950717">438-795-0717</a><a class="btn btn-acc" href="#contact">Soumission</a>
+<button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+<nav class="mobile-nav" id="mobileNav"><a href="#apropos">À propos</a><a href="#services">Services</a><a href="#outil">Planificateur</a><a href="#realisations">Réalisations</a><a href="#faq">Questions</a><a href="#contact">Soumission</a><a href="tel:+14387950717">438-795-0717</a></nav>
+<main id="top">
+<section class="hero">
+<div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2000&q=80')"></div>
+<div class="wrap hero-in">
+<span class="hero-badge"><i></i>Montréal — déménagement, transport, livraison</span>
+<h1>On déménage Montréal, <em>un camion à la fois.</em></h1>
+<p class="lead">CT Movers s’occupe de votre déménagement, de votre transport et de vos livraisons à Montréal : un appel au 438-795-0717 et vos biens prennent la route.</p>
+<div class="hero-actions"><a class="btn btn-acc" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="tel:+14387950717"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 438-795-0717</a></div>
+<div class="hero-meta"><div><b data-count="105" data-suffix="">0</b><span>publications de jobs</span></div><div><b data-count="3" data-suffix="">0</b><span>services : déménagement, transport, livraison</span></div><div><b data-count="2" data-suffix="">0</b><span>adresses, un seul appel</span></div></div>
+</div>
+<div class="scroll-hint">Découvrir</div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Déménagement<i></i></span><span>Transport<i></i></span><span>Livraison<i></i></span><span>Montréal<i></i></span><span>438-795-0717<i></i></span><span>Cargo Taxi<i></i></span><span>Déménagement<i></i></span><span>Transport<i></i></span><span>Livraison<i></i></span><span>Montréal<i></i></span><span>438-795-0717<i></i></span><span>Cargo Taxi<i></i></span></div></div>
+<section class="section" id="apropos"><div class="wrap split">
+<div class="split-media reveal gauche">
+<img class="main-img" src="https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?auto=format&fit=crop&w=1300&q=80" alt="Livraison de boîtes à la porte d’un logement" loading="lazy">
+<img class="float-img" src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=800&q=80" alt="Boîtes prêtes pour le déménagement" loading="lazy">
+<div class="exp-chip"><b>CT</b><span>Movers · Montréal</span></div>
+</div>
+<div class="reveal droite">
+<span class="eyebrow">CT Movers Montreal</span>
+<h2>Le camion bleu et blanc que vous croisez à Montréal</h2>
+<p>Déménagement d’appartement, transport de meubles, livraison d’un achat : CT Movers roule à Montréal pour les particuliers qui veulent que ça bouge sans y passer la journée.</p><p>Les jobs se suivent sur @ctmovers — plus de 100 publications. Pour le vôtre, appelez le 438-795-0717 ou écrivez à cargotaxi.online@gmail.com.</p>
+<ul class="check-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>Déménagement résidentiel</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>Transport de meubles</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>Livraison à Montréal</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>Joignable au 438-795-0717</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>Suivi des jobs sur @ctmovers</span></li></ul>
+<a class="btn btn-dark" href="#services">Voir les services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></div></section>
+<section class="section" id="services" style="background:var(--bg2)"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow">Nos services</span><h2>Ce que CT Movers déplace pour vous</h2><p>Déménagement, transport et livraison à Montréal. Appelez le 438-795-0717.</p></div>
+<div class="services-grid"><article class="svc reveal d1"><div class="svc-media"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80" alt="Appartement montréalais lumineux" loading="lazy"><span class="svc-num">01</span></div>
+        <div class="svc-body"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10Z"/><path d="M9 22v-8h6v8"/></svg></div><h3>Déménagement résidentiel</h3><p>Studio, 3 et demi, 5 et demi ou maison : CT Movers charge vos biens et les’installe à la nouvelle adresse.</p><ul><li>Appartements et maisons</li><li>Chargement et déchargement</li><li>Montréal</li></ul>
+        <a class="more" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article><article class="svc reveal d2"><div class="svc-media"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80" alt="Salon meublé avec canapé" loading="lazy"><span class="svc-num">02</span></div>
+        <div class="svc-body"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></div><h3>Transport de meubles</h3><p>Canapé, lit, table ou armoire : vos meubles voyagent en sécurité d’une adresse à l’autre.</p><ul><li>Meuble unique ou ensemble</li><li>Transport soigné</li><li>Adresses à préciser</li></ul>
+        <a class="more" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article><article class="svc reveal d3"><div class="svc-media"><img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=80" alt="Livreur en route avec des colis" loading="lazy"><span class="svc-num">03</span></div>
+        <div class="svc-body"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6.5 17a2 2 0 1 0 .01 0M17.5 17a2 2 0 1 0 .01 0"/><path d="M4 17v-4l2.2-5.2A2 2 0 0 1 8 6.5h8a2 2 0 0 1 1.8 1.3L20 13v4"/><path d="M4 13h16"/></svg></div><h3>Livraison</h3><p>Un achat à ramasser et à livrer chez vous à Montréal : CT Movers fait le trajet pour vous.</p><ul><li>Ramassage et livraison</li><li>Montréal</li><li>Appel au 438-795-0717</li></ul>
+        <a class="more" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article><article class="svc reveal d1"><div class="svc-media"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80" alt="Cuisine d’appartement" loading="lazy"><span class="svc-num">04</span></div>
+        <div class="svc-body"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div><h3>Électroménagers</h3><p>Réfrigérateur, cuisinière, laveuse-sécheuse : les gros appareils sont déplacés avec précaution.</p><ul><li>Gros appareils</li><li>Manutention prudente</li><li>Étages à préciser</li></ul>
+        <a class="more" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article><article class="svc reveal d2"><div class="svc-media"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80" alt="Petit appartement meublé" loading="lazy"><span class="svc-num">05</span></div>
+        <div class="svc-body"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h3>Petits déménagements</h3><p>Pas besoin d’un énorme camion pour un studio : CT Movers adapte le service à la taille de votre logement.</p><ul><li>Studios et 3 et demi</li><li>Service adapté</li><li>Date convenue par téléphone</li></ul>
+        <a class="more" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article><article class="svc reveal d3"><div class="svc-media"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" alt="Camion de transport sur la route" loading="lazy"><span class="svc-num">06</span></div>
+        <div class="svc-body"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg></div><h3>Cargo Taxi</h3><p>Le service transport de CT Movers : vos articles volumineux partent d’un point A et arrivent au point B, à Montréal.</p><ul><li>Articles volumineux</li><li>Point A au point B</li><li>cargotaxi.online@gmail.com</li></ul>
+        <a class="more" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article></div>
+</div></section>
+<section class="section"><div class="wrap">
+<div class="section-head reveal"><span class="eyebrow">En détail</span><h2>Montréal, job après job</h2><p>Plus de 100 publications de déménagements, transports et livraisons sur @ctmovers.</p></div>
+<div class="detail-row  reveal">
+        <figure class="detail-media"><img data-parallax="-0.055" src="https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?auto=format&fit=crop&w=1300&q=80" alt="Boîtes livrées à la porte" loading="lazy"><figcaption>Déménagement — Montréal</figcaption></figure>
+        <div class="detail-txt"><span class="eyebrow">Le service</span><h3>Charger, rouler, décharger</h3><p>Le principe est simple : CT Movers arrive avec le camion, charge vos biens avec soin, roule jusqu’à la nouvelle adresse et décharge où vous le demandez.</p><p style="margin-top:.8rem">Décrivez votre logement et vos dates au 438-795-0717 ou à cargotaxi.online@gmail.com.</p>
+        <div class="detail-points"><div><b>105</b><span>publications</span></div><div><b>Montréal</b><span>secteur</span></div><div><b>438-795-0717</b><span>pour réserver</span></div></div></div></div><div class="detail-row inverse reveal">
+        <figure class="detail-media"><img data-parallax="-0.055" src="https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=1300&q=80" alt="Chambre à coucher installée" loading="lazy"><figcaption>Transport et livraison</figcaption></figure>
+        <div class="detail-txt"><span class="eyebrow">Le territoire</span><h3>Des quartiers de Montréal à votre porte</h3><p>Plateau, Verdun, Rosemont, Saint-Henri : CT Movers connaît les rues étroites, les escaliers en colimaçon et les ruelles de Montréal.</p><p style="margin-top:.8rem">Suivez les jobs récents sur @ctmovers et décrivez votre déménagement pour recevoir les prochaines étapes.</p>
+        <div class="detail-points"><div><b>@ctmovers</b><span>Instagram</span></div><div><b>3</b><span>services</span></div><div><b>Montréal</b><span>Québec</span></div></div></div></div>
+</div></section>
+<section class="section sombre"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow claire">Comment ça se passe</span><h2>Un parcours simple, du premier appel à la finition</h2><p>Chaque projet suit les mêmes étapes claires, pour que vous sachiez toujours où on’en’est.</p></div>
+<div class="process"><div class="step reveal d1"><h3>Appel’ou courriel</h3><p>Joignez CT Movers au 438-795-0717 ou à cargotaxi.online@gmail.com.</p></div><div class="step reveal d2"><h3>Décrire le job</h3><p>Logement, articles, adresses, étages et date visée.</p></div><div class="step reveal d3"><h3>On confirme</h3><p>CT Movers vous revient avec la faisabilité et l’horaire.</p></div><div class="step reveal d4"><h3>Déménagement</h3><p>Chargement, transport et déchargement à la nouvelle adresse.</p></div></div>
+</div></section>
+<section class="section" id="outil"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow">Outil interactif</span><h2>Préparez votre déménagement en 30 secondes</h2><p>Choisissez le service et la taille : on vous dit quoi préparer avant l’appel.</p></div>
+<div class="tool reveal zoom">
+<div class="tool-preview">
+<img id="toolImg" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1400&q=80" alt="CT Movers Montreal">
+<div class="tool-overlay" id="toolOverlay"></div>
+<div class="tool-badge"><b id="toolBadgeVal">Déménagement</b><span id="toolBadgeLab">Votre projet</span></div>
+</div>
+<div class="tool-panel">
+<span class="eyebrow">Planificateur</span>
+<h3>Quel projet avez-vous en tête ?</h3>
+<p>Choisissez le type de service et la taille du logement. On vous dit quoi préparer avant d’appeler CT Movers, déménagement, transport et livraison à Montréal.</p>
+<div class="tool-group"><span>Type de service</span><div class="chips" id="workChips"><button type="button" class="chip actif" data-work="demenagement">Déménagement</button><button type="button" class="chip" data-work="transport">Transport</button><button type="button" class="chip" data-work="livraison">Livraison</button><button type="button" class="chip" data-work="meubles">Meubles seulement</button></div></div>
+<div class="tool-group"><span>Taille</span><div class="chips" id="scopeChips"><button type="button" class="chip actif" data-scope="studio">Studio / 3 et demi</button><button type="button" class="chip" data-scope="appartement">4 et demi / 5 et demi</button><button type="button" class="chip" data-scope="maison">Maison</button></div></div>
+<div class="tool-result"><b id="toolTitle"></b><p id="toolText"></p></div>
+<a class="btn btn-acc" href="tel:+14387950717">Appeler le 438-795-0717</a>
+</div>
+</div>
+</div></section>
+<section class="section" style="background:var(--bg2)"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow">Avant / après</span><h2>Le logement, avant et après l’arrivée des meubles</h2><p>Faites glisser le curseur pour comparer le rendu.</p></div>
+<div class="ba reveal" id="ba">
+<img class="avant-img" src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1800&q=80" alt="Aperçu avant" loading="lazy">
+<img class="apres" src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1800&q=80" alt="Aperçu après" loading="lazy">
+<span class="ba-tag g">Avant</span><span class="ba-tag d">Après</span>
+<div class="ba-line"></div><div class="ba-handle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-4 5 4 5M16 7l4 5-4 5"/></svg></div>
+<input type="range" id="baRange" min="2" max="98" value="50" aria-label="Comparer avant et après">
+</div>
+<p class="ba-note">Aperçu illustratif du type de transformation recherchée. Le résultat réel dépend de l’état de départ et du projet convenu.</p>
+</div></section>
+<section class="section" id="realisations"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow">Réalisations</span><h2>Des logements qui prennent vie</h2><p>Appartements et maisons de Montréal : un aperçu de l’univers de CT Movers.</p></div>
+<div class="gallery"><button class="g-item large reveal d1" type="button"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80" alt="Appartement lumineux" loading="lazy"><figcaption>Appartement lumineux</figcaption></button><button class="g-item  reveal d2" type="button"><img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=900&q=80" alt="Boîtes prêtes à partir" loading="lazy"><figcaption>Boîtes prêtes à partir</figcaption></button><button class="g-item  reveal d3" type="button"><img src="https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?auto=format&fit=crop&w=900&q=80" alt="Livraison à la porte" loading="lazy"><figcaption>Livraison à la porte</figcaption></button><button class="g-item wide reveal d4" type="button"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80" alt="Salon installé" loading="lazy"><figcaption>Salon installé</figcaption></button><button class="g-item  reveal d1" type="button"><img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=900&q=80" alt="Chambre en place" loading="lazy"><figcaption>Chambre en place</figcaption></button><button class="g-item  reveal d2" type="button"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80" alt="Cuisine fonctionnelle" loading="lazy"><figcaption>Cuisine fonctionnelle</figcaption></button></div>
+</div></section>
+<section class="section" style="background:var(--bg2)"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow">Pourquoi nous</span><h2>CT Movers, en quatre raisons</h2></div>
+<div class="why-grid"><div class="why reveal d1"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></div><h3>Trois services</h3><p>Déménagement, transport et livraison sous un même toit.</p></div><div class="why reveal d2"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>Montréal</h3><p>Une équipe qui connaît les quartiers et leurs escaliers.</p></div><div class="why reveal d3"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><h3>Joignable facilement</h3><p>438-795-0717 ou cargotaxi.online@gmail.com.</p></div><div class="why reveal d4"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Jobs en images</h3><p>Plus de 100 publications de jobs sur @ctmovers.</p></div></div>
+</div></section>
+<section class="section" id="faq"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow">Questions fréquentes</span><h2>Ce qu’on nous demande le plus souvent</h2></div>
+<div class="faq"><div class="faq-item reveal"><button class="faq-q" type="button">Quels services offrez-vous ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-a"><p>Déménagement, transport et livraison à Montréal, pour appartements et maisons.</p></div></div><div class="faq-item reveal"><button class="faq-q" type="button">Comment réserver ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-a"><p>Appelez le 438-795-0717 ou écrivez à cargotaxi.online@gmail.com avec vos adresses et la date visée.</p></div></div><div class="faq-item reveal"><button class="faq-q" type="button">Déplacez-vous les électroménagers ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-a"><p>Oui, les gros appareils font partie des transports courants — précisez les étages aux deux adresses.</p></div></div><div class="faq-item reveal"><button class="faq-q" type="button">Où voir vos jobs récents ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-a"><p>Sur Instagram, @ctmovers : les déménagements et livraisons y sont publiés.</p></div></div></div>
+</div></section>
+<section class="section" style="padding-top:0"><div class="wrap">
+<div class="cta-band reveal zoom"><img class="bg" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=80" alt="" loading="lazy">
+<div class="cta-in"><span class="eyebrow claire">Un déménagement à Montréal ?</span><h2>Appelez CT Movers</h2><p>Déménagement, transport ou livraison : le 438-795-0717, et vos biens prennent la route.</p>
+<div class="hero-actions"><a class="btn btn-acc" href="#contact">Démarrer mon projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="tel:+14387950717"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 438-795-0717</a></div>
+</div></div></div></section>
+<section class="section" id="contact" style="background:var(--bg2)"><div class="wrap contact-grid">
+<div class="reveal gauche"><span class="eyebrow">Contact</span>
+<h2 style="font-size:clamp(2rem,4.6vw,3.2rem);margin:.8rem 0 .9rem">Décrivez votre déménagement</h2>
+<p style="color:var(--mut)">Appelez, écrivez ou envoyez le formulaire : on revient avec les prochaines étapes.</p>
+<div class="contact-cards"><a class="c-card" href="tel:+14387950717"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><small>Téléphone</small><b>438-795-0717</b></span></a><a class="c-card" href="mailto:cargotaxi.online@gmail.com"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span><small>Courriel</small><b>cargotaxi.online@gmail.com</b></span></a><a class="c-card" href="https://www.instagram.com/ctmovers/"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></span><span><small>Instagram</small><b>@ctmovers</b></span></a><div class="c-card"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Secteur</small><b>Montréal</b></span></div></div>
+</div>
+<form class="quote reveal droite" id="quoteForm" data-email="cargotaxi.online@gmail.com" data-tel="+14387950717">
+<h3>Demande de soumission</h3><p>Décrivez votre projet en quelques lignes. On vous revient avec les prochaines étapes.</p>
+<div class="f-row">
+<div class="f-group"><label for="nom">Nom</label><input id="nom" name="nom" required autocomplete="name" placeholder="Votre nom"></div>
+<div class="f-group"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" required autocomplete="tel" placeholder="514 555-1234"></div>
+</div>
+<div class="f-group"><label for="courriel">Courriel</label><input id="courriel" name="courriel" type="email" autocomplete="email" placeholder="vous@exemple.ca"></div>
+<div class="f-group"><label for="service">Service souhaité</label><select id="service" name="service"><option>Déménagement résidentiel</option><option>Transport de meubles</option><option>Livraison</option><option>Électroménagers</option><option>Petits déménagements</option><option>Cargo Taxi</option><option>Autre projet</option></select></div>
+<div class="f-group"><label for="details">Détails du projet</label><textarea id="details" name="details" rows="4" placeholder="Ex. : 4 et demi à déménager de Rosemont à Verdun, 3e étage sans ascenseur…"></textarea></div>
+<button class="btn btn-acc" type="submit">Envoyer ma demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<p class="form-note" id="formNote">Ou appelez directement au <a href="tel:+14387950717" style="font-weight:900;color:var(--acc)">438-795-0717</a>.</p>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div class="footer-grid">
+<div class="footer-brand"><a class="brand" href="#top"><span class="brand-mark">CT</span><span>CT Movers<small>Montreal · Déménagement</small></span></a>
+<p>Déménagement, transport et livraison — Montréal.</p></div>
+<div><h4>Services</h4><ul><li><a href="#services">Déménagement résidentiel</a></li><li><a href="#services">Transport de meubles</a></li><li><a href="#services">Livraison</a></li><li><a href="#services">Électroménagers</a></li><li><a href="#services">Petits déménagements</a></li><li><a href="#services">Cargo Taxi</a></li></ul></div>
+<div><h4>Navigation</h4><ul><li><a href="#apropos">À propos</a></li><li><a href="#services">Services</a></li><li><a href="#outil">Planificateur</a></li><li><a href="#realisations">Réalisations</a></li><li><a href="#faq">Questions</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="tel:+14387950717">438-795-0717</a></li><li><a href="mailto:cargotaxi.online@gmail.com">cargotaxi.online@gmail.com</a></li><li><a href="https://www.instagram.com/ctmovers/">@ctmovers</a></li><li>Montréal</li></ul></div>
+</div>
+<div class="footer-bottom"><span>© <span id="year"></span> CT Movers. Tous droits réservés.</span><span>Maquette de présentation — photos d’ambiance à titre illustratif.</span></div>
+</div></footer>
+<div class="lightbox" id="lightbox"><button type="button" aria-label="Fermer">×</button><img id="lbImg" src="" alt=""><p id="lbCap"></p></div>
+<button class="to-top" id="toTop" aria-label="Retour en haut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="call-bar"><a class="cb-call" href="tel:+14387950717">Appeler</a><a class="cb-quote" href="#contact">Soumission</a></div>
+<script>
+(function(){
+"use strict";
+var loader=document.getElementById('loader');
+function hideLoader(){if(loader){loader.classList.add('done');setTimeout(function(){loader.style.display='none';},750);}}
+window.addEventListener('load',function(){setTimeout(hideLoader,1250);});
+setTimeout(hideLoader,2600);
+/* Loader canvas */
+var cv=document.getElementById('loaderCanvas');
+if(cv&&cv.getContext){
+ var ctx=cv.getContext('2d'),W,H,parts=[],MODE='streaks',COLS=['#2f7bff','#9ec2ff','#ffffff','#0b4fd6'];
+ function size(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
+ size();window.addEventListener('resize',size);
+ for(var i=0;i<90;i++){parts.push({x:Math.random(),y:Math.random(),s:.4+Math.random()*1.6,v:.0012+Math.random()*.004,r:Math.random()*6.28,c:COLS[i%COLS.length],w:14+Math.random()*46});}
+ var t0=performance.now();
+ (function draw(now){
+   if(!loader||loader.style.display==='none')return;
+   ctx.clearRect(0,0,W,H);
+   parts.forEach(function(p){
+     if(MODE==='streaks'){p.x+=p.v*2.4;p.y+=p.v*.35;if(p.x>1.15){p.x=-.15;p.y=Math.random();}}
+     else if(MODE==='bricks'){p.y+=p.v*1.5;p.r+=.004;if(p.y>1.1){p.y=-.1;p.x=Math.random();}}
+     else{p.y-=p.v;p.x+=Math.sin(now/900+p.r)*.0006;if(p.y<-.05){p.y=1.05;p.x=Math.random();}}
+     ctx.save();ctx.globalAlpha=.5;ctx.fillStyle=p.c;ctx.strokeStyle=p.c;
+     var x=p.x*W,y=p.y*H;
+     if(MODE==='streaks'){ctx.lineWidth=p.s;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+p.w,y+p.w*.16);ctx.stroke();}
+     else if(MODE==='bricks'){ctx.translate(x,y);ctx.rotate(p.r);ctx.fillRect(-p.w/2,-p.w/6,p.w,p.w/3);ctx.globalAlpha=.9;ctx.fillRect(-p.w/2,-1,p.w,2);}
+     else{ctx.beginPath();ctx.arc(x,y,p.s*1.7,0,6.29);ctx.fill();}
+     ctx.restore();
+   });
+   if(now-t0<4200)requestAnimationFrame(draw);
+ })(t0);
+}
+/* Header + parallax + totop */
+var header=document.getElementById('header'),heroBg=document.querySelector('.hero-bg'),toTop=document.getElementById('toTop');
+var pxEls=document.querySelectorAll('[data-parallax]');
+function onScroll(){
+ var y=window.scrollY;
+ if(header)header.classList.toggle('scrolled',y>40);
+ if(toTop)toTop.classList.toggle('show',y>700);
+ if(heroBg&&y<window.innerHeight*1.2)heroBg.style.transform='translateY('+(y*.32)+'px) scale(1.06)';
+ pxEls.forEach(function(el){
+   var r=el.parentElement.getBoundingClientRect();
+   if(r.bottom>0&&r.top<window.innerHeight){
+     var off=(r.top+r.height/2-window.innerHeight/2)*parseFloat(el.getAttribute('data-parallax')||'-.06');
+     el.style.transform='translateY('+off+'px)';
+   }
+ });
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(toTop)toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+/* Mobile nav */
+var burger=document.getElementById('burger'),mnav=document.getElementById('mobileNav');
+if(burger&&mnav){burger.addEventListener('click',function(){mnav.classList.toggle('open');});
+ mnav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mnav.classList.remove('open');});});}
+/* Reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+/* Counters */
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+ if(!e.isIntersecting)return;cio.unobserve(e.target);
+ var el=e.target,end=parseFloat(el.getAttribute('data-count')),suf=el.getAttribute('data-suffix')||'',start=null;
+ function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/1500,1);var v=end*(1-Math.pow(1-p,3));
+  el.textContent=(Math.round(v*10)/10).toString().replace('.',',').replace(/,0$/,'')+suf;
+  if(p<1)requestAnimationFrame(step);}
+ requestAnimationFrame(step);
+});},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el);});
+/* FAQ */
+document.querySelectorAll('.faq-item').forEach(function(item){
+ var q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
+ q.addEventListener('click',function(){
+   var open=item.classList.contains('open');
+   document.querySelectorAll('.faq-item.open').forEach(function(o){o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight='0px';});
+   if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}
+ });
+});
+/* Lightbox */
+var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+document.querySelectorAll('.g-item').forEach(function(g){
+ g.addEventListener('click',function(){
+   var img=g.querySelector('img');lbImg.src=img.src.replace('w=900','w=1600');lbImg.alt=img.alt;
+   lbCap.textContent=g.querySelector('figcaption').textContent;lb.classList.add('open');
+ });
+});
+if(lb){lb.addEventListener('click',function(){lb.classList.remove('open');});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open');});}
+/* Avant / apres */
+var ba=document.getElementById('ba'),baRange=document.getElementById('baRange');
+if(ba&&baRange){baRange.addEventListener('input',function(){ba.style.setProperty('--pos',baRange.value+'%');});}
+/* Outil interactif */
+
+var work="demenagement",scope="studio";
+var workNames={"demenagement": "Déménagement", "transport": "Transport", "livraison": "Livraison", "meubles": "Meubles seulement"};
+var scopeNames={"studio": "Studio / 3 et demi", "appartement": "4 et demi / 5 et demi", "maison": "Maison"};
+var workImgs={"demenagement": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1400&q=80", "transport": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80", "livraison": "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1400&q=80", "meubles": "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1400&q=80"};
+var notes={"demenagement": {"studio": "Déménagement d’un studio ou d’un 3 et demi à Montréal : date visée et étages, au 438-795-0717.", "appartement": "Déménagement d’un 4 et demi ou 5 et demi : nombre de pièces et accès aux deux adresses, on prépare le camion.", "maison": "Déménagement de maison à Montréal : décrivez les pièces et les gros meubles, CT Movers planifie l’équipe."}, "transport": {"studio": "Transport ponctuel à Montréal : dites-nous ce qui part, d’où et vers où, au 438-795-0717.", "appartement": "Transport de plusieurs articles : la liste et les adresses suffisent pour préparer le trajet.", "maison": "Transport de mobilier de maison : photos des gros articles bienvenues avant l’appel."}, "livraison": {"studio": "Livraison à Montréal : article, adresse de ramassage et adresse de livraison, au 438-795-0717.", "appartement": "Livraison de plusieurs articles : précisez les étages et l’ascenseur aux deux adresses.", "maison": "Livraison vers une maison : décrivez les articles et l’accès, CT Movers s’occupe du reste."}, "meubles": {"studio": "Meubles seulement, petit logement : listez les pièces à déplacer et les adresses.", "appartement": "Meubles d’un appartement complet : canapé, lits, tables — on charge et on livre.", "maison": "Mobilier de maison au complet : décrivez les grosses pièces, au 438-795-0717."}};
+function updateTool(){
+ var t=document.getElementById('toolTitle'),x=document.getElementById('toolText'),b=document.getElementById('toolBadgeVal'),im=document.getElementById('toolImg');
+ if(!t)return;
+ t.textContent=workNames[work]+' — '+scopeNames[scope];
+ x.textContent=(notes[work]||{})[scope]||'';
+ b.textContent=workNames[work];
+ if(im&&workImgs[work])im.src=workImgs[work];
+}
+document.querySelectorAll('#workChips .chip').forEach(function(ch){
+ ch.addEventListener('click',function(){
+  document.querySelectorAll('#workChips .chip').forEach(function(o){o.classList.remove('actif');});
+  ch.classList.add('actif');work=ch.getAttribute('data-work');updateTool();
+ });
+});
+document.querySelectorAll('#scopeChips .chip').forEach(function(ch){
+ ch.addEventListener('click',function(){
+  document.querySelectorAll('#scopeChips .chip').forEach(function(o){o.classList.remove('actif');});
+  ch.classList.add('actif');scope=ch.getAttribute('data-scope');updateTool();
+ });
+});
+updateTool();
+
+/* Formulaire */
+var form=document.getElementById('quoteForm');
+if(form){form.addEventListener('submit',function(e){
+ e.preventDefault();
+ var d=new FormData(form);
+ var lines=['Bonjour,','', 'Nom : '+(d.get('nom')||''),'Telephone : '+(d.get('tel')||''),'Courriel : '+(d.get('courriel')||''),'Service souhaite : '+(d.get('service')||''),'','Details du projet :',(d.get('details')||'')];
+ var dest=form.getAttribute('data-email');
+ if(dest){window.location.href='mailto:'+dest+'?subject='+encodeURIComponent('Demande de soumission — '+(d.get('service')||''))+'&body='+encodeURIComponent(lines.join('\n'));}
+ else{window.location.href='tel:'+form.getAttribute('data-tel');}
+ var note=document.getElementById('formNote');
+ if(note)note.textContent='Votre application courriel devrait s’ouvrir avec votre demande pre-remplie. Vous pouvez aussi appeler directement.';
+});}
+/* Annee */
+var yr=document.getElementById('year');if(yr)yr.textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
