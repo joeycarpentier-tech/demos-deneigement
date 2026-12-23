@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom — Salon de toilettage sur rendez-vous, Granby</title>
+<meta name="description" content="Bloom Toilettage : salon de toilettage sur rendez-vous à Granby, soins en douceur offerts aux chiens. 450-775-5964.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f6f0;--bg2:#e9eadf;--ink:#33352a;--mut:#6d705f;--acc:#7c7f63;--acc2:#a8a894;--acc3:#c9cbb4;--line:rgba(51,53,42,.14);--card:#ffffff;--dark:#3a3c30;--dark2:#5c5f4c;--rad:20px;--ombre:0 30px 70px -24px rgba(0,0,0,.45);--ombre2:0 16px 42px -16px rgba(0,0,0,.35)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.display{font-family:'Playfair Display',serif;line-height:1.07;font-weight:700}
+::selection{background:var(--acc);color:#fff}
+.wrap{width:min(1220px,92%);margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:.65rem;font-size:.7rem;font-weight:900;letter-spacing:.28em;text-transform:uppercase;color:var(--acc)}
+.eyebrow::before{content:"";width:38px;height:2px;background:linear-gradient(90deg,var(--acc),var(--acc3))}
+.eyebrow.claire{color:var(--acc3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:1rem 1.8rem;border-radius:999px;font-weight:900;font-size:.95rem;border:2px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s,color .25s;white-space:nowrap;font-family:inherit}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-acc{background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;box-shadow:0 16px 34px -12px var(--acc)}
+.btn-acc:hover{transform:translateY(-3px);box-shadow:0 24px 44px -12px var(--acc)}
+.btn-ghost{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.45);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.18);transform:translateY(-3px)}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-dark:hover{background:var(--dark2);transform:translateY(-3px)}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-outline:hover{background:var(--ink);color:var(--bg);transform:translateY(-3px)}
+.section{padding:clamp(4.5rem,9vw,7.5rem) 0;position:relative}
+.section-head{max-width:780px;margin-bottom:3rem}
+.section-head.centre{margin-left:auto;margin-right:auto;text-align:center}
+.section-head.centre .eyebrow::after{content:"";width:38px;height:2px;background:linear-gradient(90deg,var(--acc3),var(--acc))}
+.section-head h2{font-size:clamp(2.1rem,5vw,3.5rem);margin:.85rem 0 .9rem}
+.section-head p{color:var(--mut);font-size:1.06rem}
+.sombre{background:var(--dark);color:#f4f1ea}
+.sombre .section-head p{color:rgba(244,241,234,.72)}
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:400;background:radial-gradient(1000px 640px at 50% 26%,var(--dark2),var(--dark) 74%);display:flex;align-items:center;justify-content:center;color:#fff;transition:opacity .65s ease,visibility .65s;animation:loaderFailsafe .8s ease 4.2s forwards}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#loader canvas{position:absolute;inset:0;width:100%;height:100%}
+.loader-inner{position:relative;text-align:center;padding:0 1rem;animation:loaderIn .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes loaderIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.loader-mark{width:110px;height:110px;margin:0 auto 1.2rem;display:grid;place-items:center;position:relative}
+.loader-mark svg{width:110px;height:110px;overflow:visible}
+.loader-mark .anneau{transform-origin:50% 50%;animation:anneauTourne 7s linear infinite}
+@keyframes anneauTourne{to{transform:rotate(360deg)}}
+.loader-logo{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,8vw,4rem);letter-spacing:.18em;line-height:1.05;text-indent:.18em;text-transform:uppercase}
+.loader-logo span{color:var(--acc2)}
+.loader-sub{margin-top:.7rem;font-size:.68rem;font-weight:900;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.72);text-indent:.42em}
+.loader-bar{width:min(310px,72vw);height:4px;border-radius:99px;background:rgba(255,255,255,.16);margin:1.9rem auto 0;overflow:hidden}
+.loader-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3));animation:loaderFill 1.55s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes loaderFill{0%{width:0}55%{width:68%}100%{width:100%}}
+.loader-note{margin-top:1rem;font-size:.7rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:150;transition:background .35s,box-shadow .35s,padding .35s;padding:1.05rem 0;color:#fff}
+header.scrolled{background:rgba(58,60,48,.95);backdrop-filter:blur(14px);box-shadow:0 14px 40px -18px rgba(0,0,0,.65);padding:.62rem 0}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.75rem;font-weight:900;letter-spacing:.04em}
+.brand-mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;font-family:'Playfair Display',serif;font-size:1.05rem;box-shadow:0 12px 26px -10px var(--acc);flex:none}
+.brand small{display:block;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;opacity:.75;font-weight:800}
+nav.main{display:flex;gap:1.7rem;font-weight:700;font-size:.92rem}
+nav.main a{opacity:.88;position:relative;padding:.3rem 0}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--acc2);transition:width .3s}
+nav.main a:hover{opacity:1}nav.main a:hover::after{width:100%}
+.header-cta{display:flex;align-items:center;gap:.8rem}
+.header-tel{font-weight:900;white-space:nowrap}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer;padding:.4rem}
+.burger svg{width:28px;height:28px}
+.mobile-nav{display:none;position:fixed;inset:0;z-index:140;background:var(--dark);color:#fff;padding:7rem 8% 3rem;flex-direction:column;gap:1.2rem;font-size:1.5rem;font-family:'Playfair Display',serif}
+.mobile-nav.open{display:flex}
+.mobile-nav a{border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:.8rem}
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:flex-end;position:relative;color:#fff;overflow:hidden;background:var(--dark)}
+.hero-bg{position:absolute;inset:-12% 0;background-size:cover;background-position:center;will-change:transform}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(58,60,48,.94) 18%,rgba(124,127,99,.45) 62%,rgba(201,203,180,.30)),linear-gradient(to top,rgba(58,60,48,.92),transparent 55%)}
+.hero-in{position:relative;z-index:2;padding:9.5rem 0 4.5rem}
+.hero-badge{display:inline-flex;gap:.55rem;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);padding:.45rem 1rem;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--acc2);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--acc2)}50%{box-shadow:0 0 0 7px transparent}}
+.hero h1{font-size:clamp(2.7rem,7.2vw,5.6rem);max-width:13ch;margin:1.3rem 0 1.1rem;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--acc2)}
+.hero p.lead{font-size:clamp(1.05rem,2vw,1.28rem);max-width:620px;color:rgba(255,255,255,.86)}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.1rem}
+.hero-meta{display:flex;gap:2.2rem;flex-wrap:wrap;margin-top:3.2rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.22)}
+.hero-meta div b{display:block;font-family:'Playfair Display',serif;font-size:1.55rem;line-height:1}
+.hero-meta div span{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;opacity:.75;font-weight:700}
+.scroll-hint{position:absolute;right:4%;bottom:2.2rem;z-index:3;writing-mode:vertical-rl;letter-spacing:.34em;font-size:.66rem;text-transform:uppercase;font-weight:800;opacity:.75;display:flex;align-items:center;gap:.8rem}
+.scroll-hint::after{content:"";width:1px;height:56px;background:linear-gradient(var(--acc2),transparent);animation:hintDrop 2s infinite}
+@keyframes hintDrop{0%{transform:scaleY(.3);transform-origin:top}60%,100%{transform:scaleY(1)}}
+/* MARQUEE */
+.marquee{background:var(--acc);color:#fff;overflow:hidden;padding:.95rem 0;transform:rotate(-.6deg) scale(1.02);box-shadow:var(--ombre2)}
+.marquee-track{display:flex;gap:2.6rem;width:max-content;animation:marquee 30s linear infinite;font-family:'Playfair Display',serif;font-size:1.08rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.marquee-track span{display:flex;align-items:center;gap:2.6rem}
+.marquee-track i{width:8px;height:8px;background:#fff;border-radius:2px;transform:rotate(45deg);flex:none}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+.reveal.gauche{transform:translateX(-44px)}
+.reveal.droite{transform:translateX(44px)}
+.reveal.zoom{transform:scale(.94)}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+/* INTRO SPLIT */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.split-media{position:relative}
+.split-media .main-img{border-radius:var(--rad);height:560px;width:100%;object-fit:cover;box-shadow:var(--ombre)}
+.split-media .float-img{position:absolute;right:-24px;bottom:-34px;width:52%;height:250px;object-fit:cover;border-radius:var(--rad);border:8px solid var(--bg);box-shadow:var(--ombre)}
+.exp-chip{position:absolute;left:-18px;top:26px;background:var(--dark);color:#fff;border-radius:18px;padding:1rem 1.25rem;box-shadow:var(--ombre2);animation:flotte 5s ease-in-out infinite}
+.exp-chip b{font-family:'Playfair Display',serif;font-size:1.7rem;display:block;line-height:1;color:var(--acc2)}
+.exp-chip span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;opacity:.8}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.check-list{list-style:none;margin:1.6rem 0 2rem;display:grid;gap:.85rem}
+.check-list li{display:flex;gap:.8rem;align-items:flex-start;font-weight:600}
+.check-list svg{width:22px;height:22px;flex:none;color:var(--acc);margin-top:.15rem}
+.split p{color:var(--mut);margin-top:1rem;font-size:1.04rem}
+.split h2{font-size:clamp(2rem,4.6vw,3.2rem);margin-top:.8rem}
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;transition:transform .35s,box-shadow .35s;position:relative;display:flex;flex-direction:column}
+.svc:hover{transform:translateY(-8px);box-shadow:var(--ombre)}
+.svc-media{height:210px;overflow:hidden;position:relative}
+.svc-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.svc:hover .svc-media img{transform:scale(1.09)}
+.svc-num{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(6px);font-weight:900;font-size:.75rem;letter-spacing:.18em;padding:.35rem .7rem;border-radius:999px}
+.svc-body{padding:1.6rem 1.6rem 1.8rem;display:flex;flex-direction:column;flex:1}
+.svc-icon{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--acc2),var(--acc));display:grid;place-items:center;color:#fff;margin-top:-3.4rem;position:relative;z-index:2;box-shadow:0 14px 28px -10px var(--acc);border:4px solid var(--card)}
+.svc-icon svg{width:26px;height:26px}
+.svc h3{font-size:1.38rem;margin:1rem 0 .55rem}
+.svc p{color:var(--mut);font-size:.97rem;flex:1}
+.svc ul{list-style:none;margin-top:1rem;display:grid;gap:.4rem;font-size:.9rem;font-weight:700}
+.svc ul li{display:flex;gap:.55rem;align-items:center}
+.svc ul li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--acc);transform:rotate(45deg);flex:none}
+.svc a.more{margin-top:1.3rem;font-weight:900;color:var(--acc);display:inline-flex;gap:.45rem;align-items:center}
+.svc a.more svg{width:16px;height:16px;transition:transform .3s}
+.svc a.more:hover svg{transform:translateX(4px)}
+/* DETAIL ROWS */
+.detail-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;padding:3.2rem 0;border-top:1px solid var(--line)}
+.detail-row:first-of-type{border-top:0}
+.detail-row.inverse .detail-media{order:2}
+.detail-media{position:relative;border-radius:var(--rad);overflow:hidden;height:430px;box-shadow:var(--ombre2)}
+.detail-media img{width:100%;height:115%;object-fit:cover;will-change:transform}
+.detail-media figcaption{position:absolute;left:16px;bottom:16px;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(8px);padding:.5rem .95rem;border-radius:999px;font-size:.8rem;font-weight:800;letter-spacing:.06em}
+.detail-txt h3{font-size:clamp(1.7rem,3.4vw,2.4rem);margin:.7rem 0 .8rem}
+.detail-txt p{color:var(--mut)}
+.detail-points{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.5rem}
+.detail-points div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem}
+.detail-points b{display:block;font-size:.95rem}
+.detail-points span{color:var(--mut);font-size:.88rem}
+/* PROCESS */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;counter-reset:step}
+.step{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:var(--rad);padding:2rem 1.6rem;position:relative;overflow:hidden;transition:transform .35s,background .35s}
+.step:hover{transform:translateY(-6px);background:rgba(255,255,255,.09)}
+.step::before{counter-increment:step;content:"0" counter(step);font-family:'Playfair Display',serif;font-size:4.4rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--acc2);opacity:.85;display:block;margin-bottom:1.1rem}
+.step h3{font-size:1.25rem;margin-bottom:.5rem}
+.step p{color:rgba(244,241,234,.72);font-size:.95rem}
+.step::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc3));transition:width .5s}
+.step:hover::after{width:100%}
+/* TOOL */
+.tool{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--rad) + 8px);box-shadow:var(--ombre);overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr}
+.tool-preview{position:relative;min-height:480px;overflow:hidden;background:var(--dark)}
+.tool-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,filter .6s,transform 6s}
+.tool-preview:hover img{transform:scale(1.05)}
+.tool-overlay{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .35s;pointer-events:none}
+.tool-badge{position:absolute;left:20px;bottom:20px;z-index:3;background:rgba(0,0,0,.6);color:#fff;backdrop-filter:blur(8px);border-radius:16px;padding:.85rem 1.15rem}
+.tool-badge b{font-family:'Playfair Display',serif;font-size:1.5rem;display:block;line-height:1.1;color:var(--acc3)}
+.tool-badge span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;opacity:.85}
+.tool-panel{padding:clamp(1.8rem,4vw,3rem)}
+.tool-panel h3{font-size:1.7rem;margin:.6rem 0 .6rem}
+.tool-panel>p{color:var(--mut);font-size:.98rem}
+.tool-group{margin-top:1.7rem}
+.tool-group>span{display:block;font-size:.72rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:.6rem 1.05rem;border-radius:999px;font-weight:800;font-size:.9rem;cursor:pointer;font-family:inherit;transition:all .25s}
+.chip:hover{border-color:var(--acc)}
+.chip.actif{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 12px 24px -10px var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc);height:34px;cursor:pointer}
+.range-labels{display:flex;justify-content:space-between;font-size:.78rem;font-weight:800;color:var(--mut)}
+.meter{height:14px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:.6rem;border:1px solid var(--line)}
+.meter-fill{height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.tool-result{margin-top:1.7rem;background:var(--bg2);border:1px dashed var(--acc);border-radius:18px;padding:1.2rem 1.3rem}
+.tool-result b{display:block;margin-bottom:.3rem}
+.tool-result p{color:var(--mut);font-size:.94rem}
+.tool-panel .btn{margin-top:1.5rem;width:100%}
+/* AVANT APRES */
+.ba{position:relative;border-radius:calc(var(--rad) + 8px);overflow:hidden;height:520px;box-shadow:var(--ombre);--pos:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .apres{clip-path:inset(0 0 0 var(--pos))}
+.ba .avant-img{filter:saturate(.45) brightness(.72) contrast(.92)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#fff;transform:translateX(-50%);z-index:4;box-shadow:0 0 24px rgba(0,0,0,.5)}
+.ba-handle{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);z-index:5;width:54px;height:54px;border-radius:50%;background:#fff;color:var(--dark);display:grid;place-items:center;box-shadow:var(--ombre2);pointer-events:none}
+.ba-handle svg{width:26px;height:26px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6;margin:0}
+.ba-tag{position:absolute;top:20px;z-index:3;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(6px);padding:.45rem 1rem;border-radius:999px;font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.ba-tag.g{left:20px}.ba-tag.d{right:20px}
+.ba-note{margin-top:1rem;color:var(--mut);font-size:.88rem;text-align:center}
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:1rem}
+.g-item{border-radius:var(--rad);overflow:hidden;position:relative;cursor:zoom-in;border:0;padding:0;background:var(--dark)}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.g-item:hover img{transform:scale(1.1)}
+.g-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1.1rem .95rem;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-weight:800;font-size:.9rem;text-align:left;opacity:0;transform:translateY(8px);transition:all .4s}
+.g-item:hover figcaption{opacity:1;transform:none}
+.g-item.large{grid-column:span 2;grid-row:span 2}
+.g-item.wide{grid-column:span 2}
+.lightbox{position:fixed;inset:0;z-index:300;background:rgba(5,5,8,.93);display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+.lightbox.open{display:flex}
+.lightbox img{max-height:88vh;max-width:100%;border-radius:18px;box-shadow:var(--ombre)}
+.lightbox button{position:absolute;top:22px;right:22px;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font-size:1.3rem;cursor:pointer}
+.lightbox p{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#fff;font-weight:700}
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.why{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:1.9rem 1.6rem;transition:transform .35s,box-shadow .35s}
+.why:hover{transform:translateY(-6px);box-shadow:var(--ombre2)}
+.why-icon{width:56px;height:56px;border-radius:18px;background:var(--bg2);display:grid;place-items:center;color:var(--acc);margin-bottom:1.1rem}
+.why-icon svg{width:28px;height:28px}
+.why h3{font-size:1.18rem;margin-bottom:.45rem}
+.why p{color:var(--mut);font-size:.94rem}
+/* FAQ */
+.faq{max-width:860px;margin:0 auto;display:grid;gap:.9rem}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.faq-q{width:100%;background:none;border:0;padding:1.25rem 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;font-weight:900;font-size:1.02rem;color:var(--ink);cursor:pointer;text-align:left}
+.faq-q svg{width:22px;height:22px;flex:none;color:var(--acc);transition:transform .35s}
+.faq-item.open .faq-q svg{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-a p{padding:0 1.5rem 1.4rem;color:var(--mut)}
+/* CTA / CONTACT */
+.cta-band{position:relative;border-radius:calc(var(--rad) + 10px);overflow:hidden;color:#fff;padding:clamp(2.6rem,6vw,4.5rem);background:var(--dark)}
+.cta-band img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34}
+.cta-band::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--dark) 30%,transparent)}
+.cta-in{position:relative;z-index:2;max-width:640px}
+.cta-in h2{font-size:clamp(2rem,4.6vw,3.2rem);margin:.8rem 0 .9rem}
+.cta-in p{color:rgba(255,255,255,.84)}
+.contact-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.contact-cards{display:grid;gap:1rem;margin-top:1.8rem}
+.c-card{display:flex;gap:1.05rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.15rem 1.3rem;transition:transform .3s,box-shadow .3s}
+a.c-card:hover{transform:translateX(6px);box-shadow:var(--ombre2)}
+.c-icon{width:50px;height:50px;flex:none;border-radius:15px;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;display:grid;place-items:center}
+.c-icon svg{width:24px;height:24px}
+.c-card small{display:block;font-size:.68rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.c-card b{font-size:1.05rem;word-break:break-word}
+form.quote{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--rad) + 6px);padding:clamp(1.8rem,4vw,2.8rem);box-shadow:var(--ombre2)}
+form.quote h3{font-size:1.6rem;margin-bottom:.4rem}
+form.quote>p{color:var(--mut);margin-bottom:1.6rem;font-size:.96rem}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.f-group{margin-bottom:1rem}
+.f-group label{display:block;font-size:.74rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:.45rem}
+.f-group input,.f-group select,.f-group textarea{width:100%;padding:.92rem 1.05rem;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:1rem;transition:border-color .25s}
+.f-group input:focus,.f-group select:focus,.f-group textarea:focus{outline:none;border-color:var(--acc)}
+form.quote .btn{width:100%}
+.form-note{font-size:.83rem;color:var(--mut);text-align:center;margin-top:.9rem}
+/* FOOTER */
+footer{background:var(--dark);color:rgba(255,255,255,.78);padding:4.5rem 0 2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:2.8rem;border-bottom:1px solid rgba(255,255,255,.13)}
+footer h4{color:#fff;font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:1rem;letter-spacing:.04em}
+footer ul{list-style:none;display:grid;gap:.55rem;font-size:.94rem}
+footer a:hover{color:var(--acc2)}
+.footer-brand p{margin-top:1rem;max-width:340px;font-size:.95rem}
+.footer-bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.7rem;font-size:.85rem;opacity:.85}
+.to-top{position:fixed;right:22px;bottom:22px;z-index:130;width:52px;height:52px;border-radius:50%;border:0;background:var(--acc);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:var(--ombre2);opacity:0;pointer-events:none;transform:translateY(14px);transition:all .35s}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top svg{width:24px;height:24px}
+.call-bar{display:none}
+@media(max-width:1020px){
+nav.main,.header-tel{display:none}.burger{display:block}
+.services-grid{grid-template-columns:repeat(2,1fr)}
+.process,.why-grid{grid-template-columns:repeat(2,1fr)}
+.gallery{grid-template-columns:repeat(2,1fr)}
+.footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+.split,.detail-row,.tool,.contact-grid{grid-template-columns:1fr}
+.detail-row.inverse .detail-media{order:0}
+.split-media .main-img{height:400px}.split-media .float-img{right:8px;bottom:-24px}
+.services-grid,.process,.why-grid{grid-template-columns:1fr}
+.f-row{grid-template-columns:1fr}
+.gallery{grid-auto-rows:190px}
+.g-item.large{grid-column:span 2;grid-row:span 1}
+.ba{height:380px}.tool-preview{min-height:320px}
+.hero-in{padding-top:8rem}.scroll-hint{display:none}
+.header-cta .btn{display:none}
+.call-bar{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:135;gap:.7rem}
+.call-bar a{flex:1;text-align:center;padding:1rem;border-radius:16px;font-weight:900;box-shadow:var(--ombre2)}
+.call-bar .cb-call{background:var(--acc);color:#fff}
+.call-bar .cb-quote{background:var(--dark);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.to-top{bottom:92px}
+body{padding-bottom:76px}
+.detail-points{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+.marquee{background:linear-gradient(90deg,#7c7f63,#a8a894)}.loader-logo span{color:#c9cbb4}.brand-mark.logo-img{background:#fff;padding:0;overflow:hidden}.brand-mark.logo-img img{width:100%;height:100%;object-fit:cover;display:block}.loader-mark.logo-img{width:132px;height:132px}.loader-mark.logo-img img{width:132px;height:132px;object-fit:cover;border-radius:28px;box-shadow:0 24px 60px -18px rgba(0,0,0,.7);animation:flotte 5s ease-in-out infinite}
+
+/* MOBILE FIX 2026-12-22 v2 — retour Joey Go-Clim : texte serre dans l'ecran */
+@media(max-width:760px){
+html,body{overflow-x:hidden;max-width:100%}
+.wrap{width:calc(100% - 40px);max-width:calc(100% - 40px)}
+header{padding:.7rem 0}
+header.scrolled{color:var(--ink)}
+header.scrolled .burger{color:var(--ink)}
+.brand{gap:.55rem;min-width:0}
+.brand-mark{width:40px;height:40px;border-radius:12px;font-size:.72rem}
+.brand>span:last-child{font-size:.92rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{font-size:.54rem;letter-spacing:.18em}
+.burger{padding:.55rem;flex:none}
+.hero{min-height:0}
+.hero-bg{inset:0;background-position:center}
+.hero-in{width:calc(100% - 40px);padding:7.2rem 0 2.6rem}
+.hero .wrap{padding-top:7.2rem;padding-bottom:2.6rem}
+.hero-badge{font-size:.66rem;letter-spacing:.08em;padding:.5rem .85rem;max-width:100%;white-space:normal;line-height:1.45;border-radius:20px}
+.hero h1{font-size:2.3rem;line-height:1.05;max-width:100%;margin:1rem 0 .85rem;overflow-wrap:break-word}
+.hero p.lead,.hero-sous{font-size:1rem;line-height:1.58;max-width:100%}
+.hero-actions,.hero-cta{flex-direction:column;align-items:stretch;gap:.75rem;margin-top:1.5rem}
+.hero-actions .btn,.hero-cta .btn,.hero-cta a{width:100%;min-height:54px;white-space:normal;text-align:center;padding:.95rem 1rem;box-sizing:border-box}
+.hero-meta,.hero-preuves{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.25rem;margin-top:2rem;padding-top:1.15rem}
+.hero-meta div b,.hero-preuves b{font-size:1.22rem}
+.hero-meta div span,.hero-preuves span{font-size:.62rem;letter-spacing:.08em;line-height:1.35;display:block;margin-top:.25rem}
+.marquee{transform:none}
+.section{padding:3.6rem 0}
+.section-head{margin-bottom:2rem}
+.section-head h2{font-size:1.95rem;line-height:1.12}
+.section-head p{font-size:1rem}
+.eyebrow{font-size:.64rem;letter-spacing:.18em}
+.eyebrow::before,.section-head.centre .eyebrow::after{width:24px}
+.split,.detail-row,.tool,.contact-grid{gap:2rem}
+.split h2{font-size:1.9rem}
+.split-media .main-img{height:330px}
+.split-media .float-img{width:58%;height:170px;right:10px;bottom:-18px;border-width:5px}
+.exp-chip{left:10px;top:12px;padding:.75rem .9rem}
+.exp-chip b{font-size:1.3rem}
+.detail-row{padding:2.4rem 0}
+.detail-media{height:300px}
+.detail-txt h3{font-size:1.55rem}
+.svc-body,.why,.step{padding:1.35rem 1.2rem 1.5rem}
+.tool-preview{min-height:260px}
+.tool-panel{padding:1.5rem 1.2rem}
+.chips{gap:.5rem}
+.chip{flex:1 1 42%;min-height:48px;padding:.65rem .7rem}
+.ba{height:320px}
+.ba-tag{top:12px;font-size:.66rem;padding:.38rem .7rem}
+.ba-tag.g{left:12px}.ba-tag.d{right:12px}
+.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:.7rem}
+.g-item figcaption{opacity:1;transform:none;font-size:.78rem;padding:1.6rem .75rem .7rem}
+.faq-q{padding:1.05rem 1.1rem;font-size:.96rem}
+.faq-a p{padding:0 1.1rem 1.15rem}
+.cta-band{padding:2.2rem 1.3rem}
+.cta-in h2{font-size:1.85rem}
+.cta-band .btn{width:100%;white-space:normal;min-height:54px}
+.c-card{padding:1rem}
+.c-card b{font-size:.98rem}
+form.quote{padding:1.5rem 1.15rem}
+.f-group input,.f-group select,.f-group textarea{font-size:16px}
+.footer-grid{gap:1.8rem}
+.reveal.gauche,.reveal.droite{transform:translateY(24px)}
+.loader-logo{font-size:2rem;letter-spacing:.1em;text-indent:.1em}
+.loader-sub{letter-spacing:.24em;text-indent:.24em}
+.loader-mark,.loader-mark svg{width:86px;height:86px}
+.call-bar{left:10px;right:10px;bottom:10px}
+.call-bar a{min-height:52px;display:flex;align-items:center;justify-content:center;padding:.8rem .5rem}
+}
+@media(max-width:400px){
+.hero h1{font-size:2.08rem}
+.brand>span:last-child{font-size:.85rem}
+.gallery{grid-auto-rows:132px}
+}
+
+</style>
+</head>
+<body>
+<div id="loader" role="status" aria-label="Chargement">
+<canvas id="loaderCanvas"></canvas>
+<div class="loader-inner">
+<div class="loader-mark logo-img"><img src="data:image/jpeg;base64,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" alt="Logo Bloom Toilettage"></div>
+<div class="loader-logo"><span>Bloom</span></div>
+<div class="loader-sub">Salon de toilettage — Granby</div>
+<div class="loader-bar"><div class="loader-fill"></div></div>
+<div class="loader-note">Chargement de l’experience</div>
+</div>
+</div>
+<header id="header"><div class="wrap header-in">
+<a class="brand" href="#top"><span class="brand-mark logo-img"><img src="data:image/jpeg;base64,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" alt="Logo Bloom Toilettage"></span><span>Bloom Toilettage<small>Salon de toilettage sur rendez-vous</small></span></a>
+<nav class="main"><a href="#apropos">À propos</a><a href="#services">Services</a><a href="#outil">Planificateur</a><a href="#realisations">Réalisations</a><a href="#faq">Questions</a></nav>
+<div class="header-cta"><a class="header-tel" href="tel:tel:+14507755964">450-775-5964</a><a class="btn btn-acc" href="#contact">Soumission</a>
+<button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+<nav class="mobile-nav" id="mobileNav"><a href="#apropos">À propos</a><a href="#services">Services</a><a href="#outil">Planificateur</a><a href="#realisations">Réalisations</a><a href="#faq">Questions</a><a href="#contact">Soumission</a><a href="tel:tel:+14507755964">450-775-5964</a></nav>
+<main id="top">
+<section class="hero">
+<div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=2000&q=80')"></div>
+<div class="wrap hero-in">
+<span class="hero-badge"><i></i>Granby — sur rendez-vous</span>
+<h1>Une métamorphose, <em>pour s'épanouir en douceur.</em></h1>
+<p class="lead">Chez Bloom, chaque chien mérite une séance de toilettage à son rythme et en douceur, sur rendez-vous à Granby.</p>
+<div class="hero-actions"><a class="btn btn-acc" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="tel:tel:+14507755964"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 450-775-5964</a></div>
+<div class="hero-meta"><div><b data-count="815" data-suffix="">0</b><span>publications de compagnons sur Instagram</span></div><div><b data-count="450" data-suffix="">0</b><span>-775-5964 pour réserver</span></div></div>
+</div>
+<div class="scroll-hint">Découvrir</div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Toilettage sur rendez-vous<i></i></span><span>Soins en douceur<i></i></span><span>Métamorphoses<i></i></span><span>Granby<i></i></span><span>Toilettage sur rendez-vous<i></i></span><span>Soins en douceur<i></i></span><span>Métamorphoses<i></i></span><span>Granby<i></i></span></div></div>
+<section class="section" id="apropos"><div class="wrap split">
+<div class="split-media reveal gauche">
+<img class="main-img" src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=1300&q=80" alt="Chien’en soin tout en douceur" loading="lazy">
+<img class="float-img" src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80" alt="Chien heureux après son soin" loading="lazy">
+<div class="exp-chip"><b>B</b><span>Bloom Toilettage</span></div>
+</div>
+<div class="reveal droite">
+<span class="eyebrow">Bloom — Salon de toilettage</span>
+<h2>Le sauge, la douceur, le rythme de chaque chien</h2>
+<p>Bloom est un salon de toilettage sur rendez-vous où les soins sont offerts en douceur, au rythme de chaque animal — pour une expérience positive, du bain à la coupe.</p><p>Appelez le 450-775-5964 ou écrivez à @bloom.toilettage sur Instagram avec la race et le poids de votre compagnon : on vous revient avec les prochaines étapes.</p>
+<ul class="check-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>Toilettage sur rendez-vous</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>Soins en douceur</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>Au rythme de chaque chien</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>Granby</span></li></ul>
+<a class="btn btn-dark" href="#services">Voir les services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></div></section>
+<section class="section" id="services" style="background:var(--bg2)"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow">Nos services</span><h2>Ce que Bloom offre à votre compagnon</h2><p>Du bain tout doux à la métamorphose complète.</p></div>
+<div class="services-grid"><article class="svc reveal d1"><div class="svc-media"><img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=80" alt="Toilettage complet" loading="lazy"><span class="svc-num">01</span></div>
+        <div class="svc-body"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg></div><h3>Toilettage complet</h3><p>Bain, séchage, coupe et finitions : la métamorphose complète, en douceur.</p><ul><li>Bain et séchage</li><li>Coupe soignée</li><li>Finitions</li></ul>
+        <a class="more" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article><article class="svc reveal d2"><div class="svc-media"><img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=900&q=80" alt="Bain tout doux" loading="lazy"><span class="svc-num">02</span></div>
+        <div class="svc-body"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7 6.7 8.5a7.5 7.5 0 1 0 10.6 0L12 2.7Z"/></svg></div><h3>Bain’en douceur</h3><p>Un bain adapté à la peau et au pelage, sans stress, à son rythme.</p><ul><li>Produits adaptés</li><li>Rythme respecté</li><li>Pelage propre et doux</li></ul>
+        <a class="more" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article><article class="svc reveal d3"><div class="svc-media"><img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=80" alt="Coupe soignée" loading="lazy"><span class="svc-num">03</span></div>
+        <div class="svc-body"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l3 5-9 13L3 8l3-5Z"/><path d="M3 8h18M12 21L8.5 8 12 3l3.5 5L12 21"/></svg></div><h3>Coupe et style</h3><p>Coupe aux ciseaux ou tonte selon la race et le style que vous aimez.</p><ul><li>Selon la race</li><li>Style personnalisé</li><li>Photo de référence bienvenue</li></ul>
+        <a class="more" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article><article class="svc reveal d1"><div class="svc-media"><img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=900&q=80" alt="Entretien du pelage" loading="lazy"><span class="svc-num">04</span></div>
+        <div class="svc-body"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg></div><h3>Entretien</h3><p>Brossage, démêlage et petits soins entre deux toilettages complets.</p><ul><li>Brossage et démêlage</li><li>Griffes et oreilles</li><li>Entre deux rendez-vous</li></ul>
+        <a class="more" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article><article class="svc reveal d2"><div class="svc-media"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80" alt="Chiens heureux" loading="lazy"><span class="svc-num">05</span></div>
+        <div class="svc-body"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div><h3>Chiens de toutes tailles</h3><p>Petits, moyens et grands compagnons’accueillis avec la même douceur.</p><ul><li>Petits et grands</li><li>Tempérament respecté</li><li>Sur rendez-vous</li></ul>
+        <a class="more" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article><article class="svc reveal d3"><div class="svc-media"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80" alt="Chiot adorable" loading="lazy"><span class="svc-num">06</span></div>
+        <div class="svc-body"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h3>Réservation</h3><p>Prêt pour sa métamorphose ? Appelez le 450-775-5964 ou écrivez à @bloom.toilettage.</p><ul><li>450-775-5964</li><li>Granby</li><li>@bloom.toilettage</li></ul>
+        <a class="more" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article></div>
+</div></section>
+<section class="section"><div class="wrap">
+<div class="section-head reveal"><span class="eyebrow">En détail</span><h2>Simple, du message à la métamorphose</h2><p>Un message, un rendez-vous, et Bloom s'occupe de votre compagnon.</p></div>
+<div class="detail-row  reveal">
+        <figure class="detail-media"><img data-parallax="-0.055" src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1300&q=80" alt="Séance de toilettage" loading="lazy"><figcaption>Toilettage</figcaption></figure>
+        <div class="detail-txt"><span class="eyebrow">Le soin</span><h3>À son rythme, en douceur</h3><p>Chaque séance avance au rythme du chien : pauses quand il le faut, gestes doux, et un résultat qui le fait s'épanouir.</p><p style="margin-top:.8rem">Écrivez à @bloom.toilettage avec race et poids.</p>
+        <div class="detail-points"><div><b>450</b><span>-775-5964</span></div><div><b>Granby</b><span>sur rendez-vous</span></div><div><b>@bloom.toilettage</b><span>Instagram</span></div></div></div></div><div class="detail-row inverse reveal">
+        <figure class="detail-media"><img data-parallax="-0.055" src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1300&q=80" alt="Chien épanoui" loading="lazy"><figcaption>Métamorphose</figcaption></figure>
+        <div class="detail-txt"><span class="eyebrow">Le résultat</span><h3>Il repart épanoui</h3><p>Pelage propre, coupe nette et compagnon détendu : c'est la signature Bloom, séance après séance.</p><p style="margin-top:.8rem">Réservez son prochain rendez-vous dès maintenant.</p>
+        <div class="detail-points"><div><b>Douceur</b><span>toujours</span></div><div><b>Sur rendez-vous</b><span>à Granby</span></div><div><b>450</b><span>-775-5964</span></div></div></div></div>
+</div></section>
+<section class="section sombre"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow claire">Comment ça se passe</span><h2>Un parcours simple, du premier appel à la finition</h2><p>Chaque projet suit les mêmes étapes claires, pour que vous sachiez toujours où on’en’est.</p></div>
+<div class="process"><div class="step reveal d1"><h3>Écrivez</h3><p>À @bloom.toilettage avec race et poids.</p></div><div class="step reveal d2"><h3>On confirme</h3><p>Le soin et le moment du rendez-vous.</p></div><div class="step reveal d3"><h3>Séance douceur</h3><p>Au rythme de votre compagnon.</p></div><div class="step reveal d4"><h3>Métamorphose</h3><p>Il repart propre, beau et épanoui.</p></div></div>
+</div></section>
+<section class="section" id="outil"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow">Outil interactif</span><h2>Préparez sa séance en 30 secondes</h2><p>Choisissez le soin et votre compagnon : on vous dit quoi préparer.</p></div>
+<div class="tool reveal zoom">
+<div class="tool-preview">
+<img id="toolImg" src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1400&q=80" alt="Bloom Toilettage">
+<div class="tool-overlay" id="toolOverlay"></div>
+<div class="tool-badge"><b id="toolBadgeVal">Toilettage complet</b><span id="toolBadgeLab">Votre projet</span></div>
+</div>
+<div class="tool-panel">
+<span class="eyebrow">Planificateur</span>
+<h3>Quel projet avez-vous en tête ?</h3>
+<p>Choisissez le soin et votre compagnon. On vous dit quoi préparer avant d'écrire à Bloom, salon de toilettage sur rendez-vous à Granby.</p>
+<div class="tool-group"><span>Soin</span><div class="chips" id="workChips"><button type="button" class="chip actif" data-work="toilettage">Toilettage complet</button><button type="button" class="chip" data-work="bain">Bain et douceur</button><button type="button" class="chip" data-work="coupe">Coupe / métamorphose</button><button type="button" class="chip" data-work="entretien">Entretien</button></div></div>
+<div class="tool-group"><span>Compagnon</span><div class="chips" id="scopeChips"><button type="button" class="chip actif" data-scope="petit">Petit chien</button><button type="button" class="chip" data-scope="moyen">Chien moyen</button><button type="button" class="chip" data-scope="grand">Grand chien</button></div></div>
+<div class="tool-result"><b id="toolTitle"></b><p id="toolText"></p></div>
+<a class="btn btn-acc" href="https://www.instagram.com/bloom.toilettage/">Écrire à @bloom.toilettage</a>
+</div>
+</div>
+</div></section>
+<section class="section" style="background:var(--bg2)"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow">Avant / après</span><h2>Le pelage, avant et après Bloom</h2><p>Faites glisser le curseur pour comparer le rendu.</p></div>
+<div class="ba reveal" id="ba">
+<img class="avant-img" src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1800&q=80" alt="Aperçu avant" loading="lazy">
+<img class="apres" src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1800&q=80" alt="Aperçu après" loading="lazy">
+<span class="ba-tag g">Avant</span><span class="ba-tag d">Après</span>
+<div class="ba-line"></div><div class="ba-handle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-4 5 4 5M16 7l4 5-4 5"/></svg></div>
+<input type="range" id="baRange" min="2" max="98" value="50" aria-label="Comparer avant et après">
+</div>
+<p class="ba-note">Aperçu illustratif du type de transformation recherchée. Le résultat réel dépend de l’état de départ et du projet convenu.</p>
+</div></section>
+<section class="section" id="realisations"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow">Réalisations</span><h2>Les compagnons Bloom en images</h2><p>Métamorphoses et soins en douceur à Granby.</p></div>
+<div class="gallery"><button class="g-item large reveal d1" type="button"><img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=80" alt="Séance de toilettage" loading="lazy"><figcaption>Séance de toilettage</figcaption></button><button class="g-item  reveal d2" type="button"><img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=900&q=80" alt="Épanoui" loading="lazy"><figcaption>Épanoui</figcaption></button><button class="g-item  reveal d3" type="button"><img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=80" alt="Coupe nette" loading="lazy"><figcaption>Coupe nette</figcaption></button><button class="g-item wide reveal d4" type="button"><img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=900&q=80" alt="Sourire après le soin" loading="lazy"><figcaption>Sourire après le soin</figcaption></button><button class="g-item  reveal d1" type="button"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80" alt="Petit compagnon" loading="lazy"><figcaption>Petit compagnon</figcaption></button><button class="g-item  reveal d2" type="button"><img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=900&q=80" alt="Tout beau" loading="lazy"><figcaption>Tout beau</figcaption></button></div>
+</div></section>
+<section class="section" style="background:var(--bg2)"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow">Pourquoi nous</span><h2>Bloom, en quatre raisons</h2></div>
+<div class="why-grid"><div class="why reveal d1"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg></div><h3>Métamorphoses</h3><p>Une transformation pour s'épanouir.</p></div><div class="why reveal d2"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div><h3>Douceur</h3><p>Des soins au rythme de chaque chien.</p></div><div class="why reveal d3"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h3>Sur rendez-vous</h3><p>Un moment réservé à votre compagnon.</p></div><div class="why reveal d4"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>Granby</h3><p>Votre salon de toilettage local.</p></div></div>
+</div></section>
+<section class="section" id="faq"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow">Questions fréquentes</span><h2>Ce qu’on nous demande le plus souvent</h2></div>
+<div class="faq"><div class="faq-item reveal"><button class="faq-q" type="button">Quels soins offrez-vous ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-a"><p>Toilettage complet, bain’en douceur, coupe et entretien, sur rendez-vous.</p></div></div><div class="faq-item reveal"><button class="faq-q" type="button">Où êtes-vous situés ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-a"><p>À Granby.</p></div></div><div class="faq-item reveal"><button class="faq-q" type="button">Comment réserver ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-a"><p>Appelez le 450-775-5964 ou écrivez à @bloom.toilettage sur Instagram.</p></div></div><div class="faq-item reveal"><button class="faq-q" type="button">Acceptez-vous les grands chiens ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-a"><p>Écrivez-nous avec la race et le poids : on vous confirme le rendez-vous adapté.</p></div></div></div>
+</div></section>
+<section class="section" style="padding-top:0"><div class="wrap">
+<div class="cta-band reveal zoom"><img class="bg" src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1800&q=80" alt="" loading="lazy">
+<div class="cta-in"><span class="eyebrow claire">Prêt pour sa métamorphose ?</span><h2>Réservez chez Bloom</h2><p>Toilettage en douceur sur rendez-vous : 450-775-5964 ou @bloom.toilettage.</p>
+<div class="hero-actions"><a class="btn btn-acc" href="#contact">Démarrer mon projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="tel:tel:+14507755964"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 450-775-5964</a></div>
+</div></div></div></section>
+<section class="section" id="contact" style="background:var(--bg2)"><div class="wrap contact-grid">
+<div class="reveal gauche"><span class="eyebrow">Contact</span>
+<h2 style="font-size:clamp(2rem,4.6vw,3.2rem);margin:.8rem 0 .9rem">Présentez votre compagnon</h2>
+<p style="color:var(--mut)">Appelez, écrivez sur Instagram ou envoyez le formulaire : on revient avec les prochaines étapes.</p>
+<div class="contact-cards"><a class="c-card" href="tel:+14507755964"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><small>Téléphone</small><b>450-775-5964</b></span></a><a class="c-card" href="https://www.instagram.com/bloom.toilettage/"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></span><span><small>Instagram</small><b>@bloom.toilettage</b></span></a><div class="c-card"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Secteur</small><b>Granby</b></span></div><div class="c-card"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg></span><span><small>Soins</small><b>Toilettage · bain · coupe · entretien</b></span></div></div>
+</div>
+<form class="quote reveal droite" id="quoteForm" data-email="" data-tel="tel:+14507755964">
+<h3>Demande de soumission</h3><p>Décrivez votre projet en quelques lignes. On vous revient avec les prochaines étapes.</p>
+<div class="f-row">
+<div class="f-group"><label for="nom">Nom</label><input id="nom" name="nom" required autocomplete="name" placeholder="Votre nom"></div>
+<div class="f-group"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" required autocomplete="tel" placeholder="514 555-1234"></div>
+</div>
+<div class="f-group"><label for="courriel">Courriel</label><input id="courriel" name="courriel" type="email" autocomplete="email" placeholder="vous@exemple.ca"></div>
+<div class="f-group"><label for="service">Service souhaité</label><select id="service" name="service"><option>Toilettage complet</option><option>Bain’en douceur</option><option>Coupe et style</option><option>Entretien</option><option>Chiens de toutes tailles</option><option>Réservation</option><option>Autre projet</option></select></div>
+<div class="f-group"><label for="details">Détails du projet</label><textarea id="details" name="details" rows="4" placeholder="Ex. : toilettage complet pour un caniche de 8 kg, pelage bouclé…"></textarea></div>
+<button class="btn btn-acc" type="submit">Envoyer ma demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<p class="form-note" id="formNote">Ou appelez directement au <a href="tel:tel:+14507755964" style="font-weight:900;color:var(--acc)">450-775-5964</a>.</p>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div class="footer-grid">
+<div class="footer-brand"><a class="brand" href="#top"><span class="brand-mark">B</span><span>Bloom Toilettage<small>Salon de toilettage sur rendez-vous</small></span></a>
+<p>Salon de toilettage sur rendez-vous — Granby.</p></div>
+<div><h4>Services</h4><ul><li><a href="#services">Toilettage complet</a></li><li><a href="#services">Bain’en douceur</a></li><li><a href="#services">Coupe et style</a></li><li><a href="#services">Entretien</a></li><li><a href="#services">Chiens de toutes tailles</a></li><li><a href="#services">Réservation</a></li></ul></div>
+<div><h4>Navigation</h4><ul><li><a href="#apropos">À propos</a></li><li><a href="#services">Services</a></li><li><a href="#outil">Planificateur</a></li><li><a href="#realisations">Réalisations</a></li><li><a href="#faq">Questions</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="tel:+14507755964">450-775-5964</a></li><li><a href="https://www.instagram.com/bloom.toilettage/">@bloom.toilettage</a></li></ul></div>
+</div>
+<div class="footer-bottom"><span>© <span id="year"></span> Bloom Toilettage. Tous droits réservés.</span><span>Maquette de présentation — photos d’ambiance à titre illustratif.</span></div>
+</div></footer>
+<div class="lightbox" id="lightbox"><button type="button" aria-label="Fermer">×</button><img id="lbImg" src="" alt=""><p id="lbCap"></p></div>
+<button class="to-top" id="toTop" aria-label="Retour en haut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="call-bar"><a class="cb-call" href="tel:tel:+14507755964">Appeler</a><a class="cb-quote" href="#contact">Soumission</a></div>
+<script>
+(function(){
+"use strict";
+var loader=document.getElementById('loader');
+function hideLoader(){if(loader){loader.classList.add('done');setTimeout(function(){loader.style.display='none';},750);}}
+window.addEventListener('load',function(){setTimeout(hideLoader,1250);});
+setTimeout(hideLoader,2600);
+/* Loader canvas */
+var cv=document.getElementById('loaderCanvas');
+if(cv&&cv.getContext){
+ var ctx=cv.getContext('2d'),W,H,parts=[],MODE='streaks',COLS=['#a8a894','#c9cbb4','#ffffff','#7c7f63'];
+ function size(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
+ size();window.addEventListener('resize',size);
+ for(var i=0;i<90;i++){parts.push({x:Math.random(),y:Math.random(),s:.4+Math.random()*1.6,v:.0012+Math.random()*.004,r:Math.random()*6.28,c:COLS[i%COLS.length],w:14+Math.random()*46});}
+ var t0=performance.now();
+ (function draw(now){
+   if(!loader||loader.style.display==='none')return;
+   ctx.clearRect(0,0,W,H);
+   parts.forEach(function(p){
+     if(MODE==='streaks'){p.x+=p.v*2.4;p.y+=p.v*.35;if(p.x>1.15){p.x=-.15;p.y=Math.random();}}
+     else if(MODE==='bricks'){p.y+=p.v*1.5;p.r+=.004;if(p.y>1.1){p.y=-.1;p.x=Math.random();}}
+     else{p.y-=p.v;p.x+=Math.sin(now/900+p.r)*.0006;if(p.y<-.05){p.y=1.05;p.x=Math.random();}}
+     ctx.save();ctx.globalAlpha=.5;ctx.fillStyle=p.c;ctx.strokeStyle=p.c;
+     var x=p.x*W,y=p.y*H;
+     if(MODE==='streaks'){ctx.lineWidth=p.s;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+p.w,y+p.w*.16);ctx.stroke();}
+     else if(MODE==='bricks'){ctx.translate(x,y);ctx.rotate(p.r);ctx.fillRect(-p.w/2,-p.w/6,p.w,p.w/3);ctx.globalAlpha=.9;ctx.fillRect(-p.w/2,-1,p.w,2);}
+     else{ctx.beginPath();ctx.arc(x,y,p.s*1.7,0,6.29);ctx.fill();}
+     ctx.restore();
+   });
+   if(now-t0<4200)requestAnimationFrame(draw);
+ })(t0);
+}
+/* Header + parallax + totop */
+var header=document.getElementById('header'),heroBg=document.querySelector('.hero-bg'),toTop=document.getElementById('toTop');
+var pxEls=document.querySelectorAll('[data-parallax]');
+function onScroll(){
+ var y=window.scrollY;
+ if(header)header.classList.toggle('scrolled',y>40);
+ if(toTop)toTop.classList.toggle('show',y>700);
+ if(heroBg&&y<window.innerHeight*1.2)heroBg.style.transform='translateY('+(y*.32)+'px) scale(1.06)';
+ pxEls.forEach(function(el){
+   var r=el.parentElement.getBoundingClientRect();
+   if(r.bottom>0&&r.top<window.innerHeight){
+     var off=(r.top+r.height/2-window.innerHeight/2)*parseFloat(el.getAttribute('data-parallax')||'-.06');
+     el.style.transform='translateY('+off+'px)';
+   }
+ });
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(toTop)toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+/* Mobile nav */
+var burger=document.getElementById('burger'),mnav=document.getElementById('mobileNav');
+if(burger&&mnav){burger.addEventListener('click',function(){mnav.classList.toggle('open');});
+ mnav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mnav.classList.remove('open');});});}
+/* Reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+/* Counters */
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+ if(!e.isIntersecting)return;cio.unobserve(e.target);
+ var el=e.target,end=parseFloat(el.getAttribute('data-count')),suf=el.getAttribute('data-suffix')||'',start=null;
+ function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/1500,1);var v=end*(1-Math.pow(1-p,3));
+  el.textContent=(Math.round(v*10)/10).toString().replace('.',',').replace(/,0$/,'')+suf;
+  if(p<1)requestAnimationFrame(step);}
+ requestAnimationFrame(step);
+});},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el);});
+/* FAQ */
+document.querySelectorAll('.faq-item').forEach(function(item){
+ var q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
+ q.addEventListener('click',function(){
+   var open=item.classList.contains('open');
+   document.querySelectorAll('.faq-item.open').forEach(function(o){o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight='0px';});
+   if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}
+ });
+});
+/* Lightbox */
+var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+document.querySelectorAll('.g-item').forEach(function(g){
+ g.addEventListener('click',function(){
+   var img=g.querySelector('img');lbImg.src=img.src.replace('w=900','w=1600');lbImg.alt=img.alt;
+   lbCap.textContent=g.querySelector('figcaption').textContent;lb.classList.add('open');
+ });
+});
+if(lb){lb.addEventListener('click',function(){lb.classList.remove('open');});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open');});}
+/* Avant / apres */
+var ba=document.getElementById('ba'),baRange=document.getElementById('baRange');
+if(ba&&baRange){baRange.addEventListener('input',function(){ba.style.setProperty('--pos',baRange.value+'%');});}
+/* Outil interactif */
+
+var work="toilettage",scope="petit";
+var workNames={"toilettage": "Toilettage complet", "bain": "Bain et douceur", "coupe": "Coupe / métamorphose", "entretien": "Entretien"};
+var scopeNames={"petit": "Petit chien", "moyen": "Chien moyen", "grand": "Grand chien"};
+var workImgs={"toilettage": "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1400&q=80", "bain": "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=1400&q=80", "coupe": "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=1400&q=80", "entretien": "https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=1400&q=80"};
+var notes={"toilettage": {"petit": "Toilettage complet petit chien : race, poids et état du pelage, en message à @bloom.toilettage.", "moyen": "Toilettage complet chien moyen : race et dernier toilettage.", "grand": "Toilettage complet grand chien : race, poids et tempérament."}, "bain": {"petit": "Bain’en douceur petit chien : sensibilités de peau à signaler.", "moyen": "Bain chien moyen : état du pelage et nœuds éventuels.", "grand": "Bain grand chien : prévoyez le temps, on y va à son rythme."}, "coupe": {"petit": "Coupe petit chien : photo du style visé bienvenue.", "moyen": "Coupe chien moyen : longueur souhaitée et état du pelage.", "grand": "Coupe grand chien : race et résultat rêvé."}, "entretien": {"petit": "Entretien petit chien : griffes, oreilles ou brossage.", "moyen": "Entretien chien moyen : ce qui presse le plus.", "grand": "Entretien grand chien : appelez le 450-775-5964 pour réserver."}};
+function updateTool(){
+ var t=document.getElementById('toolTitle'),x=document.getElementById('toolText'),b=document.getElementById('toolBadgeVal'),im=document.getElementById('toolImg');
+ if(!t)return;
+ t.textContent=workNames[work]+' — '+scopeNames[scope];
+ x.textContent=(notes[work]||{})[scope]||'';
+ b.textContent=workNames[work];
+ if(im&&workImgs[work])im.src=workImgs[work];
+}
+document.querySelectorAll('#workChips .chip').forEach(function(ch){
+ ch.addEventListener('click',function(){
+  document.querySelectorAll('#workChips .chip').forEach(function(o){o.classList.remove('actif');});
+  ch.classList.add('actif');work=ch.getAttribute('data-work');updateTool();
+ });
+});
+document.querySelectorAll('#scopeChips .chip').forEach(function(ch){
+ ch.addEventListener('click',function(){
+  document.querySelectorAll('#scopeChips .chip').forEach(function(o){o.classList.remove('actif');});
+  ch.classList.add('actif');scope=ch.getAttribute('data-scope');updateTool();
+ });
+});
+updateTool();
+
+/* Formulaire */
+var form=document.getElementById('quoteForm');
+if(form){form.addEventListener('submit',function(e){
+ e.preventDefault();
+ var d=new FormData(form);
+ var lines=['Bonjour,','', 'Nom : '+(d.get('nom')||''),'Telephone : '+(d.get('tel')||''),'Courriel : '+(d.get('courriel')||''),'Service souhaite : '+(d.get('service')||''),'','Details du projet :',(d.get('details')||'')];
+ var dest=form.getAttribute('data-email');
+ if(dest){window.location.href='mailto:'+dest+'?subject='+encodeURIComponent('Demande de soumission — '+(d.get('service')||''))+'&body='+encodeURIComponent(lines.join('\n'));}
+ else{window.location.href='tel:'+form.getAttribute('data-tel');}
+ var note=document.getElementById('formNote');
+ if(note)note.textContent='Votre application courriel devrait s’ouvrir avec votre demande pre-remplie. Vous pouvez aussi appeler directement.';
+});}
+/* Annee */
+var yr=document.getElementById('year');if(yr)yr.textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
