@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Da-Pro Construction — Rénovation résidentielle haut de gamme, Montréal, Laval, Rive-Nord, Rive-Sud</title>
+<meta name="description" content="Da-Pro Construction : rénovation résidentielle haut de gamme, finition intérieure et menuiserie sur mesure. Montréal, Laval, Rive-Nord, Rive-Sud. RBQ 5787-0370-01. 438-938-2192.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdfbf7;--bg2:#f3ead9;--ink:#171410;--mut:#6b6252;--acc:#8a5f1c;--acc2:#b07d2b;--acc3:#d9b878;--line:rgba(23,20,16,.14);--card:#ffffff;--dark:#14110d;--dark2:#262019;--rad:14px;--ombre:0 30px 70px -24px rgba(0,0,0,.45);--ombre2:0 16px 42px -16px rgba(0,0,0,.35)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.display{font-family:'Cormorant Garamond',serif;line-height:1.07;font-weight:700}
+::selection{background:var(--acc);color:#fff}
+.wrap{width:min(1220px,92%);margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:.65rem;font-size:.7rem;font-weight:900;letter-spacing:.28em;text-transform:uppercase;color:var(--acc)}
+.eyebrow::before{content:"";width:38px;height:2px;background:linear-gradient(90deg,var(--acc),var(--acc3))}
+.eyebrow.claire{color:var(--acc3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:1rem 1.8rem;border-radius:999px;font-weight:900;font-size:.95rem;border:2px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s,color .25s;white-space:nowrap;font-family:inherit}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-acc{background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;box-shadow:0 16px 34px -12px var(--acc)}
+.btn-acc:hover{transform:translateY(-3px);box-shadow:0 24px 44px -12px var(--acc)}
+.btn-ghost{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.45);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.18);transform:translateY(-3px)}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-dark:hover{background:var(--dark2);transform:translateY(-3px)}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-outline:hover{background:var(--ink);color:var(--bg);transform:translateY(-3px)}
+.section{padding:clamp(4.5rem,9vw,7.5rem) 0;position:relative}
+.section-head{max-width:780px;margin-bottom:3rem}
+.section-head.centre{margin-left:auto;margin-right:auto;text-align:center}
+.section-head.centre .eyebrow::after{content:"";width:38px;height:2px;background:linear-gradient(90deg,var(--acc3),var(--acc))}
+.section-head h2{font-size:clamp(2.1rem,5vw,3.5rem);margin:.85rem 0 .9rem}
+.section-head p{color:var(--mut);font-size:1.06rem}
+.sombre{background:var(--dark);color:#f4f1ea}
+.sombre .section-head p{color:rgba(244,241,234,.72)}
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:400;background:radial-gradient(1000px 640px at 50% 26%,var(--dark2),var(--dark) 74%);display:flex;align-items:center;justify-content:center;color:#fff;transition:opacity .65s ease,visibility .65s;animation:loaderFailsafe .8s ease 4.2s forwards}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#loader canvas{position:absolute;inset:0;width:100%;height:100%}
+.loader-inner{position:relative;text-align:center;padding:0 1rem;animation:loaderIn .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes loaderIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.loader-mark{width:110px;height:110px;margin:0 auto 1.2rem;display:grid;place-items:center;position:relative}
+.loader-mark svg{width:110px;height:110px;overflow:visible}
+.loader-mark .anneau{transform-origin:50% 50%;animation:anneauTourne 7s linear infinite}
+@keyframes anneauTourne{to{transform:rotate(360deg)}}
+.loader-logo{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,8vw,4rem);letter-spacing:.18em;line-height:1.05;text-indent:.18em;text-transform:uppercase}
+.loader-logo span{color:var(--acc2)}
+.loader-sub{margin-top:.7rem;font-size:.68rem;font-weight:900;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.72);text-indent:.42em}
+.loader-bar{width:min(310px,72vw);height:4px;border-radius:99px;background:rgba(255,255,255,.16);margin:1.9rem auto 0;overflow:hidden}
+.loader-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3));animation:loaderFill 1.55s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes loaderFill{0%{width:0}55%{width:68%}100%{width:100%}}
+.loader-note{margin-top:1rem;font-size:.7rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:150;transition:background .35s,box-shadow .35s,padding .35s;padding:1.05rem 0;color:#fff}
+header.scrolled{background:rgba(20,17,13,.95);backdrop-filter:blur(14px);box-shadow:0 14px 40px -18px rgba(0,0,0,.65);padding:.62rem 0}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.75rem;font-weight:900;letter-spacing:.04em}
+.brand-mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.05rem;box-shadow:0 12px 26px -10px var(--acc);flex:none}
+.brand small{display:block;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;opacity:.75;font-weight:800}
+nav.main{display:flex;gap:1.7rem;font-weight:700;font-size:.92rem}
+nav.main a{opacity:.88;position:relative;padding:.3rem 0}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--acc2);transition:width .3s}
+nav.main a:hover{opacity:1}nav.main a:hover::after{width:100%}
+.header-cta{display:flex;align-items:center;gap:.8rem}
+.header-tel{font-weight:900;white-space:nowrap}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer;padding:.4rem}
+.burger svg{width:28px;height:28px}
+.mobile-nav{display:none;position:fixed;inset:0;z-index:140;background:var(--dark);color:#fff;padding:7rem 8% 3rem;flex-direction:column;gap:1.2rem;font-size:1.5rem;font-family:'Cormorant Garamond',serif}
+.mobile-nav.open{display:flex}
+.mobile-nav a{border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:.8rem}
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:flex-end;position:relative;color:#fff;overflow:hidden;background:var(--dark)}
+.hero-bg{position:absolute;inset:-12% 0;background-size:cover;background-position:center;will-change:transform}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(20,17,13,.94) 18%,rgba(138,95,28,.38) 62%,rgba(217,184,120,.26)),linear-gradient(to top,rgba(20,17,13,.92),transparent 55%)}
+.hero-in{position:relative;z-index:2;padding:9.5rem 0 4.5rem}
+.hero-badge{display:inline-flex;gap:.55rem;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);padding:.45rem 1rem;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--acc2);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--acc2)}50%{box-shadow:0 0 0 7px transparent}}
+.hero h1{font-size:clamp(2.7rem,7.2vw,5.6rem);max-width:13ch;margin:1.3rem 0 1.1rem;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--acc2)}
+.hero p.lead{font-size:clamp(1.05rem,2vw,1.28rem);max-width:620px;color:rgba(255,255,255,.86)}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.1rem}
+.hero-meta{display:flex;gap:2.2rem;flex-wrap:wrap;margin-top:3.2rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.22)}
+.hero-meta div b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.55rem;line-height:1}
+.hero-meta div span{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;opacity:.75;font-weight:700}
+.scroll-hint{position:absolute;right:4%;bottom:2.2rem;z-index:3;writing-mode:vertical-rl;letter-spacing:.34em;font-size:.66rem;text-transform:uppercase;font-weight:800;opacity:.75;display:flex;align-items:center;gap:.8rem}
+.scroll-hint::after{content:"";width:1px;height:56px;background:linear-gradient(var(--acc2),transparent);animation:hintDrop 2s infinite}
+@keyframes hintDrop{0%{transform:scaleY(.3);transform-origin:top}60%,100%{transform:scaleY(1)}}
+/* MARQUEE */
+.marquee{background:var(--acc);color:#fff;overflow:hidden;padding:.95rem 0;transform:rotate(-.6deg) scale(1.02);box-shadow:var(--ombre2)}
+.marquee-track{display:flex;gap:2.6rem;width:max-content;animation:marquee 30s linear infinite;font-family:'Cormorant Garamond',serif;font-size:1.08rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.marquee-track span{display:flex;align-items:center;gap:2.6rem}
+.marquee-track i{width:8px;height:8px;background:#fff;border-radius:2px;transform:rotate(45deg);flex:none}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+.reveal.gauche{transform:translateX(-44px)}
+.reveal.droite{transform:translateX(44px)}
+.reveal.zoom{transform:scale(.94)}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+/* INTRO SPLIT */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.split-media{position:relative}
+.split-media .main-img{border-radius:var(--rad);height:560px;width:100%;object-fit:cover;box-shadow:var(--ombre)}
+.split-media .float-img{position:absolute;right:-24px;bottom:-34px;width:52%;height:250px;object-fit:cover;border-radius:var(--rad);border:8px solid var(--bg);box-shadow:var(--ombre)}
+.exp-chip{position:absolute;left:-18px;top:26px;background:var(--dark);color:#fff;border-radius:18px;padding:1rem 1.25rem;box-shadow:var(--ombre2);animation:flotte 5s ease-in-out infinite}
+.exp-chip b{font-family:'Cormorant Garamond',serif;font-size:1.7rem;display:block;line-height:1;color:var(--acc2)}
+.exp-chip span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;opacity:.8}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.check-list{list-style:none;margin:1.6rem 0 2rem;display:grid;gap:.85rem}
+.check-list li{display:flex;gap:.8rem;align-items:flex-start;font-weight:600}
+.check-list svg{width:22px;height:22px;flex:none;color:var(--acc);margin-top:.15rem}
+.split p{color:var(--mut);margin-top:1rem;font-size:1.04rem}
+.split h2{font-size:clamp(2rem,4.6vw,3.2rem);margin-top:.8rem}
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;transition:transform .35s,box-shadow .35s;position:relative;display:flex;flex-direction:column}
+.svc:hover{transform:translateY(-8px);box-shadow:var(--ombre)}
+.svc-media{height:210px;overflow:hidden;position:relative}
+.svc-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.svc:hover .svc-media img{transform:scale(1.09)}
+.svc-num{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(6px);font-weight:900;font-size:.75rem;letter-spacing:.18em;padding:.35rem .7rem;border-radius:999px}
+.svc-body{padding:1.6rem 1.6rem 1.8rem;display:flex;flex-direction:column;flex:1}
+.svc-icon{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--acc2),var(--acc));display:grid;place-items:center;color:#fff;margin-top:-3.4rem;position:relative;z-index:2;box-shadow:0 14px 28px -10px var(--acc);border:4px solid var(--card)}
+.svc-icon svg{width:26px;height:26px}
+.svc h3{font-size:1.38rem;margin:1rem 0 .55rem}
+.svc p{color:var(--mut);font-size:.97rem;flex:1}
+.svc ul{list-style:none;margin-top:1rem;display:grid;gap:.4rem;font-size:.9rem;font-weight:700}
+.svc ul li{display:flex;gap:.55rem;align-items:center}
+.svc ul li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--acc);transform:rotate(45deg);flex:none}
+.svc a.more{margin-top:1.3rem;font-weight:900;color:var(--acc);display:inline-flex;gap:.45rem;align-items:center}
+.svc a.more svg{width:16px;height:16px;transition:transform .3s}
+.svc a.more:hover svg{transform:translateX(4px)}
+/* DETAIL ROWS */
+.detail-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;padding:3.2rem 0;border-top:1px solid var(--line)}
+.detail-row:first-of-type{border-top:0}
+.detail-row.inverse .detail-media{order:2}
+.detail-media{position:relative;border-radius:var(--rad);overflow:hidden;height:430px;box-shadow:var(--ombre2)}
+.detail-media img{width:100%;height:115%;object-fit:cover;will-change:transform}
+.detail-media figcaption{position:absolute;left:16px;bottom:16px;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(8px);padding:.5rem .95rem;border-radius:999px;font-size:.8rem;font-weight:800;letter-spacing:.06em}
+.detail-txt h3{font-size:clamp(1.7rem,3.4vw,2.4rem);margin:.7rem 0 .8rem}
+.detail-txt p{color:var(--mut)}
+.detail-points{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.5rem}
+.detail-points div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem}
+.detail-points b{display:block;font-size:.95rem}
+.detail-points span{color:var(--mut);font-size:.88rem}
+/* PROCESS */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;counter-reset:step}
+.step{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:var(--rad);padding:2rem 1.6rem;position:relative;overflow:hidden;transition:transform .35s,background .35s}
+.step:hover{transform:translateY(-6px);background:rgba(255,255,255,.09)}
+.step::before{counter-increment:step;content:"0" counter(step);font-family:'Cormorant Garamond',serif;font-size:4.4rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--acc2);opacity:.85;display:block;margin-bottom:1.1rem}
+.step h3{font-size:1.25rem;margin-bottom:.5rem}
+.step p{color:rgba(244,241,234,.72);font-size:.95rem}
+.step::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc3));transition:width .5s}
+.step:hover::after{width:100%}
+/* TOOL */
+.tool{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--rad) + 8px);box-shadow:var(--ombre);overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr}
+.tool-preview{position:relative;min-height:480px;overflow:hidden;background:var(--dark)}
+.tool-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,filter .6s,transform 6s}
+.tool-preview:hover img{transform:scale(1.05)}
+.tool-overlay{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .35s;pointer-events:none}
+.tool-badge{position:absolute;left:20px;bottom:20px;z-index:3;background:rgba(0,0,0,.6);color:#fff;backdrop-filter:blur(8px);border-radius:16px;padding:.85rem 1.15rem}
+.tool-badge b{font-family:'Cormorant Garamond',serif;font-size:1.5rem;display:block;line-height:1.1;color:var(--acc3)}
+.tool-badge span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;opacity:.85}
+.tool-panel{padding:clamp(1.8rem,4vw,3rem)}
+.tool-panel h3{font-size:1.7rem;margin:.6rem 0 .6rem}
+.tool-panel>p{color:var(--mut);font-size:.98rem}
+.tool-group{margin-top:1.7rem}
+.tool-group>span{display:block;font-size:.72rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:.6rem 1.05rem;border-radius:999px;font-weight:800;font-size:.9rem;cursor:pointer;font-family:inherit;transition:all .25s}
+.chip:hover{border-color:var(--acc)}
+.chip.actif{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 12px 24px -10px var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc);height:34px;cursor:pointer}
+.range-labels{display:flex;justify-content:space-between;font-size:.78rem;font-weight:800;color:var(--mut)}
+.meter{height:14px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:.6rem;border:1px solid var(--line)}
+.meter-fill{height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.tool-result{margin-top:1.7rem;background:var(--bg2);border:1px dashed var(--acc);border-radius:18px;padding:1.2rem 1.3rem}
+.tool-result b{display:block;margin-bottom:.3rem}
+.tool-result p{color:var(--mut);font-size:.94rem}
+.tool-panel .btn{margin-top:1.5rem;width:100%}
+/* AVANT APRES */
+.ba{position:relative;border-radius:calc(var(--rad) + 8px);overflow:hidden;height:520px;box-shadow:var(--ombre);--pos:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .apres{clip-path:inset(0 0 0 var(--pos))}
+.ba .avant-img{filter:saturate(.45) brightness(.72) contrast(.92)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#fff;transform:translateX(-50%);z-index:4;box-shadow:0 0 24px rgba(0,0,0,.5)}
+.ba-handle{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);z-index:5;width:54px;height:54px;border-radius:50%;background:#fff;color:var(--dark);display:grid;place-items:center;box-shadow:var(--ombre2);pointer-events:none}
+.ba-handle svg{width:26px;height:26px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6;margin:0}
+.ba-tag{position:absolute;top:20px;z-index:3;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(6px);padding:.45rem 1rem;border-radius:999px;font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.ba-tag.g{left:20px}.ba-tag.d{right:20px}
+.ba-note{margin-top:1rem;color:var(--mut);font-size:.88rem;text-align:center}
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:1rem}
+.g-item{border-radius:var(--rad);overflow:hidden;position:relative;cursor:zoom-in;border:0;padding:0;background:var(--dark)}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.g-item:hover img{transform:scale(1.1)}
+.g-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1.1rem .95rem;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-weight:800;font-size:.9rem;text-align:left;opacity:0;transform:translateY(8px);transition:all .4s}
+.g-item:hover figcaption{opacity:1;transform:none}
+.g-item.large{grid-column:span 2;grid-row:span 2}
+.g-item.wide{grid-column:span 2}
+.lightbox{position:fixed;inset:0;z-index:300;background:rgba(5,5,8,.93);display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+.lightbox.open{display:flex}
+.lightbox img{max-height:88vh;max-width:100%;border-radius:18px;box-shadow:var(--ombre)}
+.lightbox button{position:absolute;top:22px;right:22px;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font-size:1.3rem;cursor:pointer}
+.lightbox p{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#fff;font-weight:700}
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.why{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:1.9rem 1.6rem;transition:transform .35s,box-shadow .35s}
+.why:hover{transform:translateY(-6px);box-shadow:var(--ombre2)}
+.why-icon{width:56px;height:56px;border-radius:18px;background:var(--bg2);display:grid;place-items:center;color:var(--acc);margin-bottom:1.1rem}
+.why-icon svg{width:28px;height:28px}
+.why h3{font-size:1.18rem;margin-bottom:.45rem}
+.why p{color:var(--mut);font-size:.94rem}
+/* FAQ */
+.faq{max-width:860px;margin:0 auto;display:grid;gap:.9rem}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.faq-q{width:100%;background:none;border:0;padding:1.25rem 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;font-weight:900;font-size:1.02rem;color:var(--ink);cursor:pointer;text-align:left}
+.faq-q svg{width:22px;height:22px;flex:none;color:var(--acc);transition:transform .35s}
+.faq-item.open .faq-q svg{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-a p{padding:0 1.5rem 1.4rem;color:var(--mut)}
+/* CTA / CONTACT */
+.cta-band{position:relative;border-radius:calc(var(--rad) + 10px);overflow:hidden;color:#fff;padding:clamp(2.6rem,6vw,4.5rem);background:var(--dark)}
+.cta-band img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34}
+.cta-band::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--dark) 30%,transparent)}
+.cta-in{position:relative;z-index:2;max-width:640px}
+.cta-in h2{font-size:clamp(2rem,4.6vw,3.2rem);margin:.8rem 0 .9rem}
+.cta-in p{color:rgba(255,255,255,.84)}
+.contact-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.contact-cards{display:grid;gap:1rem;margin-top:1.8rem}
+.c-card{display:flex;gap:1.05rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.15rem 1.3rem;transition:transform .3s,box-shadow .3s}
+a.c-card:hover{transform:translateX(6px);box-shadow:var(--ombre2)}
+.c-icon{width:50px;height:50px;flex:none;border-radius:15px;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;display:grid;place-items:center}
+.c-icon svg{width:24px;height:24px}
+.c-card small{display:block;font-size:.68rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.c-card b{font-size:1.05rem;word-break:break-word}
+form.quote{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--rad) + 6px);padding:clamp(1.8rem,4vw,2.8rem);box-shadow:var(--ombre2)}
+form.quote h3{font-size:1.6rem;margin-bottom:.4rem}
+form.quote>p{color:var(--mut);margin-bottom:1.6rem;font-size:.96rem}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.f-group{margin-bottom:1rem}
+.f-group label{display:block;font-size:.74rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:.45rem}
+.f-group input,.f-group select,.f-group textarea{width:100%;padding:.92rem 1.05rem;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:1rem;transition:border-color .25s}
+.f-group input:focus,.f-group select:focus,.f-group textarea:focus{outline:none;border-color:var(--acc)}
+form.quote .btn{width:100%}
+.form-note{font-size:.83rem;color:var(--mut);text-align:center;margin-top:.9rem}
+/* FOOTER */
+footer{background:var(--dark);color:rgba(255,255,255,.78);padding:4.5rem 0 2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:2.8rem;border-bottom:1px solid rgba(255,255,255,.13)}
+footer h4{color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.1rem;margin-bottom:1rem;letter-spacing:.04em}
+footer ul{list-style:none;display:grid;gap:.55rem;font-size:.94rem}
+footer a:hover{color:var(--acc2)}
+.footer-brand p{margin-top:1rem;max-width:340px;font-size:.95rem}
+.footer-bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.7rem;font-size:.85rem;opacity:.85}
+.to-top{position:fixed;right:22px;bottom:22px;z-index:130;width:52px;height:52px;border-radius:50%;border:0;background:var(--acc);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:var(--ombre2);opacity:0;pointer-events:none;transform:translateY(14px);transition:all .35s}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top svg{width:24px;height:24px}
+.call-bar{display:none}
+@media(max-width:1020px){
+nav.main,.header-tel{display:none}.burger{display:block}
+.services-grid{grid-template-columns:repeat(2,1fr)}
+.process,.why-grid{grid-template-columns:repeat(2,1fr)}
+.gallery{grid-template-columns:repeat(2,1fr)}
+.footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+.split,.detail-row,.tool,.contact-grid{grid-template-columns:1fr}
+.detail-row.inverse .detail-media{order:0}
+.split-media .main-img{height:400px}.split-media .float-img{right:8px;bottom:-24px}
+.services-grid,.process,.why-grid{grid-template-columns:1fr}
+.f-row{grid-template-columns:1fr}
+.gallery{grid-auto-rows:190px}
+.g-item.large{grid-column:span 2;grid-row:span 1}
+.ba{height:380px}.tool-preview{min-height:320px}
+.hero-in{padding-top:8rem}.scroll-hint{display:none}
+.header-cta .btn{display:none}
+.call-bar{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:135;gap:.7rem}
+.call-bar a{flex:1;text-align:center;padding:1rem;border-radius:16px;font-weight:900;box-shadow:var(--ombre2)}
+.call-bar .cb-call{background:var(--acc);color:#fff}
+.call-bar .cb-quote{background:var(--dark);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.to-top{bottom:92px}
+body{padding-bottom:76px}
+.detail-points{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+.marquee{background:linear-gradient(90deg,#8a5f1c,#b07d2b)}.loader-logo span{color:#d9b878}.hero h1,.section-head h2{letter-spacing:.01em}.brand-mark.logo-img{background:#fff;padding:0;overflow:hidden}.brand-mark.logo-img img{width:100%;height:100%;object-fit:cover;display:block}.loader-mark.logo-img{width:132px;height:132px}.loader-mark.logo-img img{width:132px;height:132px;object-fit:cover;border-radius:28px;box-shadow:0 24px 60px -18px rgba(0,0,0,.7);animation:flotte 5s ease-in-out infinite}
+
+/* MOBILE FIX 2026-12-22 v2 — retour Joey Go-Clim : texte serre dans l'ecran */
+@media(max-width:760px){
+html,body{overflow-x:hidden;max-width:100%}
+.wrap{width:calc(100% - 40px);max-width:calc(100% - 40px)}
+header{padding:.7rem 0}
+header.scrolled{color:var(--ink)}
+header.scrolled .burger{color:var(--ink)}
+.brand{gap:.55rem;min-width:0}
+.brand-mark{width:40px;height:40px;border-radius:12px;font-size:.72rem}
+.brand>span:last-child{font-size:.92rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{font-size:.54rem;letter-spacing:.18em}
+.burger{padding:.55rem;flex:none}
+.hero{min-height:0}
+.hero-bg{inset:0;background-position:center}
+.hero-in{width:calc(100% - 40px);padding:7.2rem 0 2.6rem}
+.hero .wrap{padding-top:7.2rem;padding-bottom:2.6rem}
+.hero-badge{font-size:.66rem;letter-spacing:.08em;padding:.5rem .85rem;max-width:100%;white-space:normal;line-height:1.45;border-radius:20px}
+.hero h1{font-size:2.3rem;line-height:1.05;max-width:100%;margin:1rem 0 .85rem;overflow-wrap:break-word}
+.hero p.lead,.hero-sous{font-size:1rem;line-height:1.58;max-width:100%}
+.hero-actions,.hero-cta{flex-direction:column;align-items:stretch;gap:.75rem;margin-top:1.5rem}
+.hero-actions .btn,.hero-cta .btn,.hero-cta a{width:100%;min-height:54px;white-space:normal;text-align:center;padding:.95rem 1rem;box-sizing:border-box}
+.hero-meta,.hero-preuves{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.25rem;margin-top:2rem;padding-top:1.15rem}
+.hero-meta div b,.hero-preuves b{font-size:1.22rem}
+.hero-meta div span,.hero-preuves span{font-size:.62rem;letter-spacing:.08em;line-height:1.35;display:block;margin-top:.25rem}
+.marquee{transform:none}
+.section{padding:3.6rem 0}
+.section-head{margin-bottom:2rem}
+.section-head h2{font-size:1.95rem;line-height:1.12}
+.section-head p{font-size:1rem}
+.eyebrow{font-size:.64rem;letter-spacing:.18em}
+.eyebrow::before,.section-head.centre .eyebrow::after{width:24px}
+.split,.detail-row,.tool,.contact-grid{gap:2rem}
+.split h2{font-size:1.9rem}
+.split-media .main-img{height:330px}
+.split-media .float-img{width:58%;height:170px;right:10px;bottom:-18px;border-width:5px}
+.exp-chip{left:10px;top:12px;padding:.75rem .9rem}
+.exp-chip b{font-size:1.3rem}
+.detail-row{padding:2.4rem 0}
+.detail-media{height:300px}
+.detail-txt h3{font-size:1.55rem}
+.svc-body,.why,.step{padding:1.35rem 1.2rem 1.5rem}
+.tool-preview{min-height:260px}
+.tool-panel{padding:1.5rem 1.2rem}
+.chips{gap:.5rem}
+.chip{flex:1 1 42%;min-height:48px;padding:.65rem .7rem}
+.ba{height:320px}
+.ba-tag{top:12px;font-size:.66rem;padding:.38rem .7rem}
+.ba-tag.g{left:12px}.ba-tag.d{right:12px}
+.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:.7rem}
+.g-item figcaption{opacity:1;transform:none;font-size:.78rem;padding:1.6rem .75rem .7rem}
+.faq-q{padding:1.05rem 1.1rem;font-size:.96rem}
+.faq-a p{padding:0 1.1rem 1.15rem}
+.cta-band{padding:2.2rem 1.3rem}
+.cta-in h2{font-size:1.85rem}
+.cta-band .btn{width:100%;white-space:normal;min-height:54px}
+.c-card{padding:1rem}
+.c-card b{font-size:.98rem}
+form.quote{padding:1.5rem 1.15rem}
+.f-group input,.f-group select,.f-group textarea{font-size:16px}
+.footer-grid{gap:1.8rem}
+.reveal.gauche,.reveal.droite{transform:translateY(24px)}
+.loader-logo{font-size:2rem;letter-spacing:.1em;text-indent:.1em}
+.loader-sub{letter-spacing:.24em;text-indent:.24em}
+.loader-mark,.loader-mark svg{width:86px;height:86px}
+.call-bar{left:10px;right:10px;bottom:10px}
+.call-bar a{min-height:52px;display:flex;align-items:center;justify-content:center;padding:.8rem .5rem}
+}
+@media(max-width:400px){
+.hero h1{font-size:2.08rem}
+.brand>span:last-child{font-size:.85rem}
+.gallery{grid-auto-rows:132px}
+}
+
+</style>
+</head>
+<body>
+<div id="loader" role="status" aria-label="Chargement">
+<canvas id="loaderCanvas"></canvas>
+<div class="loader-inner">
+<div class="loader-mark logo-img"><img src="data:image/jpeg;base64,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" alt="Logo Da-Pro Construction"></div>
+<div class="loader-logo">DA<span>-PRO</span></div>
+<div class="loader-sub">Construction — Rénovation haut de gamme</div>
+<div class="loader-bar"><div class="loader-fill"></div></div>
+<div class="loader-note">Chargement de l’experience</div>
+</div>
+</div>
+<header id="header"><div class="wrap header-in">
+<a class="brand" href="#top"><span class="brand-mark logo-img"><img src="data:image/jpeg;base64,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" alt="Logo Da-Pro Construction"></span><span>Da-Pro Construction<small>Entrepreneur général · RBQ 5787-0370-01</small></span></a>
+<nav class="main"><a href="#apropos">À propos</a><a href="#services">Services</a><a href="#outil">Planificateur</a><a href="#realisations">Réalisations</a><a href="#faq">Questions</a></nav>
+<div class="header-cta"><a class="header-tel" href="tel:tel:+14389382192">438-938-2192</a><a class="btn btn-acc" href="#contact">Soumission</a>
+<button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+<nav class="mobile-nav" id="mobileNav"><a href="#apropos">À propos</a><a href="#services">Services</a><a href="#outil">Planificateur</a><a href="#realisations">Réalisations</a><a href="#faq">Questions</a><a href="#contact">Soumission</a><a href="tel:tel:+14389382192">438-938-2192</a></nav>
+<main id="top">
+<section class="hero">
+<div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=80')"></div>
+<div class="wrap hero-in">
+<span class="hero-badge"><i></i>Montréal · Laval · Rive-Nord · Rive-Sud</span>
+<h1>La finition qui <em>fait la différence.</em></h1>
+<p class="lead">Da-Pro Construction rénove en haut de gamme : finition intérieure soignée et menuiserie sur mesure, à Montréal, Laval, sur la Rive-Nord et la Rive-Sud.</p>
+<div class="hero-actions"><a class="btn btn-acc" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="tel:tel:+14389382192"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 438-938-2192</a></div>
+<div class="hero-meta"><div><b data-count="41" data-suffix="">0</b><span>publications de projets</span></div><div><b data-count="4" data-suffix="">0</b><span>zones desservies</span></div></div>
+</div>
+<div class="scroll-hint">Découvrir</div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Rénovation haut de gamme<i></i></span><span>Finition intérieure<i></i></span><span>Menuiserie sur mesure<i></i></span><span>Montréal<i></i></span><span>Laval<i></i></span><span>Rive-Nord<i></i></span><span>Rive-Sud<i></i></span><span>Rénovation haut de gamme<i></i></span><span>Finition intérieure<i></i></span><span>Menuiserie sur mesure<i></i></span><span>Montréal<i></i></span><span>Laval<i></i></span><span>Rive-Nord<i></i></span><span>Rive-Sud<i></i></span></div></div>
+<section class="section" id="apropos"><div class="wrap split">
+<div class="split-media reveal gauche">
+<img class="main-img" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1300&q=80" alt="Intérieur rénové avec finition soignée" loading="lazy">
+<img class="float-img" src="https://images.unsplash.com/photo-1556912167-f556f1f39fdf?auto=format&fit=crop&w=800&q=80" alt="Cuisine rénovée" loading="lazy">
+<div class="exp-chip"><b>RBQ</b><span>5787-0370-01</span></div>
+</div>
+<div class="reveal droite">
+<span class="eyebrow">Da-Pro Construction</span>
+<h2>Construire avec rigueur, rénover avec confiance</h2>
+<p>Entrepreneur général spécialisé en rénovation résidentielle haut de gamme, Da-Pro Construction mise sur la finition intérieure et la menuiserie sur mesure — les détails qui transforment une pièce.</p><p>Montréal, Laval, Rive-Nord, Rive-Sud : décrivez votre projet au 438-938-2192 ou à dalvarez@daproconstruction.ca pour une estimation.</p>
+<ul class="check-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>Rénovation résidentielle haut de gamme</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>Finition intérieure</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>Menuiserie sur mesure</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>RBQ 5787-0370-01</span></li></ul>
+<a class="btn btn-dark" href="#services">Voir les services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></div></section>
+<section class="section" id="services" style="background:var(--bg2)"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow">Nos services</span><h2>Ce que Da-Pro rénove pour vous</h2><p>De la pièce unique à la rénovation complète, avec une finition haut de gamme.</p></div>
+<div class="services-grid"><article class="svc reveal d1"><div class="svc-media"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Maison rénovée" loading="lazy"><span class="svc-num">01</span></div>
+        <div class="svc-body"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10Z"/><path d="M9 22v-8h6v8"/></svg></div><h3>Rénovation résidentielle</h3><p>Rénovation complète ou partielle de votre résidence, planifiée et exécutée avec rigueur.</p><ul><li>Haut de gamme</li><li>Pièce ou maison complète</li><li>Estimation sur demande</li></ul>
+        <a class="more" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article><article class="svc reveal d2"><div class="svc-media"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Salon avec finition haut de gamme" loading="lazy"><span class="svc-num">02</span></div>
+        <div class="svc-body"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></div><h3>Finition intérieure</h3><p>Moulures, planchers, détails architecturaux : la finition qui donne son caractère à l’espace.</p><ul><li>Détails soignés</li><li>Matériaux de qualité</li><li>Résultat durable</li></ul>
+        <a class="more" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article><article class="svc reveal d3"><div class="svc-media"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Menuiserie et rangement sur mesure" loading="lazy"><span class="svc-num">03</span></div>
+        <div class="svc-body"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M2 9.3h20M2 14.6h20M8.7 4v5.3M15.3 4v5.3M12 9.3v5.3M5.3 9.3v5.3M18.7 9.3v5.3M8.7 14.6V20M15.3 14.6V20"/></svg></div><h3>Menuiserie sur mesure</h3><p>Meubles intégrés, rangements et pièces uniques, conçus pour votre espace.</p><ul><li>Conçu sur mesure</li><li>Intégré à l’espace</li><li>Finition haut de gamme</li></ul>
+        <a class="more" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article><article class="svc reveal d1"><div class="svc-media"><img src="https://images.unsplash.com/photo-1556912167-f556f1f39fdf?auto=format&fit=crop&w=900&q=80" alt="Cuisine rénovée" loading="lazy"><span class="svc-num">04</span></div>
+        <div class="svc-body"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div><h3>Cuisines</h3><p>Cuisines rénovées avec des matériaux et une finition à la hauteur de vos attentes.</p><ul><li>Rénovation complète</li><li>Menuiserie intégrée</li><li>Détails soignés</li></ul>
+        <a class="more" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article><article class="svc reveal d2"><div class="svc-media"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80" alt="Salle de bain rénovée" loading="lazy"><span class="svc-num">05</span></div>
+        <div class="svc-body"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h3>Salles de bain</h3><p>Salles de bain repensées : céramique, douche, vanité sur mesure et finition impeccable.</p><ul><li>Douche et céramique</li><li>Vanité sur mesure</li><li>Finition impeccable</li></ul>
+        <a class="more" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article><article class="svc reveal d3"><div class="svc-media"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80" alt="Intérieur résidentiel rénové" loading="lazy"><span class="svc-num">06</span></div>
+        <div class="svc-body"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/></svg></div><h3>Projets sur mesure</h3><p>Un projet particulier en tête ? Décrivez-le à Da-Pro, de Montréal à la Rive-Sud.</p><ul><li>Montréal et environs</li><li>Laval et Rive-Nord</li><li>Rive-Sud</li></ul>
+        <a class="more" href="#contact">Demander une soumission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article></div>
+</div></section>
+<section class="section"><div class="wrap">
+<div class="section-head reveal"><span class="eyebrow">En détail</span><h2>Le haut de gamme, pièce par pièce</h2><p>Chaque projet publié sur @daproconstruction montre le niveau de finition visé.</p></div>
+<div class="detail-row  reveal">
+        <figure class="detail-media"><img data-parallax="-0.055" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1300&q=80" alt="Salon haut de gamme" loading="lazy"><figcaption>Finition intérieure — Montréal</figcaption></figure>
+        <div class="detail-txt"><span class="eyebrow">Finition</span><h3>Les détails qu’on remarque</h3><p>Finition intérieure et menuiserie sur mesure : Da-Pro Construction soigne les jonctions, les alignements et les matériaux pour un résultat haut de gamme.</p><p style="margin-top:.8rem">Appelez le 438-938-2192 pour décrire vos pièces et recevoir une estimation.</p>
+        <div class="detail-points"><div><b>Haut de gamme</b><span>finition</span></div><div><b>Sur mesure</b><span>menuiserie</span></div><div><b>RBQ</b><span>5787-0370-01</span></div></div></div></div><div class="detail-row inverse reveal">
+        <figure class="detail-media"><img data-parallax="-0.055" src="https://images.unsplash.com/photo-1556912167-f556f1f39fdf?auto=format&fit=crop&w=1300&q=80" alt="Cuisine rénovée" loading="lazy"><figcaption>Montréal · Laval · Rive-Nord · Rive-Sud</figcaption></figure>
+        <div class="detail-txt"><span class="eyebrow">Territoire</span><h3>Quatre zones, un même standard</h3><p>Basée à Montréal, Da-Pro Construction dessert aussi Laval, la Rive-Nord et la Rive-Sud pour vos rénovations résidentielles.</p><p style="margin-top:.8rem">Suivez les projets récents sur Instagram, @daproconstruction, et décrivez le vôtre.</p>
+        <div class="detail-points"><div><b>Montréal</b><span>Laval</span></div><div><b>Rive-Nord</b><span>Rive-Sud</span></div><div><b>@daproconstruction</b><span>Instagram</span></div></div></div></div>
+</div></section>
+<section class="section sombre"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow claire">Comment ça se passe</span><h2>Un parcours simple, du premier appel à la finition</h2><p>Chaque projet suit les mêmes étapes claires, pour que vous sachiez toujours où on’en’est.</p></div>
+<div class="process"><div class="step reveal d1"><h3>Décrivez le projet</h3><p>438-938-2192 ou dalvarez@daproconstruction.ca.</p></div><div class="step reveal d2"><h3>Estimation</h3><p>Da-Pro évalue les travaux et vous revient.</p></div><div class="step reveal d3"><h3>Planification</h3><p>Matériaux, échéancier et étapes convenus.</p></div><div class="step reveal d4"><h3>Réalisation</h3><p>Rénovation et finition haut de gamme, jusqu’au détail.</p></div></div>
+</div></section>
+<section class="section" id="outil"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow">Outil interactif</span><h2>Préparez votre rénovation’en 30 secondes</h2><p>Choisissez le projet et le secteur : on vous dit quoi préparer.</p></div>
+<div class="tool reveal zoom">
+<div class="tool-preview">
+<img id="toolImg" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" alt="Da-Pro Construction">
+<div class="tool-overlay" id="toolOverlay"></div>
+<div class="tool-badge"><b id="toolBadgeVal">Rénovation complète</b><span id="toolBadgeLab">Votre projet</span></div>
+</div>
+<div class="tool-panel">
+<span class="eyebrow">Planificateur</span>
+<h3>Quel projet avez-vous en tête ?</h3>
+<p>Choisissez le type de projet et la pièce visée. On vous dit quoi préparer avant d'appeler Da-Pro Construction, rénovation résidentielle haut de gamme.</p>
+<div class="tool-group"><span>Type de projet</span><div class="chips" id="workChips"><button type="button" class="chip actif" data-work="renovation">Rénovation complète</button><button type="button" class="chip" data-work="finition">Finition intérieure</button><button type="button" class="chip" data-work="menuiserie">Menuiserie sur mesure</button><button type="button" class="chip" data-work="cuisine">Cuisine / salle de bain</button></div></div>
+<div class="tool-group"><span>Secteur</span><div class="chips" id="scopeChips"><button type="button" class="chip actif" data-scope="montreal">Montréal</button><button type="button" class="chip" data-scope="laval">Laval / Rive-Nord</button><button type="button" class="chip" data-scope="rivesud">Rive-Sud</button></div></div>
+<div class="tool-result"><b id="toolTitle"></b><p id="toolText"></p></div>
+<a class="btn btn-acc" href="tel:+14389382192">Appeler le 438-938-2192</a>
+</div>
+</div>
+</div></section>
+<section class="section" style="background:var(--bg2)"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow">Avant / après</span><h2>La pièce, avant et après la rénovation</h2><p>Faites glisser le curseur pour comparer le rendu.</p></div>
+<div class="ba reveal" id="ba">
+<img class="avant-img" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1800&q=80" alt="Aperçu avant" loading="lazy">
+<img class="apres" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1800&q=80" alt="Aperçu après" loading="lazy">
+<span class="ba-tag g">Avant</span><span class="ba-tag d">Après</span>
+<div class="ba-line"></div><div class="ba-handle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-4 5 4 5M16 7l4 5-4 5"/></svg></div>
+<input type="range" id="baRange" min="2" max="98" value="50" aria-label="Comparer avant et après">
+</div>
+<p class="ba-note">Aperçu illustratif du type de transformation recherchée. Le résultat réel dépend de l’état de départ et du projet convenu.</p>
+</div></section>
+<section class="section" id="realisations"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow">Réalisations</span><h2>Des intérieurs haut de gamme</h2><p>Finitions soignées et menuiserie sur mesure : un aperçu de l’univers Da-Pro.</p></div>
+<div class="gallery"><button class="g-item large reveal d1" type="button"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Salon haut de gamme" loading="lazy"><figcaption>Salon haut de gamme</figcaption></button><button class="g-item  reveal d2" type="button"><img src="https://images.unsplash.com/photo-1556912167-f556f1f39fdf?auto=format&fit=crop&w=900&q=80" alt="Cuisine rénovée" loading="lazy"><figcaption>Cuisine rénovée</figcaption></button><button class="g-item  reveal d3" type="button"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80" alt="Salle de bain rénovée" loading="lazy"><figcaption>Salle de bain rénovée</figcaption></button><button class="g-item wide reveal d4" type="button"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Maison rénovée" loading="lazy"><figcaption>Maison rénovée</figcaption></button><button class="g-item  reveal d1" type="button"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Menuiserie sur mesure" loading="lazy"><figcaption>Menuiserie sur mesure</figcaption></button><button class="g-item  reveal d2" type="button"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80" alt="Intérieur rénové" loading="lazy"><figcaption>Intérieur rénové</figcaption></button></div>
+</div></section>
+<section class="section" style="background:var(--bg2)"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow">Pourquoi nous</span><h2>Da-Pro Construction, en quatre raisons</h2></div>
+<div class="why-grid"><div class="why reveal d1"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/></svg></div><h3>Haut de gamme</h3><p>Rénovation résidentielle au niveau de finition supérieur.</p></div><div class="why reveal d2"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></div><h3>Menuiserie sur mesure</h3><p>Des pièces uniques, intégrées à votre espace.</p></div><div class="why reveal d3"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>Quatre zones</h3><p>Montréal, Laval, Rive-Nord et Rive-Sud.</p></div><div class="why reveal d4"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div><h3>RBQ 5787-0370-01</h3><p>Entrepreneur général licencié.</p></div></div>
+</div></section>
+<section class="section" id="faq"><div class="wrap">
+<div class="section-head centre reveal"><span class="eyebrow">Questions fréquentes</span><h2>Ce qu’on nous demande le plus souvent</h2></div>
+<div class="faq"><div class="faq-item reveal"><button class="faq-q" type="button">Quels services offrez-vous ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-a"><p>Rénovation résidentielle haut de gamme, finition intérieure et menuiserie sur mesure.</p></div></div><div class="faq-item reveal"><button class="faq-q" type="button">Quelles zones desservez-vous ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-a"><p>Montréal, Laval, la Rive-Nord et la Rive-Sud.</p></div></div><div class="faq-item reveal"><button class="faq-q" type="button">Comment obtenir une estimation ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-a"><p>Appelez le 438-938-2192 ou écrivez à dalvarez@daproconstruction.ca avec la description de votre projet.</p></div></div><div class="faq-item reveal"><button class="faq-q" type="button">Êtes-vous licencié RBQ ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="faq-a"><p>Oui, RBQ 5787-0370-01.</p></div></div></div>
+</div></section>
+<section class="section" style="padding-top:0"><div class="wrap">
+<div class="cta-band reveal zoom"><img class="bg" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=80" alt="" loading="lazy">
+<div class="cta-in"><span class="eyebrow claire">Un projet de rénovation haut de gamme ?</span><h2>Appelez Da-Pro Construction</h2><p>Finition intérieure et menuiserie sur mesure : le 438-938-2192.</p>
+<div class="hero-actions"><a class="btn btn-acc" href="#contact">Démarrer mon projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="tel:tel:+14389382192"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 438-938-2192</a></div>
+</div></div></div></section>
+<section class="section" id="contact" style="background:var(--bg2)"><div class="wrap contact-grid">
+<div class="reveal gauche"><span class="eyebrow">Contact</span>
+<h2 style="font-size:clamp(2rem,4.6vw,3.2rem);margin:.8rem 0 .9rem">Décrivez votre projet</h2>
+<p style="color:var(--mut)">Appelez ou envoyez le formulaire : on revient avec les prochaines étapes.</p>
+<div class="contact-cards"><a class="c-card" href="tel:+14389382192"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><small>Téléphone</small><b>438-938-2192</b></span></a><a class="c-card" href="https://www.instagram.com/daproconstruction/"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></span><span><small>Instagram</small><b>@daproconstruction</b></span></a><div class="c-card"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Secteurs</small><b>Montréal · Laval · Rive-Nord · Rive-Sud</b></span></div><div class="c-card"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span><span><small>Licence</small><b>RBQ 5787-0370-01</b></span></div></div>
+</div>
+<form class="quote reveal droite" id="quoteForm" data-email="dalvarez@daproconstruction.ca" data-tel="tel:+14389382192">
+<h3>Demande de soumission</h3><p>Décrivez votre projet en quelques lignes. On vous revient avec les prochaines étapes.</p>
+<div class="f-row">
+<div class="f-group"><label for="nom">Nom</label><input id="nom" name="nom" required autocomplete="name" placeholder="Votre nom"></div>
+<div class="f-group"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" required autocomplete="tel" placeholder="514 555-1234"></div>
+</div>
+<div class="f-group"><label for="courriel">Courriel</label><input id="courriel" name="courriel" type="email" autocomplete="email" placeholder="vous@exemple.ca"></div>
+<div class="f-group"><label for="service">Service souhaité</label><select id="service" name="service"><option>Rénovation résidentielle</option><option>Finition intérieure</option><option>Menuiserie sur mesure</option><option>Cuisines</option><option>Salles de bain</option><option>Projets sur mesure</option><option>Autre projet</option></select></div>
+<div class="f-group"><label for="details">Détails du projet</label><textarea id="details" name="details" rows="4" placeholder="Ex. : cuisine et salle de bain à rénover à Montréal, menuiserie sur mesure…"></textarea></div>
+<button class="btn btn-acc" type="submit">Envoyer ma demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<p class="form-note" id="formNote">Ou appelez directement au <a href="tel:tel:+14389382192" style="font-weight:900;color:var(--acc)">438-938-2192</a>.</p>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div class="footer-grid">
+<div class="footer-brand"><a class="brand" href="#top"><span class="brand-mark">DP</span><span>Da-Pro Construction<small>Entrepreneur général · RBQ 5787-0370-01</small></span></a>
+<p>Rénovation résidentielle haut de gamme — Montréal, Laval, Rive-Nord, Rive-Sud. RBQ 5787-0370-01.</p></div>
+<div><h4>Services</h4><ul><li><a href="#services">Rénovation résidentielle</a></li><li><a href="#services">Finition intérieure</a></li><li><a href="#services">Menuiserie sur mesure</a></li><li><a href="#services">Cuisines</a></li><li><a href="#services">Salles de bain</a></li><li><a href="#services">Projets sur mesure</a></li></ul></div>
+<div><h4>Navigation</h4><ul><li><a href="#apropos">À propos</a></li><li><a href="#services">Services</a></li><li><a href="#outil">Planificateur</a></li><li><a href="#realisations">Réalisations</a></li><li><a href="#faq">Questions</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="tel:+14389382192">438-938-2192</a></li><li><a href="https://www.instagram.com/daproconstruction/">@daproconstruction</a></li><li>Montréal · Laval · Rive-Nord · Rive-Sud</li></ul></div>
+</div>
+<div class="footer-bottom"><span>© <span id="year"></span> Da-Pro Construction. Tous droits réservés.</span><span>Maquette de présentation — photos d’ambiance à titre illustratif.</span></div>
+</div></footer>
+<div class="lightbox" id="lightbox"><button type="button" aria-label="Fermer">×</button><img id="lbImg" src="" alt=""><p id="lbCap"></p></div>
+<button class="to-top" id="toTop" aria-label="Retour en haut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="call-bar"><a class="cb-call" href="tel:tel:+14389382192">Appeler</a><a class="cb-quote" href="#contact">Soumission</a></div>
+<script>
+(function(){
+"use strict";
+var loader=document.getElementById('loader');
+function hideLoader(){if(loader){loader.classList.add('done');setTimeout(function(){loader.style.display='none';},750);}}
+window.addEventListener('load',function(){setTimeout(hideLoader,1250);});
+setTimeout(hideLoader,2600);
+/* Loader canvas */
+var cv=document.getElementById('loaderCanvas');
+if(cv&&cv.getContext){
+ var ctx=cv.getContext('2d'),W,H,parts=[],MODE='streaks',COLS=['#d9b878','#b07d2b','#ffffff','#8a5f1c'];
+ function size(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
+ size();window.addEventListener('resize',size);
+ for(var i=0;i<90;i++){parts.push({x:Math.random(),y:Math.random(),s:.4+Math.random()*1.6,v:.0012+Math.random()*.004,r:Math.random()*6.28,c:COLS[i%COLS.length],w:14+Math.random()*46});}
+ var t0=performance.now();
+ (function draw(now){
+   if(!loader||loader.style.display==='none')return;
+   ctx.clearRect(0,0,W,H);
+   parts.forEach(function(p){
+     if(MODE==='streaks'){p.x+=p.v*2.4;p.y+=p.v*.35;if(p.x>1.15){p.x=-.15;p.y=Math.random();}}
+     else if(MODE==='bricks'){p.y+=p.v*1.5;p.r+=.004;if(p.y>1.1){p.y=-.1;p.x=Math.random();}}
+     else{p.y-=p.v;p.x+=Math.sin(now/900+p.r)*.0006;if(p.y<-.05){p.y=1.05;p.x=Math.random();}}
+     ctx.save();ctx.globalAlpha=.5;ctx.fillStyle=p.c;ctx.strokeStyle=p.c;
+     var x=p.x*W,y=p.y*H;
+     if(MODE==='streaks'){ctx.lineWidth=p.s;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+p.w,y+p.w*.16);ctx.stroke();}
+     else if(MODE==='bricks'){ctx.translate(x,y);ctx.rotate(p.r);ctx.fillRect(-p.w/2,-p.w/6,p.w,p.w/3);ctx.globalAlpha=.9;ctx.fillRect(-p.w/2,-1,p.w,2);}
+     else{ctx.beginPath();ctx.arc(x,y,p.s*1.7,0,6.29);ctx.fill();}
+     ctx.restore();
+   });
+   if(now-t0<4200)requestAnimationFrame(draw);
+ })(t0);
+}
+/* Header + parallax + totop */
+var header=document.getElementById('header'),heroBg=document.querySelector('.hero-bg'),toTop=document.getElementById('toTop');
+var pxEls=document.querySelectorAll('[data-parallax]');
+function onScroll(){
+ var y=window.scrollY;
+ if(header)header.classList.toggle('scrolled',y>40);
+ if(toTop)toTop.classList.toggle('show',y>700);
+ if(heroBg&&y<window.innerHeight*1.2)heroBg.style.transform='translateY('+(y*.32)+'px) scale(1.06)';
+ pxEls.forEach(function(el){
+   var r=el.parentElement.getBoundingClientRect();
+   if(r.bottom>0&&r.top<window.innerHeight){
+     var off=(r.top+r.height/2-window.innerHeight/2)*parseFloat(el.getAttribute('data-parallax')||'-.06');
+     el.style.transform='translateY('+off+'px)';
+   }
+ });
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(toTop)toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+/* Mobile nav */
+var burger=document.getElementById('burger'),mnav=document.getElementById('mobileNav');
+if(burger&&mnav){burger.addEventListener('click',function(){mnav.classList.toggle('open');});
+ mnav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mnav.classList.remove('open');});});}
+/* Reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+/* Counters */
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+ if(!e.isIntersecting)return;cio.unobserve(e.target);
+ var el=e.target,end=parseFloat(el.getAttribute('data-count')),suf=el.getAttribute('data-suffix')||'',start=null;
+ function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/1500,1);var v=end*(1-Math.pow(1-p,3));
+  el.textContent=(Math.round(v*10)/10).toString().replace('.',',').replace(/,0$/,'')+suf;
+  if(p<1)requestAnimationFrame(step);}
+ requestAnimationFrame(step);
+});},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el);});
+/* FAQ */
+document.querySelectorAll('.faq-item').forEach(function(item){
+ var q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
+ q.addEventListener('click',function(){
+   var open=item.classList.contains('open');
+   document.querySelectorAll('.faq-item.open').forEach(function(o){o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight='0px';});
+   if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}
+ });
+});
+/* Lightbox */
+var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+document.querySelectorAll('.g-item').forEach(function(g){
+ g.addEventListener('click',function(){
+   var img=g.querySelector('img');lbImg.src=img.src.replace('w=900','w=1600');lbImg.alt=img.alt;
+   lbCap.textContent=g.querySelector('figcaption').textContent;lb.classList.add('open');
+ });
+});
+if(lb){lb.addEventListener('click',function(){lb.classList.remove('open');});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open');});}
+/* Avant / apres */
+var ba=document.getElementById('ba'),baRange=document.getElementById('baRange');
+if(ba&&baRange){baRange.addEventListener('input',function(){ba.style.setProperty('--pos',baRange.value+'%');});}
+/* Outil interactif */
+
+var work="renovation",scope="montreal";
+var workNames={"renovation": "Rénovation complète", "finition": "Finition intérieure", "menuiserie": "Menuiserie sur mesure", "cuisine": "Cuisine / salle de bain"};
+var scopeNames={"montreal": "Montréal", "laval": "Laval / Rive-Nord", "rivesud": "Rive-Sud"};
+var workImgs={"renovation": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80", "finition": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=80", "menuiserie": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=80", "cuisine": "https://images.unsplash.com/photo-1556912167-f556f1f39fdf?auto=format&fit=crop&w=1400&q=80"};
+var notes={"renovation": {"montreal": "Rénovation complète à Montréal : décrivez les pièces et l’état actuel, au 438-938-2192.", "laval": "Rénovation complète à Laval’ou sur la Rive-Nord : superficie approximative et travaux visés.", "rivesud": "Rénovation complète sur la Rive-Sud : photos de l’existant bienvenues avant l’estimation."}, "finition": {"montreal": "Finition intérieure à Montréal : moulures, planchers, peinture — décrivez les pièces visées.", "laval": "Finition intérieure à Laval / Rive-Nord : précisez les surfaces et le niveau de finition souhaité.", "rivesud": "Finition intérieure sur la Rive-Sud : photos des pièces à finir, au 438-938-2192."}, "menuiserie": {"montreal": "Menuiserie sur mesure à Montréal : type de meuble intégré et dimensions approximatives.", "laval": "Menuiserie sur mesure à Laval / Rive-Nord : décrivez le projet et les matériaux en tête.", "rivesud": "Menuiserie sur mesure sur la Rive-Sud : photos d’inspiration bienvenues."}, "cuisine": {"montreal": "Cuisine ou salle de bain à Montréal : taille de la pièce et travaux envisagés, au 438-938-2192.", "laval": "Cuisine ou salle de bain à Laval / Rive-Nord : décrivez l’existant et le résultat visé.", "rivesud": "Cuisine ou salle de bain sur la Rive-Sud : photos de la pièce actuelle pour commencer."}};
+function updateTool(){
+ var t=document.getElementById('toolTitle'),x=document.getElementById('toolText'),b=document.getElementById('toolBadgeVal'),im=document.getElementById('toolImg');
+ if(!t)return;
+ t.textContent=workNames[work]+' — '+scopeNames[scope];
+ x.textContent=(notes[work]||{})[scope]||'';
+ b.textContent=workNames[work];
+ if(im&&workImgs[work])im.src=workImgs[work];
+}
+document.querySelectorAll('#workChips .chip').forEach(function(ch){
+ ch.addEventListener('click',function(){
+  document.querySelectorAll('#workChips .chip').forEach(function(o){o.classList.remove('actif');});
+  ch.classList.add('actif');work=ch.getAttribute('data-work');updateTool();
+ });
+});
+document.querySelectorAll('#scopeChips .chip').forEach(function(ch){
+ ch.addEventListener('click',function(){
+  document.querySelectorAll('#scopeChips .chip').forEach(function(o){o.classList.remove('actif');});
+  ch.classList.add('actif');scope=ch.getAttribute('data-scope');updateTool();
+ });
+});
+updateTool();
+
+/* Formulaire */
+var form=document.getElementById('quoteForm');
+if(form){form.addEventListener('submit',function(e){
+ e.preventDefault();
+ var d=new FormData(form);
+ var lines=['Bonjour,','', 'Nom : '+(d.get('nom')||''),'Telephone : '+(d.get('tel')||''),'Courriel : '+(d.get('courriel')||''),'Service souhaite : '+(d.get('service')||''),'','Details du projet :',(d.get('details')||'')];
+ var dest=form.getAttribute('data-email');
+ if(dest){window.location.href='mailto:'+dest+'?subject='+encodeURIComponent('Demande de soumission — '+(d.get('service')||''))+'&body='+encodeURIComponent(lines.join('\n'));}
+ else{window.location.href='tel:'+form.getAttribute('data-tel');}
+ var note=document.getElementById('formNote');
+ if(note)note.textContent='Votre application courriel devrait s’ouvrir avec votre demande pre-remplie. Vous pouvez aussi appeler directement.';
+});}
+/* Annee */
+var yr=document.getElementById('year');if(yr)yr.textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
