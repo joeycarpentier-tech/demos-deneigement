@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calfeutrage Concept — Montréal, Laval, Rive-Sud, Rive-Nord</title><meta name="description" content="Calfeutrage Concept — Montréal, Laval, Rive-Sud, Rive-Nord — maquette de démonstration."><style>:root{--bg:#faf7f2;--ink:#211a12;--mut:#6b5d4c;--acc:#f2a81d;--acc2:#b97a08;--onacc:#2a1c02;--dark:#1c150c;--head:rgba(250,247,242,.92);--line:#eadfce;--card:#fff;--soft:#fdf0d8;--alt:#f4ecdd;--glow:rgba(242,168,29,.45);--hero:linear-gradient(135deg,#1c150c,#3a2a12 60%,#6e4d10);--before:linear-gradient(160deg,#8a7a63,#c9b896);--after:linear-gradient(160deg,#2e2110,#8a5f10)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+.wrap{width:calc(100% - 40px);max-width:1180px;margin:0 auto}
+#loader{position:fixed;inset:0;background:var(--dark);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+.mono{width:92px;height:92px;border:3px solid var(--acc);border-radius:24px;display:grid;place-items:center;font-size:34px;font-weight:900;letter-spacing:2px;animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(.96);box-shadow:0 0 0 0 var(--glow)}to{transform:scale(1.03);box-shadow:0 0 44px 4px var(--glow)}}
+.bar{width:min(280px,70vw);height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);animation:load 1.4s forwards}@keyframes load{to{width:100%}}
+header{position:sticky;top:0;z-index:50;background:var(--head);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:19px;color:var(--ink);text-decoration:none}
+.brand b{width:44px;height:44px;border-radius:12px;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-size:16px}
+.nav nav{display:flex;gap:22px}.nav nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:15px}
+.btn{display:inline-block;background:var(--acc);color:var(--onacc);padding:14px 24px;border-radius:99px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:.25s}.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px var(--glow)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.hero{position:relative;padding:84px 0 72px;background:var(--hero);color:#fff;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.75}
+.hero-in{position:relative;max-width:760px}
+.eyebrow{display:inline-block;padding:7px 14px;border:1px solid rgba(255,255,255,.35);border-radius:99px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.04;letter-spacing:-.02em;margin-bottom:20px}h1 em{color:var(--acc);font-style:normal}
+.lead{font-size:clamp(17px,2.4vw,21px);color:rgba(255,255,255,.88);max-width:640px;margin-bottom:30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}.hero .ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:54px;position:relative}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:20px}.stat strong{font-size:30px;display:block;color:var(--acc)}.stat span{font-size:14px;color:rgba(255,255,255,.85)}
+section{padding:78px 0}.kicker{color:var(--acc2);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:12px}
+h2{font-size:clamp(30px,4.4vw,46px);line-height:1.12;letter-spacing:-.02em;margin-bottom:16px}.sub{color:var(--mut);max-width:680px;font-size:17px;margin-bottom:38px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;transition:.3s}.card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(0,0,0,.12)}
+.card .ic{width:54px;height:54px;border-radius:16px;background:var(--soft);display:grid;place-items:center;margin-bottom:18px}
+.card h3{font-size:20px;margin-bottom:10px}.card p{color:var(--mut);font-size:15.5px}
+.alt{background:var(--alt)}
+.ba{position:relative;border-radius:26px;overflow:hidden;min-height:380px;border:1px solid var(--line)}
+.ba .layer{position:absolute;inset:0;display:flex;align-items:flex-end;padding:26px;font-weight:900;font-size:22px;color:#fff}
+.ba .before{background:var(--before)}.ba .after{background:var(--after);clip-path:inset(0 0 0 var(--pos,50%));justify-content:flex-end;text-align:right}
+.ba input{position:absolute;inset:auto 20px 76px 20px;width:calc(100% - 40px);accent-color:var(--acc);height:28px;cursor:pointer;z-index:3}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gal figure{border-radius:20px;overflow:hidden;position:relative;min-height:240px;background:var(--soft)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;transition:.5s}.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(0,0,0,.62);color:#fff;padding:10px 14px;border-radius:12px;font-size:13.5px;font-weight:700;z-index:2}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}.step:before{counter-increment:s;content:counter(s);width:42px;height:42px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-weight:900;margin-bottom:16px}
+.step h3{margin-bottom:8px}.step p{color:var(--mut);font-size:15px}
+.tool{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px}
+label{display:block;font-weight:700;margin:18px 0 8px}select,input[type=text],input[type=tel],input[type=email],textarea{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;font:inherit;background:var(--bg);color:var(--ink)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.checks label{margin:0;font-weight:600;background:var(--soft);padding:13px 15px;border-radius:13px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.result{background:var(--dark);color:#fff;border-radius:24px;padding:30px;position:sticky;top:96px}.result h3{color:var(--acc);margin-bottom:14px;font-size:22px}.result li{margin:0 0 10px 20px;color:rgba(255,255,255,.9)}
+.zones{display:flex;flex-wrap:wrap;gap:12px}.zones span{background:var(--soft);border:1px solid var(--line);padding:11px 18px;border-radius:99px;font-weight:800}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:12px}.faq summary{font-weight:800;cursor:pointer;font-size:17px}.faq p{color:var(--mut);margin-top:10px}
+form .btn{width:100%;margin-top:22px}.note{font-size:13.5px;color:var(--mut);margin-top:12px;text-align:center}
+#sent{display:none;background:var(--soft);border:1.5px solid var(--acc);border-radius:16px;padding:20px;margin-top:20px;font-weight:700}
+footer{background:var(--dark);color:rgba(255,255,255,.85);padding:52px 0 110px}footer strong{color:#fff;font-size:20px}
+.callbar{position:fixed;left:20px;right:20px;bottom:16px;z-index:60;display:none}.callbar a{display:block;text-align:center;background:var(--acc);color:var(--onacc);font-weight:900;padding:16px;border-radius:16px;text-decoration:none;box-shadow:0 16px 36px rgba(0,0,0,.3)}
+.rv{opacity:0;transform:translateY(26px);transition:.7s}.rv.on{opacity:1;transform:none}
+@media(max-width:860px){.nav nav{display:none}.grid,.gal{grid-template-columns:1fr 1fr}.steps,.stats{grid-template-columns:1fr 1fr}.tool{grid-template-columns:1fr}.result{position:static}.callbar{display:block}section{padding:56px 0}.hero{padding:56px 0}}
+@media(max-width:560px){.grid,.gal,.checks{grid-template-columns:1fr}.stats,.steps{grid-template-columns:1fr 1fr}.ba{min-height:320px}}
+</style></head><body>
+<div id="loader"><div class="mono">CC</div><strong>Calfeutrage Concept</strong><div class="bar"><i></i></div></div>
+<header><div class="wrap nav"><a class="brand" href="#"><b>CC</b>Calfeutrage Concept</a>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#outil">Outil</a><a href="#contact">Contact</a></nav>
+<a class="btn" href="tel:+15146163857">514-616-3857</a></div></header>
+<div class="hero"><div class="wrap"><div class="hero-in">
+<span class="eyebrow">Montréal · Laval · Rive-Sud · Rive-Nord</span>
+<h1>Chaque joint compte. <em>Le vôtre</em> aussi.</h1>
+<p class="lead">Calfeutrage de portes et fenêtres, résidentiel et commercial, avec plus de 15 ans d'expérience. Un travail durable et soigné qui protège votre maison des infiltrations d'eau, d'air et d'insectes.</p>
+<div class="cta"><a class="btn" href="#contact">Estimation gratuite</a><a class="btn ghost" href="#outil">Vérifier mes joints</a></div>
+<div class="stats">
+<div class="stat"><strong>15+</strong><span>ans d'expérience</span></div>
+<div class="stat"><strong>RBQ</strong><span>5834-5661-01</span></div>
+<div class="stat"><strong>4</strong><span>régions desservies</span></div>
+<div class="stat"><strong>24/7</strong><span>disponibilité affichée</span></div>
+</div></div></div></div>
+<section id="services"><div class="wrap"><p class="kicker">Nos services</p><h2>Le calfeutrage, partout où les matériaux se rencontrent</h2>
+<p class="sub">Fenêtres, portes, revêtement, brique, pierre : le calfeutrage relie et scelle ces jonctions pour protéger votre maison contre les éléments, saison après saison.</p>
+<div class="grid"><article class="card rv"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div><h3>Portes et fenêtres</h3><p>Remplacement et pose de joints autour des portes et fenêtres pour couper les infiltrations d'eau et les pertes de chaleur.</p></article><article class="card rv"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div><h3>Revêtement extérieur</h3><p>Scellement des jonctions de revêtement pour une enveloppe de bâtiment étanche et une finition propre.</p></article><article class="card rv"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div><h3>Brique et pierre</h3><p>Joints entre maçonnerie et ouvertures refaits avec des produits spécialisés de qualité supérieure.</p></article><article class="card rv"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div><h3>Joints de contrôle et d'expansion</h3><p>Traitement des joints qui travaillent avec le bâtiment, pour éviter les fissures et les décollements.</p></article><article class="card rv"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div><h3>Résidentiel</h3><p>Maisons et condos : un petit problème repéré tôt évite une infiltration découverte trop tard.</p></article><article class="card rv"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div><h3>Commercial</h3><p>Bâtiments commerciaux et multirésidentiels, avec un service professionnel, durable et soigné.</p></article></div></div></section>
+<section class="alt"><div class="wrap"><p class="kicker">Avant / après</p><h2>Un joint fatigué, un joint refait</h2>
+<p class="sub">Illustration d'ambiance : glissez pour comparer un joint craqué et décollé à un joint propre, plein et bien fini.</p>
+<div class="ba rv" id="ba"><div class="layer before">Avant : joint craqué, décollé</div><div class="layer after">Après : joint étanche et net</div>
+<input id="rng" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div></div></section>
+<section id="realisations"><div class="wrap"><p class="kicker">Ambiance</p><h2>Des maisons protégées, un joint à la fois</h2>
+<p class="sub">Exemples d'ambiance en attendant vos vraies photos de chantier : vos avant/après de joints sont exactement ce qui convainc un client.</p>
+<div class="gal"><figure class="rv"><img loading="lazy" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" alt="Maison résidentielle"><figcaption>Maison résidentielle — exemple d'ambiance</figcaption></figure><figure class="rv"><img loading="lazy" src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1200&q=80" alt="Façade et fenêtres"><figcaption>Façade et fenêtres — exemple d'ambiance</figcaption></figure><figure class="rv"><img loading="lazy" src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80" alt="Propriété entretenue"><figcaption>Propriété entretenue — exemple d'ambiance</figcaption></figure></div></div></section>
+<section class="alt" id="outil"><div class="wrap"><p class="kicker">Diagnostic rapide</p><h2>Vos joints vous parlent?</h2>
+<p class="sub">Cochez ce que vous observez chez vous : on vous dit quoi vérifier en premier. Aucun prix affiché, l'estimation gratuite se fait sur place.</p>
+<div class="tool"><div class="panel rv">
+<label>Ce que vous remarquez</label><div class="checks" id="checks">
+<label><input type="checkbox" value="Joints craqués"> Joints craqués</label>
+<label><input type="checkbox" value="Joints décollés"> Joints décollés</label>
+<label><input type="checkbox" value="Courants d'air près des fenêtres"> Courants d'air</label>
+<label><input type="checkbox" value="Traces d'eau ou d'humidité"> Traces d'eau</label>
+<label><input type="checkbox" value="Insectes qui entrent"> Insectes qui entrent</label>
+<label><input type="checkbox" value="Joints jaunis ou vieillis"> Joints vieillis</label>
+</div>
+<label for="btype">Type de bâtiment</label>
+<select id="btype"><option>Maison</option><option>Condo</option><option>Immeuble locatif</option><option>Commercial</option></select>
+</div>
+<div class="result rv"><h3>Notre lecture</h3><ul id="summary"></ul>
+<p style="color:rgba(255,255,255,.8);font-size:14.5px">Pas certain de l'état de votre calfeutrage? On peut venir le vérifier gratuitement.</p>
+<a class="btn" style="margin-top:18px" href="tel:+15146163857">514-616-3857</a></div></div></div></section>
+<section><div class="wrap"><p class="kicker">Notre méthode</p><h2>Une bonne étanchéité ne se fait pas en un seul geste</h2>
+<div class="steps"><div class="step rv"><h3>Préparation</h3><p>Retrait de l'ancien calfeutrage et préparation de la surface, l'étape qui décide de la durée de vie du joint.</p></div><div class="step rv"><h3>Application</h3><p>Pose du produit adapté à chaque matériau : fenêtre, porte, revêtement, brique ou pierre.</p></div><div class="step rv"><h3>Remplissage</h3><p>Le joint est rempli complètement, sans vide, pour bloquer l'eau, l'air et les insectes.</p></div><div class="step rv"><h3>Finition</h3><p>Lissage et finition nette : le détail qui fait toute la différence, visuellement et en performance.</p></div></div>
+<div style="margin-top:44px"><p class="kicker">Zones desservies</p><div class="zones"><span>Montréal</span><span>Laval</span><span>Rive-Sud</span><span>Rive-Nord</span><span>Basés à Vaudreuil-Dorion</span></div></div>
+</div></section>
+<section class="alt"><div class="wrap"><p class="kicker">Questions fréquentes</p><h2>Ce que les clients demandent</h2>
+<div class="faq"><details class="rv"><summary>Quand faut-il refaire son calfeutrage?</summary><p>Quand les joints craquent, se décollent ou laissent passer l'eau et l'air. L'automne est un bon moment pour faire le tour de la maison avant l'hiver.</p></details><details class="rv"><summary>Est-ce que ça aide vraiment pour l'énergie?</summary><p>Oui : en réduisant les pertes de chaleur autour des portes et fenêtres, un bon calfeutrage aide à garder la maison et le budget confortables.</p></details><details class="rv"><summary>L'estimation est-elle gratuite?</summary><p>Oui, contactez-nous pour une estimation sans frais, et une vérification gratuite si vous n'êtes pas certain de l'état de vos joints.</p></details><details class="rv"><summary>Faites-vous du commercial?</summary><p>Oui, le service est offert en résidentiel et en commercial, à Montréal, Laval, sur la Rive-Sud et la Rive-Nord.</p></details></div></div></section>
+<section id="contact"><div class="wrap"><p class="kicker">Estimation gratuite</p><h2>Parlons de vos joints</h2>
+<p class="sub">Appelez au 514-616-3857 ou laissez vos coordonnées : on vous revient rapidement.</p>
+<div class="panel rv" style="max-width:720px"><form id="demoform">
+<label for="nom">Nom</label><input id="nom" type="text" required placeholder="Votre nom">
+<label for="tel">Téléphone</label><input id="tel" type="tel" required placeholder="514-000-0000">
+<label for="msg">Votre besoin</label><textarea id="msg" rows="4" placeholder="Ville, type de bâtiment, joints à vérifier..."></textarea>
+<button class="btn" type="submit">Demander mon estimation gratuite</button>
+<p class="note">Formulaire de démonstration, non branché.</p>
+<div id="sent">Merci! Ceci est une maquette : dans la version finale, votre demande partirait directement à l'équipe Calfeutrage Concept.</div>
+</form></div></div></section>
+<footer><div class="wrap"><strong>Calfeutrage Concept</strong><p style="margin-top:12px">514-616-3857 — Maquette de démonstration préparée pour montrer le potentiel d'un site moderne. Les photos de galerie sont des exemples d'ambiance.</p></div></footer>
+<div class="callbar"><a href="tel:+15146163857">Appeler : 514-616-3857</a></div>
+<script>
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('done'),900));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const ba=document.getElementById('ba'),rng=document.getElementById('rng');
+if(rng)rng.addEventListener('input',()=>ba.style.setProperty('--pos',rng.value+'%'));
+document.getElementById('demoform').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').style.display='block';document.getElementById('sent').scrollIntoView({behavior:'smooth',block:'center'})});
+
+function upd(){const sel=[...document.querySelectorAll('#checks input:checked')].map(i=>i.value);
+const b=document.getElementById('btype').value;let verdict;
+if(sel.length===0)verdict='Cochez un symptôme pour voir par où commencer.';
+else if(sel.length<=2)verdict='Signes à surveiller : une vérification gratuite confirmera si un simple entretien suffit.';
+else verdict='Plusieurs signes ensemble : c\'est le bon moment pour une estimation gratuite avant que l\'eau s\'en mêle.';
+document.getElementById('summary').innerHTML='<li><strong>Bâtiment :</strong> '+b+'</li>'+sel.map(v=>'<li>'+v+'</li>').join('')+'<li>'+verdict+'</li>'}
+document.querySelectorAll('#btype,#checks input').forEach(el=>el.addEventListener('change',upd));upd();
+</script></body></html>

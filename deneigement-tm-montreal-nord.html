@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Déneigement TM — Montréal-Nord et Rivière-des-Prairies</title><meta name="description" content="Déneigement TM — Montréal-Nord et Rivière-des-Prairies — maquette de démonstration."><style>:root{--bg:#f4f8fc;--ink:#0b2239;--mut:#4d6478;--acc:#19b8e6;--acc2:#0b7fab;--onacc:#04263a;--dark:#071a2c;--head:rgba(244,248,252,.92);--line:#d7e5f0;--card:#fff;--soft:#e2f2fb;--alt:#eaf3fa;--glow:rgba(25,184,230,.45);--hero:linear-gradient(135deg,#071a2c,#0d3a5c 60%,#0b6e96);--before:linear-gradient(160deg,#9db8cc,#dbe9f3);--after:linear-gradient(160deg,#123c5e,#1d6f9e)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+.wrap{width:calc(100% - 40px);max-width:1180px;margin:0 auto}
+#loader{position:fixed;inset:0;background:var(--dark);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+.mono{width:92px;height:92px;border:3px solid var(--acc);border-radius:24px;display:grid;place-items:center;font-size:34px;font-weight:900;letter-spacing:2px;animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(.96);box-shadow:0 0 0 0 var(--glow)}to{transform:scale(1.03);box-shadow:0 0 44px 4px var(--glow)}}
+.bar{width:min(280px,70vw);height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);animation:load 1.4s forwards}@keyframes load{to{width:100%}}
+header{position:sticky;top:0;z-index:50;background:var(--head);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:19px;color:var(--ink);text-decoration:none}
+.brand b{width:44px;height:44px;border-radius:12px;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-size:16px}
+.nav nav{display:flex;gap:22px}.nav nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:15px}
+.btn{display:inline-block;background:var(--acc);color:var(--onacc);padding:14px 24px;border-radius:99px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:.25s}.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px var(--glow)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.hero{position:relative;padding:84px 0 72px;background:var(--hero);color:#fff;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.75}
+.hero-in{position:relative;max-width:760px}
+.eyebrow{display:inline-block;padding:7px 14px;border:1px solid rgba(255,255,255,.35);border-radius:99px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.04;letter-spacing:-.02em;margin-bottom:20px}h1 em{color:var(--acc);font-style:normal}
+.lead{font-size:clamp(17px,2.4vw,21px);color:rgba(255,255,255,.88);max-width:640px;margin-bottom:30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}.hero .ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:54px;position:relative}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:20px}.stat strong{font-size:30px;display:block;color:var(--acc)}.stat span{font-size:14px;color:rgba(255,255,255,.85)}
+section{padding:78px 0}.kicker{color:var(--acc2);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:12px}
+h2{font-size:clamp(30px,4.4vw,46px);line-height:1.12;letter-spacing:-.02em;margin-bottom:16px}.sub{color:var(--mut);max-width:680px;font-size:17px;margin-bottom:38px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;transition:.3s}.card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(0,0,0,.12)}
+.card .ic{width:54px;height:54px;border-radius:16px;background:var(--soft);display:grid;place-items:center;margin-bottom:18px}
+.card h3{font-size:20px;margin-bottom:10px}.card p{color:var(--mut);font-size:15.5px}
+.alt{background:var(--alt)}
+.ba{position:relative;border-radius:26px;overflow:hidden;min-height:380px;border:1px solid var(--line)}
+.ba .layer{position:absolute;inset:0;display:flex;align-items:flex-end;padding:26px;font-weight:900;font-size:22px;color:#fff}
+.ba .before{background:var(--before)}.ba .after{background:var(--after);clip-path:inset(0 0 0 var(--pos,50%));justify-content:flex-end;text-align:right}
+.ba input{position:absolute;inset:auto 20px 76px 20px;width:calc(100% - 40px);accent-color:var(--acc);height:28px;cursor:pointer;z-index:3}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gal figure{border-radius:20px;overflow:hidden;position:relative;min-height:240px;background:var(--soft)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;transition:.5s}.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(0,0,0,.62);color:#fff;padding:10px 14px;border-radius:12px;font-size:13.5px;font-weight:700;z-index:2}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}.step:before{counter-increment:s;content:counter(s);width:42px;height:42px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-weight:900;margin-bottom:16px}
+.step h3{margin-bottom:8px}.step p{color:var(--mut);font-size:15px}
+.tool{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px}
+label{display:block;font-weight:700;margin:18px 0 8px}select,input[type=text],input[type=tel],input[type=email],textarea{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;font:inherit;background:var(--bg);color:var(--ink)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.checks label{margin:0;font-weight:600;background:var(--soft);padding:13px 15px;border-radius:13px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.result{background:var(--dark);color:#fff;border-radius:24px;padding:30px;position:sticky;top:96px}.result h3{color:var(--acc);margin-bottom:14px;font-size:22px}.result li{margin:0 0 10px 20px;color:rgba(255,255,255,.9)}
+.zones{display:flex;flex-wrap:wrap;gap:12px}.zones span{background:var(--soft);border:1px solid var(--line);padding:11px 18px;border-radius:99px;font-weight:800}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:12px}.faq summary{font-weight:800;cursor:pointer;font-size:17px}.faq p{color:var(--mut);margin-top:10px}
+form .btn{width:100%;margin-top:22px}.note{font-size:13.5px;color:var(--mut);margin-top:12px;text-align:center}
+#sent{display:none;background:var(--soft);border:1.5px solid var(--acc);border-radius:16px;padding:20px;margin-top:20px;font-weight:700}
+footer{background:var(--dark);color:rgba(255,255,255,.85);padding:52px 0 110px}footer strong{color:#fff;font-size:20px}
+.callbar{position:fixed;left:20px;right:20px;bottom:16px;z-index:60;display:none}.callbar a{display:block;text-align:center;background:var(--acc);color:var(--onacc);font-weight:900;padding:16px;border-radius:16px;text-decoration:none;box-shadow:0 16px 36px rgba(0,0,0,.3)}
+.rv{opacity:0;transform:translateY(26px);transition:.7s}.rv.on{opacity:1;transform:none}
+@media(max-width:860px){.nav nav{display:none}.grid,.gal{grid-template-columns:1fr 1fr}.steps,.stats{grid-template-columns:1fr 1fr}.tool{grid-template-columns:1fr}.result{position:static}.callbar{display:block}section{padding:56px 0}.hero{padding:56px 0}}
+@media(max-width:560px){.grid,.gal,.checks{grid-template-columns:1fr}.stats,.steps{grid-template-columns:1fr 1fr}.ba{min-height:320px}}
+</style></head><body>
+<div id="loader"><div class="mono">TM</div><strong>Déneigement TM</strong><div class="bar"><i></i></div></div>
+<header><div class="wrap nav"><a class="brand" href="#"><b>TM</b>Déneigement TM</a>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#outil">Outil</a><a href="#contact">Contact</a></nav>
+<a class="btn" href="tel:+15145926615">514-592-6615</a></div></header>
+<div class="hero"><canvas id="snow"></canvas><div class="wrap"><div class="hero-in">
+<span class="eyebrow">Montréal-Nord · Rivière-des-Prairies</span>
+<h1>L'hiver arrive. <em>Votre entrée</em> reste dégagée.</h1>
+<p class="lead">Déneigement résidentiel et commercial, jour et nuit. Plus de 15 machines sur la route, pelletage manuel des escaliers et balcons, et un appel automatisé pour vous prévenir de notre passage.</p>
+<div class="cta"><a class="btn" href="#contact">Demander une estimation</a><a class="btn ghost" href="#outil">Préparer ma demande</a></div>
+<div class="stats">
+<div class="stat"><strong>15+</strong><span>machines sur la route</span></div>
+<div class="stat"><strong>24 h</strong><span>service résidentiel et commercial</span></div>
+<div class="stat"><strong>2</strong><span>secteurs : Montréal-Nord et RDP</span></div>
+<div class="stat"><strong>514</strong><span>592-6615, un seul appel</span></div>
+</div></div></div></div>
+<section id="services"><div class="wrap"><p class="kicker">Nos services</p><h2>Un service complet, de l'entrée au stationnement</h2>
+<p class="sub">Des standards de qualité élevés, une conduite prudente et un grand respect de votre propriété — pour que vous circuliez librement et en toute sécurité tout l'hiver.</p>
+<div class="grid"><article class="card rv"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div><h3>Déneigement résidentiel</h3><p>Entrées, stationnements, trottoirs, cours arrière et allées, déneigés rapidement après chaque bordée.</p></article><article class="card rv"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div><h3>Pelletage manuel</h3><p>Escaliers, balcons, allées piétonnières et portes de sécurité dégagés à la pelle et à la souffleuse, même dans les accès restreints.</p></article><article class="card rv"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div><h3>Multi-plex</h3><p>Un service pensé pour les immeubles : accès, stationnements et aires communes entretenus sans que vos locataires aient à s'en soucier.</p></article><article class="card rv"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div><h3>Déneigement commercial</h3><p>Stationnements et accès de commerces dégagés tôt, pour vos employés et vos clients.</p></article><article class="card rv"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div><h3>Transport de neige</h3><p>Chargement et transport de la neige accumulée quand l'espace vient à manquer.</p></article><article class="card rv"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div><h3>Épandage de sel</h3><p>Épandage pour sécuriser les surfaces glacées et réduire les risques de chute.</p></article></div></div></section>
+<section class="alt"><div class="wrap"><p class="kicker">Avant / après</p><h2>Glissez pour voir la différence</h2>
+<p class="sub">Illustration d'ambiance : à gauche une entrée enneigée, à droite la même entrée dégagée et sécurisée.</p>
+<div class="ba rv" id="ba"><div class="layer before">Avant : neige accumulée</div><div class="layer after">Après : accès dégagé</div>
+<input id="rng" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div></div></section>
+<section id="realisations"><div class="wrap"><p class="kicker">Ambiance hivernale</p><h2>Prêts avant la première bordée</h2>
+<p class="sub">Exemples d'ambiance en attendant vos vraies photos de chantier : vos machines et vos équipes méritent d'être montrées.</p>
+<div class="gal"><figure class="rv"><img loading="lazy" src="https://images.unsplash.com/photo-1418985991508-e47386d96a71?auto=format&fit=crop&w=1200&q=80" alt="Paysage enneigé"><figcaption>Paysage enneigé — exemple d'ambiance</figcaption></figure><figure class="rv"><img loading="lazy" src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1200&q=80" alt="Maison en hiver"><figcaption>Maison en hiver — exemple d'ambiance</figcaption></figure><figure class="rv"><img loading="lazy" src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80" alt="Résidence desservie"><figcaption>Résidence desservie — exemple d'ambiance</figcaption></figure></div></div></section>
+<section class="alt" id="outil"><div class="wrap"><p class="kicker">Outil pratique</p><h2>Préparez votre demande en 30 secondes</h2>
+<p class="sub">Choisissez votre type de propriété et les services souhaités : on vous prépare un résumé clair à nous envoyer. Aucun prix affiché, l'estimation se fait avec vous.</p>
+<div class="tool"><div class="panel rv">
+<label for="ptype">Type de propriété</label>
+<select id="ptype"><option>Maison unifamiliale</option><option>Multi-plex</option><option>Commerce</option><option>Immeuble / institution</option></select>
+<label>Services souhaités</label><div class="checks" id="checks">
+<label><input type="checkbox" value="Entrée et stationnement" checked> Entrée et stationnement</label>
+<label><input type="checkbox" value="Pelletage escaliers et balcons"> Pelletage escaliers et balcons</label>
+<label><input type="checkbox" value="Trottoirs et allées"> Trottoirs et allées</label>
+<label><input type="checkbox" value="Épandage de sel"> Épandage de sel</label>
+<label><input type="checkbox" value="Transport de neige"> Transport de neige</label>
+<label><input type="checkbox" value="Cour arrière"> Cour arrière</label>
+</div>
+<label for="secteur">Secteur</label>
+<select id="secteur"><option>Montréal-Nord</option><option>Rivière-des-Prairies</option><option>Autre secteur à confirmer</option></select>
+</div>
+<div class="result rv"><h3>Votre résumé de demande</h3><ul id="summary"></ul>
+<p style="color:rgba(255,255,255,.8);font-size:14.5px">Appelez-nous avec ce résumé, ou envoyez-le via le formulaire ci-dessous.</p>
+<a class="btn" style="margin-top:18px" href="tel:+15145926615">514-592-6615</a></div></div></div></section>
+<section><div class="wrap"><p class="kicker">Comment ça marche</p><h2>Simple, du premier appel à la dernière bordée</h2>
+<div class="steps"><div class="step rv"><h3>Estimation</h3><p>Vous nous appelez ou remplissez le formulaire, on regarde votre propriété et vos besoins.</p></div><div class="step rv"><h3>Plan de passage</h3><p>On établit les accès à dégager et le niveau de service, résidentiel ou commercial.</p></div><div class="step rv"><h3>Appel automatisé</h3><p>Vous êtes prévenu de notre passage pour déplacer les véhicules au bon moment.</p></div><div class="step rv"><h3>Passages réguliers</h3><p>Nos équipes dégagent vos accès tout l'hiver, avec soin pour votre propriété.</p></div></div>
+<div style="margin-top:44px"><p class="kicker">Zones desservies</p><div class="zones"><span>Montréal-Nord</span><span>Rivière-des-Prairies</span><span>Résidentiel</span><span>Commercial</span><span>Multi-plex</span></div></div>
+</div></section>
+<section class="alt"><div class="wrap"><p class="kicker">Questions fréquentes</p><h2>Ce que les clients demandent</h2>
+<div class="faq"><details class="rv"><summary>Faites-vous le pelletage des escaliers et balcons?</summary><p>Oui. Le déneigement manuel couvre allées piétonnières, portes de sécurité, escaliers et balcons, même dans les accès les plus restreints.</p></details><details class="rv"><summary>Comment saurai-je quand vous passez?</summary><p>Un appel automatisé vous prévient de notre passage, pour que vous puissiez déplacer votre véhicule à temps.</p></details><details class="rv"><summary>Desservez-vous les commerces et multi-plex?</summary><p>Oui, le service est offert en résidentiel et en commercial, incluant les multi-plex, stationnements et trottoirs.</p></details><details class="rv"><summary>Offrez-vous l'épandage et le transport de neige?</summary><p>Oui, l'épandage de sel et le transport de neige font partie des services offerts.</p></details></div></div></section>
+<section id="contact"><div class="wrap"><p class="kicker">Estimation</p><h2>Réservez votre place avant l'hiver</h2>
+<p class="sub">Un seul appel suffit : 514-592-6615. Ou laissez vos coordonnées, on vous revient rapidement.</p>
+<div class="panel rv" style="max-width:720px"><form id="demoform">
+<label for="nom">Nom</label><input id="nom" type="text" required placeholder="Votre nom">
+<label for="tel">Téléphone</label><input id="tel" type="tel" required placeholder="514-000-0000">
+<label for="msg">Votre besoin</label><textarea id="msg" rows="4" placeholder="Adresse, type de propriété, services souhaités..."></textarea>
+<button class="btn" type="submit">Envoyer ma demande</button>
+<p class="note">Formulaire de démonstration, non branché.</p>
+<div id="sent">Merci! Ceci est une maquette : dans la version finale, votre demande partirait directement à l'équipe Déneigement TM.</div>
+</form></div></div></section>
+<footer><div class="wrap"><strong>Déneigement TM</strong><p style="margin-top:12px">514-592-6615 — Maquette de démonstration préparée pour montrer le potentiel d'un site moderne. Les photos de galerie sont des exemples d'ambiance.</p></div></footer>
+<div class="callbar"><a href="tel:+15145926615">Appeler : 514-592-6615</a></div>
+<script>
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('done'),900));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const ba=document.getElementById('ba'),rng=document.getElementById('rng');
+if(rng)rng.addEventListener('input',()=>ba.style.setProperty('--pos',rng.value+'%'));
+document.getElementById('demoform').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').style.display='block';document.getElementById('sent').scrollIntoView({behavior:'smooth',block:'center'})});
+
+const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,fl=[];
+function rs(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<110;i++)fl.push({x:Math.random()*2000,y:Math.random()*900,r:Math.random()*2.6+.8,s:Math.random()*1.1+.4,o:Math.random()*.7+.3});
+(function snow(){x.clearRect(0,0,W,H);x.fillStyle='#fff';fl.forEach(f=>{x.globalAlpha=f.o;x.beginPath();x.arc(f.x%W,f.y%H,f.r,0,7);x.fill();f.y+=f.s;f.x+=Math.sin(f.y/40)*.4});requestAnimationFrame(snow)})();
+function upd(){const t=document.getElementById('ptype').value,s=document.getElementById('secteur').value;
+const sel=[...document.querySelectorAll('#checks input:checked')].map(i=>i.value);
+document.getElementById('summary').innerHTML='<li><strong>Propriété :</strong> '+t+'</li><li><strong>Secteur :</strong> '+s+'</li>'+(sel.length?sel.map(v=>'<li>'+v+'</li>').join(''):'<li>Aucun service coché pour le moment</li>')}
+document.querySelectorAll('#ptype,#secteur,#checks input').forEach(el=>el.addEventListener('change',upd));upd();
+</script></body></html>
