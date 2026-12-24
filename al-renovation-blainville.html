@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A.L Rénovation — Rénovation résidentielle à Blainville depuis 1990</title>
+<meta name="description" content="A.L Rénovation, entrepreneur en rénovation résidentielle à Blainville depuis 1990. Cuisines, salles de bain, sous-sols, patios et terrasses. RBQ 8305-9998-59. (450) 430-3395.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#f7f1e5;
+  --creme2:#efe4d0;
+  --papier:#fffaf0;
+  --noir:#161310;
+  --noir2:#221c16;
+  --bois:#8a5a33;
+  --bois2:#b07d4f;
+  --jaune:#f5b301;
+  --jaune2:#ffcf3f;
+  --texte:#2b241c;
+  --muet:#6f6152;
+  --ligne:rgba(22,19,16,.14);
+  --ombre:0 24px 60px rgba(38,26,12,.18);
+  --r:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,sans-serif;background:var(--creme);color:var(--texte);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1220px,calc(100% - 40px));margin-inline:auto}
+h1,h2,h3{font-family:"Fraunces",serif;line-height:1.08;color:var(--noir)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--bois)}
+.kicker::before{content:"";width:34px;height:3px;background:var(--jaune);border-radius:2px}
+.sec{padding:104px 0}
+.sec-head{max-width:760px;margin-bottom:52px}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:600;margin:16px 0 14px}
+.sec-head p{color:var(--muet);font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font-weight:700;font-size:.98rem;border:2px solid transparent;cursor:pointer;transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-jaune{background:var(--jaune);color:var(--noir)}
+.btn-jaune:hover{background:var(--jaune2)}
+.btn-noir{background:var(--noir);color:var(--creme)}
+.btn-noir:hover{background:var(--noir2)}
+.btn-ghost{background:transparent;border-color:rgba(247,241,229,.55);color:var(--creme)}
+.btn-ghost:hover{border-color:var(--jaune);color:var(--jaune2)}
+.illustration{font-size:.72rem;letter-spacing:.06em;opacity:.75}
+
+/* ---------- Loading screen ---------- */
+#loader{position:fixed;inset:0;z-index:200;background:var(--noir);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:var(--creme);transition:opacity .7s ease,visibility .7s ease}
+#loader.done{opacity:0;visibility:hidden}
+.loader-mark{width:92px;height:92px;background:var(--jaune);color:var(--noir);display:grid;place-items:center;font-family:"Fraunces",serif;font-weight:700;font-size:2.1rem;border-radius:8px;box-shadow:10px 10px 0 rgba(245,179,1,.22)}
+#loader .l-nom{font-family:"Fraunces",serif;font-size:clamp(1.7rem,5vw,2.6rem);font-weight:600;letter-spacing:.01em;text-align:center;padding:0 20px}
+#loader .l-sous{font-size:.82rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--jaune)}
+.loader-bar{width:min(280px,calc(100% - 60px));height:4px;background:rgba(247,241,229,.18);border-radius:4px;overflow:hidden;margin-top:8px}
+.loader-bar span{display:block;height:100%;width:0;background:var(--jaune);border-radius:4px;transition:width .25s ease}
+
+/* ---------- Header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(247,241,229,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne);transition:box-shadow .3s ease}
+header.scrolled{box-shadow:0 10px 34px rgba(38,26,12,.14)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:13px}
+.logo-mark{width:50px;height:50px;flex:none;background:var(--noir);color:var(--jaune);display:grid;place-items:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.15rem;border-radius:6px}
+.logo-txt{line-height:1.15}
+.logo-txt strong{display:block;font-family:"Fraunces",serif;font-size:1.18rem;color:var(--noir)}
+.logo-txt small{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--bois)}
+.nav-links{display:flex;gap:32px;font-weight:600;font-size:.94rem}
+.nav-links a{position:relative;padding:4px 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:3px;background:var(--jaune);border-radius:2px;transition:width .3s ease}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:16px}
+.nav-tel{font-weight:800;color:var(--noir);white-space:nowrap}
+.nav-tel:hover{color:var(--bois)}
+.btn-nav{padding:12px 24px}
+.burger{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.burger span{display:block;width:26px;height:3px;background:var(--noir);margin:5px 0;border-radius:2px;transition:.3s}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--creme);isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(22,19,16,.42) 0%,rgba(22,19,16,.18) 38%,rgba(22,19,16,.86) 88%)}
+.hero-in{padding:190px 0 0}
+.hero .kicker{color:var(--jaune2)}
+.hero h1{color:var(--creme);font-size:clamp(2.7rem,7vw,5.4rem);font-weight:600;max-width:13ch;margin:20px 0 20px}
+.hero h1 em{font-style:normal;color:var(--jaune)}
+.hero-sub{max-width:600px;font-size:1.13rem;color:rgba(247,241,229,.9)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 18px}
+.hero-note{color:rgba(247,241,229,.65)}
+.hero-stats{margin-top:54px;background:rgba(22,19,16,.55);backdrop-filter:blur(12px);border-top:1px solid rgba(247,241,229,.18)}
+.hero-stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:26px 24px 28px;border-left:1px solid rgba(247,241,229,.14)}
+.stat:first-child{border-left:none;padding-left:0}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:2.1rem;font-weight:600;color:var(--jaune);line-height:1}
+.stat span{display:block;margin-top:7px;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(247,241,229,.78)}
+
+/* ---------- Bande défilante ---------- */
+.bande{background:var(--noir);color:var(--creme);overflow:hidden;padding:16px 0}
+.bande-track{display:flex;gap:0;width:max-content;animation:defile 30s linear infinite}
+.bande-track span{font-family:"Fraunces",serif;font-size:1.02rem;letter-spacing:.06em;padding:0 26px;white-space:nowrap}
+.bande-track i{color:var(--jaune);font-style:normal}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* ---------- À propos ---------- */
+.apropos{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.apropos-photos{position:relative}
+.apropos-photos .ph-main{border-radius:var(--r);overflow:hidden;box-shadow:var(--ombre)}
+.apropos-photos .ph-main img{width:100%;height:560px;object-fit:cover}
+.apropos-photos .ph-petit{position:absolute;right:-24px;bottom:-34px;width:46%;border-radius:16px;overflow:hidden;border:8px solid var(--creme);box-shadow:var(--ombre)}
+.apropos-photos .ph-petit img{width:100%;height:220px;object-fit:cover}
+.badge-annee{position:absolute;left:-18px;top:34px;background:var(--jaune);color:var(--noir);padding:16px 22px;border-radius:12px;box-shadow:var(--ombre);text-align:center}
+.badge-annee b{display:block;font-family:"Fraunces",serif;font-size:1.9rem;line-height:1}
+.badge-annee span{font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.apropos-txt h2{font-size:clamp(2rem,4vw,3rem);font-weight:600;margin:16px 0 18px}
+.apropos-txt p{color:var(--muet);margin-bottom:16px;font-size:1.04rem}
+.apropos-txt p strong{color:var(--texte)}
+.checks{list-style:none;margin:26px 0 34px;display:grid;gap:13px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.checks svg{flex:none;margin-top:3px}
+
+/* ---------- Services ---------- */
+.services{background:var(--papier);border-block:1px solid var(--ligne)}
+.serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.serv{background:var(--creme);border:1px solid var(--ligne);border-radius:var(--r);overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
+.serv:hover{transform:translateY(-6px);box-shadow:var(--ombre)}
+.serv .ph{height:210px;overflow:hidden;position:relative}
+.serv .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.serv:hover .ph img{transform:scale(1.07)}
+.serv .num{position:absolute;top:14px;left:14px;background:var(--noir);color:var(--jaune);font-family:"Fraunces",serif;font-weight:700;padding:5px 13px;border-radius:999px;font-size:.86rem}
+.serv-body{padding:26px 26px 30px}
+.serv-body h3{font-size:1.42rem;font-weight:600;margin-bottom:10px}
+.serv-body p{color:var(--muet);font-size:.97rem}
+.serv-body ul{list-style:none;margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.serv-body li{font-size:.78rem;font-weight:700;background:var(--creme2);color:var(--bois);padding:6px 12px;border-radius:999px}
+
+/* ---------- Avant / Après ---------- */
+.aa{background:var(--noir);color:var(--creme)}
+.aa .sec-head h2{color:var(--creme)}
+.aa .sec-head p{color:rgba(247,241,229,.72)}
+.aa .kicker{color:var(--jaune2)}
+.aa-box{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);aspect-ratio:16/8.2;touch-action:none;user-select:none}
+.aa-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.aa-avant{filter:grayscale(.92) brightness(.72) contrast(.92) sepia(.28)}
+.aa-apres-wrap{position:absolute;inset:0;overflow:hidden}
+.aa-poignee{position:absolute;top:0;bottom:0;width:4px;background:var(--jaune);transform:translateX(-50%);cursor:ew-resize;z-index:5}
+.aa-poignee::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--jaune);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.aa-poignee svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2}
+.aa-tag{position:absolute;top:18px;z-index:4;background:rgba(22,19,16,.78);color:var(--creme);font-size:.76rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:8px 16px;border-radius:999px}
+.aa-tag.avant{left:18px}
+.aa-tag.apres{right:18px;background:var(--jaune);color:var(--noir)}
+.aa-note{margin-top:16px;color:rgba(247,241,229,.6);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.aa-note strong{color:var(--jaune2)}
+
+/* ---------- Galerie ---------- */
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.gal-grid figure{position:relative;border-radius:16px;overflow:hidden;cursor:pointer;aspect-ratio:4/3}
+.gal-grid figure.large{grid-column:span 2;aspect-ratio:auto}
+.gal-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.gal-grid figure:hover img{transform:scale(1.08)}
+.gal-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:38px 18px 14px;background:linear-gradient(transparent,rgba(22,19,16,.82));color:var(--creme);font-weight:700;font-size:.92rem;opacity:0;transition:opacity .35s ease}
+.gal-grid figure:hover figcaption{opacity:1}
+
+/* ---------- Processus ---------- */
+.processus{background:var(--creme2);border-block:1px solid var(--ligne)}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;counter-reset:etape}
+.etape{background:var(--papier);border-radius:var(--r);padding:34px 28px;border:1px solid var(--ligne);position:relative;overflow:hidden}
+.etape::before{counter-increment:etape;content:"0" counter(etape);position:absolute;top:8px;right:18px;font-family:"Fraunces",serif;font-size:4.4rem;font-weight:700;color:rgba(138,90,51,.14);line-height:1}
+.etape .ico{width:56px;height:56px;border-radius:14px;background:var(--noir);display:grid;place-items:center;margin-bottom:20px}
+.etape h3{font-size:1.3rem;font-weight:600;margin-bottom:9px;position:relative}
+.etape p{color:var(--muet);font-size:.95rem;position:relative}
+
+/* ---------- Zones ---------- */
+.zones{display:grid;grid-template-columns:.92fr 1.08fr;gap:64px;align-items:center}
+.zones h2{font-size:clamp(2rem,4vw,3rem);font-weight:600;margin:16px 0 16px}
+.zones p{color:var(--muet);font-size:1.04rem;margin-bottom:14px}
+.zone-chips{display:flex;flex-wrap:wrap;gap:11px}
+.zone-chips span{background:var(--papier);border:1.5px solid var(--ligne);padding:11px 20px;border-radius:999px;font-weight:700;font-size:.95rem;transition:.25s}
+.zone-chips span:hover{border-color:var(--jaune);background:#fff3d6;transform:translateY(-2px)}
+.zone-chips span.vedette{background:var(--noir);color:var(--jaune);border-color:var(--noir)}
+.zones-ph{border-radius:var(--r);overflow:hidden;box-shadow:var(--ombre);position:relative}
+.zones-ph img{width:100%;height:470px;object-fit:cover}
+.zones-ph figcaption{position:absolute;left:18px;bottom:16px;background:rgba(22,19,16,.8);color:var(--creme);padding:10px 18px;border-radius:999px;font-weight:700;font-size:.88rem}
+
+/* ---------- Formulaire ---------- */
+.soumission{background:var(--noir);color:var(--creme);position:relative;overflow:hidden}
+.soumission::before{content:"1990";position:absolute;right:-30px;top:-70px;font-family:"Fraunces",serif;font-size:19rem;font-weight:700;color:rgba(245,179,1,.07);line-height:1;pointer-events:none}
+.soum-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;position:relative}
+.soum-txt h2{color:var(--creme);font-size:clamp(2rem,4vw,3.1rem);font-weight:600;margin:16px 0 16px}
+.soum-txt .kicker{color:var(--jaune2)}
+.soum-txt p{color:rgba(247,241,229,.76);font-size:1.04rem;margin-bottom:26px}
+.contact-lignes{display:grid;gap:18px}
+.contact-lignes a,.contact-lignes div{display:flex;gap:15px;align-items:center;font-weight:600}
+.contact-lignes .ico{width:48px;height:48px;flex:none;border-radius:12px;background:rgba(245,179,1,.14);display:grid;place-items:center}
+.contact-lignes small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--jaune)}
+form{background:var(--papier);color:var(--texte);border-radius:var(--r);padding:38px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+form h3{font-size:1.55rem;font-weight:600;margin-bottom:6px}
+form .sous{color:var(--muet);font-size:.94rem;margin-bottom:26px}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.f-champ{display:flex;flex-direction:column;gap:7px}
+.f-champ.plein{grid-column:1/-1}
+label{font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--bois)}
+input,select,textarea{font:inherit;padding:14px 16px;border:1.5px solid var(--ligne);border-radius:12px;background:#fff;color:var(--texte);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--jaune);box-shadow:0 0 0 4px rgba(245,179,1,.22)}
+textarea{resize:vertical;min-height:110px}
+form .btn{width:100%;justify-content:center;margin-top:22px}
+.demo-note{text-align:center;font-size:.76rem;color:var(--muet);margin-top:14px}
+.confirmation{display:none;text-align:center;padding:26px 6px 10px}
+.confirmation.visible{display:block}
+.confirmation .rond{width:78px;height:78px;margin:0 auto 20px;border-radius:50%;background:#e9f6e4;display:grid;place-items:center}
+.confirmation h3{margin-bottom:10px}
+.confirmation p{color:var(--muet)}
+
+/* ---------- Footer ---------- */
+footer{background:#100d0a;color:rgba(247,241,229,.78);padding:70px 0 0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:52px;padding-bottom:52px}
+.foot-grid h4{color:var(--creme);font-family:"Fraunces",serif;font-size:1.15rem;margin-bottom:16px}
+.foot-grid ul{list-style:none;display:grid;gap:9px;font-size:.95rem}
+.foot-grid a:hover{color:var(--jaune2)}
+.foot-logo{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+.foot-logo .logo-mark{background:var(--jaune);color:var(--noir)}
+.foot-logo strong{font-family:"Fraunces",serif;font-size:1.3rem;color:var(--creme);display:block;line-height:1.15}
+.foot-logo small{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--jaune)}
+.foot-bas{border-top:1px solid rgba(247,241,229,.12);padding:22px 0;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.84rem;color:rgba(247,241,229,.55)}
+
+/* ---------- Lightbox / divers ---------- */
+#lightbox{position:fixed;inset:0;z-index:150;background:rgba(16,13,10,.94);display:none;align-items:center;justify-content:center;padding:24px}
+#lightbox.ouvert{display:flex}
+#lightbox figure{max-width:min(1080px,calc(100% - 40px));text-align:center}
+#lightbox img{max-height:80svh;width:auto;margin-inline:auto;border-radius:14px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+#lightbox figcaption{color:var(--creme);font-weight:700;margin-top:16px}
+.lb-btn{position:absolute;background:rgba(247,241,229,.12);border:1px solid rgba(247,241,229,.3);color:var(--creme);width:52px;height:52px;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:.25s}
+.lb-btn:hover{background:var(--jaune);color:var(--noir)}
+#lb-fermer{top:22px;right:22px}
+#lb-prec{left:22px;top:50%;transform:translateY(-50%)}
+#lb-suiv{right:22px;top:50%;transform:translateY(-50%)}
+.appel-flottant{position:fixed;right:20px;bottom:20px;z-index:90;display:none;align-items:center;gap:10px;background:var(--jaune);color:var(--noir);font-weight:800;padding:15px 24px;border-radius:999px;box-shadow:0 16px 40px rgba(38,26,12,.35)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.vu{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+
+@media(max-width:1020px){
+  .serv-grid{grid-template-columns:repeat(2,1fr)}
+  .etapes{grid-template-columns:repeat(2,1fr)}
+  .gal-grid{grid-template-columns:repeat(2,1fr)}
+  .apropos,.zones,.soum-grid{grid-template-columns:1fr;gap:56px}
+  .apropos-photos .ph-petit{right:10px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .sec{padding:72px 0}
+  .nav-links{position:absolute;top:100%;left:20px;right:20px;background:var(--papier);border:1px solid var(--ligne);border-radius:16px;flex-direction:column;gap:0;padding:10px 22px;box-shadow:var(--ombre);display:none}
+  .nav-links.ouvert{display:flex}
+  .nav-links a{padding:14px 0;border-bottom:1px solid var(--ligne)}
+  .nav-links a:last-child{border-bottom:none}
+  .burger{display:block}
+  .nav-tel{display:none}
+  .hero-in{padding-top:150px}
+  .hero-stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:20px 18px}
+  .stat:nth-child(3){border-left:none;padding-left:0}
+  .serv-grid,.etapes{grid-template-columns:1fr}
+  .aa-box{aspect-ratio:4/3.4}
+  .f-grid{grid-template-columns:1fr}
+  form{padding:28px 22px}
+  .foot-grid{grid-template-columns:1fr}
+  .appel-flottant{display:inline-flex}
+  .badge-annee{left:12px}
+  .apropos-photos .ph-main img{height:400px}
+}
+</style>
+</head>
+<body>
+
+<!-- Loading -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-mark">AL</div>
+  <div class="l-nom">A.L Rénovation</div>
+  <div class="l-sous">Blainville — depuis 1990</div>
+  <div class="loader-bar"><span id="loader-fill"></span></div>
+</div>
+
+<!-- Header -->
+<header id="entete">
+  <div class="wrap nav">
+    <a class="logo" href="#accueil" aria-label="A.L Rénovation — accueil">
+      <span class="logo-mark">AL</span>
+      <span class="logo-txt"><strong>A.L Rénovation</strong><small>Depuis 1990</small></span>
+    </a>
+    <nav class="nav-links" id="menu">
+      <a href="#apropos">À propos</a>
+      <a href="#services">Services</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#processus">Processus</a>
+      <a href="#zones">Zones desservies</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-tel" href="tel:+14504303395">(450) 430-3395</a>
+      <a class="btn btn-jaune btn-nav" href="#soumission">Soumission</a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="accueil">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop" alt="Maison résidentielle rénovée"></div>
+  <div class="wrap">
+    <div class="hero-in">
+      <span class="kicker">Entrepreneur en rénovation — Blainville</span>
+      <h1>On rénove des maisons <em>depuis 1990.</em></h1>
+      <p class="hero-sub">A.L Rénovation transforme les intérieurs et les extérieurs des familles de Blainville et des environs depuis plus de trois décennies. Un travail soigné, des matériaux bien choisis, et un chantier qu'on laisse propre.</p>
+      <div class="hero-btns">
+        <a class="btn btn-jaune" href="#soumission">Demander une soumission</a>
+        <a class="btn btn-ghost" href="tel:+14504303395">Appeler le (450) 430-3395</a>
+      </div>
+      <p class="illustration hero-note">Photos d'illustration</p>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="wrap">
+      <div class="stat"><b><span class="compteur" data-cible="36">0</span> ans</b><span>D'expérience depuis 1990</span></div>
+      <div class="stat"><b>RBQ</b><span>Licence 8305-9998-59</span></div>
+      <div class="stat"><b><span class="compteur" data-cible="9">0</span></b><span>Villes desservies</span></div>
+      <div class="stat"><b>Blainville</b><span>32, rue Ozias-Leduc</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Bande -->
+<div class="bande" aria-hidden="true">
+  <div class="bande-track" id="bande-track">
+    <span>Cuisines <i>•</i></span><span>Salles de bain <i>•</i></span><span>Sous-sols <i>•</i></span><span>Patios et terrasses <i>•</i></span><span>Extérieur <i>•</i></span><span>Rénovation résidentielle <i>•</i></span>
+  </div>
+</div>
+
+<!-- À propos -->
+<section class="sec" id="apropos">
+  <div class="wrap apropos">
+    <div class="apropos-photos reveal">
+      <div class="badge-annee"><b>1990</b><span>Année de fondation</span></div>
+      <div class="ph-main"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop" alt="Intérieur résidentiel rénové, tons chauds"></div>
+      <div class="ph-petit"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&w=1600&auto=format&fit=crop" alt="Cuisine rénovée"></div>
+    </div>
+    <div class="apropos-txt reveal d1">
+      <span class="kicker">À propos</span>
+      <h2>Une entreprise de Blainville, bâtie sur la réputation.</h2>
+      <p>Depuis <strong>1990</strong>, A.L Rénovation accompagne les propriétaires de Blainville, Boisbriand, Laval et des environs dans leurs projets de rénovation résidentielle — de la cuisine qu'on refait au complet au patio où la famille passe ses étés.</p>
+      <p>Trois décennies plus tard, la recette n'a pas changé : écouter le client, proposer des solutions réalistes, et livrer un travail dont on est fier de signer le nom. Licence RBQ <strong>8305-9998-59</strong>.</p>
+      <ul class="checks">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#f5b301"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#161310" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Entrepreneur licencié RBQ 8305-9998-59</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#f5b301"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#161310" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Spécialisé en rénovation résidentielle depuis 1990</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#f5b301"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#161310" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Basé à Blainville, au service de la Rive-Nord</li>
+      </ul>
+      <a class="btn btn-noir" href="#services">Découvrir nos services</a>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="sec services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Nos services</span>
+      <h2>Ce qu'on rénove, on le rénove bien.</h2>
+      <p>Un seul entrepreneur pour l'ensemble de votre projet résidentiel, à l'intérieur comme à l'extérieur.</p>
+    </div>
+    <div class="serv-grid">
+      <article class="serv reveal">
+        <div class="ph"><span class="num">01</span><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1600&auto=format&fit=crop" alt="Salon résidentiel rénové"></div>
+        <div class="serv-body">
+          <h3>Rénovation résidentielle</h3>
+          <p>Remise au goût du jour complète ou par pièce : planchers, murs, divisions, finition. On coordonne l'ensemble des travaux pour un résultat cohérent.</p>
+          <ul><li>Planchers</li><li>Divisions</li><li>Finition</li></ul>
+        </div>
+      </article>
+      <article class="serv reveal d1">
+        <div class="ph"><span class="num">02</span><img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?q=80&w=1600&auto=format&fit=crop" alt="Cuisine rénovée avec îlot"></div>
+        <div class="serv-body">
+          <h3>Cuisines</h3>
+          <p>La pièce où tout se passe mérite mieux qu'un coup de peinture. Armoires, comptoirs, dosseret et éclairage pensés pour cuisiner pour vrai.</p>
+          <ul><li>Armoires</li><li>Comptoirs</li><li>Dosseret</li></ul>
+        </div>
+      </article>
+      <article class="serv reveal d2">
+        <div class="ph"><span class="num">03</span><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1600&auto=format&fit=crop" alt="Salle de bain rénovée"></div>
+        <div class="serv-body">
+          <h3>Salles de bain</h3>
+          <p>Douche en céramique, bain, vanité, plancher chauffant : une salle de bain fonctionnelle le matin, relaxante le soir.</p>
+          <ul><li>Douche céramique</li><li>Vanité</li><li>Plomberie</li></ul>
+        </div>
+      </article>
+      <article class="serv reveal">
+        <div class="ph"><span class="num">04</span><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=1600&auto=format&fit=crop" alt="Espace de vie aménagé au sous-sol"></div>
+        <div class="serv-body">
+          <h3>Sous-sols</h3>
+          <p>Transformez l'espace perdu en salle familiale, bureau ou chambre d'amis. Isolation, divisions et finition complète, du béton au plafond.</p>
+          <ul><li>Salle familiale</li><li>Bureau</li><li>Isolation</li></ul>
+        </div>
+      </article>
+      <article class="serv reveal d1">
+        <div class="ph"><span class="num">05</span><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1600&auto=format&fit=crop" alt="Terrasse extérieure en soirée"></div>
+        <div class="serv-body">
+          <h3>Patios et terrasses</h3>
+          <p>Un patio solide et bien fini, c'est des étés entiers dehors. Construction, réparation et agrandissement de patios et terrasses.</p>
+          <ul><li>Construction</li><li>Réparation</li><li>Agrandissement</li></ul>
+        </div>
+      </article>
+      <article class="serv reveal d2">
+        <div class="ph"><span class="num">06</span><img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=1600&auto=format&fit=crop" alt="Extérieur de maison résidentielle"></div>
+        <div class="serv-body">
+          <h3>Extérieur</h3>
+          <p>Revêtement, galeries, entrées : on redonne à votre maison une façade qui a de l'allure et qui protège ce qu'il y a dedans.</p>
+          <ul><li>Revêtement</li><li>Galeries</li><li>Entrées</li></ul>
+        </div>
+      </article>
+    </div>
+    <p class="illustration" style="margin-top:22px;color:var(--muet)">Photos d'illustration</p>
+  </div>
+</section>
+
+<!-- Avant / Après -->
+<section class="sec aa" id="avant-apres">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Avant / Après</span>
+      <h2>Glissez pour voir la différence.</h2>
+      <p>Une rénovation bien pensée change complètement la façon de vivre une pièce. Faites glisser le curseur.</p>
+    </div>
+    <div class="aa-box reveal" id="aa-box">
+      <img class="aa-avant" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=1600&auto=format&fit=crop" alt="Pièce avant rénovation (illustration)">
+      <div class="aa-apres-wrap" id="aa-apres">
+        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=1600&auto=format&fit=crop" alt="Pièce après rénovation (illustration)">
+      </div>
+      <span class="aa-tag avant">Avant</span>
+      <span class="aa-tag apres">Après</span>
+      <div class="aa-poignee" id="aa-poignee">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6" stroke="#161310" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="aa-note">
+      <span><strong>Illustration :</strong> simulation visuelle d'un avant/après, pas un projet réel de l'entreprise.</span>
+      <span class="illustration">Photos d'illustration</span>
+    </div>
+  </div>
+</section>
+
+<!-- Galerie -->
+<section class="sec" id="realisations">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Inspiration</span>
+      <h2>Des idées pour votre prochain projet.</h2>
+      <p>Cuisines lumineuses, salles de bain apaisantes, espaces de vie repensés — cliquez sur une photo pour l'agrandir.</p>
+    </div>
+    <div class="gal-grid" id="galerie">
+      <figure class="large reveal"><img src="https://images.unsplash.com/photo-1556912167-f556f1f39fdf?q=80&w=1600&auto=format&fit=crop" alt="Cuisine moderne lumineuse"><figcaption>Cuisine lumineuse</figcaption></figure>
+      <figure class="reveal d1"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop" alt="Salon aux tons chauds"><figcaption>Salon aux tons chauds</figcaption></figure>
+      <figure class="reveal d2"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1600&auto=format&fit=crop" alt="Salle de bain en céramique"><figcaption>Salle de bain en céramique</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1600&auto=format&fit=crop" alt="Espace de vie ouvert"><figcaption>Espace de vie ouvert</figcaption></figure>
+      <figure class="reveal d1"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1600&auto=format&fit=crop" alt="Terrasse et cour arrière"><figcaption>Terrasse et cour arrière</figcaption></figure>
+      <figure class="reveal d2"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=1600&auto=format&fit=crop" alt="Coin lecture aménagé"><figcaption>Coin lecture aménagé</figcaption></figure>
+      <figure class="large reveal"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop" alt="Façade de maison rénovée"><figcaption>Façade de maison rénovée</figcaption></figure>
+    </div>
+    <p class="illustration" style="margin-top:22px;color:var(--muet)">Photos d'illustration</p>
+  </div>
+</section>
+
+<!-- Processus -->
+<section class="sec processus" id="processus">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Processus</span>
+      <h2>Simple, du premier appel à la finition.</h2>
+      <p>Pas de surprise, pas de jargon. Voici comment se déroule un projet avec A.L Rénovation.</p>
+    </div>
+    <div class="etapes">
+      <div class="etape reveal">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke="#f5b301" stroke-width="1.9" stroke-linejoin="round"/></svg></div>
+        <h3>Premier appel</h3>
+        <p>On discute de votre projet, de vos idées et de votre échéancier. Appelez-nous au (450) 430-3395.</p>
+      </div>
+      <div class="etape reveal d1">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 21V8l8-5 8 5v13" stroke="#f5b301" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="#f5b301" stroke-width="1.9" stroke-linejoin="round"/></svg></div>
+        <h3>Visite et estimation</h3>
+        <p>On se déplace chez vous pour voir l'espace, prendre les mesures et comprendre ce que vous voulez vraiment.</p>
+      </div>
+      <div class="etape reveal d2">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M6 3h9l4 4v14H6z" stroke="#f5b301" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 12h6M9 16h6" stroke="#f5b301" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+        <h3>Soumission claire</h3>
+        <p>Vous recevez une soumission détaillée, sans frais cachés. On prend le temps de la passer avec vous, ligne par ligne.</p>
+      </div>
+      <div class="etape reveal d3">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M14.5 6.5a4 4 0 015.6-3.6l-3 3 1 2.5 2.5 1 3-3a4 4 0 01-5.5 4.9L8 21.5a2.1 2.1 0 01-3-3l10.2-10.2a4 4 0 01-.7-1.8z" stroke="#f5b301" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <h3>Travaux et finition</h3>
+        <p>Le chantier avance comme prévu, on vous tient au courant, et on laisse les lieux propres à la fin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Zones -->
+<section class="sec" id="zones">
+  <div class="wrap zones">
+    <div class="reveal">
+      <span class="kicker">Zones desservies</span>
+      <h2>Basés à Blainville, on se déplace sur la Rive-Nord.</h2>
+      <p>Notre atelier est au 32, rue Ozias-Leduc, à Blainville. On réalise des projets de rénovation résidentielle dans les villes suivantes — et si la vôtre n'y est pas, appelez-nous quand même.</p>
+      <div class="zone-chips">
+        <span class="vedette">Blainville</span>
+        <span>Boisbriand</span>
+        <span>Saint-Eustache</span>
+        <span>Deux-Montagnes</span>
+        <span>Laval</span>
+        <span>Rosemère</span>
+        <span>Sainte-Marthe-sur-le-Lac</span>
+        <span>Mirabel</span>
+        <span>Sainte-Thérèse</span>
+      </div>
+    </div>
+    <figure class="zones-ph reveal d1">
+      <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?q=80&w=1600&auto=format&fit=crop" alt="Maison résidentielle sur la Rive-Nord">
+      <figcaption>Blainville et les environs — depuis 1990</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Soumission -->
+<section class="sec soumission" id="soumission">
+  <div class="wrap soum-grid">
+    <div class="soum-txt reveal">
+      <span class="kicker">Demande de soumission</span>
+      <h2>Parlez-nous de votre projet.</h2>
+      <p>Cuisine, salle de bain, sous-sol, patio ou rénovation complète : décrivez-nous ce que vous avez en tête et on vous rappelle pour en discuter.</p>
+      <div class="contact-lignes">
+        <a href="tel:+14504303395">
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke="#f5b301" stroke-width="1.9" stroke-linejoin="round"/></svg></span>
+          <span><small>Téléphone</small>(450) 430-3395</span>
+        </a>
+        <div>
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z" stroke="#f5b301" stroke-width="1.9"/><circle cx="12" cy="10" r="2.6" stroke="#f5b301" stroke-width="1.9"/></svg></span>
+          <span><small>Adresse</small>32, rue Ozias-Leduc, Blainville</span>
+        </div>
+        <div>
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" stroke="#f5b301" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke="#f5b301" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><small>Licence RBQ</small>8305-9998-59</span>
+        </div>
+      </div>
+    </div>
+    <form id="form-soumission" class="reveal d1" novalidate>
+      <div id="form-champs">
+        <h3>Demande de soumission</h3>
+        <p class="sous">Remplissez le formulaire, on s'occupe du reste.</p>
+        <div class="f-grid">
+          <div class="f-champ">
+            <label for="f-nom">Nom complet</label>
+            <input id="f-nom" name="nom" type="text" placeholder="Votre nom" required>
+          </div>
+          <div class="f-champ">
+            <label for="f-tel">Téléphone</label>
+            <input id="f-tel" name="telephone" type="tel" placeholder="(450) 555-1234" required>
+          </div>
+          <div class="f-champ">
+            <label for="f-courriel">Courriel</label>
+            <input id="f-courriel" name="courriel" type="email" placeholder="vous@exemple.ca">
+          </div>
+          <div class="f-champ">
+            <label for="f-ville">Ville</label>
+            <select id="f-ville" name="ville">
+              <option>Blainville</option>
+              <option>Boisbriand</option>
+              <option>Saint-Eustache</option>
+              <option>Deux-Montagnes</option>
+              <option>Laval</option>
+              <option>Rosemère</option>
+              <option>Sainte-Marthe-sur-le-Lac</option>
+              <option>Mirabel</option>
+              <option>Sainte-Thérèse</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="f-champ plein">
+            <label for="f-projet">Type de projet</label>
+            <select id="f-projet" name="projet">
+              <option>Rénovation résidentielle</option>
+              <option>Cuisine</option>
+              <option>Salle de bain</option>
+              <option>Sous-sol</option>
+              <option>Patio / terrasse</option>
+              <option>Extérieur</option>
+              <option>Autre projet</option>
+            </select>
+          </div>
+          <div class="f-champ plein">
+            <label for="f-message">Décrivez votre projet</label>
+            <textarea id="f-message" name="message" placeholder="Ex. : refaire la cuisine au complet, environ 12 x 14 pieds, on aimerait commencer au printemps..."></textarea>
+          </div>
+        </div>
+        <button class="btn btn-jaune" type="submit">Envoyer ma demande</button>
+        <p class="demo-note">Formulaire de démonstration — aucun envoi réel. Pour nous joindre : (450) 430-3395.</p>
+      </div>
+      <div class="confirmation" id="confirmation">
+        <div class="rond"><svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.5l5 5L19.5 7" stroke="#3d7a2e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Merci, <span id="conf-nom">!</span></h3>
+        <p>Votre demande a bien été reçue. On vous rappelle très bientôt pour discuter de votre projet. Pour une réponse immédiate, appelez-nous au <strong>(450) 430-3395</strong>.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">
+          <span class="logo-mark">AL</span>
+          <span><strong>A.L Rénovation</strong><small>Depuis 1990</small></span>
+        </div>
+        <p>Entrepreneur en rénovation résidentielle à Blainville depuis 1990. Cuisines, salles de bain, sous-sols, patios, terrasses et extérieur.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Rénovation résidentielle</a></li>
+          <li><a href="#services">Cuisines</a></li>
+          <li><a href="#services">Salles de bain</a></li>
+          <li><a href="#services">Sous-sols</a></li>
+          <li><a href="#services">Patios et terrasses</a></li>
+          <li><a href="#services">Extérieur</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="tel:+14504303395">(450) 430-3395</a></li>
+          <li>32, rue Ozias-Leduc<br>Blainville (Québec)</li>
+          <li>Licence RBQ : 8305-9998-59</li>
+          <li><a href="#soumission">Demander une soumission</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bas">
+      <span>© <span id="annee">2026</span> A.L Rénovation — Blainville. Tous droits réservés.</span>
+      <span>Zones : Blainville, Boisbriand, Saint-Eustache, Deux-Montagnes, Laval, Rosemère, Sainte-Marthe-sur-le-Lac, Mirabel, Sainte-Thérèse.</span>
+      <span class="illustration">Photos d'illustration</span>
+    </div>
+  </div>
+</footer>
+
+<a class="appel-flottant" href="tel:+14504303395">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke="#161310" stroke-width="2" stroke-linejoin="round"/></svg>
+  (450) 430-3395
+</a>
+
+<!-- Lightbox -->
+<div id="lightbox" role="dialog" aria-label="Photo agrandie">
+  <button class="lb-btn" id="lb-fermer" aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <button class="lb-btn" id="lb-prec" aria-label="Photo précédente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <figure>
+    <img id="lb-img" src="" alt="">
+    <figcaption id="lb-legende"></figcaption>
+  </figure>
+  <button class="lb-btn" id="lb-suiv" aria-label="Photo suivante"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ----- Loading screen ----- */
+  var loader = document.getElementById("loader");
+  var fill = document.getElementById("loader-fill");
+  var progres = 0;
+  var minuteur = setInterval(function () {
+    progres = Math.min(100, progres + Math.random() * 26 + 10);
+    fill.style.width = progres + "%";
+    if (progres >= 100) {
+      clearInterval(minuteur);
+      setTimeout(function () { loader.classList.add("done"); }, 240);
+    }
+  }, 150);
+  setTimeout(function () { loader.classList.add("done"); }, 2600);
+
+  /* ----- Header + menu mobile ----- */
+  var entete = document.getElementById("entete");
+  window.addEventListener("scroll", function () {
+    entete.classList.toggle("scrolled", window.scrollY > 24);
+  }, { passive: true });
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("menu");
+  burger.addEventListener("click", function () { menu.classList.toggle("ouvert"); });
+  menu.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") { menu.classList.remove("ouvert"); }
+  });
+
+  /* ----- Bande défilante (duplication pour boucle) ----- */
+  var bande = document.getElementById("bande-track");
+  bande.innerHTML += bande.innerHTML;
+
+  /* ----- Révélation au défilement ----- */
+  var observateur = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (entree) {
+      if (entree.isIntersecting) {
+        entree.target.classList.add("vu");
+        observateur.unobserve(entree.target);
+      }
+    });
+  }, { threshold: 0.14 });
+  document.querySelectorAll(".reveal").forEach(function (el) { observateur.observe(el); });
+
+  /* ----- Compteurs animés (dont les années depuis 1990) ----- */
+  function animerCompteur(el) {
+    var cible = parseInt(el.getAttribute("data-cible"), 10);
+    var debut = null;
+    function pas(ts) {
+      if (!debut) { debut = ts; }
+      var p = Math.min(1, (ts - debut) / 1500);
+      var ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(cible * ease);
+      if (p < 1) { requestAnimationFrame(pas); }
+    }
+    requestAnimationFrame(pas);
+  }
+  var obsCompteur = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (entree) {
+      if (entree.isIntersecting) {
+        animerCompteur(entree.target);
+        obsCompteur.unobserve(entree.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll(".compteur").forEach(function (el) { obsCompteur.observe(el); });
+
+  /* ----- Avant / Après ----- */
+  var boite = document.getElementById("aa-box");
+  var apres = document.getElementById("aa-apres");
+  var poignee = document.getElementById("aa-poignee");
+  function placerAA(clientX) {
+    var rect = boite.getBoundingClientRect();
+    var ratio = (clientX - rect.left) / rect.width;
+    ratio = Math.max(0.03, Math.min(0.97, ratio));
+    apres.style.clipPath = "inset(0 0 0 " + (ratio * 100) + "%)";
+    poignee.style.left = (ratio * 100) + "%";
+  }
+  function initAA() {
+    var rect = boite.getBoundingClientRect();
+    placerAA(rect.left + rect.width * 0.52);
+  }
+  initAA();
+  window.addEventListener("resize", initAA);
+  var glisse = false;
+  boite.addEventListener("pointerdown", function (e) {
+    glisse = true;
+    boite.setPointerCapture(e.pointerId);
+    placerAA(e.clientX);
+  });
+  boite.addEventListener("pointermove", function (e) {
+    if (glisse) { placerAA(e.clientX); }
+  });
+  boite.addEventListener("pointerup", function () { glisse = false; });
+  boite.addEventListener("pointercancel", function () { glisse = false; });
+
+  /* ----- Galerie + lightbox ----- */
+  var figures = Array.prototype.slice.call(document.querySelectorAll("#galerie figure"));
+  var lightbox = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lb-img");
+  var lbLegende = document.getElementById("lb-legende");
+  var indexActuel = 0;
+  function montrer(i) {
+    indexActuel = (i + figures.length) % figures.length;
+    var img = figures[indexActuel].querySelector("img");
+    var leg = figures[indexActuel].querySelector("figcaption");
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbLegende.textContent = (leg ? leg.textContent : "") + " — photo d'illustration";
+  }
+  figures.forEach(function (fig, i) {
+    fig.addEventListener("click", function () {
+      montrer(i);
+      lightbox.classList.add("ouvert");
+      document.body.style.overflow = "hidden";
+    });
+  });
+  function fermerLB() {
+    lightbox.classList.remove("ouvert");
+    document.body.style.overflow = "";
+  }
+  document.getElementById("lb-fermer").addEventListener("click", fermerLB);
+  document.getElementById("lb-prec").addEventListener("click", function (e) { e.stopPropagation(); montrer(indexActuel - 1); });
+  document.getElementById("lb-suiv").addEventListener("click", function (e) { e.stopPropagation(); montrer(indexActuel + 1); });
+  lightbox.addEventListener("click", function (e) { if (e.target === lightbox) { fermerLB(); } });
+  document.addEventListener("keydown", function (e) {
+    if (!lightbox.classList.contains("ouvert")) { return; }
+    if (e.key === "Escape") { fermerLB(); }
+    if (e.key === "ArrowLeft") { montrer(indexActuel - 1); }
+    if (e.key === "ArrowRight") { montrer(indexActuel + 1); }
+  });
+
+  /* ----- Formulaire démo (non branché) ----- */
+  var form = document.getElementById("form-soumission");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nom = document.getElementById("f-nom");
+    var tel = document.getElementById("f-tel");
+    var valide = true;
+    [nom, tel].forEach(function (champ) {
+      if (!champ.value.trim()) {
+        champ.style.borderColor = "#c0392b";
+        valide = false;
+      } else {
+        champ.style.borderColor = "";
+      }
+    });
+    if (!valide) { return; }
+    var prenom = nom.value.trim().split(" ")[0];
+    document.getElementById("conf-nom").textContent = prenom + " !";
+    document.getElementById("form-champs").style.display = "none";
+    document.getElementById("confirmation").classList.add("visible");
+  });
+
+  /* ----- Année du pied de page ----- */
+  document.getElementById("annee").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
