@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Béton Grand Montréal — BGM — Maquette de démonstration</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#101418;color:#f2f4f6;line-height:1.55}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+#loader{position:fixed;inset:0;background:#0b0e11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:50;transition:opacity .6s}
+#loader.done{opacity:0;pointer-events:none}.logo{font-size:clamp(28px,7vw,52px);font-weight:900;letter-spacing:.02em}.logo b{color:#f2b705}
+.bar{width:min(280px,70vw);height:5px;background:#262d34;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#f2b705;animation:load 1.1s forwards}@keyframes load{to{width:100%}}
+header{position:sticky;top:0;background:rgba(16,20,24,.92);backdrop-filter:blur(8px);z-index:10;border-bottom:1px solid #262d34}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0}.brand{font-weight:900;font-size:20px}.brand b{color:#f2b705}
+.btn{display:inline-block;background:#f2b705;color:#111;padding:13px 22px;border-radius:99px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #4a555f}
+.hero{padding:72px 0 56px;background:radial-gradient(900px 480px at 85% -10%,#5c4a08,transparent),linear-gradient(160deg,#141a20,#0d1115)}
+.hero-in{max-width:760px}.kicker{color:#f2b705;font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:13px}
+h1{font-size:clamp(36px,8vw,64px);line-height:1.04;margin:14px 0}h2{font-size:clamp(28px,5vw,42px);margin:0 0 12px}section{padding:56px 0}
+.lead{font-size:19px;color:#c8d0d8}.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
+.card{background:#171d23;border:1px solid #28313a;border-radius:18px;padding:24px}.num{color:#f2b705;font-weight:900}
+.tile{margin:0;min-height:210px;border-radius:18px;display:flex;align-items:flex-end;padding:18px;border:1px solid #28313a}
+.tile figcaption{background:rgba(0,0,0,.55);padding:8px 12px;border-radius:10px;font-weight:700}
+.t0{background:linear-gradient(140deg,#5c4a08,#1b232b 65%)}.t1{background:linear-gradient(140deg,#2a343e,#141a20)}.t2{background:linear-gradient(140deg,#39434d,#171d23)}.t3{background:linear-gradient(140deg,#f2b705,#20262d 70%)}
+.panel{background:#171d23;border:1px solid #28313a;border-radius:20px;padding:26px}
+label{display:block;font-weight:700;margin:16px 0 6px}input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #39434d;background:#0f1419;color:#fff;font-size:16px}
+input[type=range]{padding:0}#simOut{margin-top:18px;background:#0f1419;border-left:4px solid #f2b705;padding:16px;border-radius:12px}
+.ba{position:relative;min-height:260px;border-radius:18px;overflow:hidden;border:1px solid #28313a}
+.ba .before,.ba .after{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px}
+.ba .before{background:repeating-linear-gradient(45deg,#3a332a,#3a332a 18px,#332d25 18px,#332d25 36px);color:#d8cbb2}
+.ba .after{background:linear-gradient(140deg,#5c4a08,#1c242c);color:#fff;clip-path:inset(0 0 0 50%)}
+.reveal{opacity:0;transform:translateY(18px);transition:.7s}.reveal.on{opacity:1;transform:none}
+footer{padding:36px 0 110px;color:#9aa6b1;border-top:1px solid #262d34}
+.callbar{position:fixed;left:20px;right:20px;bottom:16px;z-index:20;text-align:center}
+@media(min-width:760px){.callbar{left:auto;right:24px;width:300px}}
+</style></head><body>
+<div id="loader"><div class="logo">Béton Grand Montréal <b>.</b></div><div>Entrepreneur en béton · RBQ 5891-0944-01</div><div class="bar"><i></i></div></div>
+<header><div class="wrap nav"><div class="brand">Béton Grand Montréal — BGM</div><a class="btn" href="tel:5145501037">514 550-1037</a></div></header>
+<main>
+<div class="hero"><div class="wrap"><div class="hero-in"><div class="kicker">Entrepreneur en béton · RBQ 5891-0944-01</div><h1>Le béton, c'est notre métier. La qualité, c'est notre engagement.</h1><p class="lead">Dalles, trottoirs, allées, entrées, coffrage, finition, réparation et resurfaçage — pour propriétaires, entrepreneurs généraux et gestionnaires immobiliers.</p>
+<div class="cta"><a class="btn" href="#soumission">Demander une soumission gratuite</a><a class="btn ghost" href="#services">Voir les services</a></div>
+<p class="lead" style="font-size:16px;margin-top:22px">Zones desservies : Montréal, Laval, Rive-Nord et Rive-Sud</p></div></div></div>
+<section id="services"><div class="wrap"><h2>Nos services</h2><p class="lead">Résidentiel, commercial et industriel — un travail soigné, du premier appel à la finition.</p><div class="grid"><article class="card reveal"><span class="num">01</span><h3>Dalles de béton</h3><p>Dalles pour garages et sous-sols, coulées et finies avec précision.</p></article><article class="card reveal"><span class="num">02</span><h3>Dalles extérieures et terrasses</h3><p>Terrasses et surfaces extérieures durables, pensées pour nos hivers.</p></article><article class="card reveal"><span class="num">03</span><h3>Trottoirs, allées et entrées</h3><p>Entrées et allées propres et solides qui mettent la propriété en valeur.</p></article><article class="card reveal"><span class="num">04</span><h3>Coffrage et finition</h3><p>Coffrage, mise en place et finition de béton par une équipe minutieuse.</p></article><article class="card reveal"><span class="num">05</span><h3>Réparation et resurfaçage</h3><p>Réparation et resurfaçage de béton existant pour prolonger sa vie utile.</p></article></div></div></section>
+<section><div class="wrap"><h2>Exemples visuels</h2><p class="lead">Visuels de démonstration étiquetés comme exemples — vos vraies photos de chantiers prendraient leur place ici.</p><div class="grid"><figure class="tile t0 reveal"><figcaption>Exemple visuel — Dalles de béton</figcaption></figure><figure class="tile t1 reveal"><figcaption>Exemple visuel — Dalles extérieures et terrasses</figcaption></figure><figure class="tile t2 reveal"><figcaption>Exemple visuel — Trottoirs, allées et entrées</figcaption></figure><figure class="tile t3 reveal"><figcaption>Exemple visuel — Coffrage et finition</figcaption></figure></div></div></section>
+<section><div class="wrap"><h2>Avant / après</h2><p class="lead">Glissez pour comparer l'état d'un chantier avant et après les travaux (démonstration).</p>
+<div class="ba"><div class="before">AVANT</div><div class="after" id="after">APRÈS</div></div>
+<label for="baRange">Comparaison avant / après</label><input type="range" id="baRange" min="0" max="100" value="50"></div></section>
+<section><div class="wrap"><div class="panel"><h2>Préparez votre projet</h2><p class="lead">Dites-nous le type de travaux et l'ampleur — on vous revient avec les prochaines étapes.</p>
+<label for="simType">Type de projet</label><select id="simType"><option>Dalle de garage ou sous-sol</option><option>Terrasse / dalle extérieure</option><option>Trottoir, allée ou entrée</option><option>Réparation / resurfaçage</option></select>
+<label for="simSize">Ampleur approximative : <span id="simSizeVal">50</span> m² / unités</label><input type="range" id="simSize" min="5" max="500" value="50">
+<div id="simOut"></div></div></div></section>
+<section id="soumission"><div class="wrap"><div class="panel"><h2>Soumission gratuite</h2>
+<form id="demoForm"><label for="fNom">Nom</label><input id="fNom" required autocomplete="name">
+<label for="fTel">Téléphone</label><input id="fTel" required autocomplete="tel">
+<label for="fMsg">Votre projet</label><textarea id="fMsg" rows="4"></textarea>
+<p><button class="btn" type="submit">Envoyer ma demande</button></p><p id="formMsg" role="status"></p></form>
+<p class="lead" style="font-size:15px">Formulaire de démonstration — il sera branché à votre courriel lors de la mise en ligne. Vous pouvez aussi appeler au 514 550-1037.</p></div></div></section>
+</main><footer><div class="wrap"><strong>Béton Grand Montréal — BGM</strong> — Montréal, Laval, Rive-Nord et Rive-Sud<br>514 550-1037 · Maquette de démonstration préparée pour discussion.</div></footer>
+<div class="callbar"><a class="btn" href="tel:5145501037">Appeler : 514 550-1037</a></div>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('done')},700)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+var ba=document.getElementById('baRange'),after=document.getElementById('after');
+ba.addEventListener('input',function(){after.style.clipPath='inset(0 0 0 '+ba.value+'%)'});
+var st=document.getElementById('simType'),ss=document.getElementById('simSize'),sv=document.getElementById('simSizeVal'),so=document.getElementById('simOut');
+function sim(){sv.textContent=ss.value;var ampleur=ss.value<40?'petit projet, visite rapide possible':(ss.value<150?'projet moyen, visite et mesures recommandées':'grand projet, visite détaillée et plan de travail recommandés');
+so.innerHTML='<strong>'+st.value+'</strong> — environ '+ss.value+' m² / unités : '+ampleur+'. Appelez-nous ou envoyez le formulaire pour une soumission gratuite.';}
+st.addEventListener('change',sim);ss.addEventListener('input',sim);sim();
+document.getElementById('demoForm').addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('formMsg').textContent='Merci! Ceci est une démonstration — le formulaire sera branché à votre courriel à la mise en ligne.';});
+</script></body></html>
