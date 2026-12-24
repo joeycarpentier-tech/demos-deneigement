@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rénovation GD3.inc — Terrasses, salles de bain et projets clé en main en Montérégie</title><meta name="description" content="Rénovation GD3.inc : rénovation résidentielle et commerciale, terrasses, salles de bain et projets clé en main en Montérégie et en Estrie.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}:root{--a:#e86a17;--a2:#b84a0a;--bg:#17130f;--ink:#1a1714;--mut:#665d54}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+.wrap{width:calc(100% - 40px);max-width:1180px;margin:0 auto}
+#loader{position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+.logo-mark{width:88px;height:88px;border-radius:22px;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;font-weight:900;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08) rotate(-2deg)}}
+.bar{width:180px;height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:40%;background:var(--a);border-radius:99px;animation:slide 1s ease-in-out infinite alternate}
+@keyframes slide{to{transform:translateX(150%)}}#loader p{color:#fff;letter-spacing:.18em;text-transform:uppercase;font-size:12px;text-align:center;padding:0 20px}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid #eee5dc}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:16px}
+.brand{font-weight:900;font-size:20px}.brand em{color:var(--a);font-style:normal}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;text-decoration:none;font-weight:800;padding:14px 24px;border-radius:99px;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.75)}
+.hero{background:linear-gradient(115deg,rgba(23,19,15,.92) 35%,rgba(23,19,15,.45)),url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400&q=80') center/cover;color:#fff}
+.hero-in{padding:96px 0 84px;max-width:740px}
+.kicker{letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:800;color:#ffb27a;background:rgba(255,255,255,.12);display:inline-block;padding:7px 14px;border-radius:99px}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.05;margin:22px 0}h2{font-size:clamp(30px,5vw,44px);line-height:1.12;margin-bottom:14px}
+.hero p{font-size:19px;color:#f3ece5;max-width:620px}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;padding:44px 0}
+.stat{background:#faf5ef;border-radius:20px;padding:24px}.stat b{font-size:30px;color:var(--a2);display:block}.stat span{color:var(--mut)}
+section{padding:72px 0}.alt{background:#17130f;color:#fff}.alt p{color:#d8cfc6}
+.lead{color:var(--mut);max-width:680px;font-size:18px;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{border:1px solid #eee5dc;border-radius:22px;padding:28px;background:#fff;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.10)}
+.card .num{font-weight:900;color:var(--a);letter-spacing:.15em;font-size:13px}
+.card h3{font-size:22px;margin:10px 0 8px}.card p{color:var(--mut)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+figure{border-radius:20px;overflow:hidden;position:relative}
+figure img{width:100%;height:280px;object-fit:cover;display:block;transition:transform .5s}
+figure:hover img{transform:scale(1.06)}
+figcaption{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.68);color:#fff;padding:7px 13px;border-radius:99px;font-size:13px;font-weight:700}
+.note{margin-top:16px;color:var(--mut);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:28px}
+.step b{color:var(--a);font-size:34px;display:block}.step h3{margin:8px 0}
+.zones{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.zones span{background:#faf5ef;border:1px solid #eee5dc;padding:9px 16px;border-radius:99px;font-weight:700}
+.faq details{border:1px solid #eee5dc;border-radius:16px;padding:20px 22px;margin-bottom:12px;background:#fff}
+.faq summary{font-weight:800;cursor:pointer;font-size:17px}.faq p{color:var(--mut);margin-top:10px}
+form{display:grid;gap:14px;max-width:640px}
+label{font-weight:700;font-size:14px}
+input,select,textarea{width:100%;padding:15px 16px;border:1px solid #ddd2c6;border-radius:14px;font:inherit;background:#fff}
+textarea{min-height:120px;resize:vertical}
+#form-msg{display:none;background:#eef8ee;border:1px solid #bfe3bf;color:#1d5c1d;padding:16px;border-radius:14px;font-weight:700}
+footer{background:#100d0a;color:#cfc5ba;padding:48px 0}footer b{color:#fff}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:640px){.hero-in{padding:64px 0 56px}section{padding:52px 0}.btn{width:100%;text-align:center}}
+</style></head><body>
+<div id="loader"><div class="logo-mark">GD3</div><div class="bar"><i></i></div><p>Rénovation GD3.inc</p></div>
+<header class="site"><div class="wrap nav"><div class="brand">Rénovation <em>GD3</em>.inc</div><a class="btn" href="#soumission">Demander une soumission</a></div></header>
+<div class="hero"><div class="wrap"><div class="hero-in">
+<span class="kicker">Montérégie · Estrie · RBQ 5834-6743-01</span>
+<h1>Votre projet de rénovation, pris en charge du début à la fin.</h1>
+<p>Terrasses, salles de bain et projets clé en main, résidentiels et commerciaux. Une équipe de la Rive-Sud qui montre ses chantiers et livre des finitions propres.</p>
+<div class="actions"><a class="btn" href="#soumission">Parler de mon projet</a><a class="btn ghost" href="#services">Voir les services</a></div>
+</div></div></div>
+<div class="wrap"><div class="stats">
+<div class="stat"><b>Résidentiel</b><span>et commercial</span></div>
+<div class="stat"><b>Clé en main</b><span>projets complets</span></div>
+<div class="stat"><b>Montérégie</b><span>et Estrie</span></div>
+<div class="stat"><b>RBQ</b><span>5834-6743-01</span></div>
+</div></div>
+<section id="services"><div class="wrap reveal">
+<h2>Des services pensés pour avancer, sans vous casser la tête</h2>
+<p class="lead">De la terrasse qui change votre cour à la salle de bain refaite au complet, GD3 coordonne les étapes pour que vous ayez un seul interlocuteur.</p>
+<div class="grid">
+<div class="card"><div class="num">01</div><h3>Terrasses</h3><p>Conception et construction de terrasses et plateformes extérieures adaptées à votre terrain et à votre façon de vivre dehors.</p></div>
+<div class="card"><div class="num">02</div><h3>Salles de bain</h3><p>Rénovation complète de salle de bain : démolition, plomberie coordonnée, céramique, douche et finition soignée.</p></div>
+<div class="card"><div class="num">03</div><h3>Projets clé en main</h3><p>Un projet complet, une équipe responsable. Planification, chantier et finitions, sans que vous ayez à courir après chaque métier.</p></div>
+<div class="card"><div class="num">04</div><h3>Résidentiel et commercial</h3><p>Maisons, condos et espaces commerciaux : la même rigueur, que ce soit une pièce ou un local au complet.</p></div>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap reveal">
+<h2>Le genre de résultat qu'on aime livrer</h2>
+<p class="lead">Exemples d'ambiance pour illustrer les styles de projets — les photos de chantiers réels de GD3 sont sur son Instagram.</p>
+<div class="gal">
+<figure><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80" alt="Exemple d'ambiance : intérieur rénové"><figcaption>Exemple d'ambiance — intérieur</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=900&q=80" alt="Exemple d'ambiance : salle de bain"><figcaption>Exemple d'ambiance — salle de bain</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&q=80" alt="Exemple d'ambiance : espace de vie"><figcaption>Exemple d'ambiance — espace de vie</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=900&q=80" alt="Exemple d'ambiance : extérieur"><figcaption>Exemple d'ambiance — extérieur</figcaption></figure>
+</div>
+<p class="note">Photos d'illustration seulement, pas des réalisations de Rénovation GD3.inc.</p>
+</div></section>
+<section class="alt"><div class="wrap reveal">
+<h2>Comment ça se passe</h2>
+<p class="lead" style="color:#d8cfc6">Simple, clair, sans surprise.</p>
+<div class="steps">
+<div class="step"><b>1</b><h3>On jase du projet</h3><p>Vous décrivez ce que vous voulez changer, on pose les bonnes questions.</p></div>
+<div class="step"><b>2</b><h3>Soumission claire</h3><p>La portée des travaux est définie avant de commencer, pas pendant.</p></div>
+<div class="step"><b>3</b><h3>Chantier coordonné</h3><p>Les étapes s'enchaînent dans le bon ordre, avec un suivi sur place.</p></div>
+<div class="step"><b>4</b><h3>Finition livrée</h3><p>On termine proprement et on vous remet un espace prêt à vivre.</p></div>
+</div></div></section>
+<section><div class="wrap reveal">
+<h2>Zones desservies</h2>
+<p class="lead">Basée en Montérégie, l'équipe se déplace aussi en Estrie selon le projet.</p>
+<div class="zones"><span>Montérégie</span><span>Rive-Sud</span><span>Chambly</span><span>Saint-Jean-sur-Richelieu</span><span>Estrie</span></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap reveal faq">
+<h2>Questions fréquentes</h2>
+<details><summary>Faites-vous le résidentiel et le commercial?</summary><p>Oui, les deux. Terrasses et salles de bain résidentielles comme projets commerciaux clé en main.</p></details>
+<details><summary>Dans quel secteur travaillez-vous?</summary><p>Principalement en Montérégie et en Estrie. Écrivez-nous avec votre ville et on vous confirme rapidement.</p></details>
+<details><summary>Comment obtenir une soumission?</summary><p>Remplissez le formulaire ci-dessous avec une courte description du projet, ou écrivez directement à l'équipe par courriel.</p></details>
+</div></section>
+<section id="soumission" style="padding-top:0"><div class="wrap reveal">
+<h2>Parlez-nous de votre projet</h2>
+<p class="lead">Décrivez vos travaux en quelques lignes — terrasse, salle de bain ou projet complet.</p>
+<form id="demo-form">
+<div><label for="nom">Nom</label><input id="nom" name="nom" required placeholder="Votre nom"></div>
+<div><label for="ville">Ville du projet</label><input id="ville" name="ville" placeholder="Ex. Chambly"></div>
+<div><label for="type">Type de projet</label><select id="type" name="type"><option>Terrasse</option><option>Salle de bain</option><option>Projet clé en main</option><option>Commercial</option><option>Autre</option></select></div>
+<div><label for="msg">Description</label><textarea id="msg" name="msg" placeholder="Qu'est-ce que vous voulez rénover?"></textarea></div>
+<button class="btn" type="submit">Envoyer ma demande</button>
+<div id="form-msg">Merci! Ceci est une démo : le formulaire n'est pas encore branché. Écrivez à renovationgd3inc@hotmail.com en attendant.</div>
+</form>
+<p class="note">Courriel public de l'entreprise : renovationgd3inc@hotmail.com · Instagram : @renovationgd3inc</p>
+</div></section>
+<footer><div class="wrap"><b>Rénovation GD3.inc</b><br>Montérégie et Estrie · RBQ 5834-6743-01<br>renovationgd3inc@hotmail.com</div></footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('done')},700)});
+setTimeout(function(){document.getElementById('loader').classList.add('done')},2500);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+document.getElementById('demo-form').addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('form-msg').style.display='block'});
+</script>
+</body></html>
