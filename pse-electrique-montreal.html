@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSE Électrique | Électricien à Montréal, Laval et Rive-Sud</title>
+<meta name="description" content="PSE Électrique : rénovations électriques, panneaux, bornes de recharge, éclairage et génératrices. Résidentiel, commercial et industriel à Montréal, Laval et sur la Rive-Sud.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:0a0f16;--ink:f2f5f9;--mut:a7b4c4;--acc:ffc400;--acc2:ff8a00;--card:111926;--line:22314a}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+#loader{position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+.load-logo{font-size:34px;font-weight:900;letter-spacing:2px;text-align:center;padding:0 20px}
+.load-logo img{max-width:230px;max-height:120px;background:#fff;border-radius:16px;padding:14px}
+.load-sub{color:var(--mut);letter-spacing:3px;text-transform:uppercase;font-size:12px;text-align:center;padding:0 20px}
+.load-bar{width:min(260px,calc(100% - 80px));height:5px;background:var(--line);border-radius:99px;overflow:hidden}
+.load-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px;transition:width .25s}
+header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{font-weight:900;font-size:20px;letter-spacing:1px;display:flex;align-items:center;gap:10px}
+.brand img{height:42px;background:#fff;border-radius:9px;padding:4px}
+.brand span{color:var(--acc)}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px}
+.nav-links{display:flex;gap:22px}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#0b0f14;font-weight:800;padding:14px 26px;border-radius:99px;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{position:relative;padding:84px 0 72px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 340px at 85% 0%,color-mix(in srgb,var(--acc) 26%,transparent),transparent 65%),radial-gradient(520px 300px at 0% 100%,color-mix(in srgb,var(--acc2) 18%,transparent),transparent 65%)}
+.hero-in{position:relative;max-width:1120px;margin:0 auto;padding:0 20px}
+.kicker{color:var(--acc);font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(36px,7vw,64px);line-height:1.08;margin:16px 0 18px;font-weight:900}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--mut);font-size:18px;max-width:640px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.badge{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;font-size:14px}
+section{padding:72px 0}
+h2{font-size:clamp(28px,5vw,42px);font-weight:900;margin:10px 0 14px;line-height:1.15}
+.sub{color:var(--mut);max-width:660px;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.card .num{color:var(--acc);font-weight:900;font-size:14px;letter-spacing:2px}
+.card h3{margin:10px 0 8px;font-size:20px}
+.card p{color:var(--mut);font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.gal figure{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.gal img{width:100%;height:210px;object-fit:cover;display:block;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{padding:12px 16px;font-size:14px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.ba{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;max-height:520px}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--split,50%))}
+.ba .before{filter:grayscale(.85) brightness(.72)}
+.ba-tag{position:absolute;top:16px;background:rgba(0,0,0,.65);color:#fff;padding:6px 14px;border-radius:99px;font-size:13px;font-weight:700;z-index:3}
+.ba input{position:absolute;inset:auto 20px 18px 20px;width:calc(100% - 40px);z-index:4;accent-color:var(--acc);height:28px;cursor:pointer}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 24px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 18px;border-radius:99px;cursor:pointer;font-size:15px}
+.chip.on{background:var(--acc);color:#0b0f14;font-weight:800;border-color:var(--acc)}
+.sim-out{border-top:1px dashed var(--line);padding-top:20px;color:var(--mut)}
+.sim-out strong{color:var(--ink)}
+form{display:grid;gap:14px}
+label{font-weight:700;font-size:15px}
+input,select,textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;font-family:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:800;cursor:pointer}
+.faq p{color:var(--mut);margin-top:10px}
+footer{border-top:1px solid var(--line);padding:44px 0 54px;color:var(--mut)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+#formMsg{display:none;background:color-mix(in srgb,var(--acc) 16%,transparent);border:1px solid var(--acc);border-radius:14px;padding:16px}
+@media(max-width:640px){.nav-links{display:none}.two{grid-template-columns:1fr}.hero{padding:56px 0 52px}section{padding:52px 0}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="load-logo"><img src="https://pselectrique.ca/wp-content/uploads/2023/09/PSE-Logo-White-Background-01-e1693668946370.png" alt="Logo PSE Électrique"></div><div class="load-sub">Électricien — Montréal et environs</div><div class="load-bar"><i id="loadBar"></i></div></div>
+<header class="site"><div class="wrap nav"><div class="brand"><img src="https://pselectrique.ca/wp-content/uploads/2023/09/PSE-Logo-White-Background-01-e1693668946370.png" alt="Logo PSE Électrique"></div>
+<nav class="nav-links"><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#projet">Votre projet</a><a href="#contact">Contact</a></nav>
+<a class="btn" href="tel:+15149961656">514-996-1656</a></div></header>
+<div class="hero"><div class="hero-in">
+<div class="kicker">Montréal · Laval · Rive-Sud · Rive-Nord</div>
+<h1>L'excellence à chaque <em>installation</em>.</h1>
+<p class="lead">Du résidentiel au commercial, PSE Électrique réalise vos projets électriques avec précision et professionnalisme : rénovations, panneaux, bornes de recharge, éclairage et génératrices.</p>
+<div class="hero-cta"><a class="btn" href="#contact">Demander une estimation</a><a class="btn ghost" href="#services">Voir les services</a></div>
+<div class="badges"><span class="badge">Résidentiel · Commercial · Industriel</span><span class="badge">Électriciens certifiés</span><span class="badge">Estimation sur demande</span><span class="badge">RBQ : 5813-7464-01</span></div>
+</div></div>
+<section id="services"><div class="wrap">
+<div class="kicker">Services</div><h2>Des services électriques complets</h2><p class="sub">De la première connexion à la touche finale, chaque détail compte. Voici ce que l'équipe prend en charge, du petit dépannage au gros projet.</p>
+<div class="grid"><article class="card reveal"><div class="num">01</div><h3>Rénovations électriques</h3><p>Installations et rénovations complètes pour maisons, condos et commerces, planifiées de A à Z.</p></article><article class="card reveal"><div class="num">02</div><h3>Panneaux électriques</h3><p>Remplacement et mise à niveau de panneaux pour une distribution sécuritaire et conforme.</p></article><article class="card reveal"><div class="num">03</div><h3>Bornes de recharge</h3><p>Installation de bornes pour véhicules électriques, à la maison comme au travail.</p></article><article class="card reveal"><div class="num">04</div><h3>Éclairage intérieur et extérieur</h3><p>Éclairage DEL, encastrés et mise en valeur de vos espaces, dedans comme dehors.</p></article><article class="card reveal"><div class="num">05</div><h3>Génératrices</h3><p>Installation et réparation de génératrices pour ne plus subir les pannes.</p></article><article class="card reveal"><div class="num">06</div><h3>Dépannage et réparations</h3><p>Diagnostic et réparation de problèmes électriques, avec un service fiable et professionnel.</p></article></div>
+</div></section>
+<section id="realisations"><div class="wrap">
+<div class="kicker">Réalisations</div><h2>Le travail bien fait, ça se voit</h2><p class="sub">Panneaux propres, câblage soigné, finition nette : c'est la signature d'un travail fait dans les règles de l'art.</p>
+<div class="ba reveal" id="ba" style="--split:50%">
+<img class="before" src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1100&q=80" alt="Avant, exemple d'ambiance">
+<img class="after" src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1100&q=80" alt="Après, exemple d'ambiance">
+<span class="ba-tag" style="left:16px">Avant</span><span class="ba-tag" style="right:16px">Après</span>
+<input type="range" id="baRange" min="0" max="100" value="50" aria-label="Comparer avant et après">
+</div>
+<p class="note">Glissez le curseur pour comparer. Images d'ambiance à titre d'exemple seulement, en attendant les vraies photos de projets de l'entreprise.</p>
+<div class="gal" style="margin-top:26px"><figure class="reveal"><img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance — panneau électrique" loading="lazy"><figcaption>Exemple d'ambiance — panneau électrique</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance — borne de recharge" loading="lazy"><figcaption>Exemple d'ambiance — borne de recharge</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance — énergie et éclairage" loading="lazy"><figcaption>Exemple d'ambiance — énergie et éclairage</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance — maison connectée" loading="lazy"><figcaption>Exemple d'ambiance — maison connectée</figcaption></figure></div>
+<p class="note">Galerie d'exemples d'ambiance. Les photos réelles des chantiers de PSE Électrique prendront leur place sur le site final.</p>
+</div></section>
+<section><div class="wrap">
+<div class="kicker">Notre façon de travailler</div><h2>Précis, du premier appel à la touche finale</h2><p class="sub">Un projet électrique réussi, ça se joue dans les détails : planification, installation soignée et finition nette.</p>
+<div class="grid"><article class="card reveal"><div class="num">Étape 01</div><h3>Estimation</h3><p>On discute de votre projet et de vos besoins, puis on vous revient avec une estimation claire.</p></article><article class="card reveal"><div class="num">Étape 02</div><h3>Planification</h3><p>Le travail est planifié avant l'intervention : matériel, accès et étapes, rien n'est laissé au hasard.</p></article><article class="card reveal"><div class="num">Étape 03</div><h3>Installation</h3><p>Installations réalisées avec précision et professionnalisme, dans les règles de l'art.</p></article><article class="card reveal"><div class="num">Étape 04</div><h3>Touche finale</h3><p>Vérification complète et finition soignée. Votre tranquillité d'esprit, c'est le but.</p></article></div>
+<div class="two" style="margin-top:26px;align-items:stretch">
+<figure class="reveal" style="border-radius:22px;overflow:hidden;border:1px solid var(--line)"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance" style="width:100%;height:100%;min-height:280px;object-fit:cover;display:block"></figure>
+<div class="card reveal"><h3>Votre projet. Notre expertise.</h3><p style="margin-top:10px">Résidentiel, commercial ou industriel, l'équipe réalise vos projets électriques avec précision, professionnalisme et passion. Électriciens certifiés, travail de qualité, service fiable.</p>
+<p style="margin-top:14px">Basée à L'Île-Bizard, l'entreprise dessert Montréal, Laval, la Rive-Nord et la Rive-Sud. Membre CMEQ, licence RBQ 5813-7464-01.</p>
+<a class="btn" href="#contact" style="margin-top:20px">Demander une estimation</a></div>
+</div><p class="note">Image d'ambiance à titre d'exemple seulement.</p>
+</div></section>
+<section id="projet"><div class="wrap">
+<div class="kicker">Votre projet</div><h2>Par où on commence?</h2>
+<p class="sub">Deux clics pour cadrer votre demande. Aucun prix affiché ici : chaque projet mérite une estimation juste, sur place ou par téléphone.</p>
+<div class="sim reveal">
+<label>1. Le service</label><div class="chips" id="simServices"><button type="button" class="chip">Rénovations électriques</button><button type="button" class="chip">Panneaux électriques</button><button type="button" class="chip">Bornes de recharge</button><button type="button" class="chip">Éclairage intérieur et extérieur</button><button type="button" class="chip">Génératrices</button><button type="button" class="chip">Dépannage et réparations</button></div>
+<label>2. Le type de projet</label><div class="chips" id="simTypes"><button type="button" class="chip">Résidentiel</button><button type="button" class="chip">Commercial</button><button type="button" class="chip">Industriel</button></div>
+<div class="sim-out" id="simOut">Choisissez un service et un type de projet pour voir la prochaine étape.</div>
+</div>
+</div></section>
+<section><div class="wrap faq">
+<div class="kicker">Questions fréquentes</div><h2>On vous répond franchement</h2>
+<details class="reveal"><summary>Quels secteurs desservez-vous?</summary><p>Montréal, Laval, la Rive-Nord et la Rive-Sud. L'entreprise est basée à L'Île-Bizard.</p></details><details class="reveal"><summary>Faites-vous le résidentiel et le commercial?</summary><p>Oui, les deux, en plus de l'industriel : rénovations, panneaux, bornes, éclairage, génératrices et dépannage.</p></details><details class="reveal"><summary>Comment obtenir une soumission?</summary><p>Par téléphone au 514-996-1656, par courriel à info@pselectrique.ca ou via le formulaire de demande. Décrivez votre projet et l'équipe vous revient avec la prochaine étape.</p></details>
+</div></section>
+<section id="contact"><div class="wrap">
+<div class="kicker">Contact</div><h2>Parlons de votre projet</h2>
+<p class="sub">Une rénovation, un panneau à changer, une borne à installer? Écrivez-nous pour une soumission ou appelez directement l'équipe.</p>
+<div class="two">
+<form id="demoForm">
+<div><label for="nom">Nom</label><input id="nom" required autocomplete="name"></div>
+<div><label for="tel">Téléphone</label><input id="tel" type="tel" required autocomplete="tel"></div>
+<div><label for="serv">Service recherché</label><select id="serv"><option>Rénovations électriques</option><option>Panneaux électriques</option><option>Bornes de recharge</option><option>Éclairage intérieur et extérieur</option><option>Génératrices</option><option>Dépannage et réparations</option><option>Autre</option></select></div>
+<div><label for="msg">Votre projet en quelques mots</label><textarea id="msg" rows="4"></textarea></div>
+<button class="btn" type="submit">Envoyer ma demande</button>
+<div id="formMsg" role="status"></div>
+</form>
+<div class="card reveal"><h3>Coordonnées</h3>
+<p style="margin-top:12px">Téléphone<br><a href="tel:+15149961656" style="color:var(--acc);font-weight:800;text-decoration:none">514-996-1656</a></p>
+<p style="margin-top:14px">Courriel<br><a href="mailto:info@pselectrique.ca" style="color:var(--acc);font-weight:800;text-decoration:none">info@pselectrique.ca</a></p>
+<p style="margin-top:14px">Zone desservie<br>Montréal, Laval, Rive-Nord et Rive-Sud (basé à L'Île-Bizard)</p>
+<p style="margin-top:14px">Membre CMEQ. Licence RBQ : 5813-7464-01.</p>
+</div></div>
+</div></section>
+<footer><div class="wrap">
+<strong style="color:var(--ink)">PSE Électrique</strong> — Montréal, Laval, Rive-Nord et Rive-Sud (basé à L'Île-Bizard)<br>
+Maquette de démonstration préparée pour montrer ce que le site pourrait devenir. Aucune information n'est recueillie sur cette page.
+</div></footer>
+<script>
+(function(){
+var bar=document.getElementById('loadBar'),loader=document.getElementById('loader'),p=0;
+var t=setInterval(function(){p=Math.min(100,p+Math.random()*26);bar.style.width=p+'%';if(p>=100){clearInterval(t);setTimeout(function(){loader.classList.add('done')},260);}},170);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+var ba=document.getElementById('ba'),range=document.getElementById('baRange');
+if(ba&&range){range.addEventListener('input',function(){ba.style.setProperty('--split',range.value+'%');});}
+var chosen={service:'',type:''};
+function wire(id,key){var box=document.getElementById(id);if(!box)return;box.addEventListener('click',function(ev){var b=ev.target.closest('.chip');if(!b)return;box.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});b.classList.add('on');chosen[key]=b.textContent.trim();render();});}
+function render(){var out=document.getElementById('simOut');if(!out)return;
+if(chosen.service&&chosen.type){out.innerHTML='Votre projet : <strong>'+chosen.service+'</strong> pour <strong>'+chosen.type.toLowerCase()+'</strong>. La prochaine étape, c\'est une estimation claire, sans engagement. Remplissez le formulaire ci-dessous ou appelez-nous directement.';}
+else{out.textContent='Choisissez un service et un type de projet pour voir la prochaine étape.';}}
+wire('simServices','service');wire('simTypes','type');
+var form=document.getElementById('demoForm');
+if(form){form.addEventListener('submit',function(ev){ev.preventDefault();var m=document.getElementById('formMsg');m.style.display='block';m.textContent='Merci! Ceci est une maquette de démonstration : le formulaire n\'est pas branché et rien n\'a été envoyé. Sur le vrai site, votre demande arriverait directement à l\'équipe.';form.reset();});}
+})();
+</script>
+</body>
+</html>

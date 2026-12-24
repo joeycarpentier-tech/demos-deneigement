@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexa Paysagement | Aménagement et entretien paysager à Laval et sur la Rive-Nord</title>
+<meta name="description" content="Nexa Paysagement : pavé uni, gazon, conception 2D et 3D, tonte, taille de haies et ouverture/fermeture de terrain. Laval, Rive-Nord et environs.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:0c120d;--ink:eef4ec;--mut:a9bda9;--acc:7bc950;--acc2:2e8b57;--card:14201a;--line:24382c}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+#loader{position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+.load-logo{font-size:34px;font-weight:900;letter-spacing:2px;text-align:center;padding:0 20px}
+.load-logo img{max-width:230px;max-height:120px;background:#fff;border-radius:16px;padding:14px}
+.load-sub{color:var(--mut);letter-spacing:3px;text-transform:uppercase;font-size:12px;text-align:center;padding:0 20px}
+.load-bar{width:min(260px,calc(100% - 80px));height:5px;background:var(--line);border-radius:99px;overflow:hidden}
+.load-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px;transition:width .25s}
+header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{font-weight:900;font-size:20px;letter-spacing:1px;display:flex;align-items:center;gap:10px}
+.brand img{height:42px;background:#fff;border-radius:9px;padding:4px}
+.brand span{color:var(--acc)}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px}
+.nav-links{display:flex;gap:22px}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#0b0f14;font-weight:800;padding:14px 26px;border-radius:99px;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{position:relative;padding:84px 0 72px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 340px at 85% 0%,color-mix(in srgb,var(--acc) 26%,transparent),transparent 65%),radial-gradient(520px 300px at 0% 100%,color-mix(in srgb,var(--acc2) 18%,transparent),transparent 65%)}
+.hero-in{position:relative;max-width:1120px;margin:0 auto;padding:0 20px}
+.kicker{color:var(--acc);font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(36px,7vw,64px);line-height:1.08;margin:16px 0 18px;font-weight:900}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--mut);font-size:18px;max-width:640px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.badge{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;font-size:14px}
+section{padding:72px 0}
+h2{font-size:clamp(28px,5vw,42px);font-weight:900;margin:10px 0 14px;line-height:1.15}
+.sub{color:var(--mut);max-width:660px;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.card .num{color:var(--acc);font-weight:900;font-size:14px;letter-spacing:2px}
+.card h3{margin:10px 0 8px;font-size:20px}
+.card p{color:var(--mut);font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.gal figure{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.gal img{width:100%;height:210px;object-fit:cover;display:block;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{padding:12px 16px;font-size:14px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.ba{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;max-height:520px}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--split,50%))}
+.ba .before{filter:grayscale(.85) brightness(.72)}
+.ba-tag{position:absolute;top:16px;background:rgba(0,0,0,.65);color:#fff;padding:6px 14px;border-radius:99px;font-size:13px;font-weight:700;z-index:3}
+.ba input{position:absolute;inset:auto 20px 18px 20px;width:calc(100% - 40px);z-index:4;accent-color:var(--acc);height:28px;cursor:pointer}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 24px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 18px;border-radius:99px;cursor:pointer;font-size:15px}
+.chip.on{background:var(--acc);color:#0b0f14;font-weight:800;border-color:var(--acc)}
+.sim-out{border-top:1px dashed var(--line);padding-top:20px;color:var(--mut)}
+.sim-out strong{color:var(--ink)}
+form{display:grid;gap:14px}
+label{font-weight:700;font-size:15px}
+input,select,textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;font-family:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:800;cursor:pointer}
+.faq p{color:var(--mut);margin-top:10px}
+footer{border-top:1px solid var(--line);padding:44px 0 54px;color:var(--mut)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+#formMsg{display:none;background:color-mix(in srgb,var(--acc) 16%,transparent);border:1px solid var(--acc);border-radius:14px;padding:16px}
+@media(max-width:640px){.nav-links{display:none}.two{grid-template-columns:1fr}.hero{padding:56px 0 52px}section{padding:52px 0}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="load-logo">Nexa Paysagement</div><div class="load-sub">Entretien et aménagement paysager — Laval et Rive-Nord</div><div class="load-bar"><i id="loadBar"></i></div></div>
+<header class="site"><div class="wrap nav"><div class="brand">Nexa <span>Paysagement</span></div>
+<nav class="nav-links"><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#projet">Votre projet</a><a href="#contact">Contact</a></nav>
+<a class="btn" href="tel:+14388017226">438-801-7226</a></div></header>
+<div class="hero"><div class="hero-in">
+<div class="kicker">Laval · Rive-Nord · Saint-Eustache</div>
+<h1>Transformer la cour pour mieux <em>l'habiter</em>.</h1>
+<p class="lead">Terrasse pour recevoir, pierre naturelle, plantations qui créent de l'intimité avec le temps : Nexa Paysagement conçoit et entretient des espaces extérieurs pensés dans leur ensemble, saison après saison.</p>
+<div class="hero-cta"><a class="btn" href="#contact">Demander une estimation</a><a class="btn ghost" href="#services">Voir les services</a></div>
+<div class="badges"><span class="badge">Fondée en 2022</span><span class="badge">Aménagement et entretien</span><span class="badge">Conception 2D et 3D</span><span class="badge">Financement offert</span></div>
+</div></div>
+<section id="services"><div class="wrap">
+<div class="kicker">Services</div><h2>Aménagement et entretien, sous un même toit</h2><p class="sub">Chaque projet est traité avec le soin qu'il mérite : travail soigné, communication transparente et attention aux détails, du premier coup de pelle à l'entretien saisonnier.</p>
+<div class="grid"><article class="card reveal"><div class="num">01</div><h3>Installation de pavé uni</h3><p>Terrasses, allées et entrées de cour réalisées avec précision, pour un résultat durable qui met votre propriété en valeur.</p></article><article class="card reveal"><div class="num">02</div><h3>Installation de gazon</h3><p>Tourbe ou ensemencement sur mesure, avec une préparation du sol en profondeur pour un terrain vert et uniforme.</p></article><article class="card reveal"><div class="num">03</div><h3>Conception de plan 2D et 3D</h3><p>Visualisez votre projet avant le début des travaux, avec des plans détaillés et une vision claire du résultat.</p></article><article class="card reveal"><div class="num">04</div><h3>Tonte de pelouse</h3><p>Tonte hebdomadaire ou bimensuelle et entretien complet de votre terrain, impeccable toute la saison.</p></article><article class="card reveal"><div class="num">05</div><h3>Taille de haies et d'arbustes</h3><p>Taille précise et soignée pour des haies nettes qui valorisent l'ensemble de l'aménagement.</p></article><article class="card reveal"><div class="num">06</div><h3>Ouverture et fermeture de terrain</h3><p>Préparation complète au printemps et fermeture soignée à l'automne, pour protéger votre terrain durant l'hiver.</p></article></div>
+</div></section>
+<section id="realisations"><div class="wrap">
+<div class="kicker">Réalisations</div><h2>Des cours pensées dans leur ensemble</h2><p class="sub">Zones de vie, circulation structurée par le pavé et les pas japonais, pierre de rivière et plantations qui adoucissent l'ensemble.</p>
+<div class="ba reveal" id="ba" style="--split:50%">
+<img class="before" src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1100&q=80" alt="Avant, exemple d'ambiance">
+<img class="after" src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1100&q=80" alt="Après, exemple d'ambiance">
+<span class="ba-tag" style="left:16px">Avant</span><span class="ba-tag" style="right:16px">Après</span>
+<input type="range" id="baRange" min="0" max="100" value="50" aria-label="Comparer avant et après">
+</div>
+<p class="note">Glissez le curseur pour comparer. Images d'ambiance à titre d'exemple seulement, en attendant les vraies photos de projets de l'entreprise.</p>
+<div class="gal" style="margin-top:26px"><figure class="reveal"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance — plantations" loading="lazy"><figcaption>Exemple d'ambiance — plantations</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance — cour arrière" loading="lazy"><figcaption>Exemple d'ambiance — cour arrière</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance — jardin aménagé" loading="lazy"><figcaption>Exemple d'ambiance — jardin aménagé</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance — allée et verdure" loading="lazy"><figcaption>Exemple d'ambiance — allée et verdure</figcaption></figure></div>
+<p class="note">Galerie d'exemples d'ambiance. Les photos réelles des chantiers de Nexa Paysagement prendront leur place sur le site final.</p>
+</div></section>
+<section><div class="wrap">
+<div class="kicker">Notre façon de travailler</div><h2>Un processus clair, du début à la fin</h2><p class="sub">De la consultation à la réalisation, chaque étape est pensée pour que le résultat reste beau et solide, année après année.</p>
+<div class="grid"><article class="card reveal"><div class="num">Étape 01</div><h3>Consultation</h3><p>On se déplace, on évalue votre terrain et on prend le temps de comprendre vos attentes.</p></article><article class="card reveal"><div class="num">Étape 02</div><h3>Conception</h3><p>Plan 2D et 3D au besoin : vous visualisez l'aménagement avant le premier coup de pelle.</p></article><article class="card reveal"><div class="num">Étape 03</div><h3>Préparation</h3><p>Compaction, niveaux, drainage : le travail de fond qui permet au résultat de durer.</p></article><article class="card reveal"><div class="num">Étape 04</div><h3>Réalisation et entretien</h3><p>Réalisation soignée, puis entretien saisonnier pour préserver l'espace saison après saison.</p></article></div>
+<div class="two" style="margin-top:26px;align-items:stretch">
+<figure class="reveal" style="border-radius:22px;overflow:hidden;border:1px solid var(--line)"><img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance" style="width:100%;height:100%;min-height:280px;object-fit:cover;display:block"></figure>
+<div class="card reveal"><h3>Bien faire les choses dès le départ</h3><p style="margin-top:10px">Ce n'est pas la partie la plus impressionnante d'un projet, mais c'est une des plus importantes : avant de poser quoi que ce soit, on prépare le sol comme il faut. Compaction, niveaux, drainage, chaque étape compte.</p>
+<p style="margin-top:14px">Fondée en 2022 et basée à Saint-Eustache, Nexa dessert Laval et la Rive-Nord. Financement maintenant offert pour vos projets d'aménagement.</p>
+<a class="btn" href="#contact" style="margin-top:20px">Demander une estimation</a></div>
+</div><p class="note">Image d'ambiance à titre d'exemple seulement.</p>
+</div></section>
+<section id="projet"><div class="wrap">
+<div class="kicker">Votre projet</div><h2>Par où on commence?</h2>
+<p class="sub">Deux clics pour cadrer votre demande. Aucun prix affiché ici : chaque projet mérite une estimation juste, sur place ou par téléphone.</p>
+<div class="sim reveal">
+<label>1. Le service</label><div class="chips" id="simServices"><button type="button" class="chip">Installation de pavé uni</button><button type="button" class="chip">Installation de gazon</button><button type="button" class="chip">Conception de plan 2D et 3D</button><button type="button" class="chip">Tonte de pelouse</button><button type="button" class="chip">Taille de haies et d'arbustes</button><button type="button" class="chip">Ouverture et fermeture de terrain</button></div>
+<label>2. Le type de projet</label><div class="chips" id="simTypes"><button type="button" class="chip">Cour arrière</button><button type="button" class="chip">Entrée et allées</button><button type="button" class="chip">Entretien saisonnier</button></div>
+<div class="sim-out" id="simOut">Choisissez un service et un type de projet pour voir la prochaine étape.</div>
+</div>
+</div></section>
+<section><div class="wrap faq">
+<div class="kicker">Questions fréquentes</div><h2>On vous répond franchement</h2>
+<details class="reveal"><summary>Quels secteurs desservez-vous?</summary><p>Laval et la Rive-Nord, à partir de Saint-Eustache. Écrivez-nous pour confirmer votre secteur.</p></details><details class="reveal"><summary>Faites-vous l'aménagement et l'entretien?</summary><p>Oui, les deux : conception et réalisation (pavé uni, gazon, plans 2D et 3D) et entretien saisonnier (tonte, taille, ouverture et fermeture de terrain).</p></details><details class="reveal"><summary>Peut-on voir le projet avant les travaux?</summary><p>Oui, avec la conception de plan 2D et 3D, vous visualisez l'aménagement avant le premier coup de pelle.</p></details>
+</div></section>
+<section id="contact"><div class="wrap">
+<div class="kicker">Contact</div><h2>Parlons de votre projet</h2>
+<p class="sub">Envie de transformer votre cour arrière? Écrivez-nous pour discuter de votre projet ou appelez directement l'équipe.</p>
+<div class="two">
+<form id="demoForm">
+<div><label for="nom">Nom</label><input id="nom" required autocomplete="name"></div>
+<div><label for="tel">Téléphone</label><input id="tel" type="tel" required autocomplete="tel"></div>
+<div><label for="serv">Service recherché</label><select id="serv"><option>Installation de pavé uni</option><option>Installation de gazon</option><option>Conception de plan 2D et 3D</option><option>Tonte de pelouse</option><option>Taille de haies et d'arbustes</option><option>Ouverture et fermeture de terrain</option><option>Autre</option></select></div>
+<div><label for="msg">Votre projet en quelques mots</label><textarea id="msg" rows="4"></textarea></div>
+<button class="btn" type="submit">Envoyer ma demande</button>
+<div id="formMsg" role="status"></div>
+</form>
+<div class="card reveal"><h3>Coordonnées</h3>
+<p style="margin-top:12px">Téléphone<br><a href="tel:+14388017226" style="color:var(--acc);font-weight:800;text-decoration:none">438-801-7226</a></p>
+<p style="margin-top:14px">Courriel<br><a href="mailto:info@nexapaysagement.com" style="color:var(--acc);font-weight:800;text-decoration:none">info@nexapaysagement.com</a></p>
+<p style="margin-top:14px">Zone desservie<br>Laval, Rive-Nord et environs (basé à Saint-Eustache)</p>
+<p style="margin-top:14px">Financement maintenant offert. Fondée en 2022.</p>
+</div></div>
+</div></section>
+<footer><div class="wrap">
+<strong style="color:var(--ink)">Nexa Paysagement</strong> — Laval, Rive-Nord et environs (basé à Saint-Eustache)<br>
+Maquette de démonstration préparée pour montrer ce que le site pourrait devenir. Aucune information n'est recueillie sur cette page.
+</div></footer>
+<script>
+(function(){
+var bar=document.getElementById('loadBar'),loader=document.getElementById('loader'),p=0;
+var t=setInterval(function(){p=Math.min(100,p+Math.random()*26);bar.style.width=p+'%';if(p>=100){clearInterval(t);setTimeout(function(){loader.classList.add('done')},260);}},170);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+var ba=document.getElementById('ba'),range=document.getElementById('baRange');
+if(ba&&range){range.addEventListener('input',function(){ba.style.setProperty('--split',range.value+'%');});}
+var chosen={service:'',type:''};
+function wire(id,key){var box=document.getElementById(id);if(!box)return;box.addEventListener('click',function(ev){var b=ev.target.closest('.chip');if(!b)return;box.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});b.classList.add('on');chosen[key]=b.textContent.trim();render();});}
+function render(){var out=document.getElementById('simOut');if(!out)return;
+if(chosen.service&&chosen.type){out.innerHTML='Votre projet : <strong>'+chosen.service+'</strong> pour <strong>'+chosen.type.toLowerCase()+'</strong>. La prochaine étape, c\'est une estimation claire, sans engagement. Remplissez le formulaire ci-dessous ou appelez-nous directement.';}
+else{out.textContent='Choisissez un service et un type de projet pour voir la prochaine étape.';}}
+wire('simServices','service');wire('simTypes','type');
+var form=document.getElementById('demoForm');
+if(form){form.addEventListener('submit',function(ev){ev.preventDefault();var m=document.getElementById('formMsg');m.style.display='block';m.textContent='Merci! Ceci est une maquette de démonstration : le formulaire n\'est pas branché et rien n\'a été envoyé. Sur le vrai site, votre demande arriverait directement à l\'équipe.';form.reset();});}
+})();
+</script>
+</body>
+</html>
