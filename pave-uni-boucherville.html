@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pavé Uni Boucherville — Pavé uni et aménagements extérieurs</title>
+<meta name="description" content="Pavé Uni Boucherville — pavé uni, terrasses et foyers au gaz sur mesure sur la Rive-Sud de Montréal.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f7f2e9;--ink:#23201a;--acc:#9c4a1f;--acc2:#e9b44c;--card:#fffdf8;--mut:#6a6255}
+html{scroll-behavior:smooth}body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+#loader{position:fixed;inset:0;background:linear-gradient(150deg,#201a12,#3d2c18);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .7s,visibility .7s;color:#fff;text-align:center;padding:20px}
+#loader.done{opacity:0;visibility:hidden}
+.logo-mark{width:92px;height:92px;border:3px solid var(--acc);border-radius:24px;display:grid;place-items:center;font-size:34px;font-weight:900;letter-spacing:1px;background:rgba(255,255,255,.06);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.loadbar{width:min(280px,80vw);height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+.loadbar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .3s}
+header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid rgba(128,128,128,.25)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.4px}
+.brand .bm{width:44px;height:44px;border-radius:12px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:17px}
+nav a{color:var(--ink);text-decoration:none;margin-left:20px;font-size:15px}nav a:hover{color:var(--acc)}
+.btn{display:inline-block;background:var(--acc);color:#fff!important;padding:13px 24px;border-radius:99px;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.btn.ghost{background:transparent;border:2px solid var(--acc);color:var(--acc)!important}
+.hero{position:relative;padding:84px 0 72px;background:linear-gradient(135deg,#201a12 0%,#4a3420 55%,#9c4a1f 115%);color:#fff;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero-in{position:relative;max-width:760px}
+.kicker{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:99px;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:20px}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.05;margin-bottom:18px}h1 em{color:var(--acc2);font-style:normal}
+.hero p{font-size:19px;max-width:600px;margin-bottom:28px;color:rgba(255,255,255,.92)}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:48px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:18px}
+.stat b{font-size:28px;display:block;color:var(--acc2)}.stat span{font-size:14px;color:rgba(255,255,255,.88)}
+section{padding:72px 0}h2{font-size:clamp(30px,5vw,44px);line-height:1.15;margin-bottom:14px}
+.sub{color:var(--mut);max-width:640px;margin-bottom:36px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border-radius:22px;padding:28px;border:1px solid rgba(128,128,128,.2);transition:transform .25s}
+.card:hover{transform:translateY(-5px)}.ic{width:54px;height:54px;border-radius:16px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:900;font-size:19px;margin-bottom:16px}
+.card h3{margin-bottom:8px;font-size:20px}.card p{color:var(--mut);font-size:15.5px}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.gal{height:250px;border-radius:22px;position:relative;overflow:hidden}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff}
+.gal strong{display:block;font-size:18px}.gal span{font-size:13.5px;opacity:.9}
+.note{font-size:13.5px;color:var(--mut);margin-top:14px}
+.ba{position:relative;height:340px;border-radius:24px;overflow:hidden;user-select:none}
+.ba .side{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:900;font-size:26px;letter-spacing:2px}
+.ba .before{background:linear-gradient(150deg,#7d7668,#454038)}
+.ba .after{background:linear-gradient(150deg,#9c4a1f,#5c2a10);clip-path:inset(0 0 0 50%)}
+.ba input{position:absolute;left:20px;right:20px;bottom:22px;width:calc(100% - 40px);accent-color:var(--acc);height:28px;cursor:ew-resize}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{background:var(--card);border-radius:22px;padding:26px;border:1px solid rgba(128,128,128,.2)}
+.step b{width:42px;height:42px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:19px;margin-bottom:14px}
+.step p{color:var(--mut);font-size:15.5px}
+.sim{background:linear-gradient(150deg,#201a12,#3d2c18);color:#fff;border-radius:28px;padding:38px 28px}
+.sim h2{color:#fff}.sim .sub{color:rgba(255,255,255,.85)}
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+label{font-size:14px;letter-spacing:.6px;text-transform:uppercase;display:block;margin-bottom:8px}
+select,input[type=text],input[type=tel],textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(128,128,128,.4);font-size:16px;background:#fff;color:#1c1c1c;font-family:inherit}
+input[type=range]{width:100%;accent-color:var(--acc2);height:30px}
+.sim-out{margin-top:24px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:22px;font-size:17px}
+.sim-out b{color:var(--acc2)}
+.faq{border-bottom:1px solid rgba(128,128,128,.3)}
+.faq button{width:100%;text-align:left;background:none;border:0;padding:20px 4px;font-size:18px;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit}
+.faq .ans{max-height:0;overflow:hidden;transition:max-height .4s}.faq .ans p{padding:0 4px 20px;color:var(--mut)}
+.faq.open .ans{max-height:220px}
+form.demo{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--card);border:1px solid rgba(128,128,128,.2);border-radius:26px;padding:30px 24px}
+form.demo .full{grid-column:1/-1}form.demo label{color:var(--mut)}
+#formMsg{grid-column:1/-1;font-weight:700;color:var(--acc);min-height:24px}
+footer{background:linear-gradient(150deg,#201a12,#3d2c18);color:rgba(255,255,255,.88);padding:52px 0 40px}
+footer .cols{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+footer b{color:#fff;font-size:19px}footer a{color:var(--acc2);text-decoration:none}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:640px){nav a:not(.btn){display:none}form.demo{grid-template-columns:1fr}.hero{padding:60px 0 52px}section{padding:52px 0}}
+</style></head><body>
+<div id="loader"><div class="logo-mark">PB</div><div style="font-size:24px;font-weight:900;letter-spacing:1px">Pavé Uni Boucherville</div><div style="opacity:.85">Pavé uni et aménagements extérieurs</div><div class="loadbar"><i id="loadFill"></i></div></div>
+<header class="top"><div class="wrap top-in"><div class="brand"><span class="bm">PB</span>Pavé Uni Boucherville</div>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#simulateur">Simulateur</a><a class="btn" href="tel:+15142120895">514-212-0895</a></nav></div></header>
+<div class="hero"><canvas id="fx"></canvas><div class="wrap"><div class="hero-in">
+<span class="kicker">Boucherville · Rive-Sud de Montréal</span><h1>Une cour qui donne envie de <em>rester dehors</em>.</h1><p>Pavé uni, terrasses et foyers au gaz construits sur mesure. Des aménagements extérieurs pensés pour vos soirées d'été — et faits pour traverser nos hivers.</p>
+<div class="cta-row"><a class="btn" href="#contact">Demander une soumission</a><a class="btn ghost" href="#services" style="color:#fff!important;border-color:#fff">Voir nos services</a></div>
+<div class="stats"><div class="stat"><b>Sur mesure</b><span>chaque projet est dessiné pour votre terrain</span></div><div class="stat"><b>Techo-Bloc</b><span>produits de qualité, finition haut de gamme</span></div><div class="stat"><b>Rive-Sud</b><span>Boucherville et les environs</span></div></div>
+</div></div></div>
+<section id="services"><div class="wrap"><h2>Nos services d'aménagement</h2><p class="sub">De l'allée à la cour arrière complète, on construit des espaces extérieurs qui valent le détour.</p><div class="grid"><article class="card reveal"><div class="ic">PU</div><h3>Pavé uni</h3><p>Allées, entrées et terrasses en pavé uni : base solide, nivellement précis et joints nets qui restent beaux longtemps.</p></article><article class="card reveal"><div class="ic">FG</div><h3>Foyers au gaz sur mesure</h3><p>Construction de foyers au gaz personnalisés, le point focal de vos soirées dehors. Réservez le vôtre dès maintenant.</p></article><article class="card reveal"><div class="ic">TE</div><h3>Terrasses et contours de piscine</h3><p>Espaces de vie extérieurs complets, pensés pour recevoir et profiter de l'été.</p></article><article class="card reveal"><div class="ic">EC</div><h3>Éclairage extérieur</h3><p>Mise en valeur de votre aménagement en soirée, intégrée dès la conception du projet.</p></article></div></div></section>
+<section id="realisations" style="padding-top:0"><div class="wrap"><h2>Le genre de résultat qu'on livre</h2><p class="sub">Foyers sur mesure, terrasses en pavé et coins de cour transformés : voici l'ambiance de nos réalisations.</p>
+<div class="gal-grid"><figure class="gal reveal" style="background:linear-gradient(150deg,#7a3a14,#2b1608 65%,#e9b44c 170%)"><figcaption><strong>Foyer au gaz sur mesure</strong><span>Le coeur de la cour, construit à votre goût</span></figcaption></figure><figure class="gal reveal" style="background:linear-gradient(150deg,#8a7a5f,#3a3122 65%,#cbb98f 170%)"><figcaption><strong>Terrasse en pavé uni</strong><span>Surface nette, joints alignés au cordeau</span></figcaption></figure><figure class="gal reveal" style="background:linear-gradient(150deg,#5f6b4a,#232a18 65%,#a8bf7f 170%)"><figcaption><strong>Allée et entrée</strong><span>Une première impression qui compte</span></figcaption></figure><figure class="gal reveal" style="background:linear-gradient(150deg,#3d2c4a,#17101f 65%,#e9b44c 180%)"><figcaption><strong>Coin détente du soir</strong><span>Éclairage intégré, ambiance assurée</span></figcaption></figure></div><p class="note">Images d'ambiance à titre d'exemple — vos vraies photos de chantiers prendront cette place.</p>
+<h2 style="margin-top:56px">Avant / après</h2><p class="sub">Glissez le curseur pour imaginer la transformation.</p>
+<div class="ba"><div class="side before">AVANT</div><div class="side after" id="baAfter">APRÈS</div><input type="range" id="baRange" min="0" max="100" value="50" aria-label="Comparer avant et après"></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Comment ça se passe</h2><p class="sub">Simple, clair, sans surprise.</p><div class="steps"><div class="step reveal"><b>1</b><h3>Visite et idées</h3><p>On regarde votre terrain, on écoute vos idées et on vous propose un aménagement à votre image.</p></div><div class="step reveal"><b>2</b><h3>Soumission claire</h3><p>Un prix détaillé, sans surprise, avant de commencer quoi que ce soit.</p></div><div class="step reveal"><b>3</b><h3>Excavation et base</h3><p>La fondation du projet : excavation, base compactée et nivellement précis.</p></div><div class="step reveal"><b>4</b><h3>Pose et finition</h3><p>Pavé posé avec soin, joints remplis, éclairage intégré et terrain nettoyé.</p></div></div></div></section>
+<section id="simulateur" style="padding-top:0"><div class="wrap"><div class="sim"><h2>Combien de temps pour votre projet ?</h2><p class="sub">Une idée rapide de la durée des travaux selon la superficie. Le prix exact se donne après visite de votre terrain.</p>
+<div class="sim-grid"><div><label for="simType">Type de projet</label><select id="simType"><option value="1">Terrasse / patio en pavé uni</option><option value="0.8">Allée / entrée</option><option value="1.7">Cour complète avec foyer</option></select></div>
+<div><label for="simSize">Superficie approximative : <span id="simSizeVal">1 000</span> pi²</label><input type="range" id="simSize" min="200" max="4000" step="100" value="1000"></div></div>
+<div class="sim-out" id="simOut"></div></div></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Questions fréquentes</h2><p class="sub">Ce que les clients nous demandent le plus souvent.</p><div class="faq reveal"><button type="button">Vous travaillez dans quelles villes ?</button><div class="ans"><p>Boucherville et la Rive-Sud de Montréal. Écrivez-nous votre ville dans le formulaire et on vous confirme rapidement.</p></div></div><div class="faq reveal"><button type="button">Faites-vous les foyers au gaz ?</button><div class="ans"><p>Oui, c'est une de nos spécialités : des foyers au gaz construits sur mesure, intégrés à votre terrasse.</p></div></div><div class="faq reveal"><button type="button">Quand faut-il réserver ?</button><div class="ans"><p>Le plus tôt possible au printemps : les places pour la saison se remplissent vite. Réservez dès maintenant pour être dans l'horaire.</p></div></div><div class="faq reveal"><button type="button">Quels produits utilisez-vous ?</button><div class="ans"><p>On travaille notamment avec les produits Techo-Bloc et l'éclairage in-lite, reconnus pour leur qualité et leur fini.</p></div></div></div></section>
+<section id="contact" style="padding-top:0"><div class="wrap"><h2>Parlez-nous de votre projet</h2><p class="sub">Réponse rapide, soumission sans obligation. Ou appelez-nous directement au <a href="tel:+15142120895" style="color:var(--acc);font-weight:700">514-212-0895</a>.</p>
+<form class="demo" id="demoForm"><div><label for="fNom">Nom</label><input id="fNom" type="text" required placeholder="Votre nom"></div>
+<div><label for="fTel">Téléphone</label><input id="fTel" type="tel" required placeholder="514 000-0000"></div>
+<div class="full"><label for="fVille">Ville</label><input id="fVille" type="text" placeholder="Ex. : Boucherville, Longueuil, Saint-Bruno…"></div>
+<div class="full"><label for="fMsg">Votre projet</label><textarea id="fMsg" rows="4" placeholder="Ex. : Terrasse en pavé uni avec foyer au gaz, cour arrière d'environ 600 pi²…"></textarea></div>
+<div class="full"><button class="btn" type="submit">Envoyer ma demande</button></div><div id="formMsg"></div></form></div></section>
+<footer><div class="wrap cols"><div><b>Pavé Uni Boucherville</b><p style="margin-top:8px">Pavé uni et aménagements extérieurs<br>Boucherville · Rive-Sud de Montréal</p></div>
+<div><b>Contact</b><p style="margin-top:8px"><a href="tel:+15142120895">514-212-0895</a></p></div>
+<div><b>Suivez-nous</b><p style="margin-top:8px"><a href="https://www.instagram.com/paveuniboucherville/" target="_blank" rel="noopener">Instagram @paveuniboucherville</a></p></div></div>
+<div class="wrap" style="margin-top:34px;font-size:13.5px;opacity:.75">Maquette de démonstration préparée pour Pavé Uni Boucherville — contenu à valider avant mise en ligne.</div></footer>
+<script>
+var fill=document.getElementById('loadFill'),p=0;
+var iv=setInterval(function(){p+=Math.random()*26;if(p>=100){p=100;clearInterval(iv);setTimeout(function(){document.getElementById('loader').classList.add('done');},260);}fill.style.width=p+'%';},170);
+var c=document.getElementById('fx'),x=c.getContext('2d'),pts=[];
+function size(){c.width=c.offsetWidth;c.height=c.offsetHeight;}size();window.addEventListener('resize',size);
+for(var i=0;i<70;i++)pts.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,s:Math.random()*.0009+.0003});
+(function anim(){x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(255,255,255,.85)';
+pts.forEach(function(q){q.y-=q.s;if(q.y<0)q.y=1;x.beginPath();x.arc(q.x*c.width,q.y*c.height,q.r,0,7);x.fill();});
+requestAnimationFrame(anim);})();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+var ba=document.getElementById('baRange'),aft=document.getElementById('baAfter');
+ba.addEventListener('input',function(){aft.style.clipPath='inset(0 0 0 '+ba.value+'%)';});
+document.querySelectorAll('.faq button').forEach(function(b){b.addEventListener('click',function(){b.parentElement.classList.toggle('open');});});
+var simT=document.getElementById('simType'),simS=document.getElementById('simSize'),simV=document.getElementById('simSizeVal'),simO=document.getElementById('simOut');
+function sim(){var size=+simS.value;simV.textContent=size.toLocaleString('fr-CA');
+var jours=Math.max(1,Math.round(size/450*parseFloat(simT.value)));
+simO.innerHTML='Pour environ <b>'+size.toLocaleString('fr-CA')+' pi²</b>, comptez en général <b>'+jours+' jour'+(jours>1?'s':'')+' de travail</b> sur place, selon l\'état actuel et l\'accès au chantier. Appelez-nous au 514-212-0895 pour en discuter.';}
+simT.addEventListener('change',sim);simS.addEventListener('input',sim);sim();
+document.getElementById('demoForm').addEventListener('submit',function(e){e.preventDefault();
+document.getElementById('formMsg').textContent='Merci ! (Formulaire de démonstration — sur le vrai site, votre demande partirait directement à l\'équipe.)';});
+</script></body></html>

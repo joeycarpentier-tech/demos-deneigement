@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CW Maçonnerie inc. — Maçonnerie Rive-Sud et Montréal</title>
+<meta name="description" content="CW Maçonnerie inc. — ouvertures de portes et fenêtres, fermeture d'ouvertures et travaux de maçonnerie sur la Rive-Sud et à Montréal.">
+<style>
+:root{
+  --brick:#a83c2a; --brick2:#c85438; --char:#1d1a17; --char2:#2a2521;
+  --sand:#f3eadd; --cream:#faf6ee; --mortar:#d8cbb4;
+  --ink:#241f1a; --mut:#6f6255; --gold:#c99a4a; --line:rgba(36,31,26,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+.wrap{width:calc(100% - 40px);max-width:1160px;margin:0 auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.12;letter-spacing:-.01em}
+.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:700;color:var(--brick)}
+.btn{display:inline-block;padding:15px 28px;border-radius:999px;font-weight:700;font-size:.98rem;transition:.25s;border:2px solid transparent;cursor:pointer}
+.btn-brick{background:linear-gradient(135deg,var(--brick2),var(--brick));color:#fff;box-shadow:0 14px 30px rgba(168,60,42,.35)}
+.btn-brick:hover{transform:translateY(-2px);box-shadow:0 20px 38px rgba(168,60,42,.42)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.06)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.btn-dark{border-color:var(--char);color:var(--char);background:transparent}
+.btn-dark:hover{background:var(--char);color:#fff}
+
+/* ---------- Loading screen ---------- */
+#loader{position:fixed;inset:0;z-index:200;background:radial-gradient(900px 600px at 50% 38%,#3a2c22 0%,var(--char) 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:#fff;transition:opacity .7s ease,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+.brickwall{display:grid;grid-template-columns:repeat(6,34px);gap:5px}
+.brickwall i{display:block;height:16px;border-radius:3px;background:linear-gradient(135deg,var(--brick2),var(--brick));opacity:0;transform:translateY(14px);animation:lay .5s forwards}
+.brickwall i:nth-child(odd){background:linear-gradient(135deg,#b84a32,#8f3220)}
+@keyframes lay{to{opacity:1;transform:none}}
+#loader .mono{font-family:Georgia,serif;font-size:3.4rem;font-weight:700;letter-spacing:.06em}
+#loader .mono span{color:var(--gold)}
+#loader .lname{letter-spacing:.34em;text-transform:uppercase;font-size:.78rem;color:#e8dcc6}
+#loader .lbar{width:min(300px,70vw);height:4px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+#loader .lbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brick2),var(--gold));border-radius:99px;transition:width .25s}
+#loader .lpct{font-size:.82rem;color:#cbbfa8;letter-spacing:.18em}
+
+/* ---------- Header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:100;transition:.3s}
+header.scrolled{background:rgba(29,26,23,.94);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;color:#fff}
+.logo{display:flex;align-items:center;gap:13px}
+.logo .mark{width:48px;height:48px;border-radius:12px;background:linear-gradient(145deg,var(--brick2),#7e2c1c);display:grid;place-items:center;font-family:Georgia,serif;font-weight:700;font-size:1.15rem;box-shadow:inset 0 0 0 2px rgba(255,255,255,.22)}
+.logo b{display:block;font-family:Georgia,serif;font-size:1.12rem;letter-spacing:.02em}
+.logo small{display:block;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:#e3d3b8}
+.nav nav{display:flex;gap:30px;font-weight:600;font-size:.94rem}
+.nav nav a{opacity:.88}.nav nav a:hover{opacity:1;color:var(--gold)}
+.nav .tel{font-weight:800;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);padding:10px 18px;border-radius:999px;white-space:nowrap}
+@media(max-width:860px){.nav nav{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;color:#fff;padding:172px 0 96px;background:
+  linear-gradient(100deg,rgba(20,16,13,.93) 22%,rgba(20,16,13,.68) 55%,rgba(90,40,26,.45) 100%),
+  repeating-linear-gradient(0deg,#7c3a2a 0 34px,#5f2c20 34px 38px),
+  repeating-linear-gradient(90deg,#8a4430 0 92px,#63301f 92px 97px)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(transparent,var(--cream))}
+.hero-in{position:relative;z-index:2;max-width:760px}
+.hero .badge{display:inline-flex;gap:9px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);padding:8px 16px;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.06em}
+.hero .badge i{width:8px;height:8px;border-radius:50%;background:#7ed491;box-shadow:0 0 0 5px rgba(126,212,145,.22)}
+.hero h1{font-size:clamp(2.5rem,6.2vw,4.4rem);margin:26px 0 20px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{font-size:1.18rem;color:#f0e6d4;max-width:620px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin:36px 0 46px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:14px}
+.hstat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:16px 22px;min-width:168px}
+.hstat b{display:block;font-family:Georgia,serif;font-size:1.5rem;color:#fff}
+.hstat span{font-size:.82rem;color:#e3d3b8}
+
+/* ---------- Sections ---------- */
+section{padding:92px 0}
+.sec-head{max-width:680px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.7rem);margin:12px 0 14px}
+.sec-head p{color:var(--mut);font-size:1.05rem}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:22px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 28px;position:relative;overflow:hidden;transition:.3s}
+.svc::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,var(--brick) 0 44px,var(--mortar) 44px 50px)}
+.svc:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(60,40,25,.14)}
+.svc .ico{width:56px;height:56px;border-radius:16px;background:var(--sand);display:grid;place-items:center;margin-bottom:20px}
+.svc .ico svg{width:30px;height:30px;stroke:var(--brick);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{font-size:1.28rem;margin-bottom:10px}
+.svc p{color:var(--mut);font-size:.97rem}
+.svc ul{list-style:none;margin-top:16px;display:grid;gap:7px;font-size:.92rem;font-weight:600}
+.svc li::before{content:"— ";color:var(--brick);font-weight:800}
+
+/* Process */
+.process{background:var(--char);color:#f3ead9;border-radius:36px;margin:0 20px}
+.process .sec-head p{color:#c9b99c}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.step{border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:30px 26px;background:rgba(255,255,255,.04)}
+.step .num{font-family:Georgia,serif;font-size:2.6rem;color:var(--gold);line-height:1}
+.step h3{margin:16px 0 9px;font-size:1.22rem}
+.step p{color:#d8cbb2;font-size:.95rem}
+
+/* Gallery ambiance */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.gcard{border-radius:20px;overflow:hidden;position:relative;min-height:250px;display:flex;align-items:flex-end;color:#fff;isolation:isolate}
+.gcard .scene{position:absolute;inset:0;z-index:-1;transition:transform .6s}
+.gcard:hover .scene{transform:scale(1.06)}
+.gcard figcaption{padding:22px;background:linear-gradient(transparent,rgba(15,11,8,.86));width:100%}
+.gcard figcaption b{display:block;font-family:Georgia,serif;font-size:1.15rem}
+.gcard figcaption span{font-size:.84rem;color:#e8dcc6}
+.scene-brick{background:linear-gradient(160deg,rgba(0,0,0,.08),rgba(0,0,0,.42)),repeating-linear-gradient(0deg,#a44a34 0 30px,#7c3524 30px 34px),repeating-linear-gradient(90deg,#b3563e 0 84px,#7c3524 84px 89px)}
+.scene-door{background:radial-gradient(340px 260px at 50% 30%,rgba(255,214,150,.55),transparent 65%),linear-gradient(180deg,#4a3a2e,#241b14)}
+.scene-door::after{content:"";position:absolute;left:50%;bottom:0;width:118px;height:196px;transform:translateX(-50%);border-radius:60px 60px 0 0;background:linear-gradient(180deg,#2e2620,#171210);box-shadow:0 0 0 10px rgba(201,154,74,.5),0 0 60px rgba(255,190,100,.35)}
+.scene-stone{background:radial-gradient(200px 140px at 22% 30%,#9a8d78 0 42%,transparent 43%),radial-gradient(240px 160px at 78% 55%,#7d6f5a 0 42%,transparent 43%),radial-gradient(180px 130px at 45% 85%,#a99a80 0 42%,transparent 43%),linear-gradient(150deg,#6b5d49,#3d3328)}
+.scene-wall{background:linear-gradient(115deg,rgba(255,235,200,.28),transparent 55%),repeating-linear-gradient(0deg,#8d8578 0 42px,#6e665a 42px 47px),repeating-linear-gradient(90deg,#97907f 0 110px,#6e665a 110px 116px)}
+.amb-note{margin-top:18px;font-size:.88rem;color:var(--mut)}
+
+/* Simulator */
+.sim{background:linear-gradient(150deg,#fff,#f7efe0);border:1px solid var(--line);border-radius:28px;padding:40px;display:grid;grid-template-columns:1.15fr .85fr;gap:42px;box-shadow:0 30px 60px rgba(60,40,25,.1)}
+@media(max-width:860px){.sim{grid-template-columns:1fr;padding:30px 24px}}
+.sim h3{font-size:1.55rem;margin-bottom:8px}
+.sim .sub{color:var(--mut);margin-bottom:28px}
+.field{margin-bottom:24px}
+.field label{display:block;font-weight:700;margin-bottom:11px;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:2px solid var(--line);background:#fff;padding:11px 18px;border-radius:999px;font-weight:700;cursor:pointer;transition:.2s;font-size:.93rem}
+.chip:hover{border-color:var(--brick)}
+.chip.on{background:var(--brick);border-color:var(--brick);color:#fff}
+input[type=range]{width:100%;accent-color:var(--brick);height:34px}
+.range-val{font-weight:800;color:var(--brick)}
+.sim-out{background:var(--char);color:#f3ead9;border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:16px}
+.sim-out h4{font-family:Georgia,serif;font-size:1.3rem;color:#fff}
+.sim-out .row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed rgba(255,255,255,.2);padding-bottom:11px;font-size:.95rem}
+.sim-out .row span{color:#c9b99c}.sim-out .row b{text-align:right}
+.sim-out p{font-size:.92rem;color:#d8cbb2}
+.sim-out .btn{margin-top:auto;text-align:center}
+
+/* Zones + form */
+.zones{display:flex;flex-wrap:wrap;gap:11px}
+.zone{background:#fff;border:1px solid var(--line);padding:11px 20px;border-radius:999px;font-weight:700}
+.zone.hot{background:var(--sand);border-color:var(--mortar)}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+.info-card{background:var(--char);color:#f3ead9;border-radius:24px;padding:36px 32px}
+.info-card h3{color:#fff;font-size:1.5rem;margin-bottom:20px}
+.info-card .line{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.info-card .line:last-child{border:0}
+.info-card small{display:block;color:#c9b99c;text-transform:uppercase;letter-spacing:.16em;font-size:.68rem;font-weight:700}
+.info-card b{font-size:1.06rem}
+form.demo{background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px 32px;display:grid;gap:18px}
+form.demo h3{font-size:1.45rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.frow{grid-template-columns:1fr}}
+form.demo label{font-weight:700;font-size:.9rem;display:grid;gap:8px}
+form.demo input,form.demo select,form.demo textarea{font:inherit;padding:14px 16px;border:2px solid var(--line);border-radius:13px;background:var(--cream);width:100%}
+form.demo input:focus,form.demo select:focus,form.demo textarea:focus{outline:none;border-color:var(--brick)}
+.form-note{font-size:.85rem;color:var(--mut)}
+#formMsg{display:none;background:#e9f6ec;border:1px solid #bfe3c8;color:#1e5c2e;padding:15px 18px;border-radius:13px;font-weight:600}
+
+footer{background:var(--char);color:#c9b99c;padding:56px 0 40px;margin-top:20px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:26px}
+footer b{color:#fff;font-family:Georgia,serif;font-size:1.2rem}
+footer .small{font-size:.85rem;margin-top:26px;border-top:1px solid rgba(255,255,255,.14);padding-top:22px}
+.callbar{position:fixed;left:20px;right:20px;bottom:16px;z-index:90;display:none}
+.callbar a{display:block;text-align:center;background:linear-gradient(135deg,var(--brick2),var(--brick));color:#fff;font-weight:800;padding:16px;border-radius:999px;box-shadow:0 18px 36px rgba(0,0,0,.35)}
+@media(max-width:700px){.callbar{display:block}body{padding-bottom:78px}section{padding:66px 0}.hero{padding:140px 0 80px}}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="brickwall" id="brickwall"></div>
+  <div class="mono">C<span>W</span></div>
+  <div class="lname">Maçonnerie inc.</div>
+  <div class="lbar"><i id="lfill"></i></div>
+  <div class="lpct" id="lpct">0 %</div>
+</div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="mark">CW</span><span><b>CW Maçonnerie inc.</b><small>Rive-Sud · Montréal</small></span></a>
+    <nav>
+      <a href="#services">Services</a><a href="#processus">Processus</a><a href="#ambiance">Ambiance</a><a href="#projet">Mon projet</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="tel" href="tel:+14384975334">438 497-5334</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-in">
+        <span class="badge"><i></i> Entrepreneur en maçonnerie — licence RBQ 5829-8894-01</span>
+        <h1>La brique, le bloc, la pierre — <em>posés comme il faut.</em></h1>
+        <p class="lead">Ouvertures de portes et de fenêtres, fermeture d'ouvertures et travaux de maçonnerie résidentiels et commerciaux, sur la Rive-Sud et à Montréal.</p>
+        <div class="cta">
+          <a class="btn btn-brick" href="#projet">Décrire mon projet</a>
+          <a class="btn btn-ghost" href="tel:+14384975334">Appeler le 438 497-5334</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><b>Rive-Sud</b><span>et Montréal desservis</span></div>
+          <div class="hstat"><b>RBQ</b><span>licence 5829-8894-01</span></div>
+          <div class="hstat"><b>La Prairie</b><span>base de l'entreprise</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Nos services</span>
+        <h2>Des ouvertures propres, des murs qui durent</h2>
+        <p>Chaque mur de maçonnerie porte sa charge. On ouvre, on ferme et on répare en respectant la structure — et la finition que vos voisins vont voir pendant des décennies.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc reveal">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="15.5" cy="12" r="1.1"/></svg></div>
+          <h3>Ouverture de porte</h3>
+          <p>Créer une nouvelle entrée dans un mur de brique ou de bloc : découpe nette, linteau adapté et finition assortie à l'existant.</p>
+          <ul><li>Portes d'entrée et de jardin</li><li>Ouvertures agrandies</li><li>Finition des jambages</li></ul>
+        </article>
+        <article class="svc reveal">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M12 4v16M4 12h16"/></svg></div>
+          <h3>Ouverture de fenêtre</h3>
+          <p>Plus de lumière, sans fragiliser le mur. Ouverture dimensionnée, appui et allège soignés, étanchéité pensée dès le départ.</p>
+          <ul><li>Nouvelles fenêtres</li><li>Agrandissement d'ouvertures</li><li>Allèges et appuis</li></ul>
+        </article>
+        <article class="svc reveal">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18M8 4v4M16 4v4M12 8v8M6 16v4M18 16v4"/></svg></div>
+          <h3>Fermeture d'ouvertures</h3>
+          <p>Ancienne fenêtre, sortie de climatiseur ou porte devenue inutile : on referme en brique ou en bloc, aligné et invisible.</p>
+          <ul><li>Fermeture de fenêtres</li><li>Sorties de climatisation</li><li>Raccord de parement</li></ul>
+        </article>
+        <article class="svc reveal">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-9.5 9.5a2.1 2.1 0 0 1-3-3L17 7"/><path d="M13 5l6 6M5 15l4 4"/></svg></div>
+          <h3>Réparation de maçonnerie</h3>
+          <p>Briques fissurées, joints fatigués, sections à reprendre : on redonne au mur son étanchéité et son allure d'origine.</p>
+          <ul><li>Remplacement de briques</li><li>Reprise de sections</li><li>Entretien préventif</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="processus">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Comment ça se passe</span>
+        <h2>Du premier appel au mur terminé</h2>
+        <p>Un chantier de maçonnerie bien mené, c'est surtout de la préparation. Voici le déroulement type d'un projet avec CW.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="num">01</div><h3>Visite et évaluation</h3><p>On regarde le mur, la structure et l'accès au chantier pour proposer la bonne approche, sans surprises.</p></div>
+        <div class="step reveal"><div class="num">02</div><h3>Soumission claire</h3><p>Les travaux, les matériaux et les étapes sont détaillés avant de commencer. Vous savez exactement ce qui sera fait.</p></div>
+        <div class="step reveal"><div class="num">03</div><h3>Travaux soignés</h3><p>Découpe, pose et finition exécutées proprement, avec protection des surfaces et nettoyage du chantier.</p></div>
+        <div class="step reveal"><div class="num">04</div><h3>Résultat durable</h3><p>Un mur solide, étanche et harmonieux avec le reste du bâtiment — fait pour traverser les hivers d'ici.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ambiance">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Exemples d'ambiance</span>
+        <h2>L'allure que peut prendre votre projet</h2>
+        <p>Textures et finitions typiques des travaux de maçonnerie que nous réalisons.</p>
+      </div>
+      <div class="gal">
+        <figure class="gcard reveal"><div class="scene scene-brick"></div><figcaption><b>Parement de brique</b><span>Exemple d'ambiance — brique rouge classique</span></figcaption></figure>
+        <figure class="gcard reveal"><div class="scene scene-door"></div><figcaption><b>Nouvelle ouverture</b><span>Exemple d'ambiance — entrée cintrée</span></figcaption></figure>
+        <figure class="gcard reveal"><div class="scene scene-stone"></div><figcaption><b>Pierre naturelle</b><span>Exemple d'ambiance — moellons et joints</span></figcaption></figure>
+        <figure class="gcard reveal"><div class="scene scene-wall"></div><figcaption><b>Bloc architectural</b><span>Exemple d'ambiance — bloc de béton fini</span></figcaption></figure>
+      </div>
+      <p class="amb-note">Images d'ambiance générées pour illustrer les finitions possibles — vos photos de chantier prendront leur place ici.</p>
+    </div>
+  </section>
+
+  <section id="projet" style="padding-top:10px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Simulateur de projet</span>
+        <h2>Préparez votre demande en 30 secondes</h2>
+        <p>Choisissez le type de travaux et l'ampleur approximative : on vous prépare un résumé clair à nous transmettre.</p>
+      </div>
+      <div class="sim reveal">
+        <div>
+          <h3>Votre projet</h3>
+          <p class="sub">Aucun engagement — juste de quoi arriver préparé à la visite.</p>
+          <div class="field">
+            <label>Type de travaux</label>
+            <div class="chips" id="chipsType">
+              <button type="button" class="chip on" data-v="Ouverture de porte">Ouverture de porte</button>
+              <button type="button" class="chip" data-v="Ouverture de fenêtre">Ouverture de fenêtre</button>
+              <button type="button" class="chip" data-v="Fermeture d'ouverture">Fermeture d'ouverture</button>
+              <button type="button" class="chip" data-v="Réparation de maçonnerie">Réparation</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Matériau du mur</label>
+            <div class="chips" id="chipsMat">
+              <button type="button" class="chip on" data-v="Brique">Brique</button>
+              <button type="button" class="chip" data-v="Bloc de béton">Bloc de béton</button>
+              <button type="button" class="chip" data-v="Pierre">Pierre</button>
+              <button type="button" class="chip" data-v="À déterminer">À déterminer</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Superficie approximative : <span class="range-val" id="surfVal">20 pi²</span></label>
+            <input type="range" id="surf" min="4" max="200" value="20" step="2">
+          </div>
+          <div class="field">
+            <label>Secteur</label>
+            <div class="chips" id="chipsZone">
+              <button type="button" class="chip on" data-v="Rive-Sud">Rive-Sud</button>
+              <button type="button" class="chip" data-v="Montréal">Montréal</button>
+              <button type="button" class="chip" data-v="Autre secteur">Autre</button>
+            </div>
+          </div>
+        </div>
+        <aside class="sim-out">
+          <h4>Résumé de la demande</h4>
+          <div class="row"><span>Travaux</span><b id="outType">Ouverture de porte</b></div>
+          <div class="row"><span>Matériau</span><b id="outMat">Brique</b></div>
+          <div class="row"><span>Superficie</span><b id="outSurf">20 pi²</b></div>
+          <div class="row"><span>Secteur</span><b id="outZone">Rive-Sud</b></div>
+          <p id="outNote">Une ouverture de porte dans la brique demande un linteau bien dimensionné : la visite permettra de confirmer la structure en place.</p>
+          <a class="btn btn-brick" href="#contact" id="simCta">Envoyer cette demande</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Territoire desservi</span>
+        <h2>Rive-Sud et Montréal</h2>
+        <p>Basés à La Prairie, nous nous déplaçons sur la Rive-Sud et dans le Grand Montréal.</p>
+      </div>
+      <div class="zones reveal">
+        <span class="zone hot">La Prairie</span><span class="zone">Brossard</span><span class="zone">Longueuil</span><span class="zone">Saint-Hubert</span><span class="zone">Candiac</span><span class="zone">Saint-Constant</span><span class="zone">Châteauguay</span><span class="zone">Montréal</span><span class="zone">Verdun</span><span class="zone">LaSalle</span><span class="zone">Saint-Léonard</span><span class="zone">Anjou</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="wrap contact-grid">
+      <div class="info-card reveal">
+        <h3>Parlez-nous de votre mur</h3>
+        <div class="line"><div><small>Téléphone</small><b><a href="tel:+14384975334">438 497-5334</a></b></div></div>
+        <div class="line"><div><small>Entreprise</small><b>CW Maçonnerie inc.</b></div></div>
+        <div class="line"><div><small>Base</small><b>La Prairie — Rive-Sud et Montréal</b></div></div>
+        <div class="line"><div><small>Licence RBQ</small><b>5829-8894-01</b></div></div>
+        <div class="line"><div><small>Instagram</small><b>@cw_maconnerie</b></div></div>
+      </div>
+      <form class="demo reveal" id="demoForm">
+        <h3>Demande de soumission</h3>
+        <div class="frow">
+          <label>Nom<input type="text" name="nom" placeholder="Votre nom" required></label>
+          <label>Téléphone<input type="tel" name="tel" placeholder="514 000-0000" required></label>
+        </div>
+        <div class="frow">
+          <label>Type de travaux
+            <select name="type" id="formType">
+              <option>Ouverture de porte</option><option>Ouverture de fenêtre</option>
+              <option>Fermeture d'ouverture</option><option>Réparation de maçonnerie</option><option>Autre projet</option>
+            </select>
+          </label>
+          <label>Ville<input type="text" name="ville" placeholder="Ex. : Brossard"></label>
+        </div>
+        <label>Détails du projet<textarea name="msg" id="formMsgText" rows="4" placeholder="Décrivez le mur, l'ouverture souhaitée, l'échéancier..."></textarea></label>
+        <div id="formMsg">Merci ! Ceci est une maquette de démonstration : le formulaire n'est pas encore branché. En production, votre demande arriverait directement chez CW Maçonnerie.</div>
+        <button class="btn btn-brick" type="submit">Envoyer ma demande</button>
+        <p class="form-note">Formulaire de démonstration — aucune donnée n'est transmise pour le moment.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><b>CW Maçonnerie inc.</b><p>Maçonnerie résidentielle et commerciale<br>Rive-Sud et Montréal</p></div>
+      <div><p><a href="tel:+14384975334">438 497-5334</a><br>Licence RBQ 5829-8894-01<br>Instagram : @cw_maconnerie</p></div>
+    </div>
+    <p class="small">Maquette de démonstration préparée pour CW Maçonnerie inc. — contenu et visuels à valider avant mise en ligne.</p>
+  </div>
+</footer>
+
+<div class="callbar"><a href="tel:+14384975334">Appeler CW Maçonnerie — 438 497-5334</a></div>
+
+<script>
+(function(){
+  "use strict";
+  /* Loading screen : pose des briques */
+  var wall=document.getElementById("brickwall"),i;
+  for(i=0;i<24;i++){var b=document.createElement("i");b.style.animationDelay=(i*45)+"ms";wall.appendChild(b);}
+  var fill=document.getElementById("lfill"),pct=document.getElementById("lpct"),loader=document.getElementById("loader"),p=0;
+  var tick=setInterval(function(){
+    p=Math.min(100,p+Math.random()*16+6);
+    fill.style.width=p+"%";pct.textContent=Math.floor(p)+" %";
+    if(p>=100){clearInterval(tick);setTimeout(function(){loader.classList.add("done");},380);}
+  },130);
+  setTimeout(function(){loader.classList.add("done");},3400);
+
+  /* Header */
+  var hdr=document.getElementById("hdr");
+  window.addEventListener("scroll",function(){hdr.classList.toggle("scrolled",window.scrollY>40);},{passive:true});
+
+  /* Reveal on scroll */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+
+  /* Simulateur */
+  var notes={
+    "Ouverture de porte":"Une ouverture de porte demande un linteau bien dimensionné : la visite permettra de confirmer la structure en place.",
+    "Ouverture de fenêtre":"Pour une fenêtre, l'appui et l'étanchéité du pourtour font toute la différence à long terme.",
+    "Fermeture d'ouverture":"Fermer une ouverture, c'est aussi assortir la brique et le mortier pour que la reprise disparaisse dans le mur.",
+    "Réparation de maçonnerie":"Une réparation ciblée tôt évite que l'eau s'infiltre et dégrade le reste du parement."
+  };
+  var state={type:"Ouverture de porte",mat:"Brique",surf:20,zone:"Rive-Sud"};
+  function render(){
+    document.getElementById("outType").textContent=state.type;
+    document.getElementById("outMat").textContent=state.mat;
+    document.getElementById("outSurf").textContent=state.surf+" pi²";
+    document.getElementById("outZone").textContent=state.zone;
+    document.getElementById("surfVal").textContent=state.surf+" pi²";
+    document.getElementById("outNote").textContent=notes[state.type]||"";
+    var sel=document.getElementById("formType");
+    for(var j=0;j<sel.options.length;j++){if(sel.options[j].text===state.type){sel.selectedIndex=j;break;}}
+    document.getElementById("formMsgText").value="Projet : "+state.type+" — mur en "+state.mat.toLowerCase()+", environ "+state.surf+" pi², secteur "+state.zone+".";
+  }
+  function bindChips(id,key){
+    var box=document.getElementById(id);
+    box.addEventListener("click",function(e){
+      var btn=e.target.closest(".chip");if(!btn)return;
+      box.querySelectorAll(".chip").forEach(function(c){c.classList.remove("on");});
+      btn.classList.add("on");state[key]=btn.getAttribute("data-v");render();
+    });
+  }
+  bindChips("chipsType","type");bindChips("chipsMat","mat");bindChips("chipsZone","zone");
+  document.getElementById("surf").addEventListener("input",function(e){state.surf=parseInt(e.target.value,10);render();});
+  render();
+
+  /* Formulaire démo (non branché) */
+  document.getElementById("demoForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    document.getElementById("formMsg").style.display="block";
+  });
+})();
+</script>
+</body>
+</html>
