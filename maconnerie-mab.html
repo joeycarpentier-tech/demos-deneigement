@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maçonnerie MAB — Brique, pierre et pierre naturelle à Montréal</title>
+<meta name="description" content="Maçonnerie MAB : maçonnerie résidentielle haut de gamme à Montréal : brique, pierre et pierre naturelle, de père en fils.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#faf6f0;--ink:#26201c;--accent:#b0512f;--accent2:#e8a87c;--card:#ffffff;--muted:#6b5f55}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+#loader{position:fixed;inset:0;background:#211a16;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .7s ease,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+.loader-logo{font-size:clamp(28px,7vw,52px);font-weight:800;letter-spacing:.04em;color:#fff;text-align:center;padding:0 20px}
+.loader-logo span{color:var(--accent)}
+.loader-bar{width:min(260px,70vw);height:4px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden}
+.loader-bar i{display:block;height:100%;width:0;background:var(--accent);animation:load 1.3s ease forwards}
+@keyframes load{to{width:100%}}
+.loader-sub{color:rgba(255,255,255,.75);font-size:14px;letter-spacing:.18em;text-transform:uppercase}
+header{position:sticky;top:0;z-index:50;background:rgba(250,246,240,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+.logo{font-weight:800;font-size:20px;letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.nav nav{display:flex;gap:22px}
+.nav nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;opacity:.85}
+.nav nav a:hover{opacity:1;color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:700;border:none;cursor:pointer;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.hero{position:relative;color:#fff;background:linear-gradient(rgba(10,10,12,.62),rgba(10,10,12,.45)),url('https://images.unsplash.com/photo-1605146769289-440113cc3d00?auto=format&fit=crop&w=1100&q=80') center/cover no-repeat;padding:96px 0 84px}
+.hero-in{max-width:760px}
+.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:13px;font-weight:700;color:var(--accent2);margin-bottom:16px}
+.hero h1{font-size:clamp(34px,6.5vw,58px);line-height:1.12;margin-bottom:18px}
+.hero p{font-size:clamp(16px,2.4vw,20px);opacity:.94;margin-bottom:30px;max-width:640px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:38px}
+.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600}
+section{padding:72px 0}
+h2{font-size:clamp(26px,4.5vw,40px);line-height:1.2;margin-bottom:14px}
+.lead{color:var(--muted);max-width:680px;margin-bottom:40px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border-radius:18px;padding:28px 24px;box-shadow:0 6px 24px rgba(0,0,0,.06);border-top:4px solid var(--accent)}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15px}
+.num{font-size:13px;font-weight:800;letter-spacing:.2em;color:var(--accent);margin-bottom:12px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.story img{width:100%;height:100%;min-height:300px;object-fit:cover;border-radius:20px}
+.story p{color:var(--muted);margin-bottom:16px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.gal figure{border-radius:16px;overflow:hidden;position:relative}
+.gal img{width:100%;height:230px;object-fit:cover;display:block;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;color:#fff;font-size:14px;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.ba{position:relative;border-radius:20px;overflow:hidden;max-width:860px;margin:0 auto;box-shadow:0 14px 40px rgba(0,0,0,.18)}
+.ba img{width:100%;height:420px;object-fit:cover;display:block}
+.ba .after{position:absolute;inset:0;overflow:hidden}
+.ba .after img{position:absolute;inset:0}
+.ba .before-img{filter:grayscale(.85) brightness(.72) contrast(.92)}
+.ba input[type=range]{position:absolute;left:20px;right:20px;bottom:22px;width:calc(100% - 40px);accent-color:var(--accent);height:28px;cursor:pointer}
+.ba .tag{position:absolute;top:16px;background:rgba(0,0,0,.62);color:#fff;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.sim{background:var(--card);border-radius:20px;padding:34px 28px;box-shadow:0 6px 24px rgba(0,0,0,.06);display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.sim label{display:block;font-weight:700;margin:18px 0 8px}
+.sim select,.sim input[type=range]{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px;accent-color:var(--accent)}
+.sim-out{background:#211a16;color:#fff;border-radius:16px;padding:26px}
+.sim-out h3{margin-bottom:12px;color:var(--accent2)}
+.sim-out p{opacity:.92;margin-bottom:10px}
+form.demo{background:var(--card);border-radius:20px;padding:34px 28px;box-shadow:0 6px 24px rgba(0,0,0,.06);max-width:720px;margin:0 auto}
+form.demo label{display:block;font-weight:700;margin:16px 0 6px}
+form.demo input,form.demo select,form.demo textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #ccc;font-size:16px;font-family:inherit}
+#formMsg{margin-top:16px;font-weight:700;color:var(--accent);display:none}
+footer{background:#211a16;color:#fff;padding:52px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+footer a{color:var(--accent2);text-decoration:none;font-weight:700}
+footer p{opacity:.85;font-size:15px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:760px){.nav nav{display:none}.story,.sim{grid-template-columns:1fr}.ba img{height:300px}section{padding:52px 0}.hero{padding:64px 0 56px}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="loader-logo">Maçonnerie <span>MAB</span></div><div class="loader-bar"><i></i></div><div class="loader-sub">Brique par brique</div></div>
+<header><div class="wrap nav"><div class="logo">Maçonnerie <span>MAB</span></div><nav><a href="#services">Services</a><a href="#apropos">À propos</a><a href="#galerie">Galerie</a><a href="#projet">Votre projet</a></nav><a class="btn" href="tel:+15148042192">514 804-2192</a></div></header>
+<div class="hero"><div class="wrap"><div class="hero-in">
+<div class="eyebrow">Montréal — Maçonnerie résidentielle</div>
+<h1>Des façades qui traversent les générations</h1>
+<p>Brique, pierre et pierre naturelle, posées avec des décennies de savoir-faire transmis de père en fils. Un travail minutieux, une attention à chaque détail, pour un résultat durable.</p>
+<div class="hero-cta"><a class="btn" href="#projet">Demander une soumission</a><a class="btn ghost" href="tel:+15148042192">Appeler : 514 804-2192</a></div>
+<div class="badges"><span class="badge">Entreprise familiale</span><span class="badge">Brique · Pierre · Pierre naturelle</span><span class="badge">Soumissions gratuites</span><span class="badge">Projets 2027 : réservez tôt</span></div>
+</div></div></div>
+<section id="services"><div class="wrap reveal">
+<h2>Notre savoir-faire</h2><p class="lead">De la restauration d'une façade montréalaise à la construction neuve, chaque projet est traité comme une signature de famille.</p>
+<div class="grid"><div class="card"><div class="num">01</div><h3>Façades en brique</h3><p>Nouvelle vie pour les façades de brique : pose, réparation et restauration dans le respect du caractère de votre maison.</p></div><div class="card"><div class="num">02</div><h3>Pierre et pierre naturelle</h3><p>Parements de pierre et de pierre naturelle pour une allure haut de gamme qui dure.</p></div><div class="card"><div class="num">03</div><h3>Réparations majeures</h3><p>Rejointoiement, sections endommagées, rénovations majeures : on redonne solidité et beauté à votre maçonnerie.</p></div><div class="card"><div class="num">04</div><h3>Nouvelles constructions</h3><p>Maçonnerie complète pour constructions neuves résidentielles, du premier rang à la finition.</p></div><div class="card"><div class="num">05</div><h3>Restauration résidentielle</h3><p>Le souci du détail sur les maisons de Montréal, comme notre chantier récent à Notre-Dame-de-Grâce.</p></div><div class="card"><div class="num">06</div><h3>Soumission et réservation</h3><p>Écrivez-nous pour une soumission gratuite et réserver votre place : la saison se remplit vite.</p></div></div>
+</div></section>
+<section id="apropos" style="background:#f1e7db"><div class="wrap story reveal">
+<img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance — Maçonnerie MAB">
+<div><h2>Une histoire de famille, brique par brique</h2><p>Notre père a appris le métier de son propre père au Salvador, puis l'a perfectionné ici, au Canada. Aujourd'hui, c'est en famille que nous posons chaque brique à Montréal.</p><p>Plus que de la maçonnerie, c'est une tradition et une passion transmises de génération en génération — et ça paraît dans le résultat, chantier après chantier.</p><a class="btn" href="#projet">Parler de votre projet</a></div>
+</div></section>
+<section id="galerie"><div class="wrap reveal">
+<h2>Exemples d'ambiance</h2><p class="lead">Le genre de façades et de finitions qui inspirent nos projets résidentiels à Montréal.</p>
+<div class="gal"><figure><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance : Façade résidentielle classique" loading="lazy"><figcaption>Façade résidentielle classique</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance : Résidence haut de gamme" loading="lazy"><figcaption>Résidence haut de gamme</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance : Construction neuve" loading="lazy"><figcaption>Construction neuve</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance : Maison de quartier soignée" loading="lazy"><figcaption>Maison de quartier soignée</figcaption></figure></div>
+<p class="note">Photos d'ambiance à titre d'exemple seulement — vos vraies photos de chantiers prendraient leur place sur le site final.</p>
+</div></section>
+<section style="background:#f1e7db"><div class="wrap reveal">
+<h2 style="text-align:center">Avant / après : une façade qui revit</h2><p class="lead" style="margin-left:auto;margin-right:auto;text-align:center">Glissez le curseur pour voir la différence qu'un travail soigné peut faire.</p>
+<div class="ba"><img class="before-img" src="https://images.unsplash.com/photo-1605146769289-440113cc3d00?auto=format&fit=crop&w=1100&q=80" alt="Avant — exemple d'ambiance"><div class="after" id="baAfter"><img src="https://images.unsplash.com/photo-1605146769289-440113cc3d00?auto=format&fit=crop&w=1100&q=80" alt="Après — exemple d'ambiance"></div><span class="tag" style="left:16px">Avant</span><span class="tag" style="right:16px">Après</span><input type="range" id="baRange" min="0" max="100" value="55" aria-label="Comparer avant et après"></div>
+</div></section>
+<section><div class="wrap reveal">
+<h2>Visualisez votre projet de maçonnerie</h2><p class="lead">Répondez à deux questions pour visualiser l'ampleur de votre projet. La soumission exacte se fait toujours après une visite ou un échange.</p>
+<div class="sim"><div>
+<label for="simService">Type de projet</label><select id="simService"><option value="facade">Façade en brique</option><option value="pierre">Pierre / pierre naturelle</option><option value="reparation">Réparation majeure</option><option value="neuf">Nouvelle construction</option></select>
+<label for="simSize">Ampleur du projet : <span id="simSizeVal">moyen</span></label><input type="range" id="simSize" min="1" max="3" step="1" value="2">
+</div><div class="sim-out"><h3>Votre projet en un coup d'œil</h3><p id="simText"></p><p>Prochaine étape : un échange rapide pour confirmer les détails et réserver votre place.</p><a class="btn" href="#projet">Demander ma soumission</a></div></div>
+</div></section>
+<section id="projet" style="background:#f1e7db"><div class="wrap reveal">
+<h2 style="text-align:center">Demandez votre soumission gratuite</h2><p class="lead" style="margin-left:auto;margin-right:auto;text-align:center">Projets résidentiels et rénovations majeures à Montréal. Écrivez-nous pour une soumission gratuite — les places pour la prochaine saison partent tôt.</p>
+<form class="demo" id="demoForm">
+<label for="fNom">Nom</label><input id="fNom" required placeholder="Votre nom">
+<label for="fTel">Téléphone</label><input id="fTel" type="tel" required placeholder="514 000-0000">
+<label for="fService">Service recherché</label><select id="fService"><option value="facade">Façade en brique</option><option value="pierre">Pierre / pierre naturelle</option><option value="reparation">Réparation majeure</option><option value="neuf">Nouvelle construction</option></select>
+<label for="fMsg">Décrivez votre projet</label><textarea id="fMsg" rows="4" placeholder="Secteur, type de travaux, échéancier souhaité..."></textarea>
+<p style="margin-top:20px"><button class="btn" type="submit">Envoyer ma demande</button></p>
+<p id="formMsg">Merci! Ceci est une maquette de démonstration — le formulaire final serait branché directement sur votre courriel.</p>
+</form>
+</div></section>
+<footer><div class="wrap">
+<div><div class="logo" style="color:#fff;margin-bottom:10px">Maçonnerie <span>MAB</span></div><p>Maçonnerie résidentielle haut de gamme à Montréal.<br>Brique, pierre et pierre naturelle, de père en fils.</p></div>
+<div><p><a href="tel:+15148042192">514 804-2192</a></p><p><a href="mailto:maconneriemab@gmail.com">maconneriemab@gmail.com</a><br>Montréal, Québec</p></div>
+</div></footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('done');},1400);});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+var ba=document.getElementById('baRange'),after=document.getElementById('baAfter');
+function setBA(){after.style.clipPath='inset(0 0 0 '+ba.value+'%)';}
+ba.addEventListener('input',setBA);setBA();
+var sizes=['','petit','moyen','grand'];
+var simData={"facade":["Petite section de façade : idéal pour corriger une zone précise et protéger la structure.","Façade complète d'une maison : le projet signature, du démontage à la finition.","Grande façade ou plex montréalais : un chantier d'envergure, planifié par étapes."],"pierre":["Accent de pierre : entrée, cheminée ou section décorative qui change tout.","Parement de pierre sur une façade : allure haut de gamme et durable.","Pierre naturelle sur l'ensemble du bâtiment : le projet prestige, réservé tôt dans la saison."],"reparation":["Réparation ciblée : on stoppe la détérioration avant qu'elle s'étende.","Plusieurs sections à reprendre : rejointoiement et remplacement de briques endommagées.","Rénovation majeure de maçonnerie : on repart sur des bases solides pour des décennies."],"neuf":["Petit bâtiment ou agrandissement : maçonnerie neuve aux standards de la famille.","Maison neuve complète : brique ou pierre, du premier rang au couronnement.","Projet résidentiel d'envergure : réservation à l'avance recommandée, la saison se remplit vite."]};
+function setSim(){
+  var s=document.getElementById('simService').value;
+  var z=parseInt(document.getElementById('simSize').value,10);
+  document.getElementById('simSizeVal').textContent=sizes[z];
+  document.getElementById('simText').textContent=simData[s][z-1];
+}
+document.getElementById('simService').addEventListener('change',setSim);
+document.getElementById('simSize').addEventListener('input',setSim);
+setSim();
+document.getElementById('demoForm').addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('formMsg').style.display='block';});
+</script>
+</body>
+</html>
