@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Céramique Pro-Tech inc. — Salle de bain, cuisine, plancher chauffant | Terrebonne</title>
+<meta name="description" content="Pose de céramique, salle de bain, cuisine et plancher chauffant. Grande région de Montréal, Laval et Rive-Nord. RBQ 5788-5899-01.">
+<style>
+:root{--ink:#182026;--paper:#f4f1ea;--terra:#b4552d;--terra2:#d97b4a;--stone:#e7dfd2;--mut:#5c665f;--card:#fffdf8;--line:#ddd3c2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+.sans{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+#loader{position:fixed;inset:0;background:#141a1f;color:#f4f1ea;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s,visibility .6s;text-align:center;padding:24px}
+#loader.done{opacity:0;visibility:hidden}
+.tilemark{width:74px;height:74px;display:grid;grid-template-columns:1fr 1fr;gap:5px;animation:tilepulse 1.4s ease-in-out infinite}
+.tilemark span{background:var(--terra);border-radius:4px}
+.tilemark span:nth-child(2){background:#e7dfd2}.tilemark span:nth-child(3){background:#e7dfd2}.tilemark span:nth-child(4){background:var(--terra2)}
+@keyframes tilepulse{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(90deg) scale(.92)}}
+#loader h1{font-size:clamp(26px,6vw,42px);letter-spacing:.04em;font-weight:600}
+#loader p{font-family:-apple-system,'Segoe UI',sans-serif;letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:#cbbfa9}
+.loadbar{width:min(280px,70vw);height:3px;background:#333d44;border-radius:3px;overflow:hidden}
+.loadbar i{display:block;height:100%;width:0;background:var(--terra2);animation:fill 1.5s ease forwards}
+@keyframes fill{to{width:100%}}
+header{position:sticky;top:0;z-index:50;background:rgba(244,241,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.logo .tilemark{width:36px;height:36px;animation:none;gap:3px}
+.logo b{font-size:19px;letter-spacing:.02em;display:block;line-height:1.15}
+.logo small{font-family:-apple-system,'Segoe UI',sans-serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--terra)}
+nav{display:flex;gap:22px;font-family:-apple-system,'Segoe UI',sans-serif;font-size:14px}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--terra)}
+.callbtn{background:var(--terra);color:#fff!important;padding:10px 18px;border-radius:999px;font-weight:600;white-space:nowrap}
+@media(max-width:760px){nav a:not(.callbtn){display:none}}
+.hero{position:relative;color:#fff;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(16,20,24,.88) 20%,rgba(16,20,24,.45) 65%,rgba(16,20,24,.15))}
+.hero-in{position:relative;z-index:2;padding:96px 0 84px;max-width:680px}
+.kicker{font-family:-apple-system,'Segoe UI',sans-serif;letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:#f0c9ae;margin-bottom:18px}
+.hero h2{font-size:clamp(38px,7vw,64px);line-height:1.05;font-weight:600;margin-bottom:20px}
+.hero h2 em{color:var(--terra2);font-style:italic}
+.hero p{font-size:18px;color:#e9e2d4;max-width:540px;margin-bottom:30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;font-family:-apple-system,'Segoe UI',sans-serif}
+.btn{display:inline-block;padding:15px 28px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-a{background:var(--terra);color:#fff}
+.btn-b{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px;font-family:-apple-system,'Segoe UI',sans-serif;font-size:12.5px}
+.badges span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;color:#f0e9db}
+section{padding:78px 0}
+.sec-k{font-family:-apple-system,'Segoe UI',sans-serif;letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:var(--terra);margin-bottom:12px}
+h3.title{font-size:clamp(30px,5vw,44px);line-height:1.12;font-weight:600;margin-bottom:16px}
+.lead{color:var(--mut);max-width:640px;font-size:17px;margin-bottom:42px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 26px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(24,32,38,.12)}
+.card .num{font-family:-apple-system,'Segoe UI',sans-serif;color:var(--terra);font-weight:700;font-size:13px;letter-spacing:.2em;margin-bottom:14px}
+.card h4{font-size:21px;margin-bottom:10px;font-weight:600}
+.card p{color:var(--mut);font-size:15.5px}
+.dark{background:#141a1f;color:#f4f1ea}
+.dark .lead{color:#b9c0b8}
+.sim{background:#1d252c;border:1px solid #333f48;border-radius:22px;padding:34px 28px}
+.sim h4{font-family:-apple-system,'Segoe UI',sans-serif;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#f0c9ae;margin:22px 0 12px}
+.sim h4:first-child{margin-top:0}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:-apple-system,'Segoe UI',sans-serif;background:transparent;color:#e9e2d4;border:1.5px solid #46525b;border-radius:999px;padding:10px 18px;cursor:pointer;font-size:14.5px;transition:all .2s}
+.chip:hover{border-color:var(--terra2)}
+.chip.on{background:var(--terra);border-color:var(--terra);color:#fff}
+.sim-out{margin-top:28px;background:#141a1f;border-left:4px solid var(--terra2);border-radius:10px;padding:20px 22px;font-size:16.5px;color:#e9e2d4;min-height:76px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.gal figure{border-radius:18px;overflow:hidden;position:relative}
+.gal img{width:100%;height:280px;object-fit:cover;display:block;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;background:linear-gradient(transparent,rgba(16,20,24,.85));color:#fff;font-family:-apple-system,'Segoe UI',sans-serif;font-size:13.5px}
+.note{font-family:-apple-system,'Segoe UI',sans-serif;font-size:13px;color:var(--mut);margin-top:16px}
+.ba{position:relative;border-radius:22px;overflow:hidden;max-width:860px;margin:0 auto}
+.ba img{width:100%;height:min(480px,62vw);object-fit:cover;display:block}
+.ba .after{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.ba .tag{position:absolute;top:16px;font-family:-apple-system,'Segoe UI',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;background:rgba(16,20,24,.72);color:#fff;padding:7px 14px;border-radius:999px;z-index:3}
+.ba .tag.l{left:16px}.ba .tag.r{right:16px}
+.ba input[type=range]{position:absolute;left:20px;right:20px;bottom:20px;width:calc(100% - 40px);z-index:4;accent-color:var(--terra);height:28px;cursor:ew-resize}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;counter-reset:st}
+.step{padding:28px 24px;border-top:3px solid var(--terra);background:var(--card);border-radius:0 0 16px 16px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.step b{font-family:-apple-system,'Segoe UI',sans-serif;display:block;margin-bottom:8px;font-size:16px}
+.step p{color:var(--mut);font-size:15px}
+.zones{display:flex;gap:10px;flex-wrap:wrap;font-family:-apple-system,'Segoe UI',sans-serif}
+.zones span{background:var(--stone);border-radius:999px;padding:9px 18px;font-size:14px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px}
+.faq p{color:var(--mut);margin-top:10px;font-size:15.5px}
+.formwrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+@media(max-width:820px){.formwrap{grid-template-columns:1fr}}
+form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px 28px;font-family:-apple-system,'Segoe UI',sans-serif}
+form label{display:block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:16px 0 7px}
+form label:first-child{margin-top:0}
+form input,form select,form textarea{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:11px;font-size:15.5px;background:#fff;font-family:inherit}
+form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--terra2);border-color:transparent}
+form button{margin-top:24px;width:100%;background:var(--terra);color:#fff;border:none;padding:16px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer}
+#formmsg{display:none;margin-top:16px;background:#eef4ec;border:1px solid #b9d2b2;color:#33512e;border-radius:11px;padding:14px 16px;font-size:14.5px}
+footer{background:#141a1f;color:#b9c0b8;padding:52px 0 110px;font-family:-apple-system,'Segoe UI',sans-serif;font-size:14.5px}
+footer b{color:#f4f1ea;font-family:Georgia,serif;font-size:19px}
+footer a{color:#f0c9ae;text-decoration:none}
+.floatcall{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--terra);color:#fff;text-decoration:none;font-family:-apple-system,'Segoe UI',sans-serif;font-weight:700;padding:15px 24px;border-radius:999px;box-shadow:0 14px 30px rgba(180,85,45,.4)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.vis{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <div class="tilemark"><span></span><span></span><span></span><span></span></div>
+  <h1>Céramique Pro-Tech</h1>
+  <p>Salle de bain · Cuisine · Plancher chauffant</p>
+  <div class="loadbar"><i></i></div>
+</div>
+
+<header>
+  <div class="wrap hbar">
+    <a class="logo" href="#">
+      <span class="tilemark"><span></span><span></span><span></span><span></span></span>
+      <span><b>Céramique Pro-Tech inc.</b><small>Terrebonne · RBQ 5788-5899-01</small></span>
+    </a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#projet">Votre projet</a>
+      <a href="#galerie">Inspirations</a>
+      <a href="#contact">Contact</a>
+      <a class="callbtn" href="tel:+14509490929">450-949-0929</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <img class="bg" src="https://images.unsplash.com/photo-1620626011761-996317b8d101?q=80&w=1600&auto=format&fit=crop" alt="Salle de bain en céramique, exemple d'ambiance">
+  <div class="wrap">
+    <div class="hero-in">
+      <p class="kicker">Grande région de Montréal · Laval · Rive-Nord</p>
+      <h2>La céramique posée <em>comme il faut</em>, du premier carreau au dernier joint.</h2>
+      <p>Salles de bain, cuisines et planchers chauffants réalisés par une équipe licenciée RBQ, basée à Terrebonne et active partout dans la grande région de Montréal.</p>
+      <div class="cta">
+        <a class="btn btn-a" href="#contact">Demander une soumission</a>
+        <a class="btn btn-b" href="#projet">Composer mon projet</a>
+      </div>
+      <div class="badges">
+        <span>Licence RBQ 5788-5899-01</span>
+        <span>Salle de bain</span>
+        <span>Cuisine</span>
+        <span>Plancher chauffant</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <p class="sec-k reveal">Nos services</p>
+    <h3 class="title reveal">Trois spécialités, une même exigence de finition.</h3>
+    <p class="lead reveal">De la douche en céramique au dosseret de cuisine, chaque surface est préparée, nivelée et posée avec soin pour durer des années.</p>
+    <div class="grid">
+      <article class="card reveal"><p class="num">01</p><h4>Salle de bain</h4><p>Douches en céramique, planchers, murs et contours de bain. Une pose étanche et des joints nets, pensés pour l'humidité du quotidien.</p></article>
+      <article class="card reveal"><p class="num">02</p><h4>Cuisine</h4><p>Dosserets et planchers de cuisine en céramique ou en porcelaine, alignés avec vos armoires et vos comptoirs pour un rendu propre et cohérent.</p></article>
+      <article class="card reveal"><p class="num">03</p><h4>Plancher chauffant</h4><p>Installation de planchers chauffants sous céramique : le confort d'un plancher chaud dès la sortie de la douche, hiver comme été.</p></article>
+      <article class="card reveal"><p class="num">04</p><h4>Pose et finition</h4><p>Préparation des surfaces, membranes, nivellement et coulis. Les détails qu'on ne voit pas sont ceux qui font tenir le travail dans le temps.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="projet">
+  <div class="wrap">
+    <p class="sec-k reveal">Simulateur de projet</p>
+    <h3 class="title reveal">Décrivez votre projet en trois choix.</h3>
+    <p class="lead reveal">Sélectionnez la pièce, la surface et le style visé : on vous résume le projet à discuter lors de la soumission.</p>
+    <div class="sim reveal">
+      <h4>1 · La pièce</h4>
+      <div class="chips" data-group="piece">
+        <button class="chip on" type="button">Salle de bain</button>
+        <button class="chip" type="button">Cuisine</button>
+        <button class="chip" type="button">Entrée / corridor</button>
+        <button class="chip" type="button">Sous-sol</button>
+      </div>
+      <h4>2 · La surface</h4>
+      <div class="chips" data-group="surface">
+        <button class="chip on" type="button">Plancher</button>
+        <button class="chip" type="button">Douche complète</button>
+        <button class="chip" type="button">Dosseret</button>
+        <button class="chip" type="button">Plancher chauffant</button>
+      </div>
+      <h4>3 · Le style</h4>
+      <div class="chips" data-group="style">
+        <button class="chip on" type="button">Grand format moderne</button>
+        <button class="chip" type="button">Effet marbre</button>
+        <button class="chip" type="button">Effet bois</button>
+        <button class="chip" type="button">Mosaïque détaillée</button>
+      </div>
+      <div class="sim-out" id="simout"></div>
+    </div>
+  </div>
+</section>
+
+<section id="galerie">
+  <div class="wrap">
+    <p class="sec-k reveal">Inspirations</p>
+    <h3 class="title reveal">Des ambiances pour imaginer la vôtre.</h3>
+    <p class="lead reveal">Exemples d'ambiance à titre d'inspiration — vos photos de chantier prendront leur place ici.</p>
+    <div class="gal">
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=1100&auto=format&fit=crop" alt="Salle de bain lumineuse, exemple d'ambiance"><figcaption>Salle de bain — exemple d'ambiance</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&w=1100&auto=format&fit=crop" alt="Cuisine moderne, exemple d'ambiance"><figcaption>Cuisine — exemple d'ambiance</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1100&auto=format&fit=crop" alt="Douche en céramique, exemple d'ambiance"><figcaption>Douche en céramique — exemple d'ambiance</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1100&auto=format&fit=crop" alt="Intérieur contemporain, exemple d'ambiance"><figcaption>Plancher grand format — exemple d'ambiance</figcaption></figure>
+    </div>
+    <p class="note">Photos libres de droits (Unsplash), présentées comme exemples d'ambiance seulement.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="sec-k reveal">Avant / après</p>
+    <h3 class="title reveal">Glissez pour voir la transformation.</h3>
+    <p class="lead reveal">Exemple d'ambiance illustrant le type de changement qu'une nouvelle céramique peut apporter à une pièce.</p>
+    <div class="ba reveal">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1400&auto=format&fit=crop" alt="Pièce avant rénovation, exemple d'ambiance">
+      <img class="after" id="baAfter" src="https://images.unsplash.com/photo-1620626011761-996317b8d101?q=80&w=1400&auto=format&fit=crop" alt="Salle de bain rénovée, exemple d'ambiance">
+      <span class="tag l">Avant</span><span class="tag r">Après</span>
+      <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Comparer avant et après">
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="sec-k reveal">Comment ça se passe</p>
+    <h3 class="title reveal">Simple, du premier appel à la finition.</h3>
+    <div class="steps">
+      <div class="step reveal"><b>1 · L'appel</b><p>Vous nous décrivez la pièce et le résultat souhaité au 450-949-0929.</p></div>
+      <div class="step reveal"><b>2 · La visite</b><p>On prend les mesures, on regarde l'état des surfaces et on vous conseille les matériaux.</p></div>
+      <div class="step reveal"><b>3 · La soumission</b><p>Un prix clair, par écrit, avant de commencer quoi que ce soit.</p></div>
+      <div class="step reveal"><b>4 · La pose</b><p>Préparation, pose, coulis et nettoyage. Vous retrouvez une pièce prête à vivre.</p></div>
+    </div>
+    <p class="sec-k reveal" style="margin-top:56px">Zones desservies</p>
+    <div class="zones reveal">
+      <span>Terrebonne</span><span>Montréal</span><span>Laval</span><span>Rive-Nord</span><span>Repentigny</span><span>Mascouche</span><span>Blainville</span><span>Sainte-Thérèse</span>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" class="faq">
+  <div class="wrap">
+    <p class="sec-k reveal">Questions fréquentes</p>
+    <h3 class="title reveal">Avant de nous appeler.</h3>
+    <details class="reveal"><summary>Est-ce que vous fournissez la céramique ?</summary><p>On peut travailler avec les matériaux que vous avez choisis ou vous guider dans le choix selon la pièce, l'usage et le format souhaité. On en discute lors de la visite.</p></details>
+    <details class="reveal"><summary>Le plancher chauffant, ça s'installe dans une salle de bain existante ?</summary><p>Oui, lors d'une réfection du plancher. Le système se pose sous la céramique pendant les travaux — c'est le moment idéal pour l'ajouter.</p></details>
+    <details class="reveal"><summary>Vous déplacez-vous jusqu'où ?</summary><p>Notre secteur principal : Terrebonne, la Rive-Nord, Laval et la grande région de Montréal. Appelez-nous pour confirmer pour votre adresse.</p></details>
+    <details class="reveal"><summary>Êtes-vous licenciés RBQ ?</summary><p>Oui, licence RBQ 5788-5899-01, au nom de Céramique Pro-Tech inc.</p></details>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap formwrap">
+    <div>
+      <p class="sec-k reveal">Soumission</p>
+      <h3 class="title reveal">Parlons de votre pièce.</h3>
+      <p class="lead reveal">Appelez-nous directement au <a href="tel:+14509490929" style="color:var(--terra)">450-949-0929</a> ou laissez vos coordonnées : on vous rappelle pour discuter du projet.</p>
+      <p class="lead reveal" style="font-size:15.5px">Céramique Pro-Tech inc.<br>Terrebonne, Québec<br>Grande région de Montréal, Laval, Rive-Nord<br>Licence RBQ 5788-5899-01</p>
+    </div>
+    <form id="demoform" class="reveal">
+      <label for="nom">Nom</label>
+      <input id="nom" name="nom" type="text" placeholder="Votre nom" required>
+      <label for="tel">Téléphone</label>
+      <input id="tel" name="tel" type="tel" placeholder="514-000-0000" required>
+      <label for="type">Type de projet</label>
+      <select id="type" name="type">
+        <option>Salle de bain</option>
+        <option>Cuisine</option>
+        <option>Plancher chauffant</option>
+        <option>Autre surface en céramique</option>
+      </select>
+      <label for="msg">Votre projet en quelques mots</label>
+      <textarea id="msg" name="msg" rows="4" placeholder="Ex. : refaire la douche et le plancher de la salle de bain principale…"></textarea>
+      <button type="submit">Envoyer ma demande</button>
+      <div id="formmsg">Merci ! Ceci est une maquette de démonstration : le formulaire n'est pas encore branché. Pour nous joindre tout de suite, appelez le 450-949-0929.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Céramique Pro-Tech inc.</b>
+    <p style="margin-top:10px">Salle de bain · Cuisine · Plancher chauffant — Terrebonne, Laval, Rive-Nord et grande région de Montréal.</p>
+    <p style="margin-top:8px"><a href="tel:+14509490929">450-949-0929</a> · Licence RBQ 5788-5899-01</p>
+    <p style="margin-top:18px;font-size:12.5px;color:#7d877e">Maquette de démonstration préparée pour Céramique Pro-Tech inc. Photos d'ambiance libres de droits (Unsplash).</p>
+  </div>
+</footer>
+
+<a class="floatcall" href="tel:+14509490929">Appeler · 450-949-0929</a>
+
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('done');},1300);});
+setTimeout(function(){document.getElementById('loader').classList.add('done');},3200);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+var choix={piece:'Salle de bain',surface:'Plancher',style:'Grand format moderne'};
+function majSim(){
+  document.getElementById('simout').textContent='Votre projet : '+choix.piece.toLowerCase()+' — '+choix.surface.toLowerCase()+' en style « '+choix.style.toLowerCase()+' ». Prochaine étape : un appel au 450-949-0929 pour prendre les mesures et préparer votre soumission.';
+}
+document.querySelectorAll('.chips').forEach(function(group){
+  group.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      group.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
+      chip.classList.add('on');
+      choix[group.getAttribute('data-group')]=chip.textContent;
+      majSim();
+    });
+  });
+});
+majSim();
+var range=document.getElementById('baRange'),after=document.getElementById('baAfter');
+range.addEventListener('input',function(){after.style.clipPath='inset(0 0 0 '+range.value+'%)';});
+document.getElementById('demoform').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  document.getElementById('formmsg').style.display='block';
+});
+</script>
+</body>
+</html>

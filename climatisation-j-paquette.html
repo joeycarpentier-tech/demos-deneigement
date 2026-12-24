@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Climatisation J.Paquette — Maquette</title><style>:root{--bg:#eef6fb;--ink:#102a3a;--acc:#0e7cc4;--dark:#0b2233;--glow:#bfe3f7}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+#loader{position:fixed;inset:0;background:var(--dark);color:#fff;z-index:99;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;transition:opacity .6s;text-align:center;padding:20px}
+.logo{width:92px;height:92px;border:3px solid var(--acc);border-radius:26px;display:grid;place-items:center;font-size:2rem;font-weight:900;color:var(--acc)}
+.bar{width:180px;height:6px;background:#ffffff33;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:40%;background:var(--acc);animation:load 1.1s ease forwards}
+@keyframes load{to{width:100%}}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid #0001;z-index:10}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:16px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:1.1rem}.brand span{color:var(--acc)}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:13px 22px;border-radius:99px;text-decoration:none;font-weight:800;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--acc)}
+.hero{padding:72px 0 56px;background:radial-gradient(700px 380px at 85% 0%,var(--glow),transparent),var(--bg)}
+.hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.eyebrow{color:var(--acc);font-weight:900;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem}
+h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:14px 0}h2{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin-bottom:14px}
+.lead{font-size:1.12rem;opacity:.85;max-width:56ch}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero img.main{width:100%;height:430px;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px #0003}
+section{padding:64px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
+.card{background:#fff;border:1px solid #0001;border-radius:22px;padding:26px}.card h3{margin-bottom:8px}.num{font-size:2rem;font-weight:900;color:var(--acc)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:24px}
+.gal figure{border-radius:22px;overflow:hidden;background:#fff}.gal img{width:100%;height:220px;object-fit:cover;display:block}
+.gal figcaption{padding:14px 18px;font-size:.92rem;opacity:.85}
+.sim{background:var(--dark);color:#fff;border-radius:28px;padding:34px}.sim select,.sim input{width:100%;padding:14px;border-radius:14px;border:0;margin:8px 0 18px;font-size:1rem}
+#simOut{background:#ffffff18;border-radius:16px;padding:18px;min-height:64px}
+.ba{position:relative;border-radius:24px;overflow:hidden;height:340px;margin-top:24px}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--split,50%));filter:saturate(1.25) brightness(1.08)}
+.ba input{position:absolute;inset:auto 20px 18px 20px;width:calc(100% - 40px);z-index:3}
+.tag{position:absolute;top:16px;z-index:2;background:#000a;color:#fff;padding:6px 14px;border-radius:99px;font-size:.85rem;font-weight:800}
+form.demo{background:#fff;border-radius:28px;padding:34px;display:grid;gap:14px}form.demo input,form.demo textarea,form.demo select{width:100%;padding:14px;border:1px solid #0002;border-radius:14px;font-size:1rem}
+footer{background:var(--dark);color:#fff;padding:44px 0}
+.reveal{opacity:0;transform:translateY(18px);transition:.7s}.reveal.on{opacity:1;transform:none}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr}.hero img.main{height:300px}section{padding:48px 0}}
+</style></head><body>
+<div id="loader"><div class="logo">J.</div><div><strong>Climatisation J.Paquette</strong><br>Votre confort, installé et entretenu comme il faut.</div><div class="bar"><i></i></div></div>
+<header><div class="wrap nav"><div class="brand">J.Paquette <span>•</span></div><a class="btn" href="#contact">Demander une soumission</a></div></header>
+<main>
+<div class="hero"><div class="wrap hero-in"><div><p class="eyebrow">Montréal, Rive-Sud et Rive-Nord</p><h1>Votre confort, installé et entretenu comme il faut.</h1><p class="lead">Entreprise CVAC qui dessert Montréal, la Rive-Sud et la Rive-Nord : installation, entretien et nettoyage de conduits, avec des soumissions gratuites.</p>
+<div class="cta"><a class="btn" href="#contact">Parler de mon projet</a><a class="btn alt" href="#services">Voir les services</a></div></div>
+<img class="main" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80" alt="Exemple d’ambiance"></div></div>
+<section id="services"><div class="wrap"><p class="eyebrow">Services</p><h2>Ce qu’on fait, concrètement</h2><div class="grid"><article class="card reveal"><div class="num">01</div><h3>Installation CVAC</h3><p>Installation de systèmes de climatisation et de chauffage, résidentiel, avec un travail propre du début à la fin.</p></article><article class="card reveal"><div class="num">02</div><h3>Entretien</h3><p>Entretien préventif pour garder votre système efficace saison après saison et éviter les mauvaises surprises.</p></article><article class="card reveal"><div class="num">03</div><h3>Nettoyage de conduits</h3><p>Nettoyage de conduits de ventilation — on voit la différence avant / après, et on respire mieux.</p></article><article class="card reveal"><div class="num">04</div><h3>Soumissions gratuites</h3><p>Un échange simple, une soumission claire, sans pression. Même la fin de semaine, l’équipe répond présente.</p></article></div></div></section>
+<section><div class="wrap"><p class="eyebrow">Galerie</p><h2>Des idées pour visualiser le résultat</h2><p class="lead">Photos libres de droits, présentées comme exemples d’ambiance — pas comme des réalisations de l’entreprise.</p><div class="gal"><figure class="reveal"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=80" alt="Maison confortable en toute saison"><figcaption>Maison confortable en toute saison — exemple d’ambiance</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80" alt="Intérieur lumineux et tempéré"><figcaption>Intérieur lumineux et tempéré — exemple d’ambiance</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=900&q=80" alt="Travail technique soigné"><figcaption>Travail technique soigné — exemple d’ambiance</figcaption></figure></div>
+<div class="ba" id="ba"><span class="tag" style="left:16px">Avant</span><span class="tag" style="right:16px">Après</span>
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=80" alt="Avant, exemple d’ambiance"><img class="after" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80" alt="Après, exemple d’ambiance">
+<input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après" oninput="document.getElementById('ba').style.setProperty('--split',this.value+'%')"></div></div></section>
+<section><div class="wrap"><div class="sim"><p class="eyebrow">Simulateur de projet</p><h2>Par où commencer?</h2>
+<label>Votre besoin<select id="need"><option>Installation d’un système</option><option>Entretien préventif</option><option>Nettoyage de conduits</option><option>Autre besoin CVAC</option></select></label>
+<label>Votre secteur<input id="sector" placeholder="Ex. : Longueuil, Laval, Montréal"></label>
+<button class="btn" onclick="sim()">Voir la prochaine étape</button><div id="simOut" style="margin-top:18px">Choisissez un besoin, on vous montre la suite logique — sans prix, sans engagement.</div></div></div></section>
+<section id="contact"><div class="wrap"><p class="eyebrow">Contact</p><h2>On en jase?</h2>
+<form class="demo" onsubmit="event.preventDefault();document.getElementById('ok').textContent='Merci! Ceci est une maquette de démonstration — le formulaire n’est pas branché.'">
+<input required placeholder="Votre nom"><input placeholder="Téléphone ou courriel"><select><option>Installation d’un système</option><option>Entretien préventif</option><option>Nettoyage de conduits</option><option>Autre besoin CVAC</option></select>
+<textarea rows="4" placeholder="Décrivez votre projet"></textarea><button class="btn">Envoyer ma demande</button><p id="ok"></p></form>
+<p style="margin-top:16px">Téléphone : (819) 383-2748 — soumissions gratuites</p></div></section>
+</main><footer><div class="wrap"><strong>Climatisation J.Paquette</strong><br>Montréal, Rive-Sud et Rive-Nord<br><small>Maquette de démonstration préparée pour montrer le potentiel d’un site web.</small></div></footer>
+<script>
+setTimeout(function(){var l=document.getElementById('loader');l.style.opacity='0';setTimeout(function(){l.remove()},650)},1150);
+function sim(){var n=document.getElementById('need').value;var s=document.getElementById('sector').value||'votre secteur';
+document.getElementById('simOut').textContent='Pour « '+n+' » à '+s+' : première étape, un court échange pour comprendre le projet, puis une soumission claire adaptée à votre situation.';}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script></body></html>
