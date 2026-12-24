@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tout est Net — Entretien ménager résidentiel et commercial | Laval, Terrebonne, Rosemère, Saint-Jérôme</title><meta name="description" content="Tout est Net, entreprise d'entretien ménager depuis 7 ans : ménage régulier, grand ménage, après construction, avant/après déménagement, désencombrement. Laval, Terrebonne, Rosemère, Saint-Jérôme. 438-827-1523.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0d;--bg2:#121216;--card:#17171c;--ink:#f5f1e8;--mut:#b8b0a0;--gold:#c9a24b;--gold2:#e8c877;--line:rgba(201,162,75,.28)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.08;font-weight:600}
+.wrap{width:min(1200px,calc(100% - 40px));margin:0 auto}
+.eyebrow{font-size:.7rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.8rem;border-radius:999px;font-weight:800;border:2px solid transparent;cursor:pointer;transition:.25s;font-size:1rem;font-family:inherit}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#161207;box-shadow:0 12px 30px rgba(201,162,75,.32)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.4);color:#fff;background:rgba(255,255,255,.06)}
+#loader{position:fixed;inset:0;z-index:99;background:radial-gradient(900px 600px at 50% 38%,#24201a,var(--bg) 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;transition:opacity .7s,visibility .7s;text-align:center;padding:20px}
+#loader.done{opacity:0;visibility:hidden}
+#loader .mark{width:96px;height:96px;border:2px solid var(--gold);border-radius:26px;display:grid;place-items:center;animation:pop .8s cubic-bezier(.2,1.4,.4,1);background:rgba(201,162,75,.08)}
+#loader .mark svg{width:56px;height:56px}
+#loader h2{font-size:1.9rem;letter-spacing:.04em}
+#loader p{color:var(--mut);letter-spacing:.3em;font-size:.66rem;font-weight:700;text-transform:uppercase}
+#loader .bar{width:170px;height:3px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:var(--gold2);animation:fill 1.5s ease forwards}
+@keyframes fill{to{width:100%}}@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+header{position:fixed;top:0;left:0;right:0;z-index:50}
+header .bar{width:min(1200px,calc(100% - 40px));margin:14px auto 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(11,11,13,.86);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:.65rem 1.1rem}
+.logo{display:flex;align-items:center;gap:.7rem;font-family:'Fraunces',serif;font-weight:700;font-size:1.12rem}
+.logo .mark{width:42px;height:42px;border:1.5px solid var(--gold);border-radius:12px;display:grid;place-items:center;background:rgba(201,162,75,.1);flex:none}
+.logo .mark svg{width:26px;height:26px}
+.logo small{display:block;font-family:'Inter',sans-serif;font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);font-weight:800}
+nav{display:flex;gap:1.4rem;font-size:.92rem;font-weight:600;color:var(--mut)}
+nav a:hover{color:var(--gold2)}
+.head-cta{padding:.62rem 1.15rem;font-size:.9rem}
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;padding:140px 0 90px;background:radial-gradient(1000px 620px at 82% 12%,rgba(201,162,75,.20),transparent 60%),radial-gradient(800px 520px at 8% 88%,rgba(201,162,75,.10),transparent 60%),linear-gradient(160deg,#141318,var(--bg) 65%)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:3.2rem;align-items:center}
+.hero h1{font-size:clamp(2.5rem,6vw,4.4rem);margin:.9rem 0 1.1rem}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero .lead{font-size:1.13rem;color:var(--mut);max-width:34rem}
+.hero-ctas{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.9rem}
+.badges{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.7rem}
+.badge{border:1px solid var(--line);border-radius:999px;padding:.42rem .9rem;font-size:.82rem;font-weight:700;color:var(--gold2);background:rgba(201,162,75,.07)}
+.hero-card{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.55);background:linear-gradient(150deg,#2a251b,#17171c)}
+.hero-card img{width:100%;height:560px;object-fit:cover}
+.hero-card .cap{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(11,11,13,.82);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:1rem 1.2rem}
+.hero-card .cap b{font-family:'Fraunces',serif;font-size:1.15rem}
+.hero-card .cap span{display:block;color:var(--mut);font-size:.9rem}
+section{padding:96px 0}
+.sec-head{max-width:44rem;margin-bottom:2.8rem}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3rem);margin:.7rem 0 .8rem}
+.sec-head p{color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:-46px;position:relative;z-index:2}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.5rem;text-align:center}
+.stat b{font-family:'Fraunces',serif;font-size:2rem;color:var(--gold2);display:block}
+.stat span{color:var(--mut);font-size:.88rem;font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.svc{background:linear-gradient(165deg,var(--card),var(--bg2));border:1px solid rgba(255,255,255,.07);border-radius:22px;padding:1.8rem;transition:.3s}
+.svc:hover{transform:translateY(-5px);border-color:var(--line)}
+.svc .ic{width:52px;height:52px;border-radius:15px;background:rgba(201,162,75,.13);display:grid;place-items:center;margin-bottom:1.1rem}
+.svc .ic svg{width:28px;height:28px}
+.svc h3{font-size:1.28rem;margin-bottom:.55rem}
+.svc p{color:var(--mut);font-size:.96rem}
+.svc ul{list-style:none;margin-top:.9rem;color:var(--mut);font-size:.9rem}
+.svc li{padding:.28rem 0 .28rem 1.25rem;position:relative}
+.svc li:before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.checks{list-style:none;margin-top:1.4rem}
+.checks li{display:flex;gap:.85rem;padding:.75rem 0;border-bottom:1px solid rgba(255,255,255,.07);color:var(--mut)}
+.checks b{color:var(--ink)}
+.checks .tick{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(201,162,75,.16);color:var(--gold2);display:grid;place-items:center;font-weight:900;font-size:.8rem;margin-top:.15rem}
+.ba{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:#1a1a1f;touch-action:none}
+.ba .scene{position:absolute;inset:0}
+.ba .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.ba .tag{position:absolute;top:16px;padding:.35rem .85rem;border-radius:999px;background:rgba(0,0,0,.65);font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;z-index:3}
+.ba .tag.l{left:16px}.ba .tag.r{right:16px;color:var(--gold2)}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;background:var(--gold2);z-index:4;transform:translateX(-50%)}
+.ba .handle i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--gold2);color:#161207;display:grid;place-items:center;font-weight:900;font-style:normal;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+.note{color:var(--mut);font-size:.85rem;margin-top:.8rem}
+.filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.filters button{padding:.55rem 1.15rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);font-weight:700;cursor:pointer;font-family:inherit}
+.filters button.on{background:var(--gold);color:#161207;border-color:var(--gold)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.gitem{border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.08);cursor:pointer;background:linear-gradient(150deg,#2a251b,#17171c);aspect-ratio:4/3}
+.gitem img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.gitem:hover img{transform:scale(1.06)}
+.gitem span{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.68);padding:.35rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700}
+.gitem.hide{display:none}
+#lightbox{position:fixed;inset:0;z-index:90;background:rgba(5,5,7,.93);display:none;place-items:center;padding:24px}
+#lightbox.open{display:grid}
+#lightbox img{max-width:min(1000px,100%);max-height:82vh;border-radius:20px;border:1px solid var(--line)}
+#lightbox button{position:absolute;top:20px;right:20px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#17171c;color:#fff;font-size:1.2rem;cursor:pointer}
+#lb-cap{color:var(--mut);margin-top:1rem;text-align:center}
+.config{background:linear-gradient(160deg,#1b1913,var(--card));border:1px solid var(--line);border-radius:28px;padding:2.4rem}
+.chips{display:flex;gap:.6rem;flex-wrap:wrap;margin:.7rem 0 1.5rem}
+.chips button{padding:.6rem 1.1rem;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--ink);font-weight:700;cursor:pointer;font-family:inherit}
+.chips button.on{background:var(--gold);color:#161207;border-color:var(--gold)}
+.config h3{font-size:1.05rem;font-family:'Inter',sans-serif;font-weight:800}
+.summary{background:rgba(201,162,75,.09);border:1px dashed var(--line);border-radius:18px;padding:1.2rem 1.4rem;color:var(--mut)}
+.summary b{color:var(--gold2)}
+.zones{display:flex;gap:.6rem;flex-wrap:wrap}
+.zones span{border:1px solid var(--line);padding:.55rem 1.05rem;border-radius:999px;font-weight:700;background:rgba(201,162,75,.06)}
+.faq details{border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:1.2rem 1.4rem;margin-bottom:.8rem;background:var(--card)}
+.faq summary{cursor:pointer;font-weight:800;font-size:1.02rem}
+.faq p{color:var(--mut);margin-top:.7rem}
+.formwrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:2.1rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:block;font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:1rem 0 .4rem}
+input,select,textarea{width:100%;padding:.9rem 1rem;border-radius:13px;border:1px solid rgba(255,255,255,.16);background:#0f0f12;color:var(--ink);font-family:inherit;font-size:1rem}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+form .btn{width:100%;justify-content:center;margin-top:1.5rem}
+#form-ok{display:none;margin-top:1.1rem;background:rgba(201,162,75,.13);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;color:var(--gold2);font-weight:700}
+.contact-line{display:flex;gap:.9rem;align-items:center;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.contact-line b{display:block}
+.contact-line span{color:var(--mut);font-size:.92rem}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:3rem 0 7rem;color:var(--mut);font-size:.92rem}
+.sticky-cta{display:none}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}.step{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:1.6rem}.step b.num{font-family:'Fraunces',serif;font-size:2.2rem;color:var(--gold);display:block}.step h3{font-size:1.15rem;margin:.4rem 0}.step p{color:var(--mut);font-size:.93rem}@media(max-width:920px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:600px){.steps{grid-template-columns:1fr}}
+.reveal{opacity:0;transform:translateY(26px);transition:.8s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:920px){nav{display:none}.hero-grid,.split,.formwrap{grid-template-columns:1fr}.grid3,.gallery{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.hero-card img{height:420px}section{padding:70px 0}}
+@media(max-width:600px){.grid3,.gallery,.frow{grid-template-columns:1fr}.hero{padding-top:120px}.head-cta{display:none}.sticky-cta{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:60;gap:.6rem}.sticky-cta a{flex:1;justify-content:center;padding:.95rem}.config,form{padding:1.5rem}}
+</style></head><body>
+<div id="loader"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#e8c877" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/><path d="M10 19v-5h4v5"/></svg></div><h2>Tout est Net</h2><div class="bar"><i></i></div><p>Plus qu'un ménage, c'est un mode de vie</p></div>
+<header><div class="bar"><a class="logo" href="#"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#e8c877" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/><path d="M10 19v-5h4v5"/></svg></span><span>Tout est Net<small>Entretien ménager</small></span></a>
+<nav><a href="#services">Services</a><a href="#avant-apres">Avant / Après</a><a href="#galerie">Galerie</a><a href="#zones">Zones desservies</a><a href="#faq">Questions</a></nav>
+<a class="btn btn-gold head-cta" href="#soumission">Soumission gratuite</a></div></header>
+
+<div class="hero"><div class="wrap hero-grid"><div class="hero-in">
+<p class="eyebrow">Entretien ménager · Laval · Terrebonne · Rosemère · Saint-Jérôme</p><h1>Plus qu'un ménage, <em>c'est un mode de vie.</em></h1><p class="lead">Depuis 7 ans, Mélissa et son équipe prennent soin des maisons et des commerces du coin — sans jugement, sans pression. Juste une maison plus propre, 7 jours sur 7, soirs et week-ends inclus.</p>
+<div class="hero-ctas"><a class="btn btn-gold" href="#soumission">Demander ma soumission</a><a class="btn btn-ghost" href="tel:+14388271523">438-827-1523</a></div>
+<div class="badges"><span class="badge">7 ans d'expérience</span><span class="badge">Disponible 7/7 — soirs et week-ends</span><span class="badge">Soumission gratuite</span><span class="badge">Sans jugement, en toute discrétion</span></div></div>
+<div class="hero-card"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop" alt="Maison lumineuse et impeccable" onerror="this.style.display='none'"><div class="cap"><b>Votre maison, notre priorité</b><span>Ménage régulier, grand ménage, après construction et plus.</span></div></div>
+</div></div>
+
+<div class="wrap"><div class="stats"><div class=stat><b>7 ans</b><span>d'expérience</span></div><div class=stat><b>7/7</b><span>soirs et week-ends</span></div><div class=stat><b>720</b><span>abonnés qui nous suivent</span></div><div class=stat><b>4</b><span>secteurs desservis et environs</span></div></div></div>
+
+<section id="services"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Nos services</p><h2>Un ménage adapté à votre réalité</h2><p>Du ménage régulier qui vous redonne vos fins de semaine, au grand reset complet quand la vie a pris le dessus — on s'occupe de tout, pièce par pièce.</p></div>
+<div class="grid3"><article class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e8c877" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></div><h3>Ménage régulier</h3><p>L'entretien qui garde votre maison impeccable semaine après semaine, sans que vous ayez à y penser.</p><ul><li>Cuisine et salle à manger</li><li>Salle de bain et toilettes</li><li>Chambres et espaces de vie</li><li>Dépoussiérage, aspirateur et planchers</li></ul></article><article class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e8c877" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/><path d="M10 19v-5h4v5"/></svg></div><h3>Grand ménage</h3><p>Le nettoyage en profondeur, du plafond au plancher, pour repartir à neuf.</p><ul><li>Intérieur des armoires et électroménagers</li><li>Vitres, plinthes et luminaires</li><li>Détartrage cuisine et salle de bain</li><li>Idéal avant un événement ou au printemps</li></ul></article><article class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e8c877" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg></div><h3>Ménage commercial</h3><p>Bureaux et commerces entretenus avec la même minutie, selon votre horaire.</p><ul><li>Bureaux et espaces de travail</li><li>Commerces et locaux professionnels</li><li>Horaire flexible, soirs et week-ends</li><li>Discrétion et fiabilité</li></ul></article><article class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e8c877" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-3 3-6-6z"/><path d="M12 9L4 17l3 3 8-8"/></svg></div><h3>Après construction</h3><p>La poussière de chantier disparaît : on prépare les lieux pour l'emménagement ou la livraison.</p><ul><li>Dépoussiérage complet, plafonds aux planchers</li><li>Murs, portes, fenêtres et armoires</li><li>Retrait des résidus de construction</li><li>Pour entrepreneurs, investisseurs et nouveaux acheteurs</li></ul></article><article class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e8c877" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-4 9 4v8l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v8"/></svg></div><h3>Avant / après déménagement</h3><p>Logement vide, propre et prêt pour les prochains — ou pour votre arrivée.</p><ul><li>Ménage complet du logement vide</li><li>Électroménagers, armoires, salles de bain</li><li>Parfait pour la fin de bail et le 1er juillet</li><li>Remise des clés l'esprit tranquille</li></ul></article><article class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e8c877" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/></svg></div><h3>Méthode Reset et désencombrement</h3><p>Quand c'est rendu trop : désencombrement, organisation et nettoyage spécialisé, sans aucun jugement.</p><ul><li>Désencombrement et organisation</li><li>Nettoyage nicotine et fumée</li><li>Situations complexes et insalubrité</li><li>Accompagnement humain et respectueux</li></ul></article></div></div></section>
+
+<section id="avant-apres" style="background:var(--bg2)"><div class="wrap split">
+<div class="reveal"><p class="eyebrow">Avant / Après</p><h2 style="font-size:clamp(2rem,4.4vw,3rem);margin:.7rem 0 .8rem">Le avant / après qui fait du bien</h2><p style="color:var(--mut)">Un espace propre fait toute la différence. Notre approche : discrétion, flexibilité 7/7, fiabilité, minutie et valeurs familiales — à chaque visite.</p>
+<ul class="checks"><li><span class="tick">✓</span><div><b>Discrétion totale</b> — votre maison, vos affaires, votre vie privée — respectés en tout temps.</div></li><li><span class="tick">✓</span><div><b>Flexibilité 7/7</b> — soirs et week-ends, on s'ajuste à votre horaire, pas l'inverse.</div></li><li><span class="tick">✓</span><div><b>Sans jugement</b> — maison débordée ou situation délicate : on est là pour aider, point.</div></li><li><span class="tick">✓</span><div><b>Amis des animaux</b> — vos compagnons à quatre pattes sont les bienvenus pendant le ménage.</div></li></ul></div>
+<div class="reveal"><div class="ba" style="--pos:50%">
+<div class="scene" style="background:linear-gradient(160deg,#4a4238,#2e2a24 60%,#211e19)"></div>
+<div class="scene after" style="background:linear-gradient(160deg,#f3e5c3,#c9a24b 55%,#8a6d2f)"></div>
+<span class="tag l">Avant</span><span class="tag r">Après</span>
+<div class="handle"><i>‹›</i></div><input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div>
+<p class="note">Glissez pour comparer. Illustration de démonstration — vos photos de chantiers prendront cette place.</p></div>
+</div></section>
+
+<section id="galerie"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Galerie</p><h2>Des espaces qui respirent</h2><p>Photos d'exemples pour illustrer le type de travaux — les vraies réalisations de l'entreprise seront mises de l'avant sur le site final.</p></div>
+<div class="filters"><button data-f="tous" class="on">Tout</button><button data-f="maison" class="">Maison</button><button data-f="cuisine" class="">Cuisine</button><button data-f="salle-de-bain" class="">Salle de bain</button></div><div class="gallery"><div class="gitem" data-cat="maison"><img loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop" alt="Salon lumineux" onerror="this.style.display='none'"><span>Salon lumineux</span></div><div class="gitem" data-cat="cuisine"><img loading="lazy" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&w=1200&auto=format&fit=crop" alt="Cuisine impeccable" onerror="this.style.display='none'"><span>Cuisine impeccable</span></div><div class="gitem" data-cat="salle-de-bain"><img loading="lazy" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1200&auto=format&fit=crop" alt="Salle de bain étincelante" onerror="this.style.display='none'"><span>Salle de bain étincelante</span></div><div class="gitem" data-cat="maison"><img loading="lazy" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=1200&auto=format&fit=crop" alt="Espace de vie propre" onerror="this.style.display='none'"><span>Espace de vie propre</span></div><div class="gitem" data-cat="cuisine"><img loading="lazy" src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?q=80&w=1200&auto=format&fit=crop" alt="Comptoirs qui brillent" onerror="this.style.display='none'"><span>Comptoirs qui brillent</span></div><div class="gitem" data-cat="maison"><img loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200&auto=format&fit=crop" alt="Chambre apaisante" onerror="this.style.display='none'"><span>Chambre apaisante</span></div></div></div></section>
+
+<section style="background:var(--bg2)"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Préparez votre demande</p><h2>Composez votre ménage en 30 secondes</h2><p>Type de logement, fréquence, extras : dites-nous l'essentiel et on vous revient avec une soumission gratuite, basée sur la superficie de votre domicile.</p></div>
+<div class="config reveal"><h3>Votre logement</h3><div class="chips" data-key="Logement"><button type=button>3½</button><button type=button>4½</button><button type=button>5½</button><button type=button>Maison</button><button type=button>Condo</button><button type=button>Commerce</button></div><h3>Type de ménage</h3><div class="chips" data-key="Service"><button type=button>Régulier</button><button type=button>Grand ménage</button><button type=button>Après construction</button><button type=button>Avant/après déménagement</button><button type=button>Méthode Reset</button></div><h3>Fréquence souhaitée</h3><div class="chips" data-key="Fréquence"><button type=button>Une seule fois</button><button type=button>Aux 2 semaines</button><button type=button>Chaque semaine</button><button type=button>Chaque mois</button></div><h3>Extras (optionnel)</h3><div class="chips" data-key="Extras" data-multi=1><button type=button>Intérieur du frigo</button><button type=button>Intérieur du four</button><button type=button>Vitres intérieures</button><button type=button>Désencombrement</button></div><div class="summary" id="summary">Choisissez vos options ci-dessus — votre demande se remplit toute seule dans le formulaire.</div>
+<p style="margin-top:1.4rem"><a class="btn btn-gold" href="#soumission">Envoyer ma demande</a></p></div></div></section>
+
+<section><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Comment ça marche</p><h2>Simple, du premier appel à la maison propre</h2></div>
+<div class="steps"><div class="step reveal"><b class="num">01</b><h3>Vous nous écrivez</h3><p>Formulaire en 30 secondes ou un appel au 438-827-1523 — dites-nous votre logement et ce qu'il vous faut.</p></div><div class="step reveal"><b class="num">02</b><h3>Soumission gratuite</h3><p>Un prix clair basé sur la superficie de votre domicile, ou un tarif à l'heure si vous préférez. Sans pression.</p></div><div class="step reveal"><b class="num">03</b><h3>On s'occupe de tout</h3><p>L'équipe arrive à l'heure convenue — soirs et week-ends inclus — et fait le tour, pièce par pièce.</p></div><div class="step reveal"><b class="num">04</b><h3>Vous profitez</h3><p>Vous rentrez dans un espace propre qui fait toute la différence. Régulier ou une seule fois, à vous de choisir.</p></div></div></div></section>
+
+<section id="zones" style="background:var(--bg2)"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Zones desservies</p><h2>On se déplace chez vous</h2><p>Basés dans le secteur, on dessert Laval, Terrebonne, Rosemère, Saint-Jérôme et les environs — 7 jours sur 7.</p></div>
+<div class="zones reveal"><span>Laval</span><span>Terrebonne</span><span>Rosemère</span><span>Saint-Jérôme</span><span>Blainville</span><span>Mascouche</span><span>Repentigny</span><span>Et les environs</span></div></div></section>
+
+<section id="faq"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Questions fréquentes</p><h2>On vous répond franchement</h2></div>
+<div class="faq reveal"><details><summary>Comment est calculé le tarif?</summary><p>Notre tarif est basé sur la superficie du domicile. Vous pouvez aussi choisir un tarif à l'heure, selon ce qui vous convient le mieux. La soumission est gratuite et sans engagement.</p></details><details><summary>Êtes-vous disponibles les soirs et les week-ends?</summary><p>Oui — 7 jours sur 7, soirs et week-ends inclus. On s'ajuste à votre horaire.</p></details><details><summary>Ma maison est vraiment en désordre… vous allez juger?</summary><p>Jamais. Pas de jugement, pas de pression. Juste une maison plus propre. C'est exactement pour ça que la Méthode Reset existe.</p></details><details><summary>Faites-vous les commerces et les bureaux?</summary><p>Oui, ménage commercial aussi : bureaux et locaux professionnels, avec la même minutie et un horaire flexible.</p></details><details><summary>Et après des rénovations ou une construction?</summary><p>C'est une de nos spécialités : dépoussiérage complet et retrait des résidus, pour entrepreneurs, investisseurs et nouveaux acheteurs.</p></details></div></div></section>
+
+<section id="soumission"><div class="wrap formwrap">
+<div class="reveal"><p class="eyebrow">Soumission gratuite</p><h2 style="font-size:clamp(2rem,4.4vw,3rem);margin:.7rem 0 .8rem">Obtenez votre soumission gratuite</h2>
+<p style="color:var(--mut)">Dites-nous ce qu'il vous faut — Mélissa vous revient rapidement. Aucune pression, juste un prix clair basé sur votre domicile.</p>
+<div class="contact-line"><div><b>438-827-1523</b><span>Appelez ou textez — 7 jours sur 7</span></div></div>
+<div class="contact-line"><div><b>Laval · Terrebonne · Rosemère · Saint-Jérôme</b><span>Et les environs</span></div></div>
+<div class="contact-line"><div><b>7 ans d'expérience</b><span>Entreprise d'ici, valeurs familiales</span></div></div></div>
+<form id="quote-form" class="reveal">
+<div class="frow"><div><label for="nom">Votre nom</label><input id="nom" required placeholder="Nom complet"></div>
+<div><label for="tel">Téléphone</label><input id="tel" type="tel" required placeholder="514 000-0000"></div></div>
+<div class="frow"><div><label for="ville">Votre ville</label><input id="ville" type="text" placeholder="Ex. : Terrebonne"></div><div><label for="type">Type de ménage</label><select id="type"><option>Ménage régulier</option><option>Grand ménage</option><option>Après construction</option><option>Avant/après déménagement</option><option>Méthode Reset / désencombrement</option><option>Commercial</option></select></div><div><label for="logement">Type de logement</label><select id="logement"><option>3½</option><option>4½</option><option>5½</option><option>Maison</option><option>Condo</option><option>Commerce</option></select></div><div><label for="date">Date souhaitée</label><input id="date" type="date" placeholder=""></div></div>
+<label for="details">Détails de votre demande</label><textarea id="details" rows="4" placeholder="Ex. : maison 2 étages, 2 salles de bain, un chien, ménage aux 2 semaines…"></textarea>
+<button class="btn btn-gold" type="submit">Envoyer ma demande de soumission</button>
+<div id="form-ok">Merci! Votre demande est prête — sur le site final, elle part directement à l'entreprise, qui vous rappelle rapidement.</div>
+<p class="note">Formulaire de démonstration — aucune information n'est transmise pour l'instant.</p></form>
+</div></section>
+
+<footer><div class="wrap"><b style="color:var(--ink)">Tout est Net</b> — entretien ménager résidentiel et commercial. Plus qu'un ménage, c'est un mode de vie.<br>438-827-1523 · Laval, Terrebonne, Rosemère, Saint-Jérôme et environs<br>
+<span style="font-size:.82rem">Maquette de démonstration préparée pour Tout est Net. Photos d'exemples à titre illustratif.</span></div></footer>
+<div class="sticky-cta"><a class="btn btn-ghost" href="tel:+14388271523" style="background:rgba(11,11,13,.9)">Appeler</a><a class="btn btn-gold" href="#soumission">Soumission gratuite</a></div>
+<div id="lightbox"><button aria-label="Fermer">✕</button><div><img id="lb-img" alt="Photo agrandie"><p id="lb-cap"></p></div></div>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('done')},1250)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+var ba=document.querySelector('.ba');
+if(ba){var rng=ba.querySelector('input');rng.addEventListener('input',function(){ba.style.setProperty('--pos',rng.value+'%')})}
+document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.filters button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ var f=b.dataset.f;document.querySelectorAll('.gitem').forEach(function(g){g.classList.toggle('hide',f!=='tous'&&g.dataset.cat!==f)});
+})});
+var lb=document.getElementById('lightbox');
+document.querySelectorAll('.gitem').forEach(function(g){g.addEventListener('click',function(){
+ var img=g.querySelector('img');document.getElementById('lb-img').src=img.src;
+ document.getElementById('lb-cap').textContent=g.querySelector('span').textContent+' — photo d\u2019exemple';
+ lb.classList.add('open');
+})});
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.tagName==='BUTTON')lb.classList.remove('open')});
+var state={};
+function refreshSummary(){
+ var parts=[];Object.keys(state).forEach(function(k){if(state[k])parts.push(state[k])});
+ var s=document.getElementById('summary');
+ if(parts.length){s.innerHTML='Votre demande : <b>'+parts.join(' · ')+'</b>';}
+ var ta=document.getElementById('details');if(ta&&parts.length&&!ta.dataset.touched){ta.value=parts.join(' · ');}
+}
+document.querySelectorAll('.chips').forEach(function(group){
+ group.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+  if(group.dataset.multi){b.classList.toggle('on');}
+  else{group.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');}
+  var vals=[];group.querySelectorAll('button.on').forEach(function(x){vals.push(x.textContent.trim())});
+  state[group.dataset.key]=vals.join(', ');refreshSummary();
+ })});
+});
+var det=document.getElementById('details');
+if(det){det.addEventListener('input',function(){det.dataset.touched='1'})}
+document.getElementById('quote-form').addEventListener('submit',function(e){
+ e.preventDefault();
+ var ok=document.getElementById('form-ok');ok.style.display='block';
+ ok.scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script></body></html>
