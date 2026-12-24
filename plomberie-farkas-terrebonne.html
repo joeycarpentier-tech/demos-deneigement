@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plomberie Farkas — Plombier à Terrebonne et Laval</title><meta name="description" content="Plomberie Farkas : drains, fuites, robinetterie, toilettes et tuyauterie à Terrebonne, Laval et sur la Rive-Nord. RBQ 5590-1037-01.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--dark:#0b2a4a;--acc:#e07b2a;--onacc:#ffffff;--bg:#f7f4ee;--ink:#1b1e24;--mut:#5d6675;--line:rgba(0,0,0,.1);--disp:'Fraunces',serif}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--disp);line-height:1.05}
+.wrap{width:min(1200px,calc(100% - 40px));margin:0 auto}
+.eyebrow{font-size:.7rem;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--acc)}
+.btn{display:inline-flex;padding:1rem 1.8rem;border-radius:999px;font-weight:800;border:2px solid transparent;cursor:pointer;font-family:inherit;font-size:1rem;transition:.25s}
+.btn-a{background:var(--acc);color:var(--onacc);box-shadow:0 12px 28px rgba(0,0,0,.25)}.btn-a:hover{transform:translateY(-2px)}
+.btn-g{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.08)}
+#loader{position:fixed;inset:0;z-index:99;background:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;transition:opacity .7s,visibility .7s;color:#fff;text-align:center;padding:20px}
+#loader.done{opacity:0;visibility:hidden}
+#loader .logo{font-family:var(--disp);font-size:clamp(2rem,8vw,3.4rem);animation:pop .8s cubic-bezier(.2,1.4,.4,1)}
+#loader .logo b{color:var(--acc)}
+#loader .bar{width:min(260px,70vw);height:4px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:var(--acc);animation:fill 1.4s ease forwards}
+#loader p{letter-spacing:.3em;font-size:.65rem;font-weight:700;text-transform:uppercase;opacity:.75}
+@keyframes fill{to{width:100%}}@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+header{position:fixed;top:0;left:0;right:0;z-index:50}
+header .bar{width:min(1200px,calc(100% - 40px));margin:14px auto 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border-radius:18px;padding:.6rem .7rem .6rem 1.1rem;box-shadow:0 14px 36px rgba(0,0,0,.16)}
+.brand{font-family:var(--disp);font-weight:800;font-size:1.15rem;color:var(--dark)}.brand b{color:var(--acc)}
+header nav{display:flex;gap:1.3rem;font-weight:600;font-size:.92rem}@media(max-width:820px){header nav{display:none}}
+header .cta{padding:.6rem 1.2rem;font-size:.9rem}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--dark)}
+.hero .bg{position:absolute;inset:0}.hero .bg img{width:100%;height:100%;object-fit:cover;animation:zoom 14s ease-out forwards}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.15) 40%,rgba(0,0,0,.88) 90%)}
+.hero-in{position:relative;padding:9.5rem 0 4.2rem}
+.hero h1{font-size:clamp(2.4rem,7vw,5rem);max-width:14ch;margin:.7rem 0 1.1rem}.hero h1 em{color:var(--acc);font-style:normal}
+.hero .lead{font-size:clamp(1rem,2.4vw,1.22rem);max-width:56ch;color:#eef1f6}
+.actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.2rem}
+.badges span{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);border-radius:999px;padding:.42rem .95rem;font-size:.82rem;font-weight:700}
+.marquee{background:var(--dark);color:#fff;overflow:hidden;padding:.95rem 0;border-block:3px solid var(--acc)}
+.marquee .track{display:flex;gap:3rem;width:max-content;animation:slide 28s linear infinite;font-family:var(--disp);white-space:nowrap}
+.marquee b{color:var(--acc)}@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:5.5rem 0}.sec-head{max-width:760px;margin-bottom:2.6rem}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.1rem);color:var(--dark);margin:.6rem 0 .8rem}
+.sec-head p{color:var(--mut);font-size:1.05rem}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}@media(max-width:900px){.svc{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.07);transition:.3s}
+.card:hover{transform:translateY(-6px)}.card .ph{height:220px;overflow:hidden;background:var(--dark)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:.6s}.card:hover .ph img{transform:scale(1.07)}
+.card .tx{padding:1.6rem}.card h3{font-size:1.4rem;color:var(--dark);margin-bottom:.5rem}.card p{color:var(--mut)}
+.card ul{list-style:none;margin-top:1rem;display:grid;gap:.45rem;font-weight:600;font-size:.93rem}
+.card ul li::before{content:"-";color:var(--acc);font-size:.6rem;margin-right:.6rem;vertical-align:2px}
+.dark-sec{background:var(--dark);color:#fff}.dark-sec h2{color:#fff}.dark-sec .sec-head p{color:#c9d2e0}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}@media(max-width:900px){.sim{grid-template-columns:1fr}}
+.opts{display:grid;gap:.8rem}.opt{display:flex;gap:.9rem;align-items:flex-start;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.16);border-radius:16px;padding:1rem 1.1rem;cursor:pointer;text-align:left;color:#fff;font-family:inherit;font-size:1rem;width:100%}
+.opt.on{border-color:var(--acc);background:rgba(255,255,255,.12)}.opt b{display:block}.opt span{color:#c9d2e0;font-size:.9rem}
+.result{background:#fff;color:var(--ink);border-radius:22px;padding:2rem;position:sticky;top:110px}
+.result h3{color:var(--dark);font-size:1.5rem;margin-bottom:.6rem}.result p{color:var(--mut)}
+.result ul{list-style:none;margin:1rem 0;display:grid;gap:.5rem;font-weight:600}
+.result ul li::before{content:"-";color:var(--acc);font-weight:800;margin-right:.6rem}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem}
+.filters button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.55rem 1.2rem;font-weight:700;cursor:pointer;font-family:inherit}
+.filters button.on{background:var(--dark);color:#fff}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}@media(max-width:900px){.gal{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.gal{grid-template-columns:1fr}}
+.gal figure{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3.2;background:var(--dark)}
+.gal figure.hide{display:none}.gal img{width:100%;height:100%;object-fit:cover;transition:.6s}.gal figure:hover img{transform:scale(1.08)}
+.gal figcaption{position:absolute;inset:auto 0 0 0;padding:2.4rem 1.2rem 1.1rem;background:linear-gradient(transparent,rgba(0,0,0,.9));color:#fff}
+.gal figcaption b{font-family:var(--disp);font-size:1.12rem;display:block}.gal figcaption span{font-size:.85rem;color:#d5dce8}
+.note{color:var(--mut);font-size:.88rem;margin-top:1rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}@media(max-width:900px){.steps{grid-template-columns:1fr}}
+.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:2rem}
+.step .num{font-family:var(--disp);font-size:4rem;line-height:1;color:transparent;-webkit-text-stroke:2px var(--acc);font-weight:800}
+.step h3{color:var(--dark);font-size:1.35rem;margin:.8rem 0 .5rem}.step p{color:var(--mut)}
+.faq{display:grid;gap:.8rem;max-width:860px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.3rem}
+.faq summary{font-weight:800;color:var(--dark);cursor:pointer}.faq p{color:var(--mut);margin-top:.6rem}
+.contact-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:3rem;align-items:start}@media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
+.info-card{background:var(--dark);color:#fff;border-radius:22px;padding:2rem}
+.info-card h3{font-size:1.5rem;margin-bottom:1rem}.info-card p{color:#c9d2e0;margin-bottom:.7rem}
+.info-card a.tel{font-family:var(--disp);font-size:1.7rem;color:var(--acc);display:block;margin:.8rem 0}
+form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:2rem;display:grid;gap:1rem}
+label{font-weight:700;font-size:.92rem;color:var(--dark);display:grid;gap:.4rem}
+input,select,textarea{font-family:inherit;font-size:1rem;padding:.85rem 1rem;border:1.5px solid var(--line);border-radius:12px;width:100%;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+.form-ok{display:none;background:#e9f7ee;border:1px solid #bfe6cc;color:#14532d;border-radius:14px;padding:1rem 1.2rem;font-weight:600}
+footer{background:var(--dark);color:#c9d2e0;padding:3rem 0 6.5rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between}
+.callbar{position:fixed;left:20px;right:20px;bottom:16px;z-index:60;display:none}
+.callbar a{display:block;text-align:center;background:var(--acc);color:var(--onacc);font-weight:800;padding:1rem;border-radius:999px;box-shadow:0 16px 36px rgba(0,0,0,.3)}
+@media(max-width:700px){.callbar{display:block}section{padding:4rem 0}}
+</style></head>
+<body>
+<div id="loader"><div class="logo">Plomberie <b>Farkas</b></div><div class="bar"><i></i></div><p>Terrebonne · Laval · Rive-Nord</p></div>
+<header><div class="bar"><a class="brand" href="#top">Plomberie <b>Farkas</b></a><nav><a href="#services">Services</a><a href="#simulateur">Diagnostic express</a><a href="#galerie">Galerie</a><a href="#contact">Contact</a></nav><a class="btn btn-a cta" href="tel:+14506298883">450-629-8883</a></div></header>
+<main id="top">
+<section class="hero" style="padding:0"><div class="bg"><img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1400&q=80" alt="Plomberie Farkas (photo d'exemple)" onerror="this.remove()"></div><div class="veil"></div>
+<div class="wrap hero-in"><p class="eyebrow">Plombier — Terrebonne, Laval et Rive-Nord</p><h1>Une fuite, un drain bouché? <em>On s'en occupe.</em></h1><p class="lead">Plomberie Farkas règle vos problèmes de plomberie résidentielle sans détour : diagnostic clair, travail propre et prix annoncé avant de commencer.</p>
+<div class="actions"><a class="btn btn-a" href="#contact">Demander une soumission</a><a class="btn btn-g" href="tel:+14506298883">Appeler le 450-629-8883</a></div>
+<div class="badges"><span>Licence RBQ 5590-1037-01</span><span>Résidentiel et rénovation</span><span>Lun–ven, 7 h à 17 h</span></div></div></section>
+<div class="marquee"><div class="track"><span>Drains</span><b>·</b><span>Fuites</span><b>·</b><span>Robinetterie</span><b>·</b><span>Toilettes</span><b>·</b><span>Tuyauterie</span><b>·</b><span>Chauffe-eau</span><b>·</b><span>Drains</span><b>·</b><span>Fuites</span><b>·</b><span>Robinetterie</span><b>·</b><span>Toilettes</span><b>·</b><span>Tuyauterie</span><b>·</b><span>Chauffe-eau</span><b>·</b></div></div>
+<section id="services"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Services</p><h2>Tout ce qui coule, goutte ou bouche</h2><p>De la petite réparation à la plomberie complète d'une rénovation, un seul appel suffit.</p></div><div class="svc"><article class="card reveal"><div class="ph"><img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=1400&q=80" alt="Drains et débouchage (photo d'exemple)" loading="lazy" onerror="this.remove()"></div><div class="tx"><h3>Drains et débouchage</h3><p>Drain lent ou complètement bouché : on trouve la cause et on dégage la conduite, pas juste le symptôme.</p><ul><li>Nettoyage de drains</li><li>Inspection par caméra</li><li>Dégel de tuyaux</li></ul></div></article><article class="card reveal"><div class="ph"><img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1400&q=80" alt="Fuites et tuyauterie (photo d'exemple)" loading="lazy" onerror="this.remove()"></div><div class="tx"><h3>Fuites et tuyauterie</h3><p>Fuite sous l'évier, tuyau qui suinte dans le mur : réparation durable, sans ouvrir plus que nécessaire.</p><ul><li>Détection de fuites</li><li>Réparation et remplacement de tuyaux</li><li>Entrées d'eau</li></ul></div></article><article class="card reveal"><div class="ph"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1400&q=80" alt="Robinetterie et toilettes (photo d'exemple)" loading="lazy" onerror="this.remove()"></div><div class="tx"><h3>Robinetterie et toilettes</h3><p>Installation et réparation de robinets, toilettes, douches et baignoires, de marques reconnues.</p><ul><li>Robinets et mitigeurs</li><li>Toilettes et bidets</li><li>Douches et baignoires</li></ul></div></article><article class="card reveal"><div class="ph"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1400&q=80" alt="Chauffe-eau (photo d'exemple)" loading="lazy" onerror="this.remove()"></div><div class="tx"><h3>Chauffe-eau</h3><p>Remplacement de chauffe-eau électrique ou au gaz, installé selon les normes, ancien réservoir récupéré.</p><ul><li>Remplacement complet</li><li>Éléments et thermostats</li><li>Conseils d'entretien</li></ul></div></article><article class="card reveal"><div class="ph"><img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1400&q=80" alt="Plomberie de rénovation (photo d'exemple)" loading="lazy" onerror="this.remove()"></div><div class="tx"><h3>Plomberie de rénovation</h3><p>Cuisine, salle de bain ou sous-sol : la plomberie complète de votre projet, coordonnée avec votre entrepreneur.</p><ul><li>Salles de bain</li><li>Cuisines</li><li>Sous-sols et ajouts</li></ul></div></article><article class="card reveal"><div class="ph"><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1400&q=80" alt="Entretien préventif (photo d'exemple)" loading="lazy" onerror="this.remove()"></div><div class="tx"><h3>Entretien préventif</h3><p>Un coup d'œil annuel sur vos valves, drains et chauffe-eau évite les dégâts d'eau coûteux.</p><ul><li>Inspection complète</li><li>Valves et clapets</li><li>Rapport écrit</li></ul></div></article></div></div></section>
+<section class="dark-sec" id="simulateur"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Diagnostic express</p><h2>C'est quoi, le problème?</h2><p>Cochez ce qui ressemble à votre situation : on vous montre comment on s'y prendrait.</p></div>
+<div class="sim"><div class="opts"><button type="button" class="opt" data-k="drain"><span><b>Drain bouché ou lent</b><span>Évier, douche, bain ou drain principal</span></span></button><button type="button" class="opt" data-k="fuite"><span><b>Fuite d'eau</b><span>Goutte-à-goutte, flaque, tache d'humidité</span></span></button><button type="button" class="opt" data-k="robinet"><span><b>Robinet ou toilette à réparer</b><span>Qui coule, qui branle ou à remplacer</span></span></button><button type="button" class="opt" data-k="chauffe"><span><b>Chauffe-eau à remplacer</b><span>Eau tiède, rouille ou réservoir en fin de vie</span></span></button><button type="button" class="opt" data-k="reno"><span><b>Projet de rénovation</b><span>Salle de bain, cuisine ou sous-sol</span></span></button></div><div class="result" id="sim-result"></div></div></div></section>
+<section id="galerie"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Galerie</p><h2>Le genre de résultat qu'on livre</h2><p>Un aperçu du type de travaux réalisés. Les photos ci-dessous sont des exemples en attendant les vraies photos de l'entreprise.</p></div>
+<div class="filters"><button type="button" data-f="tous" class="on">Tout</button><button type="button" data-f="sdb" class="">Salles de bain</button><button type="button" data-f="cuisine" class="">Cuisines</button><button type="button" data-f="chantier" class="">Chantiers</button></div><div class="gal"><figure data-cat="sdb"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1400&q=80" alt="Salle de bain rénovée (photo d'exemple)" loading="lazy" onerror="this.remove()"><figcaption><b>Salle de bain rénovée</b><span>Photo d'exemple</span></figcaption></figure><figure data-cat="cuisine"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1400&q=80" alt="Robinetterie neuve (photo d'exemple)" loading="lazy" onerror="this.remove()"><figcaption><b>Robinetterie neuve</b><span>Photo d'exemple</span></figcaption></figure><figure data-cat="chantier"><img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1400&q=80" alt="Tuyauterie propre et droite (photo d'exemple)" loading="lazy" onerror="this.remove()"><figcaption><b>Tuyauterie propre et droite</b><span>Photo d'exemple</span></figcaption></figure><figure data-cat="sdb"><img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1400&q=80" alt="Douche moderne (photo d'exemple)" loading="lazy" onerror="this.remove()"><figcaption><b>Douche moderne</b><span>Photo d'exemple</span></figcaption></figure><figure data-cat="cuisine"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1400&q=80" alt="Évier de cuisine (photo d'exemple)" loading="lazy" onerror="this.remove()"><figcaption><b>Évier de cuisine</b><span>Photo d'exemple</span></figcaption></figure><figure data-cat="chantier"><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1400&q=80" alt="Travail de précision (photo d'exemple)" loading="lazy" onerror="this.remove()"><figcaption><b>Travail de précision</b><span>Photo d'exemple</span></figcaption></figure></div><p class="note">Photos d'exemple libres de droits — à remplacer par les réalisations réelles de Plomberie Farkas.</p></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Comment ça marche</p><h2>Simple, du premier appel à la fin des travaux</h2></div><div class="steps"><div class="step reveal"><div class="num">1</div><h3>Vous appelez</h3><p>Décrivez le problème au 450-629-8883. On vous pose les bonnes questions et on fixe un rendez-vous rapide.</p></div><div class="step reveal"><div class="num">2</div><h3>Diagnostic et prix clair</h3><p>Sur place, on trouve la cause et on vous annonce le prix avant de toucher à quoi que ce soit. Pas de surprise.</p></div><div class="step reveal"><div class="num">3</div><h3>Travail propre, garanti</h3><p>On répare, on teste avec vous, on nettoie derrière nous. Vous payez quand c'est réglé.</p></div></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Questions fréquentes</p><h2>On vous répond franchement</h2></div><div class="faq"><details><summary>Quels secteurs desservez-vous?</summary><p>Terrebonne, Laval et la Rive-Nord de Montréal. Appelez-nous pour confirmer votre secteur.</p></details><details><summary>Êtes-vous licenciés?</summary><p>Oui : Plomberie Farkas détient la licence RBQ 5590-1037-01 (catégorie plomberie).</p></details><details><summary>Le prix est-il annoncé avant les travaux?</summary><p>Toujours. Après le diagnostic, on vous donne le prix complet avant de commencer. Si ça change en cours de route, on vous le dit avant, pas après.</p></details><details><summary>Faites-vous les rénovations complètes?</summary><p>On prend en charge toute la plomberie de votre rénovation — salle de bain, cuisine, sous-sol — en coordination avec votre entrepreneur général.</p></details></div></div></section>
+<section id="contact" style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Contact</p><h2>Parlez-nous de votre problème de plomberie</h2></div>
+<div class="contact-grid"><div class="info-card reveal"><h3>Plomberie Farkas</h3><p>Terrebonne, Laval et Rive-Nord</p><a class="tel" href="tel:+14506298883">450-629-8883</a><p>Lundi au vendredi, 7 h à 17 h</p><p>Licence RBQ 5590-1037-01</p></div>
+<form id="demo-form" class="reveal"><label>Nom<input required placeholder="Votre nom"></label><label>Téléphone<input required type="tel" placeholder="514 555-1234"></label><label>Ville<input placeholder="Terrebonne, Laval…"></label><label>Type de problème<select><option>Drain bouché</option><option>Fuite</option><option>Robinet / toilette</option><option>Chauffe-eau</option><option>Rénovation</option><option>Autre</option></select></label><label>Message<textarea rows="4" placeholder="Décrivez le problème en quelques mots…"></textarea></label><div class="form-ok" id="form-ok"></div><button class="btn btn-a" type="submit">Envoyer ma demande</button><p class="note">Maquette de démonstration — formulaire non branché pour l'instant.</p></form></div></div></section>
+</main>
+<footer><div class="wrap"><div><p class="brand" style="color:#fff">Plomberie <b>Farkas</b></p><p>Terrebonne, Laval et Rive-Nord</p></div><div><p>450-629-8883</p><p>Maquette préparée pour Plomberie Farkas — photos d'exemple.</p></div></div></footer>
+<div class="callbar"><a href="tel:+14506298883">Appeler le 450-629-8883</a></div>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('done');},900);});
+setTimeout(function(){document.getElementById('loader').classList.add('done');},2600);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.filters button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');
+ var f=b.getAttribute('data-f');
+ document.querySelectorAll('.gal figure').forEach(function(fig){fig.classList.toggle('hide',f!=='tous'&&fig.getAttribute('data-cat')!==f);});
+});});
+var DATA={"drain": {"label": "Drain bouché ou lent", "desc": "Évier, douche, bain ou drain principal", "step": "On commence par identifier où ça bloque, au besoin avec la caméra, puis on dégage la conduite et on vérifie l'écoulement avec vous."}, "fuite": {"label": "Fuite d'eau", "desc": "Goutte-à-goutte, flaque, tache d'humidité", "step": "On localise la source exacte avant d'ouvrir quoi que ce soit, on vous annonce le prix, puis on répare pour de bon."}, "robinet": {"label": "Robinet ou toilette à réparer", "desc": "Qui coule, qui branle ou à remplacer", "step": "Réparation si ça vaut la peine, remplacement si c'est fini : on vous dit franchement lequel des deux, pièces incluses dans la soumission."}, "chauffe": {"label": "Chauffe-eau à remplacer", "desc": "Eau tiède, rouille ou réservoir en fin de vie", "step": "On vous propose le bon format pour votre maison, on installe selon les normes et on repart avec l'ancien réservoir."}, "reno": {"label": "Projet de rénovation", "desc": "Salle de bain, cuisine ou sous-sol", "step": "On passe voir le chantier, on planifie la plomberie avec votre entrepreneur et on vous remet une soumission détaillée."}};
+var chosen={};
+function renderResult(){
+ var keys=Object.keys(chosen).filter(function(k){return chosen[k];});
+ var box=document.getElementById('sim-result');
+ if(!keys.length){box.innerHTML='<h3>Votre sélection</h3><p>Choisissez une ou plusieurs options à gauche : on vous montre ici à quoi ressemblerait la prise en charge.</p>';return;}
+ var items=keys.map(function(k){return '<li>'+DATA[k].label+'</li>';}).join('');
+ var steps=keys.map(function(k){return DATA[k].step;}).join(' ');
+ box.innerHTML='<h3>Votre demande en un coup d\'œil</h3><ul>'+items+'</ul><p>'+steps+'</p><p style="margin-top:1rem"><a class="btn btn-a" href="#contact">Envoyer ma demande</a></p>';
+}
+document.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
+ var k=b.getAttribute('data-k');chosen[k]=!chosen[k];b.classList.toggle('on',chosen[k]);renderResult();
+});});
+renderResult();
+document.getElementById('demo-form').addEventListener('submit',function(ev){
+ ev.preventDefault();
+ var ok=document.getElementById('form-ok');ok.style.display='block';
+ ok.textContent='Merci! Ceci est une maquette de démonstration : le formulaire n\'est pas encore branché. Une fois le site en ligne, votre demande arriverait directement par courriel et texto.';
+ ok.scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body></html>

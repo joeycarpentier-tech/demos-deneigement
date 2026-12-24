@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jonathan Bell — Pavé uni, muret et patio — Pavé uni, muret et patio à Montréal et environs</title><meta name="description" content="Construction de pavé uni, murets, patios en bois ou composite et dalles de béton à Montréal et environs. Réparations offertes aussi.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12160f;--bg2:#1c2217;--acc:#a8c256;--acc2:#7d9b3a;--txt:#f6f3ec;--mut:#b9b3a6;--line:rgba(246,243,236,.15)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,calc(100% - 40px));margin:0 auto}
+h1,h2,h3{font-family:Oswald,sans-serif;text-transform:uppercase;line-height:1.05;letter-spacing:.02em}
+#loader{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:20px;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}.loader-logo{text-align:center;font-family:Oswald;font-weight:700;font-size:clamp(2.2rem,8vw,4rem);text-transform:uppercase}
+.loader-logo em{font-style:normal;color:var(--acc)}.loader-sub{letter-spacing:.4em;text-transform:uppercase;font-size:.75rem;color:var(--mut);text-align:center}
+.loader-bar{width:min(320px,80vw);height:5px;background:var(--bg2);border-radius:99px;overflow:hidden}.loader-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .25s}
+.loader-pct{font-family:Oswald;letter-spacing:.3em;color:var(--acc)}
+header.site{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:.3s}header.site.scrolled{background:rgba(10,10,10,.92);backdrop-filter:blur(12px);padding:10px 0;box-shadow:0 1px 0 var(--line)}
+.head-in{display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-family:Oswald;font-weight:700;font-size:1.3rem;text-transform:uppercase}.brand em{font-style:normal;color:var(--acc)}
+nav{display:flex;gap:26px;font-size:.9rem;font-weight:600}nav a:hover{color:var(--acc)}
+.btn{display:inline-block;background:var(--acc);color:#141310;font-weight:800;padding:14px 26px;border-radius:99px;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{background:var(--acc2)}.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.hero{min-height:100svh;display:flex;align-items:center;padding:130px 0 80px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.78)),url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80') center/cover}
+.hero-in{max-width:760px}.kicker{color:var(--acc);font-weight:800;letter-spacing:.25em;text-transform:uppercase;font-size:.8rem;margin-bottom:18px}
+h1{font-size:clamp(2.6rem,7vw,5rem)}h1 em{font-style:normal;color:var(--acc)}.hero p{font-size:1.15rem;color:#e8e2d4;margin:22px 0 32px;max-width:620px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}.badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:38px}.badges span{border:1px solid var(--line);background:rgba(0,0,0,.45);padding:9px 16px;border-radius:99px;font-size:.88rem;font-weight:600}
+section{padding:96px 0}.sec-head{max-width:720px;margin-bottom:48px}h2{font-size:clamp(2rem,5vw,3.2rem)}h2 em{font-style:normal;color:var(--acc)}
+.sec-head p{color:var(--mut);margin-top:14px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:30px;transition:.3s}.card:hover{transform:translateY(-5px);border-color:var(--acc)}
+.card .num{font-family:Oswald;color:var(--acc);font-size:1.1rem}.card h3{font-size:1.45rem;margin:12px 0}.card p{color:var(--mut)}
+.card ul{list-style:none;margin-top:16px}.card li{padding:7px 0;border-top:1px solid var(--line);font-size:.94rem}.card li:before{content:"— ";color:var(--acc);font-weight:800}
+.sim{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:36px}
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:24px 0}
+label{font-weight:700;font-size:.9rem;display:block;margin-bottom:8px}select,input,textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:inherit}
+input[type=range]{accent-color:var(--acc);padding:0}.sim-out{background:var(--bg);border:1px dashed var(--acc);border-radius:16px;padding:22px;font-size:1.05rem}.sim-out b{color:var(--acc)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}figure{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+figure img{height:240px;width:100%;object-fit:cover;transition:.5s}figure:hover img{transform:scale(1.05)}figcaption{padding:14px 18px;color:var(--mut);font-size:.9rem}
+.ba{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);max-width:900px;margin:0 auto}
+.ba img{width:100%;height:440px;object-fit:cover}.ba .after{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.ba input{position:absolute;left:20px;right:20px;bottom:22px;width:calc(100% - 40px)}
+.ba .tag{position:absolute;top:18px;background:rgba(0,0,0,.65);padding:6px 14px;border-radius:99px;font-weight:700;font-size:.85rem}.tag.l{left:18px}.tag.r{right:18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}.step{padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--bg2)}
+.step b{display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#141310;align-items:center;justify-content:center;font-family:Oswald;font-size:1.2rem}
+.step h3{margin:16px 0 8px}.step p{color:var(--mut)}
+.zones{display:flex;flex-wrap:wrap;gap:10px}.zones span{border:1px solid var(--line);padding:9px 17px;border-radius:99px;font-weight:600;background:var(--bg2)}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.full{grid-column:1/-1}
+.note{color:var(--mut);font-size:.88rem;margin-top:14px}.ok{display:none;background:rgba(120,200,120,.14);border:1px solid #6fbf73;padding:18px;border-radius:14px;margin-top:18px}
+footer{padding:56px 0;border-top:1px solid var(--line);color:var(--mut)}.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:720px){nav{display:none}section{padding:70px 0}.ba img{height:320px}}
+</style></head><body>
+<div id="loader"><div><div class="loader-logo">Jonathan <em>Bell</em></div><div class="loader-sub">Pavé uni, muret et patio · Montréal et environs</div></div><div class="loader-bar"><i id="lbar"></i></div><div class="loader-pct" id="lpct">0%</div></div>
+<header class="site" id="hdr"><div class="wrap head-in"><a class="brand" href="#top">Jonathan <em>Bell</em></a><nav><a href="#services">Services</a><a href="#simulateur">Simulateur</a><a href="#galerie">Galerie</a><a href="#zones">Zones</a></nav><a class="btn" href="#demande">Demande gratuite</a></div></header>
+<main id="top">
+<div class="hero"><div class="wrap"><div class="hero-in"><div class="kicker">Pavé uni · Muret · Patio</div><h1>Une cour qui a <em>de l'allure</em>, pour longtemps</h1><p>Construction de pavé uni, murets, patios en bois ou composite et dalles de béton. Une base bien préparée, des joints propres et une finition qui tient aux hivers d'ici.</p>
+<div class="cta-row"><a class="btn" href="#demande">Demander une soumission</a><a class="btn ghost" href="#services">Voir les services</a></div>
+<div class="badges"><span>Pavé uni et muret</span><span>Patio bois / composite</span><span>Réparations offertes aussi</span></div></div></div></div>
+
+<section id="services"><div class="wrap"><div class="sec-head reveal"><div class="kicker">Services</div><h2>Nos <em>services</em></h2><p>Des projets extérieurs pensés pour durer : excavation, base compactée, pose précise et finition nette.</p></div><div class="grid"><article class="card reveal"><span class="num">01</span><h3>Pavé uni</h3><p>Entrées, allées et terrasses en pavé uni, posés sur une base préparée comme il faut.</p><ul><li>Entrées de garage et allées</li><li>Terrasses et contours de piscine</li><li>Motifs et bordures soignés</li></ul></article><article class="card reveal"><span class="num">02</span><h3>Murets</h3><p>Murets de soutènement et décoratifs qui retiennent le terrain et structurent la cour.</p><ul><li>Murets de soutènement</li><li>Murets décoratifs et escaliers</li><li>Drainage derrière le muret</li></ul></article><article class="card reveal"><span class="num">03</span><h3>Patios bois / composite</h3><p>Patios en bois traité ou en composite, solides sous le pied et agréables à vivre.</p><ul><li>Bois traité ou composite</li><li>Structure et finition complète</li><li>Marches et garde-corps au besoin</li></ul></article><article class="card reveal"><span class="num">04</span><h3>Dalle de béton et réparations</h3><p>Dalles de béton pour remises, spas et terrasses — et réparations de pavé existant.</p><ul><li>Dalles de béton</li><li>Redressement de pavé affaissé</li><li>Réparations ciblées</li></ul></article></div></div></section>
+
+<section id="simulateur" style="padding-top:0"><div class="wrap"><div class="sim reveal"><div class="kicker">Simulateur de demande</div><h2>Estimez votre <em>projet</em></h2><p style="color:var(--mut);margin-top:12px">Choisissez le type de projet et sa taille approximative pour préparer votre demande de soumission.</p>
+<div class="sim-grid"><div><label for="simType">Type de projet</label><select id="simType"><option>Entrée ou allée en pavé uni</option><option>Terrasse en pavé uni</option><option>Muret de soutènement</option><option>Patio bois / composite</option><option>Dalle de béton</option><option>Réparation de pavé existant</option></select></div>
+<div><label for="simQty">Superficie approx. (× 50 pi²) : <span id="qtyVal">1</span></label><input type="range" id="simQty" min="1" max="12" value="1"></div>
+<div><label for="simZone">Votre ville</label><select id="simZone"><option>Montréal</option><option>Laval</option><option>Longueuil</option><option>Brossard</option><option>Terrebonne</option><option>Repentigny</option><option>Blainville</option><option>Mascouche</option></select></div></div>
+<div class="sim-out" id="simOut"></div><p class="note">Simulation indicative pour préparer votre demande — la confirmation se fait toujours de vive voix, sans engagement.</p></div></div></section>
+
+<section id="galerie" style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><div class="kicker">Galerie</div><h2>Le genre de résultat <em>recherché</em></h2><p>Photos d'exemple pour illustrer les types de projets — vos vraies photos de réalisations prendront leur place ici.</p></div>
+<div class="gal"><figure class="reveal"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=80" alt="Maison et aménagement extérieur" loading="lazy"><figcaption>Maison et aménagement extérieur — photo d'exemple</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80" alt="Espace de vie extérieur" loading="lazy"><figcaption>Espace de vie extérieur — photo d'exemple</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900&q=80" alt="Cour arrière aménagée" loading="lazy"><figcaption>Cour arrière aménagée — photo d'exemple</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=900&q=80" alt="Entrée et façade soignées" loading="lazy"><figcaption>Entrée et façade soignées — photo d'exemple</figcaption></figure></div>
+<div style="height:44px"></div>
+<div class="ba reveal"><img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1400&q=80" alt="Avant — photo d'exemple"><img class="after" id="baAfter" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400&q=80" alt="Après — photo d'exemple"><span class="tag l">Avant</span><span class="tag r">Après</span><input type="range" id="baRange" min="0" max="100" value="50" aria-label="Comparer avant et après"></div>
+<p class="note" style="text-align:center">Glissez pour comparer — images d'exemple, à remplacer par un vrai avant/après du même endroit.</p></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><div class="kicker">Comment ça marche</div><h2>Simple, <em>du premier message</em> à la fin</h2></div><div class="steps"><div class="step reveal"><b>1</b><h3>Vous décrivez</h3><p>Un message avec le type de projet, votre ville et une photo du terrain si possible.</p></div><div class="step reveal"><b>2</b><h3>Visite et mesure</h3><p>On passe voir les lieux, on mesure et on discute des matériaux et du motif.</p></div><div class="step reveal"><b>3</b><h3>Soumission claire</h3><p>Un prix écrit et détaillé avant de commencer — pas de surprises en cours de route.</p></div><div class="step reveal"><b>4</b><h3>Réalisation</h3><p>Excavation, base compactée, pose, joints et nettoyage du terrain à la fin.</p></div></div></div></section>
+
+<section id="zones" style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><div class="kicker">Zones desservies</div><h2>On se déplace <em>chez vous</em></h2><p>Projets résidentiels à Montréal et dans les environs — écrivez-nous pour confirmer votre secteur.</p></div><div class="zones"><span>Montréal</span><span>Laval</span><span>Longueuil</span><span>Brossard</span><span>Terrebonne</span><span>Repentigny</span><span>Blainville</span><span>Mascouche</span></div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><div class="kicker">Bon à savoir</div><h2>Ce qui fait tenir un pavé</h2><p>La pose se voit, mais c'est la préparation qui décide : excavation à la bonne profondeur, base granulaire compactée en couches, pentes pour évacuer l'eau et joints remplis comme il faut.</p></div><div class="grid"><article class="card reveal"><h3>Faites-vous les réparations de pavé existant?</h3><p>Oui, les réparations sont offertes aussi : redressement de sections affaissées, remplacement de pavés brisés et reprises ciblées sans tout refaire.</p></article><article class="card reveal"><h3>Bois ou composite pour un patio?</h3><p>Le bois traité coûte moins cher au départ et se répare facilement; le composite demande très peu d'entretien et garde son look plus longtemps. On vous aide à trancher selon votre budget et votre cour.</p></article><article class="card reveal"><h3>Quand réserver son projet?</h3><p>Le plus tôt possible au printemps : les bons créneaux d'été partent vite. Écrivez-nous dès que le projet est clair, même si la date visée est plus tard dans la saison.</p></article><article class="card reveal"><h3>La soumission est-elle gratuite?</h3><p>Oui. On passe voir le terrain, on mesure, et on vous remet une soumission claire et détaillée avant que vous décidiez quoi que ce soit.</p></article></div></div></section>
+<section id="demande" style="padding-top:0"><div class="wrap"><div class="sim reveal"><div class="kicker">Demande gratuite</div><h2>Parlez-nous de <em>votre projet</em></h2><p style="color:var(--mut);margin:12px 0 26px">Décrivez le projet et le terrain : on vous rappelle pour planifier la visite.</p>
+<form id="demoForm"><div class="form-grid">
+<div><label for="fNom">Votre nom</label><input id="fNom" required placeholder="Ex. Marie Tremblay"></div>
+<div><label for="fTel">Téléphone</label><input id="fTel" type="tel" required placeholder="514 000-0000"></div>
+<div><label for="fType">Type de projet</label><select id="fType"><option>Entrée ou allée en pavé uni</option><option>Terrasse en pavé uni</option><option>Muret de soutènement</option><option>Patio bois / composite</option><option>Dalle de béton</option><option>Réparation de pavé existant</option></select></div>
+<div><label for="fVille">Ville</label><select id="fVille"><option>Montréal</option><option>Laval</option><option>Longueuil</option><option>Brossard</option><option>Terrebonne</option><option>Repentigny</option><option>Blainville</option><option>Mascouche</option></select></div>
+<div class="full"><label for="fMsg">Votre projet</label><textarea id="fMsg" rows="4" placeholder="Ex. Entrée de garage en pavé uni, environ 18 x 30 pi, pavé actuel affaissé près de la rue…"></textarea></div>
+</div><div style="height:20px"></div><button class="btn" type="submit">Envoyer ma demande</button>
+<div class="ok" id="formOk">Merci! Votre demande est prête — dans la vraie version, elle part directement par courriel et on vous rappelle rapidement.</div>
+<p class="note">Formulaire de démonstration, non branché pour l'instant.</p></form></div></div></section>
+</main>
+<footer><div class="wrap foot"><div><div class="brand">Jonathan <em>Bell</em></div><p style="margin-top:10px">Pavé uni, muret et patio — Projets résidentiels à Montréal et dans les environs — écrivez-nous pour confirmer votre secteur.</p></div><div><p>Pavé uni, muret, patio bois/composite et dalle de béton — Montréal et environs.</p></div></div></footer>
+<script>
+(function(){
+var bar=document.getElementById('lbar'),pct=document.getElementById('lpct'),loader=document.getElementById('loader'),p=0;
+var iv=setInterval(function(){p=Math.min(100,p+Math.random()*22);bar.style.width=p+'%';pct.textContent=Math.floor(p)+'%';
+if(p>=100){clearInterval(iv);setTimeout(function(){loader.classList.add('done')},250);}},160);
+var hdr=document.getElementById('hdr');
+addEventListener('scroll',function(){hdr.classList.toggle('scrolled',scrollY>40);},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+var ba=document.getElementById('baRange'),after=document.getElementById('baAfter');
+ba.addEventListener('input',function(){after.style.clipPath='inset(0 0 0 '+ba.value+'%)';});
+var t=document.getElementById('simType'),q=document.getElementById('simQty'),z=document.getElementById('simZone'),out=document.getElementById('simOut'),qv=document.getElementById('qtyVal');
+function sim(){qv.textContent=q.value;out.innerHTML='Votre demande : <b>'+t.value+'</b> × <b>'+q.value+'</b> à <b>'+z.value+'</b>. '+'On passe voir le terrain, on mesure et on vous remet une soumission claire avant de commencer.' ;}
+[t,q,z].forEach(function(el){el.addEventListener('input',sim);el.addEventListener('change',sim);});sim();
+document.getElementById('demoForm').addEventListener('submit',function(e){e.preventDefault();document.getElementById('formOk').style.display='block';});
+})();
+</script></body></html>
