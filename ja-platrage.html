@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>J-A PLÂTRAGE INC. — Plâtrage et finition haut de gamme</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#f6f1e7;color:#1c1a17}
+#loader{position:fixed;inset:0;background:#14120f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;transition:opacity .6s}
+#loader .ring{width:84px;height:84px;border:3px solid #ffffff33;border-top-color:#c96f3b;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}#loader h1{letter-spacing:.35em;font-size:20px;margin:24px 20px 6px;text-align:center}#loader p{opacity:.7;margin:0 20px;text-align:center}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+header{position:sticky;top:0;background:#14120fee;color:#fff;z-index:10}header .wrap{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:16px}
+.logo{font-weight:bold;letter-spacing:.12em}.cta{background:#c96f3b;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-family:Arial,sans-serif;font-size:14px;white-space:nowrap}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#14120f,#5c4033);color:#fff}canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero-in{position:relative;padding:88px 0 76px;max-width:760px}.kicker{letter-spacing:.3em;text-transform:uppercase;font-family:Arial,sans-serif;font-size:12px;color:#c96f3b}
+h1.big{font-size:clamp(38px,7vw,68px);line-height:1.02;margin:16px 0}.hero p{font-size:19px;line-height:1.6;opacity:.92}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}.btn{background:#c96f3b;color:#fff;padding:14px 24px;border-radius:999px;text-decoration:none;font-family:Arial,sans-serif}
+.btn.ghost{background:transparent;border:1px solid #ffffff88}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;padding:36px 0}
+.stat{background:#fff;border:1px solid #e5ded2;border-radius:18px;padding:22px}.stat strong{font-size:34px;display:block;color:#5c4033}.stat span{font-family:Arial,sans-serif;font-size:13px;opacity:.75}
+section{padding:34px 0}h2{font-size:clamp(28px,4vw,42px);margin:0 0 10px}.sub{opacity:.78;line-height:1.6;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:26px}
+.card{background:#fff;border:1px solid #e5ded2;border-radius:20px;padding:26px}.card .num{color:#c96f3b;font-family:Arial,sans-serif;font-weight:bold}.card p{line-height:1.6;opacity:.82}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px}
+.tile{margin:0;min-height:210px;border-radius:20px;display:flex;align-items:flex-end;color:#fff;padding:22px}.tile figcaption{font-size:20px}.tile small{display:block;font-family:Arial,sans-serif;font-size:12px;opacity:.85;margin-top:6px}
+form{background:#14120f;color:#fff;border-radius:24px;padding:30px;margin:26px 0 50px}label{display:block;font-family:Arial,sans-serif;font-size:13px;margin:16px 0 6px}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:0;font-size:16px}button{margin-top:20px;background:#c96f3b;color:#fff;border:0;padding:14px 26px;border-radius:999px;font-size:16px;cursor:pointer}
+#msg{font-family:Arial,sans-serif;margin-top:14px}footer{padding:28px 0 44px;font-family:Arial,sans-serif;font-size:14px;opacity:.8}
+.reveal{opacity:0;transform:translateY(18px);transition:.7s}.reveal.on{opacity:1;transform:none}
+@media(max-width:560px){.hero-in{padding:60px 0 54px}}
+</style></head><body>
+<div id="loader"><div class="ring"></div><h1>J-A PLÂTRAGE</h1><p>Plâtrage et finition haut de gamme</p></div>
+<header><div class="wrap"><div class="logo">J-A PLÂTRAGE INC.</div><a class="cta" href="tel:5146621285">514-662-1285</a></div></header>
+<div class="hero"><canvas id="cv"></canvas><div class="wrap"><div class="hero-in">
+<div class="kicker">Mascouche · Grand Montréal · Laurentides</div><h1 class="big">Le plâtre, maîtrisé jusque dans le détail.</h1><p>Tirage de joints, finition de gypse, enduits à la chaux et moulures pour maisons sur mesure et projets commerciaux. Basés à Mascouche, actifs partout dans le Grand Montréal et les Laurentides.</p>
+<div class="btns"><a class="btn" href="#soumission">Demander une soumission</a><a class="btn ghost" href="#services">Voir les services</a></div>
+</div></div></div>
+<main class="wrap">
+<div class="stats"><div class="stat"><strong data-count="502">502</strong><span>abonnés Instagram</span></div><div class="stat"><strong data-count="142">142</strong><span>publications</span></div><div class="stat"><strong data-count="2019">2019</strong><span>licence RBQ depuis</span></div><div class="stat"><strong data-count="Mascouche">Mascouche</strong><span>base d'opérations</span></div></div>
+<section id="services"><h2>Nos services</h2><p class="sub">Une expertise claire, un travail soigné, et une équipe qui répond présent du premier appel à la fin du chantier.</p><div class="grid"><article class="card reveal"><span class="num">01</span><h3>Tirage de joints</h3><p>Des joints nets et invisibles, prêts pour la peinture, sur murs et plafonds.</p></article><article class="card reveal"><span class="num">02</span><h3>Finition de gypse</h3><p>Pose et finition complète de panneaux de gypse, résidentiel et commercial.</p></article><article class="card reveal"><span class="num">03</span><h3>Enduits à la chaux</h3><p>Finitions lime et textures artisanales qui donnent du caractère aux pièces.</p></article><article class="card reveal"><span class="num">04</span><h3>Moulures</h3><p>Installation de moulures décoratives avec des coupes précises et propres.</p></article><article class="card reveal"><span class="num">05</span><h3>Maisons sur mesure</h3><p>Accompagnement complet sur les résidences haut de gamme, du brut au fini.</p></article><article class="card reveal"><span class="num">06</span><h3>Projets commerciaux</h3><p>Boutiques et espaces commerciaux livrés dans les délais, comme à Tremblant.</p></article></div></section>
+<section><h2>Ambiances et finitions</h2><p class="sub">Un aperçu du style et du niveau de finition recherchés sur chaque projet.</p><div class="gal"><figure class="tile reveal" style="background:linear-gradient(135deg,#c96f3b,#5c4033)"><figcaption>Enduit à la chaux texturé<small>Exemple d'ambiance — image d'illustration</small></figcaption></figure><figure class="tile reveal" style="background:linear-gradient(135deg,#c96f3b,#5c4033)"><figcaption>Plafond fini impeccable<small>Exemple d'ambiance — image d'illustration</small></figcaption></figure><figure class="tile reveal" style="background:linear-gradient(135deg,#c96f3b,#5c4033)"><figcaption>Moulures classiques<small>Exemple d'ambiance — image d'illustration</small></figcaption></figure><figure class="tile reveal" style="background:linear-gradient(135deg,#c96f3b,#5c4033)"><figcaption>Mur accent artisanal<small>Exemple d'ambiance — image d'illustration</small></figcaption></figure><figure class="tile reveal" style="background:linear-gradient(135deg,#c96f3b,#5c4033)"><figcaption>Maison sur mesure lumineuse<small>Exemple d'ambiance — image d'illustration</small></figcaption></figure><figure class="tile reveal" style="background:linear-gradient(135deg,#c96f3b,#5c4033)"><figcaption>Espace commercial soigné<small>Exemple d'ambiance — image d'illustration</small></figcaption></figure></div></section>
+<section><h2>Notre façon de travailler</h2><p class="sub">Protection des surfaces, préparation minutieuse, application en couches, sablage fin et inspection à la lumière rasante avant de remettre les lieux.</p><div class="grid"><article class="card reveal"><span class="num">Étape 1</span><h3>Premier contact et estimation claire</h3><p>Un suivi simple et transparent, sans surprise, du début à la fin du projet.</p></article><article class="card reveal"><span class="num">Étape 2</span><h3>Planification selon votre échéancier</h3><p>Un suivi simple et transparent, sans surprise, du début à la fin du projet.</p></article><article class="card reveal"><span class="num">Étape 3</span><h3>Exécution par une équipe expérimentée</h3><p>Un suivi simple et transparent, sans surprise, du début à la fin du projet.</p></article><article class="card reveal"><span class="num">Étape 4</span><h3>Contrôle qualité avant la remise</h3><p>Un suivi simple et transparent, sans surprise, du début à la fin du projet.</p></article></div></section><section id="soumission"><h2>Parlez-nous de votre projet</h2><p class="sub">Formulaire de démonstration — il n'est pas branché et n'envoie rien pour le moment.</p>
+<form id="f"><label>Nom</label><input required name="nom" placeholder="Votre nom"><label>Téléphone</label><input required name="tel" placeholder="514 000-0000">
+<label>Type de projet</label><select name="type"><option>Tirage de joints</option><option>Finition de gypse</option><option>Enduits à la chaux</option><option>Moulures</option><option>Maisons sur mesure</option><option>Projets commerciaux</option></select>
+<label>Détails</label><textarea rows="4" placeholder="Décrivez votre projet"></textarea>
+<button type="submit">Envoyer ma demande</button><div id="msg"></div></form></section>
+</main><footer><div class="wrap">J-A PLÂTRAGE INC. — Mascouche · Grand Montréal · Laurentides — 514-662-1285<br>Maquette de démonstration préparée pour présentation.</div></footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){var l=document.getElementById('loader');l.style.opacity='0';setTimeout(function(){l.remove()},650)},900)});
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),pts=[];
+function size(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight}size();window.addEventListener('resize',size);
+for(var i=0;i<70;i++)pts.push({x:Math.random(),y:Math.random(),s:Math.random()*2+0.6,v:Math.random()*0.0009+0.0003});
+(function anim(){ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='rgba(255,255,255,0.8)';
+pts.forEach(function(p){p.y-=p.v;if(p.y<0)p.y=1;ctx.beginPath();ctx.arc(p.x*cv.width,p.y*cv.height,p.s,0,7);ctx.fill()});
+requestAnimationFrame(anim)})();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on')})},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+document.getElementById('f').addEventListener('submit',function(ev){ev.preventDefault();
+document.getElementById('msg').textContent='Merci! Ceci est une démo : aucune information n\'a été envoyée.';});
+</script></body></html>
