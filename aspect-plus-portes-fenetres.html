@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aspect Plus — Portes et fenêtres à Longueuil, Montréal et Laval</title>
+<meta name="description" content="Portes et fenêtres Aspect Plus : vente, installation et service depuis 2015. Fenêtres PVC, hybrides et aluminium, portes d'entrée et portes-patio. Estimation gratuite.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f5f8fc;--ink:#0d1b2e;--mut:#4c6076;--acc:#0b6fd6;--acc2:#e33229;--card:#ffffff;--line:#dbe6f2}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+#loader{position:fixed;inset:0;background:#0a1626;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+.load-logo{font-size:clamp(30px,7vw,52px);font-weight:900;letter-spacing:.5px;color:#ffffff;text-align:center;padding:0 20px}
+.load-logo span{color:var(--acc)}
+.load-sub{color:#ffffff;opacity:.75;font-size:14px;letter-spacing:3px;text-transform:uppercase}
+.load-bar{width:min(280px,70vw);height:5px;background:rgba(128,128,128,.3);border-radius:99px;overflow:hidden}
+.load-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px;transition:width .25s}
+header{position:sticky;top:0;z-index:50;background:rgba(245,248,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:19px;color:var(--ink);text-decoration:none}
+.mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:17px;flex:none}
+nav{display:flex;gap:20px}
+nav a{color:var(--mut);text-decoration:none;font-size:14.5px;font-weight:600}
+nav a:hover{color:var(--acc)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;padding:14px 28px;border-radius:99px;font-weight:800;text-decoration:none;border:none;cursor:pointer;font-size:16px;box-shadow:0 10px 26px rgba(0,0,0,.18);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.head-cta{padding:10px 20px;font-size:14.5px}
+.hero{position:relative;padding:74px 0 64px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 340px at 85% 0%,rgba(11,111,214,.16),transparent 65%),radial-gradient(520px 300px at 0% 100%,rgba(227,50,41,.10),transparent 65%)}
+.hero-in{position:relative;max-width:760px}
+.kicker{display:inline-block;background:#e3f0fc;color:var(--acc);font-weight:800;font-size:12.5px;letter-spacing:2px;text-transform:uppercase;padding:7px 15px;border-radius:99px;margin-bottom:20px}
+h1{font-size:clamp(34px,6.4vw,58px);line-height:1.08;font-weight:900;letter-spacing:-.5px}
+h1 .hl{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:18px;margin:20px 0 30px;max-width:620px}
+.hero-cta{display:flex;gap:13px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:13.5px;font-weight:700}
+.chip b{color:var(--acc)}
+.hero-img{margin-top:44px;border-radius:24px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.22)}
+.hero-img img{width:100%;height:clamp(240px,44vw,440px);object-fit:cover;display:block}
+section{padding:66px 0}
+.sec-head{max-width:680px;margin-bottom:38px}
+.sec-head h2{font-size:clamp(27px,4.6vw,40px);font-weight:900;line-height:1.15}
+.sec-head p{color:var(--mut);margin-top:12px;font-size:16.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 24px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.num{font-size:13px;font-weight:900;color:var(--acc);letter-spacing:2px}
+.card h3{font-size:19px;margin:10px 0 8px}
+.card p{color:var(--mut);font-size:15px}
+.alt{background:#eaf2fa}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.gal figure{border-radius:18px;overflow:hidden;position:relative}
+.gal img{width:100%;height:230px;object-fit:cover;display:block;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(10,14,24,.72);color:#fff;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:99px}
+.note{color:var(--mut);font-size:13px;margin-top:16px}
+.ba{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.2)}
+.ba img{width:100%;height:clamp(260px,46vw,430px);object-fit:cover;display:block}
+.ba .apres{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.ba .apres img{filter:saturate(1.25) brightness(1.1)}
+.ba .avant img{filter:grayscale(.55) brightness(.82)}
+.ba-tag{position:absolute;top:14px;background:rgba(10,14,24,.75);color:#fff;font-size:12px;font-weight:800;letter-spacing:1.5px;padding:6px 13px;border-radius:99px;z-index:3}
+.ba input{position:absolute;inset:auto 20px 20px 20px;width:calc(100% - 40px);z-index:4;accent-color:var(--acc);height:26px;cursor:pointer}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px 26px}
+.sim label{font-weight:800;font-size:14px;display:block;margin:20px 0 9px}
+.opts{display:flex;gap:9px;flex-wrap:wrap}
+.opt{border:2px solid var(--line);background:transparent;color:var(--ink);padding:10px 17px;border-radius:99px;font-weight:700;cursor:pointer;font-size:14.5px;font-family:inherit}
+.opt.on{border-color:var(--acc);background:#e3f0fc;color:var(--acc)}
+.sim-out{margin-top:26px;background:#e3f0fc;border-radius:16px;padding:20px 22px;font-size:16px}
+.sim-out b{color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.step{padding:6px 2px}
+.step .n{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:14px}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{color:var(--mut);font-size:14.5px}
+form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px 26px;display:grid;gap:15px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+input,select,textarea{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:13px;font-size:15.5px;font-family:inherit;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+#form-ok{display:none;background:#e3f0fc;border-radius:14px;padding:17px 20px;font-weight:700}
+footer{background:#0a1626;color:#ffffff;padding:46px 0 34px}
+footer .brand{color:#ffffff}
+.foot-grid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+footer p{opacity:.75;font-size:14.5px;max-width:380px;margin-top:12px}
+.foot-links{display:grid;gap:8px;font-size:14.5px}
+.foot-links a{color:#ffffff;opacity:.85;text-decoration:none}
+.copy{margin-top:34px;padding-top:20px;border-top:1px solid rgba(140,140,140,.3);font-size:13px;opacity:.65}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:640px){nav{display:none}.frow{grid-template-columns:1fr}.hero{padding:50px 0 46px}section{padding:50px 0}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="load-logo">ASPECT <span>PLUS</span></div><div class="load-sub">Portes et fenêtres</div><div class="load-bar"><i id="loadbar"></i></div></div>
+<header><div class="wrap head-in">
+<a class="brand" href="#"><span class="mark">A+</span>Aspect Plus</a>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#processus">Processus</a><a href="#contact">Contact</a></nav>
+<a class="btn head-cta" href="#contact">Estimation gratuite</a>
+</div></header>
+<div class="hero"><div class="wrap">
+<div class="hero-in">
+<span class="kicker">Longueuil · Montréal · Laval · Rive-Sud</span>
+<h1>Des portes et fenêtres qui font <span class="hl">la différence</span></h1>
+<p class="lead">Depuis 2015, Aspect Plus vend, installe et entretient vos fenêtres, portes d'entrée et portes-patio — avec une fabrication québécoise et une estimation gratuite, sans pression.</p>
+<div class="hero-cta"><a class="btn" href="#contact">Demander une estimation gratuite</a><a class="btn ghost" href="#services">Voir nos services</a></div>
+<div class="chips"><span class="chip"><b>Depuis</b> 2015</span><span class="chip"><b>Estimation</b> gratuite</span><span class="chip"><b>Fabrication</b> québécoise</span></div>
+</div>
+<div class="hero-img reveal"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop" alt="Maison moderne avec grandes fenêtres"></div>
+</div></div>
+<section id="services"><div class="wrap">
+<div class="sec-head reveal"><h2>Nos services</h2><p>De la prise de mesures à l'installation finale, une seule équipe s'occupe de tout.</p></div>
+<div class="grid"><article class="card reveal"><div class="num">01</div><h3>Fenêtres PVC, hybrides et aluminium</h3><p>Battant, guillotine, coulissant ou fixe : des fenêtres écoénergétiques adaptées à votre maison et à votre budget.</p></article><article class="card reveal"><div class="num">02</div><h3>Portes d'entrée</h3><p>Portes extérieures en acier et en fibre de verre, fabriquées au Québec, qui allient sécurité, isolation et look.</p></article><article class="card reveal"><div class="num">03</div><h3>Portes-patio</h3><p>Portes-patio coulissantes qui laissent entrer la lumière et ouvrent votre espace de vie sur l'extérieur.</p></article><article class="card reveal"><div class="num">04</div><h3>Installation professionnelle</h3><p>Pose soignée par une équipe d'expérience, finition propre et nettoyage de fin de travaux inclus.</p></article><article class="card reveal"><div class="num">05</div><h3>Remplacement par étapes</h3><p>Pas besoin de tout changer d'un coup : on peut remplacer vos ouvertures côté par côté, à votre rythme.</p></article><article class="card reveal"><div class="num">06</div><h3>Service et suivi</h3><p>Un suivi après l'installation et des réponses rapides quand vous avez une question sur vos produits.</p></article></div>
+</div></section>
+<section class="alt" id="realisations"><div class="wrap">
+<div class="sec-head reveal"><h2>L'ambiance qu'on crée chez vous</h2><p>Lumière naturelle, confort et efficacité énergétique — voilà ce que de bonnes ouvertures changent au quotidien.</p></div>
+<div class="gal"><figure class="reveal"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=900&auto=format&fit=crop" alt="Salon lumineux" loading="lazy"><figcaption>Salon lumineux</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=900&auto=format&fit=crop" alt="Cuisine ouverte" loading="lazy"><figcaption>Cuisine ouverte</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=900&auto=format&fit=crop" alt="Maison unifamiliale" loading="lazy"><figcaption>Maison unifamiliale</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=900&auto=format&fit=crop" alt="Façade résidentielle" loading="lazy"><figcaption>Façade résidentielle</figcaption></figure></div>
+<p class="note">Photos d'ambiance à titre d'exemple — vos vraies réalisations prendront cette place.</p>
+<div style="height:44px"></div>
+<div class="sec-head reveal"><h2>Avant / après</h2><p>Faites glisser le curseur pour voir la différence qu'un travail bien fait peut apporter.</p></div>
+<div class="ba reveal">
+<div class="avant"><img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1600&auto=format&fit=crop" alt="Avant les travaux"></div>
+<div class="apres" id="ba-apres"><img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1600&auto=format&fit=crop" alt="Après les travaux"></div>
+<span class="ba-tag" style="left:14px">AVANT</span><span class="ba-tag" style="right:14px">APRÈS</span>
+<input type="range" id="ba-range" min="0" max="100" value="50" aria-label="Comparer avant et après">
+</div>
+</div></section>
+<section><div class="wrap">
+<div class="sec-head reveal"><h2>Préparez votre projet en 30 secondes</h2><p>Trois choix, et votre demande d'estimation est prête à envoyer. Sans engagement.</p></div>
+<div class="sim reveal"><label>Qu'est-ce qu'on remplace?</label><div class="opts" data-key="a"><button type="button" class="opt">Fenêtres</button><button type="button" class="opt">Porte d'entrée</button><button type="button" class="opt">Porte-patio</button><button type="button" class="opt">Un peu de tout</button></div><label>Combien d'ouvertures environ?</label><div class="opts" data-key="b"><button type="button" class="opt">1 à 3</button><button type="button" class="opt">4 à 8</button><button type="button" class="opt">9 et plus</button><button type="button" class="opt">Je ne sais pas encore</button></div><label>Votre échéancier?</label><div class="opts" data-key="c"><button type="button" class="opt">Le plus tôt possible</button><button type="button" class="opt">Ce printemps</button><button type="button" class="opt">Cette année</button><button type="button" class="opt">Je magasine</button></div><div class="sim-out" id="sim-out">Choisissez une option dans chaque catégorie pour préparer votre demande d'estimation.</div></div>
+</div></section>
+<section class="alt" id="processus"><div class="wrap">
+<div class="sec-head reveal"><h2>Comment ça se passe</h2><p>Un processus simple, du premier appel à la finition.</p></div>
+<div class="steps"><div class="step reveal"><div class="n">1</div><h3>Estimation gratuite</h3><p>On discute de votre projet et on vous donne une estimation claire, sans engagement.</p></div><div class="step reveal"><div class="n">2</div><h3>Prise de mesures</h3><p>On se déplace chez vous pour mesurer chaque ouverture avec précision.</p></div><div class="step reveal"><div class="n">3</div><h3>Fabrication</h3><p>Vos portes et fenêtres sont fabriquées au Québec, sur mesure pour votre maison.</p></div><div class="step reveal"><div class="n">4</div><h3>Installation</h3><p>Pose professionnelle, finition soignée et nettoyage complet avant de partir.</p></div></div>
+</div></section>
+<section id="contact"><div class="wrap">
+<div class="sec-head reveal"><h2>Demandez votre estimation gratuite</h2><p>Appelez-nous au 450-999-0433 ou remplissez le formulaire — on vous revient rapidement avec une estimation gratuite.</p></div>
+<form id="demo-form" class="reveal">
+<div class="frow"><input type="text" placeholder="Votre nom" required><input type="tel" placeholder="Votre téléphone" required></div>
+<div class="frow"><input type="email" placeholder="Votre courriel"><select><option>Service recherché</option><option>Fenêtres PVC, hybrides et aluminium</option><option>Portes d'entrée</option><option>Portes-patio</option><option>Installation professionnelle</option><option>Remplacement par étapes</option><option>Service et suivi</option></select></div>
+<textarea rows="4" placeholder="Parlez-nous de votre projet (ville, type de travaux, échéancier...)"></textarea>
+<button class="btn" type="submit">Envoyer ma demande</button>
+<div id="form-ok">Merci! Votre demande est prête — dans la version finale du site, elle partirait directement à l'équipe.</div>
+</form>
+</div></section>
+<footer><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="#"><span class="mark">A+</span>Aspect Plus</a><p>Portes et fenêtres Aspect Plus — vente, installation et service depuis 2015. Des portes et fenêtres qui font la différence.</p></div>
+<div class="foot-links"><strong>Contact</strong><a href="tel:+14509990433">450-999-0433</a><a href="mailto:info@aspectplus.ca">info@aspectplus.ca</a><span>Longueuil, Québec</span></div>
+<div class="foot-links"><strong>Zones desservies</strong><span>Longueuil et Rive-Sud</span><span>Montréal</span><span>Laval</span></div>
+</div>
+<div class="copy">© 2026 Aspect Plus — Maquette de démonstration préparée pour présentation.</div>
+</div></footer>
+<script>
+(function(){
+var bar=document.getElementById('loadbar'),p=0;
+var t=setInterval(function(){p+=Math.random()*26;if(p>=100){p=100;clearInterval(t);
+setTimeout(function(){document.getElementById('loader').classList.add('done')},180);}
+bar.style.width=p+'%';},130);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+var range=document.getElementById('ba-range'),apres=document.getElementById('ba-apres');
+if(range&&apres){range.addEventListener('input',function(){
+apres.style.clipPath='inset(0 0 0 '+range.value+'%)';});}
+var state={};
+document.querySelectorAll('.opts').forEach(function(group){
+var key=group.getAttribute('data-key');
+group.querySelectorAll('.opt').forEach(function(btn){
+btn.addEventListener('click',function(){
+group.querySelectorAll('.opt').forEach(function(b){b.classList.remove('on')});
+btn.classList.add('on');state[key]=btn.textContent.trim();updateSim();});});});
+function updateSim(){
+var out=document.getElementById('sim-out');if(!out)return;
+var a=state['a'],b=state['b'],c=state['c'];
+if(a&&b&&c){out.innerHTML='Votre projet : <b>'+a+'</b> — <b>'+b+'</b> — <b>'+c+'</b>. '+
+'Envoyez-nous ces détails dans le formulaire ci-dessous et on vous revient avec une estimation gratuite, sans engagement.';}
+else{out.textContent='Choisissez une option dans chaque catégorie pour préparer votre demande d\'estimation.';}}
+var form=document.getElementById('demo-form');
+if(form){form.addEventListener('submit',function(e){e.preventDefault();
+document.getElementById('form-ok').style.display='block';
+form.querySelector('button[type=submit]').textContent='Demande préparée';});}
+})();
+</script>
+</body>
+</html>

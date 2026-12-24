@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peinture Italia — Peinture résidentielle et commerciale à Montréal</title>
+<meta name="description" content="Peinture Italia inc. : peinture intérieure, extérieure et époxy à Montréal, Rive-Nord et Rive-Sud. Travail propre et professionnel, soumission gratuite.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#faf7f1;--ink:#211d18;--mut:#6b6257;--acc:#1e7a46;--acc2:#c0392b;--card:#ffffff;--line:#e8dfd2}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+#loader{position:fixed;inset:0;background:#1c2a20;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+.load-logo{font-size:clamp(30px,7vw,52px);font-weight:900;letter-spacing:.5px;color:#f7f2e7;text-align:center;padding:0 20px}
+.load-logo span{color:var(--acc)}
+.load-sub{color:#f7f2e7;opacity:.75;font-size:14px;letter-spacing:3px;text-transform:uppercase}
+.load-bar{width:min(280px,70vw);height:5px;background:rgba(128,128,128,.3);border-radius:99px;overflow:hidden}
+.load-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px;transition:width .25s}
+header{position:sticky;top:0;z-index:50;background:rgba(250,247,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:19px;color:var(--ink);text-decoration:none}
+.mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:17px;flex:none}
+nav{display:flex;gap:20px}
+nav a{color:var(--mut);text-decoration:none;font-size:14.5px;font-weight:600}
+nav a:hover{color:var(--acc)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;padding:14px 28px;border-radius:99px;font-weight:800;text-decoration:none;border:none;cursor:pointer;font-size:16px;box-shadow:0 10px 26px rgba(0,0,0,.18);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.head-cta{padding:10px 20px;font-size:14.5px}
+.hero{position:relative;padding:74px 0 64px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 340px at 85% 0%,rgba(30,122,70,.14),transparent 65%),radial-gradient(520px 300px at 0% 100%,rgba(192,57,43,.10),transparent 65%)}
+.hero-in{position:relative;max-width:760px}
+.kicker{display:inline-block;background:#e6f2e9;color:var(--acc);font-weight:800;font-size:12.5px;letter-spacing:2px;text-transform:uppercase;padding:7px 15px;border-radius:99px;margin-bottom:20px}
+h1{font-size:clamp(34px,6.4vw,58px);line-height:1.08;font-weight:900;letter-spacing:-.5px}
+h1 .hl{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:18px;margin:20px 0 30px;max-width:620px}
+.hero-cta{display:flex;gap:13px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:13.5px;font-weight:700}
+.chip b{color:var(--acc)}
+.hero-img{margin-top:44px;border-radius:24px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.22)}
+.hero-img img{width:100%;height:clamp(240px,44vw,440px);object-fit:cover;display:block}
+section{padding:66px 0}
+.sec-head{max-width:680px;margin-bottom:38px}
+.sec-head h2{font-size:clamp(27px,4.6vw,40px);font-weight:900;line-height:1.15}
+.sec-head p{color:var(--mut);margin-top:12px;font-size:16.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 24px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.num{font-size:13px;font-weight:900;color:var(--acc);letter-spacing:2px}
+.card h3{font-size:19px;margin:10px 0 8px}
+.card p{color:var(--mut);font-size:15px}
+.alt{background:#f1eadd}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.gal figure{border-radius:18px;overflow:hidden;position:relative}
+.gal img{width:100%;height:230px;object-fit:cover;display:block;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(10,14,24,.72);color:#fff;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:99px}
+.note{color:var(--mut);font-size:13px;margin-top:16px}
+.ba{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.2)}
+.ba img{width:100%;height:clamp(260px,46vw,430px);object-fit:cover;display:block}
+.ba .apres{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.ba .apres img{filter:saturate(1.25) brightness(1.1)}
+.ba .avant img{filter:grayscale(.55) brightness(.82)}
+.ba-tag{position:absolute;top:14px;background:rgba(10,14,24,.75);color:#fff;font-size:12px;font-weight:800;letter-spacing:1.5px;padding:6px 13px;border-radius:99px;z-index:3}
+.ba input{position:absolute;inset:auto 20px 20px 20px;width:calc(100% - 40px);z-index:4;accent-color:var(--acc);height:26px;cursor:pointer}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px 26px}
+.sim label{font-weight:800;font-size:14px;display:block;margin:20px 0 9px}
+.opts{display:flex;gap:9px;flex-wrap:wrap}
+.opt{border:2px solid var(--line);background:transparent;color:var(--ink);padding:10px 17px;border-radius:99px;font-weight:700;cursor:pointer;font-size:14.5px;font-family:inherit}
+.opt.on{border-color:var(--acc);background:#e6f2e9;color:var(--acc)}
+.sim-out{margin-top:26px;background:#e6f2e9;border-radius:16px;padding:20px 22px;font-size:16px}
+.sim-out b{color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.step{padding:6px 2px}
+.step .n{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:14px}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{color:var(--mut);font-size:14.5px}
+form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px 26px;display:grid;gap:15px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+input,select,textarea{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:13px;font-size:15.5px;font-family:inherit;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+#form-ok{display:none;background:#e6f2e9;border-radius:14px;padding:17px 20px;font-weight:700}
+footer{background:#1c2a20;color:#f7f2e7;padding:46px 0 34px}
+footer .brand{color:#f7f2e7}
+.foot-grid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+footer p{opacity:.75;font-size:14.5px;max-width:380px;margin-top:12px}
+.foot-links{display:grid;gap:8px;font-size:14.5px}
+.foot-links a{color:#f7f2e7;opacity:.85;text-decoration:none}
+.copy{margin-top:34px;padding-top:20px;border-top:1px solid rgba(140,140,140,.3);font-size:13px;opacity:.65}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:640px){nav{display:none}.frow{grid-template-columns:1fr}.hero{padding:50px 0 46px}section{padding:50px 0}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="load-logo">PEINTURE <span>ITALIA</span></div><div class="load-sub">Montréal · Rive-Nord · Rive-Sud</div><div class="load-bar"><i id="loadbar"></i></div></div>
+<header><div class="wrap head-in">
+<a class="brand" href="#"><span class="mark">PI</span>Peinture Italia</a>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#processus">Processus</a><a href="#contact">Contact</a></nav>
+<a class="btn head-cta" href="#contact">Estimation gratuite</a>
+</div></header>
+<div class="hero"><div class="wrap">
+<div class="hero-in">
+<span class="kicker">Montréal · Rive-Nord · Rive-Sud</span>
+<h1>Une peinture propre, nette, <span class="hl">faite comme il faut</span></h1>
+<p class="lead">Peinture Italia transforme vos espaces résidentiels et commerciaux — intérieur, extérieur et époxy — avec un travail propre et professionnel, du premier coup de rouleau à la dernière retouche.</p>
+<div class="hero-cta"><a class="btn" href="#contact">Demander une estimation gratuite</a><a class="btn ghost" href="#services">Voir nos services</a></div>
+<div class="chips"><span class="chip"><b>Soumission</b> gratuite</span><span class="chip"><b>Travail</b> propre et soigné</span><span class="chip"><b>Résidentiel</b> et commercial</span></div>
+</div>
+<div class="hero-img reveal"><img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=1600&q=80" alt="Peintre au travail sur un mur intérieur"></div>
+</div></div>
+<section id="services"><div class="wrap">
+<div class="sec-head reveal"><h2>Nos services</h2><p>Que ce soit une pièce, une maison complète ou un local commercial, on s'occupe de la préparation autant que de la finition.</p></div>
+<div class="grid"><article class="card reveal"><div class="num">01</div><h3>Peinture intérieure</h3><p>Murs, plafonds, boiseries et portes : des lignes nettes et une finition uniforme, pièce par pièce.</p></article><article class="card reveal"><div class="num">02</div><h3>Peinture extérieure</h3><p>Revêtements, balcons et surfaces extérieures protégés et rafraîchis pour affronter nos saisons.</p></article><article class="card reveal"><div class="num">03</div><h3>Époxy</h3><p>Planchers de garage et surfaces en époxy durables, faciles d'entretien et au look impeccable.</p></article><article class="card reveal"><div class="num">04</div><h3>Résidentiel</h3><p>Maisons, condos et plex : on protège vos planchers et vos meubles, et on laisse les lieux propres.</p></article><article class="card reveal"><div class="num">05</div><h3>Commercial</h3><p>Bureaux, commerces et locaux : un horaire adapté à vos opérations pour ne pas vous ralentir.</p></article><article class="card reveal"><div class="num">06</div><h3>Préparation et réparations</h3><p>Plâtrage, sablage et apprêt avant la peinture — parce qu'une belle finition commence par une bonne préparation.</p></article></div>
+</div></section>
+<section class="alt" id="realisations"><div class="wrap">
+<div class="sec-head reveal"><h2>L'ambiance qu'on crée chez vous</h2><p>Des couleurs qui changent tout : lumière, chaleur et caractère, dans chaque pièce.</p></div>
+<div class="gal"><figure class="reveal"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=80" alt="Salon rafraîchi" loading="lazy"><figcaption>Salon rafraîchi</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=900&q=80" alt="Application au rouleau" loading="lazy"><figcaption>Application au rouleau</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=900&auto=format&fit=crop" alt="Extérieur de maison" loading="lazy"><figcaption>Extérieur de maison</figcaption></figure><figure class="reveal"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=900&auto=format&fit=crop" alt="Espace de vie lumineux" loading="lazy"><figcaption>Espace de vie lumineux</figcaption></figure></div>
+<p class="note">Photos d'ambiance à titre d'exemple — vos vraies réalisations prendront cette place.</p>
+<div style="height:44px"></div>
+<div class="sec-head reveal"><h2>Avant / après</h2><p>Faites glisser le curseur pour voir la différence qu'un travail bien fait peut apporter.</p></div>
+<div class="ba reveal">
+<div class="avant"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1600&q=80" alt="Avant les travaux"></div>
+<div class="apres" id="ba-apres"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1600&q=80" alt="Après les travaux"></div>
+<span class="ba-tag" style="left:14px">AVANT</span><span class="ba-tag" style="right:14px">APRÈS</span>
+<input type="range" id="ba-range" min="0" max="100" value="50" aria-label="Comparer avant et après">
+</div>
+</div></section>
+<section><div class="wrap">
+<div class="sec-head reveal"><h2>Préparez votre projet en 30 secondes</h2><p>Trois choix, et votre demande d'estimation est prête à envoyer. Sans engagement.</p></div>
+<div class="sim reveal"><label>Quel type de projet?</label><div class="opts" data-key="a"><button type="button" class="opt">Intérieur</button><button type="button" class="opt">Extérieur</button><button type="button" class="opt">Époxy</button><button type="button" class="opt">Commercial</button></div><label>Quelle ampleur?</label><div class="opts" data-key="b"><button type="button" class="opt">Une pièce</button><button type="button" class="opt">Quelques pièces</button><button type="button" class="opt">Maison complète</button><button type="button" class="opt">Local commercial</button></div><label>Votre échéancier?</label><div class="opts" data-key="c"><button type="button" class="opt">Le plus tôt possible</button><button type="button" class="opt">Ce printemps</button><button type="button" class="opt">Cette année</button><button type="button" class="opt">Je magasine</button></div><div class="sim-out" id="sim-out">Choisissez une option dans chaque catégorie pour préparer votre demande d'estimation.</div></div>
+</div></section>
+<section class="alt" id="processus"><div class="wrap">
+<div class="sec-head reveal"><h2>Comment ça se passe</h2><p>Un processus simple, du premier appel à la finition.</p></div>
+<div class="steps"><div class="step reveal"><div class="n">1</div><h3>Soumission gratuite</h3><p>On regarde votre projet ensemble et on vous donne un prix clair, sans engagement.</p></div><div class="step reveal"><div class="n">2</div><h3>Préparation</h3><p>Protection des surfaces, réparations, sablage et apprêt : la base d'un beau résultat.</p></div><div class="step reveal"><div class="n">3</div><h3>Peinture</h3><p>Application soignée, lignes nettes et finition uniforme, couche après couche.</p></div><div class="step reveal"><div class="n">4</div><h3>Inspection finale</h3><p>On fait le tour avec vous, on retouche au besoin et on laisse les lieux propres.</p></div></div>
+</div></section>
+<section id="contact"><div class="wrap">
+<div class="sec-head reveal"><h2>Demandez votre estimation gratuite</h2><p>Remplissez le formulaire pour votre soumission gratuite — on vous revient rapidement.</p></div>
+<form id="demo-form" class="reveal">
+<div class="frow"><input type="text" placeholder="Votre nom" required><input type="tel" placeholder="Votre téléphone" required></div>
+<div class="frow"><input type="email" placeholder="Votre courriel"><select><option>Service recherché</option><option>Peinture intérieure</option><option>Peinture extérieure</option><option>Époxy</option><option>Résidentiel</option><option>Commercial</option><option>Préparation et réparations</option></select></div>
+<textarea rows="4" placeholder="Parlez-nous de votre projet (ville, type de travaux, échéancier...)"></textarea>
+<button class="btn" type="submit">Envoyer ma demande</button>
+<div id="form-ok">Merci! Votre demande est prête — dans la version finale du site, elle partirait directement à l'équipe.</div>
+</form>
+</div></section>
+<footer><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="#"><span class="mark">PI</span>Peinture Italia</a><p>Peinture Italia inc. — peinture résidentielle et commerciale, intérieur, extérieur et époxy. Travail propre et professionnel.</p></div>
+<div class="foot-links"><strong>Contact</strong><span>Soumission gratuite sur demande</span><span>Montréal, Québec</span></div>
+<div class="foot-links"><strong>Zones desservies</strong><span>Montréal</span><span>Rive-Nord</span><span>Rive-Sud</span></div>
+</div>
+<div class="copy">© 2026 Peinture Italia — Maquette de démonstration préparée pour présentation.</div>
+</div></footer>
+<script>
+(function(){
+var bar=document.getElementById('loadbar'),p=0;
+var t=setInterval(function(){p+=Math.random()*26;if(p>=100){p=100;clearInterval(t);
+setTimeout(function(){document.getElementById('loader').classList.add('done')},180);}
+bar.style.width=p+'%';},130);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+var range=document.getElementById('ba-range'),apres=document.getElementById('ba-apres');
+if(range&&apres){range.addEventListener('input',function(){
+apres.style.clipPath='inset(0 0 0 '+range.value+'%)';});}
+var state={};
+document.querySelectorAll('.opts').forEach(function(group){
+var key=group.getAttribute('data-key');
+group.querySelectorAll('.opt').forEach(function(btn){
+btn.addEventListener('click',function(){
+group.querySelectorAll('.opt').forEach(function(b){b.classList.remove('on')});
+btn.classList.add('on');state[key]=btn.textContent.trim();updateSim();});});});
+function updateSim(){
+var out=document.getElementById('sim-out');if(!out)return;
+var a=state['a'],b=state['b'],c=state['c'];
+if(a&&b&&c){out.innerHTML='Votre projet : <b>'+a+'</b> — <b>'+b+'</b> — <b>'+c+'</b>. '+
+'Envoyez-nous ces détails dans le formulaire ci-dessous et on vous revient avec une estimation gratuite, sans engagement.';}
+else{out.textContent='Choisissez une option dans chaque catégorie pour préparer votre demande d\'estimation.';}}
+var form=document.getElementById('demo-form');
+if(form){form.addEventListener('submit',function(e){e.preventDefault();
+document.getElementById('form-ok').style.display='block';
+form.querySelector('button[type=submit]').textContent='Demande préparée';});}
+})();
+</script>
+</body>
+</html>
