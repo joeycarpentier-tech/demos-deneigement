@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Déménagement Dave & Alex — Déménagement à Repentigny et dans Lanaudière</title><meta name="description" content="Déménagement résidentiel et commercial à Repentigny. Entreprise familiale de père en fils, assurance complète. 514-792-3871.">
+<style>:root{--accent:#d92323;--dark:#17181c;--ink:#1c1d21;--paper:#faf7f2;--soft:#f1e9df}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.wrap{width:calc(100% - 40px);max-width:1180px;margin:0 auto}
+#loader{position:fixed;inset:0;background:var(--dark);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}.lring{width:118px;height:118px;border-radius:50%;border:3px solid var(--accent);display:flex;align-items:center;justify-content:center;background:#111;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.lbar{width:180px;height:4px;background:#ffffff2a;border-radius:4px;overflow:hidden}.lbar i{display:block;height:100%;width:0;background:var(--accent);animation:fill 1.5s forwards}
+@keyframes fill{to{width:100%}}
+header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid #00000014}
+.hin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}.brand{display:flex;align-items:center;gap:12px;font-weight:900}
+.bmark{width:46px;height:46px;border-radius:50%;background:var(--dark);display:flex;align-items:center;justify-content:center;flex:none;border:2px solid var(--accent)}
+nav{display:flex;gap:22px;font-weight:600;font-size:15px}nav a:hover{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 24px;border-radius:999px;font-weight:800;border:0;cursor:pointer;box-shadow:0 10px 24px #0003}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #ffffffaa;box-shadow:none}.btn.dark{background:var(--dark)}
+.hero{position:relative;color:#fff;overflow:hidden;background:var(--dark)}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.veil{position:absolute;inset:0;background:linear-gradient(100deg,#000d 20%,#0006 60%,#0002)}
+.hero-in{position:relative;padding:96px 0 84px;max-width:760px}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:900;color:var(--accent)}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:14px 0}h2{font-size:clamp(30px,4vw,46px);line-height:1.08;margin:10px 0 14px}h3{margin:0 0 8px}
+.lead{font-size:19px;line-height:1.55;color:#f2f2f2}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}.badges span{border:1px solid #ffffff55;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;background:#0006}
+.marquee{background:var(--accent);color:#fff;overflow:hidden;padding:12px 0;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.track{display:flex;gap:48px;white-space:nowrap;animation:slide 22s linear infinite;width:max-content}@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:76px 0}.alt{background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 14px 34px #00000014;border:1px solid #0000000d}
+.card img{height:190px;width:100%;object-fit:cover}.card .tx{padding:22px}.card p{color:#555;line-height:1.55;margin:0}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.points{display:grid;gap:16px;margin-top:24px}.point{display:flex;gap:14px;background:#fff;padding:18px;border-radius:16px;border:1px solid #0001}
+.point b{color:var(--accent)}.point p{margin:4px 0 0;color:#555;line-height:1.5}
+.sim{background:var(--dark);color:#fff;border-radius:26px;padding:34px}
+.sim label{font-weight:800;display:block;margin:20px 0 8px}.sim select,.sim input[type=range]{width:100%}
+.sim select{padding:14px;border-radius:12px;border:0;font-size:16px}
+.result{background:#ffffff14;border:1px solid #ffffff2a;border-radius:16px;padding:20px;margin-top:24px;line-height:1.6}
+.ba{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/9;background:#222}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ba .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.ba .tag{position:absolute;top:16px;background:#000a;color:#fff;padding:7px 13px;border-radius:999px;font-weight:800;font-size:13px;z-index:2}
+.ba input{position:absolute;left:20px;right:20px;bottom:18px;width:calc(100% - 40px);z-index:3}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}.filters button{padding:10px 18px;border-radius:999px;border:2px solid var(--dark);background:transparent;font-weight:800;cursor:pointer}
+.filters button.on{background:var(--dark);color:#fff}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.gal figure{margin:0;border-radius:18px;overflow:hidden;position:relative}
+.gal img{height:240px;width:100%;object-fit:cover}.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 14px;color:#fff;font-weight:800;background:linear-gradient(transparent,#000c)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:34px}
+.step{background:#fff;border-radius:20px;padding:26px;border-top:5px solid var(--accent)}.num{font-size:40px;font-weight:900;color:var(--accent)}
+.step p{color:#555;line-height:1.55}
+.faq details{background:#fff;border-radius:16px;padding:20px 22px;margin-bottom:12px;border:1px solid #0001}
+.faq summary{font-weight:900;cursor:pointer}.faq p{color:#555;line-height:1.6}
+form{display:grid;gap:14px}.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input,select,textarea{font:inherit;padding:15px;border-radius:13px;border:1.5px solid #0002;width:100%;background:#fff}
+.form-ok{display:none;background:#e8f7ee;border:1px solid #2e9e5b;color:#14532d;padding:18px;border-radius:16px;font-weight:700}
+.note{font-size:13px;color:#777;line-height:1.5}
+footer{background:var(--dark);color:#ddd;padding:54px 0 30px}.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:860px){nav{display:none}.grid,.gal{grid-template-columns:1fr}.split{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.frow{grid-template-columns:1fr}.hero-in{padding:70px 0 60px}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style></head><body>
+<div id="loader"><div class="lring"><svg width="64" height="64" viewBox="0 0 64 64" fill="none"><rect x="6" y="18" width="30" height="22" rx="3" fill="#d92323"/><path d="M36 26h10l8 8v6H36z" fill="#f4f4f4"/><circle cx="18" cy="44" r="6" fill="#222" stroke="#fff" stroke-width="2"/><circle cx="46" cy="44" r="6" fill="#222" stroke="#fff" stroke-width="2"/></svg></div><strong>Déménagement Dave & Alex</strong><div class="lbar"><i></i></div></div>
+<header><div class="wrap hin"><a class="brand" href="#"><span class="bmark"><svg width="30" height="30" viewBox="0 0 64 64" fill="none"><rect x="6" y="18" width="30" height="22" rx="3" fill="#d92323"/><path d="M36 26h10l8 8v6H36z" fill="#f4f4f4"/><circle cx="18" cy="44" r="6" fill="#222" stroke="#fff" stroke-width="2"/><circle cx="46" cy="44" r="6" fill="#222" stroke="#fff" stroke-width="2"/></svg></span>Déménagement Dave & Alex</a>
+<nav><a href="#services">Services</a><a href="#simulateur">Préparer mon projet</a><a href="#galerie">Exemples</a><a href="#contact">Contact</a></nav>
+<a class="btn" href="tel:+15147923871">514-792-3871</a></div></header>
+<div class="hero"><img class="bg" src="https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=1100&q=80" alt=""><div class="veil"></div>
+<div class="wrap"><div class="hero-in"><div class="eyebrow">Repentigny · Lanaudière · Grand Montréal</div><h1>Votre déménagement, entre bonnes mains — de père en fils.</h1><p class="lead">Compagnie familiale de Repentigny avec plus de 35 ans de service. Professionnels, rapides et efficaces, avec assurance complète pour votre tranquillité d'esprit.</p>
+<div class="actions"><a class="btn" href="#contact">Demander une soumission</a><a class="btn ghost" href="tel:+15147923871">Appeler le 514-792-3871</a></div>
+<div class="badges"><span>Plus de 35 ans de service</span><span>Assurance complète</span><span>Résidentiel et commercial</span><span>Dave & Alex depuis 2014</span></div></div></div></div>
+<div class="marquee"><div class="track"><span>Déménagement résidentiel &nbsp;•&nbsp; Déménagement commercial &nbsp;•&nbsp; Assurance complète &nbsp;•&nbsp; Repentigny et environs</span><span>Déménagement résidentiel &nbsp;•&nbsp; Déménagement commercial &nbsp;•&nbsp; Assurance complète &nbsp;•&nbsp; Repentigny et environs</span></div></div>
+<section id="services"><div class="wrap"><div class="eyebrow">Services</div><h2>On s'occupe de vos biens comme des nôtres</h2><p class="note">Photos d'exemple libres de droits, en attendant les vraies photos de l'entreprise.</p>
+<div class="grid"><article class="card reveal"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=80" alt="Déménagement résidentiel (photo d'exemple)"><div class="tx"><h3>Déménagement résidentiel</h3><p>Appartement, condo ou maison : on protège vos meubles, on charge avec soin et on installe tout à la bonne place.</p></div></article><article class="card reveal"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1100&q=80" alt="Déménagement commercial (photo d'exemple)"><div class="tx"><h3>Déménagement commercial</h3><p>Bureaux et commerces déménagés efficacement pour reprendre vos activités sans perdre de temps.</p></div></article><article class="card reveal"><img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1100&q=80" alt="Transport et livraison (photo d'exemple)"><div class="tx"><h3>Transport et livraison</h3><p>Un gros électroménager, un meuble ou quelques pièces à déplacer? On peut s'en charger.</p></div></article></div></div></section>
+<section class="alt"><div class="wrap split"><div class="reveal"><div class="eyebrow">Pourquoi nous</div><h2>Une réputation bâtie un déménagement à la fois</h2><p style="color:#555;line-height:1.65">De père en fils, l'équipe mise sur le travail bien fait et la satisfaction garantie. C'est ce qui fait revenir les clients — et ce qui les fait recommander Dave & Alex à leur entourage.</p>
+<div class="points"><div class="point"><b>&gt;</b><div><strong>Assurance complète</strong><p>Vos biens sont couverts pendant le transport, pour déménager l'esprit tranquille.</p></div></div><div class="point"><b>&gt;</b><div><strong>Rapides et efficaces</strong><p>Une équipe d'expérience qui connaît les accès, les escaliers et les bons réflexes.</p></div></div><div class="point"><b>&gt;</b><div><strong>Service familial</strong><p>Vous parlez directement aux gens qui feront votre déménagement.</p></div></div></div></div>
+<div class="sim reveal" id="simulateur"><div class="eyebrow">Outil de préparation</div><h2 style="color:#fff">Préparez votre déménagement</h2>
+<label for="sim-type">Type de logement</label><select id="sim-type"><option value="appartement">Appartement / condo</option><option value="maison">Maison</option><option value="commercial">Commercial / bureau</option><option value="petit">Petit transport / livraison</option></select>
+<label for="sim-range">Nombre de pièces : <span id="sim-val">5</span></label>
+<input type="range" id="sim-range" min="1" max="12" value="5">
+<div class="result" id="sim-result"></div><p class="note" style="color:#bbb">Outil de préparation seulement — la soumission se fait après discussion, sans engagement.</p></div></div></section>
+<section><div class="wrap"><div class="eyebrow">Avant / après</div><h2>Du logement plein… au logement prêt à vivre</h2>
+<div class="ba"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=80" alt="Avant (photo d'exemple)"><img class="after" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=80" alt="Après (photo d'exemple)">
+<span class="tag" style="left:16px">Avant — exemple</span><span class="tag" style="right:16px">Après — exemple</span>
+<input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div>
+<p class="note">Glissez le curseur. Images d'exemple pour illustrer le concept; elles ne montrent pas un chantier de l'entreprise.</p></div></section>
+<section class="alt" id="galerie"><div class="wrap"><div class="eyebrow">Galerie</div><h2>Le genre de résultat recherché</h2>
+<div class="filters"><button class="on" data-f="tous">Tous</button><button data-f="residentiel">Résidentiel</button><button data-f="commercial">Commercial</button><button data-f="transport">Transport</button></div>
+<div class="gal"><figure data-cat="residentiel"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1100&q=80" alt="Maison familiale (photo d'exemple)"><figcaption>Maison familiale — exemple</figcaption></figure><figure data-cat="residentiel"><img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=1100&q=80" alt="Condo et appartement (photo d'exemple)"><figcaption>Condo et appartement — exemple</figcaption></figure><figure data-cat="commercial"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1100&q=80" alt="Bureaux (photo d'exemple)"><figcaption>Bureaux — exemple</figcaption></figure><figure data-cat="commercial"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1100&q=80" alt="Espace de travail (photo d'exemple)"><figcaption>Espace de travail — exemple</figcaption></figure><figure data-cat="transport"><img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1100&q=80" alt="Chargement soigné (photo d'exemple)"><figcaption>Chargement soigné — exemple</figcaption></figure><figure data-cat="residentiel"><img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1100&q=80" alt="Nouveau départ (photo d'exemple)"><figcaption>Nouveau départ — exemple</figcaption></figure></div><p class="note">Toutes les images de cette maquette sont des photos d'exemple libres de droits.</p></div></section>
+<section><div class="wrap"><div class="eyebrow">Comment ça se passe</div><h2>Simple, du premier appel à la fin</h2><div class="steps"><div class="step reveal"><div class="num">01</div><h3>Appelez-nous</h3><p>Décrivez votre logement, vos dates et vos accès au 514-792-3871.</p></div><div class="step reveal"><div class="num">02</div><h3>On planifie</h3><p>Équipe, camion et ordre de chargement adaptés à votre déménagement.</p></div><div class="step reveal"><div class="num">03</div><h3>Jour du déménagement</h3><p>Protection des meubles, chargement soigné, transport assuré.</p></div><div class="step reveal"><div class="num">04</div><h3>Installation</h3><p>On place vos meubles aux bons endroits. Vous n'avez plus qu'à déballer.</p></div></div></div></section>
+<section class="alt"><div class="wrap split"><div><div class="eyebrow">Questions fréquentes</div><h2>Avant de nous appeler</h2><div class="faq"><details><summary>Êtes-vous assurés?</summary><p>Oui — l'entreprise annonce une assurance complète. Demandez les détails lors de votre appel.</p></details><details><summary>Faites-vous le commercial?</summary><p>Oui, déménagements résidentiels et commerciaux, en plus des transports ciblés.</p></details><details><summary>Quelles régions desservez-vous?</summary><p>Basés à Repentigny, on dessert Lanaudière et le Grand Montréal. Confirmez votre trajet à l'appel.</p></details></div></div>
+<div id="contact"><div class="eyebrow">Soumission</div><h2>Parlez-nous de votre projet</h2>
+<form id="demo-form"><div class="frow"><input required placeholder="Votre nom" aria-label="Votre nom"><input required type="tel" placeholder="Téléphone" aria-label="Téléphone"></div>
+<input type="email" placeholder="Courriel (optionnel)" aria-label="Courriel">
+<select required aria-label="Type de projet"><option value="">Type de projet…</option><option value="appartement">Appartement / condo</option><option value="maison">Maison</option><option value="commercial">Commercial / bureau</option><option value="petit">Petit transport / livraison</option></select>
+<textarea rows="4" placeholder="Décrivez votre projet, votre ville et vos dates" aria-label="Description"></textarea>
+<button class="btn dark" type="submit">Envoyer ma demande</button>
+<div class="form-ok" id="form-ok">Merci! Votre demande est prête. (Maquette de démonstration : le formulaire n'est pas encore branché — pour joindre l'entreprise tout de suite, appelez le 514-792-3871.)</div>
+<p class="note">Maquette de démonstration : ce formulaire n'envoie rien pour le moment.</p></form></div></div></section>
+<footer><div class="wrap foot"><div><strong style="color:#fff">Déménagement Dave & Alex</strong><p>Repentigny, Lanaudière et Grand Montréal<br>514-792-3871</p></div>
+<div><p>Services<br>Déménagement résidentiel<br>Déménagement commercial<br>Transport et livraison</p></div>
+<div><p>Maquette préparée pour présentation.<br>Photos d'exemple libres de droits.</p></div></div></footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('done')},900)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.filters button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ var f=b.dataset.f;document.querySelectorAll('.gal figure').forEach(function(g){g.style.display=(f==='tous'||g.dataset.cat===f)?'':'none'});
+})});
+var ba=document.querySelector('.ba input');if(ba){ba.addEventListener('input',function(){ba.parentElement.style.setProperty('--pos',ba.value+'%')})}
+var form=document.getElementById('demo-form');form.addEventListener('submit',function(e){e.preventDefault();
+ if(!form.checkValidity()){form.reportValidity();return}
+ document.getElementById('form-ok').style.display='block';form.reset();
+});
+
+var simData={appartement:['Équipe suggérée : 2 déménageurs','Pour un logement de {v} pièces, prévoyez les boîtes prêtes et les accès dégagés. On confirme l\'équipe exacte à l\'appel.'],maison:['Équipe suggérée : 3 déménageurs','Pour une maison de {v} pièces, une équipe de 3 garde le rythme sans bousculer vos meubles.'],commercial:['Planification sur mesure','Pour {v} pièces de bureau, on planifie l\'ordre de chargement pour redémarrer vite à destination.'],petit:['Transport ciblé','Pour {v} article(s) ou pièce(s), dites-nous les dimensions et les accès : on vous confirme la faisabilité à l\'appel.']};
+function simUpdate(){var t=document.getElementById('sim-type').value;var v=+document.getElementById('sim-range').value;
+document.getElementById('sim-val').textContent=v;var d=simData[t];
+document.getElementById('sim-result').innerHTML='<strong>'+d[0]+'</strong><br>'+d[1].replace('{v}',v);}
+document.getElementById('sim-type').addEventListener('change',simUpdate);
+document.getElementById('sim-range').addEventListener('input',simUpdate);simUpdate();
+</script></body></html>
