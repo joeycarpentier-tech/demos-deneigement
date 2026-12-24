@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menuiserie-KFC — Construction et rénovations sur mesure</title>
+<meta name="description" content="Menuiserie-KFC — entreprise de constructions et rénovations, licence RBQ 5672-6532-01.">
+<style>
+:root{--bg:#171310;--ink:#f3ead9;--muted:#c9b79a;--accent:#c98a3d;--accent2:#e0b26a;--card:#221b15;--line:#3d3125}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+#loader{position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s}
+#loader.done{opacity:0;pointer-events:none}
+.logo-mark{width:84px;height:84px;border:3px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;color:var(--accent);letter-spacing:1px}
+#loader h1{font-size:30px;letter-spacing:2px;text-transform:uppercase;text-align:center;padding:0 20px}
+#loader p{color:var(--muted);font-style:italic}
+.bar{width:180px;height:3px;background:var(--line);overflow:hidden;border-radius:2px}
+.bar i{display:block;height:100%;width:40%;background:var(--accent);animation:slide 1.1s infinite alternate}
+@keyframes slide{from{transform:translateX(-60px)}to{transform:translateX(160px)}}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;font-size:15px}
+.brand .logo-mark{width:44px;height:44px;font-size:16px;border-width:2px}
+nav a{color:var(--ink);text-decoration:none;margin-left:20px;font-size:14px;text-transform:uppercase;letter-spacing:1px}
+nav a:hover{color:var(--accent)}
+@media(max-width:640px){nav{display:none}}
+.hero{padding:72px 0 56px;background:linear-gradient(160deg,var(--card),var(--bg) 70%)}
+.hero-in{max-width:760px}
+.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-size:13px;margin-bottom:16px}
+.hero h2{font-size:clamp(34px,6vw,58px);line-height:1.12;margin-bottom:20px}
+.hero p{font-size:18px;color:var(--muted);max-width:620px;margin-bottom:28px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-size:15px;letter-spacing:1px;text-transform:uppercase;border:none;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent);margin-left:10px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.badge{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:13px;color:var(--muted);background:var(--card)}
+section{padding:64px 0}
+h3.title{font-size:clamp(26px,4vw,38px);margin-bottom:12px}
+.sub{color:var(--muted);max-width:640px;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px}
+.card .num{color:var(--accent2);font-size:14px;letter-spacing:2px;margin-bottom:12px}
+.card h4{font-size:20px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15px}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px 28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}
+.chip{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 20px;cursor:pointer;font-family:inherit;font-size:15px}
+.chip.on{border-color:var(--accent);background:var(--accent);color:#fff}
+.sim-out{border-left:4px solid var(--accent2);padding:6px 0 6px 20px;min-height:96px}
+.sim-out h4{font-size:21px;margin-bottom:8px}
+.sim-out p{color:var(--muted)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.tile{border-radius:16px;min-height:200px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+.tile b{font-size:18px}
+.tile span{font-size:13px;opacity:.85}
+.note{font-size:13px;color:var(--muted);font-style:italic;margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.step{padding:24px;border-top:3px solid var(--accent)}
+.step b{display:block;font-size:17px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:bold;font-size:16px}
+details p{color:var(--muted);margin-top:10px;font-size:15px}
+form{display:grid;gap:14px;max-width:620px}
+label{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+input,select,textarea{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:16px;margin-top:6px}
+#form-msg{color:var(--accent);font-weight:bold;min-height:24px}
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:14px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.vis{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="loader"><div class="logo-mark">KFC</div><h1>Menuiserie-KFC</h1><p>Construction et rénovations sur mesure</p><div class="bar"><i></i></div></div>
+
+<header><div class="wrap nav">
+<div class="brand"><span class="logo-mark">KFC</span><span>Menuiserie-KFC</span></div>
+<nav><a href="#services">Services</a><a href="#projet">Votre projet</a><a href="#galerie">Ambiances</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap"><div class="hero-in">
+<p class="eyebrow">Construction · Rénovation · Sur mesure</p>
+<h2>Le bois, travaillé comme il se doit.</h2>
+<p>Menuiserie-KFC réalise vos projets de construction et de rénovation avec le souci du détail qui fait la différence : conception réfléchie, finitions soignées et travail fait pour durer.</p>
+<a class="btn" href="#contact">Demander une soumission</a><a class="btn ghost" href="#services">Voir les services</a>
+<div class="badges"><span class="badge">Licence RBQ 5672-6532-01</span><span class="badge">Projets résidentiels et commerciaux</span><span class="badge">Travail sur mesure</span></div>
+</div></div></div>
+
+<section id="services"><div class="wrap reveal">
+<h3 class="title">Nos services</h3>
+<p class="sub">De la conception à la finition, une seule équipe pour mener votre projet à terme.</p>
+<div class="grid"><div class="card"><p class="num">01</p><h4>Menuiserie sur mesure</h4><p>Mobilier intégré, comptoirs, rangements et éléments architecturaux conçus et fabriqués pour votre espace, au millimètre près.</p></div><div class="card"><p class="num">02</p><h4>Rénovations intérieures</h4><p>Cuisines, salles de bain, sous-sols et pièces de vie repensées de fond en comble, avec des matériaux choisis pour durer.</p></div><div class="card"><p class="num">03</p><h4>Construction</h4><p>Travaux de construction résidentielle et commerciale réalisés dans les règles de l'art, sous licence RBQ.</p></div><div class="card"><p class="num">04</p><h4>Aménagement commercial</h4><p>Espaces commerciaux transformés avec caractère — comme la conception réalisée pour un salon de la Rive-Sud.</p></div><div class="card"><p class="num">05</p><h4>Finitions et détails</h4><p>Moulures, portes, escaliers et boiseries : les détails qui donnent à une pièce son allure finale.</p></div><div class="card"><p class="num">06</p><h4>Accompagnement de projet</h4><p>Conseils sur les matériaux, les finis et la faisabilité avant même le premier coup de scie.</p></div></div>
+</div></section>
+
+<section id="projet"><div class="wrap reveal">
+<h3 class="title">Votre projet, en un coup d'oeil</h3>
+<p class="sub">Choisissez un type de projet pour voir comment on s'y prend, étape par étape.</p>
+<div class="sim">
+<div class="chips" id="chips"></div>
+<div class="sim-out"><h4 id="sim-h"></h4><p id="sim-p"></p></div>
+</div>
+</div></section>
+
+<section id="galerie"><div class="wrap reveal">
+<h3 class="title">Ambiances et finitions</h3>
+<p class="sub">Des directions de style pour inspirer votre projet, du classique au contemporain.</p>
+<div class="gal"><div class="tile" style="background:linear-gradient(150deg,#8a5a2b,#5d3a17)"><b>Chêne naturel</b><span>Chaleur et grain authentique</span></div><div class="tile" style="background:linear-gradient(150deg,#2b2622,#14100d)"><b>Noir mat et bois</b><span>Contraste contemporain</span></div><div class="tile" style="background:linear-gradient(150deg,#b8a888,#8a7a5c)"><b>Blanc cassé classique</b><span>Lumineux et intemporel</span></div><div class="tile" style="background:linear-gradient(150deg,#4a2f1d,#2c1a0f)"><b>Noyer foncé</b><span>Richesse et caractère</span></div></div>
+<p class="note">Images d'ambiance à titre d'exemple seulement — vos photos de réalisations prendront cette place.</p>
+</div></section>
+
+<section><div class="wrap reveal">
+<h3 class="title">Comment ça se passe</h3>
+<p class="sub">Un processus simple et transparent, du premier appel à la finition.</p>
+<div class="steps"><div class="step"><b>1. Premier échange</b><p>On discute de votre projet, de vos idées et de votre échéancier.</p></div><div class="step"><b>2. Visite et mesures</b><p>Prise de mesures sur place et évaluation honnête des travaux.</p></div><div class="step"><b>3. Soumission claire</b><p>Un prix détaillé, sans surprises, avant de commencer.</p></div><div class="step"><b>4. Réalisation</b><p>Chantier propre, communication régulière, finitions soignées.</p></div></div>
+</div></section>
+
+<section id="faq"><div class="wrap reveal">
+<h3 class="title">Questions fréquentes</h3>
+<p class="sub">Ce que les clients nous demandent le plus souvent avant de commencer.</p>
+<details><summary>Êtes-vous licenciés?</summary><p>Oui, Menuiserie-KFC détient la licence RBQ 5672-6532-01 pour ses travaux de construction et de rénovation.</p></details><details><summary>Faites-vous du résidentiel et du commercial?</summary><p>Les deux. Des rénovations résidentielles aux aménagements commerciaux, chaque projet reçoit le même souci du détail.</p></details><details><summary>Comment obtenir une soumission?</summary><p>Écrivez-nous via le formulaire ou sur Instagram avec une description de votre projet; on vous revient rapidement pour planifier une visite.</p></details><details><summary>Pouvez-vous travailler à partir de mes idées ou de photos?</summary><p>Absolument. Apportez vos inspirations, on s'occupe de les transformer en plan réalisable et durable.</p></details>
+</div></section>
+
+<section id="contact"><div class="wrap reveal">
+<h3 class="title">Parlez-nous de votre projet</h3>
+<p class="sub">Décrivez votre projet et on vous revient pour en discuter. Réponse rapide, sans obligation.</p>
+<form id="demo-form">
+<div><label for="f-nom">Nom</label><input id="f-nom" type="text" placeholder="Votre nom" required></div>
+<div><label for="f-tel">Téléphone</label><input id="f-tel" type="tel" placeholder="514 555-0000" required></div>
+<div><label for="f-type">Type de projet</label><select id="f-type"><option>Cuisine sur mesure</option><option>Rénovation intérieure</option><option>Construction</option><option>Aménagement commercial</option><option>Mobilier intégré</option><option>Autre projet</option></select></div>
+<div><label for="f-msg">Détails du projet</label><textarea id="f-msg" rows="4" placeholder="Décrivez votre projet en quelques mots"></textarea></div>
+<button class="btn" type="submit">Envoyer ma demande</button>
+<p id="form-msg"></p>
+</form>
+</div></section>
+
+<footer><div class="wrap">
+<p><strong>Menuiserie-KFC</strong> — Construction et rénovations sur mesure</p>
+<p>Entreprise de constructions et rénovations · Licence RBQ 5672-6532-01 · Instagram : @menuiserie_kfc</p>
+<p>Maquette de démonstration préparée pour présentation.</p>
+</div></footer>
+
+<script>
+var SIM = [{"t": "Cuisine sur mesure", "d": "On part de vos habitudes : rangement, circulation, lumière. Armoires et comptoirs fabriqués sur mesure, installés avec précision, finitions impeccables."}, {"t": "Rénovation complète", "d": "Démolition propre, structure vérifiée, puis reconstruction étape par étape avec un suivi clair du début à la fin du chantier."}, {"t": "Espace commercial", "d": "Un local qui reflète votre image de marque : conception, fabrication et installation pensées pour vos clients autant que pour votre équipe."}, {"t": "Mobilier intégré", "d": "Bibliothèques, banquettes, garde-robes walk-in : du rangement beau et fonctionnel, taillé exactement pour votre pièce."}];
+var chips = document.getElementById('chips');
+var simH = document.getElementById('sim-h');
+var simP = document.getElementById('sim-p');
+function pick(i){
+  var btns = chips.children;
+  for(var j=0;j<btns.length;j++){ btns[j].className = 'chip' + (j===i ? ' on' : ''); }
+  simH.textContent = SIM[i].t;
+  simP.textContent = SIM[i].d;
+}
+SIM.forEach(function(item, i){
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chip';
+  b.textContent = item.t;
+  b.addEventListener('click', function(){ pick(i); });
+  chips.appendChild(b);
+});
+pick(0);
+window.addEventListener('load', function(){
+  setTimeout(function(){ document.getElementById('loader').className = 'done'; }, 900);
+});
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vis'); } });
+}, {threshold: 0.12});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+document.getElementById('demo-form').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  document.getElementById('form-msg').textContent = 'Merci! Votre demande est bien reçue (formulaire de démonstration).';
+});
+</script>
+</body>
+</html>
