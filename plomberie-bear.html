@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plomberie BEAR — Vaudreuil-Soulanges et West Island</title>
+<meta name="description" content="Plomberie résidentielle et commerciale : réparations, installations, rénovations. Vaudreuil-Soulanges et West Island.">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#07131f;color:#eef6fb;line-height:1.55}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+#loader{position:fixed;inset:0;background:#07131f;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .6s}
+#loader.done{opacity:0;pointer-events:none}
+.bear{width:92px;height:92px;border-radius:28px;background:linear-gradient(145deg,#0e7490,#164e63);display:grid;place-items:center;font-weight:900;font-size:26px;letter-spacing:2px;color:#a5f3fc;box-shadow:0 20px 60px rgba(14,116,144,.45);animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+.bar{width:180px;height:5px;background:#123044;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:40%;background:#22d3ee;border-radius:99px;animation:slide 1s ease-in-out infinite alternate}
+@keyframes slide{to{transform:translateX(150%)}}
+header{position:sticky;top:0;background:rgba(7,19,31,.92);backdrop-filter:blur(10px);border-bottom:1px solid #123044;z-index:10}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:12px}
+.logo{font-weight:900;letter-spacing:1px}.logo span{color:#22d3ee}
+.call{background:#f59e0b;color:#111827;font-weight:800;padding:10px 16px;border-radius:99px;text-decoration:none;white-space:nowrap}
+.hero{padding:64px 0 48px;background:radial-gradient(700px 380px at 85% 0%,rgba(34,211,238,.22),transparent 60%),radial-gradient(500px 300px at 0% 100%,rgba(245,158,11,.14),transparent 60%)}
+.hero-in{max-width:760px}
+.eyebrow{color:#67e8f9;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.05;margin:14px 0}
+h1 em{color:#22d3ee;font-style:normal}
+.lead{color:#b9d2e2;font-size:18px;max-width:620px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{padding:14px 22px;border-radius:14px;font-weight:800;text-decoration:none}
+.btn-a{background:#22d3ee;color:#06202b}.btn-b{border:1px solid #2a4a63;color:#eef6fb}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.chip{border:1px solid #1e3a50;background:#0b1e30;padding:7px 12px;border-radius:99px;font-size:13px;color:#b9d2e2}
+section{padding:52px 0}h2{font-size:clamp(26px,5vw,38px);margin-bottom:10px}.sub{color:#9fb9cb;max-width:640px;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#0b1e30;border:1px solid #16324a;border-radius:20px;padding:24px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:#22d3ee}
+.card h3{margin:12px 0 8px}.card p{color:#9fb9cb;font-size:15px}
+.ico{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#0e7490,#155e75);display:grid;place-items:center;font-weight:900;color:#a5f3fc}
+.sim{background:#0b1e30;border:1px solid #16324a;border-radius:24px;padding:26px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.opt{border:1px solid #2a4a63;background:#07131f;color:#eef6fb;padding:11px 16px;border-radius:99px;cursor:pointer;font-weight:700}
+.opt.on{background:#22d3ee;color:#06202b;border-color:#22d3ee}
+.result{background:#07131f;border:1px dashed #2a4a63;border-radius:16px;padding:18px;color:#b9d2e2;min-height:76px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.ph{height:190px;border-radius:18px;position:relative;overflow:hidden}
+.ph span{position:absolute;left:14px;bottom:12px;background:rgba(7,19,31,.8);padding:5px 10px;border-radius:99px;font-size:12px}
+.g1{background:linear-gradient(160deg,#155e75,#0e7490 55%,#67e8f9)}.g2{background:linear-gradient(160deg,#78350f,#b45309 55%,#fbbf24)}.g3{background:linear-gradient(160deg,#1e3a5f,#2563eb 60%,#93c5fd)}.g4{background:linear-gradient(160deg,#134e4a,#0f766e 60%,#5eead4)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{padding:22px;border-left:3px solid #22d3ee;background:#0b1e30;border-radius:0 16px 16px 0}.step b{color:#67e8f9}.step p{color:#9fb9cb;font-size:15px;margin-top:6px}
+details{background:#0b1e30;border:1px solid #16324a;border-radius:14px;padding:16px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800}details p{color:#9fb9cb;margin-top:8px}
+form{display:grid;gap:12px;background:#0b1e30;border:1px solid #16324a;border-radius:24px;padding:26px}
+input,select,textarea{background:#07131f;border:1px solid #2a4a63;color:#eef6fb;border-radius:12px;padding:13px 14px;font:inherit;width:100%}
+button[type=submit]{background:#f59e0b;color:#111827;border:0;padding:15px;border-radius:14px;font-weight:900;cursor:pointer;font-size:16px}
+.note{font-size:13px;color:#7d9bb2}
+footer{border-top:1px solid #123044;padding:30px 0 90px;color:#7d9bb2;font-size:14px}
+.sticky{position:fixed;left:20px;right:20px;bottom:16px;background:#f59e0b;color:#111827;text-align:center;font-weight:900;padding:15px;border-radius:16px;text-decoration:none;box-shadow:0 14px 40px rgba(0,0,0,.45);z-index:20}
+@media(min-width:760px){.sticky{display:none}footer{padding-bottom:30px}}
+.reveal{opacity:0;transform:translateY(18px);transition:all .6s}.reveal.in{opacity:1;transform:none}
+</style></head><body>
+<div id="loader"><div class="bear">BEAR</div><div>Plomberie BEAR</div><div class="bar"><i></i></div></div>
+<header><div class="wrap nav"><div class="logo">PLOMBERIE <span>BEAR</span></div><a class="call" href="tel:+15146925753">514-692-5753</a></div></header>
+<main>
+<div class="hero"><div class="wrap"><div class="hero-in">
+<p class="eyebrow">Vaudreuil-Soulanges · West Island</p>
+<h1>Un problème de plomberie? <em>On s'en occupe.</em></h1>
+<p class="lead">Réparations, installations et rénovations — résidentiel et commercial. Service bilingue, estimations gratuites, et une équipe locale qui répond.</p>
+<div class="cta"><a class="btn btn-a" href="#demande">Demander une estimation gratuite</a><a class="btn btn-b" href="#services">Voir les services</a></div>
+<div class="chips"><span class="chip">Résidentiel et commercial</span><span class="chip">Service bilingue FR / EN</span><span class="chip">Estimations gratuites</span></div>
+</div></div></div>
+
+<section id="services"><div class="wrap reveal">
+<h2>Nos services</h2><p class="sub">De la fuite urgente au projet de rénovation, voici ce que l'équipe prend en charge.</p>
+<div class="grid">
+<div class="card"><div class="ico">01</div><h3>Réparations</h3><p>Fuites, bris et problèmes du quotidien réglés proprement, sans tourner autour du pot.</p></div>
+<div class="card"><div class="ico">02</div><h3>Drains et débouchage</h3><p>Drains lents ou bouchés : on trouve la cause et on remet ça en fonction.</p></div>
+<div class="card"><div class="ico">03</div><h3>Chauffe-eau</h3><p>Entretien et remplacement de chauffe-eau pour ne pas rester à l'eau froide.</p></div>
+<div class="card"><div class="ico">04</div><h3>Installations</h3><p>Appareils et équipements installés selon les règles, dès la première fois.</p></div>
+<div class="card"><div class="ico">05</div><h3>Rénovations</h3><p>Salle de bain, cuisine ou sous-sol : la plomberie de votre projet, bien pensée.</p></div>
+<div class="card"><div class="ico">06</div><h3>Commercial</h3><p>Commerces et immeubles du secteur : un service fiable, en français ou en anglais.</p></div>
+</div></div></section>
+
+<section><div class="wrap reveal">
+<h2>C'est quoi, votre situation?</h2><p class="sub">Choisissez ce qui ressemble le plus à votre problème — on vous dit par où commencer.</p>
+<div class="sim"><div class="opts" id="opts">
+<button class="opt" data-r="Une fuite active, ça presse : fermez l'eau à la valve principale si vous pouvez, puis appelez-nous au 514-692-5753. On vous dira quoi faire en attendant.">Ça coule</button>
+<button class="opt" data-r="Un drain bouché, c'est rarement juste un bouchon. Décrivez-nous où ça bloque (évier, douche, toilette) dans le formulaire et on planifie la visite.">Drain bouché</button>
+<button class="opt" data-r="Plus d'eau chaude ou un chauffe-eau qui a de l'âge? Dites-nous l'âge approximatif de l'appareil, on vous conseille entretien ou remplacement.">Chauffe-eau</button>
+<button class="opt" data-r="Projet de rénovation en tête? Parlez-nous de la pièce et de ce que vous voulez changer — l'estimation est gratuite.">Rénovation</button>
+<button class="opt" data-r="Pour un commerce ou un immeuble, décrivez le bâtiment et le besoin : on s'ajuste à votre réalité.">Commercial</button>
+</div><div class="result" id="result">Sélectionnez une situation ci-dessus.</div></div>
+</div></section>
+
+<section><div class="wrap reveal">
+<h2>Ambiance de travail</h2><p class="sub">Exemples d'ambiance — les vraies photos de chantiers prendront cette place.</p>
+<div class="gal">
+<div class="ph g1"><span>Exemple d'ambiance</span></div>
+<div class="ph g2"><span>Exemple d'ambiance</span></div>
+<div class="ph g3"><span>Exemple d'ambiance</span></div>
+<div class="ph g4"><span>Exemple d'ambiance</span></div>
+</div></div></section>
+
+<section><div class="wrap reveal">
+<h2>Comment ça se passe</h2><p class="sub">Simple, du premier appel à la fin des travaux.</p>
+<div class="steps">
+<div class="step"><b>1. Vous nous décrivez le problème</b><p>Par téléphone ou formulaire, en français ou en anglais.</p></div>
+<div class="step"><b>2. Estimation gratuite</b><p>On regarde ça avec vous et on vous donne l'heure juste avant de commencer.</p></div>
+<div class="step"><b>3. Travaux propres</b><p>On fait le travail, on nettoie, et on vous explique ce qui a été fait.</p></div>
+</div></div></section>
+
+<section><div class="wrap reveal">
+<h2>Questions fréquentes</h2>
+<details><summary>Quelles zones desservez-vous?</summary><p>Vaudreuil-Soulanges et le West Island, et les environs. Appelez-nous pour confirmer votre secteur.</p></details>
+<details><summary>L'estimation est-elle vraiment gratuite?</summary><p>Oui — c'est ce qu'on annonce, et c'est ce qu'on fait. On vous donne l'heure juste avant les travaux.</p></details>
+<details><summary>Vous travaillez en français et en anglais?</summary><p>Oui, le service est bilingue. Choisissez la langue qui vous convient.</p></details>
+<details><summary>Résidentiel seulement?</summary><p>Non, on fait aussi du commercial.</p></details>
+</div></section>
+
+<section id="demande"><div class="wrap reveal">
+<h2>Demander une estimation gratuite</h2><p class="sub">Remplissez ça, on vous revient. Ou appelez directement au <a href="tel:+15146925753" style="color:#67e8f9">514-692-5753</a>.</p>
+<form id="f">
+<input required placeholder="Votre nom" autocomplete="name">
+<input required placeholder="Téléphone" autocomplete="tel" inputmode="tel">
+<select><option>Type de besoin</option><option>Réparation / fuite</option><option>Drain bouché</option><option>Chauffe-eau</option><option>Installation</option><option>Rénovation</option><option>Commercial</option></select>
+<textarea rows="4" placeholder="Décrivez le problème ou le projet"></textarea>
+<button type="submit">Envoyer ma demande</button>
+<p class="note" id="fnote">Formulaire de démonstration — non branché pour l'instant.</p>
+</form></div></section>
+</main>
+<footer><div class="wrap">Plomberie BEAR · Vaudreuil-Soulanges et West Island · <a href="tel:+15146925753" style="color:#67e8f9">514-692-5753</a> · info@plomberiebear.ca<br>Maquette de démonstration préparée pour Plomberie BEAR.</div></footer>
+<a class="sticky" href="tel:+15146925753">Appeler : 514-692-5753</a>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('done')},700)});
+var opts=document.querySelectorAll('.opt'),res=document.getElementById('result');
+opts.forEach(function(b){b.addEventListener('click',function(){opts.forEach(function(x){x.classList.remove('on')});b.classList.add('on');res.textContent=b.getAttribute('data-r')})});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('fnote').textContent='Merci! (Démo : rien n\u2019a été envoyé. Sur le vrai site, cette demande arriverait directement à l\u2019équipe.)'});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)en.target.classList.add('in')})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script></body></html>

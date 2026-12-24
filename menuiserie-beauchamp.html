@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menuiserie Beauchamp — Rénovation résidentielle à Montréal</title>
+<meta name="description" content="Construction et rénovation résidentielle sur mesure à Montréal, depuis 2008. Projets clés en main.">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Georgia,'Times New Roman',serif;background:#171310;color:#f3ead9;line-height:1.6}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+#loader{position:fixed;inset:0;background:#171310;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .6s}
+#loader.done{opacity:0;pointer-events:none}
+.mark{width:96px;height:96px;border:2px solid #c89b5a;border-radius:50%;display:grid;place-items:center;font-size:34px;color:#c89b5a;animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.05)}}
+.bar{width:180px;height:4px;background:#33291d;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:40%;background:#c89b5a;animation:slide 1s ease-in-out infinite alternate}
+@keyframes slide{to{transform:translateX(150%)}}
+header{position:sticky;top:0;background:rgba(23,19,16,.93);backdrop-filter:blur(10px);border-bottom:1px solid #33291d;z-index:10}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:12px;font-family:Inter,system-ui,sans-serif}
+.logo{font-weight:800;letter-spacing:1px}.logo span{color:#c89b5a}
+.call{background:#c89b5a;color:#171310;font-weight:800;padding:10px 16px;border-radius:99px;text-decoration:none;white-space:nowrap}
+.hero{padding:70px 0 54px;background:radial-gradient(700px 380px at 85% 0%,rgba(200,155,90,.20),transparent 60%),linear-gradient(180deg,#1d1712,#171310)}
+.hero-in{max-width:780px}
+.eyebrow{color:#c89b5a;font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.08;margin:14px 0;font-weight:500}
+h1 em{color:#c89b5a}
+.lead{color:#cbbfa8;font-size:18px;max-width:640px;font-family:Inter,system-ui,sans-serif}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:Inter,system-ui,sans-serif}
+.btn{padding:14px 22px;border-radius:14px;font-weight:800;text-decoration:none}
+.btn-a{background:#c89b5a;color:#171310}.btn-b{border:1px solid #4a3a28;color:#f3ead9}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:38px;font-family:Inter,system-ui,sans-serif}
+.stat b{font-size:30px;color:#c89b5a;display:block}.stat span{color:#a8977c;font-size:13px}
+section{padding:54px 0}h2{font-size:clamp(26px,5vw,38px);margin-bottom:10px;font-weight:500}
+.sub{color:#a8977c;max-width:640px;margin-bottom:26px;font-family:Inter,system-ui,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;font-family:Inter,system-ui,sans-serif}
+.card{background:#201912;border:1px solid #382c1e;border-radius:20px;padding:26px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:#c89b5a}
+.card h3{margin:12px 0 8px;font-family:Georgia,serif;font-size:21px}.card p{color:#b3a284;font-size:15px}
+.ico{width:48px;height:48px;border-radius:14px;border:1px solid #c89b5a;color:#c89b5a;display:grid;place-items:center;font-weight:900}
+.ba{position:relative;height:340px;border-radius:24px;overflow:hidden;border:1px solid #382c1e}
+.ba .before,.ba .after{position:absolute;inset:0;display:flex;align-items:flex-end;padding:20px}
+.ba .before{background:linear-gradient(150deg,#3a332b,#57504a 60%,#6e675f)}
+.ba .after{background:linear-gradient(150deg,#5b3a1e,#96662f 55%,#d9ab63);clip-path:inset(0 0 0 var(--pos,50%))}
+.ba .tag{background:rgba(23,19,16,.82);padding:6px 12px;border-radius:99px;font-family:Inter,system-ui,sans-serif;font-size:13px}
+.ba input{position:absolute;left:20px;right:20px;bottom:64px;width:calc(100% - 40px);accent-color:#c89b5a}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.ph{height:190px;border-radius:18px;position:relative;overflow:hidden}
+.ph span{position:absolute;left:14px;bottom:12px;background:rgba(23,19,16,.82);padding:5px 10px;border-radius:99px;font-size:12px;font-family:Inter,system-ui,sans-serif}
+.g1{background:linear-gradient(160deg,#4a2f18,#8a5a2b 60%,#d9ab63)}.g2{background:linear-gradient(160deg,#2e2a26,#57504a 60%,#a89f92)}.g3{background:linear-gradient(160deg,#3d2c1a,#6e4f27 60%,#c89b5a)}.g4{background:linear-gradient(160deg,#26221d,#453b2e 60%,#8a7a5c)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;font-family:Inter,system-ui,sans-serif}
+.step{padding:22px;border-left:3px solid #c89b5a;background:#201912;border-radius:0 16px 16px 0}.step b{color:#e3c07f}.step p{color:#b3a284;font-size:15px;margin-top:6px}
+details{background:#201912;border:1px solid #382c1e;border-radius:14px;padding:16px 18px;margin-bottom:10px;font-family:Inter,system-ui,sans-serif}
+summary{cursor:pointer;font-weight:800}details p{color:#b3a284;margin-top:8px}
+form{display:grid;gap:12px;background:#201912;border:1px solid #382c1e;border-radius:24px;padding:26px;font-family:Inter,system-ui,sans-serif}
+input,select,textarea{background:#171310;border:1px solid #4a3a28;color:#f3ead9;border-radius:12px;padding:13px 14px;font:inherit;width:100%}
+button[type=submit]{background:#c89b5a;color:#171310;border:0;padding:15px;border-radius:14px;font-weight:900;cursor:pointer;font-size:16px}
+.note{font-size:13px;color:#8a7a5c}
+footer{border-top:1px solid #33291d;padding:30px 0 90px;color:#8a7a5c;font-size:14px;font-family:Inter,system-ui,sans-serif}
+.sticky{position:fixed;left:20px;right:20px;bottom:16px;background:#c89b5a;color:#171310;text-align:center;font-weight:900;padding:15px;border-radius:16px;text-decoration:none;box-shadow:0 14px 40px rgba(0,0,0,.45);z-index:20;font-family:Inter,system-ui,sans-serif}
+@media(min-width:760px){.sticky{display:none}footer{padding-bottom:30px}}
+.reveal{opacity:0;transform:translateY(18px);transition:all .6s}.reveal.in{opacity:1;transform:none}
+</style></head><body>
+<div id="loader"><div class="mark">B</div><div>Menuiserie Beauchamp</div><div class="bar"><i></i></div></div>
+<header><div class="wrap nav"><div class="logo">MENUISERIE <span>BEAUCHAMP</span></div><a class="call" href="tel:+15149530853">514-953-0853</a></div></header>
+<main>
+<div class="hero"><div class="wrap"><div class="hero-in">
+<p class="eyebrow">Montréal · Depuis 2008</p>
+<h1>Le souci du détail, <em>projet après projet.</em></h1>
+<p class="lead">Construction et rénovation résidentielle sur mesure. Frapper à la porte de Menuiserie B, c'est travailler avec une équipe qui a à cœur l'esthétisme et le travail bien fait — la philosophie de Patrick Beauchamp.</p>
+<div class="cta"><a class="btn btn-a" href="#demande">Demander une évaluation</a><a class="btn btn-b" href="#services">Nos services</a></div>
+<div class="stats">
+<div class="stat"><b>Depuis 2008</b><span>d'expérience résidentielle</span></div>
+<div class="stat"><b>350+</b><span>projets réalisés</span></div>
+<div class="stat"><b>RBQ</b><span>8356-7677-07 · membre APCHQ</span></div>
+</div>
+</div></div></div>
+
+<section id="services"><div class="wrap reveal">
+<h2>Projets clés en main</h2><p class="sub">Un seul numéro pour un amalgame de solutions créatives.</p>
+<div class="grid">
+<div class="card"><div class="ico">01</div><h3>Construction</h3><p>De l'achat des plans jusqu'à la remise des clés, on vous accompagne pour l'ensemble de vos travaux résidentiels.</p></div>
+<div class="card"><div class="ico">02</div><h3>Rénovation</h3><p>Une rénovation abordée avec un œil différent — des travaux complexes, à l'affût des tendances, dont les résultats parlent d'eux-mêmes.</p></div>
+<div class="card"><div class="ico">03</div><h3>Gestion de projet</h3><p>Rapidité d'exécution, qualité des services et communication multiplateforme : la gestion efficiente de chacun de vos projets.</p></div>
+<div class="card"><div class="ico">04</div><h3>Réseau de partenaires</h3><p>Cuisinistes, designers, plombiers et peintres rigoureusement sélectionnés pour donner une touche unique à vos travaux.</p></div>
+</div></div></section>
+
+<section><div class="wrap reveal">
+<h2>Avant / après</h2><p class="sub">Glissez pour imaginer la transformation. Exemple d'ambiance — vos vraies réalisations prendront cette place.</p>
+<div class="ba" id="ba">
+<div class="before"><span class="tag">Avant — exemple d'ambiance</span></div>
+<div class="after"><span class="tag">Après — exemple d'ambiance</span></div>
+<input type="range" min="0" max="100" value="50" id="range" aria-label="Comparer avant et après">
+</div></div></section>
+
+<section><div class="wrap reveal">
+<h2>Ambiance de réalisations</h2><p class="sub">Exemples d'ambiance — les photos de vos 350+ projets méritent mieux qu'un vieux carrousel.</p>
+<div class="gal">
+<div class="ph g1"><span>Exemple d'ambiance</span></div>
+<div class="ph g2"><span>Exemple d'ambiance</span></div>
+<div class="ph g3"><span>Exemple d'ambiance</span></div>
+<div class="ph g4"><span>Exemple d'ambiance</span></div>
+</div></div></section>
+
+<section><div class="wrap reveal">
+<h2>Comment ça se passe</h2><p class="sub">Menuisier-charpentier de formation, Patrick Beauchamp et son équipe vous accompagnent dans chaque projet.</p>
+<div class="steps">
+<div class="step"><b>1. Évaluation</b><p>On discute de votre projet et de ce que vous voulez vraiment.</p></div>
+<div class="step"><b>2. Plans et partenaires</b><p>Cuisinistes, designers et métiers spécialisés, coordonnés pour vous.</p></div>
+<div class="step"><b>3. Réalisation clé en main</b><p>Du premier coup de marteau à la remise des clés, avec le souci du détail.</p></div>
+</div></div></section>
+
+<section><div class="wrap reveal">
+<h2>Questions fréquentes</h2>
+<details><summary>Depuis quand êtes-vous en affaires?</summary><p>Depuis 2008, avec plus de 350 projets réalisés. Licence RBQ 8356-7677-07, membre APCHQ, assurances responsabilité.</p></details>
+<details><summary>Vous faites du clé en main?</summary><p>Oui — de l'achat des plans jusqu'à la remise des clés, pour l'ensemble de vos travaux résidentiels.</p></details>
+<details><summary>Qui s'occupe des autres métiers?</summary><p>Notre réseau de partenaires : cuisinistes, designers, plombiers et peintres sélectionnés avec soin.</p></details>
+<details><summary>Comment commencer?</summary><p>Un appel au 514-953-0853 ou le formulaire ci-dessous pour une évaluation.</p></details>
+</div></section>
+
+<section id="demande"><div class="wrap reveal">
+<h2>Demander une évaluation</h2><p class="sub">Parlez-nous de votre projet. Ou appelez Patrick directement au <a href="tel:+15149530853" style="color:#e3c07f">514-953-0853</a>.</p>
+<form id="f">
+<input required placeholder="Votre nom" autocomplete="name">
+<input required placeholder="Téléphone" autocomplete="tel" inputmode="tel">
+<select><option>Type de projet</option><option>Construction</option><option>Rénovation</option><option>Salle de bain</option><option>Cuisine</option><option>Autre projet résidentiel</option></select>
+<textarea rows="4" placeholder="Décrivez votre projet"></textarea>
+<button type="submit">Envoyer ma demande</button>
+<p class="note" id="fnote">Formulaire de démonstration — non branché pour l'instant.</p>
+</form></div></section>
+</main>
+<footer><div class="wrap">Menuiserie Beauchamp · Montréal · <a href="tel:+15149530853" style="color:#e3c07f">514-953-0853</a> · info@menuiserieb.com · RBQ 8356-7677-07<br>Maquette de démonstration préparée pour Menuiserie Beauchamp.</div></footer>
+<a class="sticky" href="tel:+15149530853">Appeler : 514-953-0853</a>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('done')},700)});
+var ba=document.getElementById('ba'),rg=document.getElementById('range');
+rg.addEventListener('input',function(){ba.style.setProperty('--pos',rg.value+'%')});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('fnote').textContent='Merci! (Démo : rien n\u2019a été envoyé. Sur le vrai site, cette demande arriverait directement à Patrick.)'});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)en.target.classList.add('in')})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script></body></html>
