@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRO AVM Paysagement — Tonte de pelouse et déneigement à la pelle, Rive-Sud</title>
+<meta name="description" content="PRO AVM Paysagement : deux frères entrepreneurs, tonte de pelouse l'été et déneigement à la pelle l'hiver à La Prairie, Candiac, Delson, Longueuil, Saint-Constant et Châteauguay. Soumission gratuite : 438-871-3616.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101613;--acc:#1e9e4a;--acc2:#c8102e;--bg:#f4f7f2;--mut:#5c665f;--line:rgba(20,30,20,.14)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}h1,h2,h3{font-family:'Fraunces',serif;line-height:1.08}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+#loader{position:fixed;inset:0;background:var(--ink);color:#fff;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .7s,visibility .7s;text-align:center;padding:24px}
+#loader.done{opacity:0;visibility:hidden}
+.logoMark{width:96px;height:96px;border-radius:26px;background:linear-gradient(145deg,#1e9e4a,#0d5c28);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:1.7rem;font-weight:700;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:pulse 1.4s ease-in-out infinite;position:relative}
+.logoMark:after{content:"";position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:var(--acc2);border:3px solid var(--ink)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+#loader .lname{font-family:'Fraunces',serif;font-size:clamp(1.7rem,5vw,2.7rem)}
+#loader .ltag{letter-spacing:.3em;text-transform:uppercase;font-size:.66rem;font-weight:800;opacity:.75}
+.bar{width:min(280px,70vw);height:4px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900}.brand .logoMark{width:48px;height:48px;border-radius:14px;font-size:.85rem;animation:none}
+.brand .logoMark:after{width:12px;height:12px;top:-5px;right:-5px;border-color:#fff}
+.brand small{display:block;font-weight:700;color:var(--mut);letter-spacing:.13em;text-transform:uppercase;font-size:.58rem}
+.navlinks{display:flex;gap:22px;font-weight:700;font-size:.92rem}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:.95rem 1.6rem;border-radius:999px;font-weight:800;border:2px solid transparent;cursor:pointer;font-family:inherit;font-size:1rem;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn-acc{background:var(--acc);color:#fff;box-shadow:0 14px 34px rgba(30,158,74,.3)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.08)}
+.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(135deg,#0d5c28,#101613)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,18,11,.93) 18%,rgba(8,18,11,.45) 70%,rgba(8,18,11,.15))}
+.hero-in{position:relative;padding:clamp(64px,11vw,128px) 0 clamp(56px,9vw,98px);max-width:770px}
+.eyebrow{font-size:.7rem;font-weight:900;letter-spacing:.3em;text-transform:uppercase;color:var(--acc)}
+.hero .eyebrow{color:#7fe3a3}
+.hero h1{font-size:clamp(2.5rem,7vw,4.6rem);margin:16px 0 18px}
+.hero p{font-size:clamp(1.02rem,2.4vw,1.22rem);opacity:.93;max-width:630px}
+.ctaRow{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.trust span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;font-size:.82rem;font-weight:700;background:rgba(255,255,255,.07)}
+section{padding:clamp(56px,9vw,96px) 0}
+.secHead{max-width:730px;margin-bottom:38px}.secHead h2{font-size:clamp(1.9rem,4.6vw,3rem);margin:12px 0}.secHead p{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 10px 34px rgba(20,30,20,.06);transition:transform .25s}
+.card:hover{transform:translateY(-5px)}.card .num{font-family:'Fraunces',serif;font-size:2rem;color:var(--acc)}
+.card h3{font-size:1.32rem;margin:10px 0 8px}.card p{color:var(--mut);font-size:.96rem}
+.card ul{list-style:none;margin-top:14px}.card li{padding:6px 0 6px 24px;position:relative;font-size:.93rem;font-weight:600}
+.card li:before{content:"";position:absolute;left:2px;top:13px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.dark{background:var(--ink);color:#fff}.dark .secHead p{color:rgba(255,255,255,.72)}
+.sim{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:clamp(24px,4vw,42px);display:grid;grid-template-columns:1.2fr .8fr;gap:34px}
+.sim label{font-weight:800;display:block;margin:20px 0 8px}.sim label:first-child{margin-top:0}
+.sim select{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:#fff;color:#14201a;font-family:inherit;font-weight:700}
+.sim input[type=range]{width:100%;accent-color:var(--acc);height:34px}
+.simOut{background:#fff;color:var(--ink);border-radius:20px;padding:26px;align-self:start}
+.simOut .big{font-family:'Fraunces',serif;font-size:1.95rem;line-height:1.15;margin:8px 0}.simOut p{color:var(--mut);font-size:.94rem}
+.ba{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,#7a8a72,#2e4a34)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.ba .tag{position:absolute;top:16px;background:rgba(0,0,0,.62);color:#fff;padding:6px 14px;border-radius:999px;font-weight:800;font-size:.8rem;z-index:3}
+.ba .tag.l{left:16px}.ba .tag.r{right:16px}
+.ba input{position:absolute;left:20px;right:20px;bottom:16px;width:calc(100% - 40px);accent-color:var(--acc);z-index:4;height:34px}
+.note{font-size:.85rem;color:var(--mut);margin-top:12px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.gal figure{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/3;background:linear-gradient(145deg,#1e9e4a,#101613)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.gal figure:hover img{transform:scale(1.07)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;color:#fff;font-weight:800;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.zones{display:flex;flex-wrap:wrap;gap:10px}.zones span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 17px;font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{border-top:3px solid var(--acc);padding-top:18px}.step b{font-family:'Fraunces',serif;font-size:1.15rem}
+.step p{color:var(--mut);font-size:.95rem;margin-top:6px}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+summary{font-weight:800;cursor:pointer}details p{color:var(--mut);margin-top:8px}
+.formCard{background:#fff;border-radius:26px;padding:clamp(24px,4vw,42px);box-shadow:0 24px 60px rgba(20,30,20,.1);border:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field label{font-weight:800;font-size:.88rem;display:block;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:14px;font-family:inherit;font-size:1rem;background:var(--bg)}
+.field.full{grid-column:1/-1}
+#formMsg{display:none;margin-top:16px;background:#e9f6ec;border:1px solid #bfe3c8;padding:16px 18px;border-radius:14px;font-weight:700}
+footer{background:var(--ink);color:#fff;padding:56px 0 110px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px}
+footer p,footer a{opacity:.85}footer h3{margin-bottom:12px}
+.stickyCall{position:fixed;left:20px;right:20px;bottom:16px;z-index:60;display:none}
+.stickyCall a{display:flex;justify-content:center;background:var(--acc);color:#fff;font-weight:900;padding:16px;border-radius:999px;box-shadow:0 18px 44px rgba(0,0,0,.3)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:760px){.navlinks{display:none}.sim{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}.stickyCall{display:block}}
+</style></head><body>
+<div id="loader"><div class="logoMark">AVM</div><div class="lname">PRO AVM Paysagement</div><div class="ltag">Service professionnel · Résultat impeccable</div><div class="bar"><i id="loadBar"></i></div></div>
+<header><div class="wrap nav"><a class="brand" href="#"><span class="logoMark">AVM</span><span>PRO AVM Paysagement<small>Rive-Sud · Deux frères entrepreneurs</small></span></a>
+<nav class="navlinks"><a href="#services">Services</a><a href="#simulateur">Mon terrain</a><a href="#exemples">Exemples</a><a href="#zones">Secteurs</a><a href="#contact">Contact</a></nav>
+<a class="btn btn-acc" href="tel:+14388713616">438-871-3616</a></div></header>
+
+<div class="hero"><img class="bg" src="https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1800&q=80&auto=format&fit=crop" alt="" onerror="this.remove()"><div class="shade"></div>
+<div class="wrap"><div class="hero-in">
+<div class="eyebrow">La Prairie · Candiac · Delson · Longueuil · Saint-Constant · Châteauguay</div>
+<h1>Votre terrain impeccable, été comme hiver.</h1>
+<p>Nous sommes deux jeunes frères entrepreneurs de la Rive-Sud. L'été, on tond votre pelouse au cordeau. L'hiver, on déneige à la pelle, proprement, là où les machines ne passent pas. Travail soigné, service fiable, soumission gratuite.</p>
+<div class="ctaRow"><a class="btn btn-acc" href="#contact">Demander une soumission gratuite</a><a class="btn btn-ghost" href="tel:+14388713616">Appeler : 438-871-3616</a></div>
+<div class="trust"><span>Entreprise familiale — deux frères</span><span>Soumission gratuite</span><span>Tonte l'été, déneigement l'hiver</span><span>Rive-Sud de Montréal</span></div>
+</div></div></div>
+
+<section id="services"><div class="wrap">
+<div class="secHead reveal"><div class="eyebrow">Nos services</div><h2>Deux saisons, un seul souci : un terrain propre.</h2>
+<p>Pas de grosses machines qui abîment votre entrée, pas d'équipe anonyme qui change chaque semaine. Vous parlez directement aux deux frères qui font le travail.</p></div>
+<div class="grid">
+<article class="card reveal"><div class="num">01</div><h3>Tonte de pelouse</h3><p>Entretien de pelouse professionnel, résidentiel et commercial, pour une cour toujours nette sans y passer vos fins de semaine.</p><ul><li>Coupe régulière ou à la demande</li><li>Finitions propres autour des bordures</li><li>Service résidentiel et commercial</li></ul></article>
+<article class="card reveal"><div class="num">02</div><h3>Déneigement à la pelle</h3><p>Le déneigement manuel, fait comme il faut : allées, marches, balcons et endroits serrés que les tracteurs ne peuvent pas atteindre.</p><ul><li>Allées piétonnières et marches</li><li>Balcons et contours de maison</li><li>Aucun dommage à vos surfaces</li></ul></article>
+<article class="card reveal"><div class="num">03</div><h3>Entretien extérieur</h3><p>Un coup de main saisonnier pour garder votre propriété présentable du printemps à l'automne.</p><ul><li>Nettoyage de terrain</li><li>Entretien ponctuel ou régulier</li><li>Soumission gratuite et rapide</li></ul></article>
+</div></div></section>
+
+<section class="dark" id="simulateur"><div class="wrap">
+<div class="secHead reveal"><div class="eyebrow">Simulateur de terrain</div><h2>Votre terrain demande quel entretien ?</h2>
+<p>Répondez en 10 secondes : on vous dit le rythme d'entretien réaliste pour votre terrain. Aucun prix affiché — la soumission gratuite se fait après un coup d'œil à votre adresse.</p></div>
+<div class="sim reveal"><div>
+<label for="simServ">Service</label><select id="simServ"><option value="tonte">Tonte de pelouse (été)</option><option value="neige">Déneigement à la pelle (hiver)</option></select>
+<label for="simSize">Superficie approximative : <span id="simSizeVal">500</span> m²</label><input type="range" id="simSize" min="100" max="3000" step="50" value="500">
+<label for="simFreq">Rythme souhaité</label><select id="simFreq"><option value="reg">Régulier, sans y penser</option><option value="demande">À la demande</option></select>
+</div>
+<div class="simOut"><div class="eyebrow">Votre résultat</div><div class="big" id="simBig">—</div><p id="simTxt"></p>
+<p style="margin-top:14px"><a class="btn btn-acc" href="#contact">Valider avec les deux frères</a></p></div>
+</div></div></section>
+
+<section id="exemples"><div class="wrap">
+<div class="secHead reveal"><div class="eyebrow">Avant / après</div><h2>Une pelouse entretenue, ça se voit.</h2>
+<p>Glissez le curseur pour comparer. Images d'exemple à titre d'illustration — vos vraies photos de terrains prendront cette place.</p></div>
+<div class="ba reveal" id="baBox">
+<img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1600&q=80&auto=format&fit=crop" alt="Avant (exemple)" onerror="this.remove()">
+<img class="after" src="https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1600&q=80&auto=format&fit=crop" alt="Après (exemple)" onerror="this.remove()">
+<span class="tag l">Avant</span><span class="tag r">Après</span>
+<input type="range" id="baRange" min="0" max="100" value="50" aria-label="Comparer avant et après"></div>
+<p class="note">Photos d'exemple libres de droits, étiquetées comme telles. Aucune photo présentée ici n'est présentée comme un terrain entretenu par l'entreprise.</p>
+<div style="height:44px"></div>
+<div class="gal">
+<figure class="reveal"><img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?w=900&q=80&auto=format&fit=crop" alt="Pelouse entretenue (exemple)" loading="lazy" onerror="this.remove()"><figcaption>Pelouse entretenue — exemple</figcaption></figure>
+<figure class="reveal"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900&q=80&auto=format&fit=crop" alt="Jardin soigné (exemple)" loading="lazy" onerror="this.remove()"><figcaption>Jardin soigné — exemple</figcaption></figure>
+<figure class="reveal"><img src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=900&q=80&auto=format&fit=crop" alt="Hiver sur la Rive-Sud (exemple)" loading="lazy" onerror="this.remove()"><figcaption>Hiver sur la Rive-Sud — exemple</figcaption></figure>
+<figure class="reveal"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=900&q=80&auto=format&fit=crop" alt="Propriété résidentielle (exemple)" loading="lazy" onerror="this.remove()"><figcaption>Propriété résidentielle — exemple</figcaption></figure>
+</div></div></section>
+
+<section id="zones" style="padding-top:0"><div class="wrap">
+<div class="secHead reveal"><div class="eyebrow">Secteurs desservis</div><h2>On travaille près de chez vous, sur la Rive-Sud.</h2>
+<p>Notre secteur : La Prairie, Candiac, Delson, Longueuil, Saint-Constant et Châteauguay. Vous êtes juste à côté ? Appelez-nous, on regarde ça ensemble.</p></div>
+<div class="zones reveal"><span>La Prairie</span><span>Candiac</span><span>Delson</span><span>Longueuil</span><span>Saint-Constant</span><span>Châteauguay</span><span>Saint-Rémi et environs</span></div>
+<div style="height:52px"></div>
+<div class="steps reveal">
+<div class="step"><b>1. Vous nous écrivez</b><p>Un appel ou un courriel avec votre adresse et le service souhaité.</p></div>
+<div class="step"><b>2. Soumission gratuite</b><p>On évalue votre terrain et on vous revient avec une proposition claire, sans engagement.</p></div>
+<div class="step"><b>3. On s'occupe du reste</b><p>Passages réguliers ou à la demande, travail propre et fiable, saison après saison.</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="secHead reveal"><div class="eyebrow">Questions fréquentes</div><h2>On vous répond franchement</h2></div>
+<details class="reveal"><summary>Faites-vous le déneigement au tracteur ?</summary><p>Non : on déneige à la pelle. C'est notre spécialité — allées, marches, balcons et endroits serrés, sans risque d'abîmer vos surfaces.</p></details>
+<details class="reveal"><summary>La soumission est-elle vraiment gratuite ?</summary><p>Oui, sans engagement. On regarde votre terrain, on vous propose un rythme d'entretien et vous décidez.</p></details>
+<details class="reveal"><summary>Travaillez-vous pour les commerces ?</summary><p>Oui, l'entretien de pelouse professionnel s'adresse aux résidences comme aux commerces de notre secteur.</p></details>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap">
+<div class="secHead reveal"><div class="eyebrow">Soumission gratuite</div><h2>Demandez votre soumission gratuite</h2>
+<p>Dites-nous où vous êtes et ce qu'il vous faut. On vous revient rapidement — ou appelez directement les deux frères au 438-871-3616.</p></div>
+<form class="formCard reveal" id="demoForm"><div class="fgrid">
+<div class="field"><label for="fNom">Votre nom</label><input id="fNom" required placeholder="Nom complet"></div>
+<div class="field"><label for="fTel">Téléphone</label><input id="fTel" required placeholder="450 000-0000"></div>
+<div class="field"><label for="fVille">Ville</label><input id="fVille" placeholder="Votre ville"></div>
+<div class="field"><label for="fServ">Service souhaité</label><select id="fServ"><option>Tonte de pelouse</option><option>Déneigement à la pelle</option><option>Entretien extérieur</option><option>Autre demande</option></select></div>
+<div class="field full"><label for="fMsg">Décrivez votre besoin</label><textarea id="fMsg" rows="4" placeholder="Quelques détails nous aident à bien vous répondre."></textarea></div>
+</div><p style="margin-top:20px"><button class="btn btn-acc" type="submit">Envoyer ma demande</button></p>
+<div id="formMsg">Merci ! Ceci est une maquette de démonstration : le formulaire n'est pas encore branché. Pour une vraie demande, appelez le 438-871-3616.</div>
+</form></div></section>
+
+<footer><div class="wrap cols">
+<div><h3>PRO AVM Paysagement</h3><p>Deux jeunes frères entrepreneurs qui démarrent leur entreprise d'entretien extérieur sur la Rive-Sud. Votre satisfaction, notre priorité.</p></div>
+<div><h3>Contact</h3><p><a href="tel:+14388713616">438-871-3616</a><br><a href="mailto:proavmpaysagement@gmail.com">proavmpaysagement@gmail.com</a></p></div>
+<div><h3>Secteurs</h3><p>La Prairie, Candiac, Delson, Longueuil, Saint-Constant, Châteauguay</p></div>
+</div><div class="wrap" style="margin-top:36px;opacity:.6;font-size:.85rem">Maquette de démonstration préparée pour PRO AVM Paysagement. Photos d'exemple libres de droits.</div></footer>
+<div class="stickyCall"><a href="tel:+14388713616">Appeler : 438-871-3616</a></div>
+<script>
+(function(){
+var bar=document.getElementById('loadBar'),p=0;
+var iv=setInterval(function(){p=Math.min(100,p+18);bar.style.width=p+'%';if(p>=100){clearInterval(iv);setTimeout(function(){document.getElementById('loader').classList.add('done')},220)}},130);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+var ba=document.getElementById('baBox'),rg=document.getElementById('baRange');
+rg.addEventListener('input',function(){ba.style.setProperty('--pos',rg.value+'%')});
+document.getElementById('demoForm').addEventListener('submit',function(ev){ev.preventDefault();var m=document.getElementById('formMsg');m.style.display='block';m.scrollIntoView({behavior:'smooth',block:'center'})});
+var sS=document.getElementById('simServ'),sZ=document.getElementById('simSize'),sF=document.getElementById('simFreq');
+function upd(){var v=+sZ.value;document.getElementById('simSizeVal').textContent=v;var big,txt;
+if(sS.value==='tonte'){big=v<=600?'Tonte aux 7 à 10 jours':(v<=1500?'Tonte hebdomadaire conseillée':'Grand terrain : plan sur mesure');
+txt='Pour environ '+v+' m², '+(sF.value==='reg'?'un passage régulier garde la pelouse dense et évite les coupes trop courtes qui la stressent.':'un passage à la demande convient, idéalement avant que l’herbe dépasse 10 cm.');}
+else{big=v<=600?'Déneigement manuel rapide':(v<=1500?'Allées + marches, en un passage':'Grande surface : on planifie ensemble');
+txt='Le déneigement à la pelle protège vos pavés, vos marches et vos plantations. '+(sF.value==='reg'?'En formule régulière, on passe après chaque chute importante.':'En formule à la demande, un texto suffit pour réserver votre passage.');}
+document.getElementById('simBig').textContent=big;
+document.getElementById('simTxt').textContent=txt+' Soumission gratuite au 438-871-3616.';}
+[sS,sZ,sF].forEach(function(el){el.addEventListener('input',upd)});upd();
+})();
+</script></body></html>
