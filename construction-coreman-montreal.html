@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Construction Coreman — Construction et rénovation à Montréal</title><meta name="description" content="Construction Coreman : rénovation et construction — montréal dans le Grand Montréal.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#f4f1ec;color:#1d1a16}
+#loader{position:fixed;inset:0;background:#191b1e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;transition:opacity .6s}
+#loader .ring{width:84px;height:84px;border:3px solid #ffffff33;border-top-color:#b08a4f;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}#loader h1{letter-spacing:.32em;font-size:20px;margin:24px 20px 6px;text-align:center}#loader p{opacity:.72;margin:0 20px;text-align:center;font-family:Arial,sans-serif}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+header{position:sticky;top:0;background:#191b1ef2;color:#fff;z-index:10}header .wrap{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:14px}
+.logo{font-weight:bold;letter-spacing:.1em;font-size:15px}.cta{background:#b08a4f;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-family:Arial,sans-serif;font-size:14px;white-space:nowrap}
+.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#191b1e,#3d4148);color:#fff}canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.hero-in{position:relative;padding:92px 0 80px;max-width:780px}.kicker{letter-spacing:.3em;text-transform:uppercase;font-family:Arial,sans-serif;font-size:12px;color:#b08a4f}
+h1.big{font-size:clamp(38px,7vw,68px);line-height:1.03;margin:16px 0}.hero p{font-size:19px;line-height:1.65;opacity:.93}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}.btn{background:#b08a4f;color:#fff;padding:14px 24px;border-radius:999px;text-decoration:none;font-family:Arial,sans-serif;border:0;cursor:pointer;font-size:15px}
+.btn.ghost{background:transparent;border:1px solid #ffffff88;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;padding:36px 0}
+.stat{background:#fff;border:1px solid #e3dccf;border-radius:18px;padding:22px}.stat strong{font-size:30px;display:block;color:#3d4148}.stat span{font-family:Arial,sans-serif;font-size:13px;opacity:.75}
+section{padding:36px 0}h2{font-size:clamp(28px,4vw,42px);margin:0 0 10px}.sub{opacity:.78;line-height:1.65;max-width:700px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:26px}
+.card{background:#fff;border:1px solid #e3dccf;border-radius:20px;padding:26px;transition:transform .25s}.card:hover{transform:translateY(-4px)}.card .num{color:#b08a4f;font-family:Arial,sans-serif;font-weight:bold}.card p{line-height:1.65;opacity:.82}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px}
+.tile{margin:0;min-height:220px;border-radius:20px;display:flex;align-items:flex-end;color:#fff;padding:22px}.tile figcaption{font-size:20px}.tile small{display:block;font-family:Arial,sans-serif;font-size:12px;opacity:.85;margin-top:6px}
+.steps{display:grid;gap:14px;margin-top:26px}.step{display:flex;gap:18px;background:#fff;border:1px solid #e3dccf;border-radius:18px;padding:22px;align-items:flex-start}
+.step strong{background:#b08a4f;color:#fff;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;flex:none}
+.step h3{margin:2px 0 6px}.step p{margin:0;line-height:1.6;opacity:.82}
+.zone{background:#191b1e;color:#fff;border-radius:24px;padding:36px}.zone p{line-height:1.7;opacity:.9}
+form{background:#fff;border:1px solid #e3dccf;border-radius:24px;padding:28px;display:grid;gap:14px;margin-top:24px}
+label{font-family:Arial,sans-serif;font-size:13px;font-weight:bold}input,select,textarea{width:100%;padding:13px 14px;border:1px solid #cfc6b4;border-radius:12px;font:inherit;margin-top:6px}
+footer{background:#191b1e;color:#fff;padding:34px 0;margin-top:44px;font-family:Arial,sans-serif;font-size:14px;line-height:1.7}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.reveal.on{opacity:1;transform:none}
+@media(max-width:560px){.hero-in{padding:64px 0 56px}.logo{font-size:13px}.cta{padding:9px 13px;font-size:13px}}
+</style></head><body>
+<div id="loader"><div class="ring"></div><h1>COREMAN</h1><p>Rénovation et construction — Montréal</p></div>
+<header><div class="wrap"><div class="logo">COREMAN</div><a class="cta" href="#soumission">514 776-7031</a></div></header>
+<div class="hero"><canvas id="cv"></canvas><div class="wrap"><div class="hero-in">
+<div class="kicker">Rénovation et construction — Montréal</div><h1 class="big">La finition soignée, du gypse aux derniers détails.</h1><p>Salles de bain en marbre, sous-sols lumineux, grande céramique et robinetterie choisie avec soin : une équipe méticuleuse, licenciée RBQ, qui livre des pièces épurées et durables.</p>
+<div class="btns"><a class="btn" href="#soumission">Demander une soumission</a><a class="btn ghost" href="#services">Voir les services</a></div>
+</div></div></div>
+<main class="wrap">
+<div class="stats"><div class="stat"><strong>RBQ 5886-0271-01</strong><span>licence d'entrepreneur</span></div><div class="stat"><strong>Montréal</strong><span>et les environs</span></div><div class="stat"><strong>Marbre + béton</strong><span>matériaux de prédilection</span></div><div class="stat"><strong>2 à 3 jours</strong><span>pour une soumission détaillée</span></div></div>
+<section id="services" class="reveal"><h2>Nos services</h2><p class="sub">Des travaux pensés du premier coup de marteau jusqu'à la finition, avec le souci du détail à chaque étape.</p><div class="grid"><article class="card"><div class="num">01</div><h3>Salles de bain</h3><p>Grande céramique, douche vitrée, niche intégrée, vanité en bois et robinetterie noire : rien de trop, chaque détail à sa place.</p></article><article class="card"><div class="num">02</div><h3>Salle de bain en marbre</h3><p>Murs et plancher en marbre, douche sans seuil, robinetterie en laiton brossé et vanité en noyer.</p></article><article class="card"><div class="num">03</div><h3>Sous-sols</h3><p>Plafond lisse avec éclairage encastré, murs clairs : un sous-sol transformé en espace lumineux.</p></article><article class="card"><div class="num">04</div><h3>Rénovation complète</h3><p>D'une pièce vide et datée à un espace moderne : démolition, reconstruction et finitions par la même équipe.</p></article><article class="card"><div class="num">05</div><h3>Finition soignée</h3><p>Alignements, céramique et finitions : ce qui fait la différence une fois les travaux terminés.</p></article><article class="card"><div class="num">06</div><h3>Estimation sur place</h3><p>On visite votre projet, puis une soumission détaillée par courriel en 2 à 3 jours.</p></article></div></section>
+<section class="reveal"><h2>Ambiances et finitions</h2><p class="sub">Une idée des styles et des matériaux que nous aimons travailler. Ces visuels sont des exemples d'ambiance pour la démonstration, pas des photos de nos chantiers.</p><div class="gal"><figure class="tile" style="background:linear-gradient(150deg,#8d8578,#33302a)"><figcaption>Marbre et laiton brossé<small>Exemple d'ambiance — visuel de démonstration</small></figcaption></figure><figure class="tile" style="background:linear-gradient(150deg,#6b5a44,#221d17)"><figcaption>Vanité en bois et noir mat<small>Exemple d'ambiance — visuel de démonstration</small></figcaption></figure><figure class="tile" style="background:linear-gradient(150deg,#9aa0a6,#3d4148)"><figcaption>Sous-sol clair et lumineux<small>Exemple d'ambiance — visuel de démonstration</small></figcaption></figure><figure class="tile" style="background:linear-gradient(150deg,#7a7f85,#26282c)"><figcaption>Céramique grand format<small>Exemple d'ambiance — visuel de démonstration</small></figcaption></figure></div></section>
+<section class="reveal"><h2>Comment ça se passe</h2><p class="sub">Un parcours simple, clair, sans surprise.</p><div class="steps"><div class="step"><strong>1</strong><div><h3>Estimation sur place</h3><p>On visite votre projet et on écoute vos exigences.</p></div></div><div class="step"><strong>2</strong><div><h3>Soumission détaillée</h3><p>Vous la recevez par courriel en 2 à 3 jours, claire et complète.</p></div></div><div class="step"><strong>3</strong><div><h3>Travaux et suivi</h3><p>Un rapport d'avancement chaque semaine pendant le chantier.</p></div></div><div class="step"><strong>4</strong><div><h3>Livraison point par point</h3><p>Inspection finale avec vous, détail par détail.</p></div></div></div></section>
+<section class="reveal"><div class="zone"><h2>Secteur desservi</h2><p>Montréal et les environs. Licence RBQ 5886-0271-01.</p><p>Appelez-nous : <a href="tel:+15147767031" style="color:#e8c98f">514 776-7031</a> — ou écrivez-nous sur Instagram : @coremanconstruction</p></div></section>
+<section id="soumission" class="reveal"><h2>Parlez-nous de votre projet</h2><p class="sub">Décrivez vos travaux en quelques lignes. Formulaire de démonstration : il n'est pas branché et n'envoie rien pour le moment.</p>
+<form id="demoForm"><div><label>Nom<input required placeholder="Votre nom"></label></div>
+<div><label>Téléphone<input type="tel" placeholder="514 000-0000"></label></div>
+<div><label>Type de projet<select><option>Rénovation intérieure</option><option>Salle de bain</option><option>Cuisine</option><option>Sous-sol</option><option>Extérieur</option><option>Autre projet</option></select></label></div>
+<div><label>Décrivez votre projet<textarea rows="4" placeholder="Ce que vous voulez transformer, votre secteur, vos délais..."></textarea></label></div>
+<button class="btn" type="submit">Envoyer ma demande</button><p id="formMsg" style="font-family:Arial,sans-serif"></p></form></section>
+</main>
+<footer><div class="wrap"><strong>Construction Coreman</strong><br>Montréal et les environs. Licence RBQ 5886-0271-01.<br>Maquette de démonstration préparée pour Construction Coreman.</div></footer>
+<script>
+var loader=document.getElementById('loader');
+function hideLoader(){loader.style.opacity='0';setTimeout(function(){loader.style.display='none';},650);}
+window.addEventListener('load',function(){setTimeout(hideLoader,700);});
+setTimeout(hideLoader,2600);
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),pts=[];
+function size(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;}
+size();window.addEventListener('resize',size);
+for(var i=0;i<70;i++){pts.push({x:Math.random(),y:Math.random(),s:Math.random()*2+0.6,v:Math.random()*0.0009+0.0003});}
+function tick(){ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='#ffffff';pts.forEach(function(p){p.y-=p.v;if(p.y<0)p.y=1;ctx.globalAlpha=0.55;ctx.beginPath();ctx.arc(p.x*cv.width,p.y*cv.height,p.s,0,6.283);ctx.fill();});requestAnimationFrame(tick);}
+tick();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on');});},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+document.getElementById('demoForm').addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('formMsg').textContent='Merci! Ceci est une maquette de démonstration, le formulaire n\'est pas encore branché.';});
+</script></body></html>
