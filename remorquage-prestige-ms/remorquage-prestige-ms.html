@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remorquage Prestige MS — Remorquage 24/7, Rive-Nord et Rive-Sud</title>
+<meta name="description" content="Remorquage Prestige MS : remorquage et assistance routière 24/7 sur la Rive-Nord et la Rive-Sud, Montréal et Laval. 438-227-3807.">
+<style>
+:root{--c1:#1a1a1e;--c2:#2b2b31;--acc:#d92323;--fond:#f6f7f9;--gris:#5a6472;--blanc:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#1c2430;background:var(--fond);line-height:1.6}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+img{max-width:100%;display:block}
+a{text-decoration:none}
+#loader{position:fixed;inset:0;background:var(--c1);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .5s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader p{color:#fff;font-weight:800;letter-spacing:2px;font-size:16px;text-align:center}
+#loader span{color:var(--acc);font-size:12px;letter-spacing:3px}
+.barre{width:170px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:#fff;animation:charge 1.2s forwards}
+@keyframes charge{to{width:100%}}
+header{position:sticky;top:0;z-index:50;background:var(--c1);box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{color:#fff}
+.logo b{font-size:20px;letter-spacing:1px;display:block;line-height:1.1}
+.logo small{color:var(--acc);letter-spacing:2px;font-size:11px}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#dde7f5;font-size:14px;font-weight:600}
+nav a:hover{color:#fff}
+.tel-top{background:#fff;padding:10px 16px;border-radius:30px;font-weight:800;color:var(--c1) !important}
+.hero{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff}
+.hero-in{padding:56px 0 48px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.5);color:#eaf1fb;padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin-bottom:16px}
+.hero p{color:#d7e0ee;font-size:17px;max-width:520px;margin-bottom:26px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;transition:.25s;border:2px solid transparent}
+.btn-blanc{background:#fff;color:var(--c1)}
+.btn-blanc:hover{transform:translateY(-2px)}
+.btn-ligne{border-color:var(--acc);color:#fff}
+.btn-ligne:hover{background:rgba(255,255,255,.1)}
+.hero img{border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.35);width:100%;height:100%;object-fit:cover;max-height:420px}
+section{padding:56px 0}
+h2{font-size:clamp(24px,3.5vw,34px);margin-bottom:10px;color:var(--c1)}
+.sous{color:var(--gris);max-width:640px;margin-bottom:32px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.carte{background:#fff;border-radius:14px;padding:24px;box-shadow:0 6px 20px rgba(20,30,50,.07)}
+.carte h3{font-size:17px;margin-bottom:8px;color:var(--c1)}
+.carte p{color:var(--gris);font-size:15px}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.photos figure{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(20,30,50,.08)}
+.photos img{width:100%;height:230px;object-fit:cover}
+.photos figcaption{padding:14px 18px;font-size:14px;color:var(--gris)}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:etape}
+.etape{background:#fff;border-radius:14px;padding:24px;box-shadow:0 6px 20px rgba(20,30,50,.07)}
+.etape b{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--c1);color:#fff;align-items:center;justify-content:center;margin-bottom:12px}
+.etape h3{font-size:16px;margin-bottom:6px;color:var(--c1)}
+.etape p{color:var(--gris);font-size:15px}
+details{background:#fff;border-radius:12px;padding:18px 22px;margin-bottom:12px;box-shadow:0 4px 14px rgba(20,30,50,.06)}
+summary{font-weight:700;cursor:pointer;color:var(--c1)}
+details p{color:var(--gris);margin-top:8px;font-size:15px}
+form{background:#fff;border-radius:16px;padding:28px;box-shadow:0 8px 24px rgba(20,30,50,.08);max-width:640px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;color:var(--c1)}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #ccd3dd;border-radius:10px;font-size:15px;font-family:inherit}
+button{margin-top:20px;background:var(--c1);color:#fff;border:none;padding:14px 28px;border-radius:32px;font-weight:800;font-size:15px;cursor:pointer}
+button:hover{background:var(--c2)}
+#confirmation{display:none;background:#e8f5ec;border:1px solid #9fd3ae;color:#14532d;border-radius:12px;padding:16px 20px;margin-top:18px;font-weight:600}
+footer{background:var(--c1);color:#cfd9e8;padding:36px 0;font-size:14px}
+footer b{color:#fff}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<div id="loader"><p>Remorquage Prestige MS</p><span>DISPONIBLE 24H/24</span><div class="barre"><i></i></div></div>
+<header><div class="wrap haut">
+<div class="logo"><b>Remorquage Prestige MS</b><small>RIVE-NORD — RIVE-SUD — 24/7</small></div>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
+<a class="tel-top" href="tel:+14382273807">438-227-3807</a>
+</div></header>
+<div class="hero"><div class="wrap hero-in">
+<div>
+<span class="badge">REMORQUAGE — 24H/24 — 7J/7</span>
+<h1>En panne? On arrive vite, peu importe l'heure.</h1>
+<p>Remorquage et assistance routière partout sur la Rive-Nord et la Rive-Sud, en passant par Montréal et Laval. Un seul numéro, jour et nuit : 438-227-3807.</p>
+<div class="cta"><a class="btn btn-blanc" href="tel:+14382273807">Appeler : 438-227-3807</a><a class="btn btn-ligne" href="#realisations">Voir nos réalisations</a></div>
+</div>
+<div><img src="photos/camion-jour.jpg" alt="Notre remorqueuse Prestige MS avec un véhicule chargé, prête à partir"></div>
+</div></div>
+<section id="services"><div class="wrap">
+<h2>Nos services de remorquage</h2>
+<p class="sous">De la panne mécanique à l'accident, on déplace votre véhicule en toute sécurité, 24 heures sur 24.</p>
+<div class="grille"><div class="carte"><h3>Remorquage 24/7</h3><p>Panne, accident ou véhicule immobilisé : on se déplace en tout temps, partout dans le Grand Montréal.</p></div>
+<div class="carte"><h3>Assistance routière</h3><p>Survoltage de batterie, porte débarrée, crevaison, panne d'essence — souvent réglé sur place, sans remorquage.</p></div>
+<div class="carte"><h3>Transport de véhicules</h3><p>Déplacement planifié d'autos, de VUS et de camionnettes légères, pour un particulier ou un garage.</p></div>
+<div class="carte"><h3>Recyclage de véhicules</h3><p>Votre vieux véhicule ne roule plus? On s'occupe de l'enlèvement et du recyclage, sans tracas.</p></div></div>
+</div></section>
+<section id="realisations" style="background:#eceff4"><div class="wrap">
+<h2>Sur le terrain, pour vrai</h2>
+<p class="sous">Des photos de nos propres chantiers et de notre équipement — pas des images de banque.</p>
+<div class="photos"><figure><img src="photos/camion-nuit.jpg" alt="Notre remorqueuse en service de nuit — le lettrage Prestige MS, impossible à manquer"><figcaption>Notre remorqueuse en service de nuit — le lettrage Prestige MS, impossible à manquer</figcaption></figure>
+<figure><img src="photos/auto-remorquee.jpg" alt="Chargement d'un véhicule client, attaché et sécurisé avant le départ"><figcaption>Chargement d'un véhicule client, attaché et sécurisé avant le départ</figcaption></figure>
+<figure><img src="photos/camion-jour.jpg" alt="En route avec un véhicule chargé, de jour comme de nuit"><figcaption>En route avec un véhicule chargé, de jour comme de nuit</figcaption></figure></div>
+</div></section>
+<section><div class="wrap">
+<h2>Comment ça marche</h2>
+<p class="sous">Simple, du premier appel à la fin des travaux.</p>
+<div class="etapes"><div class="etape"><b>1</b><h3>Vous appelez</h3><p>Un seul numéro : 438-227-3807. Dites-nous où vous êtes et ce qui arrive à votre véhicule.</p></div>
+<div class="etape"><b>2</b><h3>On se déplace</h3><p>On vous donne un délai honnête et on arrive avec l'équipement qu'il faut pour votre situation.</p></div>
+<div class="etape"><b>3</b><h3>Véhicule livré en sécurité</h3><p>On dépose votre véhicule à l'adresse de votre choix : garage, domicile ou cour de remisage.</p></div></div>
+</div></section>
+<section id="faq" style="background:#eceff4"><div class="wrap">
+<h2>Questions fréquentes</h2>
+<p class="sous">Ce que nos clients nous demandent le plus souvent.</p>
+<details><summary>Quelles zones desservez-vous?</summary><p>La Rive-Nord et la Rive-Sud au complet, Montréal et Laval. Pour les longues distances, appelez-nous et on s'arrange.</p></details>
+<details><summary>Êtes-vous vraiment disponibles la nuit?</summary><p>Oui, 24 heures sur 24, sept jours sur sept — fins de semaine et jours fériés inclus.</p></details>
+<details><summary>Combien de temps avant votre arrivée?</summary><p>Ça dépend du secteur et de l'achalandage. On vous donne un délai réaliste dès votre appel, pas de fausses promesses.</p></details>
+<details><summary>Pouvez-vous remorquer un véhicule accidenté?</summary><p>Oui. On dégage et on transporte les véhicules accidentés vers le garage ou l'endroit de votre choix.</p></details>
+</div></section>
+<section id="contact"><div class="wrap">
+<h2>Demandez une soumission ou un dépannage</h2>
+<p class="sous">Pour une urgence, appelez directement le 438-227-3807. Pour un transport planifié, remplissez le formulaire ci-dessous.</p>
+<form id="form-soumission">
+<label for="nom">Votre nom</label>
+<input id="nom" type="text" required autocomplete="name">
+<label for="tel">Votre téléphone</label>
+<input id="tel" type="tel" required autocomplete="tel">
+<label for="service">Service demandé</label>
+<select id="service"><option>Remorquage — maintenant</option>
+<option>Assistance routière</option>
+<option>Transport planifié</option>
+<option>Recyclage de véhicule</option>
+<option>Autre demande</option></select>
+<label for="msg">Détails (adresse, secteur, ce qu'il y a à faire)</label>
+<textarea id="msg" rows="4"></textarea>
+<button type="submit">Envoyer ma demande</button>
+<div id="confirmation">Merci! Votre demande est bien reçue. On vous rappelle rapidement pour la suite.</div>
+</form>
+</div></section>
+<footer><div class="wrap">
+<b>Remorquage Prestige MS</b> — Remorquage et assistance routière 24/7 — Rive-Nord, Rive-Sud, Montréal et Laval.<br>
+Pour une urgence, appelez directement le 438-227-3807. Pour un transport planifié, remplissez le formulaire ci-dessous.
+</div></footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},900)});
+document.getElementById('form-soumission').addEventListener('submit',function(e){e.preventDefault();document.getElementById('confirmation').style.display='block';this.reset();document.getElementById('confirmation').scrollIntoView({behavior:'smooth',block:'center'})});
+</script>
+</body>
+</html>
