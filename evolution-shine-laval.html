@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evolution Shine — Esthétique automobile et moto à Laval</title>
+<meta name="description" content="Evolution Shine, esthétique automobile et moto à Laval. Nettoyage complet, intérieur, extérieur et lavage moteur. 1424, av. de Valleyfield, Laval. 514-815-0983.">
+<style>
+:root{--jaune:#ffd400;--jaune2:#ffea70;--noir:#101014;--charbon:#1a1a20;--gris:#26262e;--texte:#f4f4f0;--muted:#b9b9b2;--ligne:rgba(255,212,0,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--noir);color:var(--texte);font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:calc(100% - 40px);max-width:1140px;margin:0 auto}
+h1,h2,h3{line-height:1.12;letter-spacing:-.5px}
+h2{font-size:clamp(28px,5vw,44px);text-transform:uppercase}
+h2 .j{color:var(--jaune)}
+.eyebrow{color:var(--jaune);font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:12px;margin-bottom:14px}
+section{padding:84px 0}
+.btn{display:inline-block;background:var(--jaune);color:#111;font-weight:800;padding:15px 30px;border-radius:6px;text-transform:uppercase;letter-spacing:1px;font-size:14px;transition:.25s;border:2px solid var(--jaune);cursor:pointer}
+.btn:hover{background:transparent;color:var(--jaune)}
+.btn.ghost{background:transparent;color:var(--texte);border-color:rgba(255,255,255,.4)}
+.btn.ghost:hover{border-color:var(--jaune);color:var(--jaune)}
+/* LOADING */
+#loader{position:fixed;inset:0;background:#0b0b0e;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+.logo-mark{width:92px;height:92px;border:3px solid var(--jaune);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;animation:pulse 1.4s ease-in-out infinite}
+.logo-mark svg{width:56px;height:56px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,212,0,.45)}50%{box-shadow:0 0 0 22px rgba(255,212,0,0)}}
+#loader .nom{font-size:30px;font-weight:900;letter-spacing:4px;text-transform:uppercase}
+#loader .nom span{color:var(--jaune)}
+#loader .sous{color:var(--muted);letter-spacing:3px;text-transform:uppercase;font-size:11px}
+.barre{width:200px;height:4px;background:#2a2a32;border-radius:4px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--jaune);animation:charge 1.5s ease forwards}
+@keyframes charge{to{width:100%}}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(16,16,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ligne)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+.marque{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:17px}
+.marque .pastille{width:42px;height:42px;border:2px solid var(--jaune);border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.marque .pastille svg{width:26px;height:26px}
+.marque span{color:var(--jaune)}
+.liens{display:flex;gap:26px;font-size:14px;font-weight:600}
+.liens a:hover{color:var(--jaune)}
+.nav-tel{background:var(--jaune);color:#111;font-weight:800;padding:10px 18px;border-radius:6px;font-size:14px;white-space:nowrap}
+@media(max-width:820px){.liens{display:none}}
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;padding:130px 0 80px;background:linear-gradient(100deg,rgba(10,10,13,.96) 30%,rgba(10,10,13,.55) 65%,rgba(10,10,13,.25)),url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1800&auto=format&fit=crop') center/cover}
+.hero h1{font-size:clamp(40px,8vw,78px);font-weight:900;text-transform:uppercase}
+.hero h1 .j{color:var(--jaune)}
+.hero p{max-width:560px;color:#e6e6de;font-size:18px;margin:22px 0 32px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:44px}
+.badge{border:1px solid var(--ligne);background:rgba(16,16,20,.7);padding:12px 18px;border-radius:8px;font-size:14px}
+.badge b{color:var(--jaune);display:block;font-size:16px}
+/* SERVICES */
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:44px}
+.carte{background:var(--charbon);border:1px solid #2c2c35;border-radius:14px;padding:30px 26px;transition:.3s;position:relative;overflow:hidden}
+.carte:before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:var(--jaune);transform:scaleX(0);transform-origin:left;transition:.35s}
+.carte:hover{transform:translateY(-6px);border-color:var(--ligne)}
+.carte:hover:before{transform:scaleX(1)}
+.carte .ico{width:54px;height:54px;border-radius:12px;background:rgba(255,212,0,.12);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.carte .ico svg{width:30px;height:30px;stroke:var(--jaune);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.carte h3{font-size:20px;margin-bottom:10px;text-transform:uppercase}
+.carte p{color:var(--muted);font-size:15px}
+/* CONFIGURATEUR */
+#config{background:linear-gradient(180deg,#14141a,#101014)}
+.config-box{background:var(--charbon);border:1px solid var(--ligne);border-radius:18px;padding:36px 30px;margin-top:40px}
+.config-box h3{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--jaune);margin:26px 0 14px}
+.config-box h3:first-child{margin-top:0}
+.choix{display:flex;gap:12px;flex-wrap:wrap}
+.choix button{background:#22222a;color:var(--texte);border:1px solid #3a3a45;padding:12px 20px;border-radius:30px;font-size:15px;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit}
+.choix button.actif{background:var(--jaune);color:#111;border-color:var(--jaune)}
+.resume{margin-top:30px;background:#101014;border:1px dashed var(--ligne);border-radius:12px;padding:22px}
+.resume p{color:var(--muted)}
+.resume b{color:var(--jaune)}
+/* AVANT APRES */
+.ba{position:relative;border-radius:18px;overflow:hidden;margin-top:40px;aspect-ratio:16/9;max-height:560px}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .avant{filter:grayscale(.85) brightness(.62) contrast(.9)}
+.ba .apres-wrap{position:absolute;inset:0;overflow:hidden;width:55%}
+.ba .apres-wrap img{width:100vw;max-width:none}
+.ba .curseur{position:absolute;top:0;bottom:0;left:55%;width:4px;background:var(--jaune);transform:translateX(-50%);z-index:3}
+.ba .poignee{position:absolute;top:50%;left:55%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--jaune);color:#111;display:flex;align-items:center;justify-content:center;font-weight:900;z-index:4;pointer-events:none}
+.ba .tag{position:absolute;top:16px;z-index:3;background:rgba(10,10,13,.8);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.ba .tag.g{left:16px}.ba .tag.d{right:16px;color:var(--jaune)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+.note{color:var(--muted);font-size:13px;margin-top:14px}
+/* GALERIE */
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:40px}
+.galerie figure{border-radius:14px;overflow:hidden;position:relative;aspect-ratio:4/3}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.galerie figure:hover img{transform:scale(1.08)}
+.galerie figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;background:linear-gradient(transparent,rgba(8,8,10,.9));font-weight:700;font-size:15px}
+/* PROCESSUS */
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:44px}
+.etape{padding:28px 24px;border-left:3px solid var(--jaune);background:var(--charbon);border-radius:0 14px 14px 0}
+.etape .num{font-size:44px;font-weight:900;color:transparent;-webkit-text-stroke:2px var(--jaune);line-height:1}
+.etape h3{margin:14px 0 8px;text-transform:uppercase;font-size:17px}
+.etape p{color:var(--muted);font-size:15px}
+/* FAQ */
+.faq{margin-top:40px;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:var(--charbon);border:1px solid #2c2c35;border-radius:12px;overflow:hidden}
+.faq-q{width:100%;background:none;border:none;color:var(--texte);text-align:left;padding:20px 24px;font-size:16px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-family:inherit}
+.faq-q .plus{color:var(--jaune);font-size:22px;line-height:1;transition:.3s}
+.faq-item.ouvert .plus{transform:rotate(45deg)}
+.faq-r{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-r p{padding:0 24px 22px;color:var(--muted)}
+/* CONTACT */
+#contact{background:linear-gradient(180deg,#101014,#14141a)}
+.contact-grille{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:44px}
+@media(max-width:820px){.contact-grille{grid-template-columns:1fr}}
+.info-ligne{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid #2a2a33}
+.info-ligne .ico{width:46px;height:46px;flex:none;border-radius:12px;background:rgba(255,212,0,.12);display:flex;align-items:center;justify-content:center}
+.info-ligne svg{width:24px;height:24px;stroke:var(--jaune);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.info-ligne b{display:block;text-transform:uppercase;font-size:13px;letter-spacing:2px;color:var(--jaune)}
+.info-ligne span{color:#e8e8e0}
+form{background:var(--charbon);border:1px solid var(--ligne);border-radius:18px;padding:32px 28px}
+form label{display:block;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin:18px 0 8px;color:var(--muted)}
+form label:first-child{margin-top:0}
+form input,form select,form textarea{width:100%;background:#101014;border:1px solid #3a3a45;border-radius:8px;color:var(--texte);padding:14px 16px;font-size:16px;font-family:inherit}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--jaune)}
+form .btn{width:100%;margin-top:24px}
+#form-msg{display:none;margin-top:18px;background:rgba(255,212,0,.12);border:1px solid var(--ligne);border-radius:10px;padding:16px;font-size:15px}
+footer{border-top:1px solid #26262e;padding:36px 0;text-align:center;color:var(--muted);font-size:14px}
+footer .nom{font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--texte);font-size:16px;margin-bottom:8px}
+footer .nom span{color:var(--jaune)}
+.appel-flottant{position:fixed;bottom:20px;right:20px;z-index:90;background:var(--jaune);color:#111;font-weight:800;padding:14px 22px;border-radius:40px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:15px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="logo-mark"><svg viewBox="0 0 64 64" fill="none"><path d="M6 40 L14 26 Q16 22 22 21 L42 21 Q48 21 52 27 L57 35 Q59 38 58 41 L57 44 L50 44 A7 7 0 0 0 36 44 L26 44 A7 7 0 0 0 12 44 L7 44 Q5 42 6 40 Z" fill="#ffd400"/><circle cx="19" cy="45" r="5" fill="#101014" stroke="#ffd400" stroke-width="2.5"/><circle cx="43" cy="45" r="5" fill="#101014" stroke="#ffd400" stroke-width="2.5"/><path d="M50 10 l1.6 4.4 L56 16 l-4.4 1.6 L50 22 l-1.6-4.4 L44 16 l4.4-1.6 Z" fill="#ffd400"/></svg></div>
+  <div class="nom">Evolution <span>Shine</span></div>
+  <div class="sous">Esthétique automobile et moto — Laval</div>
+  <div class="barre"><i></i></div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a class="marque" href="#top"><span class="pastille"><svg viewBox="0 0 64 64" fill="none"><path d="M6 40 L14 26 Q16 22 22 21 L42 21 Q48 21 52 27 L57 35 Q59 38 58 41 L57 44 L50 44 A7 7 0 0 0 36 44 L26 44 A7 7 0 0 0 12 44 L7 44 Q5 42 6 40 Z" fill="#ffd400"/><circle cx="19" cy="45" r="5" fill="#101014" stroke="#ffd400" stroke-width="2.5"/><circle cx="43" cy="45" r="5" fill="#101014" stroke="#ffd400" stroke-width="2.5"/></svg></span>Evolution&nbsp;<span>Shine</span></a>
+    <div class="liens">
+      <a href="#services">Services</a><a href="#config">Mon forfait</a><a href="#galerie">Galerie</a><a href="#processus">Processus</a><a href="#faq">FAQ</a>
+    </div>
+    <a class="nav-tel" href="tel:+15148150983">514-815-0983</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Esthétique automobile et moto — Laval</p>
+    <h1>Votre véhicule,<br>comme <span class="j">neuf</span> à<br>nouveau.</h1>
+    <p>Nettoyage complet intérieur et extérieur, fait avec soin à notre atelier de Laval. Auto ou moto, on redonne l'éclat à votre véhicule — réservez votre place dès aujourd'hui.</p>
+    <div class="cta">
+      <a class="btn" href="tel:+15148150983">Réserver maintenant</a>
+      <a class="btn ghost" href="#config">Composer mon forfait</a>
+    </div>
+    <div class="badges">
+      <div class="badge"><b>Auto et moto</b>Esthétique complète</div>
+      <div class="badge"><b>Tous les jours</b>8 h à 17 h</div>
+      <div class="badge"><b>Laval</b>1424, av. de Valleyfield</div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <p class="eyebrow reveal">Nos services</p>
+    <h2 class="reveal">Un nettoyage <span class="j">complet</span>,<br>dans les moindres détails</h2>
+    <div class="grille">
+      <div class="carte reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 16l2-6a2 2 0 0 1 2-1.4h8A2 2 0 0 1 18 10l2 6M4 16h16M4 16v3M20 16v3M7 19a1.6 1.6 0 1 0 0-.01M17 19a1.6 1.6 0 1 0 0-.01"/></svg></div><h3>Nettoyage complet</h3><p>Le grand ménage de saison : intérieur et extérieur en profondeur pour repartir sur une base impeccable.</p></div>
+      <div class="carte reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/><circle cx="12" cy="12" r="3.2"/></svg></div><h3>Extérieur à la mousse</h3><p>Lavage au canon à mousse, rinçage et séchage soigné pour une carrosserie propre et brillante, sans traces.</p></div>
+      <div class="carte reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 20V9a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v5h4a2 2 0 0 1 2 2v4M6 14h8"/></svg></div><h3>Intérieur en profondeur</h3><p>Aspirateur, surfaces, vitres et recoins : l'habitacle redevient frais, propre et agréable à conduire.</p></div>
+      <div class="carte reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14 5a4 4 0 0 1 5 4l-6.5 6.5a2.1 2.1 0 0 1-3-3L16 6M5 15l4 4M3 21l3-3"/></svg></div><h3>Lavage moteur</h3><p>Un compartiment moteur propre, c'est plus facile à inspecter — et ça paraît quand vient le temps de vendre.</p></div>
+      <div class="carte reveal"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5L10 9h4l4.5 7.5M10 9L8.5 5.5H6M14 9l-1.5-3.5H15"/></svg></div><h3>Esthétique moto</h3><p>Les motos aussi ont droit au traitement Evolution Shine : nettoyage détaillé adapté aux deux roues.</p></div>
+      <div class="carte reveal"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></div><h3>Sur rendez-vous</h3><p>Appelez pour réserver votre plage : on prend le temps de bien faire les choses, véhicule par véhicule.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="config">
+  <div class="wrap">
+    <p class="eyebrow reveal">Interactif</p>
+    <h2 class="reveal">Composez votre <span class="j">forfait</span></h2>
+    <div class="config-box reveal">
+      <h3>1 — Votre véhicule</h3>
+      <div class="choix" id="choix-vehicule">
+        <button type="button" class="actif" data-val="une auto">Auto</button>
+        <button type="button" data-val="un VUS / camionnette">VUS / camionnette</button>
+        <button type="button" data-val="une moto">Moto</button>
+      </div>
+      <h3>2 — Ce qu'on nettoie</h3>
+      <div class="choix" id="choix-services">
+        <button type="button" class="actif" data-val="extérieur à la mousse">Extérieur</button>
+        <button type="button" class="actif" data-val="intérieur en profondeur">Intérieur</button>
+        <button type="button" data-val="lavage moteur">Lavage moteur</button>
+        <button type="button" data-val="nettoyage complet de saison">Nettoyage complet</button>
+      </div>
+      <div class="resume">
+        <p id="resume-texte"></p>
+        <p style="margin-top:14px"><a class="btn" href="tel:+15148150983">Appeler le 514-815-0983</a></p>
+      </div>
+    </div>
+
+    <div class="ba reveal" id="ba">
+      <img class="avant" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop" alt="Exemple d'ambiance — avant nettoyage">
+      <div class="apres-wrap" id="ba-apres"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop" alt="Exemple d'ambiance — après nettoyage"></div>
+      <span class="tag g">Avant</span><span class="tag d">Après</span>
+      <div class="curseur" id="ba-curseur"></div><div class="poignee" id="ba-poignee">&lt;&gt;</div>
+      <input type="range" min="0" max="100" value="55" id="ba-range" aria-label="Comparer avant et après">
+    </div>
+    <p class="note">Glissez le curseur pour voir la différence. Image d'ambiance à titre d'exemple.</p>
+  </div>
+</section>
+
+<section id="galerie">
+  <div class="wrap">
+    <p class="eyebrow reveal">Galerie</p>
+    <h2 class="reveal">L'éclat <span class="j">Evolution Shine</span></h2>
+    <div class="galerie">
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1000&auto=format&fit=crop" alt="Exemple d'ambiance — sportive jaune"><figcaption>Carrosserie qui brille</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?q=80&w=1000&auto=format&fit=crop" alt="Exemple d'ambiance — auto de luxe"><figcaption>Finition soignée</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=1000&auto=format&fit=crop" alt="Exemple d'ambiance — moto"><figcaption>Esthétique moto</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=1000&auto=format&fit=crop" alt="Exemple d'ambiance — muscle car"><figcaption>Prêt pour la route</figcaption></figure>
+    </div>
+    <p class="note">Photos d'ambiance à titre d'exemple — vos résultats dépendent de l'état du véhicule.</p>
+  </div>
+</section>
+
+<section id="processus">
+  <div class="wrap">
+    <p class="eyebrow reveal">Comment ça marche</p>
+    <h2 class="reveal">Simple, du premier<br>appel à la <span class="j">remise des clés</span></h2>
+    <div class="etapes">
+      <div class="etape reveal"><div class="num">01</div><h3>Vous appelez</h3><p>Un coup de fil au 514-815-0983 pour décrire votre véhicule et réserver votre plage horaire.</p></div>
+      <div class="etape reveal"><div class="num">02</div><h3>Vous déposez</h3><p>Rendez-vous à l'atelier, 1424, av. de Valleyfield à Laval. On fait le tour du véhicule avec vous.</p></div>
+      <div class="etape reveal"><div class="num">03</div><h3>On nettoie</h3><p>Mousse, rinçage, intérieur en profondeur : chaque étape est faite avec soin, sans presse.</p></div>
+      <div class="etape reveal"><div class="num">04</div><h3>Vous repartez</h3><p>Vous récupérez un véhicule propre et brillant, prêt à reprendre la route.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <p class="eyebrow reveal">Questions fréquentes</p>
+    <h2 class="reveal">Bon à <span class="j">savoir</span></h2>
+    <div class="faq">
+      <div class="faq-item reveal"><button class="faq-q" type="button">Faut-il prendre rendez-vous ?<span class="plus">+</span></button><div class="faq-r"><p>Oui, c'est préférable : appelez le 514-815-0983 pour réserver votre place. Ça nous permet de consacrer le temps nécessaire à votre véhicule.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" type="button">Vous nettoyez aussi les motos ?<span class="plus">+</span></button><div class="faq-r"><p>Oui, l'esthétique moto fait partie de nos services, en plus des autos et VUS.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" type="button">Où êtes-vous situés ?<span class="plus">+</span></button><div class="faq-r"><p>Au 1424, avenue de Valleyfield, à Laval (H7C 2K6).</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" type="button">Quelles sont vos heures d'ouverture ?<span class="plus">+</span></button><div class="faq-r"><p>Tous les jours, de 8 h à 17 h.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" type="button">Le lavage moteur est-il offert ?<span class="plus">+</span></button><div class="faq-r"><p>Oui, demandez-le lors de votre appel — il peut s'ajouter à votre nettoyage complet.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <p class="eyebrow reveal">Contact</p>
+    <h2 class="reveal">Réservez votre <span class="j">nettoyage</span></h2>
+    <div class="contact-grille">
+      <div class="reveal">
+        <div class="info-ligne"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></div><div><b>Téléphone</b><span><a href="tel:+15148150983">514-815-0983</a></span></div></div>
+        <div class="info-ligne"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></div><div><b>Adresse</b><span>1424, av. de Valleyfield, Laval, QC H7C 2K6</span></div></div>
+        <div class="info-ligne"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><div><b>Heures</b><span>Tous les jours, 8 h à 17 h</span></div></div>
+        <div class="info-ligne"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3H8a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h3v7h3v-7h2.5l.5-5H14Z"/></svg></div><div><b>Facebook</b><span><a href="https://www.facebook.com/evolution.shine.2025" target="_blank" rel="noopener">Evolution Shine sur Facebook</a></span></div></div>
+      </div>
+      <form id="form-demo" class="reveal">
+        <label for="f-nom">Votre nom</label>
+        <input id="f-nom" type="text" placeholder="Ex. : Jean Tremblay" required>
+        <label for="f-tel">Votre téléphone</label>
+        <input id="f-tel" type="tel" placeholder="Ex. : 514-555-1234" required>
+        <label for="f-vehicule">Votre véhicule</label>
+        <select id="f-vehicule"><option>Auto</option><option>VUS / camionnette</option><option>Moto</option></select>
+        <label for="f-msg">Message</label>
+        <textarea id="f-msg" rows="4" placeholder="Décrivez le nettoyage souhaité…"></textarea>
+        <button class="btn" type="submit">Envoyer ma demande</button>
+        <div id="form-msg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="nom">Evolution <span>Shine</span></div>
+    <p>Esthétique automobile et moto — 1424, av. de Valleyfield, Laval, QC H7C 2K6 — <a href="tel:+15148150983">514-815-0983</a></p>
+    <p style="margin-top:8px">Maquette de démonstration — photos d'ambiance à titre d'exemple.</p>
+  </div>
+</footer>
+
+<a class="appel-flottant" href="tel:+15148150983">Appeler — 514-815-0983</a>
+
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('done');},1500);});
+setTimeout(function(){document.getElementById('loader').classList.add('done');},3500);
+
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+
+function majResume(){
+  var veh=document.querySelector('#choix-vehicule button.actif');
+  var servs=Array.prototype.slice.call(document.querySelectorAll('#choix-services button.actif')).map(function(b){return b.getAttribute('data-val');});
+  var texte=document.getElementById('resume-texte');
+  if(!veh||servs.length===0){texte.innerHTML='Choisissez votre véhicule et au moins un service pour voir votre forfait.';return;}
+  texte.innerHTML='Votre forfait : <b>'+veh.getAttribute('data-val')+'</b> — '+servs.join(', ')+'. Appelez-nous pour réserver votre plage et confirmer les détails.';
+}
+document.querySelectorAll('#choix-vehicule button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#choix-vehicule button').forEach(function(x){x.classList.remove('actif');});
+    b.classList.add('actif');majResume();
+  });
+});
+document.querySelectorAll('#choix-services button').forEach(function(b){
+  b.addEventListener('click',function(){b.classList.toggle('actif');majResume();});
+});
+majResume();
+
+var range=document.getElementById('ba-range');
+function majBA(){
+  var v=range.value;
+  document.getElementById('ba-apres').style.width=v+'%';
+  document.getElementById('ba-curseur').style.left=v+'%';
+  document.getElementById('ba-poignee').style.left=v+'%';
+  var img=document.querySelector('#ba-apres img');
+  img.style.width=document.getElementById('ba').offsetWidth+'px';
+}
+range.addEventListener('input',majBA);
+window.addEventListener('resize',majBA);
+majBA();
+
+document.querySelectorAll('.faq-item').forEach(function(item){
+  var q=item.querySelector('.faq-q'),r=item.querySelector('.faq-r');
+  q.addEventListener('click',function(){
+    var ouvert=item.classList.contains('ouvert');
+    document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('ouvert');i.querySelector('.faq-r').style.maxHeight='0';});
+    if(!ouvert){item.classList.add('ouvert');r.style.maxHeight=r.scrollHeight+'px';}
+  });
+});
+
+document.getElementById('form-demo').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var nom=document.getElementById('f-nom').value.trim();
+  var msg=document.getElementById('form-msg');
+  msg.style.display='block';
+  msg.innerHTML='Merci'+(nom?', '+nom:'')+' ! Ceci est une maquette de démonstration : pour réserver dès maintenant, appelez le <b>514-815-0983</b>.';
+});
+</script>
+</body>
+</html>

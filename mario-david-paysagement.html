@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mario David Paysagement — Pavé uni, installations et réparations à Laval</title>
+<meta name="description" content="Conception, installation et réparation de pavé uni à Laval et dans la Couronne Nord. Entrées, patios, contours de piscine, murets, nettoyage et sable polymère. Estimation gratuite : 438 935-4302.">
+<style>
+:root{--ink:#1c1a17;--stone:#f3efe7;--paper:#fbf9f4;--terra:#c0562f;--terra2:#9c3f1e;--green:#2e4a38;--sand:#d8c9ae;--muted:#6b6257;--line:#e3dacb;--radius:20px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+.wrap{width:calc(100% - 40px);max-width:1160px;margin:0 auto}
+h1,h2,h3,.sans{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+img{max-width:100%;display:block}
+/* Loading */
+#loader{position:fixed;inset:0;background:var(--ink);color:var(--stone);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s ease,visibility .6s;padding:20px;text-align:center}
+#loader.done{opacity:0;visibility:hidden}
+.loader-mark{width:74px;height:74px;border:2px solid var(--terra);border-radius:18px;display:grid;place-items:center;font-family:-apple-system,sans-serif;font-weight:800;font-size:26px;letter-spacing:1px;color:#fff;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+#loader .lname{font-family:-apple-system,sans-serif;font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:15px}
+#loader .lsub{color:var(--sand);font-size:14px;letter-spacing:1px}
+.loader-bar{width:min(260px,80vw);height:4px;background:#3a352e;border-radius:99px;overflow:hidden}
+.loader-bar i{display:block;height:100%;width:0;background:var(--terra);animation:fill 1.15s ease forwards}
+@keyframes fill{to{width:100%}}
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(251,249,244,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:44px;height:44px;background:var(--ink);color:#fff;border-radius:12px;display:grid;place-items:center;font-family:-apple-system,sans-serif;font-weight:800;font-size:16px;border-bottom:4px solid var(--terra)}
+.brand b{font-family:-apple-system,sans-serif;font-size:16px;line-height:1.15;display:block}
+.brand small{color:var(--muted);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-family:-apple-system,sans-serif}
+.nav{display:flex;gap:22px;font-family:-apple-system,sans-serif;font-size:14px;font-weight:600}
+.nav a{color:var(--ink);text-decoration:none}
+.nav a:hover{color:var(--terra)}
+.call-btn{background:var(--terra);color:#fff;text-decoration:none;font-family:-apple-system,sans-serif;font-weight:700;font-size:14px;padding:12px 20px;border-radius:99px;white-space:nowrap}
+.call-btn:hover{background:var(--terra2)}
+@media(max-width:820px){.nav{display:none}}
+/* Hero */
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1800&auto=format&fit=crop') center/cover;opacity:.42;transform:scale(1.05);animation:slowzoom 14s ease forwards}
+@keyframes slowzoom{to{transform:scale(1)}}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(20,18,15,.92) 30%,rgba(20,18,15,.35) 75%)}
+.hero-in{position:relative;z-index:2;padding:96px 0 84px;max-width:720px}
+.eyebrow{font-family:-apple-system,sans-serif;letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:700;color:var(--sand);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:'';width:36px;height:2px;background:var(--terra)}
+.hero h1{font-size:clamp(38px,6.2vw,66px);line-height:1.05;font-weight:800;margin:20px 0 18px}
+.hero h1 em{font-style:normal;color:#e8a17e}
+.hero p{font-size:18px;color:#e9e2d4;max-width:560px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-block;font-family:-apple-system,sans-serif;font-weight:700;font-size:15px;padding:15px 28px;border-radius:99px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-terra{background:var(--terra);color:#fff}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.hero-points{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:38px;font-family:-apple-system,sans-serif;font-size:14px;color:#e9e2d4}
+.hero-points span::before{content:'— ';color:var(--terra);font-weight:800}
+/* Sections */
+section{padding:84px 0}
+.sec-head{max-width:680px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(28px,4vw,42px);line-height:1.12;font-weight:800;margin:14px 0 12px}
+.sec-head p{color:var(--muted);font-size:17px}
+.kicker{font-family:-apple-system,sans-serif;letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:700;color:var(--terra)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+/* Services */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.chip{font-family:-apple-system,sans-serif;font-weight:700;font-size:14px;padding:10px 20px;border-radius:99px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(28,26,23,.10)}
+.card .num{font-family:-apple-system,sans-serif;font-weight:800;color:var(--sand);font-size:30px;line-height:1}
+.card h3{font-size:19px;margin:14px 0 8px}
+.card p{color:var(--muted);font-size:15px}
+.card.hide{display:none}
+/* Builder */
+.builder-sec{background:var(--green);color:#f2efe6}
+.builder-sec .sec-head p{color:#c9d4c6}
+.builder-sec .kicker{color:#e8a17e}
+.builder{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+@media(max-width:860px){.builder{grid-template-columns:1fr}}
+.panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:30px 26px}
+.panel h3{font-size:18px;margin-bottom:16px}
+.opt-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.opt{font-family:-apple-system,sans-serif;font-weight:600;font-size:14px;padding:11px 18px;border-radius:99px;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#f2efe6;cursor:pointer}
+.opt.active{background:var(--terra);border-color:var(--terra);color:#fff}
+input[type=range]{width:100%;accent-color:var(--terra);margin:8px 0 6px}
+.range-lab{display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:13px;color:#c9d4c6}
+.range-val{font-family:-apple-system,sans-serif;font-weight:800;font-size:22px;color:#fff}
+.summary{background:#fff;color:var(--ink);border-radius:var(--radius);padding:30px 26px}
+.summary h3{font-size:18px;margin-bottom:14px}
+.summary ul{list-style:none;font-size:15px}
+.summary li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.summary li b{font-family:-apple-system,sans-serif;text-align:right}
+.summary p{color:var(--muted);font-size:14px;margin:16px 0}
+.summary .btn{width:100%;text-align:center}
+/* Gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.gal figure{border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:4/3;background:var(--stone)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.gal figure:hover img{transform:scale(1.07)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 20px 16px;background:linear-gradient(transparent,rgba(20,18,15,.85));color:#fff;font-family:-apple-system,sans-serif;font-weight:700;font-size:15px}
+.gal-note{color:var(--muted);font-size:14px;margin-top:18px;font-style:italic}
+/* Before after */
+.ba{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/8;background:var(--stone);margin-top:8px}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 50%)}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-50%);box-shadow:0 0 14px rgba(0,0,0,.45)}
+.ba .handle::after{content:'‹ ›';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:var(--ink);font-family:-apple-system,sans-serif;font-weight:800;font-size:14px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .tag{position:absolute;top:16px;font-family:-apple-system,sans-serif;font-weight:800;font-size:12px;letter-spacing:2px;background:rgba(20,18,15,.72);color:#fff;padding:7px 14px;border-radius:99px}
+.ba .tag-l{left:16px}.ba .tag-r{right:16px}
+@media(max-width:640px){.ba{aspect-ratio:4/3}}
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:step}
+.step{border-top:3px solid var(--terra);padding-top:22px}
+.step .n{font-family:-apple-system,sans-serif;font-weight:800;font-size:14px;letter-spacing:2px;color:var(--terra)}
+.step h3{font-size:18px;margin:8px 0}
+.step p{color:var(--muted);font-size:15px}
+/* Zones */
+.zones{background:var(--stone)}
+.zone-tags{display:flex;flex-wrap:wrap;gap:10px}
+.zone-tags span{font-family:-apple-system,sans-serif;font-weight:600;font-size:14px;background:#fff;border:1px solid var(--line);padding:10px 18px;border-radius:99px}
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:20px 24px;font-family:-apple-system,sans-serif;font-weight:700;font-size:16px;color:var(--ink);display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq-q .plus{color:var(--terra);font-size:22px;font-weight:800;transition:transform .3s;flex:none}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a p{padding:0 24px 22px;color:var(--muted);font-size:15px}
+/* Contact */
+.contact-sec{background:var(--ink);color:#f2efe6}
+.contact-sec .sec-head p{color:#cbbfa9}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+.contact-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:32px 28px}
+.contact-card h3{font-size:19px;margin-bottom:18px}
+.c-row{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:16px}
+.c-row small{display:block;font-family:-apple-system,sans-serif;letter-spacing:2px;text-transform:uppercase;font-size:11px;color:#cbbfa9;margin-bottom:3px}
+.c-row a{color:#fff;font-weight:700;text-decoration:none;font-family:-apple-system,sans-serif}
+.c-row a:hover{color:#e8a17e}
+form{background:#fff;color:var(--ink);border-radius:var(--radius);padding:32px 28px}
+form h3{font-size:19px;margin-bottom:6px}
+form .fsub{color:var(--muted);font-size:14px;margin-bottom:20px}
+label{font-family:-apple-system,sans-serif;font-weight:700;font-size:13px;display:block;margin:16px 0 7px}
+input[type=text],input[type=tel],select,textarea{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;font-family:-apple-system,sans-serif;font-size:15px;background:var(--paper);color:var(--ink)}
+textarea{resize:vertical;min-height:96px}
+form .btn{width:100%;text-align:center;border:none;cursor:pointer;margin-top:22px}
+.form-ok{display:none;background:#e9f2ea;border:1px solid #b9d6bf;color:var(--green);border-radius:12px;padding:16px 18px;font-family:-apple-system,sans-serif;font-size:14px;font-weight:600;margin-top:18px}
+footer{background:#14120f;color:#a99c86;padding:34px 0;font-size:14px}
+.foot-in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer a{color:#e9e2d4;text-decoration:none;font-weight:700;font-family:-apple-system,sans-serif}
+.sticky-call{position:fixed;left:20px;right:20px;bottom:18px;z-index:60;display:none}
+.sticky-call a{display:block;text-align:center;background:var(--terra);color:#fff;font-family:-apple-system,sans-serif;font-weight:800;font-size:16px;padding:16px;border-radius:99px;text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+@media(max-width:640px){.sticky-call{display:block}section{padding:60px 0}.hero-in{padding:70px 0 64px}body{padding-bottom:76px}}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="loader-mark">MD</div>
+  <div class="lname">Mario David Paysagement</div>
+  <div class="lsub">Pavé uni — Installations et réparations</div>
+  <div class="loader-bar"><i></i></div>
+</div>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#accueil">
+      <span class="brand-mark">MD</span>
+      <span><b>Mario David Paysagement</b><small>Pavé uni · Laval</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#services">Services</a>
+      <a href="#projet">Mon projet</a>
+      <a href="#inspiration">Inspiration</a>
+      <a href="#processus">Processus</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="call-btn" href="tel:+14389354302">438 935-4302</a>
+  </div>
+</header>
+
+<div class="hero" id="accueil">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-in">
+    <div class="eyebrow">Laval et Couronne Nord</div>
+    <h1>Le pavé uni, installé et réparé <em>comme il faut.</em></h1>
+    <p>Conception, installation et réparation de pavé uni : entrées de garage, patios, contours de piscine, marches et murets. Un travail propre, de niveau, qui tient saison après saison.</p>
+    <div class="hero-cta">
+      <a class="btn btn-terra" href="#contact">Demander une estimation gratuite</a>
+      <a class="btn btn-ghost" href="#services">Voir les services</a>
+    </div>
+    <div class="hero-points">
+      <span>Estimation gratuite</span>
+      <span>Service rapide, courtois et professionnel</span>
+      <span>Français · English · Română</span>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Services</div>
+      <h2>Du pavé neuf à la réparation, tout se fait ici</h2>
+      <p>Que ce soit pour créer une nouvelle surface ou redonner vie à un pavé affaissé, dénivelé ou terni, chaque projet commence par une estimation gratuite sur place.</p>
+    </div>
+    <div class="filters reveal" role="group" aria-label="Filtrer les services">
+      <button class="chip active" data-filter="tout">Tout</button>
+      <button class="chip" data-filter="installation">Installation</button>
+      <button class="chip" data-filter="reparation">Réparation et entretien</button>
+      <button class="chip" data-filter="terrain">Terrain</button>
+    </div>
+    <div class="grid" id="serviceGrid">
+      <article class="card reveal" data-cat="installation"><div class="num">01</div><h3>Entrées de garage et stationnements</h3><p>Conception et pose de pavé uni pour entrées et stationnements, avec une base préparée pour supporter le poids et les cycles de gel et dégel.</p></article>
+      <article class="card reveal" data-cat="installation"><div class="num">02</div><h3>Patios et contours de piscine</h3><p>Terrasses, patios et tours de piscine en pavé uni, pensés pour marcher pieds nus, drainer l'eau et agrandir votre espace de vie extérieur.</p></article>
+      <article class="card reveal" data-cat="installation"><div class="num">03</div><h3>Marches, escaliers, trottoirs et allées</h3><p>Marches et escaliers extérieurs, trottoirs et allées piétonnières ajustés au niveau du terrain et de la maison, finition nette aux bordures.</p></article>
+      <article class="card reveal" data-cat="installation"><div class="num">04</div><h3>Murets et murs de soutènement</h3><p>Murets décoratifs et murs de soutènement construits avec géogrille et drain, pour retenir le terrain durablement, sans bombement.</p></article>
+      <article class="card reveal" data-cat="reparation"><div class="num">05</div><h3>Réparation de pavé uni</h3><p>Remise à niveau des sections affaissées ou soulevées, remplacement des pavés brisés et correction des pentes pour éloigner l'eau de la maison.</p></article>
+      <article class="card reveal" data-cat="reparation"><div class="num">06</div><h3>Nettoyage à pression et sable polymère</h3><p>Lavage à pression du pavé uni et installation de nouveau sable polymère dans les joints, pour un fini propre et des joints qui tiennent.</p></article>
+      <article class="card reveal" data-cat="terrain"><div class="num">07</div><h3>Pose de tourbe et nivelage</h3><p>Préparation du sol, nivelage du terrain et pose de tourbe (gazon) pour compléter l'aménagement autour des surfaces pavées.</p></article>
+      <article class="card reveal" data-cat="terrain"><div class="num">08</div><h3>Gouttières souterraines</h3><p>Prolongement souterrain des gouttières pour sortir l'eau le plus loin possible de la maison et protéger vos fondations et votre pavé.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="builder-sec" id="projet">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Préparez votre demande</div>
+      <h2>Décrivez votre projet en 30 secondes</h2>
+      <p>Choisissez le type de travaux et la superficie approximative. Le résumé se remplit tout seul et se joint à votre demande d'estimation.</p>
+    </div>
+    <div class="builder">
+      <div class="panel reveal">
+        <h3>1. Type de projet</h3>
+        <div class="opt-row" id="typeRow">
+          <button class="opt active" data-val="Entrée de garage">Entrée de garage</button>
+          <button class="opt" data-val="Patio / terrasse">Patio / terrasse</button>
+          <button class="opt" data-val="Contour de piscine">Contour de piscine</button>
+          <button class="opt" data-val="Allée / trottoir">Allée / trottoir</button>
+          <button class="opt" data-val="Muret">Muret</button>
+          <button class="opt" data-val="Réparation">Réparation</button>
+        </div>
+        <h3>2. État actuel</h3>
+        <div class="opt-row" id="etatRow">
+          <button class="opt active" data-val="Nouvelle installation">Nouvelle installation</button>
+          <button class="opt" data-val="Remplacer l'existant">Remplacer l'existant</button>
+          <button class="opt" data-val="Réparer / remettre à niveau">Réparer / remettre à niveau</button>
+          <button class="opt" data-val="Nettoyage et sable polymère">Nettoyage et sable polymère</button>
+        </div>
+        <h3>3. Superficie approximative</h3>
+        <div class="range-val"><span id="surfVal">300</span> pi²</div>
+        <input type="range" id="surfRange" min="50" max="2000" step="50" value="300" aria-label="Superficie approximative en pieds carrés">
+        <div class="range-lab"><span>50 pi²</span><span>2 000 pi² et plus</span></div>
+      </div>
+      <div class="summary reveal">
+        <h3>Votre résumé de projet</h3>
+        <ul>
+          <li><span>Projet</span><b id="sumType">Entrée de garage</b></li>
+          <li><span>État</span><b id="sumEtat">Nouvelle installation</b></li>
+          <li><span>Superficie</span><b id="sumSurf">300 pi²</b></li>
+          <li><span>Estimation</span><b>Gratuite, sur place</b></li>
+        </ul>
+        <p>Chaque terrain est différent : la visite permet de vérifier la base, les pentes et l'accès avant de vous donner un prix juste.</p>
+        <a class="btn btn-terra" href="#contact" id="sumCta">Envoyer ce projet</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inspiration">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Inspiration</div>
+      <h2>Des idées pour votre cour</h2>
+      <p>Exemples d'ambiance pour imaginer votre projet : entrée, patio, contour de piscine et allées. Les photos de réalisations de Mario David Paysagement sont sur sa page Facebook.</p>
+    </div>
+    <div class="gal reveal">
+      <figure><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=1000&auto=format&fit=crop" alt="Exemple d'ambiance : maison et entrée aménagée au crépuscule" loading="lazy"><figcaption>Entrée et façade</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1605146769289-440113cc3d00?q=80&w=1000&auto=format&fit=crop" alt="Exemple d'ambiance : cour avant paysagée" loading="lazy"><figcaption>Cour avant paysagée</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=1000&auto=format&fit=crop" alt="Exemple d'ambiance : jardin et plate-bande" loading="lazy"><figcaption>Jardin et plates-bandes</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?q=80&w=1000&auto=format&fit=crop" alt="Exemple d'ambiance : allée dans un jardin" loading="lazy"><figcaption>Allée de jardin</figcaption></figure>
+    </div>
+    <p class="gal-note">Photos présentées à titre d'inspiration seulement; elles ne représentent pas des chantiers réalisés par l'entreprise.</p>
+
+    <div class="sec-head reveal" style="margin-top:64px">
+      <div class="kicker">Avant / après</div>
+      <h2>Glissez pour voir la différence</h2>
+      <p>Une réparation bien faite, c'est un pavé remis de niveau, des joints refaits et une surface qui a l'air neuve. Faites glisser le curseur.</p>
+    </div>
+    <div class="ba reveal" id="baBox">
+      <img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?q=80&w=1600&auto=format&fit=crop" alt="Ambiance avant travaux" style="filter:grayscale(.75) brightness(.72)">
+      <img class="after" id="baAfter" src="https://images.unsplash.com/photo-1558904541-efa843a96f01?q=80&w=1600&auto=format&fit=crop" alt="Ambiance après travaux">
+      <span class="tag tag-l">AVANT</span>
+      <span class="tag tag-r">APRÈS</span>
+      <div class="handle" id="baHandle"></div>
+      <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Curseur avant après">
+    </div>
+    <p class="gal-note">Illustration d'ambiance du principe avant / après, pas un chantier de l'entreprise.</p>
+  </div>
+</section>
+
+<section id="processus" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Processus</div>
+      <h2>Simple, du premier appel à la finition</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">ÉTAPE 1</div><h3>Estimation gratuite</h3><p>Appelez Mario au 438 935-4302 ou envoyez votre projet. Estimation gratuite en français, en anglais ou en roumain.</p></div>
+      <div class="step reveal"><div class="n">ÉTAPE 2</div><h3>Visite et mesures</h3><p>Sur place, on regarde la surface, les pentes, le drainage et l'accès, puis on confirme les travaux à faire.</p></div>
+      <div class="step reveal"><div class="n">ÉTAPE 3</div><h3>Préparation et pose</h3><p>Excavation et préparation de la base au besoin, pose ou réparation du pavé, coupes ajustées aux bordures et aux marches.</p></div>
+      <div class="step reveal"><div class="n">ÉTAPE 4</div><h3>Joints et finition</h3><p>Sable polymère dans les joints, nettoyage de la surface et vérification finale des niveaux avant de vous remettre la cour.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="zones">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Secteur desservi</div>
+      <h2>Laval et la Couronne Nord</h2>
+      <p>De Oka et Mirabel jusqu'à Terrebonne, en passant par Laval. Votre ville n'est pas dans la liste? Appelez pour vérifier.</p>
+    </div>
+    <div class="zone-tags reveal">
+      <span>Laval</span><span>Terrebonne</span><span>Mirabel</span><span>Blainville</span><span>Boisbriand</span><span>Rosemère</span><span>Lorraine</span><span>Sainte-Thérèse</span><span>Bois-des-Filion</span><span>Saint-Eustache</span><span>Deux-Montagnes</span><span>Sainte-Marthe-sur-le-Lac</span><span>Pointe-Calumet</span><span>Oka</span>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Questions fréquentes</div>
+      <h2>Avant de commencer</h2>
+    </div>
+    <div class="reveal">
+      <div class="faq-item"><button class="faq-q">L'estimation est-elle vraiment gratuite?<span class="plus">+</span></button><div class="faq-a"><p>Oui. L'estimation est gratuite et sans engagement. Elle se fait en français, en anglais ou en roumain, selon ce qui vous convient le mieux.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Mon pavé est affaissé par endroits. Faut-il tout refaire?<span class="plus">+</span></button><div class="faq-a"><p>Pas nécessairement. Dans bien des cas, on soulève les sections touchées, on corrige la base et on remet les mêmes pavés à niveau. La visite permet de voir si une réparation suffit ou si un remplacement est préférable.</p></div></div>
+      <div class="faq-item"><button class="faq-q">À quoi sert le sable polymère?<span class="plus">+</span></button><div class="faq-a"><p>Il remplit les joints entre les pavés et durcit au contact de l'eau. Résultat : des joints plus stables, moins de mauvaises herbes et moins de sable qui se vide avec la pluie. On l'installe après un nettoyage à pression.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Faites-vous aussi la tourbe et le nivelage?<span class="plus">+</span></button><div class="faq-a"><p>Oui, la pose de tourbe (gazon) et le nivelage du terrain font partie des services, tout comme les gouttières souterraines pour éloigner l'eau de la maison.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Quels secteurs desservez-vous?<span class="plus">+</span></button><div class="faq-a"><p>Laval et la Couronne Nord, de Oka et Mirabel jusqu'à Terrebonne. Pour un secteur voisin, appelez au 438 935-4302 pour vérifier la disponibilité.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-sec" id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Contact</div>
+      <h2>Demandez votre estimation gratuite</h2>
+      <p>Un appel suffit pour décrire votre projet. Service rapide, courtois et professionnel.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <h3>Mario David Paysagement</h3>
+        <div class="c-row"><small>Téléphone</small><a href="tel:+14389354302">438 935-4302</a> (Mario)</div>
+        <div class="c-row"><small>Facebook</small><a href="https://www.facebook.com/mariopaysagement" target="_blank" rel="noopener">facebook.com/mariopaysagement</a></div>
+        <div class="c-row"><small>Secteur</small>Laval et Couronne Nord — de Oka et Mirabel jusqu'à Terrebonne</div>
+        <div class="c-row"><small>Langues</small>Français · English · Română</div>
+        <div class="c-row" style="border-bottom:none"><small>Estimation</small>Gratuite, sur place</div>
+      </div>
+      <form id="demoForm" class="reveal" novalidate>
+        <h3>Formulaire de demande</h3>
+        <p class="fsub">Démo de formulaire : décrivez votre projet et il se prépare pour l'envoi.</p>
+        <label for="fNom">Votre nom</label>
+        <input type="text" id="fNom" autocomplete="name" placeholder="Ex. : Marie Tremblay">
+        <label for="fTel">Téléphone</label>
+        <input type="tel" id="fTel" autocomplete="tel" placeholder="Ex. : 450 555-0123">
+        <label for="fVille">Ville</label>
+        <input type="text" id="fVille" placeholder="Ex. : Laval">
+        <label for="fService">Service souhaité</label>
+        <select id="fService">
+          <option>Installation de pavé uni</option>
+          <option>Réparation de pavé uni</option>
+          <option>Nettoyage à pression et sable polymère</option>
+          <option>Muret / mur de soutènement</option>
+          <option>Pose de tourbe et nivelage</option>
+          <option>Gouttières souterraines</option>
+          <option>Autre projet</option>
+        </select>
+        <label for="fMsg">Votre projet</label>
+        <textarea id="fMsg" placeholder="Décrivez les travaux envisagés, la superficie approximative et l'état actuel."></textarea>
+        <button type="submit" class="btn btn-terra">Préparer ma demande</button>
+        <div class="form-ok" id="formOk"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>Mario David Paysagement — Pavé uni, installations et réparations · Laval et Couronne Nord</span>
+    <span><a href="tel:+14389354302">438 935-4302</a> · <a href="https://www.facebook.com/mariopaysagement" target="_blank" rel="noopener">Facebook</a></span>
+  </div>
+</footer>
+
+<div class="sticky-call"><a href="tel:+14389354302">Appeler Mario — 438 935-4302</a></div>
+
+<script>
+(function(){
+  var loader=document.getElementById('loader');
+  window.addEventListener('load',function(){setTimeout(function(){loader.classList.add('done');},1150);});
+  setTimeout(function(){loader.classList.add('done');},2600);
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#serviceGrid .card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      var f=chip.getAttribute('data-filter');
+      cards.forEach(function(card){
+        var show=(f==='tout'||card.getAttribute('data-cat')===f);
+        card.classList.toggle('hide',!show);
+        if(show){card.classList.add('visible');}
+      });
+    });
+  });
+
+  var state={type:'Entrée de garage',etat:'Nouvelle installation',surf:300};
+  function renderSummary(){
+    document.getElementById('sumType').textContent=state.type;
+    document.getElementById('sumEtat').textContent=state.etat;
+    document.getElementById('sumSurf').textContent=state.surf.toLocaleString('fr-CA')+' pi²';
+    document.getElementById('surfVal').textContent=state.surf.toLocaleString('fr-CA');
+  }
+  function wireRow(rowId,key){
+    var row=document.getElementById(rowId);
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        row.querySelectorAll('.opt').forEach(function(b){b.classList.remove('active');});
+        btn.classList.add('active');
+        state[key]=btn.getAttribute('data-val');
+        renderSummary();
+      });
+    });
+  }
+  wireRow('typeRow','type');
+  wireRow('etatRow','etat');
+  document.getElementById('surfRange').addEventListener('input',function(e){
+    state.surf=parseInt(e.target.value,10);
+    renderSummary();
+  });
+  renderSummary();
+
+  document.getElementById('sumCta').addEventListener('click',function(){
+    var msg=document.getElementById('fMsg');
+    msg.value='Projet : '+state.type+' — '+state.etat+', superficie approximative de '+state.surf.toLocaleString('fr-CA')+' pi². Je souhaite une estimation gratuite.';
+    var sel=document.getElementById('fService');
+    if(state.etat.indexOf('Réparer')===0){sel.value='Réparation de pavé uni';}
+    else if(state.etat.indexOf('Nettoyage')===0){sel.value='Nettoyage à pression et sable polymère';}
+    else if(state.type==='Muret'){sel.value='Muret / mur de soutènement';}
+    else{sel.value='Installation de pavé uni';}
+  });
+
+  var baRange=document.getElementById('baRange');
+  var baAfter=document.getElementById('baAfter');
+  var baHandle=document.getElementById('baHandle');
+  baRange.addEventListener('input',function(){
+    var v=parseInt(baRange.value,10);
+    baAfter.style.clipPath='inset(0 0 0 '+v+'%)';
+    baHandle.style.left=v+'%';
+  });
+
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    var a=item.querySelector('.faq-a');
+    q.addEventListener('click',function(){
+      var open=item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('.faq-a').style.maxHeight='0px';
+      });
+      if(!open){
+        item.classList.add('open');
+        a.style.maxHeight=a.scrollHeight+'px';
+      }
+    });
+  });
+
+  document.getElementById('demoForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nom=document.getElementById('fNom').value.trim();
+    var tel=document.getElementById('fTel').value.trim();
+    var ok=document.getElementById('formOk');
+    if(!nom||!tel){
+      ok.style.display='block';
+      ok.textContent='Ajoutez votre nom et votre téléphone pour préparer la demande, ou appelez directement Mario au 438 935-4302.';
+      return;
+    }
+    ok.style.display='block';
+    ok.textContent='Merci '+nom+'. Votre demande est prête : pour l\u2019envoyer tout de suite, appelez Mario au 438 935-4302 ou écrivez via la page Facebook facebook.com/mariopaysagement.';
+  });
+})();
+</script>
+</body>
+</html>

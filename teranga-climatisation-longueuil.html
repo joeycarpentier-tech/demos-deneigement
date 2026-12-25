@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teranga Climatisation — Chauffage, climatisation et réfrigération à Longueuil</title>
+<meta name="description" content="Teranga Climatisation à Longueuil : vente et installation de climatiseurs, chauffage, entretien et réparation toutes marques, réfrigération domestique et commerciale, urgence 24h/7j.">
+<style>
+:root{--navy:#071c3a;--navy2:#0a2a57;--blue:#0b6fc2;--sky:#38b6e8;--red:#d7263d;--orange:#f97316;--ink:#10233f;--muted:#5b6b82;--bg:#f4f8fc;--card:#ffffff;--line:#dce7f2;--radius:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:calc(100% - 40px);max-width:1180px;margin:0 auto}
+/* ---------- Loading screen ---------- */
+#loader{position:fixed;inset:0;z-index:200;background:radial-gradient(900px 600px at 80% -10%,#144a8a 0%,transparent 55%),radial-gradient(700px 500px at 0% 110%,#5c1220 0%,transparent 50%),var(--navy);display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+.loader-in{text-align:center;padding:20px;width:calc(100% - 40px);max-width:520px}
+.loader-mark{width:104px;height:104px;margin:0 auto 18px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.loader-name{color:#fff;font-size:clamp(30px,7vw,46px);font-weight:800;letter-spacing:2px;line-height:1.05}
+.loader-name span{display:block;color:var(--red);letter-spacing:6px;font-size:.62em;margin-top:4px}
+.loader-tag{color:#bcd7f2;letter-spacing:3px;font-size:12px;margin:14px 0 26px;text-transform:uppercase}
+.loader-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.loader-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--sky),var(--blue),var(--orange),var(--red));animation:fill 1.5s ease forwards}
+@keyframes fill{to{width:100%}}
+.loader-slogan{color:#fff;font-style:italic;margin-top:18px;font-size:17px}
+/* ---------- Top bar / nav ---------- */
+.topbar{background:var(--navy);color:#dbeafe;font-size:13.5px}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between;padding:9px 0}
+.topbar b{color:#fff}
+.topbar .urg{color:#ffb4c0;font-weight:700}
+header.site{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand svg{width:52px;height:52px;flex:0 0 auto}
+.brand-name{font-weight:800;font-size:21px;letter-spacing:1px;color:var(--navy);line-height:1.05}
+.brand-name span{display:block;color:var(--red);font-size:13px;letter-spacing:4px}
+.nav-links{display:flex;gap:26px;font-weight:600;font-size:15px;color:var(--navy2)}
+.nav-links a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:99px;font-weight:700;font-size:15.5px;border:2px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:linear-gradient(135deg,var(--orange),var(--red));color:#fff;box-shadow:0 10px 24px rgba(215,38,61,.32)}
+.btn-blue{background:linear-gradient(135deg,var(--sky),var(--blue));color:#fff;box-shadow:0 10px 24px rgba(11,111,194,.3)}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.65);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-outline{background:#fff;border-color:var(--blue);color:var(--blue)}
+/* ---------- Hero ---------- */
+.hero{position:relative;color:#fff;background:linear-gradient(100deg,rgba(7,28,58,.96) 34%,rgba(10,42,87,.82) 62%,rgba(11,111,194,.45)),url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-160px;top:-160px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(56,182,232,.4),transparent 65%);pointer-events:none}
+.hero-in{position:relative;z-index:2;padding:74px 0 64px;max-width:1180px;margin:0 auto}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:7px 16px;border-radius:99px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.eyebrow i{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 5px rgba(74,222,128,.25)}
+.hero h1{font-size:clamp(36px,6.2vw,62px);line-height:1.06;font-weight:800;margin:22px 0 16px;letter-spacing:-.5px}
+.hero h1 .cold{color:var(--sky)}
+.hero h1 .hot{color:#ff9a5c}
+.hero p.lead{font-size:clamp(16.5px,2.4vw,19.5px);color:#d7e7f8;max-width:560px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 26px}
+.hero-points{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;font-weight:600;color:#eaf3fd}
+.hero-points li{list-style:none;display:flex;gap:9px;align-items:center}
+.tick{width:21px;height:21px;border-radius:50%;background:rgba(74,222,128,.2);color:#4ade80;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:0 0 auto}
+/* thermostat interactif */
+.thermo{background:rgba(255,255,255,.97);color:var(--ink);border-radius:26px;padding:26px 24px;box-shadow:0 30px 60px rgba(3,12,28,.45)}
+.thermo h3{font-size:17px;color:var(--navy);letter-spacing:.4px}
+.thermo .sub{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+.mode-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.mode-btn{padding:13px 10px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:15px;cursor:pointer;color:var(--muted);transition:all .2s;font-family:inherit}
+.mode-btn.active-cold{border-color:var(--blue);background:#e8f4fd;color:var(--blue)}
+.mode-btn.active-hot{border-color:var(--orange);background:#fff1e6;color:#c2410c}
+.temp-display{text-align:center;padding:8px 0 4px}
+.temp-num{font-size:72px;font-weight:800;line-height:1;color:var(--blue);transition:color .3s}
+.temp-num.hot{color:var(--orange)}
+.temp-label{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700}
+input[type=range]{width:calc(100% - 4px);margin:20px 2px 6px;accent-color:var(--blue);height:28px;cursor:pointer}
+.range-scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600}
+.thermo-advice{margin-top:18px;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:14px 16px;font-size:14.5px;transition:border-color .3s}
+.thermo-advice.hot{border-left-color:var(--orange)}
+.thermo-advice b{color:var(--navy)}
+/* ---------- Sections ---------- */
+section{padding:78px 0}
+.sec-head{max-width:720px;margin-bottom:44px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.kicker{color:var(--red);font-weight:800;letter-spacing:3px;font-size:13px;text-transform:uppercase}
+.sec-head h2{font-size:clamp(28px,4.4vw,42px);line-height:1.14;color:var(--navy);margin:10px 0 12px;font-weight:800}
+.sec-head p{color:var(--muted);font-size:17px}
+/* services */
+.grid-services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;transition:transform .22s ease,box-shadow .22s ease;position:relative;overflow:hidden}
+.svc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--sky),var(--blue))}
+.svc.hot::before{background:linear-gradient(180deg,var(--orange),var(--red))}
+.svc:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(7,28,58,.13)}
+.svc-icon{width:58px;height:58px;border-radius:16px;background:#e8f4fd;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.svc.hot .svc-icon{background:#fff1e6}
+.svc-icon svg{width:30px;height:30px}
+.svc h3{font-size:19.5px;color:var(--navy);margin-bottom:9px;line-height:1.3}
+.svc p{color:var(--muted);font-size:15.5px}
+.svc .tag{display:inline-block;margin-top:16px;font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue)}
+.svc.hot .tag{color:#c2410c}
+/* secteurs */
+.sectors{background:linear-gradient(120deg,var(--navy),var(--navy2) 60%,#123f7d);color:#fff}
+.sectors .sec-head h2{color:#fff}
+.sectors .sec-head p{color:#bcd7f2}
+.grid-sectors{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.sector{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:32px 26px}
+.sector svg{width:44px;height:44px;margin-bottom:16px}
+.sector h3{font-size:21px;margin-bottom:9px}
+.sector p{color:#c9def4;font-size:15.5px}
+.sector ul{margin-top:16px;list-style:none}
+.sector li{padding:7px 0;border-top:1px solid rgba(255,255,255,.14);font-size:15px;display:flex;gap:10px}
+.sector li::before{content:"—";color:var(--sky);font-weight:800}
+/* diagnostic interactif */
+.diag{display:grid;grid-template-columns:.95fr 1.05fr;gap:44px;align-items:start}
+.symptoms{display:flex;flex-wrap:wrap;gap:11px}
+.sym{padding:12px 19px;border-radius:99px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:15px;cursor:pointer;color:var(--navy2);font-family:inherit;transition:all .2s}
+.sym:hover{border-color:var(--blue);color:var(--blue)}
+.sym.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.diag-result{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;box-shadow:0 18px 40px rgba(7,28,58,.09);min-height:270px}
+.diag-result .badge{display:inline-block;background:#ffe4e9;color:var(--red);font-weight:800;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;padding:6px 14px;border-radius:99px;margin-bottom:16px}
+.diag-result h3{font-size:24px;color:var(--navy);margin-bottom:11px;line-height:1.25}
+.diag-result p{color:var(--muted);font-size:16px;margin-bottom:20px}
+/* galerie */
+.gallery-sec{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.gal{border-radius:18px;overflow:hidden;position:relative;aspect-ratio:4/5;background:var(--navy)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.gal:hover img{transform:scale(1.07)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(7,28,58,.92));color:#fff}
+.gal figcaption b{display:block;font-size:16.5px;line-height:1.3}
+.gal figcaption span{font-size:12.5px;letter-spacing:1.4px;text-transform:uppercase;color:#a9cdec;font-weight:700}
+.gal-note{margin-top:18px;font-size:13.5px;color:var(--muted);font-style:italic}
+/* processus */
+.grid-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 24px;position:relative}
+.step-num{font-size:52px;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--sky),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:14px}
+.step:nth-child(even) .step-num{background:linear-gradient(135deg,var(--orange),var(--red));-webkit-background-clip:text;background-clip:text}
+.step h3{font-size:18.5px;color:var(--navy);margin-bottom:8px}
+.step p{color:var(--muted);font-size:15px}
+/* urgence band */
+.urgency{background:linear-gradient(100deg,#7f1224,var(--red) 55%,var(--orange));color:#fff;border-radius:26px;padding:44px 40px;display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between}
+.urgency h2{font-size:clamp(25px,4vw,36px);line-height:1.15;max-width:620px}
+.urgency p{color:#ffe1e6;margin-top:8px;max-width:620px;font-size:16.5px}
+.urgency .btn{background:#fff;color:var(--red);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+/* FAQ */
+.faq-list{max-width:840px;margin:0 auto;display:grid;gap:14px}
+.faq{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.faq button{width:100%;text-align:left;background:none;border:none;padding:21px 24px;font-size:17px;font-weight:700;color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;gap:18px;align-items:center;font-family:inherit}
+.faq .plus{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#e8f4fd;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;transition:transform .3s}
+.faq.open .plus{transform:rotate(45deg);background:var(--blue);color:#fff}
+.faq .ans{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq .ans p{padding:0 24px 22px;color:var(--muted);font-size:15.5px}
+/* contact */
+.contact-sec{background:linear-gradient(140deg,var(--navy),#0d3568);color:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contact-sec .sec-head h2{color:#fff}
+.contact-sec .sec-head p{color:#bcd7f2}
+.contact-cards{display:grid;gap:16px}
+.ccard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:22px 24px;display:flex;gap:18px;align-items:flex-start}
+.ccard svg{width:30px;height:30px;flex:0 0 auto;margin-top:3px}
+.ccard h3{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#a9cdec;margin-bottom:5px}
+.ccard p,.ccard a.big{font-size:19px;font-weight:700;color:#fff;line-height:1.45;word-break:break-word}
+.ccard a.big:hover{color:var(--sky)}
+.ccard small{display:block;color:#bcd7f2;font-size:14px;font-weight:400}
+form.demo{background:#fff;color:var(--ink);border-radius:24px;padding:34px 30px;box-shadow:0 30px 60px rgba(3,12,28,.4)}
+form.demo h3{font-size:23px;color:var(--navy);margin-bottom:6px}
+form.demo .sub{color:var(--muted);font-size:14.5px;margin-bottom:22px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:14px;color:var(--navy2);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:13px 15px;border:2px solid var(--line);border-radius:12px;font-size:15.5px;font-family:inherit;color:var(--ink);background:#fbfdff}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue)}
+.field textarea{resize:vertical;min-height:96px}
+form.demo .btn{width:100%;justify-content:center}
+.form-note{margin-top:14px;font-size:13px;color:var(--muted);text-align:center}
+.form-ok{display:none;margin-top:16px;background:#e9f9ef;border:1px solid #b7e6c6;color:#166534;border-radius:12px;padding:15px 17px;font-size:15px;font-weight:600}
+/* footer */
+footer{background:#04122a;color:#9db9d9;padding:52px 0 34px;font-size:14.5px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:36px}
+footer h4{color:#fff;font-size:15px;letter-spacing:2px;text-transform:uppercase;margin-bottom:15px}
+footer ul{list-style:none;display:grid;gap:9px}
+footer a:hover{color:#fff}
+.foot-brand{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.foot-brand svg{width:46px;height:46px}
+.foot-brand .brand-name{color:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
+.call-fab{position:fixed;right:20px;bottom:20px;z-index:90;display:none}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:980px){
+  .hero .wrap{grid-template-columns:1fr}
+  .grid-services,.grid-sectors{grid-template-columns:1fr 1fr}
+  .grid-gallery{grid-template-columns:1fr 1fr}
+  .grid-steps{grid-template-columns:1fr 1fr}
+  .diag,.contact-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  section{padding:56px 0}
+  .grid-services,.grid-sectors,.grid-steps,.foot-grid{grid-template-columns:1fr}
+  .hero-in{padding:52px 0 48px}
+  .urgency{padding:34px 24px}
+  .topbar .hide-sm{display:none}
+  .call-fab{display:block}
+  .nav .btn{padding:11px 18px;font-size:14px}
+  .brand-name{font-size:17px}
+  .brand svg{width:42px;height:42px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Loading screen ===== -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-in">
+    <svg class="loader-mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <path d="M50 6c4 14-8 18-8 28a10 10 0 0 0 20 0c0-5-3-8-3-13 9 6 15 15 15 25A24 24 0 0 1 26 46c0-17 18-24 24-40z" fill="#f97316"/>
+      <path d="M50 24c2 8-5 11-5 17a6.5 6.5 0 0 0 13 0c0-3-2-5-2-8 6 4 9 9 9 15a15 15 0 0 1-30 0c0-10 11-15 15-24z" fill="#d7263d"/>
+      <g stroke="#38b6e8" stroke-width="4" stroke-linecap="round">
+        <path d="M22 62v26M11 69l22 12M33 69L11 81"/>
+        <path d="M22 62l-5 6M22 62l5 6M22 88l-5-6M22 88l5-6"/>
+      </g>
+      <g stroke="#0b6fc2" stroke-width="4" stroke-linecap="round">
+        <path d="M78 62v26M67 69l22 12M89 69L67 81"/>
+      </g>
+    </svg>
+    <div class="loader-name">TERANGA<span>CLIMATISATION</span></div>
+    <div class="loader-tag">Chauffage &bull; Climatisation &bull; Réfrigération</div>
+    <div class="loader-bar"><i></i></div>
+    <p class="loader-slogan">Votre confort, en toute saison !</p>
+  </div>
+</div>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Longueuil, Canada <span class="hide-sm">— résidentiel, commercial et industriel</span></span>
+    <span><span class="urg">Service d'urgence 24h / 7j</span> &nbsp;<b>450 516-9018</b></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="Teranga Climatisation — accueil">
+      <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path d="M50 6c4 14-8 18-8 28a10 10 0 0 0 20 0c0-5-3-8-3-13 9 6 15 15 15 25A24 24 0 0 1 26 46c0-17 18-24 24-40z" fill="#f97316"/>
+        <path d="M50 24c2 8-5 11-5 17a6.5 6.5 0 0 0 13 0c0-3-2-5-2-8 6 4 9 9 9 15a15 15 0 0 1-30 0c0-10 11-15 15-24z" fill="#d7263d"/>
+        <g stroke="#38b6e8" stroke-width="5" stroke-linecap="round"><path d="M22 60v30M9 68l26 14M35 68L9 82"/></g>
+        <g stroke="#0b6fc2" stroke-width="5" stroke-linecap="round"><path d="M78 60v30M65 68l26 14M91 68L65 82"/></g>
+      </svg>
+      <span class="brand-name">TERANGA<span>CLIMATISATION</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#secteurs">Secteurs</a>
+      <a href="#diagnostic">Diagnostic</a>
+      <a href="#processus">Processus</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-red" href="tel:+14505169018">450 516-9018</a>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<div class="hero">
+  <div class="hero-in">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><i></i> Urgence 24h / 7j — Longueuil</span>
+        <h1>Le <span class="cold">froid</span> quand il fait chaud.<br>La <span class="hot">chaleur</span> quand il fait froid.</h1>
+        <p class="lead">Teranga Climatisation vend, installe, entretient et répare vos systèmes de climatisation, de chauffage et de réfrigération — pour la maison, le commerce et l'industrie. Votre confort, en toute saison !</p>
+        <div class="hero-cta">
+          <a class="btn btn-red" href="tel:+14505169018">Appeler maintenant</a>
+          <a class="btn btn-ghost" href="#contact">Demander un service</a>
+        </div>
+        <ul class="hero-points">
+          <li><span class="tick">&#10003;</span> Équipe qualifiée</li>
+          <li><span class="tick">&#10003;</span> Intervention rapide</li>
+          <li><span class="tick">&#10003;</span> Satisfaction garantie</li>
+        </ul>
+      </div>
+
+      <div class="thermo" aria-label="Thermostat interactif de démonstration">
+        <h3>Votre confort, à votre température</h3>
+        <p class="sub">Essayez : choisissez le mode, puis réglez la température visée.</p>
+        <div class="mode-row">
+          <button type="button" class="mode-btn active-cold" id="modeCold">Climatisation</button>
+          <button type="button" class="mode-btn" id="modeHot">Chauffage</button>
+        </div>
+        <div class="temp-display">
+          <div class="temp-num" id="tempNum">21&deg;</div>
+          <div class="temp-label" id="tempLabel">Température de confort</div>
+        </div>
+        <input type="range" id="tempRange" min="16" max="28" step="1" value="21" aria-label="Température visée en degrés Celsius">
+        <div class="range-scale"><span>16&deg;C</span><span>22&deg;C</span><span>28&deg;C</span></div>
+        <div class="thermo-advice" id="thermoAdvice"><b>21&deg;C en climatisation :</b> un réglage équilibré pour la plupart des maisons. Un climatiseur mural (split), multi-split ou central bien dimensionné le maintiendra sans forcer.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Services ===== -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Nos services</span>
+      <h2>Chauffage, climatisation et réfrigération, sous un même toit</h2>
+      <p>De la vente à l'entretien, en passant par le dépannage toutes marques : une seule équipe pour garder votre intérieur confortable, été comme hiver.</p>
+    </div>
+    <div class="grid-services">
+      <article class="svc reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0b6fc2" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2.5 3M12 2l2.5 3M12 22l-2.5-3M12 22l2.5-3"/></svg></div>
+        <h3>Vente et installation de climatiseurs</h3>
+        <p>Systèmes muraux (split), multi-split et centraux, choisis selon la superficie et la configuration de vos pièces, puis installés proprement et mis en service.</p>
+        <span class="tag">Split &bull; Multi-split &bull; Centrale</span>
+      </article>
+      <article class="svc hot reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d7263d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.2 4-2.4 5.2-2.4 8a3 3 0 0 0 6 0c0-1.4-.9-2.3-.9-3.8C17.4 9.2 19 11.7 19 14.4A7 7 0 0 1 5 14.4C5 9.4 10.2 7.6 12 3z"/></svg></div>
+        <h3>Installation de systèmes de chauffage</h3>
+        <p>Remplacement ou nouvelle installation de votre système de chauffage, pour traverser l'hiver québécois au chaud, sans mauvaise surprise.</p>
+        <span class="tag">Résidentiel &bull; Commercial</span>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0b6fc2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.2 4.2 0 0 0-5.6 5L3 17.4V21h3.6l6.1-6.1a4.2 4.2 0 0 0 5-5.6l-2.9 2.9-2.4-.6-.6-2.4 2.9-2.9z"/></svg></div>
+        <h3>Entretien et réparation, toutes marques</h3>
+        <p>Dépannage et entretien de vos climatiseurs, thermopompes et systèmes de chauffage, peu importe la marque de l'appareil déjà en place.</p>
+        <span class="tag">Dépannage &bull; Toutes marques</span>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0b6fc2" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M6 9.5h12M9 5.5v1.6M9 12.5v2.4"/></svg></div>
+        <h3>Réfrigération domestique et commerciale</h3>
+        <p>Service de réfrigération pour la maison comme pour les commerces : vos aliments et vos produits restent au froid, en continu.</p>
+        <span class="tag">Domestique &bull; Commerciale</span>
+      </article>
+      <article class="svc hot reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d7263d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 15.5l2.4 2.4 4.6-4.9"/></svg></div>
+        <h3>Contrat d'entretien personnalisé</h3>
+        <p>Un plan d'entretien adapté à vos appareils et à votre horaire, pour prévenir les pannes et prolonger la vie de vos systèmes.</p>
+        <span class="tag">Prévention &bull; Tranquillité</span>
+      </article>
+      <article class="svc hot reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d7263d" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.4 2"/></svg></div>
+        <h3>Service d'urgence 24h / 7j</h3>
+        <p>Une panne en pleine canicule ou un chauffage qui lâche un soir de grand froid ? L'équipe répond jour et nuit, sept jours sur sept.</p>
+        <span class="tag">24h / 7j &bull; Intervention rapide</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Secteurs ===== -->
+<section class="sectors" id="secteurs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Qui nous servons</span>
+      <h2>Résidentiel, commercial et industriel</h2>
+      <p>Un travail professionnel, adapté à la taille de votre bâtiment et à vos contraintes d'horaire.</p>
+    </div>
+    <div class="grid-sectors">
+      <article class="sector reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#38b6e8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 3.5 20.5 11M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></svg>
+        <h3>Résidentiel</h3>
+        <p>Maisons, condos et plex de Longueuil et des environs : un confort stable dans chaque pièce, en toute saison.</p>
+        <ul><li>Climatiseurs muraux et centraux</li><li>Chauffage et thermopompes</li><li>Entretien saisonnier</li></ul>
+      </article>
+      <article class="sector reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#38b6e8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V21M15 10h3.5A1.5 1.5 0 0 1 20 11.5V21M2.5 21h19M7.5 8h4M7.5 12h4M7.5 16h4"/></svg>
+        <h3>Commercial</h3>
+        <p>Commerces, bureaux et restaurants : climatisation et réfrigération fiables pour vos clients, vos employés et vos produits.</p>
+        <ul><li>Réfrigération commerciale</li><li>Contrats d'entretien personnalisés</li><li>Dépannage prioritaire 24h / 7j</li></ul>
+      </article>
+      <article class="sector reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#38b6e8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4v-4l6 4V6h6v15M3 21h18M7 17.5h2M12 17.5h2M17 17.5h2"/></svg>
+        <h3>Industriel</h3>
+        <p>Installations et entretien de systèmes de chauffage, de climatisation et de réfrigération en milieu industriel.</p>
+        <ul><li>Systèmes de grande capacité</li><li>Entretien planifié</li><li>Intervention rapide sur appel</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Diagnostic interactif ===== -->
+<section id="diagnostic">
+  <div class="wrap">
+    <div class="diag">
+      <div class="reveal">
+        <span class="kicker">Diagnostic express</span>
+        <h2 style="font-size:clamp(28px,4.4vw,40px);line-height:1.14;color:var(--navy);margin:10px 0 12px;font-weight:800">Qu'est-ce qui ne va pas avec votre système ?</h2>
+        <p style="color:var(--muted);font-size:17px;margin-bottom:26px">Choisissez le symptôme qui ressemble le plus à votre situation. On vous indique la piste la plus probable et le service correspondant.</p>
+        <div class="symptoms" id="symptoms">
+          <button type="button" class="sym active" data-key="chaud">L'air climatisé sort tiède</button>
+          <button type="button" class="sym" data-key="froid">La maison ne chauffe plus</button>
+          <button type="button" class="sym" data-key="bruit">Bruit inhabituel</button>
+          <button type="button" class="sym" data-key="eau">De l'eau coule de l'unité</button>
+          <button type="button" class="sym" data-key="frigo">Le frigo ne refroidit plus</button>
+          <button type="button" class="sym" data-key="vieux">Mon système est vieillissant</button>
+        </div>
+      </div>
+      <div class="diag-result reveal" id="diagResult" aria-live="polite">
+        <span class="badge" id="diagBadge">Climatisation</span>
+        <h3 id="diagTitle">Air tiède : souvent un entretien ou une réparation</h3>
+        <p id="diagText">Un climatiseur qui souffle de l'air tiède peut manquer de réfrigérant, avoir des filtres ou des serpentins encrassés, ou un compresseur fatigué. L'équipe diagnostique la cause sur place et répare toutes les marques, à la maison comme au commerce.</p>
+        <a class="btn btn-blue" href="tel:+14505169018">Parler à l'équipe : 450 516-9018</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Galerie ===== -->
+<section class="gallery-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">En images</span>
+      <h2>Des intérieurs confortables, en toute saison</h2>
+      <p>Quelques ambiances qui illustrent le type de confort que nos installations procurent, à la maison comme au travail.</p>
+    </div>
+    <div class="grid-gallery">
+      <figure class="gal reveal">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Salon lumineux et confortable — exemple d'ambiance" loading="lazy">
+        <figcaption><span>Exemple d'ambiance</span><b>Salon frais tout l'été</b></figcaption>
+      </figure>
+      <figure class="gal reveal">
+        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80" alt="Intérieur résidentiel chaleureux — exemple d'ambiance" loading="lazy">
+        <figcaption><span>Exemple d'ambiance</span><b>Chaleur égale tout l'hiver</b></figcaption>
+      </figure>
+      <figure class="gal reveal">
+        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80" alt="Technicien au travail — exemple d'ambiance" loading="lazy">
+        <figcaption><span>Exemple d'ambiance</span><b>Installation soignée</b></figcaption>
+      </figure>
+      <figure class="gal reveal">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Maison résidentielle — exemple d'ambiance" loading="lazy">
+        <figcaption><span>Exemple d'ambiance</span><b>Confort pour toute la maison</b></figcaption>
+      </figure>
+    </div>
+    <p class="gal-note">Photos d'ambiance à titre d'illustration seulement — elles ne montrent pas des réalisations de Teranga Climatisation.</p>
+  </div>
+</section>
+
+<!-- ===== Processus ===== -->
+<section id="processus">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="kicker">Comment ça se passe</span>
+      <h2>Simple, du premier appel à la mise en service</h2>
+      <p>Quatre étapes claires, que ce soit pour une urgence, un entretien ou une nouvelle installation.</p>
+    </div>
+    <div class="grid-steps">
+      <article class="step reveal">
+        <div class="step-num">01</div>
+        <h3>Vous appelez</h3>
+        <p>Au 450 516-9018 ou au 514 602-3139, jour et nuit pour les urgences. Décrivez votre besoin ou le symptôme observé.</p>
+      </article>
+      <article class="step reveal">
+        <div class="step-num">02</div>
+        <h3>On évalue sur place</h3>
+        <p>L'équipe se déplace à Longueuil et dans les environs, examine votre système et vous explique les options, sans jargon inutile.</p>
+      </article>
+      <article class="step reveal">
+        <div class="step-num">03</div>
+        <h3>On installe ou on répare</h3>
+        <p>Travail professionnel : installation de climatiseur ou de chauffage, réparation toutes marques, ou entretien complet.</p>
+      </article>
+      <article class="step reveal">
+        <div class="step-num">04</div>
+        <h3>On assure le suivi</h3>
+        <p>Contrat d'entretien personnalisé si vous le souhaitez, pour garder votre système fiable saison après saison.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Urgence ===== -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="urgency reveal">
+      <div>
+        <h2>Une panne maintenant ? On répond 24h sur 24, 7 jours sur 7.</h2>
+        <p>Climatisation en panne en pleine chaleur, chauffage arrêté en plein froid, réfrigération commerciale qui lâche : appelez, l'intervention est rapide.</p>
+      </div>
+      <a class="btn" href="tel:+15146023139">Urgence : 514 602-3139</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="kicker">Questions fréquentes</span>
+      <h2>Avant de nous appeler</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq reveal">
+        <button type="button">Quels types de climatiseurs installez-vous ?<span class="plus">+</span></button>
+        <div class="ans"><p>Des systèmes muraux (split), multi-split et centraux. Le bon choix dépend de la superficie à climatiser, du nombre de pièces et de votre bâtiment : l'équipe vous conseille lors de l'évaluation sur place.</p></div>
+      </div>
+      <div class="faq reveal">
+        <button type="button">Réparez-vous les appareils d'autres marques ?<span class="plus">+</span></button>
+        <div class="ans"><p>Oui. L'entretien et la réparation se font sur toutes les marques, que votre climatiseur, votre thermopompe ou votre système de chauffage ait été installé par Teranga ou par quelqu'un d'autre.</p></div>
+      </div>
+      <div class="faq reveal">
+        <button type="button">Le service d'urgence fonctionne vraiment en tout temps ?<span class="plus">+</span></button>
+        <div class="ans"><p>Oui, le service d'urgence est offert 24h sur 24, 7 jours sur 7. Appelez au 450 516-9018 ou au 514 602-3139 et décrivez la situation : on vous indique la marche à suivre et le délai d'intervention.</p></div>
+      </div>
+      <div class="faq reveal">
+        <button type="button">Travaillez-vous pour les commerces et l'industrie ?<span class="plus">+</span></button>
+        <div class="ans"><p>Oui, en plus du résidentiel, Teranga Climatisation sert les clients commerciaux et industriels, incluant la réfrigération commerciale et les contrats d'entretien personnalisés.</p></div>
+      </div>
+      <div class="faq reveal">
+        <button type="button">À quoi sert un contrat d'entretien personnalisé ?<span class="plus">+</span></button>
+        <div class="ans"><p>Il planifie l'entretien de vos appareils selon leur type et leur usage, pour prévenir les pannes, maintenir l'efficacité de vos systèmes et éviter les urgences coûteuses en pleine saison.</p></div>
+      </div>
+      <div class="faq reveal">
+        <button type="button">Où êtes-vous situés ?<span class="plus">+</span></button>
+        <div class="ans"><p>Teranga Climatisation est basée à Longueuil, au Québec. Appelez pour confirmer le service dans votre secteur et planifier une visite.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="contact-sec" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <div class="sec-head reveal" style="margin-bottom:30px">
+          <span class="kicker">Nous joindre</span>
+          <h2>Votre confort, en toute saison !</h2>
+          <p>Un projet d'installation, un entretien à planifier ou une urgence ? Contactez directement l'équipe.</p>
+        </div>
+        <div class="contact-cards">
+          <div class="ccard reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#38b6e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l1.5 4.5L8 10.5a13 13 0 0 0 5.5 5.5l2-2.5L20 15v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg>
+            <div>
+              <h3>Téléphone — urgence 24h / 7j</h3>
+              <a class="big" href="tel:+14505169018">+1 450 516-9018</a><br>
+              <a class="big" href="tel:+15146023139">+1 514 602-3139</a>
+            </div>
+          </div>
+          <div class="ccard reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#38b6e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+            <div>
+              <h3>Courriel</h3>
+              <a class="big" href="mailto:terangaclimatisation@gmail.com">terangaclimatisation@gmail.com</a>
+            </div>
+          </div>
+          <div class="ccard reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#38b6e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg>
+            <div>
+              <h3>Secteur</h3>
+              <p>Longueuil, Canada<small>Résidentiel, commercial et industriel — appelez pour confirmer votre secteur.</small></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="demo reveal" id="demoForm" novalidate>
+        <h3>Demande de service</h3>
+        <p class="sub">Décrivez votre besoin, l'équipe vous recontactera. Pour une urgence, appelez directement.</p>
+        <div class="field">
+          <label for="fNom">Votre nom</label>
+          <input id="fNom" name="nom" type="text" placeholder="Nom complet" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="fTel">Téléphone</label>
+          <input id="fTel" name="telephone" type="tel" placeholder="450 000-0000" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="fService">Service recherché</label>
+          <select id="fService" name="service">
+            <option>Installation de climatiseur (split, multi-split, central)</option>
+            <option>Installation de système de chauffage</option>
+            <option>Entretien ou réparation (toutes marques)</option>
+            <option>Réfrigération domestique ou commerciale</option>
+            <option>Contrat d'entretien personnalisé</option>
+            <option>Urgence 24h / 7j</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fMsg">Votre message</label>
+          <textarea id="fMsg" name="message" placeholder="Ex. : climatiseur mural qui souffle de l'air tiède depuis hier, maison à Longueuil..."></textarea>
+        </div>
+        <button class="btn btn-red" type="submit">Envoyer ma demande</button>
+        <p class="form-note">Formulaire de démonstration — aucun envoi réel n'est effectué.</p>
+        <div class="form-ok" id="formOk">Merci ! Ceci est une démonstration : votre demande n'a pas été transmise. Pour joindre Teranga Climatisation, appelez au 450 516-9018.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <path d="M50 6c4 14-8 18-8 28a10 10 0 0 0 20 0c0-5-3-8-3-13 9 6 15 15 15 25A24 24 0 0 1 26 46c0-17 18-24 24-40z" fill="#f97316"/>
+            <path d="M50 24c2 8-5 11-5 17a6.5 6.5 0 0 0 13 0c0-3-2-5-2-8 6 4 9 9 9 15a15 15 0 0 1-30 0c0-10 11-15 15-24z" fill="#d7263d"/>
+            <g stroke="#38b6e8" stroke-width="5" stroke-linecap="round"><path d="M22 60v30M9 68l26 14M35 68L9 82"/></g>
+            <g stroke="#0b6fc2" stroke-width="5" stroke-linecap="round"><path d="M78 60v30M65 68l26 14M91 68L65 82"/></g>
+          </svg>
+          <span class="brand-name">TERANGA<span>CLIMATISATION</span></span>
+        </div>
+        <p>Chauffage, climatisation et réfrigération à Longueuil. Équipe qualifiée, intervention rapide, satisfaction garantie.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Climatiseurs split, multi-split, centraux</a></li>
+          <li><a href="#services">Systèmes de chauffage</a></li>
+          <li><a href="#services">Entretien et réparation toutes marques</a></li>
+          <li><a href="#services">Réfrigération domestique et commerciale</a></li>
+          <li><a href="#services">Contrats d'entretien personnalisés</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+14505169018">+1 450 516-9018</a></li>
+          <li><a href="tel:+15146023139">+1 514 602-3139</a></li>
+          <li><a href="mailto:terangaclimatisation@gmail.com">terangaclimatisation@gmail.com</a></li>
+          <li>Longueuil, Canada</li>
+          <li>Urgence 24h / 7j</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Teranga Climatisation — Votre confort, en toute saison !</span>
+      <span>Site de démonstration</span>
+    </div>
+  </div>
+</footer>
+
+<a class="btn btn-red call-fab" href="tel:+14505169018">Appeler</a>
+
+<script>
+(function(){
+  "use strict";
+  /* Loader */
+  var loader = document.getElementById("loader");
+  function hideLoader(){ loader.classList.add("done"); }
+  window.addEventListener("load", function(){ setTimeout(hideLoader, 1100); });
+  setTimeout(hideLoader, 2600);
+
+  /* Thermostat interactif */
+  var mode = "cold";
+  var range = document.getElementById("tempRange");
+  var num = document.getElementById("tempNum");
+  var label = document.getElementById("tempLabel");
+  var advice = document.getElementById("thermoAdvice");
+  var btnCold = document.getElementById("modeCold");
+  var btnHot = document.getElementById("modeHot");
+
+  function adviceText(t){
+    if(mode === "cold"){
+      if(t <= 18) return "<b>" + t + "&deg;C en climatisation :</b> très frais. Un système bien dimensionné y arrive, mais chaque degré de plus allège le travail du compresseur. Pensez à un entretien régulier pour garder ce rendement.";
+      if(t <= 22) return "<b>" + t + "&deg;C en climatisation :</b> un réglage équilibré pour la plupart des maisons. Un climatiseur mural (split), multi-split ou central bien dimensionné le maintiendra sans forcer.";
+      return "<b>" + t + "&deg;C en climatisation :</b> doux et économe en effort pour l'appareil. Si l'air reste humide ou tiède à ce réglage, un entretien ou une réparation toutes marques peut s'imposer.";
+    }
+    if(t <= 18) return "<b>" + t + "&deg;C en chauffage :</b> frais pour une pièce occupée, parfait pour la nuit. Si le système peine à atteindre même cette température, faites vérifier votre chauffage.";
+    if(t <= 22) return "<b>" + t + "&deg;C en chauffage :</b> le confort hivernal classique. Un système de chauffage entretenu le maintient de façon égale, sans cycles brusques.";
+    return "<b>" + t + "&deg;C en chauffage :</b> bien chaud. Si certaines pièces restent froides malgré ce réglage, l'équilibrage ou l'état du système mérite une visite de l'équipe.";
+  }
+  function renderThermo(){
+    var t = parseInt(range.value, 10);
+    num.innerHTML = t + "&deg;";
+    num.classList.toggle("hot", mode === "hot");
+    label.textContent = mode === "cold" ? "Climatisation — température visée" : "Chauffage — température visée";
+    advice.innerHTML = adviceText(t);
+    advice.classList.toggle("hot", mode === "hot");
+    range.style.accentColor = mode === "hot" ? "#f97316" : "#0b6fc2";
+  }
+  function setMode(m){
+    mode = m;
+    btnCold.className = "mode-btn" + (m === "cold" ? " active-cold" : "");
+    btnHot.className = "mode-btn" + (m === "hot" ? " active-hot" : "");
+    renderThermo();
+  }
+  btnCold.addEventListener("click", function(){ setMode("cold"); });
+  btnHot.addEventListener("click", function(){ setMode("hot"); });
+  range.addEventListener("input", renderThermo);
+  renderThermo();
+
+  /* Diagnostic express */
+  var diagData = {
+    chaud: { badge: "Climatisation", title: "Air tiède : souvent un entretien ou une réparation", text: "Un climatiseur qui souffle de l'air tiède peut manquer de réfrigérant, avoir des filtres ou des serpentins encrassés, ou un compresseur fatigué. L'équipe diagnostique la cause sur place et répare toutes les marques, à la maison comme au commerce." },
+    froid: { badge: "Chauffage", title: "Plus de chaleur : dépannage chauffage, jour et nuit", text: "Un système de chauffage qui ne suit plus en plein hiver, c'est une urgence. Teranga répond 24h sur 24, 7 jours sur 7, diagnostique la panne et remet votre maison ou votre commerce au chaud." },
+    bruit: { badge: "Entretien et réparation", title: "Bruit inhabituel : ne laissez pas traîner", text: "Grincement, claquement ou vibration nouvelle annoncent souvent une pièce usée ou un déséquilibre. Un entretien et une réparation rapides évitent que le petit bruit devienne une grosse panne." },
+    eau: { badge: "Dépannage", title: "Eau qui coule de l'unité : drain ou condensation", text: "Une fuite d'eau sous un climatiseur mural vient souvent d'un drain de condensat bouché ou d'un serpentin gelé. Coupez l'appareil si l'eau coule beaucoup, puis appelez : l'équipe corrige la cause, pas seulement le dégât." },
+    frigo: { badge: "Réfrigération", title: "Réfrigération qui lâche : domestique et commerciale", text: "Frigo de maison qui ne refroidit plus ou chambre froide de commerce en difficulté : la réfrigération domestique et commerciale fait partie des services de Teranga, avec intervention rapide pour protéger vos aliments et vos produits." },
+    vieux: { badge: "Installation", title: "Système vieillissant : pensez remplacement", text: "Pannes répétées, confort inégal, appareil en fin de vie : c'est peut-être le moment d'une nouvelle installation — climatiseur split, multi-split ou central, ou système de chauffage — choisie selon votre bâtiment." }
+  };
+  var symWrap = document.getElementById("symptoms");
+  var dBadge = document.getElementById("diagBadge");
+  var dTitle = document.getElementById("diagTitle");
+  var dText = document.getElementById("diagText");
+  symWrap.addEventListener("click", function(e){
+    var btn = e.target.closest(".sym");
+    if(!btn) return;
+    var all = symWrap.querySelectorAll(".sym");
+    for(var i = 0; i < all.length; i++){ all[i].classList.remove("active"); }
+    btn.classList.add("active");
+    var d = diagData[btn.getAttribute("data-key")];
+    if(d){ dBadge.textContent = d.badge; dTitle.textContent = d.title; dText.textContent = d.text; }
+  });
+
+  /* FAQ accordéon */
+  var faqs = document.querySelectorAll(".faq");
+  faqs.forEach(function(faq){
+    var btn = faq.querySelector("button");
+    var ans = faq.querySelector(".ans");
+    btn.addEventListener("click", function(){
+      var open = faq.classList.contains("open");
+      faqs.forEach(function(f){ f.classList.remove("open"); f.querySelector(".ans").style.maxHeight = "0px"; });
+      if(!open){ faq.classList.add("open"); ans.style.maxHeight = ans.scrollHeight + "px"; }
+    });
+  });
+
+  /* Formulaire de démonstration (non branché) */
+  var form = document.getElementById("demoForm");
+  var ok = document.getElementById("formOk");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    ok.style.display = "block";
+    ok.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  /* Révélation au défilement */
+  var revealEls = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("visible"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("visible"); });
+  }
+})();
+</script>
+</body>
+</html>
