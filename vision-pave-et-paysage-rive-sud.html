@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vision Pavé et Paysage — Pavé uni, excavation et aménagement extérieur, Rive-Sud de Montréal</title>
+<meta name="description" content="Vision Pavé et Paysage : pavé uni, tourbe, excavation, murets et aménagement extérieur sur la Rive-Sud de Montréal. Estimation gratuite sur place.">
+<style>
+:root{--noir:#101511;--vert:#3f7d2c;--vert2:#69a84f;--sable:#e9e2d0;--blanc:#f7f5ee;--gris:#5c665a}
+*{box-sizing:border-box;margin:0}body{font-family:Arial,Helvetica,sans-serif;background:var(--blanc);color:var(--noir);line-height:1.55}
+#loader{position:fixed;inset:0;background:var(--noir);z-index:99;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;color:#fff;transition:opacity .6s}
+#loader .mark{width:74px;height:74px;border:3px solid var(--vert2);display:grid;place-items:center;font-size:30px;font-weight:900;color:var(--vert2)}
+#loader small{letter-spacing:.35em;text-transform:uppercase;color:var(--sable)}
+.bar{height:4px;width:180px;background:#2a332a}.bar i{display:block;height:100%;width:0;background:var(--vert2);transition:width .3s}
+header.site{position:sticky;top:0;z-index:20;background:rgba(16,21,17,.96);color:#fff}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:20px;flex-wrap:wrap}
+.logo{display:flex;gap:12px;align-items:center;font-weight:900;letter-spacing:.06em}.logo b{width:46px;height:46px;background:var(--vert);display:grid;place-items:center;font-size:20px}
+.logo span small{display:block;color:var(--vert2);letter-spacing:.28em;font-size:11px}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-size:14px}.cta{background:var(--vert);color:#fff!important;padding:11px 18px;border-radius:4px;font-weight:700}
+.hero{padding:84px 0 70px;background:linear-gradient(120deg,#101511 55%,#27401d);color:#fff;overflow:hidden}
+.hero h1{font-size:clamp(38px,7vw,72px);line-height:1.02;max-width:760px}.hero h1 em{color:var(--vert2);font-style:normal}
+.hero p{max-width:620px;margin:22px 0;color:#dfe7d8;font-size:18px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}.badges span{border:1px solid #6f8563;padding:8px 13px;border-radius:99px;font-size:13px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-block;padding:15px 24px;background:var(--vert);color:#fff;text-decoration:none;font-weight:800;border-radius:4px}.btn.ghost{background:transparent;border:1px solid #fff}
+section{padding:68px 0}h2{font-size:clamp(28px,4vw,44px);line-height:1.1;margin-bottom:14px}h2 em{color:var(--vert);font-style:normal}.lead{color:var(--gris);max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:32px}
+.card{background:#fff;border:1px solid #ddd8c8;padding:26px;border-radius:8px;cursor:pointer;transition:.25s}.card:hover,.card.sel{border-color:var(--vert);transform:translateY(-4px);box-shadow:0 14px 30px rgba(16,21,17,.12)}
+.card .ic{font-size:13px;font-weight:900;letter-spacing:.2em;color:var(--vert)} .card h3{margin:12px 0 8px;font-size:21px}.card p{color:var(--gris);font-size:15px}
+.dark{background:var(--noir);color:#fff}.dark .lead{color:#c9d4c2}
+.panel{background:#1b241b;border:1px solid #3a4a38;padding:28px;border-radius:8px;margin-top:28px}
+input[type=range]{width:100%;accent-color:var(--vert2)} .out{font-size:22px;font-weight:900;color:var(--vert2)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:30px}
+.tile{height:220px;border-radius:8px;padding:20px;display:flex;align-items:flex-end;color:#fff;font-weight:800;position:relative;overflow:hidden}
+.tile small{display:block;font-weight:400;opacity:.9}.t1{background:linear-gradient(160deg,#7a7f72,#3c443a)}.t2{background:linear-gradient(160deg,#8a9a5b,#40512f)}.t3{background:linear-gradient(160deg,#6b5d4f,#2e2a24)}.t4{background:linear-gradient(160deg,#9db38a,#4c6b3a)}.t5{background:linear-gradient(160deg,#5d6d5a,#22301f)}.t6{background:linear-gradient(160deg,#a79b7d,#5c5340)}
+.tag{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.55);padding:5px 10px;font-size:11px;letter-spacing:.15em}
+.steps{counter-reset:s}.step{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid #ddd8c8}.step:before{counter-increment:s;content:counter(s);width:44px;height:44px;flex:0 0 44px;background:var(--vert);color:#fff;display:grid;place-items:center;font-weight:900;border-radius:50%}
+.faq{border:1px solid #ddd8c8;background:#fff;margin-top:12px;border-radius:6px}.faq button{width:100%;text-align:left;background:none;border:0;padding:20px;font-size:16px;font-weight:800;cursor:pointer}.faq div{display:none;padding:0 20px 20px;color:var(--gris)}.faq.open div{display:block}
+form{display:grid;gap:14px;margin-top:24px}input,select,textarea{padding:14px;border:1px solid #c9c2ae;border-radius:4px;font:inherit;width:100%}button.send{background:var(--vert);color:#fff;border:0;padding:16px;font-weight:900;cursor:pointer;border-radius:4px}
+.note{font-size:13px;color:var(--gris)}footer{background:var(--noir);color:#cfd8c8;padding:44px 0}footer a{color:#fff}
+@media(max-width:640px){.wrap{padding:0 20px}nav a{margin-left:10px}.hero{padding:56px 0}}
+</style></head><body>
+<div id="loader"><div class="mark">V</div><div>VISION PAVÉ ET PAYSAGE</div><small>Rive-Sud de Montréal</small><div class="bar"><i id="barfill"></i></div></div>
+<header class="site"><div class="wrap nav"><div class="logo"><b>V</b><span>VISION PAVÉ ET PAYSAGE<small>RIVE-SUD DE MONTRÉAL</small></span></div><nav><a href="#services">Services</a><a href="#projet">Votre projet</a><a href="#galerie">Ambiances</a><a href="#faq">FAQ</a><a class="cta" href="#contact">Estimation gratuite</a></nav></div></header>
+<div class="hero"><div class="wrap"><p style="letter-spacing:.3em;color:var(--vert2);font-weight:900">PAVÉ UNI · EXCAVATION · AMÉNAGEMENT EXTÉRIEUR</p><h1>Votre cour, pensée <em>comme une vision</em>, réalisée comme un chantier de pro.</h1><p>Vision Pavé et Paysage transforme les extérieurs de la Rive-Sud de Montréal : installation professionnelle, préparation du sol soignée et plusieurs modèles de pavé au choix. Estimation gratuite — l'équipe se déplace chez vous.</p><div class="badges"><span>Estimation gratuite sur place</span><span>Préparation du sol incluse</span><span>Installation professionnelle</span><span>Plusieurs modèles disponibles</span></div><div class="btns"><a class="btn" href="#contact">Demander mon estimation gratuite</a><a class="btn ghost" href="#services">Voir les services</a></div></div></div>
+<section id="services"><div class="wrap"><h2>Cinq services, <em>une seule équipe</em></h2><p class="lead">Cliquez sur un service pour le sélectionner : il sera repris automatiquement dans votre demande d'estimation, plus bas.</p><div class="grid" id="svc">
+<div class="card" data-s="Pavé uni"><div class="ic">01 / PAVÉ</div><h3>Pavé uni</h3><p>Entrées, terrasses, contours de piscine et allées. Pose professionnelle sur une base préparée pour durer, avec un vaste choix de modèles et de couleurs.</p></div>
+<div class="card" data-s="Excavation"><div class="ic">02 / SOL</div><h3>Excavation</h3><p>Excavation et préparation du terrain avant la pose : on retire, on nivelle et on prépare le sol pour que la surface finale reste stable et droite.</p></div>
+<div class="card" data-s="Murets"><div class="ic">03 / PIERRE</div><h3>Murets</h3><p>Murets de soutènement et murets décoratifs qui structurent le terrain, retiennent les niveaux et donnent du caractère à l'aménagement.</p></div>
+<div class="card" data-s="Tourbe"><div class="ic">04 / VERT</div><h3>Tourbe</h3><p>Pose de tourbe pour une pelouse dense et uniforme dès la fin des travaux, après nivellement et préparation du sol.</p></div>
+<div class="card" data-s="Aménagement extérieur complet"><div class="ic">05 / ENSEMBLE</div><h3>Aménagement extérieur</h3><p>Un projet complet, de l'excavation à la finition : surfaces, murets, pelouse et détails qui relient le tout en un extérieur cohérent.</p></div>
+</div></div></section>
+<section class="dark" id="projet"><div class="wrap"><h2>Visualisez <em>l'ampleur</em> de votre projet</h2><p class="lead">Déplacez le curseur selon la superficie approximative de votre surface à paver. L'outil vous donne un repère de planification — l'estimation exacte se fait gratuitement sur place, après avoir vu votre terrain.</p><div class="panel"><label>Superficie approximative : <span class="out" id="surfOut">400 pi²</span></label><input type="range" id="surf" min="100" max="2000" step="50" value="400"><p id="planTxt" style="margin-top:14px">Un projet de cette taille correspond typiquement à une belle terrasse ou une entrée simple. Prochaine étape : envoyez une photo de votre projet et votre ville pour une estimation gratuite sur place.</p></div></div></section>
+<section id="galerie"><div class="wrap"><h2>Galerie <em>d'ambiances</em></h2><p class="lead">Images d'ambiance à titre d'inspiration seulement — elles illustrent des styles d'aménagement, pas des réalisations de l'entreprise. Vos photos de projet serviront à préparer votre estimation.</p><div class="gal">
+<div class="tile t1"><span class="tag">AMBIANCE — INSPIRATION</span><div>Terrasse en pavé uni<small>Cour arrière, tons gris naturels</small></div></div>
+<div class="tile t2"><span class="tag">AMBIANCE — INSPIRATION</span><div>Entrée accueillante<small>Pavé, bordures et pelouse neuve</small></div></div>
+<div class="tile t3"><span class="tag">AMBIANCE — INSPIRATION</span><div>Muret de pierre<small>Niveaux structurés, fini durable</small></div></div>
+<div class="tile t4"><span class="tag">AMBIANCE — INSPIRATION</span><div>Contour de piscine<small>Surface stable et antidérapante</small></div></div>
+<div class="tile t5"><span class="tag">AMBIANCE — INSPIRATION</span><div>Allée de jardin<small>Pas japonais et verdure</small></div></div>
+<div class="tile t6"><span class="tag">AMBIANCE — INSPIRATION</span><div>Cour complète<small>Pavé, tourbe et murets réunis</small></div></div>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Comment ça <em>se passe</em></h2><div style="margin-top:20px">
+<div class="step"><div><h3>Envoyez votre projet</h3><p>Une photo de votre projet et votre ville, via la page Facebook de l'entreprise ou le formulaire ci-dessous.</p></div></div>
+<div class="step"><div><h3>Estimation gratuite sur place</h3><p>L'équipe se déplace chez vous, regarde le terrain, l'accès et l'état du sol, puis vous explique les options et les modèles possibles.</p></div></div>
+<div class="step"><div><h3>Préparation du sol</h3><p>Excavation et préparation de la base : c'est l'étape invisible qui décide si le pavé restera droit et stable au fil des saisons.</p></div></div>
+<div class="step"><div><h3>Pose et finition</h3><p>Installation professionnelle du pavé, des murets ou de la tourbe, puis finition propre du chantier.</p></div></div>
+</div></div></section>
+<section id="faq" style="padding-top:0"><div class="wrap"><h2>Questions <em>fréquentes</em></h2>
+<div class="faq"><button type="button">L'estimation est-elle vraiment gratuite ?</button><div>Oui. L'entreprise se déplace pour une estimation gratuite. Le plus simple : envoyez d'abord une photo de votre projet et votre ville via sa page Facebook.</div></div>
+<div class="faq"><button type="button">Quels secteurs sont desservis ?</button><div>La Rive-Sud de Montréal. Indiquez votre ville dans votre demande pour confirmer rapidement la disponibilité.</div></div>
+<div class="faq"><button type="button">Pourquoi la préparation du sol est-elle si importante ?</button><div>Parce qu'un pavé uni ne tient que par sa base. Une excavation et une préparation adaptées au terrain limitent les affaissements et les déplacements avec le gel et le dégel.</div></div>
+<div class="faq"><button type="button">Puis-je choisir le modèle de pavé ?</button><div>Oui, plusieurs modèles sont disponibles. Vous pourrez comparer les options lors de l'estimation sur place, selon le style de votre propriété.</div></div>
+<div class="faq"><button type="button">Faites-vous aussi les murets et la tourbe ?</button><div>Oui : pavé uni, excavation, murets, tourbe et aménagement extérieur complet font partie des services annoncés par l'entreprise.</div></div>
+</div></section>
+<section id="contact" style="padding-top:0"><div class="wrap"><h2>Demander une <em>estimation gratuite</em></h2><p class="lead">Décrivez votre projet en quelques lignes. Vous pouvez aussi joindre l'entreprise directement sur sa page Facebook, en envoyant une photo de votre projet et votre ville.</p>
+<form id="f"><label>Nom<input required name="nom" autocomplete="name"></label><label>Téléphone<input required name="tel" autocomplete="tel"></label><label>Ville<input required name="ville" placeholder="Votre ville sur la Rive-Sud"></label><label>Service souhaité<select name="service" id="svcSel"><option>Pavé uni</option><option>Excavation</option><option>Murets</option><option>Tourbe</option><option>Aménagement extérieur complet</option></select></label><label>Votre projet<textarea name="msg" rows="4" placeholder="Ex. : refaire mon entrée en pavé uni, environ 12 x 20 pi, avec un petit muret"></textarea></label><button class="send" type="submit">Préparer ma demande</button><p class="note" id="formNote">Formulaire de démonstration non branché : aucune donnée n'est envoyée. Pour contacter l'entreprise dès maintenant, utilisez sa page Facebook officielle ci-dessous.</p></form>
+<p style="margin-top:22px">Page Facebook officielle : <a href="https://facebook.com/profile.php?id=61560755110092" target="_blank" rel="noopener">Vision pave et paysage</a> — Rive-Sud de Montréal.</p>
+</div></section>
+<footer><div class="wrap"><strong>VISION PAVÉ ET PAYSAGE</strong><p style="margin-top:8px">Pavé uni · Tourbe · Excavation · Murets · Aménagement extérieur — Rive-Sud de Montréal<br>Contact : via la <a href="https://facebook.com/profile.php?id=61560755110092">page Facebook officielle</a> (photo de votre projet + votre ville).</p></div></footer>
+<script>
+var pct=0,t=setInterval(function(){pct+=20;document.getElementById('barfill').style.width=pct+'%';if(pct>=100){clearInterval(t);var l=document.getElementById('loader');l.style.opacity='0';setTimeout(function(){l.style.display='none'},650)}},160);
+document.querySelectorAll('#svc .card').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('#svc .card').forEach(function(x){x.classList.remove('sel')});c.classList.add('sel');document.getElementById('svcSel').value=c.dataset.s})});
+var r=document.getElementById('surf');r.addEventListener('input',function(){var v=+r.value;document.getElementById('surfOut').textContent=v+' pi²';var txt=v<300?'Une petite surface : idéale pour une allée, un palier ou un coin terrasse.':v<800?'Un projet de cette taille correspond typiquement à une belle terrasse ou une entrée simple.':'Un grand projet : entrée double, contour de piscine ou cour complète — la visite sur place permettra de planifier les étapes.';document.getElementById('planTxt').textContent=txt+' Prochaine étape : envoyez une photo de votre projet et votre ville pour une estimation gratuite sur place.'});
+document.querySelectorAll('.faq button').forEach(function(b){b.addEventListener('click',function(){b.parentElement.classList.toggle('open')})});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('formNote').textContent='Merci ! Ceci est une démonstration non branchée : pour transmettre votre demande, écrivez à l\u2019entreprise sur sa page Facebook avec une photo de votre projet et votre ville.'});
+</script></body></html>

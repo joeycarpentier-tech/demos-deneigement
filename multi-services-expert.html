@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi Services Expert — Peinture intérieure, armoires et sablage | Montréal, Laval, Montérégie</title>
+<meta name="description" content="Peinture intérieure et extérieure, peinture d'armoires, sablage de planchers, lavage à pression, fenêtres et gouttières. Soumission gratuite : 438-356-1256.">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#14213d;background:#fff;line-height:1.6}
+:root{--orange:#f26a1b;--blue:#1256a0;--deep:#0b2a4a;--sky:#e8f2fb;--ink:#14213d}
+#loader{position:fixed;inset:0;background:linear-gradient(135deg,var(--deep),var(--blue) 60%,var(--orange));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:99;transition:opacity .6s;text-align:center;padding:24px}
+#loader.done{opacity:0;pointer-events:none}.logo{width:92px;height:92px;border:3px solid #fff;border-radius:22px;display:grid;place-items:center;font-weight:900;font-size:30px;letter-spacing:1px;background:rgba(255,255,255,.12)}
+.bar{width:min(300px,80vw);height:8px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#fff;animation:load 1.4s forwards}@keyframes load{to{width:100%}}
+header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:3px solid var(--orange);z-index:10}
+.nav{max-width:1180px;margin:auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:20px;color:var(--deep)}.brand span{color:var(--orange)}nav a{color:var(--ink);text-decoration:none;margin-left:18px;font-weight:600}
+.call{background:var(--orange);color:#fff!important;padding:10px 18px;border-radius:99px}
+section{padding:72px 24px}.wrap{max-width:1180px;margin:auto}h1{font-size:clamp(34px,6vw,62px);line-height:1.05;color:var(--deep)}h2{font-size:clamp(28px,4vw,42px);line-height:1.15;color:var(--deep);margin-bottom:14px}h3{color:var(--deep);margin-bottom:8px}
+.eyebrow{color:var(--orange);font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:13px;margin-bottom:12px}
+.hero{background:linear-gradient(120deg,#fff 45%,var(--sky));padding-top:56px}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.hero p{font-size:19px;margin:20px 0}.btns{display:flex;gap:14px;flex-wrap:wrap}.btn{display:inline-block;padding:15px 26px;border-radius:99px;font-weight:800;text-decoration:none;border:2px solid var(--blue)}
+.btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}.btn.ghost{color:var(--blue);background:#fff}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.badge{background:#fff;border:1px solid #cfe2f2;border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px}
+.hero figure img,.card img{width:100%;height:100%;object-fit:cover;display:block}.hero figure{border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(11,42,74,.25);min-height:380px}
+figcaption{font-size:13px;color:#5a6b82;padding:10px 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:32px}
+.card{background:#fff;border:1px solid #dce9f5;border-radius:20px;padding:26px;box-shadow:0 10px 30px rgba(11,42,74,.07)}.card .num{font-size:34px;font-weight:900;color:var(--orange)}
+.alt{background:var(--sky)}.dark{background:var(--deep);color:#fff}.dark h2,.dark h3{color:#fff}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}.tab{border:2px solid var(--blue);background:#fff;color:var(--blue);padding:11px 20px;border-radius:99px;font-weight:800;cursor:pointer}.tab.on{background:var(--blue);color:#fff}
+.panel{background:#fff;border-radius:22px;padding:30px;border:1px solid #dce9f5}
+.room{border-radius:22px;overflow:hidden;border:1px solid #dce9f5;background:#fff}.wall{height:300px;background:#dbe7f2;transition:background .5s;position:relative;padding:28px}
+.wall:before{content:"";position:absolute;left:8%;bottom:0;width:34%;height:58%;background:#fff;border-radius:14px 14px 0 0;box-shadow:inset 0 0 0 6px rgba(0,0,0,.06)}
+.wall:after{content:"";position:absolute;right:10%;bottom:0;width:26%;height:44%;background:#8a5a33;border-radius:10px 10px 0 0}
+.swatches{display:flex;gap:12px;flex-wrap:wrap;padding:22px}.sw{width:52px;height:52px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #cbd9e8;cursor:pointer}
+.ba{position:relative;border-radius:22px;overflow:hidden;height:360px}.ba .after,.ba .before{position:absolute;inset:0;padding:28px;font-weight:900}
+.ba .after{background:linear-gradient(135deg,#fdfdfd,#cfe4f6)}.ba .before{background:linear-gradient(135deg,#9b8f7d,#6f6657);color:#fff;clip-path:inset(0 50% 0 0)}
+.ba input{position:absolute;left:24px;right:24px;bottom:24px;width:calc(100% - 48px);accent-color:var(--orange)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;margin-top:30px}.step{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:24px}.step b{color:#ffb27a;font-size:26px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:28px}.gal figure{border-radius:18px;overflow:hidden;background:#fff;border:1px solid #dce9f5}.gal img{width:100%;height:210px;object-fit:cover;display:block}.gal figcaption{padding:12px 16px}
+details{background:#fff;border:1px solid #dce9f5;border-radius:16px;padding:20px 24px;margin-bottom:14px}summary{font-weight:800;cursor:pointer;color:var(--deep)}
+form{display:grid;gap:16px}label{font-weight:700}input,select,textarea{width:100%;padding:14px 16px;border:2px solid #cfe2f2;border-radius:14px;font:inherit;background:#fff}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.checks label{background:var(--sky);padding:14px 16px;border-radius:14px;display:flex;gap:10px;align-items:center}.checks input{width:auto}
+#summary{background:#fff7f0;border:2px dashed var(--orange);border-radius:16px;padding:20px;min-height:70px}
+footer{background:#071c33;color:#cfe2f2;padding:48px 24px}footer a{color:#fff}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}nav a{margin-left:10px}section{padding:54px 24px}}
+</style></head><body>
+<div id="loader"><div class="logo">MSE</div><div><strong style="font-size:26px">Multi Services Expert</strong><br>Vos projets, notre expertise</div><div class="bar"><i></i></div><small>Peinture · Armoires · Sablage · Lavage</small></div>
+
+<header><div class="nav"><div class="brand">MULTI SERVICES <span>EXPERT</span></div>
+<nav><a href="#services">Services</a><a href="#visualiser">Visualiser</a><a href="#galerie">Galerie</a><a href="#faq">FAQ</a><a class="call" href="tel:+14383561256">438-356-1256</a></nav></div></header>
+
+<section class="hero"><div class="wrap hero-grid"><div>
+<div class="eyebrow">Montréal · Laval · Montérégie · Laurentides · Lanaudière</div>
+<h1>Vos murs sont fatigués ? On transforme votre intérieur.</h1>
+<p>Peinture intérieure et extérieure, peinture d'armoires de cuisine et sablage de planchers — finition impeccable, résultat garanti, travail propre et soigné, avec protection de vos meubles et de vos surfaces.</p>
+<div class="btns"><a class="btn primary" href="#soumission">Soumission gratuite</a><a class="btn ghost" href="tel:+14383561256">Appeler maintenant</a></div>
+<div class="badges"><span class="badge">Soumission 100 % gratuite</span><span class="badge">Finition impeccable</span><span class="badge">Travail propre et professionnel</span><span class="badge">Respect des délais</span></div>
+</div><figure><img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=1000&q=80" alt="Peintre au travail, photo d'ambiance"><figcaption>Photo d'ambiance — peinture intérieure soignée, surfaces protégées.</figcaption></figure>
+</div></section>
+
+<section id="services"><div class="wrap reveal"><div class="eyebrow">Nos services</div><h2>Sablage et peinture, pour un intérieur comme neuf</h2>
+<p>Un seul partenaire de confiance pour vos travaux, de la préparation à la finition.</p>
+<div class="tabs" role="tablist">
+<button class="tab on" data-p="0">Peinture</button><button class="tab" data-p="1">Armoires</button><button class="tab" data-p="2">Planchers</button><button class="tab" data-p="3">Extérieur</button></div>
+<div class="panel" id="panel"></div>
+<div class="grid">
+<div class="card"><div class="num">01</div><h3>Peinture intérieure</h3><p>Murs, plafonds et boiseries rafraîchis avec des produits de qualité pour un résultat durable.</p></div>
+<div class="card"><div class="num">02</div><h3>Peinture extérieure</h3><p>Modernisez l'allure de votre propriété et protégez vos surfaces extérieures.</p></div>
+<div class="card"><div class="num">03</div><h3>Peinture d'armoires</h3><p>Une cuisine transformée sans tout remplacer : préparation minutieuse et fini lisse.</p></div>
+<div class="card"><div class="num">04</div><h3>Sablage de planchers</h3><p>Sablage de plancher intérieur pour redonner vie à votre bois franc.</p></div>
+<div class="card"><div class="num">05</div><h3>Lavage à pression</h3><p>Lavage à pression et nettoyage doux de vos surfaces extérieures.</p></div>
+<div class="card"><div class="num">06</div><h3>Fenêtres et gouttières</h3><p>Lavage de fenêtres et de gouttières pour une maison nette, du haut en bas.</p></div>
+</div></div></section>
+
+<section class="alt" id="visualiser"><div class="wrap reveal"><div class="eyebrow">Interactif</div><h2>Essayez une couleur sur le mur</h2>
+<p>Touchez une teinte pour visualiser l'ambiance de votre pièce, puis décrivez votre projet dans la demande de soumission.</p>
+<div class="room" style="margin-top:26px"><div class="wall" id="wall"><strong id="wallName">Bleu doux — ambiance actuelle</strong></div>
+<div class="swatches" id="swatches"></div></div>
+<h2 style="margin-top:48px">Avant / après : glissez le curseur</h2>
+<div class="ba"><div class="after">APRÈS — murs rafraîchis, finition impeccable</div><div class="before" id="before">AVANT — murs fatigués</div>
+<input type="range" id="baRange" min="0" max="100" value="50" aria-label="Comparer avant et après"></div>
+<figcaption>Illustration d'ambiance — le résultat réel dépend de votre projet et de la préparation des surfaces.</figcaption>
+</div></section>
+
+<section class="dark"><div class="wrap reveal"><div class="eyebrow">Le processus</div><h2>Simple, propre, sans surprise</h2>
+<div class="steps">
+<div class="step"><b>1</b><h3>Vous nous décrivez le projet</h3><p>Par téléphone, par message ou avec le formulaire : pièces, surfaces et échéancier souhaité.</p></div>
+<div class="step"><b>2</b><h3>Soumission gratuite</h3><p>Estimation gratuite et sans obligation, adaptée à l'ampleur réelle des travaux.</p></div>
+<div class="step"><b>3</b><h3>Protection et préparation</h3><p>Meubles et surfaces protégés, préparation minutieuse avant la première couche.</p></div>
+<div class="step"><b>4</b><h3>Finition et nettoyage</h3><p>Finition impeccable, chantier propre et respect des délais convenus.</p></div>
+</div></div></section>
+
+<section id="galerie"><div class="wrap reveal"><div class="eyebrow">Galerie d'ambiance</div><h2>Des intérieurs qui respirent à nouveau</h2>
+<p>Photos d'ambiance pour illustrer les types de transformations réalisées — vos photos de projet nous aideront à préparer votre soumission.</p>
+<div class="gal">
+<figure><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=900&q=80" alt="Application de peinture, photo d'ambiance"><figcaption>Photo d'ambiance — peinture intérieure, préparation et application soignées.</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=80" alt="Salon lumineux, photo d'ambiance"><figcaption>Photo d'ambiance — salon rafraîchi, murs lumineux.</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=80" alt="Maison extérieure, photo d'ambiance"><figcaption>Photo d'ambiance — extérieur entretenu, lavage et finition.</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&q=80" alt="Cuisine moderne, photo d'ambiance"><figcaption>Photo d'ambiance — cuisine modernisée, armoires repeintes.</figcaption></figure>
+</div></div></section>
+
+<section class="alt" id="faq"><div class="wrap reveal"><div class="eyebrow">Questions fréquentes</div><h2>Avant de commencer</h2>
+<details><summary>La soumission est-elle vraiment gratuite ?</summary><p>Oui, la soumission est 100 % gratuite et sans obligation. Décrivez votre projet par téléphone au 438-356-1256 ou par message, et on vous revient avec les prochaines étapes.</p></details>
+<details><summary>Quels secteurs desservez-vous ?</summary><p>Montréal, Laval, la Montérégie, les Laurentides et Lanaudière. Confirmez votre ville lors de la demande pour valider la disponibilité.</p></details>
+<details><summary>Protégez-vous les meubles et les planchers ?</summary><p>Oui : protection soignée des meubles et des surfaces fait partie de la préparation, pour un chantier propre du début à la fin.</p></details>
+<details><summary>Pouvez-vous repeindre mes armoires de cuisine ?</summary><p>Oui, la peinture d'armoires fait partie de nos services, tout comme le sablage de planchers si vous voulez transformer la pièce au complet.</p></details>
+<details><summary>Offrez-vous aussi des services extérieurs ?</summary><p>Oui : peinture extérieure, lavage à pression et nettoyage doux, lavage de fenêtres et de gouttières.</p></details>
+</div></section>
+
+<section id="soumission"><div class="wrap reveal"><div class="eyebrow">Soumission gratuite</div><h2>Décrivez votre projet</h2>
+<p>Cochez les services qui vous intéressent : le résumé se construit automatiquement. Pour une réponse rapide, appelez le <a href="tel:+14383561256"><strong>438-356-1256</strong></a> ou écrivez à <a href="mailto:Multiservicesexpert@outlook.com">Multiservicesexpert@outlook.com</a>.</p>
+<form id="quoteForm" style="margin-top:28px">
+<div class="checks" id="checks"></div>
+<div id="summary">Votre résumé de projet apparaîtra ici.</div>
+<label>Nom<input name="nom" autocomplete="name" placeholder="Votre nom"></label>
+<label>Téléphone<input name="tel" type="tel" autocomplete="tel" placeholder="Votre numéro"></label>
+<label>Ville du projet<select name="ville"><option>Montréal</option><option>Laval</option><option>Montérégie (Rive-Sud)</option><option>Laurentides</option><option>Lanaudière</option><option>Autre</option></select></label>
+<label>Détails du projet<textarea name="details" rows="4" placeholder="Pièces, surfaces, échéancier souhaité..."></textarea></label>
+<button class="btn primary" type="submit" style="cursor:pointer">Préparer ma demande</button>
+<p id="formMsg" role="status"></p>
+</form></div></section>
+
+<footer><div class="wrap"><strong style="color:#fff;font-size:20px">Multi Services Expert</strong>
+<p style="margin:12px 0">Votre partenaire de confiance pour tous vos travaux.<br>Montréal · Laval · Montérégie · Laurentides · Lanaudière</p>
+<p><a href="tel:+14383561256">438-356-1256</a> · <a href="mailto:Multiservicesexpert@outlook.com">Multiservicesexpert@outlook.com</a></p>
+<p style="margin-top:16px;font-size:14px">Page de démonstration — photos d'ambiance à titre illustratif.</p></div></footer>
+
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('done')},900)});
+var panels=[
+{t:'Peinture intérieure et extérieure',d:'Rafraîchissez vos murs, modernisez votre intérieur ou repeignez la maison au complet. Travail méticuleux, produits de qualité pour un résultat durable, protection soignée de vos meubles et surfaces, service fiable, propre et personnalisé.',l:['Murs et plafonds','Boiseries et finitions','Intérieur et extérieur']},
+{t:"Peinture d'armoires de cuisine",d:'Donnez une nouvelle vie à votre cuisine sans tout remplacer. Préparation minutieuse des surfaces et fini lisse et uniforme pour des armoires comme neuves.',l:['Préparation complète','Fini lisse et durable','Cuisine transformée']},
+{t:'Sablage de planchers',d:'Sablage de plancher intérieur pour redonner à votre bois franc son éclat d\u2019origine, combinable avec la peinture pour un intérieur comme neuf.',l:['Bois franc ravivé','Travail propre','Combinable avec la peinture']},
+{t:'Lavage et entretien extérieur',d:'Lavage à pression et nettoyage doux, lavage de fenêtres et de gouttières : une maison nette et entretenue, du haut en bas.',l:['Lavage à pression','Nettoyage doux','Fenêtres et gouttières']}];
+var panel=document.getElementById('panel');
+function showPanel(i){var p=panels[i];panel.innerHTML='<h3>'+p.t+'</h3><p>'+p.d+'</p><ul style="margin:14px 0 0 20px">'+p.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});b.classList.add('on');showPanel(+b.dataset.p)})});
+showPanel(0);
+var colors=[['Bleu doux','#dbe7f2'],['Blanc cassé','#f6f1e7'],['Gris perle','#d9dde2'],['Vert sauge','#c9d6c5'],['Terracotta','#e0a184'],['Bleu nuit','#274b73'],['Jaune soleil','#f3d98b'],['Rose poudré','#ecd3d3']];
+var sw=document.getElementById('swatches'),wall=document.getElementById('wall'),wn=document.getElementById('wallName');
+colors.forEach(function(c){var b=document.createElement('button');b.className='sw';b.style.background=c[1];b.title=c[0];b.setAttribute('aria-label',c[0]);b.addEventListener('click',function(){wall.style.background=c[1];wn.textContent=c[0]+' — ambiance choisie'});sw.appendChild(b)});
+document.getElementById('baRange').addEventListener('input',function(e){document.getElementById('before').style.clipPath='inset(0 '+(100-e.target.value)+'% 0 0)'});
+var services=['Peinture intérieure','Peinture extérieure',"Peinture d'armoires",'Sablage de planchers','Lavage à pression','Fenêtres et gouttières'];
+var checks=document.getElementById('checks'),summary=document.getElementById('summary');
+services.forEach(function(s){var l=document.createElement('label');l.innerHTML='<input type="checkbox" value="'+s+'"> '+s;checks.appendChild(l)});
+checks.addEventListener('change',function(){var sel=[].slice.call(checks.querySelectorAll('input:checked')).map(function(i){return i.value});
+summary.textContent=sel.length?('Votre projet : '+sel.join(', ')+'. Soumission gratuite — appelez le 438-356-1256 pour confirmer les détails.'):'Votre résumé de projet apparaîtra ici.'});
+document.getElementById('quoteForm').addEventListener('submit',function(e){e.preventDefault();
+document.getElementById('formMsg').textContent='Merci ! Cette page de démonstration ne transmet pas encore le formulaire. Pour joindre Multi Services Expert dès maintenant : 438-356-1256 ou Multiservicesexpert@outlook.com.'});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in')})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script></body></html>
