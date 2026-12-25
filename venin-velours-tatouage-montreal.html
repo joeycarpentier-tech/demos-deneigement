@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tatouage Venin &amp; Velours — Studio privé à Montréal (Plateau)</title>
+<meta name="description" content="Tatouage Venin & Velours, studio privé sur rendez-vous au 4529 rue Clark #411, Montréal. Flash, custom, blackwork. Réservation par message direct à l'artiste.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#0a0608; --noir2:#120a0e; --bordeaux:#5c1220; --velours:#7a1e2e; --velours2:#93283c;
+  --creme:#f3e9e2; --creme2:#d8c4bb; --or:#c9a86a; --ligne:rgba(243,233,226,.14);
+  --carte:#160d12;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--noir);color:var(--creme);font-family:'Manrope',sans-serif;line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:calc(100% - 40px);max-width:1180px;margin:0 auto}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.08}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.68rem;font-weight:800;color:var(--or)}
+.btn{display:inline-block;padding:15px 28px;border-radius:999px;font-weight:800;font-size:.86rem;letter-spacing:.04em;text-decoration:none;transition:.25s;border:1px solid transparent;cursor:pointer;font-family:'Manrope',sans-serif}
+.btn-velours{background:linear-gradient(135deg,var(--velours2),var(--bordeaux));color:var(--creme);box-shadow:0 14px 34px rgba(122,30,46,.4)}
+.btn-velours:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(122,30,46,.55)}
+.btn-ghost{border-color:rgba(243,233,226,.35);color:var(--creme);background:rgba(10,6,8,.35)}
+.btn-ghost:hover{border-color:var(--or);color:var(--or)}
+
+/* ---------- Loading velours ---------- */
+#loader{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at 50% 42%,#2a0d16 0%,var(--noir) 68%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .8s ease,visibility .8s;padding:20px;text-align:center}
+#loader.done{opacity:0;visibility:hidden}
+.loader-mono{width:96px;height:96px;border:1px solid rgba(201,168,106,.55);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--creme);position:relative;animation:pulse 2.2s ease-in-out infinite}
+.loader-mono::after{content:"";position:absolute;inset:8px;border:1px solid rgba(147,40,60,.7);border-radius:50%}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+#loader .l-nom{font-family:'Cormorant Garamond',serif;font-size:clamp(1.7rem,6vw,2.6rem);letter-spacing:.06em}
+#loader .l-nom em{color:var(--velours2);font-style:italic}
+#loader .l-sous{letter-spacing:.34em;text-transform:uppercase;font-size:.64rem;color:var(--creme2)}
+.loader-barre{width:min(240px,70vw);height:2px;background:rgba(243,233,226,.15);overflow:hidden;border-radius:2px}
+.loader-barre span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--velours),var(--or));animation:remplir 1.6s ease forwards}
+@keyframes remplir{to{width:100%}}
+
+/* ---------- Navigation ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:100;transition:.3s}
+header.scrolled{background:rgba(10,6,8,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0}
+.logo{text-decoration:none;display:flex;align-items:center;gap:13px}
+.logo-mono{width:44px;height:44px;flex:0 0 44px;border:1px solid rgba(201,168,106,.6);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.05rem}
+.logo-txt{line-height:1.15}
+.logo-txt strong{font-family:'Cormorant Garamond',serif;font-size:1.28rem;font-weight:600;letter-spacing:.03em;display:block}
+.logo-txt small{letter-spacing:.28em;text-transform:uppercase;font-size:.56rem;color:var(--creme2)}
+.nav-liens{display:flex;gap:30px;align-items:center}
+.nav-liens a{text-decoration:none;font-size:.84rem;font-weight:700;letter-spacing:.05em;color:var(--creme2);transition:.2s}
+.nav-liens a:hover{color:var(--creme)}
+.nav-cta{padding:11px 22px;font-size:.8rem}
+.burger{display:none;background:none;border:1px solid var(--ligne);border-radius:10px;width:46px;height:46px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:20px;height:2px;background:var(--creme)}
+.menu-mobile{display:none;padding:8px 0 24px;flex-direction:column;gap:4px}
+.menu-mobile a{text-decoration:none;padding:13px 4px;border-bottom:1px solid var(--ligne);font-weight:700}
+.menu-mobile.open{display:flex}
+@media(max-width:880px){.nav-liens{display:none}.burger{display:flex}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:150px 0 90px;background:radial-gradient(ellipse 70% 55% at 78% 30%,rgba(122,30,46,.5),transparent 65%),radial-gradient(ellipse 55% 45% at 8% 88%,rgba(92,18,32,.45),transparent 65%),linear-gradient(160deg,#160a10 0%,var(--noir) 60%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(243,233,226,.05) 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+.hero-in{position:relative;z-index:2}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(3rem,8.5vw,6.2rem);margin:20px 0 8px}
+.hero h1 em{font-style:italic;color:var(--velours2)}
+.hero h1 .or{color:var(--or)}
+.hero-sous{font-size:clamp(1rem,2.4vw,1.16rem);color:var(--creme2);max-width:540px;margin:18px 0 34px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-faits{display:flex;gap:0;margin-top:48px;border-top:1px solid var(--ligne);flex-wrap:wrap}
+.hero-faits div{padding:18px 28px 4px 0;margin-right:28px}
+.hero-faits strong{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:600;display:block;line-height:1.15}
+.hero-faits small{letter-spacing:.16em;text-transform:uppercase;font-size:.62rem;color:var(--creme2)}
+.hero-photo{position:relative}
+.hero-photo .cadre{border-radius:200px 200px 22px 22px;overflow:hidden;border:1px solid rgba(201,168,106,.4);box-shadow:0 40px 90px rgba(0,0,0,.65)}
+.hero-photo img{height:560px;width:100%;object-fit:cover;filter:saturate(.82) contrast(1.05)}
+.hero-badge{position:absolute;left:-24px;bottom:36px;background:rgba(18,10,14,.92);border:1px solid rgba(201,168,106,.45);border-radius:16px;padding:16px 20px;backdrop-filter:blur(8px);max-width:260px}
+.hero-badge strong{font-family:'Cormorant Garamond',serif;font-size:1.2rem;display:block;line-height:1.2}
+.hero-badge small{color:var(--creme2);font-size:.78rem}
+@media(max-width:920px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero-photo img{height:420px}
+  .hero-badge{left:16px}
+  .hero{padding-top:128px}
+}
+
+/* ---------- Bandeau ---------- */
+.bandeau{border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);background:var(--bordeaux);overflow:hidden;padding:14px 0}
+.bandeau-piste{display:flex;gap:48px;white-space:nowrap;animation:defiler 30s linear infinite;width:max-content}
+.bandeau-piste span{font-family:'Cormorant Garamond',serif;font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase}
+.bandeau-piste i{color:var(--or);font-style:normal}
+@keyframes defiler{to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+section{padding:104px 0}
+.sec-tete{max-width:720px;margin-bottom:54px}
+.sec-tete h2{font-size:clamp(2.3rem,5.5vw,3.7rem);margin:16px 0 16px}
+.sec-tete h2 em{font-style:italic;color:var(--velours2)}
+.sec-tete p{color:var(--creme2)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* Styles / services */
+.onglets{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.onglet{background:transparent;border:1px solid var(--ligne);color:var(--creme2);padding:12px 24px;border-radius:999px;font-family:'Manrope',sans-serif;font-weight:800;font-size:.85rem;cursor:pointer;transition:.25s}
+.onglet:hover{border-color:var(--or);color:var(--creme)}
+.onglet.actif{background:linear-gradient(135deg,var(--velours2),var(--bordeaux));border-color:transparent;color:var(--creme)}
+.style-panneau{display:none;grid-template-columns:1fr 1fr;gap:52px;align-items:center;background:var(--carte);border:1px solid var(--ligne);border-radius:26px;padding:clamp(26px,4.5vw,52px)}
+.style-panneau.actif{display:grid;animation:fondu .5s ease}
+@keyframes fondu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.style-panneau img{height:400px;width:100%;object-fit:cover;border-radius:18px;filter:saturate(.85)}
+.style-panneau h3{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:14px}
+.style-panneau h3 em{font-style:italic;color:var(--velours2)}
+.style-panneau p{color:var(--creme2);margin-bottom:16px}
+.style-liste{list-style:none;margin:20px 0 28px;display:grid;gap:11px}
+.style-liste li{padding-left:28px;position:relative;color:var(--creme)}
+.style-liste li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:1px;background:var(--or)}
+@media(max-width:840px){.style-panneau{grid-template-columns:1fr}.style-panneau img{height:280px}}
+
+/* Galerie */
+#galerie{background:linear-gradient(180deg,var(--noir) 0%,#150a10 50%,var(--noir) 100%)}
+.note-ambiance{display:inline-block;border:1px dashed rgba(201,168,106,.55);color:var(--or);border-radius:999px;padding:9px 18px;font-size:.78rem;font-weight:700;letter-spacing:.03em;margin-bottom:30px}
+.filtres{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filtre{background:transparent;border:1px solid var(--ligne);color:var(--creme2);padding:10px 20px;border-radius:999px;font-family:'Manrope',sans-serif;font-weight:700;font-size:.82rem;cursor:pointer;transition:.25s}
+.filtre.actif{background:var(--creme);color:var(--noir);border-color:var(--creme)}
+.grille-galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g-item{position:relative;border-radius:18px;overflow:hidden;cursor:pointer;border:1px solid var(--ligne);background:var(--carte)}
+.g-item img{height:330px;width:100%;object-fit:cover;filter:saturate(.8) contrast(1.05);transition:transform .6s ease}
+.g-item:hover img{transform:scale(1.06)}
+.g-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;background:linear-gradient(transparent,rgba(10,6,8,.94))}
+.g-item figcaption strong{font-family:'Cormorant Garamond',serif;font-size:1.3rem;display:block;line-height:1.15}
+.g-item figcaption small{color:var(--creme2);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}
+.g-item.masque{display:none}
+@media(max-width:900px){.grille-galerie{grid-template-columns:repeat(2,1fr)}.g-item img{height:260px}}
+@media(max-width:560px){.grille-galerie{grid-template-columns:1fr}.g-item img{height:300px}}
+#lightbox{position:fixed;inset:0;z-index:150;background:rgba(6,3,5,.94);display:none;align-items:center;justify-content:center;padding:24px}
+#lightbox.open{display:flex}
+#lightbox figure{max-width:860px;width:100%}
+#lightbox img{max-height:76vh;width:100%;object-fit:contain;border-radius:16px}
+#lightbox figcaption{text-align:center;color:var(--creme2);margin-top:16px;font-size:.9rem}
+.lb-fermer{position:absolute;top:22px;right:22px;width:48px;height:48px;border-radius:50%;border:1px solid var(--ligne);background:rgba(18,10,14,.9);color:var(--creme);font-size:1.2rem;cursor:pointer}
+
+/* Artistes */
+.grille-artistes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.artiste{background:var(--carte);border:1px solid var(--ligne);border-radius:22px;padding:34px 26px;transition:.3s;position:relative;overflow:hidden}
+.artiste::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--bordeaux),var(--velours2),var(--or))}
+.artiste:hover{transform:translateY(-6px);border-color:rgba(201,168,106,.5)}
+.artiste-mono{width:74px;height:74px;border-radius:50%;border:1px solid rgba(201,168,106,.55);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin-bottom:20px;background:radial-gradient(circle at 35% 30%,rgba(147,40,60,.55),rgba(92,18,32,.25))}
+.artiste h3{font-size:1.65rem;margin-bottom:6px}
+.artiste .spec{color:var(--or);font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+.artiste p{color:var(--creme2);font-size:.92rem;margin-bottom:22px}
+.artiste a.lien-dm{font-weight:800;font-size:.85rem;color:var(--creme);text-decoration:none;border-bottom:1px solid var(--velours2);padding-bottom:3px}
+.artiste a.lien-dm:hover{color:var(--or)}
+@media(max-width:1020px){.grille-artistes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grille-artistes{grid-template-columns:1fr}}
+
+/* Processus */
+#processus{background:radial-gradient(ellipse 60% 50% at 85% 10%,rgba(92,18,32,.4),transparent 65%),var(--noir2)}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.etape{border:1px solid var(--ligne);border-radius:22px;padding:32px 26px;background:rgba(22,13,18,.75)}
+.etape .num{font-family:'Cormorant Garamond',serif;font-size:3rem;color:transparent;-webkit-text-stroke:1px var(--or);line-height:1;margin-bottom:18px}
+.etape h3{font-size:1.45rem;margin-bottom:10px}
+.etape p{color:var(--creme2);font-size:.92rem}
+@media(max-width:1020px){.etapes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.etapes{grid-template-columns:1fr}}
+.encadre-dm{margin-top:34px;border:1px solid rgba(201,168,106,.45);border-radius:22px;padding:clamp(26px,4vw,42px);display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(120deg,rgba(92,18,32,.5),rgba(22,13,18,.9))}
+.encadre-dm h3{font-size:clamp(1.6rem,3.5vw,2.2rem);margin-bottom:8px}
+.encadre-dm p{color:var(--creme2);max-width:560px}
+
+/* Studio / infos */
+.studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.studio-photo{border-radius:24px;overflow:hidden;border:1px solid var(--ligne)}
+.studio-photo img{height:500px;width:100%;object-fit:cover;filter:saturate(.85)}
+.infos-liste{display:grid;gap:0;margin-top:28px}
+.infos-liste div{display:flex;justify-content:space-between;gap:24px;padding:17px 0;border-bottom:1px solid var(--ligne);flex-wrap:wrap}
+.infos-liste dt{letter-spacing:.18em;text-transform:uppercase;font-size:.68rem;font-weight:800;color:var(--or);padding-top:4px}
+.infos-liste dd{font-weight:700;text-align:right}
+.infos-liste dd a{text-decoration:none;border-bottom:1px solid var(--velours2)}
+@media(max-width:880px){.studio-grid{grid-template-columns:1fr}.studio-photo img{height:340px}.infos-liste dd{text-align:left}}
+
+/* FAQ */
+.faq-liste{max-width:840px}
+.faq{border-bottom:1px solid var(--ligne)}
+.faq button{width:100%;background:none;border:none;color:var(--creme);font-family:'Manrope',sans-serif;font-size:1.02rem;font-weight:800;text-align:left;padding:24px 44px 24px 0;cursor:pointer;position:relative}
+.faq button::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--or);transition:.3s}
+.faq.open button::after{transform:translateY(-50%) rotate(45deg)}
+.faq-reponse{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-reponse p{color:var(--creme2);padding:0 44px 26px 0;max-width:720px}
+
+/* Formulaire */
+#demande{background:radial-gradient(ellipse 55% 45% at 10% 90%,rgba(92,18,32,.45),transparent 65%),var(--noir2)}
+.form-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.form-carte{background:var(--carte);border:1px solid var(--ligne);border-radius:26px;padding:clamp(26px,4vw,44px)}
+.champ{margin-bottom:20px}
+.champ label{display:block;font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--creme2);margin-bottom:9px}
+.champ input,.champ select,.champ textarea{width:100%;background:#0e080c;border:1px solid var(--ligne);border-radius:13px;padding:15px 17px;color:var(--creme);font-family:'Manrope',sans-serif;font-size:.96rem;outline:none;transition:.2s}
+.champ input:focus,.champ select:focus,.champ textarea:focus{border-color:var(--velours2)}
+.champ textarea{min-height:128px;resize:vertical}
+.deux-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:920px){.form-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.deux-col{grid-template-columns:1fr}}
+.form-note{font-size:.82rem;color:var(--creme2);margin-top:16px}
+#form-succes{display:none;border:1px solid rgba(201,168,106,.55);border-radius:16px;padding:22px;margin-top:20px;background:rgba(92,18,32,.3)}
+#form-succes strong{font-family:'Cormorant Garamond',serif;font-size:1.4rem;display:block;margin-bottom:6px}
+#form-succes p{color:var(--creme2);font-size:.92rem}
+.preparer{list-style:none;display:grid;gap:16px;margin-top:30px}
+.preparer li{display:flex;gap:16px;align-items:flex-start;color:var(--creme2)}
+.preparer li strong{color:var(--creme)}
+.preparer .pastille{flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(201,168,106,.55);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;color:var(--or)}
+
+/* Pied de page */
+footer{border-top:1px solid var(--ligne);padding:70px 0 40px;background:#070405}
+.pied-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px;margin-bottom:52px}
+.pied-grid h4{letter-spacing:.24em;text-transform:uppercase;font-size:.68rem;color:var(--or);margin-bottom:18px}
+.pied-grid a{display:block;text-decoration:none;color:var(--creme2);padding:5px 0;font-size:.94rem}
+.pied-grid a:hover{color:var(--creme)}
+.pied-grid p{color:var(--creme2);font-size:.94rem;max-width:360px}
+.pied-bas{border-top:1px solid var(--ligne);padding-top:26px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--creme2);font-size:.82rem}
+@media(max-width:840px){.pied-grid{grid-template-columns:1fr}}
+.cta-flottant{position:fixed;right:20px;bottom:20px;z-index:90;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+@media(max-width:560px){.cta-flottant{left:20px;right:20px;text-align:center}section{padding:76px 0}}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="loader-mono">V&amp;V</div>
+  <div class="l-nom">Venin <em>&amp;</em> Velours</div>
+  <div class="l-sous">Tatouage · Montréal</div>
+  <div class="loader-barre"><span></span></div>
+</div>
+
+<header id="entete">
+  <div class="wrap">
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="logo" href="#accueil">
+        <span class="logo-mono">V&amp;V</span>
+        <span class="logo-txt"><strong>Venin &amp; Velours</strong><small>Tatouage · Montréal</small></span>
+      </a>
+      <div class="nav-liens">
+        <a href="#styles">Styles</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#artistes">Artistes</a>
+        <a href="#processus">Réservation</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-velours nav-cta" href="#demande">Demander un projet</a>
+      </div>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+    </nav>
+    <div class="menu-mobile" id="menu-mobile">
+      <a href="#styles">Styles</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#artistes">Artistes</a>
+      <a href="#processus">Réservation</a>
+      <a href="#faq">FAQ</a>
+      <a href="#demande">Demander un projet</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="wrap hero-in">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Studio privé · Plateau, Montréal</p>
+        <h1>Le venin<br>dans le <em>velours</em><span class="or">.</span></h1>
+        <p class="hero-sous">Tatouage Venin &amp; Velours est un studio privé sur rendez-vous, au cœur du Plateau. Flash, pièces sur mesure et blackwork — chaque projet commence par un message direct à l'artiste de votre choix.</p>
+        <div class="hero-actions">
+          <a class="btn btn-velours" href="#demande">Préparer ma demande</a>
+          <a class="btn btn-ghost" href="#artistes">Découvrir les artistes</a>
+        </div>
+        <div class="hero-faits">
+          <div><strong>Sur rendez-vous</strong><small>Studio privé</small></div>
+          <div><strong>Rue Clark</strong><small>Plateau, Montréal</small></div>
+          <div><strong>Par DM</strong><small>Directement à l'artiste</small></div>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="cadre">
+          <img src="https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance — tatouage en cours de réalisation">
+        </div>
+        <div class="hero-badge">
+          <strong>4529 rue Clark #411</strong>
+          <small>Montréal — visites sur rendez-vous seulement. Photo d'ambiance, à titre d'exemple.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bandeau" aria-hidden="true">
+  <div class="bandeau-piste" id="bandeau-piste">
+    <span>Flash <i>·</i></span><span>Custom <i>·</i></span><span>Blackwork <i>·</i></span><span>Dark work <i>·</i></span><span>Studio privé <i>·</i></span><span>Sur rendez-vous <i>·</i></span><span>Plateau, Montréal <i>·</i></span>
+  </div>
+</div>
+
+<!-- STYLES -->
+<section id="styles">
+  <div class="wrap">
+    <div class="sec-tete reveal">
+      <p class="eyebrow">Styles &amp; services</p>
+      <h2>Trois façons de porter <em>la marque</em></h2>
+      <p>Du flash prêt à tatouer à la pièce entièrement dessinée pour vous, en passant par le noir profond du blackwork. Choisissez une direction — l'artiste fera le reste avec vous, en message direct.</p>
+    </div>
+    <div class="onglets reveal" role="tablist" aria-label="Styles de tatouage">
+      <button class="onglet actif" data-panneau="pan-flash" role="tab">Flash</button>
+      <button class="onglet" data-panneau="pan-custom" role="tab">Custom / sur mesure</button>
+      <button class="onglet" data-panneau="pan-black" role="tab">Blackwork &amp; dark work</button>
+    </div>
+
+    <article class="style-panneau actif" id="pan-flash">
+      <img src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance — planche de motifs flash">
+      <div>
+        <p class="eyebrow">Prêt à tatouer</p>
+        <h3>Le <em>flash</em></h3>
+        <p>Des motifs dessinés par les artistes, prêts à être tatoués. Le flash, c'est le coup de cœur assumé : vous repérez un dessin publié par l'artiste, vous lui écrivez, et la pièce devient vôtre.</p>
+        <ul class="style-liste">
+          <li>Motifs publiés sur les réseaux des artistes</li>
+          <li>Idéal pour une première pièce ou un ajout spontané</li>
+          <li>Emplacement et taille discutés avec l'artiste</li>
+        </ul>
+        <a class="btn btn-velours" href="#demande">Demander un flash</a>
+      </div>
+    </article>
+
+    <article class="style-panneau" id="pan-custom">
+      <img src="https://images.unsplash.com/photo-1562962230-16e4623d36e6?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance — dessin d'une pièce sur mesure">
+      <div>
+        <p class="eyebrow">Dessiné pour vous</p>
+        <h3>Le <em>custom</em></h3>
+        <p>Une idée, une image, un symbole qui vous suit depuis longtemps ? La pièce sur mesure est dessinée à partir de votre projet, de l'emplacement choisi et de l'univers de l'artiste.</p>
+        <ul class="style-liste">
+          <li>Projet décrit en message direct, références à l'appui</li>
+          <li>Composition pensée pour votre corps et l'emplacement</li>
+          <li>Échange avec l'artiste avant le rendez-vous</li>
+        </ul>
+        <a class="btn btn-velours" href="#demande">Décrire mon projet</a>
+      </div>
+    </article>
+
+    <article class="style-panneau" id="pan-black">
+      <img src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance — tatouage noir et ombrages sombres">
+      <div>
+        <p class="eyebrow">Noir profond</p>
+        <h3>Blackwork <em>&amp; dark work</em></h3>
+        <p>Le noir comme matière : contrastes francs, ombrages sombres, pièces qui assument leur part d'ombre. C'est notamment l'univers de Denis, spécialisé en dark &amp; black work.</p>
+        <ul class="style-liste">
+          <li>Encres noires, contrastes et textures sombres</li>
+          <li>Petites pièces comme grands projets</li>
+          <li>Direction artistique discutée directement avec l'artiste</li>
+        </ul>
+        <a class="btn btn-velours" href="#demande">Parler d'un projet noir</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="wrap">
+    <div class="sec-tete reveal">
+      <p class="eyebrow">Galerie</p>
+      <h2>L'ambiance <em>du studio</em></h2>
+      <p>Un avant-goût de l'univers : noir, bordeaux, gestes précis. Pour voir les vraies pièces et les flashs disponibles, suivez le studio et ses artistes sur Instagram et Facebook.</p>
+    </div>
+    <p class="note-ambiance">Exemples d'ambiance seulement — ces images ne sont pas les œuvres du studio ni de ses artistes.</p>
+    <div class="filtres reveal" aria-label="Filtrer la galerie d'ambiance">
+      <button class="filtre actif" data-filtre="tout">Tout</button>
+      <button class="filtre" data-filtre="studio">Le studio</button>
+      <button class="filtre" data-filtre="noir">Noir &amp; ombre</button>
+      <button class="filtre" data-filtre="detail">Détails</button>
+    </div>
+    <div class="grille-galerie reveal" id="grille-galerie">
+      <figure class="g-item" data-cat="studio">
+        <img src="https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=900&q=80" alt="Exemple d'ambiance — séance de tatouage">
+        <figcaption><small>Ambiance · Studio</small><strong>La séance</strong></figcaption>
+      </figure>
+      <figure class="g-item" data-cat="noir">
+        <img src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=900&q=80" alt="Exemple d'ambiance — noir et ombrages">
+        <figcaption><small>Ambiance · Noir</small><strong>Noir &amp; ombre</strong></figcaption>
+      </figure>
+      <figure class="g-item" data-cat="detail">
+        <img src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=900&q=80" alt="Exemple d'ambiance — motifs et dessins">
+        <figcaption><small>Ambiance · Détails</small><strong>Motifs</strong></figcaption>
+      </figure>
+      <figure class="g-item" data-cat="studio">
+        <img src="https://images.unsplash.com/photo-1562962230-16e4623d36e6?auto=format&fit=crop&w=900&q=80" alt="Exemple d'ambiance — travail de l'artiste">
+        <figcaption><small>Ambiance · Studio</small><strong>Le geste</strong></figcaption>
+      </figure>
+      <figure class="g-item" data-cat="detail">
+        <img src="https://images.unsplash.com/photo-1542727365-19732a80dcfd?auto=format&fit=crop&w=900&q=80" alt="Exemple d'ambiance — détail de tatouage">
+        <figcaption><small>Ambiance · Détails</small><strong>Précision</strong></figcaption>
+      </figure>
+      <figure class="g-item" data-cat="noir">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80" alt="Exemple d'ambiance — portrait et tatouage">
+        <figcaption><small>Ambiance · Noir</small><strong>Porter la pièce</strong></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div id="lightbox" role="dialog" aria-label="Image agrandie">
+  <button class="lb-fermer" id="lb-fermer" aria-label="Fermer">×</button>
+  <figure>
+    <img id="lb-img" src="" alt="">
+    <figcaption id="lb-legende"></figcaption>
+  </figure>
+</div>
+
+<!-- ARTISTES -->
+<section id="artistes">
+  <div class="wrap">
+    <div class="sec-tete reveal">
+      <p class="eyebrow">Les artistes</p>
+      <h2>Quatre mains, <em>un même velours</em></h2>
+      <p>Chaque artiste gère ses propres rendez-vous : la réservation se fait par message direct à la personne dont l'univers vous parle. Parcourez leurs portfolios sur les réseaux du studio.</p>
+    </div>
+    <div class="grille-artistes reveal">
+      <article class="artiste">
+        <div class="artiste-mono">VV</div>
+        <h3>Victoria Velours</h3>
+        <p class="spec">Artiste du studio</p>
+        <p>Le nom derrière le velours. Découvrez son travail et ses flashs sur les réseaux, puis écrivez-lui directement pour un projet.</p>
+        <a class="lien-dm" href="https://instagram.com/veninetvelours" target="_blank" rel="noopener">Écrire en DM via Instagram</a>
+      </article>
+      <article class="artiste">
+        <div class="artiste-mono">D</div>
+        <h3>Denis</h3>
+        <p class="spec">Dark &amp; black work</p>
+        <p>Spécialisé en dark &amp; black work : le noir profond, les contrastes francs et les pièces qui assument leur ombre.</p>
+        <a class="lien-dm" href="https://instagram.com/veninetvelours" target="_blank" rel="noopener">Écrire en DM via Instagram</a>
+      </article>
+      <article class="artiste">
+        <div class="artiste-mono">SH</div>
+        <h3>Shin-Hye</h3>
+        <p class="spec">Artiste du studio</p>
+        <p>Découvrez son portfolio et ses pièces récentes sur les réseaux du studio, puis contactez-la directement pour réserver.</p>
+        <a class="lien-dm" href="https://instagram.com/veninetvelours" target="_blank" rel="noopener">Écrire en DM via Instagram</a>
+      </article>
+      <article class="artiste">
+        <div class="artiste-mono">AB</div>
+        <h3>Aimee Boucher</h3>
+        <p class="spec">Artiste du studio</p>
+        <p>Découvrez son portfolio et ses flashs sur les réseaux du studio, puis écrivez-lui directement pour discuter d'un projet.</p>
+        <a class="lien-dm" href="https://instagram.com/veninetvelours" target="_blank" rel="noopener">Écrire en DM via Instagram</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSUS -->
+<section id="processus">
+  <div class="wrap">
+    <div class="sec-tete reveal">
+      <p class="eyebrow">Réservation</p>
+      <h2>Comment ça <em>se passe</em></h2>
+      <p>Pas de comptoir, pas de file d'attente : un studio privé, et une conversation directe avec votre artiste, du premier message au rendez-vous.</p>
+    </div>
+    <div class="etapes reveal">
+      <article class="etape">
+        <div class="num">01</div>
+        <h3>Choisissez votre artiste</h3>
+        <p>Parcourez les portfolios sur Instagram et Facebook, puis repérez l'univers qui correspond à votre projet : flash, custom ou blackwork.</p>
+      </article>
+      <article class="etape">
+        <div class="num">02</div>
+        <h3>Écrivez en DM</h3>
+        <p>La réservation se fait par message direct à l'artiste. Décrivez votre idée, l'emplacement visé et la taille approximative.</p>
+      </article>
+      <article class="etape">
+        <div class="num">03</div>
+        <h3>Échangez sur le projet</h3>
+        <p>Références, direction artistique, disponibilités : vous convenez des détails directement avec l'artiste, qui vous confirme les modalités.</p>
+      </article>
+      <article class="etape">
+        <div class="num">04</div>
+        <h3>Rendez-vous au studio</h3>
+        <p>Le jour venu, on vous accueille au studio privé du 4529 rue Clark #411, à Montréal — sur rendez-vous seulement.</p>
+      </article>
+    </div>
+    <div class="encadre-dm reveal">
+      <div>
+        <h3>Prêt à écrire à votre artiste ?</h3>
+        <p>Préparez votre demande ci-dessous pour rassembler vos idées, puis envoyez-la en message direct via Instagram ou Facebook. C'est là que la réservation se confirme.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-velours" href="https://instagram.com/veninetvelours" target="_blank" rel="noopener">Instagram @veninetvelours</a>
+        <a class="btn btn-ghost" href="https://facebook.com/785294208009386" target="_blank" rel="noopener">Page Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDIO -->
+<section id="studio">
+  <div class="wrap">
+    <div class="studio-grid">
+      <div class="studio-photo reveal">
+        <img src="https://images.unsplash.com/photo-1542727365-19732a80dcfd?auto=format&fit=crop&w=1100&q=80" alt="Exemple d'ambiance — intérieur sombre et feutré">
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">Le studio</p>
+        <h2 class="serif" style="font-size:clamp(2.3rem,5.5vw,3.7rem);margin:16px 0">Un écrin privé, <em style="font-style:italic;color:var(--velours2)">rue Clark</em></h2>
+        <p style="color:var(--creme2)">Venin &amp; Velours reçoit sur rendez-vous seulement, dans un studio privé du Plateau. L'adresse exacte de votre rendez-vous vous est confirmée par votre artiste — on se présente à l'heure convenue, projet en tête et esprit tranquille.</p>
+        <dl class="infos-liste">
+          <div><dt>Adresse</dt><dd>4529 rue Clark #411, Montréal</dd></div>
+          <div><dt>Quartier</dt><dd>Plateau, Montréal</dd></div>
+          <div><dt>Accès</dt><dd>Studio privé, sur rendez-vous seulement</dd></div>
+          <div><dt>Réservation</dt><dd>Message direct à l'artiste</dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://instagram.com/veninetvelours" target="_blank" rel="noopener">@veninetvelours</a></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://facebook.com/785294208009386" target="_blank" rel="noopener">Tatouage Venin &amp; Velours</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-tete reveal">
+      <p class="eyebrow">Questions fréquentes</p>
+      <h2>Avant de <em>vous lancer</em></h2>
+    </div>
+    <div class="faq-liste reveal">
+      <div class="faq">
+        <button type="button">Comment réserver un rendez-vous ?</button>
+        <div class="faq-reponse"><p>La réservation se fait par message direct à l'artiste de votre choix, via Instagram ou Facebook. Décrivez votre projet — idée, emplacement, taille approximative et références si vous en avez — et l'artiste vous répondra avec ses disponibilités et les modalités.</p></div>
+      </div>
+      <div class="faq">
+        <button type="button">Puis-je passer au studio sans rendez-vous ?</button>
+        <div class="faq-reponse"><p>Non : Venin &amp; Velours est un studio privé qui reçoit sur rendez-vous seulement, au 4529 rue Clark #411, à Montréal. Écrivez d'abord à votre artiste pour convenir d'un moment.</p></div>
+      </div>
+      <div class="faq">
+        <button type="button">Flash ou pièce sur mesure, quelle différence ?</button>
+        <div class="faq-reponse"><p>Le flash est un motif déjà dessiné par l'artiste, prêt à tatouer — parfait pour un coup de cœur. Le custom est dessiné à partir de votre idée, de vos références et de l'emplacement choisi. Dans les deux cas, tout se discute en message direct avec l'artiste.</p></div>
+      </div>
+      <div class="faq">
+        <button type="button">Que dois-je inclure dans mon premier message ?</button>
+        <div class="faq-reponse"><p>Une description claire du projet, l'emplacement sur le corps, la taille approximative, vos références visuelles si vous en avez, et vos disponibilités générales. Plus votre demande est précise, plus l'échange avec l'artiste sera simple.</p></div>
+      </div>
+      <div class="faq">
+        <button type="button">Qui fait du blackwork au studio ?</button>
+        <div class="faq-reponse"><p>Denis est spécialisé en dark &amp; black work. Pour les autres styles, parcourez les portfolios de Victoria Velours, Shin-Hye et Aimee Boucher sur les réseaux du studio afin de trouver l'univers qui vous correspond.</p></div>
+      </div>
+      <div class="faq">
+        <button type="button">Comment se confirment les détails du rendez-vous ?</button>
+        <div class="faq-reponse"><p>Directement avec votre artiste, en message privé : date, heure, préparation et modalités vous sont confirmées par la personne qui réalisera votre pièce. Aucune réservation n'est confirmée tant que l'artiste ne vous l'a pas écrit.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMANDE -->
+<section id="demande">
+  <div class="wrap">
+    <div class="form-grid">
+      <div class="reveal">
+        <p class="eyebrow">Demande de projet</p>
+        <h2 class="serif" style="font-size:clamp(2.3rem,5.5vw,3.7rem);margin:16px 0">Préparez votre <em style="font-style:italic;color:var(--velours2)">premier message</em></h2>
+        <p style="color:var(--creme2)">Rassemblez ici les éléments de votre projet : vous aurez tout en main pour écrire à votre artiste en message direct, là où la réservation se confirme réellement.</p>
+        <ul class="preparer">
+          <li><span class="pastille">1</span><span><strong>L'idée.</strong> Ce que vous voulez porter, en quelques mots.</span></li>
+          <li><span class="pastille">2</span><span><strong>L'emplacement et la taille.</strong> Approximatifs, c'est suffisant pour commencer.</span></li>
+          <li><span class="pastille">3</span><span><strong>Les références.</strong> Images d'inspiration à joindre à votre DM.</span></li>
+          <li><span class="pastille">4</span><span><strong>Vos disponibilités.</strong> Les moments qui vous conviennent en général.</span></li>
+        </ul>
+      </div>
+      <div class="form-carte reveal">
+        <form id="form-projet" novalidate>
+          <div class="deux-col">
+            <div class="champ">
+              <label for="f-nom">Votre nom</label>
+              <input id="f-nom" name="nom" type="text" autocomplete="name" placeholder="Prénom et nom" required>
+            </div>
+            <div class="champ">
+              <label for="f-contact">Votre Instagram ou courriel</label>
+              <input id="f-contact" name="contact" type="text" placeholder="@votrecompte" required>
+            </div>
+          </div>
+          <div class="deux-col">
+            <div class="champ">
+              <label for="f-artiste">Artiste souhaité</label>
+              <select id="f-artiste" name="artiste">
+                <option>Victoria Velours</option>
+                <option>Denis — dark &amp; black work</option>
+                <option>Shin-Hye</option>
+                <option>Aimee Boucher</option>
+                <option>Pas encore décidé</option>
+              </select>
+            </div>
+            <div class="champ">
+              <label for="f-style">Type de projet</label>
+              <select id="f-style" name="style">
+                <option>Flash</option>
+                <option>Custom / sur mesure</option>
+                <option>Blackwork &amp; dark work</option>
+                <option>À discuter avec l'artiste</option>
+              </select>
+            </div>
+          </div>
+          <div class="deux-col">
+            <div class="champ">
+              <label for="f-emplacement">Emplacement</label>
+              <input id="f-emplacement" name="emplacement" type="text" placeholder="Ex. avant-bras gauche">
+            </div>
+            <div class="champ">
+              <label for="f-taille">Taille approximative</label>
+              <input id="f-taille" name="taille" type="text" placeholder="Ex. environ 10 cm">
+            </div>
+          </div>
+          <div class="champ">
+            <label for="f-description">Description du projet</label>
+            <textarea id="f-description" name="description" placeholder="Décrivez votre idée, l'ambiance recherchée, vos références…" required></textarea>
+          </div>
+          <div class="champ">
+            <label for="f-dispo">Vos disponibilités générales</label>
+            <input id="f-dispo" name="disponibilites" type="text" placeholder="Ex. fins de semaine, ou soirs de semaine">
+          </div>
+          <button class="btn btn-velours" type="submit" style="width:100%">Préparer ma demande</button>
+          <p class="form-note">Formulaire de démonstration, non branché : rien n'est envoyé depuis cette page. La vraie réservation se fait par message direct à l'artiste, sur Instagram ou Facebook.</p>
+          <div id="form-succes" role="status">
+            <strong>Votre demande est prête.</strong>
+            <p id="form-resume"></p>
+            <p style="margin-top:10px">Copiez ces éléments dans un message direct à votre artiste pour lancer la conversation et confirmer votre rendez-vous.</p>
+            <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn btn-velours" href="https://instagram.com/veninetvelours" target="_blank" rel="noopener">Ouvrir Instagram</a>
+              <a class="btn btn-ghost" href="https://facebook.com/785294208009386" target="_blank" rel="noopener">Ouvrir Facebook</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pied-grid">
+      <div>
+        <a class="logo" href="#accueil" style="margin-bottom:18px">
+          <span class="logo-mono">V&amp;V</span>
+          <span class="logo-txt"><strong>Venin &amp; Velours</strong><small>Tatouage · Montréal</small></span>
+        </a>
+        <p>Studio privé de tatouage sur rendez-vous, dans le Plateau à Montréal. Flash, custom et blackwork — réservation par message direct à l'artiste.</p>
+      </div>
+      <div>
+        <h4>Explorer</h4>
+        <a href="#styles">Styles &amp; services</a>
+        <a href="#galerie">Galerie d'ambiance</a>
+        <a href="#artistes">Les artistes</a>
+        <a href="#processus">Réservation</a>
+        <a href="#faq">Questions fréquentes</a>
+      </div>
+      <div>
+        <h4>Nous trouver</h4>
+        <a href="#studio">4529 rue Clark #411, Montréal</a>
+        <a href="https://instagram.com/veninetvelours" target="_blank" rel="noopener">Instagram @veninetvelours</a>
+        <a href="https://facebook.com/785294208009386" target="_blank" rel="noopener">Facebook — Tatouage Venin &amp; Velours</a>
+        <a href="#demande">Préparer une demande</a>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <span>Tatouage Venin &amp; Velours — Montréal (Plateau). Studio privé, sur rendez-vous seulement.</span>
+      <span>Page de démonstration — les images présentées sont des exemples d'ambiance.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="btn btn-velours cta-flottant" href="#demande">Demander un projet</a>
+
+<script>
+// Loading velours
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    document.getElementById('loader').classList.add('done');
+  }, 1400);
+});
+setTimeout(function () {
+  document.getElementById('loader').classList.add('done');
+}, 3200);
+
+// Navigation
+var entete = document.getElementById('entete');
+window.addEventListener('scroll', function () {
+  entete.classList.toggle('scrolled', window.scrollY > 40);
+});
+var burger = document.getElementById('burger');
+var menuMobile = document.getElementById('menu-mobile');
+burger.addEventListener('click', function () {
+  menuMobile.classList.toggle('open');
+});
+menuMobile.querySelectorAll('a').forEach(function (lien) {
+  lien.addEventListener('click', function () { menuMobile.classList.remove('open'); });
+});
+
+// Bandeau défilant : duplication pour boucle continue
+var piste = document.getElementById('bandeau-piste');
+piste.innerHTML += piste.innerHTML;
+
+// Onglets styles
+var onglets = document.querySelectorAll('.onglet');
+onglets.forEach(function (onglet) {
+  onglet.addEventListener('click', function () {
+    onglets.forEach(function (o) { o.classList.remove('actif'); });
+    onglet.classList.add('actif');
+    document.querySelectorAll('.style-panneau').forEach(function (p) { p.classList.remove('actif'); });
+    document.getElementById(onglet.dataset.panneau).classList.add('actif');
+  });
+});
+
+// Filtres galerie
+var filtres = document.querySelectorAll('.filtre');
+var items = document.querySelectorAll('.g-item');
+filtres.forEach(function (filtre) {
+  filtre.addEventListener('click', function () {
+    filtres.forEach(function (f) { f.classList.remove('actif'); });
+    filtre.classList.add('actif');
+    var choix = filtre.dataset.filtre;
+    items.forEach(function (item) {
+      item.classList.toggle('masque', choix !== 'tout' && item.dataset.cat !== choix);
+    });
+  });
+});
+
+// Lightbox
+var lightbox = document.getElementById('lightbox');
+var lbImg = document.getElementById('lb-img');
+var lbLegende = document.getElementById('lb-legende');
+items.forEach(function (item) {
+  item.addEventListener('click', function () {
+    var img = item.querySelector('img');
+    var titre = item.querySelector('figcaption strong').textContent;
+    lbImg.src = img.src.replace('w=900', 'w=1400');
+    lbImg.alt = img.alt;
+    lbLegende.textContent = titre + ' — exemple d\u2019ambiance, pas une œuvre du studio.';
+    lightbox.classList.add('open');
+  });
+});
+function fermerLightbox() { lightbox.classList.remove('open'); }
+document.getElementById('lb-fermer').addEventListener('click', fermerLightbox);
+lightbox.addEventListener('click', function (e) { if (e.target === lightbox) fermerLightbox(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermerLightbox(); });
+
+// FAQ accordéon
+document.querySelectorAll('.faq').forEach(function (bloc) {
+  var bouton = bloc.querySelector('button');
+  var reponse = bloc.querySelector('.faq-reponse');
+  bouton.addEventListener('click', function () {
+    var ouvert = bloc.classList.contains('open');
+    document.querySelectorAll('.faq.open').forEach(function (autre) {
+      autre.classList.remove('open');
+      autre.querySelector('.faq-reponse').style.maxHeight = '0px';
+    });
+    if (!ouvert) {
+      bloc.classList.add('open');
+      reponse.style.maxHeight = reponse.scrollHeight + 'px';
+    }
+  });
+});
+
+// Révélation au défilement
+var observateur = new IntersectionObserver(function (entrees) {
+  entrees.forEach(function (entree) {
+    if (entree.isIntersecting) {
+      entree.target.classList.add('visible');
+      observateur.unobserve(entree.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(function (el) { observateur.observe(el); });
+
+// Formulaire démo (non branché)
+document.getElementById('form-projet').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var nom = document.getElementById('f-nom').value.trim();
+  var contact = document.getElementById('f-contact').value.trim();
+  var description = document.getElementById('f-description').value.trim();
+  if (!nom || !contact || !description) {
+    alert('Veuillez remplir votre nom, votre contact et la description du projet.');
+    return;
+  }
+  var artiste = document.getElementById('f-artiste').value;
+  var style = document.getElementById('f-style').value;
+  var emplacement = document.getElementById('f-emplacement').value.trim();
+  var taille = document.getElementById('f-taille').value.trim();
+  var resume = nom + ' — projet ' + style + ' avec ' + artiste;
+  if (emplacement) resume += ', emplacement : ' + emplacement;
+  if (taille) resume += ', taille approximative : ' + taille;
+  resume += '.';
+  document.getElementById('form-resume').textContent = resume;
+  var succes = document.getElementById('form-succes');
+  succes.style.display = 'block';
+  succes.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+</script>
+</body>
+</html>
