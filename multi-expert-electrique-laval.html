@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi Expert Électrique inc. — Maître électricien à Laval et Montréal</title>
+<meta name="description" content="Multi Expert Électrique inc. — maître électricien, RBQ 5811-3705-01. Résidentiel, commercial et industriel à Laval et Montréal : panneaux, éclairage, bornes de recharge, rénovations, dépannage. 438-686-2308.">
+<style>
+:root{
+  --rouge:#e01e26; --rouge-fonce:#a81219; --rouge-vif:#ff2e35;
+  --noir:#0b0d10; --charbon:#14181d; --acier:#232a32; --acier2:#2e3742;
+  --argent:#c8d1db; --argent2:#8b98a6; --blanc:#f4f7fa; --texte:#dbe3ec;
+  --ligne:rgba(200,209,219,.16); --carte:rgba(255,255,255,.045);
+  --rayon:18px; --ombre:0 24px 60px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--noir);color:var(--texte);line-height:1.6;overflow-x:hidden;padding-bottom:76px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:calc(100% - 40px);max-width:1180px;margin:0 auto}
+h1,h2,h3{color:var(--blanc);line-height:1.12;letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,5vw,3rem);margin-bottom:14px}
+.surtitre{display:inline-flex;align-items:center;gap:10px;color:var(--rouge-vif);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;margin-bottom:14px}
+.surtitre::before{content:"";width:34px;height:3px;background:linear-gradient(90deg,var(--rouge),transparent);border-radius:2px}
+.lead{color:var(--argent);max-width:720px;font-size:1.06rem}
+section{padding:84px 0;position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:800;font-size:1rem;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;text-align:center}
+.btn:hover{transform:translateY(-2px)}
+.btn-rouge{background:linear-gradient(135deg,var(--rouge-vif),var(--rouge-fonce));color:#fff;box-shadow:0 14px 34px rgba(224,30,38,.38)}
+.btn-ghost{background:rgba(255,255,255,.06);border-color:var(--ligne);color:var(--blanc)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ---------- LOADING IDENTITÉ ---------- */
+#loader{position:fixed;inset:0;z-index:200;background:radial-gradient(900px 520px at 50% 38%,#2a1114 0%,var(--noir) 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px;text-align:center;transition:opacity .65s ease,visibility .65s ease}
+#loader.fini{opacity:0;visibility:hidden;pointer-events:none}
+#loader .logo-grand{width:132px;height:132px;filter:drop-shadow(0 18px 40px rgba(224,30,38,.45))}
+#loader .logo-grand .trace{stroke-dasharray:420;stroke-dashoffset:420;animation:dessiner 1.5s ease forwards}
+#loader .logo-grand .noeud{opacity:0;animation:allumer .4s ease forwards}
+#loader .logo-grand .n1{animation-delay:.55s}#loader .logo-grand .n2{animation-delay:.8s}
+#loader .logo-grand .n3{animation-delay:1.05s}#loader .logo-grand .n4{animation-delay:1.3s}
+@keyframes dessiner{to{stroke-dashoffset:0}}
+@keyframes allumer{to{opacity:1}}
+#loader h1{font-size:clamp(1.5rem,5.4vw,2.4rem)}
+#loader h1 span{color:var(--rouge-vif)}
+#loader p{color:var(--argent);letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700}
+.barre-charge{width:min(300px,calc(100% - 40px));height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.barre-charge i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--rouge-fonce),var(--rouge-vif),#ffb3b6);animation:charger 1.7s ease forwards}
+@keyframes charger{to{width:100%}}
+
+/* ---------- HEADER ---------- */
+header{position:sticky;top:0;z-index:90;background:rgba(11,13,16,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.marque{display:flex;align-items:center;gap:12px;min-width:0}
+.marque svg{width:48px;height:48px;flex:0 0 auto}
+.marque strong{color:var(--blanc);display:block;font-size:1.02rem;line-height:1.15;white-space:nowrap}
+.marque strong span{color:var(--rouge-vif)}
+.marque small{color:var(--argent2);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+nav{display:flex;gap:26px;font-weight:700;font-size:.95rem}
+nav a{color:var(--argent)} nav a:hover{color:#fff}
+.header-appel{padding:11px 20px;font-size:.95rem;white-space:nowrap}
+@media(max-width:900px){nav{display:none}.marque strong{white-space:normal}}
+
+/* ---------- HERO ---------- */
+.hero{padding:0;overflow:hidden;background:
+  radial-gradient(820px 480px at 88% -10%,rgba(224,30,38,.34),transparent 60%),
+  radial-gradient(700px 500px at -10% 110%,rgba(70,90,115,.35),transparent 60%),
+  linear-gradient(160deg,#171c22 0%,var(--noir) 58%)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.5;background-image:
+  linear-gradient(rgba(200,209,219,.055) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(200,209,219,.055) 1px,transparent 1px);
+  background-size:54px 54px;mask-image:radial-gradient(900px 620px at 50% 30%,#000 30%,transparent 78%)}
+.hero-in{position:relative;padding:74px 0 64px;display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:9px;background:rgba(224,30,38,.14);border:1px solid rgba(255,46,53,.45);color:#ffd7d9;font-weight:800;font-size:.82rem;padding:8px 15px;border-radius:999px;margin-bottom:22px}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--rouge-vif);box-shadow:0 0 0 0 rgba(255,46,53,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 11px rgba(255,46,53,0)}100%{box-shadow:0 0 0 0 rgba(255,46,53,0)}}
+.hero h1{font-size:clamp(2.35rem,6.4vw,4.15rem);margin-bottom:20px}
+.hero h1 .rouge{color:var(--rouge-vif)}
+.hero h1 .metal{background:linear-gradient(180deg,#fff 15%,var(--argent) 52%,#67727f 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:1.13rem;margin-bottom:30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
+.hero-preuves{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.preuve{background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:15px 16px}
+.preuve strong{color:#fff;display:block;font-size:.98rem;line-height:1.25}
+.preuve span{color:var(--argent2);font-size:.83rem}
+.hero-photo{position:relative}
+.hero-photo .cadre{border-radius:24px;overflow:hidden;border:1px solid rgba(200,209,219,.28);box-shadow:var(--ombre);background:linear-gradient(150deg,var(--acier2),var(--charbon))}
+.hero-photo img{width:100%;height:520px;object-fit:cover}
+.hero-photo .cadre::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 42%,rgba(11,13,16,.78));border-radius:24px}
+.carte-flottante{position:absolute;left:20px;right:20px;bottom:20px;z-index:2;background:rgba(13,16,20,.86);backdrop-filter:blur(10px);border:1px solid var(--ligne);border-left:4px solid var(--rouge);border-radius:16px;padding:16px 18px}
+.carte-flottante strong{color:#fff;display:block}
+.carte-flottante span{color:var(--argent);font-size:.92rem}
+.pastille-rond{position:absolute;top:-22px;right:14px;z-index:3;width:104px;height:104px;border-radius:50%;background:linear-gradient(150deg,var(--acier2),#10141a);border:1px solid rgba(255,46,53,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:var(--ombre);transform:rotate(6deg)}
+.pastille-rond strong{color:#fff;font-size:.86rem;line-height:1.15}
+.pastille-rond span{color:var(--rouge-vif);font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:960px){.hero-in{grid-template-columns:1fr;padding:52px 0 56px}.hero-photo img{height:380px}}
+@media(max-width:560px){.hero-preuves{grid-template-columns:1fr}.hero-cta .btn{flex:1 1 100%}.pastille-rond{width:88px;height:88px;top:-16px}}
+
+/* ---------- BANDEAU ---------- */
+.bandeau{background:linear-gradient(90deg,var(--rouge-fonce),var(--rouge) 45%,var(--rouge-fonce));color:#fff;padding:15px 0;overflow:hidden}
+.bandeau-in{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.86rem;text-align:center}
+
+/* ---------- SERVICES ---------- */
+.grille-services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.service{background:linear-gradient(165deg,rgba(255,255,255,.065),rgba(255,255,255,.02));border:1px solid var(--ligne);border-radius:var(--rayon);padding:28px 26px;position:relative;overflow:hidden;transition:transform .2s ease,border-color .2s ease}
+.service::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--rouge),transparent)}
+.service:hover{transform:translateY(-5px);border-color:rgba(255,46,53,.5)}
+.service .icone{width:58px;height:58px;border-radius:16px;background:rgba(224,30,38,.14);border:1px solid rgba(255,46,53,.4);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.service .icone svg{width:30px;height:30px}
+.service h3{font-size:1.28rem;margin-bottom:10px}
+.service p{color:var(--argent);font-size:.97rem;margin-bottom:16px}
+.service ul{list-style:none;margin-bottom:20px}
+.service li{color:var(--texte);font-size:.93rem;padding:5px 0 5px 24px;position:relative}
+.service li::before{content:"";position:absolute;left:2px;top:13px;width:9px;height:9px;border-radius:2px;background:var(--rouge);transform:rotate(45deg)}
+.lien-service{background:none;border:none;color:var(--rouge-vif);font-weight:800;font-size:.96rem;cursor:pointer;padding:0;font-family:inherit}
+.lien-service:hover{text-decoration:underline}
+@media(max-width:960px){.grille-services{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grille-services{grid-template-columns:1fr}section{padding:62px 0}}
+
+/* ---------- PLANIFICATEUR ---------- */
+.planificateur{background:radial-gradient(760px 460px at 100% 0%,rgba(224,30,38,.2),transparent 58%),linear-gradient(170deg,#161b21,var(--noir))}
+.plani-grille{display:grid;grid-template-columns:1.12fr .88fr;gap:24px;margin-top:42px;align-items:start}
+.plani-carte{background:rgba(255,255,255,.045);border:1px solid var(--ligne);border-radius:22px;padding:30px 28px}
+.plani-carte h3{font-size:1.12rem;margin:24px 0 13px}
+.plani-carte h3:first-child{margin-top:0}
+.plani-carte h3 em{color:var(--rouge-vif);font-style:normal}
+.choix{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--ligne);background:rgba(255,255,255,.05);color:var(--texte);padding:11px 17px;border-radius:999px;font-weight:700;font-size:.94rem;cursor:pointer;font-family:inherit;transition:all .16s ease}
+.chip:hover{border-color:rgba(255,46,53,.65);color:#fff}
+.chip.actif{background:linear-gradient(135deg,var(--rouge-vif),var(--rouge-fonce));border-color:transparent;color:#fff;box-shadow:0 10px 24px rgba(224,30,38,.35)}
+.champ{width:100%;background:rgba(0,0,0,.32);border:1px solid var(--ligne);border-radius:13px;color:#fff;padding:14px 16px;font-size:1rem;font-family:inherit}
+.champ:focus{outline:2px solid rgba(255,46,53,.65);outline-offset:1px}
+.resume{position:sticky;top:96px;background:linear-gradient(165deg,#1d242e,#10141a);border:1px solid rgba(255,46,53,.42);border-radius:22px;padding:30px 28px;box-shadow:var(--ombre)}
+.resume h3{font-size:1.35rem;margin-bottom:6px}
+.resume .sous{color:var(--argent2);font-size:.92rem;margin-bottom:20px}
+.resume dl{display:grid;gap:13px;margin-bottom:24px}
+.resume dt{color:var(--argent2);font-size:.76rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.resume dd{color:#fff;font-weight:700;margin-top:2px}
+.resume .btn{width:100%;margin-bottom:11px}
+.note-plani{color:var(--argent2);font-size:.86rem;text-align:center}
+.avancement{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:22px}
+.avancement i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rouge-fonce),var(--rouge-vif));border-radius:99px;transition:width .35s ease}
+@media(max-width:960px){.plani-grille{grid-template-columns:1fr}.resume{position:static}}
+
+/* ---------- GALERIE ---------- */
+.filtres{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 24px}
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.photo{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--ligne);background:linear-gradient(150deg,var(--acier2),var(--charbon));min-height:250px}
+.photo img{width:100%;height:100%;min-height:250px;object-fit:cover;transition:transform .5s ease}
+.photo:hover img{transform:scale(1.05)}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 17px;background:linear-gradient(transparent,rgba(8,10,13,.92));z-index:2}
+.photo figcaption strong{color:#fff;display:block;font-size:1.02rem}
+.photo figcaption span{color:var(--argent);font-size:.85rem}
+.etiquette{position:absolute;top:14px;left:14px;z-index:3;background:rgba(11,13,16,.82);border:1px solid rgba(255,46,53,.55);color:#ffd7d9;font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.photo.cachee{display:none}
+@media(max-width:960px){.galerie{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.galerie{grid-template-columns:1fr}}
+
+/* ---------- PROCESSUS / CONFIANCE ---------- */
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px;counter-reset:etape}
+.etape{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--rayon);padding:28px 24px;position:relative}
+.etape::before{counter-increment:etape;content:"0" counter(etape);font-size:2.5rem;font-weight:900;line-height:1;background:linear-gradient(180deg,#fff,#5d6874);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:16px}
+.etape h3{font-size:1.14rem;margin-bottom:9px}
+.etape p{color:var(--argent);font-size:.95rem}
+@media(max-width:960px){.etapes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.etapes{grid-template-columns:1fr}}
+.confiance{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.confiance article{border:1px solid var(--ligne);border-radius:var(--rayon);padding:26px;background:linear-gradient(160deg,rgba(224,30,38,.1),rgba(255,255,255,.025))}
+.confiance h3{font-size:1.12rem;margin-bottom:9px}
+.confiance p{color:var(--argent);font-size:.96rem}
+@media(max-width:860px){.confiance{grid-template-columns:1fr}}
+
+/* ---------- FAQ + FORMULAIRE ---------- */
+.deux-col{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.faq-item{border:1px solid var(--ligne);border-radius:15px;margin-bottom:12px;background:var(--carte);overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:none;color:#fff;font-family:inherit;font-weight:800;font-size:1rem;text-align:left;padding:19px 21px;cursor:pointer}
+.faq-q span{color:var(--rouge-vif);font-size:1.35rem;line-height:1;transition:transform .25s ease;flex:0 0 auto}
+.faq-item.ouvert .faq-q span{transform:rotate(45deg)}
+.faq-r{max-height:0;overflow:hidden;transition:max-height .32s ease}
+.faq-r p{padding:0 21px 20px;color:var(--argent)}
+.formulaire{background:linear-gradient(165deg,#1c232d,#10141a);border:1px solid rgba(255,46,53,.4);border-radius:22px;padding:32px 30px;box-shadow:var(--ombre)}
+.formulaire h3{font-size:1.45rem;margin-bottom:8px}
+.formulaire .sous{color:var(--argent);margin-bottom:24px;font-size:.97rem}
+.formulaire label{display:block;color:var(--argent);font-weight:700;font-size:.9rem;margin:16px 0 7px}
+.formulaire .btn{width:100%;margin-top:24px}
+.message-demo{display:none;margin-top:18px;border:1px solid rgba(255,46,53,.55);background:rgba(224,30,38,.13);color:#ffe1e3;border-radius:14px;padding:16px 18px;font-size:.95rem}
+.message-demo.visible{display:block}
+.message-demo a{color:#fff;font-weight:800;text-decoration:underline}
+@media(max-width:960px){.deux-col{grid-template-columns:1fr}}
+
+/* ---------- CONTACT / FOOTER / APPEL COLLANT ---------- */
+.contact-final{background:radial-gradient(720px 420px at 50% 120%,rgba(224,30,38,.34),transparent 62%),linear-gradient(170deg,#151a20,var(--noir));text-align:center}
+.contact-final .lead{margin:0 auto 30px}
+.contact-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+footer{border-top:1px solid var(--ligne);padding:44px 0 30px;background:#080a0c}
+.footer-in{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
+footer p,footer a{color:var(--argent2);font-size:.94rem}
+footer a:hover{color:#fff}
+.footer-liens{display:grid;gap:7px}
+.appel-collant{position:fixed;left:20px;right:20px;bottom:14px;z-index:95;display:flex;gap:10px}
+.appel-collant a{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;padding:16px 14px;border-radius:16px;font-weight:900;font-size:1rem;box-shadow:0 18px 42px rgba(0,0,0,.55)}
+.appel-collant .tel{background:linear-gradient(135deg,var(--rouge-vif),var(--rouge-fonce));color:#fff}
+.appel-collant .devis{background:rgba(24,30,38,.96);border:1px solid rgba(200,209,219,.35);color:#fff}
+@media(min-width:861px){.appel-collant{left:auto;right:26px;width:430px}}
+@media(max-width:430px){.appel-collant a{font-size:.92rem;padding:15px 8px}.marque small{display:none}}
+</style>
+</head>
+<body>
+
+<!-- LOADING IDENTITÉ -->
+<div id="loader" aria-hidden="true">
+  <svg class="logo-grand" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <path class="trace" d="M14 58 L60 16 L106 58" stroke="#e01e26" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="trace" d="M26 52 V102 H94 V52" stroke="#c8d1db" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="trace" d="M64 44 L46 74 H59 L54 94 L76 62 H62 Z" fill="#e01e26" stroke="#ff2e35" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M26 84 H40 M94 84 H80 M60 102 V92" stroke="#8b98a6" stroke-width="3" stroke-linecap="round"/>
+    <circle class="noeud n1" cx="40" cy="84" r="4.5" fill="#ff2e35"/>
+    <circle class="noeud n2" cx="80" cy="84" r="4.5" fill="#ff2e35"/>
+    <circle class="noeud n3" cx="60" cy="92" r="4.5" fill="#c8d1db"/>
+    <circle class="noeud n4" cx="60" cy="16" r="5" fill="#ff2e35"/>
+  </svg>
+  <div>
+    <h1>MULTI EXPERT <span>ÉLECTRIQUE</span></h1>
+    <p>Maître électricien — Laval · Montréal</p>
+  </div>
+  <div class="barre-charge"><i></i></div>
+</div>
+
+<header>
+  <div class="wrap header-in">
+    <a class="marque" href="#accueil" aria-label="Multi Expert Électrique inc. — accueil">
+      <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <path d="M14 58 L60 16 L106 58" stroke="#e01e26" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M26 52 V102 H94 V52" stroke="#c8d1db" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M64 44 L46 74 H59 L54 94 L76 62 H62 Z" fill="#e01e26" stroke-linejoin="round"/>
+        <circle cx="40" cy="84" r="5" fill="#ff2e35"/><circle cx="80" cy="84" r="5" fill="#ff2e35"/>
+      </svg>
+      <span><strong>MULTI EXPERT <span>ÉLECTRIQUE</span></strong><small>Maître électricien · RBQ 5811-3705-01</small></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#planificateur">Planifier</a>
+      <a href="#galerie">Exemples</a>
+      <a href="#processus">Processus</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-rouge header-appel" href="tel:+14386862308">438-686-2308</a>
+  </div>
+</header>
+
+<main id="accueil">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="badge"><i></i>Résidentiel · Commercial · Industriel</span>
+        <h1>L’électricité faite <span class="metal">comme il faut,</span> par un <span class="rouge">maître électricien.</span></h1>
+        <p class="lead">Multi Expert Électrique inc. sert Laval, Montréal et les environs : panneaux électriques, éclairage, bornes de recharge, rénovations et dépannage. Un travail propre, sécuritaire et conforme — expliqué clairement, du premier appel à la fin du chantier.</p>
+        <div class="hero-cta">
+          <a class="btn btn-rouge" href="tel:+14386862308">Appeler le 438-686-2308</a>
+          <a class="btn btn-ghost" href="#planificateur">Planifier mon projet</a>
+        </div>
+        <div class="hero-preuves">
+          <div class="preuve"><strong>RBQ 5811-3705-01</strong><span>Entreprise licenciée</span></div>
+          <div class="preuve"><strong>Maître électricien</strong><span>Travail conforme au code</span></div>
+          <div class="preuve"><strong>Laval · Montréal</strong><span>Et les environs</span></div>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="pastille-rond"><span>Licence</span><strong>RBQ<br>5811-3705-01</strong></div>
+        <div class="cadre">
+          <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1200&auto=format&fit=crop" alt="Électricien au travail sur une installation électrique" loading="eager">
+        </div>
+        <div class="carte-flottante">
+          <strong>Un panneau à changer, une borne à installer, une panne à régler ?</strong>
+          <span>Décrivez votre projet en 30 secondes avec le planificateur, ou appelez directement.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bandeau" aria-hidden="true">
+    <div class="wrap bandeau-in">
+      <span>Panneaux</span><span>Éclairage</span><span>Bornes de recharge</span><span>Rénovations</span><span>Dépannage</span><span>Commercial</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="surtitre">Nos services</span>
+        <h2>De la prise qui saute au chantier complet</h2>
+        <p class="lead">Résidentiel, commercial et industriel : une seule équipe pour diagnostiquer, installer et mettre aux normes. Touchez un service pour le préremplir dans le planificateur.</p>
+      </div>
+      <div class="grille-services">
+        <article class="service reveal">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="#ff2e35" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div>
+          <h3>Panneaux électriques</h3>
+          <p>Remplacement, mise à niveau et ajout de circuits pour une maison ou un bâtiment qui a grandi plus vite que son panneau.</p>
+          <ul><li>Changement de panneau</li><li>Augmentation de capacité</li><li>Ajout de circuits dédiés</li><li>Mise aux normes</li></ul>
+          <button class="lien-service" type="button" data-service="Panneau électrique">Planifier ce service →</button>
+        </article>
+        <article class="service reveal">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="#ff2e35" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3Z"/></svg></div>
+          <h3>Éclairage</h3>
+          <p>Encastrés, DEL, éclairage extérieur et d’ambiance : la bonne lumière, au bon endroit, sans fil apparent.</p>
+          <ul><li>Encastrés et DEL</li><li>Éclairage extérieur</li><li>Gradateurs et contrôles</li><li>Conversion écoénergétique</li></ul>
+          <button class="lien-service" type="button" data-service="Éclairage">Planifier ce service →</button>
+        </article>
+        <article class="service reveal">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="#ff2e35" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg></div>
+          <h3>Bornes de recharge</h3>
+          <p>Installation de bornes pour véhicule électrique à la maison, au condo ou au travail, avec le circuit adapté à votre panneau.</p>
+          <ul><li>Borne résidentielle</li><li>Vérification de capacité</li><li>Circuit dédié protégé</li><li>Conseils avant l’achat</li></ul>
+          <button class="lien-service" type="button" data-service="Borne de recharge">Planifier ce service →</button>
+        </article>
+        <article class="service reveal">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="#ff2e35" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M6 9.5V21h12V9.5"/><path d="M10 21v-6h4v6"/></svg></div>
+          <h3>Rénovations</h3>
+          <p>Cuisine, salle de bain, sous-sol ou agrandissement : le filage, les prises et l’éclairage pensés avant de fermer les murs.</p>
+          <ul><li>Filage de rénovation</li><li>Prises et interrupteurs</li><li>Chauffage électrique</li><li>Coordination avec vos travaux</li></ul>
+          <button class="lien-service" type="button" data-service="Rénovation">Planifier ce service →</button>
+        </article>
+        <article class="service reveal">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="#ff2e35" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1.4 2.6 3.4-.6a4 4 0 0 1-5.3 4.1L7 21.5a2.1 2.1 0 0 1-3-3l9.5-9.5a4 4 0 0 1 1-2.5Z"/></svg></div>
+          <h3>Dépannage</h3>
+          <p>Disjoncteur qui saute, prise morte, odeur de brûlé, perte de courant partielle : on trouve la cause, pas juste le symptôme.</p>
+          <ul><li>Diagnostic de panne</li><li>Réparations sécuritaires</li><li>Remplacement de disjoncteurs</li><li>Conseils de prévention</li></ul>
+          <button class="lien-service" type="button" data-service="Dépannage">Planifier ce service →</button>
+        </article>
+        <article class="service reveal">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="#ff2e35" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/></svg></div>
+          <h3>Commercial et industriel</h3>
+          <p>Commerces, bureaux, entrepôts et immeubles : installations, entretien et mises aux normes qui ne bloquent pas vos opérations.</p>
+          <ul><li>Aménagements commerciaux</li><li>Éclairage d’entrepôt et bureau</li><li>Entretien et réparations</li><li>Distribution et circuits</li></ul>
+          <button class="lien-service" type="button" data-service="Commercial / industriel">Planifier ce service →</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANIFICATEUR INTERACTIF -->
+  <section id="planificateur" class="planificateur">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="surtitre">Planificateur de projet</span>
+        <h2>Décrivez votre projet en 30 secondes</h2>
+        <p class="lead">Répondez à quatre questions : le résumé se construit à droite, prêt à dicter au téléphone ou à coller dans votre courriel. Aucune estimation en ligne — chaque installation se confirme sur place, en toute sécurité.</p>
+      </div>
+      <div class="plani-grille">
+        <div class="plani-carte reveal">
+          <h3><em>01</em> — C’est pour quel type de bâtiment ?</h3>
+          <div class="choix" data-groupe="batiment" data-mode="unique">
+            <button class="chip" type="button">Maison</button>
+            <button class="chip" type="button">Condo / appartement</button>
+            <button class="chip" type="button">Commerce / bureau</button>
+            <button class="chip" type="button">Industriel / entrepôt</button>
+            <button class="chip" type="button">Immeuble locatif</button>
+          </div>
+          <h3><em>02</em> — Quels travaux ? <small style="color:var(--argent2);font-weight:600">(plusieurs choix possibles)</small></h3>
+          <div class="choix" data-groupe="travaux" data-mode="multi">
+            <button class="chip" type="button">Panneau électrique</button>
+            <button class="chip" type="button">Éclairage</button>
+            <button class="chip" type="button">Borne de recharge</button>
+            <button class="chip" type="button">Rénovation</button>
+            <button class="chip" type="button">Dépannage</button>
+            <button class="chip" type="button">Commercial / industriel</button>
+            <button class="chip" type="button">Prises et interrupteurs</button>
+            <button class="chip" type="button">Chauffage électrique</button>
+            <button class="chip" type="button">Autre / je ne sais pas</button>
+          </div>
+          <h3><em>03</em> — C’est urgent à quel point ?</h3>
+          <div class="choix" data-groupe="urgence" data-mode="unique">
+            <button class="chip" type="button">Urgent — panne ou danger</button>
+            <button class="chip" type="button">Cette semaine</button>
+            <button class="chip" type="button">Dans les prochaines semaines</button>
+            <button class="chip" type="button">Je magasine / je planifie</button>
+          </div>
+          <h3><em>04</em> — Dans quelle ville ?</h3>
+          <input class="champ" id="ville" type="text" placeholder="Ex. : Laval, Montréal, Terrebonne…" autocomplete="address-level2">
+        </div>
+        <aside class="resume reveal" aria-live="polite">
+          <h3>Votre résumé de projet</h3>
+          <p class="sous">Il se met à jour pendant que vous répondez.</p>
+          <div class="avancement"><i id="avancement-barre"></i></div>
+          <dl>
+            <div><dt>Bâtiment</dt><dd id="r-batiment">À choisir</dd></div>
+            <div><dt>Travaux</dt><dd id="r-travaux">À choisir</dd></div>
+            <div><dt>Urgence</dt><dd id="r-urgence">À choisir</dd></div>
+            <div><dt>Ville</dt><dd id="r-ville">À préciser</dd></div>
+          </dl>
+          <a class="btn btn-rouge" href="tel:+14386862308">Appeler le 438-686-2308</a>
+          <button class="btn btn-ghost" type="button" id="btn-copier">Copier mon résumé</button>
+          <button class="btn btn-ghost" type="button" id="btn-formulaire">Mettre dans le formulaire</button>
+          <p class="note-plani" id="note-copie">Le résumé copié se colle dans un courriel à multiexpertelectrique@gmail.com</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIE -->
+  <section id="galerie">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="surtitre">Exemples d’ambiance</span>
+        <h2>Le genre de résultat qu’on vise</h2>
+        <p class="lead">Images d’ambiance à titre d’exemple seulement — elles illustrent des types d’installations, pas des chantiers précis de l’entreprise. Vos vraies photos de projets prendront leur place ici.</p>
+      </div>
+      <div class="filtres reveal" role="group" aria-label="Filtrer les exemples">
+        <button class="chip actif" type="button" data-filtre="tout">Tout voir</button>
+        <button class="chip" type="button" data-filtre="residentiel">Résidentiel</button>
+        <button class="chip" type="button" data-filtre="eclairage">Éclairage</button>
+        <button class="chip" type="button" data-filtre="commercial">Commercial</button>
+      </div>
+      <div class="galerie">
+        <figure class="photo reveal" data-cat="residentiel">
+          <span class="etiquette">Exemple d’ambiance</span>
+          <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?q=80&w=1000&auto=format&fit=crop" alt="Exemple d’ambiance : électricien vérifiant un panneau électrique" loading="lazy">
+          <figcaption><strong>Panneaux et distribution</strong><span>Exemple d’ambiance — vérification et mise aux normes</span></figcaption>
+        </figure>
+        <figure class="photo reveal" data-cat="eclairage">
+          <span class="etiquette">Exemple d’ambiance</span>
+          <img src="https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?q=80&w=1000&auto=format&fit=crop" alt="Exemple d’ambiance : éclairage intérieur chaleureux" loading="lazy">
+          <figcaption><strong>Éclairage intérieur</strong><span>Exemple d’ambiance — encastrés et ambiance DEL</span></figcaption>
+        </figure>
+        <figure class="photo reveal" data-cat="residentiel">
+          <span class="etiquette">Exemple d’ambiance</span>
+          <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=80&w=1000&auto=format&fit=crop" alt="Exemple d’ambiance : borne de recharge pour véhicule électrique" loading="lazy">
+          <figcaption><strong>Bornes de recharge</strong><span>Exemple d’ambiance — recharge à domicile</span></figcaption>
+        </figure>
+        <figure class="photo reveal" data-cat="residentiel">
+          <span class="etiquette">Exemple d’ambiance</span>
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop" alt="Exemple d’ambiance : maison moderne en soirée" loading="lazy">
+          <figcaption><strong>Rénovations résidentielles</strong><span>Exemple d’ambiance — maison éclairée en soirée</span></figcaption>
+        </figure>
+        <figure class="photo reveal" data-cat="commercial">
+          <span class="etiquette">Exemple d’ambiance</span>
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1000&auto=format&fit=crop" alt="Exemple d’ambiance : immeuble commercial" loading="lazy">
+          <figcaption><strong>Commercial</strong><span>Exemple d’ambiance — bureaux et commerces</span></figcaption>
+        </figure>
+        <figure class="photo reveal" data-cat="eclairage commercial">
+          <span class="etiquette">Exemple d’ambiance</span>
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000&auto=format&fit=crop" alt="Exemple d’ambiance : espace de bureau bien éclairé" loading="lazy">
+          <figcaption><strong>Bureaux et espaces de travail</strong><span>Exemple d’ambiance — éclairage commercial</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSUS -->
+  <section id="processus" style="background:linear-gradient(170deg,#141920,var(--noir))">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="surtitre">Comment ça se passe</span>
+        <h2>Simple, du premier appel au courant rétabli</h2>
+        <p class="lead">Pas de surprise : on écoute, on vérifie sur place, on explique les options avant de toucher à quoi que ce soit.</p>
+      </div>
+      <div class="etapes">
+        <article class="etape reveal"><h3>Vous appelez</h3><p>Au 438-686-2308 ou par courriel. Décrivez le problème ou le projet — le planificateur ci-dessus vous aide à préparer l’appel.</p></article>
+        <article class="etape reveal"><h3>On évalue sur place</h3><p>Le maître électricien vérifie l’installation existante, la capacité du panneau et ce que le code exige pour vos travaux.</p></article>
+        <article class="etape reveal"><h3>On vous explique</h3><p>Options, délais et façon de procéder, en langage clair. Vous décidez avant que les travaux commencent.</p></article>
+        <article class="etape reveal"><h3>Travaux et vérification</h3><p>Installation propre, tests de sécurité et explications d’usage avant de quitter. Le chantier reste propre.</p></article>
+      </div>
+      <div class="confiance">
+        <article class="reveal"><h3>Licence RBQ 5811-3705-01</h3><p>Entreprise licenciée en électricité. Les travaux sont réalisés sous la responsabilité d’un maître électricien, selon le Code de construction du Québec.</p></article>
+        <article class="reveal"><h3>Résidentiel, commercial, industriel</h3><p>De la maison unifamiliale à l’entrepôt : la même rigueur, adaptée à la taille et aux contraintes de votre bâtiment.</p></article>
+        <article class="reveal"><h3>Laval, Montréal et environs</h3><p>Basée dans le secteur de Laval et Montréal, l’équipe se déplace dans les environs selon la nature des travaux. Appelez pour confirmer votre secteur.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + FORMULAIRE -->
+  <section id="faq">
+    <div class="wrap deux-col">
+      <div class="reveal">
+        <span class="surtitre">Questions fréquentes</span>
+        <h2>Avant d’appeler</h2>
+        <p class="lead" style="margin-bottom:30px">Les réponses courtes aux questions qu’on entend le plus souvent.</p>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Faites-vous du résidentiel et du commercial ?<span>+</span></button>
+          <div class="faq-r"><p>Oui. Multi Expert Électrique inc. travaille en résidentiel, en commercial et en industriel, à Laval, à Montréal et dans les environs.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Êtes-vous licenciés ?<span>+</span></button>
+          <div class="faq-r"><p>Oui, licence RBQ 5811-3705-01, sous la responsabilité d’un maître électricien. Au Québec, les travaux d’électricité doivent être faits par une entreprise licenciée : c’est votre protection.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Pouvez-vous installer une borne de recharge ?<span>+</span></button>
+          <div class="faq-r"><p>Oui. On vérifie d’abord la capacité de votre panneau, puis on installe le circuit dédié et la borne selon les exigences du fabricant et du code.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Mon disjoncteur saute souvent, c’est grave ?<span>+</span></button>
+          <div class="faq-r"><p>C’est un signal à prendre au sérieux : surcharge, circuit défectueux ou appareil en cause. Évitez de le réarmer sans arrêt et appelez le 438-686-2308 pour un diagnostic.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Comment obtenir une soumission ?<span>+</span></button>
+          <div class="faq-r"><p>Appelez ou écrivez avec une description des travaux — le planificateur de cette page prépare un résumé clair. L’évaluation se confirme sur place, car chaque installation est différente.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Quels secteurs desservez-vous ?<span>+</span></button>
+          <div class="faq-r"><p>Laval, Montréal et les environs. Pour un projet plus loin ou de plus grande envergure, appelez : on vous dira franchement si on peut s’en occuper.</p></div>
+        </div>
+      </div>
+      <div class="formulaire reveal" id="formulaire">
+        <h3>Demande de soumission</h3>
+        <p class="sous">Formulaire de démonstration — il n’est pas encore branché. Pour une vraie demande, appelez le <a href="tel:+14386862308" style="color:#fff;font-weight:800">438-686-2308</a> ou écrivez à <a href="mailto:multiexpertelectrique@gmail.com" style="color:#fff;font-weight:800">multiexpertelectrique@gmail.com</a>.</p>
+        <form id="form-demo" novalidate>
+          <label for="f-nom">Votre nom</label>
+          <input class="champ" id="f-nom" type="text" placeholder="Nom complet" autocomplete="name">
+          <label for="f-tel">Téléphone</label>
+          <input class="champ" id="f-tel" type="tel" placeholder="Ex. : 514-555-0123" autocomplete="tel">
+          <label for="f-ville">Ville</label>
+          <input class="champ" id="f-ville" type="text" placeholder="Ex. : Laval" autocomplete="address-level2">
+          <label for="f-message">Décrivez vos travaux</label>
+          <textarea class="champ" id="f-message" rows="5" placeholder="Ex. : Remplacer mon panneau et ajouter une borne de recharge…"></textarea>
+          <button class="btn btn-rouge" type="submit">Envoyer ma demande</button>
+          <div class="message-demo" id="message-demo" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FINAL -->
+  <section class="contact-final">
+    <div class="wrap reveal">
+      <span class="surtitre" style="justify-content:center">Multi Expert Électrique inc.</span>
+      <h2>Le courant, en toute confiance.</h2>
+      <p class="lead">Maître électricien — RBQ 5811-3705-01. Résidentiel, commercial et industriel à Laval, Montréal et les environs.</p>
+      <div class="contact-cta">
+        <a class="btn btn-rouge" href="tel:+14386862308">Appeler le 438-686-2308</a>
+        <a class="btn btn-ghost" href="mailto:multiexpertelectrique@gmail.com">multiexpertelectrique@gmail.com</a>
+        <a class="btn btn-ghost" href="https://www.facebook.com/multiexpertelectrique" target="_blank" rel="noopener">Page Facebook</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <div>
+      <a class="marque" href="#accueil" style="margin-bottom:14px">
+        <svg viewBox="0 0 120 120" fill="none" aria-hidden="true" style="width:42px;height:42px">
+          <path d="M14 58 L60 16 L106 58" stroke="#e01e26" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M26 52 V102 H94 V52" stroke="#c8d1db" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M64 44 L46 74 H59 L54 94 L76 62 H62 Z" fill="#e01e26"/>
+        </svg>
+        <span><strong>MULTI EXPERT <span>ÉLECTRIQUE</span> inc.</strong><small>Maître électricien</small></span>
+      </a>
+      <p>RBQ 5811-3705-01<br>Laval · Montréal et les environs<br>Résidentiel · Commercial · Industriel</p>
+    </div>
+    <div class="footer-liens">
+      <a href="#services">Services</a>
+      <a href="#planificateur">Planificateur de projet</a>
+      <a href="#galerie">Exemples d’ambiance</a>
+      <a href="#faq">Questions fréquentes</a>
+    </div>
+    <div class="footer-liens">
+      <a href="tel:+14386862308">438-686-2308</a>
+      <a href="mailto:multiexpertelectrique@gmail.com">multiexpertelectrique@gmail.com</a>
+      <a href="https://www.facebook.com/multiexpertelectrique" target="_blank" rel="noopener">facebook.com/multiexpertelectrique</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:30px;border-top:1px solid var(--ligne);padding-top:20px">
+    <p>Site de démonstration — les images de la galerie sont des exemples d’ambiance. © Multi Expert Électrique inc.</p>
+  </div>
+</footer>
+
+<!-- APPEL COLLANT -->
+<div class="appel-collant">
+  <a class="tel" href="tel:+14386862308">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
+    438-686-2308
+  </a>
+  <a class="devis" href="#planificateur">Planifier mon projet</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Loading identité : court, puis fondu */
+  var loader = document.getElementById("loader");
+  window.addEventListener("load", function(){
+    setTimeout(function(){ loader.classList.add("fini"); }, 1650);
+  });
+  setTimeout(function(){ loader.classList.add("fini"); }, 3200);
+
+  /* Révélation au défilement */
+  var observateur = new IntersectionObserver(function(entrees){
+    entrees.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add("visible"); observateur.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(function(el){ observateur.observe(el); });
+
+  /* Planificateur de projet */
+  var etat = { batiment: "", travaux: [], urgence: "", ville: "" };
+  var rBatiment = document.getElementById("r-batiment");
+  var rTravaux = document.getElementById("r-travaux");
+  var rUrgence = document.getElementById("r-urgence");
+  var rVille = document.getElementById("r-ville");
+  var barre = document.getElementById("avancement-barre");
+  var champVille = document.getElementById("ville");
+
+  function majResume(){
+    rBatiment.textContent = etat.batiment || "À choisir";
+    rTravaux.textContent = etat.travaux.length ? etat.travaux.join(", ") : "À choisir";
+    rUrgence.textContent = etat.urgence || "À choisir";
+    rVille.textContent = etat.ville || "À préciser";
+    var points = 0;
+    if(etat.batiment) points++;
+    if(etat.travaux.length) points++;
+    if(etat.urgence) points++;
+    if(etat.ville) points++;
+    barre.style.width = (points * 25) + "%";
+  }
+
+  document.querySelectorAll(".choix").forEach(function(groupe){
+    var nom = groupe.getAttribute("data-groupe");
+    var mode = groupe.getAttribute("data-mode");
+    groupe.querySelectorAll(".chip").forEach(function(chip){
+      chip.addEventListener("click", function(){
+        var valeur = chip.textContent.trim();
+        if(mode === "unique"){
+          groupe.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("actif"); });
+          chip.classList.add("actif");
+          etat[nom] = valeur;
+        } else {
+          chip.classList.toggle("actif");
+          var i = etat.travaux.indexOf(valeur);
+          if(chip.classList.contains("actif") && i === -1) etat.travaux.push(valeur);
+          if(!chip.classList.contains("actif") && i !== -1) etat.travaux.splice(i, 1);
+        }
+        majResume();
+      });
+    });
+  });
+
+  champVille.addEventListener("input", function(){
+    etat.ville = champVille.value.trim();
+    majResume();
+  });
+
+  function texteResume(){
+    var lignes = ["Bonjour Multi Expert Électrique, voici mon projet :"];
+    lignes.push("- Bâtiment : " + (etat.batiment || "à préciser"));
+    lignes.push("- Travaux : " + (etat.travaux.length ? etat.travaux.join(", ") : "à préciser"));
+    lignes.push("- Urgence : " + (etat.urgence || "à préciser"));
+    lignes.push("- Ville : " + (etat.ville || "à préciser"));
+    lignes.push("Merci de me rappeler.");
+    return lignes.join("\n");
+  }
+
+  var noteCopie = document.getElementById("note-copie");
+  document.getElementById("btn-copier").addEventListener("click", function(){
+    var texte = texteResume();
+    function confirme(){ noteCopie.textContent = "Résumé copié. Collez-le dans un courriel à multiexpertelectrique@gmail.com"; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(texte).then(confirme, function(){
+        noteCopie.textContent = "Copie impossible ici : dictez le résumé au 438-686-2308.";
+      });
+    } else {
+      noteCopie.textContent = "Copie impossible ici : dictez le résumé au 438-686-2308.";
+    }
+  });
+
+  document.getElementById("btn-formulaire").addEventListener("click", function(){
+    document.getElementById("f-message").value = texteResume();
+    if(etat.ville) document.getElementById("f-ville").value = etat.ville;
+    document.getElementById("formulaire").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  /* Boutons services : préremplissent le planificateur */
+  document.querySelectorAll(".lien-service").forEach(function(bouton){
+    bouton.addEventListener("click", function(){
+      var service = bouton.getAttribute("data-service");
+      document.querySelectorAll('[data-groupe="travaux"] .chip').forEach(function(chip){
+        if(chip.textContent.trim() === service && !chip.classList.contains("actif")){
+          chip.click();
+        }
+      });
+      document.getElementById("planificateur").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  /* Galerie : filtres */
+  document.querySelectorAll("[data-filtre]").forEach(function(bouton){
+    bouton.addEventListener("click", function(){
+      document.querySelectorAll("[data-filtre]").forEach(function(b){ b.classList.remove("actif"); });
+      bouton.classList.add("actif");
+      var filtre = bouton.getAttribute("data-filtre");
+      document.querySelectorAll(".photo").forEach(function(photo){
+        var cats = photo.getAttribute("data-cat") || "";
+        var visible = filtre === "tout" || cats.split(" ").indexOf(filtre) !== -1;
+        photo.classList.toggle("cachee", !visible);
+      });
+    });
+  });
+
+  /* FAQ accordéon */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var question = item.querySelector(".faq-q");
+    var reponse = item.querySelector(".faq-r");
+    question.addEventListener("click", function(){
+      var ouvert = item.classList.contains("ouvert");
+      document.querySelectorAll(".faq-item.ouvert").forEach(function(autre){
+        autre.classList.remove("ouvert");
+        autre.querySelector(".faq-r").style.maxHeight = "0px";
+      });
+      if(!ouvert){
+        item.classList.add("ouvert");
+        reponse.style.maxHeight = reponse.scrollHeight + "px";
+      }
+    });
+  });
+
+  /* Formulaire de démonstration : non branché, message honnête */
+  document.getElementById("form-demo").addEventListener("submit", function(evenement){
+    evenement.preventDefault();
+    var boite = document.getElementById("message-demo");
+    boite.innerHTML = "Merci ! Ceci est un formulaire de démonstration : rien n’a été envoyé. Pour joindre Multi Expert Électrique inc. dès maintenant, appelez le <a href=\"tel:+14386862308\">438-686-2308</a> ou écrivez à <a href=\"mailto:multiexpertelectrique@gmail.com\">multiexpertelectrique@gmail.com</a>.";
+    boite.classList.add("visible");
+    boite.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  majResume();
+})();
+</script>
+</body>
+</html>
