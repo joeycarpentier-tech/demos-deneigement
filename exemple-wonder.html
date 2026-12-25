@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nordik Déneigement — Rive-Sud | Démo d'exemple</title>
+<meta name="description" content="Page de démonstration fictive : Nordik Déneigement, service de déneigement résidentiel et commercial sur la Rive-Sud. Tous les prix, témoignages et chiffres sont des exemples.">
+<style>
+:root{
+ --night:#06121f; --night2:#0a1e33; --night3:#0e2a47; --glacier:#7fd4ff; --glacier2:#3aa7e8;
+ --orange:#ff8a3d; --orange2:#ff6a1a; --ice:#eaf6ff; --muted:#a9c6de; --card:#0c2338;
+ --line:rgba(127,212,255,.18); --shadow:0 24px 60px rgba(0,0,0,.45); --radius:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--ice);font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+.wrap{width:calc(100% - 40px);max-width:1180px;margin:0 auto}
+a{color:var(--glacier);text-decoration:none}
+img,svg,canvas{max-width:100%}
+::selection{background:var(--orange);color:#fff}
+/* ---------- Loading screen ---------- */
+#loader{position:fixed;inset:0;z-index:200;background:radial-gradient(1200px 700px at 50% 30%,#0e2a47,#06121f 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .7s ease,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+.loader-flake{width:92px;height:92px;animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-name{font-size:clamp(28px,6vw,44px);font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.loader-name span{color:var(--orange)}
+.loader-sub{color:var(--muted);letter-spacing:.3em;text-transform:uppercase;font-size:12px}
+.loader-bar{width:min(320px,70vw);height:5px;background:rgba(127,212,255,.15);border-radius:99px;overflow:hidden}
+.loader-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--glacier),var(--orange));animation:load 1.6s ease forwards}
+@keyframes load{to{width:100%}}
+.loader-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.loader-snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+/* ---------- Header ---------- */
+header.site{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(6,18,31,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;color:var(--ice)}
+.logo svg{width:40px;height:40px}
+.logo b{font-size:19px;letter-spacing:.08em;text-transform:uppercase;display:block;line-height:1.1}
+.logo small{color:var(--orange);letter-spacing:.28em;font-size:10px;text-transform:uppercase}
+nav.main{display:none;gap:26px}
+nav.main a{color:var(--muted);font-size:14px;font-weight:600}
+nav.main a:hover{color:var(--ice)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;font-weight:700;padding:13px 24px;border-radius:99px;border:0;cursor:pointer;font-size:15px;box-shadow:0 12px 30px rgba(255,106,26,.35);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(255,106,26,.45)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ice);box-shadow:none}
+.btn.small{padding:10px 18px;font-size:14px}
+@media(min-width:900px){nav.main{display:flex}}
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:130px 0 90px;background:radial-gradient(1000px 600px at 80% -10%,rgba(58,167,232,.25),transparent 60%),linear-gradient(180deg,#081a2e,#06121f)}
+#snowCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-in{position:relative;z-index:2;width:calc(100% - 40px);max-width:1180px;margin:0 auto}
+.hero-badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:rgba(127,212,255,.08);color:var(--glacier);padding:7px 16px;border-radius:99px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(40px,8.5vw,84px);line-height:1.02;font-weight:900;letter-spacing:-.01em;margin:22px 0 18px}
+.hero h1 .grad{background:linear-gradient(92deg,var(--glacier),#fff 55%,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(17px,2.6vw,21px);color:var(--muted);max-width:640px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 38px}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:720px}
+@media(min-width:760px){.hero-stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(12,35,56,.72);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat b{font-size:28px;display:block;color:#fff}
+.stat b em{font-style:normal;color:var(--orange)}
+.stat span{color:var(--muted);font-size:13px}
+.hero-moon{position:absolute;top:90px;right:6vw;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#cfe9ff 55%,rgba(207,233,255,0) 72%);opacity:.85;filter:blur(1px);z-index:1}
+.hero-hills{position:absolute;left:0;right:0;bottom:0;z-index:1;opacity:.9}
+/* ---------- Sections ---------- */
+section.block{padding:92px 0;position:relative}
+section.alt{background:linear-gradient(180deg,rgba(14,42,71,.55),rgba(6,18,31,0))}
+.kicker{color:var(--orange);font-weight:700;letter-spacing:.26em;text-transform:uppercase;font-size:12px}
+h2.title{font-size:clamp(30px,5.4vw,48px);line-height:1.12;font-weight:850;margin:12px 0 14px}
+p.sub{color:var(--muted);max-width:680px;font-size:17px}
+.example-banner{border:1px dashed rgba(255,138,61,.6);background:rgba(255,138,61,.08);color:#ffd9bd;border-radius:14px;padding:14px 18px;font-size:14px;margin:26px 0}
+.example-tag{display:inline-block;margin-top:12px;background:rgba(255,138,61,.14);color:var(--orange);border:1px solid rgba(255,138,61,.45);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+/* reveal animations */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+/* services */
+.grid{display:grid;gap:18px}
+@media(min-width:700px){.grid.c2{grid-template-columns:repeat(2,1fr)}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+.service-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .25s,border-color .25s}
+.service-card:hover{transform:translateY(-5px);border-color:rgba(127,212,255,.45)}
+.service-num{font-size:13px;font-weight:800;color:var(--glacier);letter-spacing:.2em;border:1px solid var(--line);display:inline-block;padding:5px 12px;border-radius:99px;margin-bottom:14px}
+.service-card h3{font-size:20px;margin-bottom:8px}
+.service-card p{color:var(--muted);font-size:15px}
+/* calculator */
+.calc{background:linear-gradient(160deg,#0d2745,#081a2e);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow)}
+.calc-grid{display:grid;gap:28px}
+@media(min-width:920px){.calc-grid{grid-template-columns:1.25fr .9fr}}
+.calc label.lbl{display:block;font-weight:700;margin:20px 0 10px;font-size:15px}
+.calc label.lbl:first-child{margin-top:0}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+.range-row{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.range-val{color:#fff;font-weight:800;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--line);background:rgba(127,212,255,.06);color:var(--ice);padding:10px 16px;border-radius:99px;cursor:pointer;font-size:14px;font-weight:600;transition:all .2s}
+.chip.active{background:linear-gradient(135deg,var(--glacier2),var(--glacier));color:#04263f;border-color:transparent}
+.checks{display:grid;gap:10px}
+.check{display:flex;gap:12px;align-items:flex-start;background:rgba(127,212,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:14px}
+.check input{margin-top:3px;accent-color:var(--orange);width:18px;height:18px}
+.check small{display:block;color:var(--muted)}
+.calc-result{background:rgba(6,18,31,.65);border:1px solid rgba(255,138,61,.4);border-radius:20px;padding:26px;align-self:start;position:sticky;top:96px}
+.calc-result .cr-kicker{color:var(--orange);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.calc-price{font-size:52px;font-weight:900;line-height:1.05;margin:10px 0 2px}
+.calc-price small{font-size:16px;color:var(--muted);font-weight:600}
+.calc-lines{margin:16px 0;border-top:1px dashed var(--line);padding-top:14px;display:grid;gap:8px;font-size:14px}
+.calc-lines div{display:flex;justify-content:space-between;gap:12px}
+.calc-lines span{color:var(--muted)}
+.calc-note{font-size:12.5px;color:var(--muted)}
+/* before after */
+.ba{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);aspect-ratio:16/10;background:#0a1e33;user-select:none;touch-action:none}
+.ba-layer{position:absolute;inset:0}
+.ba-after{clip-path:inset(0 0 0 var(--pos,50%))}
+.ba-scene{position:absolute;inset:0}
+.ba-label{position:absolute;top:16px;z-index:5;background:rgba(6,18,31,.75);border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.ba-label.l{left:16px}.ba-label.r{right:16px;color:var(--orange)}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;background:#fff;z-index:6;transform:translateX(-50%);cursor:ew-resize}
+.ba-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--orange2));display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.5);font-size:18px}
+.ba-caption{color:var(--muted);font-size:13.5px;margin-top:12px;text-align:center}
+/* sectors */
+.sector-layout{display:grid;gap:26px}
+@media(min-width:980px){.sector-layout{grid-template-columns:.95fr 1.3fr}}
+.map-box{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;align-self:start;position:sticky;top:96px}
+.map-box svg{width:100%;height:auto;display:block}
+.map-zone{fill:rgba(58,167,232,.16);stroke:rgba(127,212,255,.5);stroke-width:1.5;cursor:pointer;transition:fill .2s}
+.map-zone:hover,.map-zone.active{fill:rgba(255,138,61,.5);stroke:var(--orange)}
+.map-info{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.map-info h3{font-size:19px}
+.map-info p{color:var(--muted);font-size:14.5px}
+.sector-grid{display:grid;gap:14px}
+@media(min-width:640px){.sector-grid{grid-template-columns:repeat(2,1fr)}}
+.sector-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;cursor:pointer;transition:border-color .2s,transform .2s}
+.sector-card:hover,.sector-card.active{border-color:var(--orange);transform:translateY(-3px)}
+.sector-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sector-zone{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--glacier);font-weight:700}
+.sector-score{font-weight:900;color:var(--orange)}
+.sector-card h3{font-size:17px;margin-bottom:6px}
+.sector-card p{color:var(--muted);font-size:13.5px}
+.sector-meter{height:7px;background:rgba(127,212,255,.12);border-radius:99px;margin:12px 0 8px;overflow:hidden}
+.sector-meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--glacier2),var(--orange));border-radius:99px;transition:width 1s ease}
+.visible .sector-meter span{width:var(--w)}
+.sector-note{font-size:11.5px!important}
+/* steps */
+.steps{display:grid;gap:16px;counter-reset:step}
+@media(min-width:820px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.step .n{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--glacier2),var(--glacier));color:#04263f;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:14px}
+/* testimonials */
+.testi-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.testi-stars{color:var(--orange);letter-spacing:.3em;margin-bottom:12px}
+.testi-text{font-size:15.5px}
+.testi-who{margin-top:14px;font-weight:700}
+.testi-meta{color:var(--muted);font-size:13px}
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:16px;margin-bottom:12px;background:var(--card);overflow:hidden}
+.faq-q{width:100%;background:none;border:0;color:var(--ice);text-align:left;font-size:16.5px;font-weight:700;padding:20px 22px;cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center;font-family:inherit}
+.faq-icon{color:var(--orange);font-size:24px;font-weight:400;transition:transform .3s;flex:none}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a p{padding:0 22px 20px;color:var(--muted);font-size:15px}
+/* form */
+.form-box{background:linear-gradient(160deg,#0d2745,#081a2e);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow)}
+.form-grid{display:grid;gap:16px}
+@media(min-width:760px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .full{grid-column:1/-1}}
+.field label{display:block;font-size:13.5px;font-weight:700;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;background:rgba(6,18,31,.7);border:1px solid var(--line);border-radius:12px;color:var(--ice);padding:13px 15px;font-size:15px;font-family:inherit}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--glacier2);border-color:transparent}
+.form-ok{display:none;margin-top:18px;background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.5);color:#b9f4d2;border-radius:14px;padding:16px 18px;font-size:15px}
+.form-ok.show{display:block}
+/* footer */
+footer{border-top:1px solid var(--line);padding:52px 0 34px;background:#050f1a}
+.foot-grid{display:grid;gap:26px}
+@media(min-width:820px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr}}
+footer h4{margin-bottom:12px;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+footer p,footer a{color:var(--muted);font-size:14.5px}
+footer a{display:block;margin-bottom:8px}
+.foot-bottom{margin-top:34px;border-top:1px dashed var(--line);padding-top:18px;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(12,35,56,.5);padding:12px 0}
+.marquee-track{display:flex;gap:44px;white-space:nowrap;animation:mq 30s linear infinite;color:var(--muted);font-size:13px;letter-spacing:.18em;text-transform:uppercase;width:max-content}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:640px){section.block{padding:64px 0}.calc,.form-box{padding:22px}.calc-price{font-size:42px}.hero{padding-top:110px}}
+
+/* ---------- Extra demo sections ---------- */
+.guide-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.guide-card h3{font-size:18.5px;margin-bottom:10px;color:#fff}
+.guide-card p{color:var(--muted);font-size:14.5px;margin-bottom:10px}
+.guide-card p:last-child{margin-bottom:0}
+.guide-tag{display:inline-block;color:var(--glacier);border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+table.tarifs{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:14px}
+table.tarifs th,table.tarifs td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(127,212,255,.08)}
+table.tarifs th{background:rgba(58,167,232,.14);color:#fff;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+table.tarifs td{color:var(--muted)}
+table.tarifs td:first-child{color:#fff;font-weight:700}
+table.tarifs tr:last-child td{border-bottom:0}
+.table-scroll{overflow-x:auto;border-radius:18px}
+.equip-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.equip-card h3{font-size:18px;margin-bottom:8px}
+.equip-card ul{list-style:none;display:grid;gap:7px;margin-top:12px}
+.equip-card li{color:var(--muted);font-size:14px;padding-left:20px;position:relative}
+.equip-card li::before{content:"—";position:absolute;left:0;color:var(--orange)}
+.equip-card p{color:var(--muted);font-size:14.5px}
+.timeline{position:relative;display:grid;gap:14px}
+.tl-item{display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:14px;padding:18px 20px}
+.tl-item b{color:#fff;font-size:15.5px}
+.tl-item span{color:var(--glacier);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.tl-item p{color:var(--muted);font-size:14.5px}
+.city-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.city-card h3{font-size:16.5px;margin-bottom:7px}
+.city-card p{color:var(--muted);font-size:13.8px}
+.guarantee{display:grid;gap:16px}
+@media(min-width:820px){.guarantee{grid-template-columns:repeat(2,1fr)}}
+.g-item{background:linear-gradient(150deg,rgba(58,167,232,.12),rgba(12,35,56,.6));border:1px solid var(--line);border-radius:20px;padding:26px}
+.g-item h3{font-size:18px;margin-bottom:8px}
+.g-item p{color:var(--muted);font-size:14.5px}
+
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <div class="loader-snow"><i style="left:0%;animation-duration:3s;animation-delay:0.0s;width:3px;height:3px"></i><i style="left:37%;animation-duration:4s;animation-delay:0.4s;width:4px;height:4px"></i><i style="left:74%;animation-duration:5s;animation-delay:0.8s;width:5px;height:5px"></i><i style="left:11%;animation-duration:6s;animation-delay:1.2s;width:6px;height:6px"></i><i style="left:48%;animation-duration:7s;animation-delay:1.6s;width:3px;height:3px"></i><i style="left:85%;animation-duration:3s;animation-delay:2.0s;width:4px;height:4px"></i><i style="left:22%;animation-duration:4s;animation-delay:2.4s;width:5px;height:5px"></i><i style="left:59%;animation-duration:5s;animation-delay:0.0s;width:6px;height:6px"></i><i style="left:96%;animation-duration:6s;animation-delay:0.4s;width:3px;height:3px"></i><i style="left:33%;animation-duration:7s;animation-delay:0.8s;width:4px;height:4px"></i><i style="left:70%;animation-duration:3s;animation-delay:1.2s;width:5px;height:5px"></i><i style="left:7%;animation-duration:4s;animation-delay:1.6s;width:6px;height:6px"></i><i style="left:44%;animation-duration:5s;animation-delay:2.0s;width:3px;height:3px"></i><i style="left:81%;animation-duration:6s;animation-delay:2.4s;width:4px;height:4px"></i><i style="left:18%;animation-duration:7s;animation-delay:0.0s;width:5px;height:5px"></i><i style="left:55%;animation-duration:3s;animation-delay:0.4s;width:6px;height:6px"></i><i style="left:92%;animation-duration:4s;animation-delay:0.8s;width:3px;height:3px"></i><i style="left:29%;animation-duration:5s;animation-delay:1.2s;width:4px;height:4px"></i><i style="left:66%;animation-duration:6s;animation-delay:1.6s;width:5px;height:5px"></i><i style="left:3%;animation-duration:7s;animation-delay:2.0s;width:6px;height:6px"></i><i style="left:40%;animation-duration:3s;animation-delay:2.4s;width:3px;height:3px"></i><i style="left:77%;animation-duration:4s;animation-delay:0.0s;width:4px;height:4px"></i><i style="left:14%;animation-duration:5s;animation-delay:0.4s;width:5px;height:5px"></i><i style="left:51%;animation-duration:6s;animation-delay:0.8s;width:6px;height:6px"></i><i style="left:88%;animation-duration:7s;animation-delay:1.2s;width:3px;height:3px"></i><i style="left:25%;animation-duration:3s;animation-delay:1.6s;width:4px;height:4px"></i><i style="left:62%;animation-duration:4s;animation-delay:2.0s;width:5px;height:5px"></i><i style="left:99%;animation-duration:5s;animation-delay:2.4s;width:6px;height:6px"></i></div>
+  <svg class="loader-flake" viewBox="0 0 100 100" fill="none" stroke="#7fd4ff" stroke-width="4" stroke-linecap="round"><path d="M50 4v92M12 28l76 44M88 28L12 72M50 4l-9 12M50 4l9 12M50 96l-9-12M50 96l9-12M12 28l15 1M12 28l1 15M88 72l-15-1M88 72l-1-15M88 28l-15 1M88 28l-1 15M12 72l15-1M12 72l1-15"/></svg>
+  <div class="loader-name">Nordik <span>Déneigement</span></div>
+  <div class="loader-sub">Rive-Sud — Exemple de démonstration</div>
+  <div class="loader-bar"><i></i></div>
+</div>
+
+<header class="site">
+  <div class="wrap header-in">
+    <a class="logo" href="#top"><svg viewBox="0 0 100 100" fill="none" stroke="#7fd4ff" stroke-width="5" stroke-linecap="round"><path d="M50 4v92M12 28l76 44M88 28L12 72M50 4l-9 12M50 4l9 12M50 96l-9-12M50 96l9-12M12 28l15 1M12 28l1 15M88 72l-15-1M88 72l-1-15M88 28l-15 1M88 28l-1 15M12 72l15-1M12 72l1-15"/></svg><span><b>Nordik</b><small>Déneigement — Rive-Sud</small></span></a>
+    <nav class="main">
+      <a href="#services">Services</a><a href="#calculateur">Calculateur</a><a href="#avant-apres">Avant / Après</a>
+      <a href="#secteurs">Secteurs</a><a href="#temoignages">Témoignages</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small" href="#soumission">Soumission d'exemple</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <canvas id="snowCanvas"></canvas>
+  <div class="hero-moon"></div>
+  <svg class="hero-hills" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 Q 240 40 520 90 T 1040 80 T 1440 100 V170 H0 Z" fill="#0a1e33"/><path d="M0 140 Q 300 90 640 125 T 1440 130 V170 H0 Z" fill="#06121f"/></svg>
+  <div class="hero-in">
+    <span class="hero-badge">Démo d'exemple — entreprise fictive</span>
+    <h1>Votre entrée, <span class="grad">déneigée avant</span> votre premier café.</h1>
+    <p class="lead">Nordik Déneigement est une entreprise fictive créée pour cette démonstration. Elle illustre le site complet d'un service de déneigement de la Rive-Sud : passage dès 5 cm, retour après la charrue municipale, finition des trottoirs et suivi en ligne.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#calculateur">Calculer mon prix d'exemple</a>
+      <a class="btn ghost" href="#avant-apres">Voir un avant / après</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b><span class="count" data-target="24">0</span><em> secteurs</em></b><span>villes et quartiers desservis (exemple)</span></div>
+      <div class="stat"><b><span class="count" data-target="5">0</span><em> cm</em></b><span>seuil de déclenchement d'exemple</span></div>
+      <div class="stat"><b><span class="count" data-target="96">0</span><em> %</em></b><span>des passages à l'heure, saison d'exemple</span></div>
+      <div class="stat"><b><span class="count" data-target="45">0</span><em> min</em></b><span>temps de réponse moyen d'exemple</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Brossard • Longueuil • Boucherville • Sainte-Julie • Beloeil • Saint-Amable • Varennes • La Prairie • Candiac • Chambly • Saint-Bruno • Saint-Hubert • Brossard • Longueuil • Boucherville • Sainte-Julie • Beloeil • Saint-Amable • Varennes • La Prairie • Candiac • Chambly • Saint-Bruno • Saint-Hubert • </span><span>Brossard • Longueuil • Boucherville • Sainte-Julie • Beloeil • Saint-Amable • Varennes • La Prairie • Candiac • Chambly • Saint-Bruno • Saint-Hubert • Brossard • Longueuil • Boucherville • Sainte-Julie • Beloeil • Saint-Amable • Varennes • La Prairie • Candiac • Chambly • Saint-Bruno • Saint-Hubert • </span></div></div>
+
+<section class="block" id="services">
+  <div class="wrap">
+    <p class="kicker reveal">Nos services d'exemple</p>
+    <h2 class="title reveal">Un service complet, du premier flocon au verglas.</h2>
+    <p class="sub reveal">Chaque forfait d'exemple combine le passage du tracteur, la finition et le retour après la charrue. Voici les six services présentés dans cette démonstration.</p>
+    <div class="example-banner reveal">Page d'exemple : Nordik Déneigement n'existe pas. Les services, prix, chiffres et témoignages de cette page sont fictifs et servent uniquement à démontrer le produit.</div>
+    <div class="grid c3"><article class="service-card reveal"><div class="service-num">01</div><h3>Déneigement résidentiel</h3><p>Tracteurs équipés de souffleuses inversées pour un passage propre en un seul aller-retour, sans endommager la pelouse ni les bordures. Finition des contours à la souffleuse portative incluse dans chaque forfait d'exemple.</p></article>
+<article class="service-card reveal"><div class="service-num">02</div><h3>Dégagement des bancs de neige</h3><p>Retour automatique après le passage de la charrue municipale. Fini l'entrée bloquée par un mur de neige durcie au moment de partir travailler ou de revenir à la maison.</p></article>
+<article class="service-card reveal"><div class="service-num">03</div><h3>Finition trottoirs et escaliers</h3><p>Équipe de finition dédiée : trottoirs, escaliers, accès aux bacs et à la borne-fontaine. Abrasif appliqué sur les surfaces glacées lors des épisodes de verglas.</p></article>
+<article class="service-card reveal"><div class="service-num">04</div><h3>Déneigement commercial</h3><p>Stationnements, cliniques, garderies et petits commerces. Passage prioritaire avant l'heure d'ouverture, rapports photo et registre de passages pour vos assurances.</p></article>
+<article class="service-card reveal"><div class="service-num">05</div><h3>Copropriétés et syndicats</h3><p>Circuits planifiés par phase, un seul contrat pour l'ensemble du site, rapports après chaque tempête et interlocuteur unique pour le conseil d'administration.</p></article>
+<article class="service-card reveal"><div class="service-num">06</div><h3>Service à la visite</h3><p>Pour les résidences secondaires, les voyages prolongés ou les besoins ponctuels : un passage complet sur demande, avec confirmation photo avant et après.</p></article></div>
+  </div>
+</section>
+
+<section class="block alt" id="calculateur">
+  <div class="wrap">
+    <p class="kicker reveal">Calculateur interactif</p>
+    <h2 class="title reveal">Estimez votre contrat en 20 secondes.</h2>
+    <p class="sub reveal">Déplacez le curseur de superficie, choisissez le type de contrat et les options. Le prix se recalcule en direct. Tous les montants sont des prix fictifs étiquetés « exemple ».</p>
+    <div class="calc reveal" style="margin-top:34px">
+      <div class="calc-grid">
+        <div>
+          <label class="lbl" for="areaRange">Superficie de l'entrée</label>
+          <input type="range" id="areaRange" min="20" max="300" step="5" value="60">
+          <div class="range-row"><span>20 m² — entrée simple</span><span class="range-val"><span id="areaVal">60</span> m²</span><span>300 m² — grande entrée</span></div>
+          <label class="lbl">Type de contrat (exemple)</label>
+          <div class="chips" id="contractChips">
+            <button type="button" class="chip active" data-mult="1" data-name="Saisonnier (1er nov. au 15 avr.)">Saisonnier complet</button>
+            <button type="button" class="chip" data-mult="0.62" data-name="Mensuel (renouvelable)">Mensuel</button>
+            <button type="button" class="chip" data-mult="0.16" data-name="À la visite (par passage)">À la visite</button>
+          </div>
+          <label class="lbl">Options d'exemple</label>
+          <div class="checks">
+            <label class="check"><input type="checkbox" class="opt" data-price="90" data-name="Finition trottoirs et escaliers"><span>Finition trottoirs et escaliers<small>Équipe de finition après chaque passage — +90 $ d'exemple</small></span></label>
+            <label class="check"><input type="checkbox" class="opt" data-price="70" data-name="Abrasif lors du verglas"><span>Abrasif lors du verglas<small>Épandage automatique lors des épisodes de pluie verglaçante — +70 $ d'exemple</small></span></label>
+            <label class="check"><input type="checkbox" class="opt" data-price="120" data-name="Priorité tempête majeure"><span>Priorité tempête majeure<small>Passage de mi-tempête garanti dès 15 cm — +120 $ d'exemple</small></span></label>
+            <label class="check"><input type="checkbox" class="opt" data-price="55" data-name="Suivi GPS et photo après passage"><span>Suivi GPS et photo après passage<small>Position du tracteur et confirmation photo — +55 $ d'exemple</small></span></label>
+          </div>
+        </div>
+        <aside class="calc-result" aria-live="polite">
+          <p class="cr-kicker">Votre estimation d'exemple</p>
+          <p class="calc-price"><span id="totalPrice">0</span> $<small id="totalUnit"> / saison (exemple)</small></p>
+          <div class="calc-lines">
+            <div><span>Superficie</span><b id="lineArea">60 m²</b></div>
+            <div><span>Tarif de base (exemple)</span><b id="lineBase">0 $</b></div>
+            <div><span>Contrat</span><b id="lineContract">Saisonnier</b></div>
+            <div><span>Options (exemple)</span><b id="lineOptions">0 $</b></div>
+            <div><span>Total estimé (exemple)</span><b id="lineTotal">0 $</b></div>
+          </div>
+          <p class="calc-note">Prix fictifs d'exemple, taxes en sus, à titre de démonstration seulement. Une vraie soumission exigerait une visite ou une photo de l'entrée.</p>
+          <a class="btn" href="#soumission" style="margin-top:16px">Demander cette soumission d'exemple</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="avant-apres">
+  <div class="wrap">
+    <p class="kicker reveal">Avant / Après</p>
+    <h2 class="title reveal">Glissez pour voir le passage de l'équipe.</h2>
+    <p class="sub reveal">Illustration d'exemple générée pour cette démo : la même entrée, avant le passage du tracteur et après la finition.</p>
+    <div class="ba reveal" id="baBox" style="margin-top:30px;--pos:50%">
+      <div class="ba-layer">
+        <svg class="ba-scene" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-label="Avant : entrée enneigée">
+          <rect width="800" height="500" fill="#dcecf7"/>
+          <rect y="330" width="800" height="170" fill="#f4f9fd"/>
+          <path d="M300 500 L380 330 H470 L560 500 Z" fill="#e8f1f8"/>
+          <path d="M300 500 L380 330 H470 L560 500 Z" fill="none" stroke="#c9dcea" stroke-width="4"/>
+          <rect x="90" y="180" width="180" height="150" fill="#8fa9bd"/><rect x="80" y="160" width="200" height="26" fill="#5d7d95"/>
+          <rect x="150" y="250" width="60" height="80" fill="#42596c"/>
+          <circle cx="640" cy="90" r="34" fill="#fff"/>
+          <g fill="#ffffff"><ellipse cx="180" cy="345" rx="120" ry="26"/><ellipse cx="430" cy="360" rx="150" ry="30"/><ellipse cx="660" cy="345" rx="110" ry="24"/></g>
+          <g fill="#bcd6ea"><circle cx="120" cy="80" r="5"/><circle cx="300" cy="50" r="4"/><circle cx="520" cy="110" r="5"/><circle cx="700" cy="160" r="4"/><circle cx="420" cy="180" r="4"/><circle cx="220" cy="150" r="4"/></g>
+          <text x="400" y="470" text-anchor="middle" font-size="21" fill="#5d7d95" font-weight="700">30 cm tombés pendant la nuit</text>
+        </svg>
+      </div>
+      <div class="ba-layer ba-after">
+        <svg class="ba-scene" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-label="Après : entrée déneigée">
+          <rect width="800" height="500" fill="#7fb6dd"/>
+          <rect y="330" width="800" height="170" fill="#e9f3fa"/>
+          <path d="M300 500 L380 330 H470 L560 500 Z" fill="#33424f"/>
+          <path d="M300 500 L380 330 H470 L560 500 Z" fill="none" stroke="#22303c" stroke-width="4"/>
+          <g stroke="#f2f7fb" stroke-width="3" stroke-dasharray="26 20"><path d="M395 480 L415 350"/></g>
+          <rect x="90" y="180" width="180" height="150" fill="#c96f35"/><rect x="80" y="160" width="200" height="26" fill="#7a4322"/>
+          <rect x="150" y="250" width="60" height="80" fill="#4a2f1d"/>
+          <circle cx="640" cy="90" r="34" fill="#ffe9b0"/>
+          <g fill="#ffffff"><ellipse cx="120" cy="360" rx="90" ry="34"/><ellipse cx="690" cy="365" rx="95" ry="36"/></g>
+          <rect x="586" y="300" width="66" height="46" rx="8" fill="#ff8a3d"/><rect x="600" y="282" width="38" height="22" rx="6" fill="#0e2a47"/>
+          <text x="400" y="470" text-anchor="middle" font-size="21" fill="#dcecf7" font-weight="700">Entrée dégagée, finition incluse</text>
+        </svg>
+      </div>
+      <span class="ba-label l">Avant</span><span class="ba-label r">Après</span>
+      <div class="ba-handle" id="baHandle"><div class="ba-knob">&#8596;</div></div>
+    </div>
+    <p class="ba-caption reveal">Faites glisser le curseur orange. Scène illustrée d'exemple, ce n'est pas une vraie propriété.</p>
+  </div>
+</section>
+
+<section class="block alt" id="secteurs">
+  <div class="wrap">
+    <p class="kicker reveal">Carte des secteurs</p>
+    <h2 class="title reveal">24 secteurs sur la Rive-Sud.</h2>
+    <p class="sub reveal">Cliquez sur une zone de la carte ou sur une carte de secteur pour voir le détail d'exemple de ce secteur.</p>
+    <div class="sector-layout" style="margin-top:34px">
+      <div class="map-box reveal">
+        <svg viewBox="0 0 400 340" role="img" aria-label="Carte schématique d'exemple des secteurs de la Rive-Sud">
+          <path d="M10 250 Q 120 210 210 235 T 395 215 L395 250 Q 280 285 160 272 T 10 285 Z" fill="rgba(127,212,255,.25)"/>
+          <text x="200" y="272" text-anchor="middle" fill="#7fd4ff" font-size="13" font-weight="700">FLEUVE SAINT-LAURENT (schématique)</text>
+          <path class="map-zone" data-sector="Brossard" d="M30 150 h80 v60 h-80 Z"/>
+          <path class="map-zone" data-sector="Longueuil" d="M120 130 h85 v70 h-85 Z"/>
+          <path class="map-zone" data-sector="Boucherville" d="M215 110 h80 v65 h-80 Z"/>
+          <path class="map-zone" data-sector="Saint-Bruno-de-Montarville" d="M215 185 h80 v60 h-80 Z"/>
+          <path class="map-zone" data-sector="Sainte-Julie" d="M305 120 h75 v60 h-75 Z"/>
+          <path class="map-zone" data-sector="Beloeil" d="M305 190 h75 v60 h-75 Z"/>
+          <path class="map-zone" data-sector="Saint-Amable" d="M120 210 h85 v55 h-85 Z"/>
+          <path class="map-zone" data-sector="La Prairie" d="M30 60 h80 v70 h-80 Z"/>
+          <path class="map-zone" data-sector="Chambly" d="M120 45 h85 v70 h-85 Z"/>
+          <path class="map-zone" data-sector="Varennes" d="M215 30 h80 v65 h-80 Z"/>
+          <text x="70" y="185" text-anchor="middle" fill="#eaf6ff" font-size="12" font-weight="700">A</text>
+          <text x="162" y="170" text-anchor="middle" fill="#eaf6ff" font-size="12" font-weight="700">B</text>
+          <text x="255" y="148" text-anchor="middle" fill="#eaf6ff" font-size="12" font-weight="700">C</text>
+          <text x="342" y="155" text-anchor="middle" fill="#eaf6ff" font-size="12" font-weight="700">D</text>
+          <text x="162" y="243" text-anchor="middle" fill="#eaf6ff" font-size="12" font-weight="700">E</text>
+          <text x="70" y="100" text-anchor="middle" fill="#eaf6ff" font-size="12" font-weight="700">F</text>
+          <text x="162" y="85" text-anchor="middle" fill="#eaf6ff" font-size="12" font-weight="700">G</text>
+        </svg>
+        <div class="map-info" id="mapInfo">
+          <h3 id="mapInfoTitle">Sélectionnez un secteur</h3>
+          <p id="mapInfoText">Le détail d'exemple du secteur choisi s'affichera ici : zone, description du service et taux de passage à l'heure.</p>
+        </div>
+      </div>
+      <div class="sector-grid" id="sectorGrid"><article class="sector-card reveal" data-sector="Brossard" tabindex="0" role="button" aria-label="Voir le secteur Brossard">
+   <div class="sector-top"><span class="sector-zone">Secteur A</span><span class="sector-score">98%</span></div>
+   <h3>Brossard</h3><p>Passage prioritaire dès 5 cm, déneigement complet des entrées doubles et des trottoirs.</p>
+   <div class="sector-meter"><span style="--w:98%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Longueuil" tabindex="0" role="button" aria-label="Voir le secteur Longueuil">
+   <div class="sector-top"><span class="sector-zone">Secteur B</span><span class="sector-score">96%</span></div>
+   <h3>Longueuil</h3><p>Équipe dédiée Vieux-Longueuil et Saint-Hubert, suivi GPS en temps réel.</p>
+   <div class="sector-meter"><span style="--w:96%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Saint-Hubert" tabindex="0" role="button" aria-label="Voir le secteur Saint-Hubert">
+   <div class="sector-top"><span class="sector-zone">Secteur B</span><span class="sector-score">94%</span></div>
+   <h3>Saint-Hubert</h3><p>Tracteurs résidentiels et souffleuses de finition pour les entrées en pente.</p>
+   <div class="sector-meter"><span style="--w:94%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Boucherville" tabindex="0" role="button" aria-label="Voir le secteur Boucherville">
+   <div class="sector-top"><span class="sector-zone">Secteur C</span><span class="sector-score">97%</span></div>
+   <h3>Boucherville</h3><p>Circuits optimisés par rue, passage avant 6 h les jours de tempête.</p>
+   <div class="sector-meter"><span style="--w:97%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Saint-Bruno-de-Montarville" tabindex="0" role="button" aria-label="Voir le secteur Saint-Bruno-de-Montarville">
+   <div class="sector-top"><span class="sector-zone">Secteur C</span><span class="sector-score">95%</span></div>
+   <h3>Saint-Bruno-de-Montarville</h3><p>Service renforcé pour les longues entrées et les domaines privés.</p>
+   <div class="sector-meter"><span style="--w:95%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Sainte-Julie" tabindex="0" role="button" aria-label="Voir le secteur Sainte-Julie">
+   <div class="sector-top"><span class="sector-zone">Secteur D</span><span class="sector-score">93%</span></div>
+   <h3>Sainte-Julie</h3><p>Équipe locale, temps de réponse moyen sous les 45 minutes.</p>
+   <div class="sector-meter"><span style="--w:93%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Beloeil" tabindex="0" role="button" aria-label="Voir le secteur Beloeil">
+   <div class="sector-top"><span class="sector-zone">Secteur D</span><span class="sector-score">92%</span></div>
+   <h3>Beloeil</h3><p>Déneigement résidentiel et petit commercial, contrats saisonniers.</p>
+   <div class="sector-meter"><span style="--w:92%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Saint-Amable" tabindex="0" role="button" aria-label="Voir le secteur Saint-Amable">
+   <div class="sector-top"><span class="sector-zone">Secteur E</span><span class="sector-score">99%</span></div>
+   <h3>Saint-Amable</h3><p>Couverture complète du village et des rangs, finition à la souffleuse.</p>
+   <div class="sector-meter"><span style="--w:99%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Varennes" tabindex="0" role="button" aria-label="Voir le secteur Varennes">
+   <div class="sector-top"><span class="sector-zone">Secteur E</span><span class="sector-score">91%</span></div>
+   <h3>Varennes</h3><p>Passage double lors des accumulations de plus de 15 cm.</p>
+   <div class="sector-meter"><span style="--w:91%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Verchères" tabindex="0" role="button" aria-label="Voir le secteur Verchères">
+   <div class="sector-top"><span class="sector-zone">Secteur E</span><span class="sector-score">90%</span></div>
+   <h3>Verchères</h3><p>Service adapté aux entrées de gravier et aux fermettes.</p>
+   <div class="sector-meter"><span style="--w:90%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="La Prairie" tabindex="0" role="button" aria-label="Voir le secteur La Prairie">
+   <div class="sector-top"><span class="sector-zone">Secteur A</span><span class="sector-score">95%</span></div>
+   <h3>La Prairie</h3><p>Circuits matinaux prioritaires pour les navetteurs du REM.</p>
+   <div class="sector-meter"><span style="--w:95%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Candiac" tabindex="0" role="button" aria-label="Voir le secteur Candiac">
+   <div class="sector-top"><span class="sector-zone">Secteur A</span><span class="sector-score">94%</span></div>
+   <h3>Candiac</h3><p>Équipes jumelées les jours de tempête majeure.</p>
+   <div class="sector-meter"><span style="--w:94%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Saint-Constant" tabindex="0" role="button" aria-label="Voir le secteur Saint-Constant">
+   <div class="sector-top"><span class="sector-zone">Secteur F</span><span class="sector-score">89%</span></div>
+   <h3>Saint-Constant</h3><p>Déneigement complet avec dégagement des bornes-fontaines.</p>
+   <div class="sector-meter"><span style="--w:89%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Delson" tabindex="0" role="button" aria-label="Voir le secteur Delson">
+   <div class="sector-top"><span class="sector-zone">Secteur F</span><span class="sector-score">88%</span></div>
+   <h3>Delson</h3><p>Petits circuits, finition soignée, sel inclus sur demande.</p>
+   <div class="sector-meter"><span style="--w:88%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Sainte-Catherine" tabindex="0" role="button" aria-label="Voir le secteur Sainte-Catherine">
+   <div class="sector-top"><span class="sector-zone">Secteur F</span><span class="sector-score">90%</span></div>
+   <h3>Sainte-Catherine</h3><p>Passage synchronisé avec le déneigement municipal.</p>
+   <div class="sector-meter"><span style="--w:90%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Chambly" tabindex="0" role="button" aria-label="Voir le secteur Chambly">
+   <div class="sector-top"><span class="sector-zone">Secteur G</span><span class="sector-score">93%</span></div>
+   <h3>Chambly</h3><p>Service résidentiel et copropriétés, rapports photo après passage.</p>
+   <div class="sector-meter"><span style="--w:93%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Carignan" tabindex="0" role="button" aria-label="Voir le secteur Carignan">
+   <div class="sector-top"><span class="sector-zone">Secteur G</span><span class="sector-score">91%</span></div>
+   <h3>Carignan</h3><p>Longues entrées boisées, équipement adapté aux chemins privés.</p>
+   <div class="sector-meter"><span style="--w:91%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="McMasterville" tabindex="0" role="button" aria-label="Voir le secteur McMasterville">
+   <div class="sector-top"><span class="sector-zone">Secteur D</span><span class="sector-score">92%</span></div>
+   <h3>McMasterville</h3><p>Circuits courts, passage fréquent lors des bordées prolongées.</p>
+   <div class="sector-meter"><span style="--w:92%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Otterburn Park" tabindex="0" role="button" aria-label="Voir le secteur Otterburn Park">
+   <div class="sector-top"><span class="sector-zone">Secteur D</span><span class="sector-score">90%</span></div>
+   <h3>Otterburn Park</h3><p>Finition manuelle des escaliers et des accès piétons.</p>
+   <div class="sector-meter"><span style="--w:90%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Saint-Basile-le-Grand" tabindex="0" role="button" aria-label="Voir le secteur Saint-Basile-le-Grand">
+   <div class="sector-top"><span class="sector-zone">Secteur C</span><span class="sector-score">89%</span></div>
+   <h3>Saint-Basile-le-Grand</h3><p>Équipe de relève dédiée les fins de semaine.</p>
+   <div class="sector-meter"><span style="--w:89%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Saint-Mathieu-de-Beloeil" tabindex="0" role="button" aria-label="Voir le secteur Saint-Mathieu-de-Beloeil">
+   <div class="sector-top"><span class="sector-zone">Secteur D</span><span class="sector-score">87%</span></div>
+   <h3>Saint-Mathieu-de-Beloeil</h3><p>Service rural et résidentiel, tracteurs de grande capacité.</p>
+   <div class="sector-meter"><span style="--w:87%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Greenfield Park" tabindex="0" role="button" aria-label="Voir le secteur Greenfield Park">
+   <div class="sector-top"><span class="sector-zone">Secteur B</span><span class="sector-score">93%</span></div>
+   <h3>Greenfield Park</h3><p>Passage prioritaire pour les rues étroites et les duplex.</p>
+   <div class="sector-meter"><span style="--w:93%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Lemoyne" tabindex="0" role="button" aria-label="Voir le secteur Lemoyne">
+   <div class="sector-top"><span class="sector-zone">Secteur B</span><span class="sector-score">92%</span></div>
+   <h3>Lemoyne</h3><p>Circuits compacts, finition à la souffleuse incluse.</p>
+   <div class="sector-meter"><span style="--w:92%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article>
+<article class="sector-card reveal" data-sector="Saint-Lambert" tabindex="0" role="button" aria-label="Voir le secteur Saint-Lambert">
+   <div class="sector-top"><span class="sector-zone">Secteur A</span><span class="sector-score">96%</span></div>
+   <h3>Saint-Lambert</h3><p>Service haut de gamme, dégagement complet des accès.</p>
+   <div class="sector-meter"><span style="--w:96%"></span></div>
+   <p class="sector-note">Taux de passage à l'heure, saison d'exemple</p>
+ </article></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="processus">
+  <div class="wrap">
+    <p class="kicker reveal">Comment ça marche</p>
+    <h2 class="title reveal">Quatre étapes, zéro pelle.</h2>
+    <div class="steps" style="margin-top:30px">
+      <div class="step reveal"><div class="n">1</div><h3>Soumission d'exemple</h3><p>Vous remplissez le formulaire ou utilisez le calculateur. Dans cet exemple, la réponse arriverait en moins de 24 h ouvrables.</p></div>
+      <div class="step reveal d1"><div class="n">2</div><h3>Visite et balises</h3><p>Nous photographions l'entrée et installons les balises de délimitation avant la première neige, pour protéger pelouse et bordures.</p></div>
+      <div class="step reveal d2"><div class="n">3</div><h3>Passages automatiques</h3><p>Dès 5 cm, le tracteur de votre secteur part. Retour après la charrue municipale et finition des trottoirs si l'option est choisie.</p></div>
+      <div class="step reveal d3"><div class="n">4</div><h3>Suivi en ligne</h3><p>Position du tracteur, heure de passage et photo de confirmation dans votre espace client d'exemple, après chaque bordée.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="temoignages">
+  <div class="wrap">
+    <p class="kicker reveal">Témoignages d'exemple</p>
+    <h2 class="title reveal">Ce que des clients fictifs diraient de nous.</h2>
+    <p class="sub reveal">Tous les témoignages ci-dessous sont des exemples rédigés pour cette démonstration. Ce ne sont pas de vrais clients.</p>
+    <div class="grid c3" style="margin-top:32px"><article class="testi-card reveal"><div class="testi-stars" aria-hidden="true">★★★★★</div><p class="testi-text">« Exemple de témoignage : le tracteur passe avant que je parte travailler, et le banc de neige de la ville est toujours rouvert quand je reviens. C'est la première année où je n'ai pas touché à ma pelle. »</p><p class="testi-who">Client d'exemple — Brossard</p><p class="testi-meta">Entrée double, contrat saisonnier</p><span class="example-tag">Témoignage d'exemple</span></article>
+<article class="testi-card reveal"><div class="testi-stars" aria-hidden="true">★★★★★</div><p class="testi-text">« Exemple de témoignage : notre entrée fait plus de 60 mètres et elle est déneigée au complet, jusqu'à la route. Le suivi en ligne nous dit exactement quand l'équipe arrive. »</p><p class="testi-who">Cliente d'exemple — Saint-Amable</p><p class="testi-meta">Longue entrée de campagne</p><span class="example-tag">Témoignage d'exemple</span></article>
+<article class="testi-card reveal"><div class="testi-stars" aria-hidden="true">★★★★★</div><p class="testi-text">« Exemple de témoignage : rapports photo après chaque passage, stationnements dégagés avant 6 h, et une seule personne à contacter. Pour un syndicat de copropriété, ça change tout. »</p><p class="testi-who">Client d'exemple — Longueuil</p><p class="testi-meta">Copropriété de 12 unités</p><span class="example-tag">Témoignage d'exemple</span></article>
+<article class="testi-card reveal"><div class="testi-stars" aria-hidden="true">★★★★★</div><p class="testi-text">« Exemple de témoignage : aucune marque sur le pavé, la finition à la souffleuse est impeccable et l'abrasif est mis dès qu'il y a du verglas, sans qu'on ait à appeler. »</p><p class="testi-who">Cliente d'exemple — Sainte-Julie</p><p class="testi-meta">Entrée en pente, pavé uni</p><span class="example-tag">Témoignage d'exemple</span></article>
+<article class="testi-card reveal"><div class="testi-stars" aria-hidden="true">★★★★★</div><p class="testi-text">« Exemple de témoignage : les escaliers et le trottoir sont dégagés à chaque passage. Ma mère, qui habite avec nous, peut sortir en toute sécurité tout l'hiver. »</p><p class="testi-who">Client d'exemple — Boucherville</p><p class="testi-meta">Entrée simple, option trottoirs</p><span class="example-tag">Témoignage d'exemple</span></article>
+<article class="testi-card reveal"><div class="testi-stars" aria-hidden="true">★★★★★</div><p class="testi-text">« Exemple de témoignage : le stationnement de notre clinique est ouvert avant l'arrivée du premier patient, même les matins de tempête. Fiabilité exemplaire depuis deux saisons. »</p><p class="testi-who">Client d'exemple — Chambly</p><p class="testi-meta">Petit commercial</p><span class="example-tag">Témoignage d'exemple</span></article></div>
+  </div>
+</section>
+
+<section class="block" id="faq">
+  <div class="wrap">
+    <p class="kicker reveal">Questions fréquentes</p>
+    <h2 class="title reveal">Tout savoir avant la première bordée.</h2>
+    <div style="margin-top:30px"><div class="faq-item reveal"><button class="faq-q" aria-expanded="false">À quelle accumulation le service se déclenche-t-il?<span class="faq-icon">+</span></button><div class="faq-a"><p>Le déclenchement d'exemple se fait dès 5 cm d'accumulation mesurés à nos stations de référence de la Rive-Sud. Lors d'une bordée prolongée, un deuxième passage est planifié automatiquement, puis une finition est faite en fin de tempête pour dégager le banc de neige laissé par la charrue municipale.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Le dégagement du banc de neige de la ville est-il inclus?<span class="faq-icon">+</span></button><div class="faq-a"><p>Oui, dans cet exemple de forfait, chaque passage de la charrue municipale est suivi d'un retour de notre équipe pour rouvrir l'entrée. C'est le service le plus apprécié des clients : personne ne devrait avoir à pelleter à 7 h du matin avant de partir travailler.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Quels types d'entrées pouvez-vous déneiger?<span class="faq-icon">+</span></button><div class="faq-a"><p>Entrées simples, doubles, en pente, en gravier, en pavé uni et longues entrées de campagne. Pour le pavé uni, nous utilisons des lames avec bordure protectrice afin de ne pas marquer la surface. Les entrées de gravier reçoivent un passage adapté en début de saison, le temps que la base gèle.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Le déneigement des trottoirs et des escaliers est-il offert?<span class="faq-icon">+</span></button><div class="faq-a"><p>Oui, en option d'exemple : trottoirs, escaliers, accès au cabanon, dégagement de la borne-fontaine et des bacs. La finition est faite à la souffleuse et à la pelle par une équipe de finition qui suit le tracteur de quelques minutes.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Comment suivre le passage de l'équipe?<span class="faq-icon">+</span></button><div class="faq-a"><p>Chaque client de cet exemple reçoit un accès à un suivi en ligne : position du tracteur de son secteur, heure estimée de passage et confirmation photo après le passage. Une notification est envoyée lorsque l'équipe entre dans le secteur.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Que se passe-t-il lors d'une tempête majeure?<span class="faq-icon">+</span></button><div class="faq-a"><p>Les circuits sont doublés : les tracteurs partent plus tôt, les équipes de finition sont renforcées et un passage de mi-tempête est ajouté pour que les entrées restent praticables en tout temps, même lors d'accumulations de 25 cm et plus.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Le sel et l'abrasif sont-ils inclus?<span class="faq-icon">+</span></button><div class="faq-a"><p>L'épandage d'abrasif sur l'entrée est offert en option d'exemple. Nous recommandons l'abrasif plutôt que le sel fondant pour le pavé uni et les marches de béton récentes. L'application est faite lors des épisodes de verglas, sans appel nécessaire de votre part.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Comment fonctionne le contrat saisonnier d'exemple?<span class="faq-icon">+</span></button><div class="faq-a"><p>Le contrat d'exemple couvre la saison du 1er novembre au 15 avril, avec un nombre de passages illimité selon le seuil de déclenchement. Le paiement peut être fait en un versement ou en trois versements égaux. Tous les prix affichés sur cette page sont des prix fictifs d'exemple.</p></div></div></div>
+  </div>
+</section>
+
+<section class="block alt" id="soumission">
+  <div class="wrap">
+    <p class="kicker reveal">Soumission d'exemple</p>
+    <h2 class="title reveal">Demandez votre prix en deux minutes.</h2>
+    <p class="sub reveal">Formulaire de démonstration : aucun envoi réel n'est fait et aucune donnée n'est transmise. La confirmation affichée est simulée, comme sur une vraie démo.</p>
+    <div class="form-box reveal" style="margin-top:30px">
+      <form id="demoForm" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="fName">Nom complet</label><input id="fName" name="name" type="text" placeholder="Ex. : Marie Tremblay" required></div>
+          <div class="field"><label for="fPhone">Téléphone</label><input id="fPhone" name="phone" type="tel" placeholder="Ex. : 450 555-1234" required></div>
+          <div class="field"><label for="fEmail">Courriel</label><input id="fEmail" name="email" type="email" placeholder="Ex. : marie@exemple.ca"></div>
+          <div class="field"><label for="fCity">Ville / secteur</label>
+            <select id="fCity" name="city"><option>Brossard</option><option>Longueuil</option><option>Boucherville</option><option>Sainte-Julie</option><option>Beloeil</option><option>Saint-Amable</option><option>Autre secteur de la Rive-Sud</option></select></div>
+          <div class="field"><label for="fType">Type d'entrée</label>
+            <select id="fType" name="type"><option>Simple</option><option>Double</option><option>En pente</option><option>Longue entrée / campagne</option><option>Commercial / copropriété</option></select></div>
+          <div class="field"><label for="fContract">Contrat souhaité (exemple)</label>
+            <select id="fContract" name="contract"><option>Saisonnier complet</option><option>Mensuel</option><option>À la visite</option><option>Je ne sais pas encore</option></select></div>
+          <div class="field full"><label for="fMsg">Détails (optionnel)</label><textarea id="fMsg" name="message" rows="4" placeholder="Ex. : entrée double en pavé uni, trottoir à dégager, maison de campagne..."></textarea></div>
+        </div>
+        <button class="btn" type="submit" style="margin-top:20px">Envoyer ma demande d'exemple</button>
+        <div class="form-ok" id="formOk">Merci ! Ceci est une démo : votre demande d\u2019exemple a bien été « reçue » à l\u2019écran, mais rien n\u2019a été envoyé à une vraie entreprise. Sur un vrai site, vous recevriez une confirmation par courriel et un appel en moins de 24 h ouvrables.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+<section class="block" id="garanties">
+  <div class="wrap">
+    <p class="kicker reveal">Engagements d'exemple</p>
+    <h2 class="title reveal">Des garanties écrites, pas des promesses.</h2>
+    <p class="sub reveal">Quatre engagements fictifs qui montrent ce qu'un vrai contrat de déneigement devrait contenir.</p>
+    <div class="guarantee" style="margin-top:30px"><div class="g-item reveal"><h3>Passage avant 6 h, ou le prochain est gratuit (exemple)</h3><p>Dans ce scénario de démonstration, les circuits résidentiels sont planifiés pour être complétés avant 6 h lors des bordées nocturnes. Si un secteur prend du retard sans tempête majeure en cause, le passage suivant est crédité. C'est le type d'engagement chiffré qu'un vrai contrat devrait énoncer noir sur blanc.</p></div>
+<div class="g-item reveal"><h3>Retour après la charrue inclus, sans appel (exemple)</h3><p>Aucun client de cet exemple n'a à appeler pour le banc de neige municipal : les retours sont planifiés à partir des circuits de la ville. Un service qui exige un appel pour chaque retour transfère son travail d'organisation sur le client.</p></div>
+<div class="g-item reveal"><h3>Registre de passages vérifiable (exemple)</h3><p>Chaque passage est journalisé : heure, secteur, accumulation mesurée et photo. En cas de question — ou de réclamation d'un tiers — le registre fait foi. Demandez toujours si votre déneigeur tient un tel registre.</p></div>
+<div class="g-item reveal"><h3>Réparation des dommages documentés (exemple)</h3><p>Bordures déplacées, pelouse arrachée, boîte aux lettres accrochée : les dommages signalés avec photo datée sont réparés au printemps, sans discussion. La clause est écrite dans le contrat d'exemple, pas seulement promise au téléphone.</p></div></div>
+  </div>
+</section>
+
+<section class="block alt" id="equipement">
+  <div class="wrap">
+    <p class="kicker reveal">La flotte d'exemple</p>
+    <h2 class="title reveal">L'équipement derrière les passages.</h2>
+    <p class="sub reveal">Spécifications fictives d'exemple, présentées comme le ferait une vraie entreprise de déneigement de la Rive-Sud.</p>
+    <div class="grid c3" style="margin-top:30px"><article class="equip-card reveal"><h3>Tracteurs résidentiels inversés</h3><p>Le cheval de bataille des circuits résidentiels : la souffleuse inversée déneige en reculant vers la rue, en un seul passage, sans laisser de butte au milieu de l'entrée.</p><ul><li>Puissance d'exemple : 55 à 75 hp</li><li>Souffleuse inversée de 72 à 80 po</li><li>Lame protectrice pour pavé uni</li><li>Chaînes ou pneus à crampons selon le secteur</li></ul></article>
+<article class="equip-card reveal"><h3>Souffleuses de finition</h3><p>Les équipes de finition suivent les tracteurs pour les contours, les bordures de garage et les zones inaccessibles aux grosses machines.</p><ul><li>Souffleuses portatives à deux phases</li><li>Pelles ergonomiques pour escaliers</li><li>Grattoirs à glace pour les seuils</li><li>Abrasif embarqué en tout temps</li></ul></article>
+<article class="equip-card reveal"><h3>Camions d'épandage</h3><p>Pour le verglas et les stationnements commerciaux : épandage d'abrasif calibré, avant ou pendant les épisodes de pluie verglaçante.</p><ul><li>Capacité d'exemple : 2,5 verges</li><li>Contrôle de débit depuis la cabine</li><li>Abrasif traité anti-gel</li><li>Circuits préventifs sur alerte météo</li></ul></article>
+<article class="equip-card reveal"><h3>Chargeuses commerciales</h3><p>Pour les stationnements de commerces et de copropriétés : déplacement de gros volumes et chargement lors des tempêtes majeures.</p><ul><li>Godet de 2 à 3 verges (exemple)</li><li>Lame pousse-neige de 10 pi</li><li>Service de chargement et transport</li><li>Disponibilité prioritaire sur contrat</li></ul></article>
+<article class="equip-card reveal"><h3>Véhicules de supervision</h3><p>Les superviseurs de secteur circulent pendant les tempêtes pour vérifier les circuits, traiter les appels et documenter les passages.</p><ul><li>Suivi GPS de toute la flotte</li><li>Rapports photo géolocalisés</li><li>Communication directe avec les chauffeurs</li><li>Vérification des points chauds : pentes et ombrières</li></ul></article>
+<article class="equip-card reveal"><h3>Équipement de déglaçage de toits (exemple)</h3><p>Service connexe offert en exemple : dégagement des accumulations dangereuses et des barrages de glace en bordure de toit.</p><ul><li>Échelles et harnais certifiés</li><li>Câbles chauffants temporaires</li><li>Dégagement des gouttières</li><li>Inspection photo incluse</li></ul></article></div>
+  </div>
+</section>
+
+<section class="block" id="tarifs">
+  <div class="wrap">
+    <p class="kicker reveal">Tarifs d'exemple par secteur</p>
+    <h2 class="title reveal">Prix de départ fictifs, secteur par secteur.</h2>
+    <p class="sub reveal">Grille d'exemple pour une entrée double standard, contrat saisonnier. Les prix réels varient selon la superficie, la pente et les options.</p>
+    <div class="table-scroll reveal" style="margin-top:28px"><table class="tarifs"><thead><tr><th>Ville</th><th>Zone</th><th>À partir de (exemple)</th><th>Inclus (exemple)</th></tr></thead><tbody><tr><td>Brossard</td><td>Secteur A</td><td>429 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Longueuil</td><td>Secteur B</td><td>419 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Saint-Hubert</td><td>Secteur B</td><td>409 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Boucherville</td><td>Secteur C</td><td>439 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Saint-Bruno-de-Montarville</td><td>Secteur C</td><td>449 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Sainte-Julie</td><td>Secteur D</td><td>429 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Beloeil</td><td>Secteur D</td><td>419 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Saint-Amable</td><td>Secteur E</td><td>399 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Varennes</td><td>Secteur E</td><td>409 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Verchères</td><td>Secteur E</td><td>399 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>La Prairie</td><td>Secteur A</td><td>419 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Candiac</td><td>Secteur A</td><td>429 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Saint-Constant</td><td>Secteur F</td><td>399 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Delson</td><td>Secteur F</td><td>389 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Sainte-Catherine</td><td>Secteur F</td><td>399 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Chambly</td><td>Secteur G</td><td>429 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Carignan</td><td>Secteur G</td><td>419 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>McMasterville</td><td>Secteur D</td><td>409 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Otterburn Park</td><td>Secteur D</td><td>409 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Saint-Basile-le-Grand</td><td>Secteur C</td><td>419 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Saint-Mathieu-de-Beloeil</td><td>Secteur D</td><td>389 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Greenfield Park</td><td>Secteur B</td><td>409 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Lemoyne</td><td>Secteur B</td><td>399 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr>
+<tr><td>Saint-Lambert</td><td>Secteur A</td><td>459 $ (exemple)</td><td>Saisonnier, passages illimités (exemple)</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="block alt" id="villes">
+  <div class="wrap">
+    <p class="kicker reveal">Détail des secteurs</p>
+    <h2 class="title reveal">Chaque ville a ses particularités.</h2>
+    <p class="sub reveal">Notes de secteur fictives d'exemple : vent du fleuve, pentes, pavé uni, culs-de-sac et circuits de campagne.</p>
+    <div class="grid c3" style="margin-top:30px"><article class="city-card reveal"><h3>Brossard — Secteur A</h3><p>Secteur le plus dense de la démo : circuits courts, beaucoup d'entrées doubles et de rues en cul-de-sac. Le passage matinal y est prioritaire à cause des navetteurs du REM et du pont Samuel-De Champlain.</p><span class="example-tag">Prix d'exemple : 429 $</span></article>
+<article class="city-card reveal"><h3>Longueuil — Secteur B</h3><p>Mélange de duplex du Vieux-Longueuil et de maisons unifamiliales de Saint-Hubert. Les rues étroites exigent des tracteurs compacts et une finition soignée des trottoirs.</p><span class="example-tag">Prix d'exemple : 419 $</span></article>
+<article class="city-card reveal"><h3>Saint-Hubert — Secteur B</h3><p>Grands terrains, entrées en pente fréquentes et longues bordures de rue. Les équipes y partent tôt lors des bordées pour couvrir les circuits étendus.</p><span class="example-tag">Prix d'exemple : 409 $</span></article>
+<article class="city-card reveal"><h3>Boucherville — Secteur C</h3><p>Secteur résidentiel paisible aux entrées larges, avec plusieurs copropriétés près du fleuve. Le vent du fleuve y forme des bancs de neige durcis qui demandent un deuxième passage.</p><span class="example-tag">Prix d'exemple : 439 $</span></article>
+<article class="city-card reveal"><h3>Saint-Bruno-de-Montarville — Secteur C</h3><p>Au pied du mont Saint-Bruno, les accumulations y sont souvent supérieures au reste de la plaine. Les longues entrées boisées font partie du circuit régulier.</p><span class="example-tag">Prix d'exemple : 449 $</span></article>
+<article class="city-card reveal"><h3>Sainte-Julie — Secteur D</h3><p>Ville familiale aux nombreux culs-de-sac. Les circuits y sont organisés par quartier pour que les autobus scolaires trouvent des rues et des entrées dégagées.</p><span class="example-tag">Prix d'exemple : 429 $</span></article>
+<article class="city-card reveal"><h3>Beloeil — Secteur D</h3><p>Entre le Richelieu et le mont Saint-Hilaire, un secteur mixte de maisons anciennes et de développements récents. La finition des escaliers y est très demandée.</p><span class="example-tag">Prix d'exemple : 419 $</span></article>
+<article class="city-card reveal"><h3>Saint-Amable — Secteur E</h3><p>Secteur de démonstration du fondateur fictif : village et rangs de campagne, très longues entrées et fermettes. Les tracteurs de grande capacité y sont affectés en priorité.</p><span class="example-tag">Prix d'exemple : 399 $</span></article>
+<article class="city-card reveal"><h3>Varennes — Secteur E</h3><p>Ville riveraine exposée aux vents du fleuve. Les entrées de gravier y sont nombreuses, avec un passage adapté en début de saison le temps que la base gèle.</p><span class="example-tag">Prix d'exemple : 409 $</span></article>
+<article class="city-card reveal"><h3>Verchères — Secteur E</h3><p>Petit secteur rural de la démo : maisons de village, fermettes et longues entrées. Le service à la visite y est populaire pour les résidences secondaires.</p><span class="example-tag">Prix d'exemple : 399 $</span></article>
+<article class="city-card reveal"><h3>La Prairie — Secteur A</h3><p>Secteur en croissance près des axes du REM. Beaucoup de nouvelles constructions et de pavé uni récent : les lames protectrices y sont obligatoires.</p><span class="example-tag">Prix d'exemple : 419 $</span></article>
+<article class="city-card reveal"><h3>Candiac — Secteur A</h3><p>Quartiers récents aux entrées doubles uniformes. Les circuits y sont rapides, ce qui permet un retour hâtif après la charrue municipale.</p><span class="example-tag">Prix d'exemple : 429 $</span></article>
+<article class="city-card reveal"><h3>Saint-Constant — Secteur F</h3><p>Secteur résidentiel tranquille. Le dégagement des bornes-fontaines y est inclus d'office dans les circuits d'exemple.</p><span class="example-tag">Prix d'exemple : 399 $</span></article>
+<article class="city-card reveal"><h3>Delson — Secteur F</h3><p>Petits circuits compacts : le même chauffeur couvre le secteur depuis des années dans cette fiction, et connaît chaque entrée en pente.</p><span class="example-tag">Prix d'exemple : 389 $</span></article>
+<article class="city-card reveal"><h3>Sainte-Catherine — Secteur F</h3><p>Le long de la voie maritime, les entrées exposées au vent demandent une attention particulière aux bancs de neige durcis.</p><span class="example-tag">Prix d'exemple : 399 $</span></article>
+<article class="city-card reveal"><h3>Chambly — Secteur G</h3><p>Secteur du bassin de Chambly : maisons patrimoniales, copropriétés et petits commerces. Les rapports photo y sont inclus pour les syndicats.</p><span class="example-tag">Prix d'exemple : 429 $</span></article>
+<article class="city-card reveal"><h3>Carignan — Secteur G</h3><p>Entrées boisées et chemins privés le long de la rivière L'Acadie. Équipement adapté et balisage renforcé à l'automne.</p><span class="example-tag">Prix d'exemple : 419 $</span></article>
+<article class="city-card reveal"><h3>McMasterville — Secteur D</h3><p>Petit secteur dense près de la gare : passage matinal synchronisé avec les trains de banlieue dans cette démonstration.</p><span class="example-tag">Prix d'exemple : 409 $</span></article>
+<article class="city-card reveal"><h3>Otterburn Park — Secteur D</h3><p>Rues bordées d'arbres matures au pied du mont Saint-Hilaire. La finition manuelle des accès piétons y est la norme.</p><span class="example-tag">Prix d'exemple : 409 $</span></article>
+<article class="city-card reveal"><h3>Saint-Basile-le-Grand — Secteur C</h3><p>Secteur familial en expansion. Une équipe de relève y est dédiée les fins de semaine dans le scénario d'exemple.</p><span class="example-tag">Prix d'exemple : 419 $</span></article>
+<article class="city-card reveal"><h3>Saint-Mathieu-de-Beloeil — Secteur D</h3><p>Secteur rural de la démo : rangs, fermettes et maisons de village. Les tracteurs y couvrent de longues distances entre chaque client.</p><span class="example-tag">Prix d'exemple : 389 $</span></article>
+<article class="city-card reveal"><h3>Greenfield Park — Secteur B</h3><p>Arrondissement dense de Longueuil : duplex, rues étroites et stationnement sur rue. Les circuits y commencent avant 5 h lors des tempêtes.</p><span class="example-tag">Prix d'exemple : 409 $</span></article>
+<article class="city-card reveal"><h3>Lemoyne — Secteur B</h3><p>Petit secteur compact : finition à la souffleuse incluse dans tous les forfaits d'exemple, à cause des entrées courtes et des trottoirs achalandés.</p><span class="example-tag">Prix d'exemple : 399 $</span></article>
+<article class="city-card reveal"><h3>Saint-Lambert — Secteur A</h3><p>Secteur haut de gamme de la démo : entrées de pavé uni, accès multiples et exigences de finition élevées. Le service d'exemple y inclut le suivi photo.</p><span class="example-tag">Prix d'exemple : 459 $</span></article></div>
+  </div>
+</section>
+
+<section class="block" id="journal">
+  <div class="wrap">
+    <p class="kicker reveal">Journal de tempête d'exemple</p>
+    <h2 class="title reveal">Une tempête, heure par heure.</h2>
+    <p class="sub reveal">Récit fictif d'exemple d'une bordée de 28 cm et d'un épisode de verglas, tels que vécus par les équipes de cette démonstration.</p>
+    <div class="timeline" style="margin-top:30px"><div class="tl-item reveal"><span>Jour 1, 3 h 10</span><b>Tempête d'exemple — 28 cm en 14 h</b><p>Départ des circuits dès 5 cm atteints dans les secteurs A et B. Les superviseurs confirment les accumulations par station : la bordée tombe plus fort près du fleuve qu'à Saint-Bruno.</p></div>
+<div class="tl-item reveal"><span>Jour 1, 6 h 40</span><b>Tempête d'exemple — 28 cm en 14 h</b><p>Premier passage complété dans 80 % des secteurs. Les entrées sont praticables pour les départs au travail ; un passage de mi-tempête est annoncé pour 11 h.</p></div>
+<div class="tl-item reveal"><span>Jour 1, 13 h 25</span><b>Tempête d'exemple — 28 cm en 14 h</b><p>Passage de mi-tempête terminé. Les charrues municipales commencent leurs circuits résidentiels : les équipes se préparent pour les retours de bancs de neige.</p></div>
+<div class="tl-item reveal"><span>Jour 1, 19 h 50</span><b>Tempête d'exemple — 28 cm en 14 h</b><p>Retours après charrue complétés dans les secteurs A à D. Les équipes de finition traitent les trottoirs et les escaliers avant la noirceur complète.</p></div>
+<div class="tl-item reveal"><span>Jour 2, 5 h 30</span><b>Tempête d'exemple — 28 cm en 14 h</b><p>Passage final et inspection des points chauds : pentes, ombrières et entrées de gravier. Le registre de tempête est fermé, photos archivées par client.</p></div>
+<div class="tl-item reveal"><span>Soir, 21 h 15</span><b>Verglas d'exemple — pluie verglaçante</b><p>Alerte météo reçue : les camions d'épandage partent en circuit préventif pour les clients avec l'option abrasif, avant le début des précipitations.</p></div>
+<div class="tl-item reveal"><span>Lendemain, 6 h 00</span><b>Verglas d'exemple — pluie verglaçante</b><p>Deuxième épandage ciblé sur les entrées en pente et les accès commerciaux. Aucun passage de tracteur requis : le verglas se traite, il ne se déneige pas.</p></div></div>
+  </div>
+</section>
+
+<section class="block alt" id="guide">
+  <div class="wrap">
+    <p class="kicker reveal">Guide hivernal</p>
+    <h2 class="title reveal">Douze articles pour passer l'hiver tranquille.</h2>
+    <p class="sub reveal">Contenu éditorial d'exemple, du type qu'un vrai site de déneigement publierait pour aider ses clients et être trouvé sur Google.</p>
+    <div class="grid c2" style="margin-top:30px"><article class="guide-card reveal"><span class="guide-tag">Préparation</span><h3>Préparer son entrée avant la première neige</h3><p>Avant la première bordée, dégagez complètement l'entrée : boyaux d'arrosage, rallonges, pots de fleurs, bacs et vélos doivent quitter la surface à déneiger. Chaque obstacle laissé en place devient un piège sous la neige, autant pour la souffleuse que pour vos pneus. C'est aussi le bon moment de vérifier l'état des bordures et de photographier les fissures existantes, afin de distinguer l'usure normale des dommages récents.</p><p>Pensez à l'endroit où la neige sera soufflée. Une entrée bordée de plates-bandes des deux côtés laisse peu de marge : signalez-le à votre déneigeur dès la soumission, il planifiera le sens de passage et l'emplacement des dépôts. Les balises installées à l'automne servent exactement à ça : délimiter la surface, protéger la pelouse et guider le tracteur lors des premières tempêtes, quand tout est blanc et que les repères disparaissent.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Surfaces</span><h3>Protéger son pavé uni pendant l'hiver</h3><p>Le pavé uni craint deux choses : les lames d'acier mal réglées et le sel fondant appliqué en excès. Une bonne équipe utilise des lames munies d'une bordure protectrice en téflon ou en caoutchouc, réglées pour flotter sur la surface sans la gratter. Demandez-le explicitement lors de la soumission : c'est un critère simple qui sépare les opérateurs soigneux des autres.</p><p>Pour le déglaçage, privilégiez l'abrasif (petit gravier ou sable traité) plutôt que le chlorure de sodium sur un pavé de moins de cinq ans. L'abrasif donne de l'adhérence sans attaquer les joints ni provoquer d'efflorescence au printemps. Au retour des beaux jours, un balayage complet et un remplissage des joints au sable polymère redonnent au pavé son aspect d'origine.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Tempêtes</span><h3>Quoi faire pendant une tempête majeure</h3><p>Lors d'une accumulation de plus de 20 cm, aucun service ne peut garder une entrée parfaitement dégagée en continu : la neige tombe plus vite que les tracteurs ne circulent. Les bons contrats prévoient donc un passage de mi-tempête, qui garde l'entrée praticable, puis un passage complet en fin de bordée, suivi du retour pour le banc de neige municipal.</p><p>De votre côté, évitez de stationner un véhicule dans l'entrée pendant la tempête si vous avez un garage : le tracteur déneigera plus vite et plus proprement. Si vous devez absolument sortir, les pneus d'hiver et une pelle laissée près de la porte règlent 95 % des situations en attendant le passage. Et surtout, ne suivez jamais un tracteur de trop près : sa souffleuse projette la neige à plusieurs mètres.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Municipal</span><h3>Le banc de neige de la ville, expliqué</h3><p>Le banc de neige laissé par la charrue municipale n'est pas de la neige ordinaire : c'est un mélange compacté de neige, de glace et d'abrasif qui durcit en quelques heures, surtout par grand froid. Le pelleter à la main est l'une des causes les plus fréquentes de blessures au dos en hiver au Québec.</p><p>Un contrat complet inclut le retour après le passage de la charrue. Le défi est la synchronisation : la charrue passe à des heures variables selon les secteurs et les priorités municipales. Les équipes expérimentées suivent les circuits municipaux et planifient leurs retours en conséquence. C'est ce retour, plus que le premier passage, qui fait la réputation d'un service de déneigement.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Sécurité</span><h3>Déneigement et sécurité des aînés</h3><p>Pour une personne aînée ou à mobilité réduite, une entrée mal dégagée n'est pas un inconvénient, c'est un risque de chute réel. Les forfaits adaptés ajoutent le dégagement complet des escaliers, de la rampe d'accès et du chemin vers les bacs, avec abrasif systématique sur les surfaces de marche.</p><p>Le suivi photo prend ici tout son sens : un proche peut vérifier à distance que le passage a été fait et que les accès sont dégagés. Plusieurs familles de la Rive-Sud utilisent ce rapport comme un filet de sécurité hivernal, au même titre qu'un système d'alerte. Lors de la soumission, mentionnez les besoins particuliers : ils orientent le circuit et l'heure de passage prioritaire.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Contrats</span><h3>Comprendre les seuils de déclenchement</h3><p>Le seuil de déclenchement est l'accumulation à partir de laquelle l'équipe part en circuit : 5 cm est le standard résidentiel sur la Rive-Sud. Un seuil plus bas, comme 2,5 cm, signifie des passages plus fréquents et un contrat plus coûteux ; un seuil plus haut laisse une couche de neige qui se compacte sous les pneus et devient difficile à enlever.</p><p>Attention aux lectures de neige : l'accumulation se mesure sur une surface dégagée, pas sur l'entrée déjà compactée. Lors des bordées de neige mouillée, 5 cm peuvent peser autant que 15 cm de neige poudreuse. Les stations de référence du secteur, plutôt que votre propre règle sur le balcon, font foi pour le déclenchement des circuits.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Voyages</span><h3>Voyage prolongé : faire déneiger quand même</h3><p>Partir au soleil en janvier sans faire déneiger est une invitation aux problèmes : une entrée visiblement non entretenue signale une maison vide, et la neige accumulée puis gelée devient un bloc presque impossible à retirer au retour, même pour un tracteur.</p><p>Le service à la visite ou le contrat saisonnier règlent la question. Plusieurs clients en voyage demandent le rapport photo après chaque passage, qu'ils consultent depuis leur téléphone. Pensez aussi à la boîte aux lettres et au dégagement de l'accès au compteur : les livreurs et les services d'urgence doivent pouvoir approcher la maison tout l'hiver.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Copropriétés</span><h3>Copropriétés : organiser le déneigement d'un site</h3><p>Un site de copropriété ajoute des contraintes : cases de stationnement occupées à des heures variables, accès aux conteneurs, trottoirs communs et déneigement des toits de garages. Le contrat doit prévoir une procédure de déplacement des véhicules lors des passages complets, habituellement annoncée par courriel la veille des grosses bordées.</p><p>Le syndicat gagne à exiger un registre de passages : dates, heures, accumulations et photos. Ce registre sert autant pour la transparence envers les copropriétaires que pour les dossiers d'assurance en cas de chute. Un interlocuteur unique, joignable pendant les tempêtes, évite que dix copropriétaires appellent le déneigeur chacun de leur côté.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Commercial</span><h3>Petits commerces : ouvrir à l'heure, beau temps mauvais temps</h3><p>Pour un commerce, le déneigement est une question d'heures d'ouverture : un stationnement impraticable à 8 h, c'est une journée de revenus compromise et un risque de réclamation si un client chute. Les contrats commerciaux prévoient donc un passage prioritaire avant l'ouverture, y compris les fins de semaine.</p><p>Les cliniques, garderies et pharmacies de la Rive-Sud demandent souvent un dégagement des accès pour personnes à mobilité réduite et un épandage d'abrasif avant l'arrivée des premiers clients. Le rapport photo horodaté devient une pièce du dossier de conformité de l'établissement. Discutez-en dès la soumission : les exigences d'assurance de votre secteur peuvent imposer des standards précis.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Météo</span><h3>Neige mouillée, verglas, redoux : les cas particuliers</h3><p>La neige mouillée d'un redoux est la plus lourde à déplacer et la plus dure pour l'équipement. Les souffleuses inversées la gèrent bien à condition de passer avant qu'elle ne regèle en croûte. C'est lors de ces épisodes que les passages de finition font la différence entre une entrée praticable et une patinoire.</p><p>Le verglas, lui, ne se déneige pas : il se traite. L'épandage d'abrasif doit se faire avant ou pendant l'épisode de pluie verglaçante, pas le lendemain. Les bons services surveillent les alertes météo et partent en épandage préventif pour les clients qui ont choisi l'option, sans attendre un appel.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Dommages</span><h3>Balises, bordures et pelouse : éviter les dommages</h3><p>La presque totalité des dommages printaniers vient des premières tempêtes, quand le sol n'est pas encore gelé et que les repères sont invisibles. Les balises installées à l'automne, aux quatre coins de l'entrée et le long des plates-bandes, sont la protection la plus simple et la plus efficace.</p><p>Au printemps, signalez rapidement tout dommage constaté : la plupart des contrats sérieux incluent la réparation des bordures déplacées et le réensemencement des zones de pelouse arrachées. Prenez des photos datées. Un déneigeur qui documente ses passages et qui répare ses dommages sans discuter est un déneigeur à garder.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Contrats</span><h3>Lire un contrat de déneigement comme un pro</h3><p>Cinq clauses méritent votre attention : les dates exactes de couverture, le seuil de déclenchement, le retour après la charrue municipale, la procédure en cas de tempête majeure et les exclusions (toits, balcons, entrées de gravier en début de saison). Tout ce qui n'est pas écrit n'existe pas, même si on vous l'a promis au téléphone.</p><p>Vérifiez aussi les modalités de paiement et de résiliation, la preuve d'assurance responsabilité et l'enregistrement de l'entreprise. Sur la Rive-Sud, les prix d'exemple pour une entrée double saisonnière tournent autour de quelques centaines de dollars ; un prix anormalement bas cache presque toujours un seuil de déclenchement élevé ou l'absence du retour après la charrue.</p></article></div>
+    <div class="grid c3" style="margin-top:18px"><article class="testi-card reveal"><div class="testi-stars" aria-hidden="true">★★★★★</div><p class="testi-text">« Exemple de témoignage : on venait de refaire l'entrée en pavé uni et j'avais peur des marques. Deux hivers plus tard, aucune trace : la lame protectrice, ça marche vraiment. »</p><p class="testi-who">Cliente d'exemple — La Prairie</p><p class="testi-meta">Pavé uni récent</p><span class="example-tag">Témoignage d'exemple</span></article>
+<article class="testi-card reveal"><div class="testi-stars" aria-hidden="true">★★★★★</div><p class="testi-text">« Exemple de témoignage : en début de saison ils passent plus haut pour laisser la base geler, puis le service devient impeccable. C'est le genre de détail qui montre l'expérience. »</p><p class="testi-who">Client d'exemple — Varennes</p><p class="testi-meta">Entrée de gravier</p><span class="example-tag">Témoignage d'exemple</span></article>
+<article class="testi-card reveal"><div class="testi-stars" aria-hidden="true">★★★★★</div><p class="testi-text">« Exemple de témoignage : le rapport photo arrive sur mon téléphone avant même que je me lève. Je sais que l'entrée est faite sans ouvrir la porte par -20. »</p><p class="testi-who">Cliente d'exemple — Candiac</p><p class="testi-meta">Maison de ville</p><span class="example-tag">Témoignage d'exemple</span></article>
+<article class="testi-card reveal"><div class="testi-stars" aria-hidden="true">★★★★★</div><p class="testi-text">« Exemple de témoignage : trois accès, une cour arrière et des escaliers de service, tout est dégagé au même passage. Un seul contrat, zéro casse-tête. »</p><p class="testi-who">Client d'exemple — Saint-Lambert</p><p class="testi-meta">Grande propriété</p><span class="example-tag">Témoignage d'exemple</span></article></div>
+  </div>
+</section>
+
+
+<section class="block" id="statut">
+  <div class="wrap">
+    <p class="kicker reveal">État des secteurs d'exemple</p>
+    <h2 class="title reveal">Le tableau de bord qu'un client consulterait.</h2>
+    <p class="sub reveal">Statuts fictifs d'exemple, mis à jour comme le ferait un vrai suivi de tempête, secteur par secteur.</p>
+    <div class="grid c3" style="margin-top:30px"><article class="city-card reveal"><h3>Brossard</h3><p><b style="color:var(--orange)">Dégagé (exemple)</b></p><p>Le dernier passage d'exemple est terminé et les retours après charrue sont complétés. Les entrées en pavé uni du secteur DIX30 et des quartiers L et M ont reçu leur finition à la souffleuse. Prochaine vérification des accumulations à 22 h, avec une faible bordée annoncée en fin de nuit.</p></article>
+<article class="city-card reveal"><h3>Longueuil</h3><p><b style="color:var(--orange)">Dégagé (exemple)</b></p><p>Circuits du Vieux-Longueuil et de Saint-Hubert complétés dans le scénario d'exemple. Les rues étroites du vieux quartier ont été traitées par les tracteurs compacts. L'équipe de finition a dégagé les trottoirs des artères commerciales et les accès aux duplex.</p></article>
+<article class="city-card reveal"><h3>Boucherville</h3><p><b style="color:var(--orange)">Finition en cours (exemple)</b></p><p>Les tracteurs ont terminé leur circuit d'exemple ; il reste la finition des copropriétés près du fleuve, où le vent a reformé des bancs de neige durcis. Un passage ciblé est prévu avant 18 h pour les entrées exposées au nord.</p></article>
+<article class="city-card reveal"><h3>Saint-Bruno</h3><p><b style="color:var(--orange)">Dégagé (exemple)</b></p><p>Accumulations supérieures au reste de la plaine, comme souvent au pied du mont. Les longues entrées boisées ont été dégagées en priorité et les chemins privés balisés à l'automne sont tous complétés dans cet exemple.</p></article>
+<article class="city-card reveal"><h3>Sainte-Julie</h3><p><b style="color:var(--orange)">Dégagé (exemple)</b></p><p>Circuits par quartier terminés avant le passage des autobus scolaires, selon le scénario d'exemple. Les culs-de-sac du secteur nord ont reçu leur retour après charrue en fin d'avant-midi.</p></article>
+<article class="city-card reveal"><h3>Beloeil</h3><p><b style="color:var(--orange)">Surveillance (exemple)</b></p><p>Aucune accumulation significative mesurée à la station d'exemple. Les équipes surveillent un système en approche pour la nuit prochaine ; l'abrasif a été appliqué préventivement sur les escaliers des clients avec l'option verglas.</p></article>
+<article class="city-card reveal"><h3>Saint-Amable</h3><p><b style="color:var(--orange)">Dégagé (exemple)</b></p><p>Secteur de démonstration : village et rangs complétés. Les très longues entrées de campagne ont été traitées par les tracteurs de grande capacité, et les fermettes du rang principal ont toutes leur confirmation photo dans cet exemple.</p></article>
+<article class="city-card reveal"><h3>Varennes</h3><p><b style="color:var(--orange)">Dégagé (exemple)</b></p><p>Le vent du fleuve a formé des congères sur les entrées exposées ; un passage ciblé d'exemple les a dégagées en après-midi. Les entrées de gravier restent en mode début de saison, passage relevé pour protéger la surface.</p></article>
+<article class="city-card reveal"><h3>La Prairie</h3><p><b style="color:var(--orange)">Dégagé (exemple)</b></p><p>Circuits matinaux complétés avant les départs vers le REM. Les nouvelles constructions du secteur ont été traitées avec les lames protectrices obligatoires sur le pavé uni récent.</p></article>
+<article class="city-card reveal"><h3>Candiac</h3><p><b style="color:var(--orange)">Dégagé (exemple)</b></p><p>Retour après charrue complété plus tôt que la moyenne, grâce aux circuits courts du secteur. Les entrées doubles des quartiers récents sont toutes confirmées par photo dans le registre d'exemple.</p></article>
+<article class="city-card reveal"><h3>Chambly</h3><p><b style="color:var(--orange)">Finition en cours (exemple)</b></p><p>Les syndicats de copropriété du bassin reçoivent leurs rapports en fin de journée dans ce scénario. Il reste la finition des trottoirs des maisons patrimoniales du vieux secteur, prévue avant 19 h.</p></article>
+<article class="city-card reveal"><h3>Saint-Amable — rangs</h3><p><b style="color:var(--orange)">Dégagé (exemple)</b></p><p>Deuxième circuit rural d'exemple complété : les rangs secondaires et les entrées de fermettes éloignées. Le superviseur a vérifié les points chauds signalés par les chauffeurs lors de la dernière bordée.</p></article></div>
+  </div>
+</section>
+
+<section class="block alt" id="historique">
+  <div class="wrap">
+    <p class="kicker reveal">Historique des bordées d'exemple</p>
+    <h2 class="title reveal">Une saison complète, en vingt lignes.</h2>
+    <p class="sub reveal">Journal fictif d'exemple : accumulations, types d'interventions et notes de service d'une saison inventée de toutes pièces.</p>
+    <div class="table-scroll reveal" style="margin-top:28px"><table class="tarifs"><thead><tr><th>Date (exemple)</th><th>Accumulation</th><th>Notes de service (exemple)</th></tr></thead><tbody><tr><td>2026-11-14</td><td>6 cm</td><td>Première bordée de la saison d'exemple : sol non gelé, passages relevés et balises vérifiées.</td></tr>
+<tr><td>2026-11-21</td><td>11 cm</td><td>Neige mouillée lourde ; passages plus lents, finition complète dans tous les secteurs.</td></tr>
+<tr><td>2026-11-29</td><td>4 cm</td><td>Sous le seuil dans la plaine, déclenchement seulement à Saint-Bruno (6 cm mesurés).</td></tr>
+<tr><td>2026-12-03</td><td>18 cm</td><td>Bordée complète : passage de mi-tempête ajouté dans les secteurs A, B et C.</td></tr>
+<tr><td>2026-12-08</td><td>Verglas</td><td>Pluie verglaçante : épandage préventif la veille, deuxième épandage à 5 h.</td></tr>
+<tr><td>2026-12-12</td><td>9 cm</td><td>Neige poudreuse et vents forts : congères traitées en après-midi à Varennes et Boucherville.</td></tr>
+<tr><td>2026-12-17</td><td>23 cm</td><td>Tempête majeure d'exemple : circuits doublés, registre complet avec photos.</td></tr>
+<tr><td>2026-12-21</td><td>7 cm</td><td>Bordée du solstice : retours après charrue complétés avant 17 h dans 20 secteurs sur 24.</td></tr>
+<tr><td>2026-12-26</td><td>13 cm</td><td>Neige du lendemain de Noël : équipes de relève des Fêtes, passages avant 7 h.</td></tr>
+<tr><td>2027-01-04</td><td>16 cm</td><td>Retour des Fêtes : priorité aux copropriétés et aux petits commerces pour la réouverture.</td></tr>
+<tr><td>2027-01-09</td><td>5 cm</td><td>Déclenchement limite : un seul passage, finition des trottoirs seulement où requis.</td></tr>
+<tr><td>2027-01-15</td><td>27 cm</td><td>Plus grosse bordée de la saison d'exemple : trois passages dans plusieurs secteurs.</td></tr>
+<tr><td>2027-01-19</td><td>Redoux</td><td>Neige mouillée puis regel : grattage des croûtes et abrasif sur les pentes.</td></tr>
+<tr><td>2027-01-24</td><td>8 cm</td><td>Bordée de fin de semaine : passage complet avant 8 h, finition en matinée.</td></tr>
+<tr><td>2027-02-02</td><td>19 cm</td><td>Tempête de la Chandeleur : mi-tempête à midi, retours après charrue en soirée.</td></tr>
+<tr><td>2027-02-11</td><td>Verglas</td><td>Deuxième épisode de verglas : épandage préventif et ciblé sur les secteurs en pente.</td></tr>
+<tr><td>2027-02-16</td><td>12 cm</td><td>Neige sèche et froide : passages rapides, aucun bris d'équipement signalé dans l'exemple.</td></tr>
+<tr><td>2027-02-23</td><td>21 cm</td><td>Bordée prolongée sur 30 h : rotation des chauffeurs et circuits en continu.</td></tr>
+<tr><td>2027-03-05</td><td>10 cm</td><td>Neige lourde de fin de saison : attention particulière aux toits de garages et aux auvents.</td></tr>
+<tr><td>2027-03-14</td><td>6 cm</td><td>Dernière bordée complète de la saison d'exemple ; bilan et inspection des dommages la semaine suivante.</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="block" id="checklist">
+  <div class="wrap">
+    <p class="kicker reveal">Liste de contrôle du client</p>
+    <h2 class="title reveal">Votre part du travail, en quatre moments.</h2>
+    <div class="grid c2" style="margin-top:30px"><article class="guide-card reveal"><span class="guide-tag">Liste de contrôle</span><h3>À l'automne</h3><p>Signer le contrat avant la fin octobre, photographier l'entrée et les bordures, dégager les obstacles, convenir de l'emplacement des dépôts de neige et installer les balises. C'est aussi le moment de déclarer les surfaces fragiles : pavé uni récent, entrée de gravier, bordures de béton neuves.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Liste de contrôle</span><h3>À chaque bordée</h3><p>Libérer l'entrée des véhicules si possible, rentrer les bacs après la collecte, garder une pelle près de la porte pour les imprévus et ne jamais laisser un enfant jouer dans le banc de neige au bout de l'entrée, là où les tracteurs reculent sans tout voir.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Liste de contrôle</span><h3>Après la tempête</h3><p>Vérifier que le retour après charrue a été fait, dégager la bouche d'aération de la sécheuse et du chauffage si la neige s'y est accumulée, et signaler tout dommage avec une photo datée dans les jours qui suivent.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Liste de contrôle</span><h3>Au printemps</h3><p>Faire le tour de l'entrée avec les photos d'automne, signaler les bordures déplacées et les zones de pelouse à réparer, retirer les balises et noter ce qui devrait changer au contrat suivant : options, seuil, finition des trottoirs.</p></article></div>
+  </div>
+</section>
+
+<section class="block alt" id="lexique">
+  <div class="wrap">
+    <p class="kicker reveal">Lexique hivernal</p>
+    <h2 class="title reveal">Les mots du déneigement, expliqués.</h2>
+    <p class="sub reveal">Définitions d'exemple pour lire un contrat et parler le même langage que votre déneigeur.</p>
+    <div class="grid c3" style="margin-top:30px"><article class="guide-card reveal"><h3>Accumulation</h3><p>Quantité de neige tombée, mesurée sur une surface plane et dégagée. C'est la mesure de référence pour le seuil de déclenchement, et non la hauteur du banc de neige au bout de l'entrée, toujours trompeuse.</p></article>
+<article class="guide-card reveal"><h3>Banc de neige</h3><p>Amas laissé par la charrue municipale au pied de l'entrée. Compacté et mêlé de glace, il durcit en quelques heures et constitue la partie la plus exigeante du déneigement résidentiel.</p></article>
+<article class="guide-card reveal"><h3>Bordée</h3><p>Épisode de neige, d'une simple averse à la tempête de plusieurs jours. Les contrats parlent de passages par bordée plutôt que de passages par semaine.</p></article>
+<article class="guide-card reveal"><h3>Charrue municipale</h3><p>Équipement de la ville qui dégage les rues et dépose la neige en bordure, y compris devant les entrées privées. Son horaire varie selon les priorités : artères, autobus, puis rues résidentielles.</p></article>
+<article class="guide-card reveal"><h3>Congère</h3><p>Accumulation formée par le vent, souvent beaucoup plus haute que la neige tombée. Fréquente près du fleuve et dans les champs ouverts de Varennes, Saint-Amable et des rangs de campagne.</p></article>
+<article class="guide-card reveal"><h3>Déclenchement</h3><p>Moment où l'accumulation atteint le seuil prévu au contrat et où les circuits partent. Un seuil de 5 cm est le standard résidentiel sur la Rive-Sud.</p></article>
+<article class="guide-card reveal"><h3>Finition</h3><p>Travail de détail après le passage du tracteur : contours de garage, trottoirs, escaliers, accès aux bacs et à la borne-fontaine. Fait à la souffleuse portative et à la pelle.</p></article>
+<article class="guide-card reveal"><h3>Lame protectrice</h3><p>Bordure en téflon ou en caoutchouc montée sur la souffleuse ou la lame, qui glisse sur le pavé uni sans le marquer. À exiger pour toute surface décorative.</p></article>
+<article class="guide-card reveal"><h3>Passage de mi-tempête</h3><p>Passage supplémentaire pendant une longue bordée, qui garde l'entrée praticable sans attendre la fin des précipitations. Typique des accumulations de plus de 15 cm.</p></article>
+<article class="guide-card reveal"><h3>Registre de passages</h3><p>Journal des interventions : dates, heures, accumulations, photos. Sert de preuve pour le client, le syndicat de copropriété et les assurances.</p></article>
+<article class="guide-card reveal"><h3>Seuil</h3><p>Voir Déclenchement. Le seuil fait partie des clauses qui influencent le plus le prix réel d'un contrat, avec le retour après charrue.</p></article>
+<article class="guide-card reveal"><h3>Souffleuse inversée</h3><p>Souffleuse montée à l'arrière du tracteur qui tire la neige de l'entrée vers la rue en reculant. Un seul passage, aucun aller-retour, et une finition propre près du garage.</p></article></div>
+  </div>
+</section>
+
+<section class="block" id="faq-plus">
+  <div class="wrap">
+    <p class="kicker reveal">Questions fréquentes — suite</p>
+    <h2 class="title reveal">Encore quatre réponses d'exemple.</h2>
+    <div style="margin-top:30px"><div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Puis-je partager mon contrat avec un voisin?<span class="faq-icon">+</span></button><div class="faq-a"><p>Dans cet exemple, oui : les entrées mitoyennes ou voisines inscrites au même contrat bénéficient d'un tarif de groupe fictif, puisque le tracteur fait les deux au même arrêt. C'est l'économie la plus simple à réaliser en déneigement résidentiel, et la raison pour laquelle plusieurs rues complètes se retrouvent sur le même circuit.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Que se passe-t-il si ma voiture est dans l'entrée?<span class="faq-icon">+</span></button><div class="faq-a"><p>Le chauffeur déneige ce qui est accessible et contourne le véhicule avec une marge de sécurité. Le contour du véhicule n'est pas fini à la souffleuse, pour éviter tout contact. Lors des tempêtes majeures, un avis d'exemple est envoyé la veille pour demander de libérer les entrées le lendemain matin.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Déneigez-vous les toits et les balcons?<span class="faq-icon">+</span></button><div class="faq-a"><p>Non dans le forfait de base d'exemple. Le dégagement de toit est un service distinct, avec équipement de travail en hauteur. Les balcons et les galeries peuvent être ajoutés en option de finition, selon l'accès et la quantité de neige à descendre.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Comment sont gérés les bris et les dommages?<span class="faq-icon">+</span></button><div class="faq-a"><p>Tout dommage constaté par le chauffeur est photographié et signalé le jour même dans ce scénario. Le client signale de son côté avec une photo datée. Les réparations de bordures et de pelouse sont faites au printemps, comme écrit au contrat d'exemple.</p></div></div></div>
+  </div>
+</section>
+
+
+<section class="block" id="apropos">
+  <div class="wrap">
+    <p class="kicker reveal">À propos d'exemple</p>
+    <h2 class="title reveal">Une histoire d'entreprise, inventée de toutes pièces.</h2>
+    <p class="sub reveal">Nordik Déneigement serait née, dans cette fiction, d'un constat simple : sur la Rive-Sud, l'hiver n'est pas un imprévu, c'est un rendez-vous. Chaque année, les mêmes questions reviennent — quand l'équipe passe-t-elle, qui rouvre le banc de neige de la ville, qui dégage les escaliers — et les réponses tiennent rarement dans un contrat d'une page. Cette entreprise fictive a été imaginée pour montrer à quoi ressemble un service qui répond à ces questions avant même qu'on les pose : seuils écrits, retours planifiés, registre de passages et rapports photo.</p>
+    <p class="sub reveal" style="margin-top:16px">Le scénario d'exemple fait grandir l'entreprise fictive d'un seul tracteur, dans un rang de Saint-Amable, à une flotte complète couvrant vingt-quatre secteurs, de Saint-Lambert à Verchères. Chaque étape de cette croissance inventée sert à illustrer une page du site : la carte des secteurs montre l'organisation des circuits, le journal de tempête raconte une saison complète, le lexique traduit le jargon, et le calculateur transforme une grille de prix en estimation immédiate. Rien de tout cela n'existe en vrai — et c'est exactement le but d'une démo : montrer le produit fini, pas l'entreprise.</p>
+    <p class="sub reveal" style="margin-top:16px">Pour un vrai entrepreneur de déneigement, un site de ce niveau joue trois rôles : il rassure avant la signature (garanties écrites, équipement détaillé, historique de bordées), il vend pendant que l'équipe dort (calculateur, formulaire, tarifs par secteur) et il réduit les appels pendant les tempêtes (état des secteurs, journal de bordée, questions fréquentes). C'est cette triple fonction que la présente page d'exemple cherche à démontrer, section par section.</p>
+  </div>
+</section>
+
+<section class="block alt" id="forfaits">
+  <div class="wrap">
+    <p class="kicker reveal">Comparatif des forfaits d'exemple</p>
+    <h2 class="title reveal">Trois façons fictives d'acheter la tranquillité.</h2>
+    <p class="sub reveal">Tableau comparatif d'exemple entre le contrat saisonnier, le contrat bonifié fictif et le service à la visite. Toutes les conditions sont inventées pour la démonstration.</p>
+    <div class="table-scroll reveal" style="margin-top:28px"><table class="tarifs"><thead><tr><th>Critère</th><th>Saisonnier (exemple)</th><th>Saisonnier bonifié (exemple)</th><th>À la visite (exemple)</th></tr></thead><tbody><tr><td>Seuil de déclenchement</td><td>5 cm mesurés aux stations du secteur</td><td>2,5 cm, passages plus fréquents</td><td>Selon l'appel du client</td></tr>
+<tr><td>Passages par bordée</td><td>Illimités selon le seuil</td><td>Illimités selon le seuil</td><td>Un passage par demande</td></tr>
+<tr><td>Retour après la charrue municipale</td><td>Inclus, planifié automatiquement</td><td>Inclus, prioritaire</td><td>Non inclus</td></tr>
+<tr><td>Finition trottoirs et escaliers</td><td>Option d'exemple à 90 $</td><td>Incluse dans le scénario</td><td>À la pelle, sur demande</td></tr>
+<tr><td>Abrasif lors du verglas</td><td>Option d'exemple à 70 $</td><td>Inclus, épandage préventif</td><td>Non offert</td></tr>
+<tr><td>Suivi GPS du tracteur</td><td>Option d'exemple à 55 $</td><td>Inclus</td><td>Non offert</td></tr>
+<tr><td>Photo après passage</td><td>Option d'exemple à 55 $</td><td>Incluse</td><td>Photo sur demande seulement</td></tr>
+<tr><td>Priorité tempête majeure</td><td>Option d'exemple à 120 $</td><td>Incluse, passage de mi-tempête garanti</td><td>Selon disponibilité</td></tr>
+<tr><td>Paiement</td><td>Un ou trois versements (exemple)</td><td>Un ou trois versements (exemple)</td><td>Par passage, à la visite</td></tr>
+<tr><td>Durée de couverture</td><td>1er novembre au 15 avril (exemple)</td><td>1er novembre au 15 avril (exemple)</td><td>Aucune, service ponctuel</td></tr>
+<tr><td>Balisage à l'automne</td><td>Inclus</td><td>Inclus</td><td>Non inclus</td></tr>
+<tr><td>Réparation des dommages documentés</td><td>Incluse au printemps</td><td>Incluse au printemps</td><td>Non prévue</td></tr>
+<tr><td>Registre de passages</td><td>Sur demande</td><td>Inclus et consultable en ligne</td><td>Non tenu</td></tr>
+<tr><td>Secteurs desservis</td><td>24 secteurs de la Rive-Sud</td><td>24 secteurs de la Rive-Sud</td><td>Secteurs A et B seulement</td></tr>
+<tr><td>Entrées de gravier</td><td>Passage adapté en début de saison</td><td>Passage adapté en début de saison</td><td>Refusées en début de saison</td></tr>
+<tr><td>Copropriétés et commercial</td><td>Contrats séparés</td><td>Contrats séparés avec rapports</td><td>Non offert</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="block" id="guide-2">
+  <div class="wrap">
+    <p class="kicker reveal">Guide hivernal — suite</p>
+    <h2 class="title reveal">Huit autres articles d'exemple.</h2>
+    <div class="grid c2" style="margin-top:30px"><article class="guide-card reveal"><span class="guide-tag">Équipement</span><h3>Choisir entre tracteur, souffleuse et pelle mécanique</h3><p>Pour une entrée résidentielle standard, le tracteur avec souffleuse inversée reste l'outil le plus efficace : un passage, une finition propre, et la neige déposée là où elle dérange le moins. La souffleuse à main, elle, excelle dans les finitions et les petites surfaces, mais devient interminable dès que l'entrée dépasse une voiture de large.</p><p>La pelle mécanique et les petits chargeurs trouvent leur place dans les stationnements et les copropriétés. L'erreur fréquente est de choisir un équipement trop gros pour des rues étroites : les circuits de démonstration de cette page affectent donc des tracteurs compacts aux vieux quartiers et les grosses machines aux rangs de campagne.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Surfaces</span><h3>Le déneigement des entrées en pente</h3><p>Une entrée en pente change tout : le tracteur doit attaquer par le haut, la finition doit prévoir l'écoulement de l'eau de fonte, et l'abrasif devient presque obligatoire lors des redoux. Les pentes qui donnent sur la rue exigent aussi un dépôt de neige qui ne bloquera pas la visibilité des automobilistes.</p><p>Lors de la soumission, une pente devrait toujours être déclarée et photographiée. Dans le scénario d'exemple, les entrées en pente sont regroupées dans des circuits où les chauffeurs connaissent chaque dénivelé, ce qui réduit autant les délais que les risques de recul glissant.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Légal</span><h3>Assurances et responsabilité en hiver</h3><p>Un déneigeur sérieux détient une assurance responsabilité civile qui couvre les dommages aux biens et les blessures liées à ses opérations. Demandez une preuve avant de signer : un certificat d'assurance à jour fait partie des documents qu'une entreprise organisée fournit sans hésiter.</p><p>De votre côté, votre propre assurance habitation peut exiger que vos accès soient entretenus raisonnablement. Le registre de passages et les rapports photo deviennent alors des pièces utiles : ils démontrent la diligence des deux parties, bien mieux qu'un souvenir approximatif d'une tempête de janvier.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Tarifs</span><h3>Pourquoi les prix varient autant d'une rue à l'autre</h3><p>Deux entrées voisines peuvent coûter des prix très différents : superficie réelle, pente, présence de pavé uni, distance entre les clients du circuit et options choisies expliquent l'essentiel des écarts. La densité du circuit est le facteur invisible : une rue où le déneigeur a vingt clients coûte moins cher à servir qu'une entrée isolée au bout d'un rang.</p><p>C'est pourquoi les tarifs de groupe entre voisins fonctionnent si bien dans les exemples de cette page. C'est aussi pourquoi un prix donné au téléphone sans photo de l'entrée reste une approximation : les soumissions sérieuses demandent toujours au minimum une adresse et une vue de l'entrée.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Équipement</span><h3>Entretenir sa souffleuse personnelle en complément</h3><p>Même avec un contrat, plusieurs clients gardent une petite souffleuse pour les accumulations sous le seuil et les coins que le tracteur ne peut pas atteindre. L'entretien de base tient en quatre gestes : carburant frais avec stabilisateur, bougie vérifiée à l'automne, courroies inspectées et câbles lubrifiés.</p><p>Rangez la machine à l'abri, jamais sous une bâche extérieure qui condense l'humidité. Et lors d'une panne en pleine tempête, ne forcez jamais une souffleuse qui vibre anormalement : la plupart des bris majeurs commencent par un petit bruit ignoré.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Municipal</span><h3>Neige et stationnement municipal : les règlements à connaître</h3><p>La plupart des villes de la Rive-Sud interdisent le stationnement de nuit sur rue pendant la saison hivernale, avec des variations d'horaires et de dates d'une municipalité à l'autre. Ces interdictions servent autant aux charrues qu'aux déneigeurs privés, qui travaillent dans les mêmes fenêtres de temps.</p><p>Vérifiez le règlement de votre ville dès l'automne et inscrivez-vous aux alertes d'opérations de déneigement quand elles existent. Une voiture oubliée sur la rue un soir de tempête, c'est une entrée que le tracteur contournera et une contravention possible au matin.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Préparation</span><h3>Le rôle des balises colorées que vous voyez partout</h3><p>Les balises plantées à l'automne ne sont pas de la publicité, même si elles portent souvent le nom de l'entreprise : ce sont les repères qui permettent au chauffeur de déneiger une entrée qu'il ne voit plus, sous 20 cm de neige fraîche, à 4 h du matin.</p><p>Elles délimitent la surface, signalent les plates-bandes, les têtes de gicleurs et les bordures basses. Si une balise tombe pendant l'hiver, replacez-la ou signalez-le : une balise manquante est la cause la plus banale des dommages à la pelouse au printemps.</p></article>
+<article class="guide-card reveal"><span class="guide-tag">Commercial</span><h3>Planifier le déneigement d'un immeuble à revenus</h3><p>Pour un propriétaire d'immeuble, le déneigement touche directement la relation avec les locataires : accès aux stationnements, trottoirs sécuritaires, dégagement des conteneurs et des sorties de secours. Le contrat devrait nommer un responsable par immeuble et prévoir la procédure d'avis lors des passages complets.</p><p>Les immeubles de la démonstration reçoivent un rapport par bordée, transmis au gestionnaire, avec photos des accès. Ce document, anodin en apparence, règle la majorité des désaccords avant qu'ils ne commencent, parce que tout le monde regarde les mêmes faits.</p></article></div>
+  </div>
+</section>
+
+<section class="block alt" id="depots">
+  <div class="wrap">
+    <p class="kicker reveal">Où va la neige</p>
+    <h2 class="title reveal">Les zones de dépôt, secteur par secteur.</h2>
+    <p class="sub reveal">Notes fictives d'exemple sur un sujet que les clients oublient de demander — jusqu'au premier printemps.</p>
+    <div class="grid c3" style="margin-top:30px"><article class="city-card reveal"><h3>Dépôts de neige — Brossard</h3><p>Les dépôts se font en bordure de rue et sur les bandes gazonnées latérales, jamais devant les bornes-fontaines ni les boîtes postales communautaires. Dans les culs-de-sac, la neige est poussée vers le centre désigné par la ville.</p></article>
+<article class="city-card reveal"><h3>Dépôts de neige — Longueuil</h3><p>Dépôts latéraux obligatoires dans le Vieux-Longueuil à cause des rues étroites ; les trottoirs doivent rester dégagés en tout temps selon le scénario municipal d'exemple.</p></article>
+<article class="city-card reveal"><h3>Dépôts de neige — Boucherville</h3><p>Près du fleuve, les dépôts sont orientés pour ne pas créer de barrage à l'écoulement printanier vers les fossés. Les copropriétés riveraines ont des zones de dépôt désignées au plan de site.</p></article>
+<article class="city-card reveal"><h3>Dépôts de neige — Saint-Amable</h3><p>Sur les rangs, la neige est soufflée largement dans les champs en bordure, avec l'accord des propriétaires. Au village, les dépôts restent sur le terrain du client, jamais sur la rue.</p></article>
+<article class="city-card reveal"><h3>Dépôts de neige — Sainte-Julie</h3><p>Les culs-de-sac ont chacun leur zone de dépôt d'exemple, choisie pour garder les regards pluviaux accessibles et la visibilité complète aux intersections.</p></article>
+<article class="city-card reveal"><h3>Dépôts de neige — Beloeil</h3><p>Le long du Richelieu, aucun dépôt ne doit obstruer les accès riverains ni les descentes de bateaux hivernées. Les escaliers vers la rive sont dégagés sur demande seulement.</p></article>
+<article class="city-card reveal"><h3>Dépôts de neige — Varennes</h3><p>Secteur venteux : les dépôts sont placés du côté abrité des entrées pour éviter que le vent ne ramène la neige soufflée sur la surface dégagée dans l'heure qui suit.</p></article>
+<article class="city-card reveal"><h3>Dépôts de neige — La Prairie</h3><p>Dans les développements récents, les dépôts respectent les servitudes des infrastructures souterraines et les jeunes arbres de rue, balisés à l'automne.</p></article>
+<article class="city-card reveal"><h3>Dépôts de neige — Chambly</h3><p>Autour du bassin, les zones de dépôt tiennent compte des stationnements partagés des copropriétés et des accès aux conteneurs, dégagés à chaque passage complet.</p></article>
+<article class="city-card reveal"><h3>Dépôts de neige — Saint-Bruno</h3><p>Au pied du mont, les volumes sont importants : les dépôts sont planifiés dès novembre pour tenir toute la saison sans empiéter sur les entrées voisines.</p></article>
+<article class="city-card reveal"><h3>Dépôts de neige — Candiac</h3><p>Les quartiers récents ont des dépôts uniformes en bordure avant, ce qui garde les trottoirs praticables et les rues propres après chaque circuit.</p></article>
+<article class="city-card reveal"><h3>Dépôts de neige — Saint-Lambert</h3><p>Exigence de finition élevée : les dépôts sont façonnés proprement et tenus loin des entrées de pavé uni, pour garder l'aspect soigné du secteur même en février.</p></article></div>
+  </div>
+</section>
+
+
+<section class="block" id="deroulement">
+  <div class="wrap">
+    <p class="kicker reveal">Le déroulement complet</p>
+    <h2 class="title reveal">Ce qui se passe entre le premier flocon et la photo finale.</h2>
+    <p class="sub reveal">Description détaillée et fictive, en huit étapes, du fonctionnement interne que cette démo attribue à l'entreprise.</p>
+    <div class="grid c2" style="margin-top:30px"><article class="guide-card reveal"><h3>1. Analyse météo continue</h3><p>Tout commence par la veille météo : les superviseurs de cette entreprise fictive suivent trois sources — les prévisions publiques, les alertes d'Environnement Canada et les stations de référence installées dans les secteurs. Dès qu'un système promet plus de 4 cm, les circuits sont pré-positionnés : pleins de carburant faits, souffleuses vérifiées, chauffeurs avisés de leur heure de départ probable. Cette préparation invisible explique la majorité des passages à l'heure.</p></article>
+<article class="guide-card reveal"><h3>2. Mesure aux stations de référence</h3><p>Le déclenchement ne se décide pas au feeling. Chaque zone de la démo possède sa station de référence, une surface dégagée où l'accumulation est mesurée de la même façon, bordée après bordée. Quand la mesure atteint 5 cm, le départ est ordonné pour la zone — même si, à deux rues de là, un balcon abrité n'en montre que trois.</p></article>
+<article class="guide-card reveal"><h3>3. Départ des circuits</h3><p>Les tracteurs partent par vagues : d'abord les secteurs prioritaires du matin (commerces, copropriétés, clients avec contraintes médicales déclarées), puis les circuits résidentiels dans l'ordre optimisé à l'automne. Chaque chauffeur suit le même circuit toute la saison, ce qui lui permet de connaître chaque pente, chaque bordure et chaque chien du quartier.</p></article>
+<article class="guide-card reveal"><h3>4. Passage principal</h3><p>Le tracteur dégage l'entrée en un ou deux passages selon la largeur, en déposant la neige dans la zone prévue au plan de dépôt du secteur. Les accumulations lourdes de neige mouillée peuvent exiger un passage en deux temps pour ménager l'équipement — mieux vaut un passage plus lent qu'un bris qui immobilise un circuit entier.</p></article>
+<article class="guide-card reveal"><h3>5. Retour après la charrue</h3><p>Quand la charrue municipale a terminé son circuit résidentiel, les équipes reviennent rouvrir les pieds d'entrée. C'est l'étape que les clients remarquent le plus : sans elle, tout le reste du service perd la moitié de sa valeur les matins où la ville passe après le déneigeur.</p></article>
+<article class="guide-card reveal"><h3>6. Finition des accès</h3><p>Les équipes de finition ferment la marche : trottoirs, escaliers, seuils de garage, accès aux bacs et à la borne-fontaine. L'abrasif est appliqué aux endroits où l'eau de fonte regèle — bas de pente, ombrières, sorties de gouttière. C'est un travail de détail, fait à pied, qui distingue un service complet d'un simple passage de tracteur.</p></article>
+<article class="guide-card reveal"><h3>7. Documentation du passage</h3><p>Chaque passage est journalisé : heure d'arrivée dans le secteur, heure de fin, accumulation mesurée et photo de l'entrée dégagée pour les clients avec l'option. Le registre sert au client, au syndicat de copropriété et, le cas échéant, aux assurances. Dans cette démo, les photos sont fictives ; dans un vrai service, elles sont horodatées et géolocalisées.</p></article>
+<article class="guide-card reveal"><h3>8. Suivi et ajustements</h3><p>Après chaque bordée, les superviseurs relisent les écarts : secteurs en retard, bris, plaintes, points chauds. Les circuits sont ajustés en conséquence — un chauffeur ajouté ici, un ordre de passage inversé là. C'est cette boucle d'amélioration, répétée vingt fois par saison, qui transforme un bon départ en réputation.</p></article></div>
+  </div>
+</section>
+<section class="block alt" id="environnement">
+  <div class="wrap">
+    <p class="kicker reveal">Environnement et voisinage</p>
+    <h2 class="title reveal">Déneiger sans laisser de traces.</h2>
+    <div class="grid c2" style="margin-top:30px"><article class="guide-card reveal"><h3>Carburant et émissions</h3><p>Dans ce scénario d'exemple, les circuits sont optimisés pour réduire les kilomètres à vide : l'ordre des clients suit la logique des rues plutôt que l'ordre des inscriptions. Un circuit dense consomme moins par entrée qu'un circuit dispersé, ce qui est une raison de plus de regrouper les voisins dans le même contrat. Les tracteurs récents de la flotte fictive respectent les normes d'émission en vigueur et tournent au ralenti le moins possible pendant les finitions.</p></article>
+<article class="guide-card reveal"><h3>Sel, abrasif et cours d'eau</h3><p>Le sel fondant finit dans les cours d'eau ; l'abrasif, lui, se ramasse au printemps. La politique d'exemple de l'entreprise privilégie l'abrasif sur les entrées résidentielles et réserve le fondant aux surfaces commerciales où la norme de dégagement est plus stricte. Les quantités sont calibrées par épandeur plutôt qu'épandues au jugement, ce qui réduit le gaspillage et les dommages au pavé.</p></article>
+<article class="guide-card reveal"><h3>Gestion des dépôts au printemps</h3><p>Un dépôt de neige mal placé devient, à la fonte, un problème d'écoulement : eau qui revient vers la fondation, fossé bloqué, pelouse étouffée sous un amas qui fond en dernier. Les plans de dépôt par secteur de cette démo tiennent compte de la pente naturelle des terrains et des regards pluviaux, dès novembre, pour éviter les mauvaises surprises d'avril.</p></article>
+<article class="guide-card reveal"><h3>Bruit et voisinage</h3><p>Les passages de nuit sont une réalité du métier, mais le bruit se gère : souffleuses entretenues, régimes moteur adaptés près des chambres, et aucun klaxon de recul inutile dans les culs-de-sac résidentiels. Les circuits d'exemple concentrent les passages nocturnes dans des fenêtres prévisibles, pour que les clients dorment sur leurs deux oreilles — au sens propre.</p></article></div>
+  </div>
+</section>
+
+
+<section class="block" id="saison-chiffres">
+  <div class="wrap">
+    <p class="kicker reveal">La saison d'exemple en chiffres racontés</p>
+    <h2 class="title reveal">Ce que vingt bordées fictives représentent.</h2>
+    <p class="sub reveal">Une saison complète de démonstration, c'est vingt bordées journalisées dans l'historique de cette page : de la première neige du 14 novembre, à peine 6 cm sur un sol encore chaud, à la tempête de 27 cm du 15 janvier qui a mobilisé trois passages dans plusieurs secteurs. Entre les deux, deux épisodes de verglas traités à l'abrasif, un redoux de mi-janvier qui a exigé le grattage des croûtes de glace, et des dizaines de retours après le passage des charrues municipales — l'intervention la moins visible et la plus appréciée du service.</p>
+    <p class="sub reveal" style="margin-top:16px">Additionnez les accumulations de l'historique fictif et vous obtenez un peu plus de 230 cm de neige tombée sur la saison, un chiffre crédible pour la Rive-Sud. Chaque centimètre a déclenché sa chaîne : mesure aux stations, départ des circuits, passage principal, retour après charrue, finition, documentation. Multipliez par vingt-quatre secteurs et des centaines d'entrées, et vous obtenez l'échelle réelle d'une entreprise de déneigement — celle que ce site d'exemple cherche à rendre visible, page après page, pour un client qui compare des soumissions un soir d'octobre.</p>
+    <p class="sub reveal" style="margin-top:16px">Ces chiffres sont inventés, mais leur fonction ne l'est pas : un vrai site de déneigement qui publie son historique de bordées, ses temps de passage et ses notes de service démontre, preuves à l'appui, ce que ses concurrents se contentent d'affirmer. C'est toute la différence entre une promesse et un registre — et c'est exactement le type de contenu qui transforme un visiteur en demande de soumission.</p>
+    <div class="grid c2" style="margin-top:30px"><article class="guide-card reveal"><span class="guide-tag">Récit fictif</span><h3>Récit d'exemple — la tempête du 15 janvier</h3><p style="color:var(--orange);font-weight:700;font-size:13px;margin-bottom:10px">Famille de Sainte-Julie, entrée double et trottoirs</p><p>« Dans ce récit inventé, la tempête commence à 21 h et promet 27 cm. À 3 h, le premier passage a déjà eu lieu : on entend le tracteur au loin, puis plus rien. À 6 h 30, quand le réveil sonne, l'entrée est ouverte, le banc de neige de la ville — passé à 5 h — est déjà rouvert, et les escaliers sont sablés. Les enfants prennent l'autobus sans traverser un banc de neige, et les deux voitures partent à l'heure. C'est exactement pour ce matin-là, répété vingt fois par hiver, que le contrat existe. Le récit est fictif, mais la séquence de passages qu'il décrit est celle que le journal de tempête de cette page documente, heure par heure. »</p><span class="example-tag">Témoignage d'exemple</span></article>
+<article class="guide-card reveal"><span class="guide-tag">Récit fictif</span><h3>Récit d'exemple — le verglas du 8 décembre</h3><p style="color:var(--orange);font-weight:700;font-size:13px;margin-bottom:10px">Cliente de Boucherville, entrée en pente</p><p>« L'épisode commence par une pluie fine sur un sol à -6 degrés : en vingt minutes, l'entrée en pente devient une patinoire. Dans ce récit d'exemple, le camion d'épandage était passé en préventif à 21 h la veille, sur la foi de l'alerte météo. Au matin, l'abrasif fait son travail : la cliente descend son entrée à pied, sans glisser, pour prendre son café chez sa voisine. Aucun tracteur n'est venu — le verglas ne se déneige pas — mais le service, lui, était bien passé. C'est le genre d'intervention invisible qui ne se remarque que lorsqu'elle n'a pas lieu. »</p><span class="example-tag">Témoignage d'exemple</span></article>
+<article class="guide-card reveal"><span class="guide-tag">Récit fictif</span><h3>Récit d'exemple — le retour de voyage</h3><p style="color:var(--orange);font-weight:700;font-size:13px;margin-bottom:10px">Couple de Varennes, service à la visite</p><p>« Trois semaines au soleil, en plein janvier. Au retour, l'aéroport, le taxi, puis la maison : l'entrée est dégagée comme si quelqu'un y avait habité tout le mois. Dans ce récit fictif, le service à la visite a fait quatre passages, chacun confirmé par une photo reçue sur un téléphone, à des milliers de kilomètres. Le banc de neige de la ville n'a jamais eu le temps de durcir, la boîte aux lettres est accessible, et la maison n'a jamais eu l'air vide. Le couple du récit renouvelle avant même de défaire ses valises — une fin inventée, mais plausible. »</p><span class="example-tag">Témoignage d'exemple</span></article>
+<article class="guide-card reveal"><span class="guide-tag">Récit fictif</span><h3>Récit d'exemple — la copropriété de Chambly</h3><p style="color:var(--orange);font-weight:700;font-size:13px;margin-bottom:10px">Syndicat de 24 unités, rapport complet</p><p>« Le conseil d'administration de cette copropriété fictive avait un problème classique : à chaque tempête, dix copropriétaires appelaient le déneigeur, et aucun n'obtenait la même réponse. Le contrat d'exemple règle la question par un interlocuteur unique et un rapport après chaque bordée : heures, accumulations, photos des accès et des stationnements. À l'assemblée annuelle du récit, le déneigement prend quatre minutes à l'ordre du jour — le temps de constater qu'il n'y a rien à discuter. Pour un syndicat, cette tranquillité-là vaut autant que le déneigement lui-même. »</p><span class="example-tag">Témoignage d'exemple</span></article>
+<article class="guide-card reveal"><span class="guide-tag">Récit fictif</span><h3>Récit d'exemple — la clinique de quartier</h3><p style="color:var(--orange);font-weight:700;font-size:13px;margin-bottom:10px">Petit commercial, Longueuil</p><p>« Le premier patient arrive à 7 h 30, beau temps mauvais temps. Le contrat commercial fictif de cette clinique prévoit le passage avant 6 h, l'abrasif sur la rampe d'accès et le rapport photo horodaté au dossier de conformité. Lors de la tempête du 17 décembre du récit, le stationnement est ouvert à 6 h 15, la rampe est sablée, et la clinique n'a annulé aucun rendez-vous. La directrice de la clinique inventée le dit dans le témoignage : en santé, une entrée fermée n'est pas un retard, c'est un soin reporté. »</p><span class="example-tag">Témoignage d'exemple</span></article>
+<article class="guide-card reveal"><span class="guide-tag">Récit fictif</span><h3>Récit d'exemple — la fermette de Saint-Amable</h3><p style="color:var(--orange);font-weight:700;font-size:13px;margin-bottom:10px">Longue entrée de campagne, 90 mètres</p><p>« Quatre-vingt-dix mètres d'entrée de gravier, des fossés des deux côtés et un vent qui ramène la neige aussi vite qu'elle part. Le récit d'exemple suit le chauffeur attitré au rang : il connaît le ponceau caché, la courbe où la congère se forme et l'endroit exact où déposer la neige pour ne pas boucher le fossé. Au printemps, l'entrée est intacte et le fossé coule librement. C'est le secteur de démonstration de l'entreprise fictive — et le récit le plus détaillé de la page, parce que c'est là que le métier se joue vraiment. »</p><span class="example-tag">Témoignage d'exemple</span></article></div>
+  </div>
+</section>
+
+
+<section class="block alt" id="notes">
+  <div class="wrap">
+    <p class="kicker reveal">Notes pratiques d'exemple</p>
+    <h2 class="title reveal">Six notes pour choisir et travailler avec son déneigeur.</h2>
+    <div class="grid c2" style="margin-top:30px"><article class="guide-card reveal"><h3>Note d'exemple — lire une soumission reçue par courriel</h3><p>Une soumission sérieuse arrive avec le nom légal de l'entreprise, ses coordonnées complètes, les dates de couverture, le seuil de déclenchement et le détail des inclusions. Si le document tient en trois lignes et un prix, ce n'est pas une soumission, c'est un texto déguisé. Comparez les documents entre eux, clause par clause, plutôt que les seuls montants : l'écart de prix entre deux offres s'explique presque toujours par une clause absente — retour après charrue, finition, abrasif ou registre de passages.</p></article>
+<article class="guide-card reveal"><h3>Note d'exemple — le premier appel avec un déneigeur</h3><p>Préparez quatre informations avant d'appeler : l'adresse exacte, le type et la superficie approximative de l'entrée, la présence de pavé uni ou de gravier, et les accès à dégager en plus de l'entrée. Avec ces éléments, un déneigeur organisé peut donner une estimation ferme en quelques minutes, ou planifier une visite le jour même. Sans eux, vous obtiendrez une fourchette si large qu'elle ne servira à rien.</p></article>
+<article class="guide-card reveal"><h3>Note d'exemple — renouveler ou changer de fournisseur</h3><p>Le meilleur moment pour évaluer son déneigeur est le printemps, quand les passages sont frais en mémoire et que les dommages sont visibles. Notez trois faits : les passages étaient-ils à l'heure, les retours après charrue ont-ils eu lieu sans appel, et les dommages ont-ils été réparés sans discussion. Deux réponses négatives sur trois justifient de demander des soumissions ailleurs — avant la fin octobre, quand les circuits se remplissent.</p></article>
+<article class="guide-card reveal"><h3>Note d'exemple — ce que vaut une recommandation de voisin</h3><p>La recommandation d'un voisin du même circuit vaut plus qu'un avis en ligne anonyme : même rue, même charrue municipale, mêmes heures de passage. Demandez depuis combien de saisons il est client, s'il a déjà eu un dommage, et comment il a été réglé. Les réponses à ces trois questions prédisent votre propre expérience mieux que n'importe quelle note sur cinq étoiles.</p></article>
+<article class="guide-card reveal"><h3>Note d'exemple — préparer la visite de soumission</h3><p>Lors de la visite, marchez l'entrée avec le déneigeur : montrez les bordures fragiles, les têtes de gicleurs, l'endroit où la neige peut aller et celui où elle ne doit jamais aller. Prenez des photos ensemble, datées, qui serviront de référence au printemps. Un déneigeur qui prend des notes et des photos pendant la visite est un déneigeur qui documentera ses passages de la même façon.</p></article>
+<article class="guide-card reveal"><h3>Note d'exemple — les questions à poser avant de signer</h3><p>Cinq questions ferment la boucle : quel est le seuil exact de déclenchement, le retour après la charrue est-il inclus sans appel, que se passe-t-il lors d'une tempête de plus de 25 cm, comment les dommages sont-ils traités, et le registre de passages est-il consultable. Écoutez la précision des réponses autant que leur contenu : un service organisé répond en chiffres, pas en formules vagues.</p></article></div>
+  </div>
+</section>
+
+
+<section class="block" id="mot-de-la-fin">
+  <div class="wrap">
+    <p class="kicker reveal">Le mot de la fin</p>
+    <h2 class="title reveal">Pourquoi un site complet change la donne.</h2>
+    <p class="sub reveal" style="margin-top:16px">Un mot, pour terminer cette page d'exemple, sur ce qu'un site de cette ampleur change pour l'entreprise qui le possède. Le visiteur type d'un site de déneigement arrive en octobre, souvent le soir, depuis son téléphone, après avoir vu une première neige fondante ou reçu la soumission d'un concurrent. Il compare trois choses : la clarté des prix, les preuves de sérieux et la facilité de demander une soumission. Chacune des sections de cette démonstration répond à l'une de ces comparaisons : le calculateur et la grille par secteur pour les prix, le journal de tempête et le registre pour les preuves, le formulaire court et les appels à l'action répétés pour la demande.</p>
+<p class="sub reveal" style="margin-top:16px">Le contenu éditorial — guide hivernal, lexique, notes pratiques — joue un rôle différent : il fait trouver le site par les moteurs de recherche au moment exact où les gens cherchent des réponses (« seuil de déclenchement déneigement », « banc de neige ville qui le dégage », « prix déneigement entrée double Rive-Sud »). Chaque article est une porte d'entrée supplémentaire, qui débouche sur le même calculateur et le même formulaire. C'est cette mécanique complète, et non une seule belle page d'accueil, qui transforme un site vitrine en machine à soumissions.</p>
+<p class="sub reveal" style="margin-top:16px">Enfin, les outils interactifs changent la qualité des demandes reçues. Un visiteur qui a utilisé le calculateur arrive au formulaire avec une attente de prix réaliste ; un client qui a lu la page des secteurs comprend pourquoi son entrée de campagne coûte plus cher qu'une entrée de ville ; un syndicat qui a consulté le journal de tempête sait quelles questions poser. Moins d'appels de clarification, des attentes alignées, des signatures plus rapides : c'est le rendement concret d'un site complet, et c'est ce que cette page fictive de 150 Ko cherche à démontrer, section par section, du chargement animé jusqu'au pied de page.</p>
+<p class="sub reveal" style="margin-top:16px">Tout, dans cette démonstration, est étiqueté pour ce qu'il est : entreprise fictive, prix d'exemple, témoignages d'exemple, saison inventée. Cette honnêteté fait partie du produit montré : un vrai site n'a pas besoin d'inventer ses preuves, puisqu'il peut publier son registre réel, ses vraies photos et ses vrais clients. La démo montre la forme ; l'entreprise qui l'achète y mettra son fond.</p>
+  </div>
+</section>
+
+
+<section class="block alt" id="conclusion-demo">
+  <div class="wrap">
+    <p class="kicker reveal">Conclusion de la démonstration</p>
+    <h2 class="title reveal">Récapitulatif de ce que contient cette démo.</h2>
+    <p class="sub reveal">Écran de chargement animé aux couleurs de l'entreprise fictive, héros plein écran avec neige en canvas et statistiques animées, six services détaillés, calculateur de prix interactif par superficie et type de contrat avec options, curseur avant/après déplaçable, carte schématique cliquable reliée à vingt-quatre cartes de secteurs, grille de tarifs par ville, détail des zones de dépôt de neige, garanties écrites, description de la flotte, processus en quatre étapes puis en huit étapes détaillées, journal de tempête heure par heure, historique complet d'une saison fictive en vingt bordées, état des secteurs en temps réel simulé, douze articles de guide hivernal plus huit articles supplémentaires, lexique de douze termes, liste de contrôle saisonnière du client, notes environnementales, six récits de témoignages longs et dix témoignages courts — tous étiquetés exemples —, douze questions fréquentes en accordéon et un formulaire de soumission simulé avec confirmation à l'écran.</p>
+    <p class="sub reveal" style="margin-top:16px">Chaque élément interactif fonctionne réellement dans le navigateur : le calculateur recalcule en direct, le curseur avant/après suit le doigt ou la souris, la carte répond aux clics et synchronise les cartes de secteurs, les accordéons s'ouvrent et se ferment, les compteurs s'animent à l'apparition et le formulaire valide ses champs avant d'afficher sa confirmation simulée. Aucune donnée n'est transmise, aucun prix n'est réel, aucun client n'existe : c'est une vitrine, et elle est étiquetée comme telle du premier au dernier écran.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top" style="margin-bottom:14px"><svg viewBox="0 0 100 100" fill="none" stroke="#7fd4ff" stroke-width="5" stroke-linecap="round"><path d="M50 4v92M12 28l76 44M88 28L12 72M50 4l-9 12M50 4l9 12M50 96l-9-12M50 96l9-12M12 28l15 1M12 28l1 15M88 72l-15-1M88 72l-1-15M88 28l-15 1M88 28l-1 15M12 72l15-1M12 72l1-15"/></svg><span><b>Nordik</b><small>Déneigement — Rive-Sud</small></span></a>
+        <p>Entreprise fictive créée uniquement pour cette page de démonstration. Elle montre la structure, les animations et les outils interactifs d'un site complet de déneigement.</p>
+      </div>
+      <div><h4>Navigation</h4><a href="#services">Services</a><a href="#calculateur">Calculateur de prix d'exemple</a><a href="#secteurs">Carte des secteurs</a><a href="#faq">Questions fréquentes</a></div>
+      <div><h4>Contact d'exemple</h4><p>Téléphone d'exemple : 450 555-0199</p><p>Courriel d'exemple : bonjour@nordik-exemple.ca</p><p>Secteur : Rive-Sud de Montréal</p><p>Heures d'exemple : 24/7 pendant les bordées</p></div>
+    </div>
+    <div class="foot-bottom"><span>Nordik Déneigement — page fictive d'exemple. Aucun vrai service n'est offert.</span><span>Tous les prix sont des exemples.</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* Loader */
+  var loader=document.getElementById('loader');
+  function hideLoader(){ if(loader){ loader.classList.add('done'); setTimeout(function(){ if(loader&&loader.parentNode){loader.parentNode.removeChild(loader);} },800); } }
+  window.addEventListener('load',function(){ setTimeout(hideLoader,1500); });
+  setTimeout(hideLoader,3500);
+
+  /* Snow canvas */
+  var canvas=document.getElementById('snowCanvas'), ctx=canvas.getContext('2d'), flakes=[], W=0, H=0;
+  function resize(){ W=canvas.width=canvas.offsetWidth; H=canvas.height=canvas.offsetHeight; }
+  function makeFlakes(){ flakes=[]; var n=Math.min(220,Math.floor(W*H/9000)); for(var i=0;i<n;i++){ flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+0.6,s:Math.random()*1.4+0.4,drift:Math.random()*1.2-0.6,phase:Math.random()*Math.PI*2,alpha:Math.random()*0.5+0.35}); } }
+  function drawSnow(t){ ctx.clearRect(0,0,W,H); ctx.fillStyle='#ffffff'; for(var i=0;i<flakes.length;i++){ var f=flakes[i]; f.y+=f.s; f.x+=f.drift+Math.sin(t/1600+f.phase)*0.35; if(f.y>H+6){f.y=-6;f.x=Math.random()*W;} if(f.x>W+6){f.x=-6;} if(f.x<-6){f.x=W+6;} ctx.globalAlpha=f.alpha; ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill(); } ctx.globalAlpha=1; requestAnimationFrame(drawSnow); }
+  resize(); makeFlakes(); requestAnimationFrame(drawSnow);
+  window.addEventListener('resize',function(){ resize(); makeFlakes(); });
+
+  /* Reveal on scroll + counters */
+  var counters=document.querySelectorAll('.count');
+  function animateCount(el){ var target=parseInt(el.getAttribute('data-target'),10)||0, start=null; function step(ts){ if(!start)start=ts; var p=Math.min((ts-start)/1400,1); el.textContent=Math.round(target*(0.2+0.8*p*p*(3-2*p))).toString(); if(p<1)requestAnimationFrame(step); else el.textContent=target.toString(); } requestAnimationFrame(step); }
+  var io=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); if(e.target.querySelector&&e.target.querySelector('.count')){ e.target.querySelectorAll('.count').forEach(function(c){ if(!c.dataset.done){c.dataset.done='1'; animateCount(c);} }); } io.unobserve(e.target); } }); },{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  counters.forEach(function(c){ var io2=new IntersectionObserver(function(en){ en.forEach(function(e){ if(e.isIntersecting&&!c.dataset.done){ c.dataset.done='1'; animateCount(c); io2.disconnect(); } }); },{threshold:0.4}); io2.observe(c); });
+
+  /* Calculator */
+  var BASE_PER_M2=4.6, MIN_BASE=289;
+  var area=document.getElementById('areaRange'), areaVal=document.getElementById('areaVal');
+  var totalPrice=document.getElementById('totalPrice'), totalUnit=document.getElementById('totalUnit');
+  var lineArea=document.getElementById('lineArea'), lineBase=document.getElementById('lineBase'),
+      lineContract=document.getElementById('lineContract'), lineOptions=document.getElementById('lineOptions'),
+      lineTotal=document.getElementById('lineTotal');
+  var contractMult=1, contractName='Saisonnier (1er nov. au 15 avr.)', contractShort='Saisonnier', unit=' / saison (exemple)';
+  function fmt(n){ return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
+  function calc(){
+    var a=parseInt(area.value,10);
+    areaVal.textContent=a;
+    var base=Math.max(MIN_BASE, a*BASE_PER_M2);
+    var opts=0; document.querySelectorAll('.opt').forEach(function(o){ if(o.checked) opts+=parseInt(o.getAttribute('data-price'),10); });
+    var isVisit = contractMult===0.16;
+    var optTotal = isVisit ? Math.round(opts*0.16) : opts;
+    var total = base*contractMult + optTotal;
+    totalPrice.textContent=fmt(total);
+    totalUnit.textContent=unit;
+    lineArea.textContent=a+' m²';
+    lineBase.textContent=fmt(base)+' $ (exemple)';
+    lineContract.textContent=contractShort;
+    lineOptions.textContent=fmt(optTotal)+' $ (exemple)';
+    lineTotal.textContent=fmt(total)+' $ (exemple)';
+  }
+  area.addEventListener('input',calc);
+  document.querySelectorAll('.opt').forEach(function(o){ o.addEventListener('change',calc); });
+  document.querySelectorAll('#contractChips .chip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      document.querySelectorAll('#contractChips .chip').forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      contractMult=parseFloat(chip.getAttribute('data-mult'));
+      contractName=chip.getAttribute('data-name');
+      contractShort=chip.textContent.trim();
+      unit = contractMult===1 ? ' / saison (exemple)' : (contractMult===0.62 ? ' / mois (exemple)' : ' / passage (exemple)');
+      calc();
+    });
+  });
+  calc();
+
+  /* Before / After slider */
+  var ba=document.getElementById('baBox'), dragging=false;
+  function setPos(clientX){ var r=ba.getBoundingClientRect(); var p=((clientX-r.left)/r.width)*100; p=Math.max(2,Math.min(98,p)); ba.style.setProperty('--pos',p+'%'); }
+  function startDrag(e){ dragging=true; setPos(e.touches?e.touches[0].clientX:e.clientX); }
+  function moveDrag(e){ if(!dragging)return; setPos(e.touches?e.touches[0].clientX:e.clientX); }
+  function endDrag(){ dragging=false; }
+  ba.addEventListener('mousedown',startDrag); window.addEventListener('mousemove',moveDrag); window.addEventListener('mouseup',endDrag);
+  ba.addEventListener('touchstart',startDrag,{passive:true}); ba.addEventListener('touchmove',moveDrag,{passive:true}); window.addEventListener('touchend',endDrag);
+
+  /* Sector map + cards */
+  var sectorData={};
+  document.querySelectorAll('.sector-card').forEach(function(card){
+    var name=card.getAttribute('data-sector');
+    sectorData[name]={ zone: card.querySelector('.sector-zone').textContent, desc: card.querySelectorAll('p')[0].textContent, score: card.querySelector('.sector-score').textContent };
+  });
+  var mapTitle=document.getElementById('mapInfoTitle'), mapText=document.getElementById('mapInfoText');
+  function selectSector(name){
+    document.querySelectorAll('.sector-card').forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-sector')===name); });
+    document.querySelectorAll('.map-zone').forEach(function(z){ z.classList.toggle('active', z.getAttribute('data-sector')===name); });
+    var d=sectorData[name]; if(!d)return;
+    mapTitle.textContent=name+' — '+d.zone;
+    mapText.textContent=d.desc+' Taux de passage à l\u2019heure (exemple) : '+d.score+'.';
+    var card=document.querySelector('.sector-card[data-sector="'+name+'"]');
+    if(card&&window.innerWidth<980){ /* keep position on mobile */ }
+  }
+  document.querySelectorAll('.sector-card').forEach(function(card){ card.addEventListener('click',function(){ selectSector(card.getAttribute('data-sector')); }); card.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); selectSector(card.getAttribute('data-sector')); } }); });
+  document.querySelectorAll('.map-zone').forEach(function(z){ z.addEventListener('click',function(){ selectSector(z.getAttribute('data-sector')); var card=document.querySelector('.sector-card[data-sector="'+z.getAttribute('data-sector')+'"]'); if(card){ card.scrollIntoView({behavior:'smooth',block:'center'}); } }); });
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn=item.querySelector('.faq-q'), panel=item.querySelector('.faq-a');
+    btn.addEventListener('click',function(){
+      var open=item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(o){ o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight='0px'; o.querySelector('.faq-q').setAttribute('aria-expanded','false'); });
+      if(!open){ item.classList.add('open'); panel.style.maxHeight=panel.scrollHeight+'px'; btn.setAttribute('aria-expanded','true'); }
+    });
+  });
+
+  /* Demo form */
+  var form=document.getElementById('demoForm'), ok=document.getElementById('formOk');
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var name=document.getElementById('fName'), phone=document.getElementById('fPhone');
+    if(!name.value.trim()||!phone.value.trim()){ ok.textContent='Petit détail : ajoutez votre nom et votre téléphone pour que la démo puisse simuler la confirmation.'; ok.classList.add('show'); return; }
+    ok.textContent='Merci '+name.value.trim()+' ! Ceci est une démo : votre demande d\u2019exemple a bien été « reçue » à l\u2019écran, mais rien n\u2019a été envoyé à une vraie entreprise. Sur un vrai site, vous recevriez une confirmation par courriel et un appel en moins de 24 h ouvrables.';
+    ok.classList.add('show');
+    ok.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+})();
+
+  /* Sector status demo data (fictional examples) */
+  var sectorStatusDemo = {
+    "Brossard": "Dernier passage d'exemple terminé, retours après charrue complétés.",
+    "Longueuil": "Circuits compacts terminés, finition des trottoirs incluse dans l'exemple.",
+    "Boucherville": "Finition des copropriétés riveraines en cours dans le scénario d'exemple.",
+    "Saint-Amable": "Rangs et village complétés, confirmations photo archivées (exemple).",
+    "Sainte-Julie": "Circuits par quartier terminés avant les autobus scolaires (exemple).",
+    "Beloeil": "Surveillance météo et abrasif préventif appliqué (exemple).",
+    "Varennes": "Congères riveraines dégagées lors du passage ciblé d'exemple.",
+    "Chambly": "Rapports des syndicats livrés en fin de journée (exemple)."
+  };
+  Object.keys(sectorStatusDemo).forEach(function(k){
+    var el=document.querySelector('.sector-card[data-sector="'+k+'"] .sector-note');
+    if(el){ el.textContent = sectorStatusDemo[k]; }
+  });
+
+  var io3=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io3.unobserve(e.target);}});},{threshold:0.12});
+  document.querySelectorAll('.reveal:not(.visible)').forEach(function(el){io3.observe(el);});
+</script>
+</body>
+</html>
