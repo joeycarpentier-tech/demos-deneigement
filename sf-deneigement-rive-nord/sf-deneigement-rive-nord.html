@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SF Déneigement — Déneigement à la demande, Rive-Nord et Montréal</title>
+<meta name="description" content="SF Déneigement : présent même sous la neige. Garages, entrées, escaliers, balcons et véhicules déneigés à la demande, Rive-Nord et Montréal. Réservation en ligne.">
+<style>
+:root{--nuit:#0a1f33;--nuit2:#10334f;--pale:#7cc4ea;--fond:#f4f8fb;--gris:#54636f;--blanc:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#1a2833;background:var(--fond);line-height:1.6}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+img{max-width:100%;display:block}
+a{text-decoration:none}
+#loader{position:fixed;inset:0;background:var(--nuit);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .5s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader p{color:#fff;font-weight:800;letter-spacing:2px;font-size:16px;text-align:center}
+#loader span{color:var(--pale);font-size:12px;letter-spacing:3px}
+.barre{width:170px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--pale);animation:charge 1.2s forwards}
+@keyframes charge{to{width:100%}}
+header{position:sticky;top:0;z-index:50;background:rgba(10,31,51,.97);box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{color:#fff}
+.logo b{font-size:20px;line-height:1.15;display:block}
+.logo small{color:var(--pale);letter-spacing:2px;font-size:11px}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#d9eaf6;font-size:14px;font-weight:600}
+nav a:hover{color:#fff}
+.tel-top{background:var(--pale);padding:10px 16px;border-radius:30px;font-weight:800;color:var(--nuit) !important}
+.hero{background:linear-gradient(120deg,var(--nuit),var(--nuit2));color:#fff}
+.hero-in{padding:64px 0 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.badge{display:inline-block;background:rgba(124,196,234,.14);border:1px solid var(--pale);color:#cdeafb;padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--pale)}
+.hero p{color:#cbdfec;font-size:17px;max-width:520px;margin-bottom:26px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;transition:.25s;border:2px solid transparent}
+.btn-pale{background:var(--pale);color:var(--nuit)}
+.btn-pale:hover{transform:translateY(-2px)}
+.btn-ligne{border-color:#6d93ad;color:#fff}
+.btn-ligne:hover{background:rgba(255,255,255,.08)}
+.hero figure{border-radius:18px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.hero figure img{width:100%;height:340px;object-fit:cover}
+.hero figcaption{background:#081826;color:#a9c6da;font-size:12px;padding:10px 14px}
+.bandeau{background:var(--pale);color:var(--nuit)}
+.bandeau .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:15px 0;font-weight:800;font-size:14px}
+section{padding:64px 0}
+.titre{max-width:720px;margin:0 auto 40px;text-align:center}
+.titre small{color:#2b7fb8;font-weight:800;letter-spacing:3px;font-size:12px}
+.titre h2{font-size:clamp(26px,3.6vw,36px);color:var(--nuit);margin:8px 0 10px;line-height:1.2}
+.titre p{color:var(--gris)}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.carte{background:#fff;border-radius:16px;padding:26px;box-shadow:0 8px 24px rgba(10,31,51,.08);border-top:4px solid var(--pale)}
+.carte h3{font-size:17px;color:var(--nuit);margin-bottom:8px}
+.carte p{font-size:14px;color:var(--gris)}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;max-width:560px;margin:0 auto}
+.galerie figure{border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(10,31,51,.14);background:#fff}
+.galerie img{height:320px;width:100%;object-fit:cover}
+.galerie figcaption{padding:12px 16px;font-size:13px;font-weight:700;color:var(--nuit)}
+.galerie figcaption span{display:block;font-weight:400;color:var(--gris);font-size:12px}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:etape}
+.etape{background:#fff;border-radius:16px;padding:26px;position:relative;box-shadow:0 8px 24px rgba(10,31,51,.07)}
+.etape::before{counter-increment:etape;content:counter(etape);position:absolute;top:-16px;left:22px;width:38px;height:38px;border-radius:50%;background:var(--nuit);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:18px}
+.etape h3{margin:8px 0;color:var(--nuit);font-size:16px}
+.etape p{font-size:14px;color:var(--gris)}
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:#fff;border-radius:12px;margin-bottom:12px;box-shadow:0 6px 18px rgba(10,31,51,.06)}
+.faq summary{padding:18px 22px;font-weight:800;color:var(--nuit);cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{padding:0 22px 18px;color:var(--gris);font-size:15px}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:start}
+.coord{background:var(--nuit);color:#fff;border-radius:18px;padding:30px}
+.coord h3{color:var(--pale);margin-bottom:16px}
+.coord p{margin-bottom:12px;color:#cbdfec;font-size:15px}
+.coord a{color:#fff;font-weight:800;font-size:17px}
+form{background:#fff;border-radius:18px;padding:30px;box-shadow:0 10px 30px rgba(10,31,51,.09)}
+form label{font-weight:700;font-size:14px;color:var(--nuit);display:block;margin:14px 0 6px}
+form label:first-child{margin-top:0}
+form input,form select,form textarea{width:100%;padding:12px 14px;border:1px solid #c3d5e2;border-radius:10px;font:inherit;font-size:15px;background:#fbfdff}
+form button{margin-top:20px;width:100%;background:var(--nuit);color:#fff;border:none;padding:15px;border-radius:32px;font-weight:800;font-size:15px;cursor:pointer}
+form button:hover{background:var(--nuit2)}
+#confirmation{display:none;margin-top:16px;background:#e8f4fc;border-left:4px solid var(--pale);padding:14px 16px;border-radius:8px;font-size:14px;color:#14405f}
+footer{background:var(--nuit);color:#8fb0c6;padding:28px 0;font-size:13px;text-align:center}
+footer b{color:#fff}
+@media(max-width:820px){.hero-in{grid-template-columns:1fr;padding:44px 0}.contact-grid{grid-template-columns:1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<div id="loader"><p>SF DÉNEIGEMENT</p><div class="barre"><i></i></div><span>RIVE-NORD · MONTRÉAL</span></div>
+
+<header><div class="wrap haut">
+  <a class="logo" href="#"><b>SF Déneigement</b><small>PRÉSENT MÊME SOUS LA NEIGE</small></a>
+  <nav>
+    <a href="#services">Services</a><a href="#terrain">Sur le terrain</a><a href="#faq">Questions</a><a href="#contact">Contact</a>
+    <a class="tel-top" href="https://sfd.setmore.com" target="_blank" rel="noopener">Réserver en ligne</a>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap hero-in">
+  <div>
+    <span class="badge">SERVICE À LA DEMANDE · SANS CONTRAT DE SAISON</span>
+    <h1>Présent, <em>même sous la neige.</em></h1>
+    <p>Une bordée surprise, une visite à recevoir, un départ tôt demain matin? SF Déneigement dégage votre garage, votre entrée, vos escaliers — et même votre véhicule — sur la Rive-Nord et à Montréal.</p>
+    <div class="cta">
+      <a class="btn btn-pale" href="https://sfd.setmore.com" target="_blank" rel="noopener">Réserver mon déneigement</a>
+      <a class="btn btn-ligne" href="#services">Voir les services</a>
+    </div>
+  </div>
+  <figure>
+    <img src="photos/sf-intervention.jpg" alt="Intervention de pelletage d'un escalier enneigé par SF Déneigement">
+    <figcaption>En pleine intervention : un escalier dégagé à la main, comme chez vous.</figcaption>
+  </figure>
+</div></div>
+
+<div class="bandeau"><div class="wrap">
+  <span>Rive-Nord et Montréal</span><span>À la demande, sans contrat</span><span>Service fiable et soigné</span><span>Réservation en ligne</span>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <div class="titre"><small>NOS SERVICES</small><h2>On dégage ce qui vous bloque</h2><p>Pas besoin d'un contrat pour tout l'hiver : vous réservez quand vous en avez besoin.</p></div>
+  <div class="grille">
+    <div class="carte"><h3>Garages et entrées</h3><p>Garage simple, double ou triple et entrées de cour dégagés à la pelle, avec un fini propre jusqu'au pavé.</p></div>
+    <div class="carte"><h3>Véhicules ensevelis</h3><p>Petite voiture, berline, VUS ou pickup : on dégage le tour, le toit, le capot, le coffre et les vitres accessibles.</p></div>
+    <div class="carte"><h3>Escaliers, balcons et trottoirs</h3><p>Entrées avec escaliers, petits et grands balcons, trottoirs et passages latéraux — les zones que la souffleuse ne fait pas.</p></div>
+    <div class="carte"><h3>Selon l'accumulation</h3><p>Petite bordée ou grosse tempête, on s'ajuste à la neige tombée. Réservez en ligne ou écrivez-nous en message privé.</p></div>
+  </div>
+</div></section>
+
+<section id="terrain" style="background:#e7eff6"><div class="wrap">
+  <div class="titre"><small>EN IMAGES</small><h2>Sur le terrain</h2><p>Une photo tirée de notre propre page Instagram — du vrai travail, chez un vrai client.</p></div>
+  <div class="galerie">
+    <figure><img src="photos/sf-intervention.jpg" alt="Pelletage d'un escalier extérieur enneigé"><figcaption>Pelletage d'escalier<span>Le travail à la main, là où les machines ne passent pas.</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="titre"><small>SIMPLE</small><h2>Comment ça marche</h2></div>
+  <div class="etapes">
+    <div class="etape"><h3>Vous réservez</h3><p>En ligne, en quelques clics, ou par message privé sur Instagram.</p></div>
+    <div class="etape"><h3>On passe chez vous</h3><p>Garage, entrée, escaliers, véhicule : on dégage ce que vous avez choisi.</p></div>
+    <div class="etape"><h3>Vous sortez sans pelleter</h3><p>Votre hiver entre bonnes mains, une intervention à la fois.</p></div>
+  </div>
+</div></section>
+
+<section id="faq" style="background:#e7eff6"><div class="wrap">
+  <div class="titre"><small>QUESTIONS FRÉQUENTES</small><h2>On vous répond</h2></div>
+  <div class="faq">
+    <details><summary>Faut-il signer un contrat de saison?</summary><p>Non. SF Déneigement fonctionne à la demande : vous réservez une intervention quand vous en avez besoin, sans engagement pour tout l'hiver.</p></details>
+    <details><summary>Quels secteurs desservez-vous?</summary><p>La Rive-Nord et Montréal. Écrivez-nous en message privé pour confirmer votre secteur.</p></details>
+    <details><summary>Pouvez-vous dégager ma voiture seulement?</summary><p>Oui, le dégagement de véhicules fait partie de nos services : tour du véhicule, toit, capot, coffre et vitres accessibles.</p></details>
+    <details><summary>Comment réserver?</summary><p>Par notre page de réservation en ligne, ou en message privé sur Instagram (@_sf_deneigement_).</p></details>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="titre"><small>CONTACT</small><h2>Réservez votre intervention</h2></div>
+  <div class="contact-grid">
+    <div class="coord">
+      <h3>SF Déneigement</h3>
+      <p>Réservation en ligne<br><a href="https://sfd.setmore.com" target="_blank" rel="noopener">sfd.setmore.com</a></p>
+      <p>Instagram<br>@_sf_deneigement_</p>
+      <p>Secteurs<br>Rive-Nord et Montréal</p>
+      <p>Notre promesse<br>Présent même sous la neige — service fiable et soigné.</p>
+    </div>
+    <form id="form-soumission">
+      <label for="nom">Votre nom</label>
+      <input id="nom" name="nom" type="text" required>
+      <label for="tel">Votre téléphone</label>
+      <input id="tel" name="tel" type="tel" required>
+      <label for="service">Service souhaité</label>
+      <select id="service" name="service">
+        <option>Garage / entrée</option>
+        <option>Dégagement de véhicule</option>
+        <option>Escaliers / balcon / trottoir</option>
+        <option>Combinaison de services</option>
+      </select>
+      <label for="msg">Message</label>
+      <textarea id="msg" name="msg" rows="4" placeholder="Votre adresse et le moment souhaité pour l'intervention"></textarea>
+      <button type="submit">Envoyer ma demande</button>
+      <div id="confirmation">Merci! Votre demande est bien notée. Pour réserver tout de suite, passez par notre page de réservation en ligne.</div>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><b>SF Déneigement</b> — Rive-Nord · Montréal<br>Présent même sous la neige.</div></footer>
+
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide');},700);});
+document.getElementById('form-soumission').addEventListener('submit',function(e){e.preventDefault();document.getElementById('confirmation').style.display='block';this.reset();});
+</script>
+</body>
+</html>
