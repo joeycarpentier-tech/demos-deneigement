@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Déneigement 24 Heures Laval — Déneigement résidentiel à Laval (Chomedey)</title>
+<meta name="description" content="Déneigement 24 Heures Laval : déneigement résidentiel et commercial à Laval (Chomedey), service 24/7, estimation gratuite. 514-606-3150.">
+<style>
+:root{--c1:#14263f;--c2:#1e3a5f;--acc:#f2b035;--fond:#f6f7f9;--gris:#5a6472;--blanc:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#1c2430;background:var(--fond);line-height:1.6}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+img{max-width:100%;display:block}
+a{text-decoration:none}
+#loader{position:fixed;inset:0;background:var(--c1);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .5s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader p{color:#fff;font-weight:800;letter-spacing:2px;font-size:16px;text-align:center}
+#loader span{color:var(--acc);font-size:12px;letter-spacing:3px}
+.barre{width:170px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:#fff;animation:charge 1.2s forwards}
+@keyframes charge{to{width:100%}}
+header{position:sticky;top:0;z-index:50;background:var(--c1);box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{color:#fff}
+.logo b{font-size:20px;letter-spacing:1px;display:block;line-height:1.1}
+.logo small{color:var(--acc);letter-spacing:2px;font-size:11px}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#dde7f5;font-size:14px;font-weight:600}
+nav a:hover{color:#fff}
+.tel-top{background:#fff;padding:10px 16px;border-radius:30px;font-weight:800;color:var(--c1) !important}
+.hero{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff}
+.hero-in{padding:56px 0 48px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.5);color:#eaf1fb;padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin-bottom:16px}
+.hero p{color:#d7e0ee;font-size:17px;max-width:520px;margin-bottom:26px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;transition:.25s;border:2px solid transparent}
+.btn-blanc{background:#fff;color:var(--c1)}
+.btn-blanc:hover{transform:translateY(-2px)}
+.btn-ligne{border-color:var(--acc);color:#fff}
+.btn-ligne:hover{background:rgba(255,255,255,.1)}
+.hero img{border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.35);width:100%;height:100%;object-fit:cover;max-height:420px}
+section{padding:56px 0}
+h2{font-size:clamp(24px,3.5vw,34px);margin-bottom:10px;color:var(--c1)}
+.sous{color:var(--gris);max-width:640px;margin-bottom:32px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.carte{background:#fff;border-radius:14px;padding:24px;box-shadow:0 6px 20px rgba(20,30,50,.07)}
+.carte h3{font-size:17px;margin-bottom:8px;color:var(--c1)}
+.carte p{color:var(--gris);font-size:15px}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.photos figure{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(20,30,50,.08)}
+.photos img{width:100%;height:230px;object-fit:cover}
+.photos figcaption{padding:14px 18px;font-size:14px;color:var(--gris)}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:etape}
+.etape{background:#fff;border-radius:14px;padding:24px;box-shadow:0 6px 20px rgba(20,30,50,.07)}
+.etape b{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--c1);color:#fff;align-items:center;justify-content:center;margin-bottom:12px}
+.etape h3{font-size:16px;margin-bottom:6px;color:var(--c1)}
+.etape p{color:var(--gris);font-size:15px}
+details{background:#fff;border-radius:12px;padding:18px 22px;margin-bottom:12px;box-shadow:0 4px 14px rgba(20,30,50,.06)}
+summary{font-weight:700;cursor:pointer;color:var(--c1)}
+details p{color:var(--gris);margin-top:8px;font-size:15px}
+form{background:#fff;border-radius:16px;padding:28px;box-shadow:0 8px 24px rgba(20,30,50,.08);max-width:640px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;color:var(--c1)}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #ccd3dd;border-radius:10px;font-size:15px;font-family:inherit}
+button{margin-top:20px;background:var(--c1);color:#fff;border:none;padding:14px 28px;border-radius:32px;font-weight:800;font-size:15px;cursor:pointer}
+button:hover{background:var(--c2)}
+#confirmation{display:none;background:#e8f5ec;border:1px solid #9fd3ae;color:#14532d;border-radius:12px;padding:16px 20px;margin-top:18px;font-weight:600}
+footer{background:var(--c1);color:#cfd9e8;padding:36px 0;font-size:14px}
+footer b{color:#fff}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<div id="loader"><p>Déneigement 24 Heures Laval</p><span>SERVICE 24/7</span><div class="barre"><i></i></div></div>
+<header><div class="wrap haut">
+<div class="logo"><b>Déneigement 24 Heures Laval</b><small>LAVAL — CHOMEDEY</small></div>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
+<a class="tel-top" href="tel:+15146063150">514-606-3150</a>
+</div></header>
+<div class="hero"><div class="wrap hero-in">
+<div>
+<span class="badge">LAVAL — CHOMEDEY — 24/7</span>
+<h1>Votre entrée déneigée, jour et nuit, tout l'hiver.</h1>
+<p>Équipe de déneigement basée à Chomedey, à Laval. Contrats de saison, passages après chaque tempête et service d'urgence 24/7 — estimation gratuite.</p>
+<div class="cta"><a class="btn btn-blanc" href="tel:+15146063150">Appeler : 514-606-3150</a><a class="btn btn-ligne" href="#realisations">Voir nos réalisations</a></div>
+</div>
+<div><img src="photos/tracteur-nuit.jpg" alt="Notre tracteur de déneigement en pleine tempête, le soir"></div>
+</div></div>
+<section id="services"><div class="wrap">
+<h2>Ce qu'on déneige pour vous</h2>
+<p class="sous">Résidentiel et commercial, partout à Laval — avec de l'équipement adapté à chaque type de terrain.</p>
+<div class="grille"><div class="carte"><h3>Déneigement résidentiel</h3><p>Entrées, stationnements et allées de maisons unifamiliales, jumelés et condos, déneigés après chaque accumulation.</p></div>
+<div class="carte"><h3>Déneigement commercial</h3><p>Stationnements de commerces et d'immeubles, dégagés tôt pour que vos clients et employés circulent sans problème.</p></div>
+<div class="carte"><h3>Service d'urgence 24/7</h3><p>Coincé après une tempête? On se déplace jour et nuit, sept jours sur sept, partout à Laval.</p></div>
+<div class="carte"><h3>Contrats de saison</h3><p>Un seul contrat pour tout l'hiver : on surveille la météo et on passe dès que ça s'accumule, sans que vous ayez à appeler.</p></div></div>
+</div></section>
+<section id="realisations" style="background:#eceff4"><div class="wrap">
+<h2>Sur le terrain, pour vrai</h2>
+<p class="sous">Des photos de nos propres chantiers et de notre équipement — pas des images de banque.</p>
+<div class="photos"><figure><img src="photos/souffleuse.jpg" alt="Souffleuse en pleine tempête — on finit les bordures et les allées à la main quand il le faut"><figcaption>Souffleuse en pleine tempête — on finit les bordures et les allées à la main quand il le faut</figcaption></figure>
+<figure><img src="photos/entree-neige.jpg" alt="Une entrée de Chomedey après notre passage, prête pour le départ du matin"><figcaption>Une entrée de Chomedey après notre passage, prête pour le départ du matin</figcaption></figure>
+<figure><img src="photos/tracteur-nuit.jpg" alt="Notre tracteur au travail le soir, pendant que le quartier dort"><figcaption>Notre tracteur au travail le soir, pendant que le quartier dort</figcaption></figure></div>
+</div></section>
+<section><div class="wrap">
+<h2>Comment ça marche</h2>
+<p class="sous">Simple, du premier appel à la fin des travaux.</p>
+<div class="etapes"><div class="etape"><b>1</b><h3>Estimation gratuite</h3><p>Appelez-nous ou remplissez le formulaire : on évalue votre entrée et on vous donne un prix clair, sans obligation.</p></div>
+<div class="etape"><b>2</b><h3>Contrat de saison</h3><p>Vous signez pour l'hiver au complet. Plus besoin de surveiller les prévisions météo.</p></div>
+<div class="etape"><b>3</b><h3>On passe après chaque tempête</h3><p>Dès que l'accumulation le demande, on déneige — y compris les fins de semaine et les jours fériés.</p></div></div>
+</div></section>
+<section id="faq" style="background:#eceff4"><div class="wrap">
+<h2>Questions fréquentes</h2>
+<p class="sous">Ce que nos clients nous demandent le plus souvent.</p>
+<details><summary>Quel secteur de Laval couvrez-vous?</summary><p>On est basés à Chomedey et on dessert l'ensemble de Laval. Appelez-nous avec votre adresse et on confirme votre secteur tout de suite.</p></details>
+<details><summary>L'estimation est-elle vraiment gratuite?</summary><p>Oui. On évalue votre propriété et on vous remet un prix ferme pour la saison, sans aucun engagement de votre part.</p></details>
+<details><summary>Offrez-vous le service à l'appel seulement?</summary><p>Oui, selon la disponibilité pendant les tempêtes. Les clients en contrat de saison passent toujours en premier.</p></details>
+<details><summary>Quand commence la saison?</summary><p>Nos contrats couvrent la saison hivernale complète, du premier flocon significatif jusqu'au printemps.</p></details>
+</div></section>
+<section id="contact"><div class="wrap">
+<h2>Demandez votre estimation gratuite</h2>
+<p class="sous">Appelez-nous au 514-606-3150 ou écrivez à deneigement24heures@gmail.com — ou remplissez le formulaire ci-dessous.</p>
+<form id="form-soumission">
+<label for="nom">Votre nom</label>
+<input id="nom" type="text" required autocomplete="name">
+<label for="tel">Votre téléphone</label>
+<input id="tel" type="tel" required autocomplete="tel">
+<label for="service">Service demandé</label>
+<select id="service"><option>Contrat de saison — résidentiel</option>
+<option>Contrat de saison — commercial</option>
+<option>Déneigement d’urgence</option>
+<option>Autre demande</option></select>
+<label for="msg">Détails (adresse, secteur, ce qu'il y a à faire)</label>
+<textarea id="msg" rows="4"></textarea>
+<button type="submit">Envoyer ma demande</button>
+<div id="confirmation">Merci! Votre demande est bien reçue. On vous rappelle rapidement pour la suite.</div>
+</form>
+</div></section>
+<footer><div class="wrap">
+<b>Déneigement 24 Heures Laval</b> — Déneigement résidentiel et commercial à Laval (Chomedey), service 24/7.<br>
+Appelez-nous au 514-606-3150 ou écrivez à deneigement24heures@gmail.com — ou remplissez le formulaire ci-dessous.
+</div></footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},900)});
+document.getElementById('form-soumission').addEventListener('submit',function(e){e.preventDefault();document.getElementById('confirmation').style.display='block';this.reset();document.getElementById('confirmation').scrollIntoView({behavior:'smooth',block:'center'})});
+</script>
+</body>
+</html>
