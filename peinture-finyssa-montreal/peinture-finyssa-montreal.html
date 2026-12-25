@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peinture Finyssa — Peinture résidentielle à Montréal</title>
+<meta name="description" content="Peinture Finyssa : peinture résidentielle intérieure à Montréal. Des finis propres, des lignes droites et des pièces qui respirent. Soumission gratuite.">
+<style>
+:root{--c1:#26332b;--c2:#37493d;--acc:#c8a24a;--fond:#f6f7f9;--gris:#5a6472;--blanc:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#1c2430;background:var(--fond);line-height:1.6}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+img{max-width:100%;display:block}
+a{text-decoration:none}
+#loader{position:fixed;inset:0;background:var(--c1);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .5s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader p{color:#fff;font-weight:800;letter-spacing:2px;font-size:16px;text-align:center}
+#loader span{color:var(--acc);font-size:12px;letter-spacing:3px}
+.barre{width:170px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:#fff;animation:charge 1.2s forwards}
+@keyframes charge{to{width:100%}}
+header{position:sticky;top:0;z-index:50;background:var(--c1);box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{color:#fff}
+.logo b{font-size:20px;letter-spacing:1px;display:block;line-height:1.1}
+.logo small{color:var(--acc);letter-spacing:2px;font-size:11px}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#dde7f5;font-size:14px;font-weight:600}
+nav a:hover{color:#fff}
+.tel-top{background:#fff;padding:10px 16px;border-radius:30px;font-weight:800;color:var(--c1) !important}
+.hero{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff}
+.hero-in{padding:56px 0 48px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.5);color:#eaf1fb;padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin-bottom:16px}
+.hero p{color:#d7e0ee;font-size:17px;max-width:520px;margin-bottom:26px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;transition:.25s;border:2px solid transparent}
+.btn-blanc{background:#fff;color:var(--c1)}
+.btn-blanc:hover{transform:translateY(-2px)}
+.btn-ligne{border-color:var(--acc);color:#fff}
+.btn-ligne:hover{background:rgba(255,255,255,.1)}
+.hero img{border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.35);width:100%;height:100%;object-fit:cover;max-height:420px}
+section{padding:56px 0}
+h2{font-size:clamp(24px,3.5vw,34px);margin-bottom:10px;color:var(--c1)}
+.sous{color:var(--gris);max-width:640px;margin-bottom:32px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.carte{background:#fff;border-radius:14px;padding:24px;box-shadow:0 6px 20px rgba(20,30,50,.07)}
+.carte h3{font-size:17px;margin-bottom:8px;color:var(--c1)}
+.carte p{color:var(--gris);font-size:15px}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.photos figure{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(20,30,50,.08)}
+.photos img{width:100%;height:230px;object-fit:cover}
+.photos figcaption{padding:14px 18px;font-size:14px;color:var(--gris)}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:etape}
+.etape{background:#fff;border-radius:14px;padding:24px;box-shadow:0 6px 20px rgba(20,30,50,.07)}
+.etape b{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--c1);color:#fff;align-items:center;justify-content:center;margin-bottom:12px}
+.etape h3{font-size:16px;margin-bottom:6px;color:var(--c1)}
+.etape p{color:var(--gris);font-size:15px}
+details{background:#fff;border-radius:12px;padding:18px 22px;margin-bottom:12px;box-shadow:0 4px 14px rgba(20,30,50,.06)}
+summary{font-weight:700;cursor:pointer;color:var(--c1)}
+details p{color:var(--gris);margin-top:8px;font-size:15px}
+form{background:#fff;border-radius:16px;padding:28px;box-shadow:0 8px 24px rgba(20,30,50,.08);max-width:640px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;color:var(--c1)}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #ccd3dd;border-radius:10px;font-size:15px;font-family:inherit}
+button{margin-top:20px;background:var(--c1);color:#fff;border:none;padding:14px 28px;border-radius:32px;font-weight:800;font-size:15px;cursor:pointer}
+button:hover{background:var(--c2)}
+#confirmation{display:none;background:#e8f5ec;border:1px solid #9fd3ae;color:#14532d;border-radius:12px;padding:16px 20px;margin-top:18px;font-weight:600}
+footer{background:var(--c1);color:#cfd9e8;padding:36px 0;font-size:14px}
+footer b{color:#fff}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<div id="loader"><p>Peinture Finyssa</p><span>PEINTURE RÉSIDENTIELLE</span><div class="barre"><i></i></div></div>
+<header><div class="wrap haut">
+<div class="logo"><b>Peinture Finyssa</b><small>MONTRÉAL — RÉSIDENTIEL</small></div>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
+
+</div></header>
+<div class="hero"><div class="wrap hero-in">
+<div>
+<span class="badge">MONTRÉAL — PEINTURE RÉSIDENTIELLE</span>
+<h1>Des murs propres, des finis qui changent tout.</h1>
+<p>Peinture résidentielle à Montréal : chambres, salons, cuisines et portes — préparé avec soin, fini sans traces. Dites-nous ce que vous avez en tête, on s'occupe du reste.</p>
+<div class="cta"><a class="btn btn-blanc" href="#contact">Demander une soumission</a><a class="btn btn-ligne" href="#realisations">Voir nos réalisations</a></div>
+</div>
+<div><img src="photos/piece-verte.jpg" alt="Un bureau à domicile repeint en vert profond par Peinture Finyssa"></div>
+</div></div>
+<section id="services"><div class="wrap">
+<h2>Ce qu'on peint chez vous</h2>
+<p class="sous">De la préparation à la dernière retouche, chaque pièce est traitée comme si c'était la nôtre.</p>
+<div class="grille"><div class="carte"><h3>Peinture intérieure</h3><p>Murs, plafonds et moulures de toutes les pièces de la maison, avec une préparation complète avant la première couche.</p></div>
+<div class="carte"><h3>Portes et boiseries</h3><p>Portes françaises, cadres et boiseries : les détails qui font la différence entre un travail correct et un fini impeccable.</p></div>
+<div class="carte"><h3>Murs d'accent</h3><p>Une couleur franche au bon endroit transforme une pièce. On vous aide à choisir et on l'applique sans dégâts.</p></div>
+<div class="carte"><h3>Rafraîchissement complet</h3><p>Appartement ou maison au complet avant un emménagement ou une mise en vente — propre, net, prêt à vivre.</p></div></div>
+</div></section>
+<section id="realisations" style="background:#eceff4"><div class="wrap">
+<h2>Sur le terrain, pour vrai</h2>
+<p class="sous">Des photos de nos propres chantiers et de notre équipement — pas des images de banque.</p>
+<div class="photos"><figure><img src="photos/piece-verte.jpg" alt="Un mur d'accent vert profond dans un bureau à domicile — un de nos projets préférés"><figcaption>Un mur d'accent vert profond dans un bureau à domicile — un de nos projets préférés</figcaption></figure>
+<figure><img src="photos/portes-francaises.jpg" alt="Portes françaises repeintes en blanc net, avec la boiserie d'origine mise en valeur"><figcaption>Portes françaises repeintes en blanc net, avec la boiserie d'origine mise en valeur</figcaption></figure>
+<figure><img src="photos/cuisine-plafond.jpg" alt="Plafond et murs rafraîchis dans une cuisine ouverte, fini uniforme jusque dans les angles"><figcaption>Plafond et murs rafraîchis dans une cuisine ouverte, fini uniforme jusque dans les angles</figcaption></figure></div>
+</div></section>
+<section><div class="wrap">
+<h2>Comment ça marche</h2>
+<p class="sous">Simple, du premier appel à la fin des travaux.</p>
+<div class="etapes"><div class="etape"><b>1</b><h3>Écrivez-nous</h3><p>Décrivez votre projet avec le formulaire : les pièces, les surfaces et les couleurs que vous imaginez.</p></div>
+<div class="etape"><b>2</b><h3>Soumission gratuite</h3><p>On passe voir, on mesure et on vous remet un prix clair avant de commencer quoi que ce soit.</p></div>
+<div class="etape"><b>3</b><h3>On peint, vous relaxez</h3><p>Protection complète des planchers et des meubles, travail propre, et on ne laisse rien derrière nous.</p></div></div>
+</div></section>
+<section id="faq" style="background:#eceff4"><div class="wrap">
+<h2>Questions fréquentes</h2>
+<p class="sous">Ce que nos clients nous demandent le plus souvent.</p>
+<details><summary>Quel secteur desservez-vous?</summary><p>On est basés à Montréal et on prend des projets résidentiels partout sur l'île et les environs. Écrivez-nous avec votre secteur.</p></details>
+<details><summary>La soumission est-elle gratuite?</summary><p>Oui. On se déplace, on évalue les surfaces et la préparation nécessaire, et on vous remet un prix sans obligation.</p></details>
+<details><summary>Fournissez-vous la peinture?</summary><p>On peut travailler avec la peinture de votre choix ou vous recommander les produits qu'on utilise sur nos chantiers.</p></details>
+<details><summary>Combien de temps pour une pièce?</summary><p>La plupart des pièces se font en une à deux journées, préparation incluse. On vous donne un échéancier réaliste dès la soumission.</p></details>
+</div></section>
+<section id="contact"><div class="wrap">
+<h2>Parlez-nous de votre projet</h2>
+<p class="sous">Remplissez le formulaire ci-dessous — décrivez les pièces et les couleurs que vous avez en tête, on vous revient avec les prochaines étapes.</p>
+<form id="form-soumission">
+<label for="nom">Votre nom</label>
+<input id="nom" type="text" required autocomplete="name">
+<label for="tel">Votre téléphone</label>
+<input id="tel" type="tel" required autocomplete="tel">
+<label for="service">Service demandé</label>
+<select id="service"><option>Peinture intérieure — une pièce</option>
+<option>Peinture intérieure — maison/appartement complet</option>
+<option>Portes et boiseries</option>
+<option>Mur d’accent</option>
+<option>Autre projet</option></select>
+<label for="msg">Détails (adresse, secteur, ce qu'il y a à faire)</label>
+<textarea id="msg" rows="4"></textarea>
+<button type="submit">Envoyer ma demande</button>
+<div id="confirmation">Merci! Votre demande est bien reçue. On vous rappelle rapidement pour la suite.</div>
+</form>
+</div></section>
+<footer><div class="wrap">
+<b>Peinture Finyssa</b> — Peinture résidentielle intérieure — Montréal et environs.<br>
+Remplissez le formulaire ci-dessous — décrivez les pièces et les couleurs que vous avez en tête, on vous revient avec les prochaines étapes.
+</div></footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},900)});
+document.getElementById('form-soumission').addEventListener('submit',function(e){e.preventDefault();document.getElementById('confirmation').style.display='block';this.reset();document.getElementById('confirmation').scrollIntoView({behavior:'smooth',block:'center'})});
+</script>
+</body>
+</html>
