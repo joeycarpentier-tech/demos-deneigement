@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electro Morssi — Réparation et installation d'électroménagers</title>
+<meta name="description" content="Electro Morssi : réparation et installation d'électroménagers à Montréal, Laval, Longueuil et Repentigny. Service rapide à domicile. Appelez le 438 889-8436.">
+<style>
+:root{--bg:#060a12;--ink:#0a1120;--panel:#0e1729;--accent:#f59e0b;--accent2:#ea580c;--white:#f7f9fc;--muted:#a8b6cc;--line:rgba(245,158,11,.25)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:calc(100% - 40px);max-width:1140px;margin:0 auto}
+h1,h2,h3{line-height:1.12;letter-spacing:-.5px}
+.eyebrow{display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.04)}
+.btn{display:inline-block;padding:15px 30px;border-radius:12px;font-weight:800;font-size:1rem;transition:transform .2s,box-shadow .2s;cursor:pointer;border:none}
+.btn-main{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.btn-main:hover{transform:translateY(-3px)}
+.btn-ghost{background:transparent;color:var(--white);border:2px solid var(--line)}
+.btn-ghost:hover{border-color:var(--accent);transform:translateY(-3px)}
+#loader{position:fixed;inset:0;z-index:999;background:radial-gradient(900px 500px at 50% 40%,var(--panel) 0%,var(--bg) 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .6s,visibility .6s;padding:20px;text-align:center}
+#loader.done{opacity:0;visibility:hidden}
+.loader-logo{font-size:clamp(2rem,7vw,3.4rem);font-weight:900;letter-spacing:1px}
+.loader-logo span{color:var(--accent)}
+.loader-sub{color:var(--muted);letter-spacing:4px;text-transform:uppercase;font-size:.78rem;font-weight:700}
+.loader-bar{width:min(320px,80vw);height:5px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.loader-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));animation:load 1.4s ease forwards}
+@keyframes load{to{width:100%}}
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(5,8,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}
+.logo{font-weight:900;font-size:1.25rem;letter-spacing:.5px}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:26px;font-weight:600;font-size:.95rem}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{padding:10px 20px;border-radius:10px;font-size:.92rem}
+@media(max-width:760px){.nav-links{display:none}}
+.hero{position:relative;padding:170px 0 110px;background:linear-gradient(180deg,rgba(4,7,12,.55),rgba(4,7,12,.88)),url('https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1600&q=80') center/cover no-repeat}
+.hero-in{width:calc(100% - 40px);max-width:1140px;margin:0 auto}
+.hero h1{font-size:clamp(2.3rem,6.5vw,4.2rem);font-weight:900;max-width:820px;margin:22px 0 18px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:1.15rem;color:#dbe4f0;max-width:640px;margin-bottom:32px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:42px}
+.badge{border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:12px;padding:12px 18px;font-weight:700;font-size:.92rem}
+.badge b{color:var(--accent)}
+section{padding:96px 0}
+.sec-head{max-width:720px;margin-bottom:52px}
+.sec-head h2{font-size:clamp(1.9rem,4.5vw,2.9rem);font-weight:900;margin:18px 0 14px}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px 26px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--accent)}
+.card .ico{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.card .ico svg{width:27px;height:27px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.22rem;margin-bottom:10px}
+.card p{color:var(--muted);font-size:.98rem}
+.alt{background:var(--ink)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.split img{width:100%;border-radius:20px;border:1px solid var(--line);display:block}
+.checks{list-style:none;margin-top:24px;display:grid;gap:14px}
+.checks li{display:flex;gap:12px;align-items:flex-start;color:#dbe4f0}
+.checks svg{flex:0 0 22px;width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;counter-reset:step}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px 26px;position:relative}
+.step::before{counter-increment:step;content:"0" counter(step);font-size:2.6rem;font-weight:900;color:transparent;-webkit-text-stroke:1.5px var(--accent);display:block;margin-bottom:14px}
+.step h3{margin-bottom:8px;font-size:1.15rem}
+.step p{color:var(--muted);font-size:.96rem}
+.zones{display:flex;flex-wrap:wrap;gap:12px}
+.zone{border:1px solid var(--line);background:var(--panel);padding:11px 20px;border-radius:999px;font-weight:700}
+.faq{display:grid;gap:14px;max-width:820px}
+.faq-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;color:var(--white);font:inherit;font-weight:800;font-size:1.02rem;padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq-q .plus{color:var(--accent);font-size:1.4rem;transition:transform .3s}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 24px 22px;color:var(--muted)}
+.cta-band{background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:24px;padding:56px 40px;text-align:center}
+.cta-band h2{font-size:clamp(1.8rem,4.5vw,2.7rem);font-weight:900;margin-bottom:14px}
+.cta-band p{max-width:560px;margin:0 auto 30px;color:rgba(255,255,255,.92)}
+.cta-band .btn{background:#0a0f1a;color:#fff}
+form{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:34px 30px;display:grid;gap:16px}
+label{font-weight:700;font-size:.92rem;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:11px;color:var(--white);padding:13px 15px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+footer{border-top:1px solid var(--line);padding:44px 0;color:var(--muted);font-size:.94rem}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.callbar{position:fixed;bottom:16px;left:20px;right:20px;z-index:90;display:none}
+.callbar a{display:block;text-align:center;padding:16px;border-radius:14px;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 14px 36px rgba(0,0,0,.5)}
+@media(max-width:760px){.callbar{display:block}body{padding-bottom:84px}section{padding:70px 0}.hero{padding:140px 0 84px}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="loader-logo">ELECTRO <span>MORSSI</span></div><div class="loader-sub">Électroménagers · Montréal</div><div class="loader-bar"><i></i></div></div>
+<header><div class="wrap nav"><a class="logo" href="#top">ELECTRO <span>MORSSI</span></a>
+<nav class="nav-links"><a href="#services">Services</a><a href="#pourquoi">Pourquoi nous</a><a href="#etapes">Comment ça marche</a><a href="#zones">Zones desservies</a><a href="#faq">FAQ</a></nav>
+<a class="btn btn-main nav-cta" href="tel:+14388898436">Appeler le 438 889-8436</a></div></header>
+<main id="top">
+<div class="hero"><div class="hero-in">
+<span class="eyebrow">Réparation · Installation · Montréal et environs</span>
+<h1>Votre électroménager refonctionne, <em>sans attendre des semaines</em></h1>
+<p>Réfrigérateur qui ne refroidit plus, laveuse qui fuit, cuisinière en panne : Electro Morssi se déplace chez vous à Montréal, Laval, Longueuil et Repentigny pour diagnostiquer, réparer et installer vos appareils.</p>
+<div class="hero-btns"><a class="btn btn-main" href="tel:+14388898436">Appeler le 438 889-8436</a><a class="btn btn-ghost" href="#services">Voir les services</a></div>
+<div class="hero-badges"><span class="badge"><b>Service</b> à domicile</span><span class="badge"><b>Diagnostic</b> clair avant réparation</span><span class="badge"><b>Montréal</b> · Laval · Longueuil</span></div>
+</div></div>
+<section id="services"><div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">Nos services</span><h2>Réparation et installation, toutes marques</h2><p>Un seul appel pour vos gros électroménagers : on diagnostique le problème, on vous explique les options, et on répare sur place quand c'est possible.</p></div>
+<div class="grid"><div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div><h3>Réparation d'électroménagers</h3><p>Réfrigérateurs, cuisinières, laveuses, sécheuses, lave-vaisselle et congélateurs : diagnostic précis et réparation durable.</p></div><div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></div><h3>Installation complète</h3><p>Livraison, mise en place, branchement et mise en marche de vos nouveaux appareils, avec vérification du bon fonctionnement.</p></div><div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><h3>Dépannage rapide</h3><p>Panne urgente à la maison ou dans un logement locatif : on priorise les appels qui ne peuvent pas attendre.</p></div><div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Entretien préventif</h3><p>Nettoyage, vérification des joints, des conduits et des composantes pour éviter les pannes coûteuses.</p></div></div>
+</div></section>
+<section class="alt" id="pourquoi"><div class="wrap split">
+<div class="reveal"><span class="eyebrow">Pourquoi nous</span><h2 style="font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:900;margin:18px 0 14px">Le technicien que vos voisins recommandent</h2><p style="color:var(--muted)">Electro Morssi mise sur la transparence : le problème est expliqué en langage clair, le prix est confirmé avant le travail, et l'appareil est testé devant vous avant de repartir.</p><ul class="checks"><li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Diagnostic expliqué avant toute réparation</span></li><li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Travail propre, respect de votre domicile</span></li><li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Pièces de qualité et travail soigné</span></li><li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Service en français, réponse rapide</span></li></ul></div>
+<div class="reveal"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1100&q=80" alt="Electro Morssi" loading="lazy"></div>
+</div></section>
+<section id="etapes"><div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">Comment ça marche</span><h2>Simple, du premier appel au travail terminé</h2></div>
+<div class="steps"><div class="step reveal"><h3>Vous appelez</h3><p>Décrivez l'appareil et le problème au 438 889-8436 ou via le formulaire.</p></div><div class="step reveal"><h3>Diagnostic à domicile</h3><p>Le technicien se déplace, identifie la cause et vous présente les options.</p></div><div class="step reveal"><h3>Réparation ou installation</h3><p>Le travail est fait sur place quand c'est possible, proprement.</p></div><div class="step reveal"><h3>Test devant vous</h3><p>L'appareil est mis en marche et vérifié avant le départ du technicien.</p></div></div>
+</div></section>
+<section class="alt" id="zones"><div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">Zones desservies</span><h2>Montréal, Laval, Longueuil et Repentigny</h2><p>Service à domicile dans le Grand Montréal. Un doute sur votre secteur ? Appelez-nous, on vous le confirme en quelques secondes.</p></div>
+<div class="zones reveal"><span class="zone">Montréal</span><span class="zone">Laval</span><span class="zone">Longueuil</span><span class="zone">Repentigny</span><span class="zone">Rive-Sud</span><span class="zone">Rive-Nord</span></div>
+</div></section>
+<section id="faq"><div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">Questions fréquentes</span><h2>Ce que les clients nous demandent</h2></div>
+<div class="faq reveal"><div class="faq-item"><button class="faq-q" type="button">Quelles marques réparez-vous ?<span class="plus">+</span></button><div class="faq-a"><p>La plupart des grandes marques d'électroménagers résidentiels. Appelez-nous avec le modèle de votre appareil et on vous confirme tout de suite.</p></div></div><div class="faq-item"><button class="faq-q" type="button">Est-ce que ça vaut la peine de réparer ?<span class="plus">+</span></button><div class="faq-a"><p>Après le diagnostic, on vous dit honnêtement si la réparation vaut le coût par rapport au remplacement. La décision vous appartient.</p></div></div><div class="faq-item"><button class="faq-q" type="button">Vous déplacez-vous pour les immeubles locatifs ?<span class="plus">+</span></button><div class="faq-a"><p>Oui, propriétaires et gestionnaires d'immeubles peuvent nous confier l'entretien et les réparations de leurs logements.</p></div></div></div>
+</div></section>
+<section class="alt" id="contact"><div class="wrap split">
+<div class="reveal"><span class="eyebrow">Demande de soumission</span><h2 style="font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:900;margin:18px 0 14px">Un appareil en panne ? Parlons-en.</h2><p style="color:var(--muted)">Remplissez le formulaire ou appelez directement le 438 889-8436. Décrivez l'appareil et le symptôme : plus c'est précis, plus le diagnostic sera rapide.</p><ul class="checks"><li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Réponse rapide, 7 jours sur 7</span></li><li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Diagnostic clair avant réparation</span></li><li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Montréal, Laval, Longueuil, Repentigny</span></li></ul></div>
+<form class="reveal" id="quoteForm">
+<div><label for="nom">Votre nom</label><input id="nom" required placeholder="Nom complet"></div>
+<div><label for="tel">Téléphone</label><input id="tel" type="tel" required placeholder="514 000-0000"></div>
+<div><label for="service">Service recherché</label><select id="service"><option>Réparation — réfrigérateur</option><option>Réparation — laveuse / sécheuse</option><option>Réparation — cuisinière / four</option><option>Réparation — lave-vaisselle</option><option>Installation d'un nouvel appareil</option><option>Entretien préventif</option><option>Autre</option></select></div>
+<div><label for="msg">Décrivez votre besoin</label><textarea id="msg" rows="4" placeholder="Détails, secteur, délai souhaité..."></textarea></div>
+<button class="btn btn-main" type="submit">Envoyer ma demande</button>
+<p id="formNote" style="color:var(--muted);font-size:.9rem"></p>
+</form>
+</div></section>
+<section><div class="wrap"><div class="cta-band reveal"><h2>Ne laissez pas une panne gâcher votre semaine</h2><p>Un appel, un diagnostic clair, une réparation soignée. Electro Morssi s'occupe de vos électroménagers comme des siens.</p><a class="btn" href="tel:+14388898436">Appeler le 438 889-8436</a></div></div></section>
+</main>
+<footer><div class="wrap foot"><div><div class="logo">ELECTRO <span>MORSSI</span></div><p style="margin-top:8px">Réparation et installation d'électroménagers — Montréal, Laval, Longueuil, Repentigny.</p></div><div><p>Téléphone : 438 889-8436</p><p style="margin-top:6px">© 2026 Electro Morssi. Tous droits réservés.</p></div></div></footer>
+<div class="callbar"><a href="tel:+14388898436">Appeler le 438 889-8436</a></div>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('done')},900)});
+setTimeout(function(){document.getElementById('loader').classList.add('done')},2600);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+document.querySelectorAll('.faq-q').forEach(function(q){q.addEventListener('click',function(){var item=q.parentElement;var a=item.querySelector('.faq-a');var open=item.classList.toggle('open');a.style.maxHeight=open?a.scrollHeight+'px':'0px'})});
+document.getElementById('quoteForm').addEventListener('submit',function(ev){ev.preventDefault();var n=document.getElementById('nom').value;var t=document.getElementById('tel').value;var s=document.getElementById('service').value;var m=document.getElementById('msg').value;var body=encodeURIComponent('Nom : '+n+'\nTéléphone : '+t+'\nService : '+s+'\nDétails : '+m);window.location.href='sms:+14388898436?&body='+body;document.getElementById('formNote').textContent='Merci '+n+' ! Votre demande est prête à être envoyée.'});
+</script>
+</body>
+</html>
