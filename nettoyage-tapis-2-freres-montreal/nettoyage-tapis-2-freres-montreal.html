@@ -4,117 +4,285 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nettoyage de Tapis Deux Frères — Nettoyage de tapis, divans et autos à Montréal</title>
-<meta name="description" content="Nettoyage de Tapis Deux Frères : nettoyage de tapis, de divans et de meubles rembourrés et d'intérieurs d'auto, à Montréal et environs. 25 ans d'expertise. 438-466-2115.">
+<meta name="description" content="Nettoyage de Tapis Deux Frères : nettoyage de tapis, de divans et d'intérieurs d'auto à Montréal et environs. 25 ans d'expertise. 438-466-2115.">
 <style>:root{--fonce:#1e3450;--accent:#2e6da4;--accent2:#a9c6e2;--suraccent:#ffffff;--fond:#f3f6f9}
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#22252a;background:var(--fond);line-height:1.6}
-.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#23262b;background:var(--fond);line-height:1.65;font-size:16px}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding-left:20px;padding-right:20px}
 img{max-width:100%;display:block}
 a{text-decoration:none}
-#loader{position:fixed;inset:0;background:var(--fonce);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s;padding:20px;text-align:center}
+#loader{position:fixed;inset:0;background:var(--fonce);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .6s ease;padding:24px;text-align:center}
 #loader.hide{opacity:0;pointer-events:none}
-#loader img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--accent)}
-#loader p{color:#fff;font-weight:800;letter-spacing:1px;font-size:17px}
+#loader img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid var(--accent)}
+#loader p{color:#ffffff;font-weight:800;letter-spacing:1px;font-size:19px}
 #loader span{color:var(--accent2);font-size:12px;letter-spacing:3px;text-transform:uppercase}
-.barre{width:170px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
-.barre i{display:block;height:100%;width:0;background:var(--accent);animation:charge 1.1s forwards}
+.barre{width:190px;height:5px;background:rgba(255,255,255,.18);border-radius:5px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--accent);animation:charge 1.2s ease forwards}
 @keyframes charge{to{width:100%}}
-header{position:sticky;top:0;z-index:50;background:var(--fonce);box-shadow:0 4px 18px rgba(0,0,0,.22)}
-.haut{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px;color:#fff}
-.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+header{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--fonce);box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;color:#ffffff}
+.logo img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
 .logo b{font-size:18px;line-height:1.15;display:block}
 .logo small{color:var(--accent2);letter-spacing:2px;font-size:11px;text-transform:uppercase}
 nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-nav a{color:#eceae4;font-size:14px;font-weight:600}
+nav a{color:#f0eee8;font-size:14px;font-weight:600}
 nav a:hover{color:var(--accent2)}
-.tel-top{background:var(--accent);padding:10px 16px;border-radius:30px;font-weight:800;color:var(--suraccent)!important}
-.hero{background:var(--fonce);color:#fff}
-.hero-in{padding:56px 0 50px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px;text-transform:uppercase}
-.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin-bottom:16px}
+.tel-top{background:var(--accent);padding:10px 18px;border-radius:30px;font-weight:800;color:var(--suraccent)!important}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#ffffff;background:var(--fonce)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-voile{position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,14,20,.82) 0%,rgba(10,14,20,.62) 55%,rgba(10,14,20,.35) 100%)}
+.hero-in{position:relative;z-index:2;padding-top:130px;padding-bottom:80px}
+.badge{display:inline-block;background:rgba(255,255,255,.10);border:1px solid var(--accent);color:var(--accent2);padding:7px 16px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:20px;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,5.4vw,52px);line-height:1.1;margin-bottom:18px;max-width:720px}
 .hero h1 em{font-style:normal;color:var(--accent2)}
-.hero p{color:#d9d7cf;font-size:17px;max-width:520px;margin-bottom:26px}
+.hero p{color:#e3e1da;font-size:18px;max-width:560px;margin-bottom:30px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent}
+.btn{display:inline-block;padding:15px 28px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent;transition:transform .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px)}
 .btn-a{background:var(--accent);color:var(--suraccent)}
-.btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-.hero img{border-radius:14px;width:100%;height:340px;object-fit:cover}
-section{padding:56px 0}
-h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:10px;color:var(--fonce)}
-.sous{color:#5c6068;max-width:640px;margin-bottom:30px}
-.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.carte{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 20px}
-.carte h3{font-size:17px;margin-bottom:8px;color:var(--fonce)}
-.carte p{font-size:15px;color:#55585f}
-.fond-alt{background:#fff}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.gal img{width:100%;height:220px;object-fit:cover;border-radius:12px}
+.btn-b{background:transparent;color:#ffffff;border-color:rgba(255,255,255,.45)}
 .bande{background:var(--accent);color:var(--suraccent)}
-.bande .wrap{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;padding:26px 0}
-.bande b{font-size:16px}
-.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:34px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
-.contact-box h2{color:#fff}
-.contact-box p{color:#d9d7cf}
-.contact-box .infos{font-size:16px;line-height:2}
+.bande .wrap{display:flex;gap:14px 30px;flex-wrap:wrap;justify-content:space-between;padding-top:24px;padding-bottom:24px}
+.bande div{display:flex;flex-direction:column}
+.bande b{font-size:17px;line-height:1.3}
+.bande span{font-size:13px;opacity:.88}
+section{padding:72px 0}
+h2{font-size:clamp(25px,3.6vw,36px);line-height:1.2;margin-bottom:12px;color:var(--fonce)}
+.sous{color:#5b5f66;max-width:660px;margin-bottom:34px;font-size:17px}
+.fond-alt{background:#ffffff}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.deux img{border-radius:16px;width:100%;height:380px;object-fit:cover;box-shadow:0 14px 34px rgba(0,0,0,.14)}
+.deux p{color:#45484f;font-size:17px;margin-bottom:16px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.carte{background:#ffffff;border:1px solid #e5e2da;border-radius:14px;padding:28px 24px;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.carte .num{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--suraccent);font-weight:800;font-size:16px;margin-bottom:14px}
+.carte h3{font-size:18px;margin-bottom:9px;color:var(--fonce)}
+.carte p{font-size:15px;color:#55585f}
+.avantages{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.avantage{border-left:4px solid var(--accent);background:#ffffff;border-radius:0 12px 12px 0;padding:22px 22px 22px 20px;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.avantage h3{font-size:17px;color:var(--fonce);margin-bottom:7px}
+.avantage p{font-size:15px;color:#55585f}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.gal figure{border-radius:14px;overflow:hidden;background:#ffffff;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.gal img{width:100%;height:230px;object-fit:cover}
+.gal figcaption{padding:13px 16px;font-size:14px;color:#45484f;font-weight:600}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:etape}
+.etape{background:var(--fonce);color:#ffffff;border-radius:14px;padding:28px 24px}
+.etape .num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--suraccent);font-weight:800;font-size:18px;margin-bottom:14px}
+.etape h3{font-size:17px;margin-bottom:8px}
+.etape p{font-size:15px;color:#d8d6cf}
+.zones{display:flex;flex-wrap:wrap;gap:10px}
+.zones span{background:#ffffff;border:1px solid #ddd9cf;border-radius:30px;padding:9px 18px;font-size:14px;font-weight:600;color:var(--fonce)}
+.faq{display:grid;gap:14px;max-width:820px}
+.faq details{background:#ffffff;border:1px solid #e5e2da;border-radius:12px;padding:20px 22px}
+.faq summary{font-weight:700;color:var(--fonce);font-size:16px;cursor:pointer}
+.faq p{margin-top:10px;font-size:15px;color:#55585f}
+.contact-box{background:var(--fonce);color:#ffffff;border-radius:16px;padding:38px 30px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.contact-box h2{color:#ffffff}
+.contact-box p{color:#d9d7cf;margin-bottom:14px}
+.contact-box .infos{font-size:16px;line-height:2.05}
 .contact-box .infos b{color:var(--accent2)}
-footer{background:var(--fonce);color:#b9b7ae;padding:26px 0;font-size:14px;margin-top:0}
-.rev{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.form-visuel{display:grid;gap:12px}
+.form-visuel label{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2)}
+.form-visuel input,.form-visuel textarea{width:100%;padding:13px 15px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#ffffff;font-family:inherit;font-size:15px}
+.form-visuel textarea{min-height:96px;resize:vertical}
+.form-visuel button{padding:14px 26px;border-radius:32px;border:none;background:var(--accent);color:var(--suraccent);font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+footer{background:var(--fonce);color:#c9c7bf;padding:28px 0;font-size:14px;border-top:1px solid rgba(255,255,255,.12)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rev{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
 .rev.vu{opacity:1;transform:none}
-@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 0 36px}.hero img{height:240px}.contact-box{grid-template-columns:1fr}nav a{font-size:13px}}
+@media(max-width:820px){.deux{grid-template-columns:1fr}.deux img{height:260px}.contact-box{grid-template-columns:1fr;padding:30px 22px}}
+@media(max-width:760px){section{padding:52px 0}.hero-in{padding-top:150px}nav{gap:12px}nav a{font-size:13px}.logo b{font-size:16px}}
+::selection{background:var(--accent);color:var(--suraccent)}
+h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:var(--accent);margin-top:14px}
+.hero .defile{display:inline-block;margin-top:38px;color:var(--accent2);font-size:12px;letter-spacing:3px;text-transform:uppercase;animation:flotte 2.2s ease-in-out infinite}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.carte{transition:transform .25s ease,box-shadow .25s ease}
+.carte:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.10)}
+.carte .num{box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.avantage{transition:transform .25s ease}
+.avantage:hover{transform:translateX(5px)}
+.gal figure img{transition:transform .45s ease}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figure{transition:box-shadow .3s ease}
+.gal figure:hover{box-shadow:0 14px 32px rgba(0,0,0,.16)}
+.etape{transition:transform .25s ease}
+.etape:hover{transform:translateY(-5px)}
+.zones span{transition:background .2s ease,color .2s ease,border-color .2s ease}
+.zones span:hover{background:var(--accent);color:var(--suraccent);border-color:var(--accent)}
+.faq details{transition:box-shadow .25s ease}
+.faq details[open ]{box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.faq summary::-webkit-details-marker{color:var(--accent)}
+.btn-a:hover{background:var(--fonce)}
+.btn-b:hover{border-color:#ffffff;background:rgba(255,255,255,.10)}
+.tel-top{transition:transform .2s ease}
+.tel-top:hover{transform:translateY(-2px)}
+.points{list-style:none;margin-top:8px;display:grid;gap:11px}
+.points li{position:relative;padding-left:32px;font-size:16px;color:#3c4046}
+.points li::before{content:"";position:absolute;left:0;top:3px;width:19px;height:19px;border-radius:50%;background:var(--accent)}
+.points li::after{content:"";position:absolute;left:6px;top:7px;width:7px;height:4px;border-left:2px solid var(--suraccent);border-bottom:2px solid var(--suraccent);transform:rotate(-45deg)}
+.note-services{margin-top:28px;background:#ffffff;border:1px dashed var(--accent);border-radius:12px;padding:20px 24px;font-size:15px;color:#45484f;max-width:820px}
+.note-services b{color:var(--fonce)}
+.form-visuel input:focus,.form-visuel textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.form-visuel button{transition:transform .2s ease,background .2s ease}
+.form-visuel button:hover{transform:translateY(-2px);background:var(--accent)}
+.contact-box .infos{border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);padding:16px 0;margin-top:6px}
+.bande b::before{content:"";display:block;width:30px;height:3px;border-radius:3px;background:rgba(255,255,255,.55);margin-bottom:9px}
+.deux .kicker{color:var(--accent);font-weight:800;letter-spacing:2px;font-size:12px;text-transform:uppercase;display:block;margin-bottom:10px}
+section .kicker{color:var(--accent);font-weight:800;letter-spacing:2px;font-size:12px;text-transform:uppercase;display:block;margin-bottom:10px}
+@media(max-width:1024px){.grille{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.hero h1{max-width:620px}}
+@media(max-width:480px){.cta .btn{width:100%;text-align:center}.bande .wrap{flex-direction:column;gap:18px}.contact-box{padding:26px 18px}.gal img{height:200px}.points li{font-size:15px}}
+.hero h1,.hero p,.hero .badge{text-shadow:0 2px 14px rgba(0,0,0,.35)}
+header.ombre{box-shadow:0 8px 30px rgba(0,0,0,.4)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.form-visuel input::placeholder,.form-visuel textarea::placeholder{color:rgba(255,255,255,.55)}
+.outro{margin-top:26px;max-width:760px;color:#55585f;font-size:16px}
+.outro b{color:var(--fonce)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.faq summary::after{content:"+";font-size:22px;font-weight:800;color:var(--accent);line-height:1}
+.faq details[open ] summary::after{content:"–"}
+.etapes .etape p{margin-bottom:0}
+.gal figcaption::before{content:"";display:block;width:26px;height:3px;border-radius:3px;background:var(--accent);margin-bottom:8px}
+footer a{color:var(--accent2);font-weight:600}
+footer a:hover{text-decoration:underline}
+.contact-box .cta .btn-b{border-color:rgba(255,255,255,.45)}
+@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.barre i{animation:none;width:100%}.hero .defile{animation:none}html{scroll-behavior:auto}}
+@media(max-width:1024px){.etapes{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.avantages{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}
+@media(max-width:640px){.faq details{padding:17px 18px}.etape,.carte,.avantage{padding:22px 18px}h2{font-size:26px}.hero p{font-size:16px}.bande b{font-size:15px}}
+@media print{#loader,header,.hero .cta,.form-visuel,.defile{display:none}.hero{min-height:auto}.hero-bg,.hero-voile{display:none}.hero{color:#111111}body{background:#ffffff}}
 </style>
 </head>
 <body>
-<div id="loader"><img src="photos/photo1.jpg" alt="Nettoyage de Tapis Deux Frères"><p>Nettoyage de Tapis Deux Frères</p><span>Tapis — Divans — Autos</span><div class="barre"><i></i></div></div>
+<div id="loader"><img src="photos/logo.jpg" alt="Nettoyage de Tapis Deux Frères"><p>Nettoyage de Tapis Deux Frères</p><span>Tapis — Divans — Autos</span><div class="barre"><i></i></div></div>
 <header><div class="wrap haut">
-<a class="logo" href="#"><img src="photos/photo1.jpg" alt="Nettoyage de Tapis Deux Frères"><span><b>Nettoyage de Tapis Deux Frères</b><small>Montréal et environs</small></span></a>
-<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a><a class="tel-top" href="tel:+14384662115">438-466-2115</a></nav>
+<a class="logo" href="#"><img src="photos/logo.jpg" alt="Nettoyage de Tapis Deux Frères"><span><b>Nettoyage de Tapis Deux Frères</b><small>Montréal et environs</small></span></a>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="tel-top" href="tel:+14384662115">438-466-2115</a></nav>
 </div></header>
-<div class="hero"><div class="wrap hero-in">
-<div>
+<div class="hero"><img class="hero-bg" src="photos/photo1.jpg" alt="Nettoyage de Tapis Deux Frères"><div class="hero-voile"></div><div class="wrap hero-in">
 <span class="badge">25 ans d'expertise</span>
 <h1>Vos tapis comme neufs, <em>sans les remplacer</em></h1>
-<p>Nettoyage de Tapis Deux Frères redonne vie à vos tapis, divans et intérieurs d'auto avec un nettoyage en profondeur. Vingt-cinq ans d'expertise en nettoyage, un service direct et sans détour, à Montréal et dans les environs.</p>
-<div class="cta"><a class="btn btn-a" href="tel:+14384662115">438-466-2115</a><a class="btn btn-b" href="#services">Voir nos services</a></div>
+<p>Tapis, divans et intérieurs d'auto nettoyés en profondeur, à Montréal et dans les environs. Un service direct, sans détour, par des gens qui font ça depuis 25 ans. On se déplace chez vous avec l'équipement — vous n'avez qu'à nous ouvrir la porte.</p>
+<div class="cta"><a class="btn btn-a" href="tel:+14384662115">Appeler : 438-466-2115</a><a class="btn btn-b" href="#contact">Demander une soumission</a></div>
+<span class="defile">Faites défiler pour découvrir</span>
+</div></div>
+<div class="bande"><div class="wrap">
+<div><b>25 ans</b><span>d'expertise en nettoyage</span></div>
+<div><b>Tapis et carpettes</b><span>toutes tailles, à domicile</span></div>
+<div><b>Divans et meubles</b><span>rembourrés, traités en profondeur</span></div>
+<div><b>Intérieurs d'auto</b><span>sièges et tapis d'auto</span></div>
+</div></div>
+<section id="apropos"><div class="wrap deux">
+<div class="rev"><span class="kicker">Qui sommes-nous</span><h2>À propos</h2>
+<p>Nettoyage de Tapis Deux Frères redonne vie à vos tapis, divans et intérieurs d'auto avec un nettoyage en profondeur. Vingt-cinq ans d'expertise en nettoyage, un service direct et sans détour, à Montréal et dans les environs.</p><p>Pas d'intermédiaire ni de centre d'appels : vous parlez directement avec la personne qui fait le travail, du premier appel jusqu'au résultat final. C'est simple, c'est honnête, et ça paraît dans le résultat.</p>
+<p>Au fil des ans, le bouche-à-oreille est devenu notre meilleure publicité : des clients qui nous rappellent pour la pièce suivante, l'auto de la famille ou le divan du salon. C'est ce niveau de soin, visite après visite, qu'on met dans chaque travail, petit ou grand.</p>
+<ul class="points">
+<li>25 ans d'expertise en nettoyage</li>
+<li>Tapis, divans et intérieurs d'auto</li>
+<li>On se déplace chez vous avec l'équipement</li>
+<li>Vous parlez directement à la personne qui fait le travail</li>
+</ul>
 </div>
-<img src="photos/photo1.jpg" alt="Nettoyage de Tapis Deux Frères">
-</div></div>
-<div class="bande"><div class="wrap"><b>Tapis et carpettes</b>
-<b>Divans et meubles</b>
-<b>Intérieurs d'auto</b>
-<b>Montréal et environs</b>
-</div></div>
-<section id="services"><div class="wrap">
+<img class="rev" src="photos/photo2.jpg" alt="Nettoyage de Tapis Deux Frères">
+</div></section>
+<section id="services" class="fond-alt"><div class="wrap">
 <h2>Nos services</h2>
 <p class="sous">Un nettoyage en profondeur qui enlève la saleté incrustée, pas juste celle de surface.</p>
-<div class="grille"><div class="carte rev"><h3>Nettoyage de tapis</h3><p>Tapis et carpettes de toutes tailles : extraction en profondeur pour un résultat visiblement plus propre.</p></div>
-<div class="carte rev"><h3>Nettoyage de divans</h3><p>Divans, fauteuils et meubles rembourrés : on déloge les taches et les odeurs à la source.</p></div>
-<div class="carte rev"><h3>Intérieurs d'auto</h3><p>Sièges et tapis d'auto nettoyés en profondeur, pour un habitacle qui sent le propre.</p></div>
-<div class="carte rev"><h3>Détachage</h3><p>Traitement ciblé des taches tenaces avant le nettoyage complet.</p></div>
-<div class="carte rev"><h3>Résidentiel</h3><p>Salons, chambres et escaliers recouverts : on se déplace chez vous avec l'équipement.</p></div>
-<div class="carte rev"><h3>Service personnalisé</h3><p>Vous parlez directement avec la personne qui fait le travail — simple et efficace.</p></div>
+<div class="grille">
+<div class="carte rev"><span class="num">1</span><h3>Nettoyage de tapis</h3><p>Tapis et carpettes de toutes tailles : extraction en profondeur pour un résultat visiblement plus propre.</p></div>
+<div class="carte rev"><span class="num">2</span><h3>Nettoyage de divans</h3><p>Divans, fauteuils et meubles rembourrés : on déloge les taches et les odeurs à la source.</p></div>
+<div class="carte rev"><span class="num">3</span><h3>Intérieurs d'auto</h3><p>Sièges et tapis d'auto nettoyés en profondeur, pour un habitacle qui sent le propre.</p></div>
+<div class="carte rev"><span class="num">4</span><h3>Détachage</h3><p>Traitement ciblé des taches tenaces avant le nettoyage complet.</p></div>
+<div class="carte rev"><span class="num">5</span><h3>Résidentiel</h3><p>Salons, chambres et escaliers recouverts : on se déplace chez vous avec l'équipement.</p></div>
+<div class="carte rev"><span class="num">6</span><h3>Service personnalisé</h3><p>Vous parlez directement avec la personne qui fait le travail — simple et efficace.</p></div>
+</div>
+<p class="note-services rev"><b>Un doute sur un tissu ou une tache en particulier?</b> Appelez-nous et décrivez la situation : on vous dira honnêtement ce qui peut être fait, selon le type de surface et l'état des choses.</p>
+</div></section>
+<section id="avantages"><div class="wrap">
+<h2>Pourquoi nous choisir</h2>
+<p class="sous">Ce qui fait la différence, visite après visite.</p>
+<div class="avantages">
+<div class="avantage rev"><h3>25 ans d'expertise</h3><p>Un quart de siècle à nettoyer tapis, divans et autos : les types de tissus et de taches n'ont plus beaucoup de secrets pour nous.</p></div>
+<div class="avantage rev"><h3>Nettoyage en profondeur</h3><p>On travaille à la source des taches et des odeurs plutôt que de seulement rafraîchir la surface.</p></div>
+<div class="avantage rev"><h3>Service direct</h3><p>Vous parlez à la personne qui fait le travail, pas à un intermédiaire : les demandes sont claires et le suivi est simple.</p></div>
+<div class="avantage rev"><h3>À domicile</h3><p>On se déplace chez vous avec l'équipement nécessaire, à Montréal et dans les environs.</p></div>
 </div>
 </div></section>
 <section id="realisations" class="fond-alt"><div class="wrap">
-<h2>Notre travail, en images</h2>
-<p class="sous">Des photos tirées de nos projets récents.</p>
-<div class="gal"><img class="rev" src="photos/photo5.jpg" alt="Nettoyage de Tapis Deux Frères">
-<img class="rev" src="photos/photo2.jpg" alt="Nettoyage de Tapis Deux Frères">
-<img class="rev" src="photos/photo3.jpg" alt="Nettoyage de Tapis Deux Frères">
+<h2>Réalisations</h2>
+<p class="sous">Tapis, divans et intérieurs d'auto : un aperçu du type de résultats qu'un nettoyage en profondeur peut donner, visite après visite.</p>
+<div class="gal">
+<figure class="rev"><img src="photos/photo1.jpg" alt="Nettoyage de Tapis Deux Frères"><figcaption>Nettoyage de tapis en profondeur, à domicile</figcaption></figure>
+<figure class="rev"><img src="photos/photo2.jpg" alt="Nettoyage de Tapis Deux Frères"><figcaption>Tapis et carpettes traités avec soin</figcaption></figure>
+<figure class="rev"><img src="photos/photo3.jpg" alt="Nettoyage de Tapis Deux Frères"><figcaption>Nettoyage de divans et de meubles rembourrés</figcaption></figure>
+<figure class="rev"><img src="photos/photo4.jpg" alt="Nettoyage de Tapis Deux Frères"><figcaption>Intérieur d'auto nettoyé en profondeur</figcaption></figure>
+<figure class="rev"><img src="photos/photo5.jpg" alt="Nettoyage de Tapis Deux Frères"><figcaption>Un résultat visiblement plus propre</figcaption></figure>
 </div>
+</div></section>
+<section id="processus"><div class="wrap">
+<h2>Comment ça se passe</h2>
+<p class="sous">Quatre étapes simples, du premier appel au résultat final.</p>
+<div class="etapes">
+<div class="etape rev"><span class="num">1</span><h3>Vous nous appelez</h3><p>Décrivez ce qui est à nettoyer : tapis, divan ou intérieur d'auto, et l'état général.</p></div>
+<div class="etape rev"><span class="num">2</span><h3>On planifie la visite</h3><p>On convient d'un moment qui vous convient et on se déplace avec l'équipement.</p></div>
+<div class="etape rev"><span class="num">3</span><h3>Le nettoyage</h3><p>Détachage ciblé, puis nettoyage en profondeur de l'ensemble des surfaces à traiter.</p></div>
+<div class="etape rev"><span class="num">4</span><h3>Le résultat</h3><p>On vérifie le travail avec vous avant de repartir, pour que tout soit à votre goût.</p></div>
+</div>
+<p class="outro rev">Pas d'étapes compliquées ni d'attente inutile : <b>un appel, une visite, un résultat propre</b>. Si quelque chose vous chicote après notre passage, rappelez-nous — vous parlez à la même personne qui a fait le travail.</p>
+</div></section>
+<section id="zones" class="fond-alt"><div class="wrap">
+<h2>Zones desservies</h2>
+<p class="sous">On se déplace à Montréal et dans les secteurs suivants, et dans les environs.</p>
+<div class="zones">
+<span>Montréal</span>
+<span>Laval</span>
+<span>Longueuil</span>
+<span>Brossard</span>
+<span>Saint-Léonard</span>
+<span>Anjou</span>
+<span>Verdun</span>
+<span>LaSalle</span>
+<span>et environs</span>
+</div>
+<p class="outro rev">Votre secteur n'est pas dans la liste? <b>Appelez-nous quand même</b> : selon le travail à faire, il est souvent possible de s'arranger pour les secteurs voisins de Montréal.</p>
+</div></section>
+<section id="faq"><div class="wrap">
+<h2>Questions fréquentes</h2>
+<p class="sous">Les réponses aux questions qu'on nous pose le plus souvent.</p>
+<div class="faq">
+<details class="rev"><summary>Combien de temps avant que mon tapis soit sec?</summary><p>Ça dépend du type de tapis, de son épaisseur et de la ventilation de la pièce. On vous donne une idée réaliste sur place, selon le travail effectué.</p></details>
+<details class="rev"><summary>Est-ce que vous vous déplacez à domicile?</summary><p>Oui, on se déplace chez vous avec l'équipement nécessaire pour les tapis, les divans et les intérieurs d'auto, à Montréal et dans les environs.</p></details>
+<details class="rev"><summary>Est-ce que toutes les taches peuvent partir?</summary><p>Ça dépend de la nature de la tache, de son ancienneté et du tissu. On traite les taches tenaces de façon ciblée avant le nettoyage complet et on vous dit honnêtement à quoi vous attendre.</p></details>
+<details class="rev"><summary>À quelle fréquence devrais-je faire nettoyer mes tapis et divans?</summary><p>Ça dépend de l'usage, de la présence d'enfants ou d'animaux et de vos habitudes. On peut vous conseiller selon votre situation lors de la visite.</p></details>
+</div>
+<p class="outro rev">Une autre question sur vos tapis, vos divans ou votre auto? <b>Appelez-nous au 438-466-2115</b> : vous parlez directement à la personne qui fera le travail, et elle vous répondra sans détour.</p>
 </div></section>
 <section id="contact"><div class="wrap">
 <div class="contact-box">
-<div><h2>Demandez une soumission</h2><p>Un tapis, un divan ou une auto à faire nettoyer? Appelez-nous pour un service rapide.</p><div class="cta" style="margin-top:18px"><a class="btn btn-a" href="tel:+14384662115">438-466-2115</a></div></div>
+<div><h2>Contactez-nous</h2>
+<p>Un tapis, un divan ou une auto à faire nettoyer? Appelez-nous, écrivez-nous un courriel ou laissez vos coordonnées dans le formulaire.</p>
+<p>Décrivez simplement ce qui est à nettoyer — le type de surface, les dimensions approximatives et les taches qui vous préoccupent — et on vous revient avec la marche à suivre. Aucune pression, aucun détour : vous parlez directement à la personne qui fera le travail.</p>
 <div class="infos">Téléphone : <b>438-466-2115</b><br>Courriel : <b>nettoyagetapis@icloud.com</b><br>Secteur : <b>Montréal et environs</b></div>
+<div class="cta" style="margin-top:18px"><a class="btn btn-a" href="tel:+14384662115">Appeler : 438-466-2115</a><a class="btn btn-b" href="#contact">Demander une soumission</a></div></div>
+<div><form class="form-visuel" onsubmit="return false">
+<div><label for="f-nom">Nom</label><input id="f-nom" type="text" placeholder="Votre nom"></div>
+<div><label for="f-tel">Téléphone</label><input id="f-tel" type="tel" placeholder="Votre numéro de téléphone"></div>
+<div><label for="f-msg">Message</label><textarea id="f-msg" placeholder="Décrivez votre besoin"></textarea></div>
+<button type="submit">Envoyer ma demande</button>
+</form></div>
 </div>
 </div></section>
-<footer><div class="wrap">Nettoyage de Tapis Deux Frères — Montréal et environs. Site de démonstration préparé pour l'entreprise.</div></footer>
+<footer><div class="wrap"><span>Nettoyage de Tapis Deux Frères — Montréal et environs</span><span>Site de démonstration préparé pour l'entreprise.</span></div></footer>
 <script>
-window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},900)});
+window.addEventListener('load',function(){setTimeout(function(){var l=document.getElementById('loader');if(l){l.classList.add('hide')}},900)});
+setTimeout(function(){var l=document.getElementById('loader');if(l){l.classList.add('hide')}},4000);
 var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rev').forEach(function(el){obs.observe(el)});
+var entete=document.querySelector('header');
+window.addEventListener('scroll',function(){if(window.scrollY>40){entete.classList.add('ombre')}else{entete.classList.remove('ombre')}},{passive:true});
+document.querySelectorAll('.faq details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open){document.querySelectorAll('.faq details').forEach(function(o){if(o!==d){o.open=false}})}})});
 </script>
 </body>
 </html>
