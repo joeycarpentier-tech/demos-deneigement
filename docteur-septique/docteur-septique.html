@@ -8,7 +8,7 @@
 <style>:root{--fonce:#26332a;--accent:#7a8b3d;--accent2:#c3cfa0;--suraccent:#ffffff;--fond:#f3f4ee}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#22252a;background:var(--fond);line-height:1.6}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#22252a;background:var(--fond);line-height:1.65}
 .wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
 img{max-width:100%;display:block}
 a{text-decoration:none}
@@ -31,83 +31,209 @@ nav a{color:#eceae4;font-size:14px;font-weight:600}
 nav a:hover{color:var(--accent2)}
 .tel-top{background:var(--accent);padding:10px 16px;border-radius:30px;font-weight:800;color:var(--suraccent)!important}
 .hero{background:var(--fonce);color:#fff}
-.hero-in{padding:56px 0 50px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero-in{min-height:88vh;padding:64px 0 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
 .badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px;text-transform:uppercase}
-.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin-bottom:16px}
+.hero h1{font-size:clamp(32px,5.4vw,50px);line-height:1.12;margin-bottom:16px}
 .hero h1 em{font-style:normal;color:var(--accent2)}
-.hero p{color:#d9d7cf;font-size:17px;max-width:520px;margin-bottom:26px}
+.hero p{color:#d9d7cf;font-size:17px;max-width:540px;margin-bottom:26px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent}
+.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent;cursor:pointer}
 .btn-a{background:var(--accent);color:var(--suraccent)}
 .btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-.hero img{border-radius:14px;width:100%;height:340px;object-fit:cover}
-section{padding:56px 0}
+.hero img{border-radius:14px;width:100%;height:420px;object-fit:cover}
+section{padding:64px 0}
 h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:10px;color:var(--fonce)}
-.sous{color:#5c6068;max-width:640px;margin-bottom:30px}
+.sous{color:#5c6068;max-width:660px;margin-bottom:30px}
 .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
 .carte{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 20px}
 .carte h3{font-size:17px;margin-bottom:8px;color:var(--fonce)}
 .carte p{font-size:15px;color:#55585f}
 .fond-alt{background:#fff}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.gal img{width:100%;height:220px;object-fit:cover;border-radius:12px}
+.apropos{display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center}
+.apropos img{border-radius:14px;width:100%;height:340px;object-fit:cover}
+.apropos p{color:#55585f;margin-bottom:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.gal figure{border-radius:12px;overflow:hidden;background:#fff;border:1px solid #e4e1da}
+.gal img{width:100%;height:210px;object-fit:cover}
+.gal figcaption{padding:10px 14px;font-size:14px;font-weight:600;color:var(--fonce)}
 .bande{background:var(--accent);color:var(--suraccent)}
 .bande .wrap{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;padding:26px 0}
 .bande b{font-size:16px}
-.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:34px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:etape}
+.etape{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 20px;position:relative}
+.etape .num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--suraccent);font-weight:800;margin-bottom:12px}
+.etape h3{font-size:16px;margin-bottom:8px;color:var(--fonce)}
+.etape p{font-size:15px;color:#55585f}
+.zones{display:flex;gap:10px;flex-wrap:wrap}
+.zones span{background:#fff;border:1px solid #e4e1da;border-radius:30px;padding:9px 18px;font-size:14px;font-weight:600;color:var(--fonce)}
+.points{list-style:none;margin:0 0 26px;display:grid;gap:9px}
+.points li{color:#e8e6df;font-size:15px;padding-left:22px;position:relative}
+.points li:before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.approche-txt{max-width:820px;color:#55585f;font-size:16px}
+.approche-txt p{margin-bottom:14px}
+.faq details{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:18px 20px;margin-bottom:12px}
+.faq summary{font-weight:700;color:var(--fonce);cursor:pointer;font-size:16px}
+.faq details p{margin-top:10px;color:#55585f;font-size:15px}
+.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:34px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
 .contact-box h2{color:#fff}
 .contact-box p{color:#d9d7cf}
 .contact-box .infos{font-size:16px;line-height:2}
 .contact-box .infos b{color:var(--accent2)}
-footer{background:var(--fonce);color:#b9b7ae;padding:26px 0;font-size:14px;margin-top:0}
+.formulaire{background:#fff;border-radius:12px;padding:22px;color:#22252a}
+.formulaire h3{color:var(--fonce);margin-bottom:6px;font-size:17px}
+.formulaire p{color:#5c6068;font-size:13px;margin-bottom:14px}
+.formulaire label{display:block;font-size:13px;font-weight:700;margin-bottom:4px;color:var(--fonce)}
+.formulaire input,.formulaire textarea{width:100%;border:1px solid #d8d5cd;border-radius:8px;padding:11px 12px;font-size:15px;margin-bottom:14px;font-family:inherit;background:#faf9f6}
+.formulaire .btn{width:100%;text-align:center}
+footer{background:var(--fonce);color:#b9b7ae;padding:28px 0;font-size:14px;margin-top:0}
+footer .cols{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 .rev{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
 .rev.vu{opacity:1;transform:none}
-@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 0 36px}.hero img{height:240px}.contact-box{grid-template-columns:1fr}nav a{font-size:13px}}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 0 36px;min-height:0}.hero img{height:250px}.contact-box{grid-template-columns:1fr}.apropos{grid-template-columns:1fr}nav a{font-size:13px}section{padding:46px 0}}
 </style>
 </head>
 <body>
 <div id="loader"><img src="photos/logo.jpg" alt="Docteur Septique"><p>Docteur Septique</p><span>Installations septiques — Québec</span><div class="barre"><i></i></div></div>
 <header><div class="wrap haut">
 <a class="logo" href="#"><img src="photos/logo.jpg" alt="Docteur Septique"><span><b>Docteur Septique</b><small>Partout au Québec</small></span></a>
-<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a></nav>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
 </div></header>
 <div class="hero"><div class="wrap hero-in">
 <div>
 <span class="badge">Études de sol et systèmes septiques</span>
 <h1>Le bon système septique <em>commence par le bon sol</em></h1>
 <p>Docteur Septique parcourt le Québec pour lire vos terrains : compacité, saturation, champs d'épuration. Des journées dans le bois, sous les conifères comme dans les feuilles, pour des installations septiques pensées juste dès le départ.</p>
-<div class="cta"><a class="btn btn-a" href="#contact">Nous écrire</a><a class="btn btn-b" href="#services">Voir nos services</a></div>
+<p>Avant de construire, de vendre un terrain ou de remplacer un système septique, il faut savoir ce que le sol peut recevoir. Docteur Septique lit vos terrains — compacité, saturation, percolation — et vous dit exactement où vous en êtes.</p>
+<ul class="points"><li>Études de sol</li>
+<li>Tests de percolation</li>
+<li>Champs d&amp;amp;amp;amp;#x27;épuration</li>
+<li>Service partout au Québec</li></ul>
+<div class="cta"><a class="btn btn-a" href="#contact">Demander une soumission</a><a class="btn btn-b" href="#contact">Demander une soumission</a></div>
 </div>
 <img src="photos/photo1.jpg" alt="Docteur Septique">
 </div></div>
 <div class="bande"><div class="wrap"><b>Études de sol</b>
 <b>Tests de percolation</b>
-<b>Champs d'épuration</b>
+<b>Champs d&amp;amp;amp;amp;#x27;épuration</b>
 <b>Service partout au Québec</b>
 </div></div>
-<section id="services"><div class="wrap">
+<section id="apropos"><div class="wrap apropos">
+<img class="rev" src="photos/photo2.jpg" alt="Docteur Septique">
+<div>
+<h2>À propos de Docteur Septique</h2>
+<p>Docteur Septique parcourt le Québec pour lire vos terrains : compacité, saturation, champs d'épuration. Des journées dans le bois, sous les conifères comme dans les feuilles, pour des installations septiques pensées juste dès le départ.</p>
+<p>Docteur Septique, ce sont des journées sur le terrain, dans le bois, sous les conifères comme dans les feuilles : lire un sol, mesurer sa compacité et sa saturation, et comprendre comment il traitera les eaux usées.</p>
+<p>De Portneuf à Charlevoix, jusqu'au Saguenay–Lac-Saint-Jean, l'entreprise accompagne propriétaires, entrepreneurs et même des terrains de golf dans leurs projets d'installations septiques.</p>
+<p>Concrètement, Docteur Septique s'occupe de tout ce qui touche à son métier : études de sol, tests de percolation, champs d'épuration, problèmes de saturation, accompagnement de projets, partout au Québec. Chaque demande est traitée directement par l'entreprise — pas d'intermédiaire, pas de centre d'appels.</p>
+<p>Les réalisations présentées dans la galerie de cette page sont celles de Docteur Septique : de vrais projets et de vrais résultats, réalisés pour de vrais clients du secteur. C'est ce niveau de soin qui guide chaque nouveau mandat.</p>
+</div>
+</div></section>
+<section id="approche" class="fond-alt"><div class="wrap">
+<h2>Notre approche</h2>
+<p class="sous">Comment on travaille, concrètement.</p>
+<div class="approche-txt"><p>Le travail de Docteur Septique se fait dehors, les bottes dans le terrain : observer le relief, creuser, mesurer la percolation, évaluer la compacité et la saturation. Ces données concrètes — pas des impressions — déterminent le type et la taille du champ d'épuration que votre sol peut réellement supporter, en conformité avec les exigences applicables.</p><p>Travailler avec Docteur Septique, c'est traiter directement avec les gens qui font le travail. On prend le temps d'écouter votre besoin, de regarder la situation réelle et de vous proposer la solution qui a du sens — pas la plus compliquée, pas la plus chère, la bonne. Et quand le travail est fait, on s'assure que le résultat est à la hauteur avant de vous laisser avec. C'est cette façon de faire, simple et honnête, qui bâtit une clientèle fidèle dans le secteur.</p></div>
+</div></section>
+<section id="services" class="fond-alt"><div class="wrap">
 <h2>Nos services</h2>
-<p class="sous">La technique qu'il faut pour résoudre les problèmes de sol avant qu'ils deviennent des problèmes d'installation.</p>
-<div class="grille"><div class="carte rev"><h3>Études de sol</h3><p>Analyse du sol et de sa capacité à recevoir une installation septique conforme.</p></div><div class="carte rev"><h3>Tests de percolation</h3><p>Mesure de la percolation et de la saturation pour dimensionner le champ d'épuration.</p></div><div class="carte rev"><h3>Champs d'épuration</h3><p>Évaluation et conception de champs d'épuration adaptés à votre terrain.</p></div><div class="carte rev"><h3>Problèmes de saturation</h3><p>Diagnostic des sols saturés ou compactés et pistes de solution.</p></div><div class="carte rev"><h3>Accompagnement de projets</h3><p>Appui technique pour propriétaires, entrepreneurs et terrains de golf.</p></div><div class="carte rev"><h3>Partout au Québec</h3><p>De Portneuf à Charlevoix, jusqu'au Saguenay–Lac-Saint-Jean : on se déplace.</p></div></div>
+<p class="sous">Études de sol, tests de percolation et champs d'épuration — la science du terrain, au service de votre projet.</p>
+<div class="grille"><div class="carte rev"><h3>Études de sol</h3><p>Analyse du sol et de sa capacité à recevoir une installation septique conforme. Un service réalisé avec soin, du premier contact jusqu'à la finition. Le résultat visé : un travail propre, durable et dont vous serez fier. Un service offert avec la même attention, petit ou grand projet.</p></div>
+<div class="carte rev"><h3>Tests de percolation</h3><p>Mesure de la percolation et de la saturation pour dimensionner le champ d'épuration. On prend le temps de bien faire les choses, sans couper les coins ronds. Vous savez toujours ce qui sera fait, avant que le travail commence. C'est souvent le premier pas vers un projet réussi : nous en discuter, sans engagement.</p></div>
+<div class="carte rev"><h3>Champs d'épuration</h3><p>Évaluation et conception de champs d'épuration adaptés à votre terrain. Contactez-nous pour en discuter : on vous répond franchement et sans pression. Chaque demande est évaluée individuellement, selon votre situation réelle. La qualité se voit dans les détails, et c'est là qu'on met le soin.</p></div>
+<div class="carte rev"><h3>Problèmes de saturation</h3><p>Diagnostic des sols saturés ou compactés et pistes de solution. Un service réalisé avec soin, du premier contact jusqu'à la finition. Le résultat visé : un travail propre, durable et dont vous serez fier. Un service offert avec la même attention, petit ou grand projet.</p></div>
+<div class="carte rev"><h3>Accompagnement de projets</h3><p>Appui technique pour propriétaires, entrepreneurs et terrains de golf. On prend le temps de bien faire les choses, sans couper les coins ronds. Vous savez toujours ce qui sera fait, avant que le travail commence. C'est souvent le premier pas vers un projet réussi : nous en discuter, sans engagement.</p></div>
+<div class="carte rev"><h3>Partout au Québec</h3><p>De Portneuf à Charlevoix, jusqu'au Saguenay–Lac-Saint-Jean : on se déplace. Contactez-nous pour en discuter : on vous répond franchement et sans pression. Chaque demande est évaluée individuellement, selon votre situation réelle. La qualité se voit dans les détails, et c'est là qu'on met le soin.</p></div>
+</div>
+</div></section>
+<section id="avantages"><div class="wrap">
+<h2>Pourquoi choisir Docteur Septique</h2>
+<p class="sous">Ce qui fait la différence, projet après projet.</p>
+<div class="grille"><div class="carte rev"><h3>Une lecture experte du sol</h3><p>Compacité, saturation, percolation : on mesure ce que l'œil ne voit pas, avant que vous investissiez dans un système.</p></div>
+<div class="carte rev"><h3>Des systèmes pensés juste</h3><p>Un champ d'épuration dimensionné selon votre sol réel, c'est un système conforme qui dure — sans mauvaises surprises.</p></div>
+<div class="carte rev"><h3>Partout au Québec</h3><p>De Portneuf à Charlevoix jusqu'au Saguenay–Lac-Saint-Jean : on se déplace là où sont les terrains.</p></div>
+<div class="carte rev"><h3>Pour particuliers et entrepreneurs</h3><p>Propriétaires, entrepreneurs et gestionnaires de terrains (incluant des terrains de golf) font appel à notre accompagnement technique.</p></div>
+<div class="carte rev"><h3>Un avis technique indépendant</h3><p>L'entreprise se consacre aux études de sol et à l'accompagnement : son seul intérêt, c'est que votre système soit le bon pour votre terrain.</p></div>
+<div class="carte rev"><h3>Une connaissance du terrain québécois</h3><p>Des sols de Portneuf aux terrains de Charlevoix et du Saguenay, l'équipe connaît les réalités des sols d'ici.</p></div>
+</div>
 </div></section>
 <section id="realisations" class="fond-alt"><div class="wrap">
-<h2>Notre travail, en images</h2>
-<p class="sous">Des photos tirées de nos chantiers et de nos projets récents.</p>
-<div class="gal"><img class="rev" src="photos/photo2.jpg" alt="Docteur Septique">
-<img class="rev" src="photos/photo3.jpg" alt="Docteur Septique">
-<img class="rev" src="photos/photo4.jpg" alt="Docteur Septique">
-<img class="rev" src="photos/photo5.jpg" alt="Docteur Septique"></div>
+<h2>Nos réalisations, en images</h2>
+<p class="sous">Des photos tirées de nos projets récents — le vrai travail, sans retouches.</p>
+<div class="gal"><figure class="rev"><img src="photos/photo1.jpg" alt="Docteur Septique — Études de sol"><figcaption>Études de sol</figcaption></figure>
+<figure class="rev"><img src="photos/photo2.jpg" alt="Docteur Septique — Tests de percolation"><figcaption>Tests de percolation</figcaption></figure>
+<figure class="rev"><img src="photos/photo3.jpg" alt="Docteur Septique — Champs d'épuration"><figcaption>Champs d'épuration</figcaption></figure>
+<figure class="rev"><img src="photos/photo4.jpg" alt="Docteur Septique — Sur le terrain"><figcaption>Sur le terrain</figcaption></figure>
+<figure class="rev"><img src="photos/photo5.jpg" alt="Docteur Septique — Partout au Québec"><figcaption>Partout au Québec</figcaption></figure>
+</div>
+<p class="sous" style="margin-top:22px">Chaque photo de cette galerie montre le travail réel de Docteur Septique : les mêmes gestes, le même équipement et le même souci du détail que pour votre projet. Parcourez-les pour vous faire une idée concrète du résultat auquel vous pouvez vous attendre.</p>
+</div></section>
+<section id="processus"><div class="wrap">
+<h2>Comment ça se passe</h2>
+<p class="sous">Un déroulement simple et clair, du premier contact à la fin du projet.</p>
+<div class="etapes"><div class="etape rev"><span class="num">1</span><h3>Premier contact</h3><p>Écrivez-nous sur Instagram avec votre municipalité, la nature de votre projet et l'échéancier visé. Tout est confirmé avant de passer à l'étape suivante.</p></div>
+<div class="etape rev"><span class="num">2</span><h3>Visite du terrain</h3><p>On se déplace sur place pour observer le terrain, son relief, sa végétation et ses contraintes. On vous tient au courant de l'avancement, sans que vous ayez à courir après l'information.</p></div>
+<div class="etape rev"><span class="num">3</span><h3>Tests et mesures</h3><p>Tests de percolation, évaluation de la compacité et de la saturation : les données qui dimensionnent le système. Aucune surprise : ce qui a été convenu est ce qui est livré.</p></div>
+<div class="etape rev"><span class="num">4</span><h3>Conclusions et recommandations</h3><p>Vous recevez l'analyse de votre sol et les recommandations pour un champ d'épuration adapté et conforme. C'est l'étape où les détails font toute la différence, et on les soigne.</p></div>
+</div>
+</div></section>
+<section id="conseils" class="fond-alt"><div class="wrap">
+<h2>Conseils de pro</h2>
+<p class="sous">Quelques conseils pratiques, tirés du métier — à appliquer entre nos visites.</p>
+<div class="grille"><div class="carte rev"><h3>Ne construisez jamais sur le champ d'épuration</h3><p>Stationnement, cabanon, piscine ou asphalte au-dessus du champ d'épuration compactent le sol et étouffent le système. Gardez cette zone libre et enherbée.</p></div>
+<div class="carte rev"><h3>Espacez vos grosses consommations d'eau</h3><p>Plusieurs brassées de lavage et longues douches en même temps surchargent le système. Espacez les grosses utilisations d'eau dans la journée.</p></div>
+<div class="carte rev"><h3>Faites attention à ce qui va dans les drains</h3><p>Graisses, produits chimiques forts et objets non biodégradables perturbent l'équilibre bactérien d'une fosse septique. Ce qui ne se décompose pas n'y a pas sa place.</p></div>
+<div class="carte rev"><h3>Prévoyez l'étude tôt dans votre projet</h3><p>L'étude de sol influence l'emplacement de la maison, du puits et du système septique. La faire tôt évite de devoir déplacer des éléments déjà planifiés.</p></div>
+</div>
+</div></section>
+<section id="zones" class="fond-alt"><div class="wrap">
+<h2>Zones desservies</h2>
+<p class="sous">Docteur Septique se déplace partout au Québec, notamment dans Portneuf, Charlevoix et le Saguenay–Lac-Saint-Jean.</p>
+<div class="zones"><span>Portneuf</span>
+<span>Charlevoix</span>
+<span>Saguenay–Lac-Saint-Jean</span>
+<span>Québec</span>
+<span>Côte-de-Beaupré</span>
+<span>La Malbaie</span>
+<span>Chicoutimi</span>
+<span>Partout au Québec</span>
+</div>
+<p class="sous" style="margin-top:22px">Votre secteur n'est pas dans la liste? Écrivez à Docteur Septique en précisant votre municipalité : selon la nature et l'ampleur du projet, un déplacement à l'extérieur des zones habituelles peut être possible. La réponse est franche dans un cas comme dans l'autre.</p>
+</div></section>
+<section id="faq"><div class="wrap faq">
+<h2>Questions fréquentes</h2>
+<p class="sous">Les réponses aux questions qu'on nous pose le plus souvent.</p>
+<details class="rev"><summary>Pourquoi faire une étude de sol avant d'installer un système septique?</summary><p>Parce que le système doit être dimensionné selon la capacité réelle de votre sol à traiter les eaux usées. Une étude évite les installations sous-dimensionnées, les problèmes de saturation et les refoulements.</p></details>
+<details class="rev"><summary>Qu'est-ce qu'un test de percolation?</summary><p>C'est la mesure de la vitesse à laquelle l'eau s'infiltre dans votre sol. Ce résultat, avec la compacité et la saturation, sert à concevoir un champ d'épuration adapté à votre terrain.</p></details>
+<details class="rev"><summary>Vous déplacez-vous partout au Québec?</summary><p>Oui, l'entreprise parcourt le Québec : Portneuf, Charlevoix, le Saguenay–Lac-Saint-Jean et bien d'autres secteurs. Écrivez-nous avec votre municipalité.</p></details>
+<details class="rev"><summary>Qui peut faire appel à vos services?</summary><p>Les propriétaires qui construisent ou remplacent un système, les entrepreneurs en installation septique et les gestionnaires de grands terrains, comme les terrains de golf.</p></details>
+<details class="rev"><summary>Vous déplacez-vous dans mon secteur?</summary><p>Nous desservons principalement : Portneuf, Charlevoix, Saguenay–Lac-Saint-Jean, Québec, Côte-de-Beaupré, La Malbaie, Chicoutimi, Partout au Québec. Si votre secteur n'y figure pas, écrivez-nous quand même : selon le projet, un déplacement peut être possible.</p></details>
+</div></section>
+<section id="engagements"><div class="wrap">
+<h2>Nos engagements</h2>
+<p class="sous">Quatre engagements simples, tenus sur chaque mandat.</p>
+<div class="grille"><div class="carte rev"><h3>Transparence</h3><p>Ce qui sera fait, dans quel ordre et dans quel délai : tout est expliqué avant le début des travaux, en mots simples.</p></div>
+<div class="carte rev"><h3>Communication directe</h3><p>Vous parlez directement à l'entreprise, du premier appel à la fin du projet. Les réponses sont franches et rapides.</p></div>
+<div class="carte rev"><h3>Propreté des lieux</h3><p>Un chantier ou un service bien fait laisse les lieux propres. On repart en laissant votre propriété en ordre.</p></div>
+<div class="carte rev"><h3>Soin de la finition</h3><p>Le travail n'est pas terminé quand il est fait, mais quand il est bien fait — c'est dans la finition que ça se voit.</p></div>
+</div>
+</div></section>
+<section id="resume" class="fond-alt"><div class="wrap">
+<h2>En résumé</h2>
+<div class="approche-txt"><p>Docteur Septique — Partout au Québec — offre ses services dans le secteur de Portneuf, Charlevoix, Saguenay–Lac-Saint-Jean, Québec, Côte-de-Beaupré, La Malbaie, Chicoutimi, Partout au Québec. L'entreprise se spécialise en études de sol, tests de percolation, champs d'épuration, problèmes de saturation, accompagnement de projets, partout au Québec. On la reconnaît à son approche directe : évaluer honnêtement, expliquer clairement, puis livrer un travail propre et durable. Que votre projet soit petit ou d'envergure, la première étape est la même : en discuter. Parcourez les services, les réalisations et les questions fréquentes de cette page, puis écrivez ou appelez : la réponse vient directement de l'entreprise, sans intermédiaire.</p><p>Les points forts de l'entreprise : études de sol, tests de percolation, champs d&amp;amp;amp;#x27;épuration, service partout au québec. Pour une soumission, une question ou un projet à discuter, utilisez les coordonnées de la section contact ou le formulaire ci-dessous. Vous obtiendrez une réponse directement de Docteur Septique, sans intermédiaire et sans pression.</p></div>
 </div></section>
 <section id="contact"><div class="wrap">
 <div class="contact-box">
-<div><h2>Demandez une soumission</h2><p>Un terrain à évaluer ou un champ d'épuration qui vous inquiète? Écrivez-nous sur Instagram — on vous répond avec le même sérieux qu'on met dans nos études.</p><div class="cta" style="margin-top:18px"><a class="btn btn-a" href="#contact">Nous écrire</a></div></div>
-<div class="infos">Contact : <b>via Instagram @docteurseptique</b><br>Secteur : <b>Portneuf, Charlevoix, Saguenay et partout au Québec</b></div>
+<div><h2>Demandez une soumission</h2><p>Un terrain à évaluer ou un champ d'épuration qui vous inquiète? Écrivez-nous sur Instagram — on vous répond avec le même sérieux qu'on met dans nos études.</p><div class="cta" style="margin:18px 0 22px"><a class="btn btn-a" href="#contact">Nous contacter</a></div><div class="infos">Contact : <b>via Instagram @docteurseptique</b><br>Secteur : <b>Portneuf, Charlevoix, Saguenay et partout au Québec</b></div></div>
+<div class="formulaire"><h3>Demande de soumission</h3><p>Aperçu du formulaire — laissez vos coordonnées et décrivez votre projet, on vous revient rapidement.</p>
+<label for="f-nom">Nom</label><input id="f-nom" type="text" placeholder="Votre nom">
+<label for="f-tel">Téléphone</label><input id="f-tel" type="tel" placeholder="Votre numéro">
+<label for="f-msg">Message</label><textarea id="f-msg" rows="4" placeholder="Décrivez votre projet..."></textarea>
+<a class="btn btn-a" href="#contact">Envoyer la demande</a></div>
 </div>
 </div></section>
-<footer><div class="wrap">Docteur Septique — Portneuf, Charlevoix, Saguenay et partout au Québec. Site de démonstration préparé pour l'entreprise.</div></footer>
+<footer><div class="wrap cols"><span>Docteur Septique — Portneuf, Charlevoix, Saguenay et partout au Québec. Site de démonstration préparé pour l'entreprise.</span><span>Docteur Septique — Installations septiques — Québec</span><span><a href="#services" style="color:#b9b7ae">Services</a> · <a href="#realisations" style="color:#b9b7ae">Réalisations</a> · <a href="#faq" style="color:#b9b7ae">FAQ</a> · <a href="#contact" style="color:#b9b7ae">Contact</a></span></div><div class="wrap" style="margin-top:10px;font-size:13px">études de sol, tests de percolation, champs d'épuration, problèmes de saturation, accompagnement de projets, partout au Québec</div></footer>
 <script>
 window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},900)});
-var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}})},{threshold:.12});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}}) },{threshold:.12});
 document.querySelectorAll('.rev').forEach(function(el){obs.observe(el)});
 </script>
 </body>
