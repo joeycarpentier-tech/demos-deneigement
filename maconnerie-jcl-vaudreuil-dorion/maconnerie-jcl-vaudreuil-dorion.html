@@ -30,84 +30,251 @@ nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 nav a{color:#eceae4;font-size:14px;font-weight:600}
 nav a:hover{color:var(--accent2)}
 .tel-top{background:var(--accent);padding:10px 16px;border-radius:30px;font-weight:800;color:var(--suraccent)!important}
-.hero{background:var(--fonce);color:#fff}
-.hero-in{padding:56px 0 50px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px;text-transform:uppercase}
-.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin-bottom:16px}
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;color:#fff;background:url('photos/photo1.jpg') center/cover no-repeat}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--fonce) 92%,transparent) 0%,color-mix(in srgb,var(--fonce) 68%,transparent) 60%,color-mix(in srgb,var(--fonce) 30%,transparent) 100%)}
+.hero-in{position:relative;z-index:1;padding:90px 0}
+.badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:18px;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bottom:18px;max-width:640px}
 .hero h1 em{font-style:normal;color:var(--accent2)}
-.hero p{color:#d9d7cf;font-size:17px;max-width:520px;margin-bottom:26px}
+.hero p{color:#e8e6de;font-size:18px;max-width:560px;margin-bottom:30px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent}
+.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent;cursor:pointer}
 .btn-a{background:var(--accent);color:var(--suraccent)}
-.btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-.hero img{border-radius:14px;width:100%;height:340px;object-fit:cover}
-section{padding:56px 0}
-h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:10px;color:var(--fonce)}
-.sous{color:#5c6068;max-width:640px;margin-bottom:30px}
-.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.carte{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 20px}
-.carte h3{font-size:17px;margin-bottom:8px;color:var(--fonce)}
-.carte p{font-size:15px;color:#55585f}
-.fond-alt{background:#fff}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.gal img{width:100%;height:220px;object-fit:cover;border-radius:12px}
+.btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
 .bande{background:var(--accent);color:var(--suraccent)}
 .bande .wrap{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;padding:26px 0}
 .bande b{font-size:16px}
-.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:34px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+section{padding:64px 0}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:10px;color:var(--fonce)}
+.sous{color:#5c6068;max-width:640px;margin-bottom:30px}
+.apropos{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center}
+.apropos img{border-radius:14px;width:100%;height:360px;object-fit:cover}
+.apropos p{color:#44474e;margin-bottom:14px;font-size:16px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.carte{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:26px 22px}
+.carte h3{font-size:17px;margin-bottom:8px;color:var(--fonce)}
+.carte p{font-size:15px;color:#55585f}
+.fond-alt{background:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.gal figure{background:#fff;border-radius:12px;overflow:hidden}
+.gal img{width:100%;height:210px;object-fit:cover}
+.gal figcaption{font-size:14px;color:#55585f;padding:10px 14px 14px}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.etape{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:26px 22px}
+.etape .num{width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--suraccent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-bottom:14px}
+.etape h3{font-size:16px;margin-bottom:8px;color:var(--fonce)}
+.etape p{font-size:15px;color:#55585f}
+.zones{display:flex;gap:10px;flex-wrap:wrap}
+.zone{background:#fff;border:1px solid #e4e1da;padding:9px 18px;border-radius:30px;font-weight:600;font-size:14px;color:var(--fonce)}
+.faq-item{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 22px;margin-bottom:14px}
+.faq-item h3{font-size:16px;margin-bottom:8px;color:var(--fonce)}
+.faq-item p{font-size:15px;color:#55585f}
+.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:38px 30px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
 .contact-box h2{color:#fff}
 .contact-box p{color:#d9d7cf}
-.contact-box .infos{font-size:16px;line-height:2}
+.contact-box .infos{font-size:16px;line-height:2;margin-top:18px}
 .contact-box .infos b{color:var(--accent2)}
-footer{background:var(--fonce);color:#b9b7ae;padding:26px 0;font-size:14px;margin-top:0}
+.form{display:grid;gap:12px}
+.form label{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2)}
+.form input,.form textarea{width:100%;padding:13px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:15px}
+.form input::placeholder,.form textarea::placeholder{color:#b9b7ae}
+.form .btn{justify-self:start}
+footer{background:var(--fonce);color:#b9b7ae;padding:34px 0;font-size:14px}
+footer .pied{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer nav a{color:#b9b7ae}
+footer nav a:hover{color:var(--accent2)}
+::selection{background:var(--accent);color:var(--suraccent)}
+.btn{transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.carte{transition:transform .25s,box-shadow .25s}
+.carte:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.09)}
+.carte ul{list-style:none;margin-top:12px}
+.carte ul li{font-size:14px;color:#55585f;padding:7px 0 7px 20px;position:relative;border-top:1px solid #efede7}
+.carte ul li::before{content:'';position:absolute;left:2px;top:14px;width:7px;height:7px;background:var(--accent);transform:rotate(45deg)}
+.gal figure img{transition:transform .4s}
+.gal figure:hover img{transform:scale(1.04)}
+.etape{border-top:4px solid var(--accent)}
+.faq-item h3{border-left:4px solid var(--accent);padding-left:12px}
+.check{list-style:none;margin-top:16px}
+.check li{padding:9px 0 9px 26px;position:relative;color:#44474e;font-size:15px;border-bottom:1px solid #e7e4db}
+.check li::before{content:'';position:absolute;left:2px;top:16px;width:8px;height:8px;background:var(--accent);transform:rotate(45deg)}
+.hero .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.hero .chip{border:1px solid rgba(255,255,255,.4);color:#fff;padding:7px 15px;border-radius:30px;font-size:13px;font-weight:600}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:1;color:#fff;font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.85;animation:cue 2s infinite}
+@keyframes cue{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+.bande-cta{background:var(--fonce);color:#fff}
+.bande-cta .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:40px 0}
+.bande-cta h2{color:#fff;margin-bottom:6px}
+.bande-cta p{color:#d9d7cf;max-width:560px}
+.form select{width:100%;padding:13px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:15px}
+.form select option{color:#22252a}
+.form input:focus,.form textarea:focus,.form select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.phrase{background:#fff;text-align:center}
+.phrase p{font-size:clamp(22px,3.6vw,32px);font-weight:800;color:var(--fonce);line-height:1.35;max-width:820px;margin:0 auto}
+.phrase p em{font-style:normal;color:var(--accent)}
+.phrase span{display:block;margin-top:14px;color:var(--accent);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+table.vue{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e4e1da;border-radius:12px;overflow:hidden}
+table.vue th{background:var(--fonce);color:#fff;text-align:left;padding:14px 18px;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+table.vue td{padding:13px 18px;font-size:15px;color:#55585f;border-top:1px solid #efede7}
+table.vue td:first-child{font-weight:700;color:var(--fonce);white-space:nowrap}
+table.vue tr:hover td{background:#faf9f5}
+.approche-txt{max-width:820px}
+.approche-txt p{color:#44474e;font-size:16px;margin-bottom:16px}
+.conseils{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.conseil{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:26px 22px}
+.conseil h3{font-size:16px;margin-bottom:8px;color:var(--fonce)}
+.conseil p{font-size:15px;color:#55585f}
 .rev{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
 .rev.vu{opacity:1;transform:none}
-@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 0 36px}.hero img{height:240px}.contact-box{grid-template-columns:1fr}nav a{font-size:13px}}
+@media(max-width:900px){.conseils{grid-template-columns:1fr}}
+@media(max-width:760px){.hero{min-height:86vh}.hero-in{padding:60px 0}.apropos{grid-template-columns:1fr}.apropos img{height:250px}.contact-box{grid-template-columns:1fr}nav a{font-size:13px}section{padding:48px 0}.bande-cta .wrap{padding:32px 0}}
+@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.cue{animation:none}html{scroll-behavior:auto}}
+@media print{header,#loader,.cue,.bande-cta,.form{display:none}.hero{min-height:auto;background:none;color:#222}.hero::before{display:none}}
 </style>
 </head>
 <body>
 <div id="loader"><img src="photos/logo.jpg" alt="Maçonnerie JCL Inc"><p>Maçonnerie JCL Inc</p><span>Maçonnerie — Vaudreuil-Dorion</span><div class="barre"><i></i></div></div>
 <header><div class="wrap haut">
 <a class="logo" href="#"><img src="photos/logo.jpg" alt="Maçonnerie JCL Inc"><span><b>Maçonnerie JCL Inc</b><small>Vaudreuil-Dorion</small></span></a>
-<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a><a class="tel-top" href="https://www.instagram.com/maconneriejcl.inc/">Instagram</a></nav>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="tel-top" href="https://www.instagram.com/maconneriejcl.inc/">Instagram</a></nav>
 </div></header>
 <div class="hero"><div class="wrap hero-in">
-<div>
 <span class="badge">Maçonnerie — Vaudreuil-Dorion</span>
 <h1>Votre maçonnerie, <em>remise à neuf</em></h1>
 <p>Maçonnerie JCL Inc restaure et rejoint vos murs de briques, de blocs et de pierres à Vaudreuil-Dorion et environs — un travail propre qui redonne des années à votre bâtiment.</p>
-<div class="cta"><a class="btn btn-a" href="https://www.instagram.com/maconneriejcl.inc/">Écrivez-nous sur Instagram</a><a class="btn btn-b" href="#services">Voir nos services</a></div>
-</div>
-<img src="photos/photo1.jpg" alt="Maçonnerie JCL Inc">
-</div></div>
+<div class="cta"><a class="btn btn-a" href="https://www.instagram.com/maconneriejcl.inc/">Écrivez-nous sur Instagram</a><a class="btn btn-b" href="#contact">Demander une évaluation</a></div>
+<div class="chips"><span class="chip">Rejointement de briques</span>
+<span class="chip">Rejointement de blocs</span>
+<span class="chip">Restauration de façades</span>
+<span class="chip">Cheminées</span>
+<span class="chip">Pavé uni et balcons</span>
+<span class="chip">Crépi et nettoyage</span></div>
+<p style="margin-top:26px;font-size:15px;color:#d9d7cf">Rejointement, restauration de façades, cheminées et crépi : on refait les joints avant que l'eau fasse ses dommages. Envoyez-nous une photo de votre mur — la première évaluation commence là.</p>
+</div><span class="cue">Défiler</span></div>
 <div class="bande"><div class="wrap"><b>Rejointement de briques et blocs</b>
 <b>Restauration de façades</b>
 <b>Cheminées et crépi</b>
 <b>Vaudreuil-Dorion et environs</b>
 </div></div>
-<section id="services"><div class="wrap">
-<h2>Nos services</h2>
-<p class="sous">De la petite réparation à la restauration complète, on s'occupe de votre maçonnerie.</p>
-<div class="grille"><div class="carte rev"><h3>Rejointement de briques</h3><p>Joints de mortier refaits pour stopper les infiltrations et solidifier vos murs.</p></div><div class="carte rev"><h3>Rejointement de blocs</h3><p>Blocs de béton rejointés proprement, résidentiel et institutionnel.</p></div><div class="carte rev"><h3>Restauration de façades</h3><p>Façades de pierres et de briques restaurées, du nettoyage au rebriquetage.</p></div><div class="carte rev"><h3>Cheminées</h3><p>Rejointement et restauration complète de cheminées.</p></div><div class="carte rev"><h3>Pavé uni et balcons</h3><p>Réparation de pavés unis et rénovation de balcons avant et arrière.</p></div><div class="carte rev"><h3>Crépi et nettoyage</h3><p>Restauration de crépi et nettoyage de briques pour un coup d'œil renouvelé.</p></div></div>
+<section class="phrase"><div class="wrap">
+<p>Votre maçonnerie, <em>remise à neuf</em></p>
+<span>Maçonnerie JCL Inc — Vaudreuil-Dorion</span>
 </div></section>
-<section id="realisations" class="fond-alt"><div class="wrap">
-<h2>Nos chantiers, en images</h2>
-<p class="sous">Des photos tirées de nos travaux récents et de nos réseaux sociaux.</p>
-<div class="gal"><img class="rev" src="photos/photo2.jpg" alt="Maçonnerie JCL Inc">
+<section id="apropos"><div class="wrap">
+<div class="apropos">
 <img class="rev" src="photos/photo3.jpg" alt="Maçonnerie JCL Inc">
-<img class="rev" src="photos/photo4.jpg" alt="Maçonnerie JCL Inc">
-<img class="rev" src="photos/photo5.jpg" alt="Maçonnerie JCL Inc"></div>
-</div></section>
-<section id="contact"><div class="wrap">
-<div class="contact-box">
-<div><h2>Demandez une évaluation</h2><p>Des joints qui s'effritent ou une façade à restaurer? Écrivez-nous sur Instagram avec une photo — on vous dit ce qu'il en est.</p><div class="cta" style="margin-top:18px"><a class="btn btn-a" href="https://www.instagram.com/maconneriejcl.inc/">Écrivez-nous sur Instagram</a></div></div>
-<div class="infos">Instagram : <b>@maconneriejcl.inc</b><br>Secteur : <b>Vaudreuil-Dorion et environs</b></div>
+<div>
+<h2>À propos</h2>
+<p>Maçonnerie JCL Inc, à Vaudreuil-Dorion, redonne des années de vie aux murs de briques, de blocs et de pierres.</p>
+<p>Rejointement, restauration de façades, cheminées et crépi : de la petite réparation à la restauration complète, résidentiel comme institutionnel, chaque chantier est fait proprement.</p>
+<p>Un joint refait à temps, c'est une infiltration évitée et un bâtiment protégé pour longtemps.</p>
+<ul class="check"><li>Rejointement de briques et blocs</li>
+<li>Restauration de façades</li>
+<li>Cheminées et crépi</li>
+<li>Vaudreuil-Dorion et environs</li></ul>
+</div>
 </div>
 </div></section>
-<footer><div class="wrap">Maçonnerie JCL Inc — Vaudreuil-Dorion. Site de démonstration préparé pour l'entreprise.</div></footer>
+<section id="services" class="fond-alt"><div class="wrap">
+<h2>Nos services</h2>
+<p class="sous">De la petite réparation à la restauration complète, on s'occupe de votre maçonnerie.</p>
+<div class="grille"><div class="carte rev"><h3>Rejointement de briques</h3><p>Joints de mortier refaits pour stopper les infiltrations et solidifier vos murs. On enlève le mortier friable et on refait les joints proprement, à la bonne profondeur.</p><ul><li>Mortier friable enlevé proprement</li><li>Joints refaits à la bonne profondeur</li><li>Stoppe les infiltrations</li></ul></div>
+<div class="carte rev"><h3>Rejointement de blocs</h3><p>Blocs de béton rejointés proprement, résidentiel et institutionnel. Une finition uniforme qui protège le bâtiment pour des années.</p><ul><li>Résidentiel et institutionnel</li><li>Finition uniforme</li><li>Protection pour des années</li></ul></div>
+<div class="carte rev"><h3>Restauration de façades</h3><p>Façades de pierres et de briques restaurées, du nettoyage au rebriquetage. On redonne son allure d'origine à votre bâtiment, brique par brique.</p><ul><li>Nettoyage et rebriquetage</li><li>Pierres et briques restaurées</li><li>L'allure d'origine retrouvée</li></ul></div>
+<div class="carte rev"><h3>Cheminées</h3><p>Rejointement et restauration complète de cheminées. Couronnement, joints et briques endommagées : on remet la cheminée en état, solide et sécuritaire.</p><ul><li>Rejointement et couronnement</li><li>Briques endommagées remplacées</li><li>Cheminée solide et sécuritaire</li></ul></div>
+<div class="carte rev"><h3>Pavé uni et balcons</h3><p>Réparation de pavés unis et rénovation de balcons avant et arrière. On remet les surfaces de niveau et on refait les joints pour un résultat net.</p><ul><li>Pavés remis de niveau</li><li>Balcons avant et arrière</li><li>Joints refaits, résultat net</li></ul></div>
+<div class="carte rev"><h3>Crépi et nettoyage</h3><p>Restauration de crépi et nettoyage de briques pour un coup d'œil renouvelé. On répare les sections fissurées et on uniformise la finition.</p><ul><li>Crépi fissuré réparé</li><li>Nettoyage de briques</li><li>Finition uniformisée</li></ul></div></div>
+</div></section>
+<section id="coupdoeil"><div class="wrap"><h2>Nos services en un coup d'œil</h2><table class="vue"><tr><th>Service</th><th>Idéal pour</th></tr><tr><td>Rejointement de briques</td><td>Joints qui s'effritent</td></tr>
+<tr><td>Rejointement de blocs</td><td>Murs de blocs à protéger</td></tr>
+<tr><td>Restauration de façades</td><td>Façades à restaurer au complet</td></tr>
+<tr><td>Cheminées</td><td>Cheminées à remettre en état</td></tr>
+<tr><td>Pavé uni et balcons</td><td>Balcons et pavés fatigués</td></tr>
+<tr><td>Crépi et nettoyage</td><td>Un coup d'œil renouvelé</td></tr></table></div></section>
+<section id="avantages"><div class="wrap">
+<h2>Pourquoi nous choisir</h2>
+<p class="sous">Ce qui fait la différence, projet après projet.</p>
+<div class="grille"><div class="carte rev"><h3>Évaluation à partir d'une photo</h3><p>Envoyez-nous une photo de votre mur sur Instagram : on vous dit franchement ce qu'il en est avant même de se déplacer.</p><ul><li>Un avis franc dès la photo</li><li>Avant même le déplacement</li></ul></div>
+<div class="carte rev"><h3>Petites et grosses jobs</h3><p>De la petite réparation au rejointement complet d'une façade, chaque chantier reçoit le même soin et la même finition propre.</p><ul><li>Réparations et restaurations complètes</li><li>Le même soin pour chaque chantier</li></ul></div>
+<div class="carte rev"><h3>Résidentiel et institutionnel</h3><p>Maisons, condos et bâtiments institutionnels : les techniques et les matériaux s'adaptent à chaque type de bâtiment.</p><ul><li>Maisons, condos et institutions</li><li>Techniques adaptées au bâtiment</li></ul></div>
+<div class="carte rev"><h3>On règle le problème à la source</h3><p>Un joint qui s'effrite laisse entrer l'eau, et l'eau fait le reste des dommages. On refait les joints pour stopper les infiltrations, pas juste pour l'apparence.</p><ul><li>Joints refaits à la bonne profondeur</li><li>Les infiltrations stoppées à la source</li></ul></div></div>
+</div></section>
+<section id="approche"><div class="wrap"><div class="approche-txt"><h2>Notre approche, réparer pour longtemps</h2><p>On commence par regarder l'état réel de votre maçonnerie — souvent à partir d'une simple photo. Si un rejointement suffit, on vous le dit; si le problème est plus profond, on vous l'explique aussi. Pas de travaux inutiles, pas de surprises.</p><p>Sur le chantier, le mortier endommagé est enlevé à la bonne profondeur avant de refaire les joints : c'est ce qui fait la différence entre un rejointement qui tient vingt ans et un qui s'écaille en deux hivers. Le chantier est nettoyé et le résultat vérifié avec vous.</p><p>De Vaudreuil-Dorion aux municipalités de Vaudreuil-Soulanges, on prend les chantiers résidentiels et institutionnels, petits et grands. Envoyez-nous une photo de votre mur sur Instagram : la première évaluation commence là.</p></div></div></section>
+<section id="realisations" class="fond-alt"><div class="wrap">
+<h2>Nos réalisations, en images</h2>
+<p class="sous">Des photos tirées de nos travaux récents et de nos réseaux sociaux.</p>
+<div class="gal"><figure class="rev"><img src="photos/photo1.jpg" alt="Maçonnerie JCL Inc"><figcaption>Rejointement de briques</figcaption></figure>
+<figure class="rev"><img src="photos/photo2.jpg" alt="Maçonnerie JCL Inc"><figcaption>Restauration de façade</figcaption></figure>
+<figure class="rev"><img src="photos/photo3.jpg" alt="Maçonnerie JCL Inc"><figcaption>Cheminée restaurée</figcaption></figure>
+<figure class="rev"><img src="photos/photo4.jpg" alt="Maçonnerie JCL Inc"><figcaption>Joints refaits proprement</figcaption></figure>
+<figure class="rev"><img src="photos/photo5.jpg" alt="Maçonnerie JCL Inc"><figcaption>Travaux récents</figcaption></figure></div>
+</div></section>
+<section id="processus"><div class="wrap">
+<h2>Comment ça fonctionne</h2>
+<p class="sous">Un déroulement simple, du premier contact au résultat final.</p>
+<div class="etapes"><div class="etape rev"><div class="num">1</div><h3>Envoyez une photo</h3><p>Écrivez-nous sur Instagram avec une photo de votre mur, de votre façade ou de votre cheminée.</p></div>
+<div class="etape rev"><div class="num">2</div><h3>Évaluation</h3><p>On vous dit ce qu'il en est — réparation, rejointement ou restauration — et on planifie les travaux nécessaires.</p></div>
+<div class="etape rev"><div class="num">3</div><h3>Travaux</h3><p>Rejointement, restauration ou réparation : on exécute proprement, en protégeant ce qui entoure le chantier.</p></div>
+<div class="etape rev"><div class="num">4</div><h3>Finition et nettoyage</h3><p>On termine les joints, on nettoie le chantier et on vérifie le résultat final avec vous.</p></div></div>
+</div></section>
+<section id="zones" class="fond-alt"><div class="wrap">
+<h2>Zones desservies</h2>
+<p class="sous">Maçonnerie JCL Inc dessert Vaudreuil-Dorion et les municipalités de Vaudreuil-Soulanges et de l'ouest de Montréal.</p>
+<div class="zones"><span class="zone">Vaudreuil-Dorion</span>
+<span class="zone">L'Île-Perrot</span>
+<span class="zone">Pincourt</span>
+<span class="zone">Saint-Lazare</span>
+<span class="zone">Hudson</span>
+<span class="zone">Rigaud</span>
+<span class="zone">Les Cèdres</span></div>
+<p style="margin-top:22px;color:#44474e;max-width:720px">Votre bâtiment est dans une municipalité voisine de Vaudreuil-Soulanges ou dans l'ouest de l'île de Montréal? Envoyez-nous une photo sur Instagram : selon le chantier, on se déplace au-delà de notre secteur habituel.</p>
+</div></section>
+<section id="faq"><div class="wrap">
+<h2>Questions fréquentes</h2>
+<p class="sous">Les réponses aux questions qu'on nous pose le plus souvent.</p>
+<div class="faq-item rev"><h3>Les joints de ma brique s'effritent, c'est grave?</h3><p>C'est le signe qu'un rejointement s'en vient. Des joints friables laissent entrer l'eau, qui endommage la brique et la structure avec le temps. Mieux vaut agir avant les infiltrations.</p></div>
+<div class="faq-item rev"><h3>Faites-vous les petites réparations?</h3><p>Oui. De la petite réparation à la restauration complète d'une façade, on prend les chantiers de toutes tailles, résidentiels et institutionnels.</p></div>
+<div class="faq-item rev"><h3>Vous occupez-vous des cheminées?</h3><p>Oui : rejointement, couronnement et restauration complète de cheminées de briques et de pierres.</p></div>
+<div class="faq-item rev"><h3>Comment obtenir une évaluation?</h3><p>Écrivez-nous sur Instagram avec une photo de la zone à réparer : on vous dit ce qu'il en est et on planifie la suite.</p></div>
+</div></section>
+<section id="conseils" class="fond-alt"><div class="wrap">
+<h2>Conseils pour votre maçonnerie</h2>
+<p class="sous">Des réponses pratiques, tirées de notre métier.</p>
+<div class="conseils"><div class="conseil rev"><h3>Surveillez vos joints</h3><p>Le mortier qui s'effrite ou qui se creuse est le premier signe d'usure. Un rejointement fait à temps coûte bien moins cher que les réparations d'infiltration qu'il prévient.</p></div>
+<div class="conseil rev"><h3>L'eau est l'ennemie</h3><p>La plupart des dommages de maçonnerie commencent par l'eau qui entre par un joint ouvert, gèle et fait éclater la brique. Garder les joints pleins et sains, c'est protéger tout le mur.</p></div>
+<div class="conseil rev"><h3>Vérifiez vos cheminées</h3><p>Le couronnement fissuré et les joints ouverts d'une cheminée laissent entrer l'eau directement dans la structure. Une inspection visuelle chaque printemps vous évite des réparations beaucoup plus lourdes.</p></div>
+<div class="conseil rev"><h3>Le crépi fissuré laisse entrer l'eau</h3><p>Une fissure dans le crépi n'est pas qu'esthétique : elle laisse l'humidité entrer derrière la surface. La réparer tôt protège le mur et garde la finition uniforme plus longtemps.</p></div></div>
+</div></section>
+<div class="bande-cta"><div class="wrap">
+<div><h2>Demandez une évaluation</h2><p>Des joints qui s'effritent ou une façade à restaurer? Écrivez-nous sur Instagram avec une photo — on vous dit ce qu'il en est.</p></div>
+<a class="btn btn-a" href="https://www.instagram.com/maconneriejcl.inc/">Écrivez-nous sur Instagram</a>
+</div></div>
+<section id="contact"><div class="wrap">
+<div class="contact-box">
+<div><h2>Demandez une évaluation</h2><p>Des joints qui s'effritent ou une façade à restaurer? Écrivez-nous sur Instagram avec une photo — on vous dit ce qu'il en est.</p><div class="cta" style="margin-top:18px"><a class="btn btn-a" href="https://www.instagram.com/maconneriejcl.inc/">Écrivez-nous sur Instagram</a></div>
+<div class="infos">Instagram : <b>@maconneriejcl.inc</b><br>Secteur : <b>Vaudreuil-Dorion et environs</b></div></div>
+<div>
+<h2 style="font-size:22px;margin-bottom:16px">Demande d'évaluation</h2>
+<form class="form" onsubmit="return false">
+<div><label>Nom</label><input type="text" placeholder="Votre nom"></div>
+<div><label>Téléphone</label><input type="tel" placeholder="Votre numéro"></div>
+<div><label>Service souhaité</label><select><option>Choisissez un service...</option>
+<option>Rejointement de briques</option>
+<option>Rejointement de blocs</option>
+<option>Restauration de façades</option>
+<option>Cheminées</option>
+<option>Pavé uni et balcons</option>
+<option>Crépi et nettoyage</option></select></div>
+<div><label>Message</label><textarea rows="4" placeholder="Décrivez votre projet ou votre besoin..."></textarea></div>
+<button class="btn btn-a" type="submit">Envoyer la demande</button>
+</form>
+</div>
+</div>
+</div></section>
+<footer><div class="wrap pied"><span>Maçonnerie JCL Inc. Site de démonstration préparé pour l'entreprise.</span><nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav></div></footer>
 <script>
 window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},900)});
-var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}}) },{threshold:.12});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rev').forEach(function(el){obs.observe(el)});
 </script>
 </body>
