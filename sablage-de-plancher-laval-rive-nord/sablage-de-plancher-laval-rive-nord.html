@@ -153,10 +153,36 @@ footer a:hover{text-decoration:underline}
 @media(max-width:1024px){.etapes{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.avantages{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}
 @media(max-width:640px){.faq details{padding:17px 18px}.etape,.carte,.avantage{padding:22px 18px}h2{font-size:26px}.hero p{font-size:16px}.bande b{font-size:15px}}
 @media print{#loader,header,.hero .cta,.form-visuel,.defile{display:none}.hero{min-height:auto}.hero-bg,.hero-voile{display:none}.hero{color:#111111}body{background:#ffffff}}
+
+/* ===== LOADER ANIMÉ (standard Joey 2026-12-26) ===== */
+#loader{background:radial-gradient(1200px 700px at 50% 38%,color-mix(in srgb,var(--accent) 22%,var(--fonce)),var(--fonce) 62%);overflow:hidden}
+#loader::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 40%,rgba(255,255,255,.05) 50%,transparent 60% 100%);animation:lspin 7s linear infinite}
+#loader.hide{opacity:0;transform:translateY(-100%);transition:transform .65s cubic-bezier(.7,0,.3,1),opacity .65s}
+.l-rings{position:relative;width:118px;height:118px;display:flex;align-items:center;justify-content:center;animation:lpop .7s cubic-bezier(.2,1.4,.4,1) both}
+.l-rings img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);position:relative;z-index:2;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.l-rings .ring{position:absolute;border-radius:50%;inset:0}
+.l-rings .r1{border:2px dashed color-mix(in srgb,var(--accent) 75%,#fff);animation:lspin 5s linear infinite}
+.l-rings .r2{border:2px solid color-mix(in srgb,var(--accent) 55%,transparent);animation:lpulse 1.8s ease-out infinite}
+@keyframes lspin{to{transform:rotate(360deg)}}
+@keyframes lpulse{0%{transform:scale(.86);opacity:.9}100%{transform:scale(1.28);opacity:0}}
+@keyframes lpop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+#loader .l-name{color:#fff;font-weight:800;letter-spacing:1px;font-size:19px;margin:0;animation:lup .6s .25s ease both}
+#loader .l-tag{color:var(--accent2,var(--accent));font-size:12px;letter-spacing:3px;text-transform:uppercase;animation:lup .6s .45s ease both}
+@keyframes lup{0%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.l-bar{width:230px;height:6px;background:rgba(255,255,255,.16);border-radius:6px;overflow:hidden;animation:lup .6s .6s ease both}
+.l-bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#fff));background-size:200% 100%;animation:lcharge 1.5s .15s cubic-bezier(.3,.7,.4,1) forwards,lshimmer 1s linear infinite}
+@keyframes lcharge{to{width:100%}}
+@keyframes lshimmer{0%{background-position:0 0}100%{background-position:200% 0}}
+.l-pct{color:#fff;font-weight:800;font-size:14px;letter-spacing:2px;min-height:18px}
+.l-dots{display:flex;gap:7px}
+.l-dots i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:lbounce 1s infinite}
+.l-dots i:nth-child(2){animation-delay:.15s}
+.l-dots i:nth-child(3){animation-delay:.3s}
+@keyframes lbounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-7px);opacity:1}}
 </style>
 </head>
 <body>
-<div id="loader"><img src="photos/logo.jpg" alt="Sablage De Plancher"><p>Sablage De Plancher</p><span>Planchers de bois franc</span><div class="barre"><i></i></div></div>
+<div id="loader"><div class="l-rings"><i class="ring r1"></i><i class="ring r2"></i><img src="photos/logo.jpg" alt="Sablage De Plancher"></div><p class="l-name">Sablage De Plancher</p><span class="l-tag">Planchers de bois franc</span><div class="l-bar"><i></i></div><div class="l-pct">0%</div><div class="l-dots"><i></i><i></i><i></i></div></div>
 <header><div class="wrap haut">
 <a class="logo" href="#"><img src="photos/logo.jpg" alt="Sablage De Plancher"><span><b>Sablage De Plancher</b><small>Laval — Rive-Nord</small></span></a>
 <nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="tel-top" href="https://www.instagram.com/sablage_de_planchers" target="_blank" rel="noopener">Instagram</a></nav>
@@ -283,6 +309,14 @@ document.querySelectorAll('.rev').forEach(function(el){obs.observe(el)});
 var entete=document.querySelector('header');
 window.addEventListener('scroll',function(){if(window.scrollY>40){entete.classList.add('ombre')}else{entete.classList.remove('ombre')}},{passive:true});
 document.querySelectorAll('.faq details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open){document.querySelectorAll('.faq details').forEach(function(o){if(o!==d){o.open=false}})}})});
+</script>
+
+<script>
+(function(){var L=document.getElementById('loader');if(!L)return;var P=L.querySelector('.l-pct');var t0=null;
+function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1500);if(P)P.textContent=Math.round(p*100)+'%';
+if(p<1){requestAnimationFrame(step)}else{setTimeout(function(){L.classList.add('hide')},180)}}
+window.addEventListener('load',function(){requestAnimationFrame(step)});
+setTimeout(function(){L.classList.add('hide')},3200);})();
 </script>
 </body>
 </html>
