@@ -30,84 +30,250 @@ nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 nav a{color:#eceae4;font-size:14px;font-weight:600}
 nav a:hover{color:var(--accent2)}
 .tel-top{background:var(--accent);padding:10px 16px;border-radius:30px;font-weight:800;color:var(--suraccent)!important}
-.hero{background:var(--fonce);color:#fff}
-.hero-in{padding:56px 0 50px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px;text-transform:uppercase}
-.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin-bottom:16px}
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;color:#fff;background:url('photos/photo1.jpg') center/cover no-repeat}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--fonce) 92%,transparent) 0%,color-mix(in srgb,var(--fonce) 68%,transparent) 60%,color-mix(in srgb,var(--fonce) 30%,transparent) 100%)}
+.hero-in{position:relative;z-index:1;padding:90px 0}
+.badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:18px;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bottom:18px;max-width:640px}
 .hero h1 em{font-style:normal;color:var(--accent2)}
-.hero p{color:#d9d7cf;font-size:17px;max-width:520px;margin-bottom:26px}
+.hero p{color:#e8e6de;font-size:18px;max-width:560px;margin-bottom:30px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent}
+.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent;cursor:pointer}
 .btn-a{background:var(--accent);color:var(--suraccent)}
-.btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-.hero img{border-radius:14px;width:100%;height:340px;object-fit:cover}
-section{padding:56px 0}
-h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:10px;color:var(--fonce)}
-.sous{color:#5c6068;max-width:640px;margin-bottom:30px}
-.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.carte{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 20px}
-.carte h3{font-size:17px;margin-bottom:8px;color:var(--fonce)}
-.carte p{font-size:15px;color:#55585f}
-.fond-alt{background:#fff}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.gal img{width:100%;height:220px;object-fit:cover;border-radius:12px}
+.btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
 .bande{background:var(--accent);color:var(--suraccent)}
 .bande .wrap{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;padding:26px 0}
 .bande b{font-size:16px}
-.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:34px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+section{padding:64px 0}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:10px;color:var(--fonce)}
+.sous{color:#5c6068;max-width:640px;margin-bottom:30px}
+.apropos{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center}
+.apropos img{border-radius:14px;width:100%;height:360px;object-fit:cover}
+.apropos p{color:#44474e;margin-bottom:14px;font-size:16px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.carte{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:26px 22px}
+.carte h3{font-size:17px;margin-bottom:8px;color:var(--fonce)}
+.carte p{font-size:15px;color:#55585f}
+.fond-alt{background:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.gal figure{background:#fff;border-radius:12px;overflow:hidden}
+.gal img{width:100%;height:210px;object-fit:cover}
+.gal figcaption{font-size:14px;color:#55585f;padding:10px 14px 14px}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.etape{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:26px 22px}
+.etape .num{width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--suraccent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-bottom:14px}
+.etape h3{font-size:16px;margin-bottom:8px;color:var(--fonce)}
+.etape p{font-size:15px;color:#55585f}
+.zones{display:flex;gap:10px;flex-wrap:wrap}
+.zone{background:#fff;border:1px solid #e4e1da;padding:9px 18px;border-radius:30px;font-weight:600;font-size:14px;color:var(--fonce)}
+.faq-item{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 22px;margin-bottom:14px}
+.faq-item h3{font-size:16px;margin-bottom:8px;color:var(--fonce)}
+.faq-item p{font-size:15px;color:#55585f}
+.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:38px 30px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
 .contact-box h2{color:#fff}
 .contact-box p{color:#d9d7cf}
-.contact-box .infos{font-size:16px;line-height:2}
+.contact-box .infos{font-size:16px;line-height:2;margin-top:18px}
 .contact-box .infos b{color:var(--accent2)}
-footer{background:var(--fonce);color:#b9b7ae;padding:26px 0;font-size:14px;margin-top:0}
+.form{display:grid;gap:12px}
+.form label{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2)}
+.form input,.form textarea{width:100%;padding:13px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:15px}
+.form input::placeholder,.form textarea::placeholder{color:#b9b7ae}
+.form .btn{justify-self:start}
+footer{background:var(--fonce);color:#b9b7ae;padding:34px 0;font-size:14px}
+footer .pied{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer nav a{color:#b9b7ae}
+footer nav a:hover{color:var(--accent2)}
+::selection{background:var(--accent);color:var(--suraccent)}
+.btn{transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.carte{transition:transform .25s,box-shadow .25s}
+.carte:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.09)}
+.carte ul{list-style:none;margin-top:12px}
+.carte ul li{font-size:14px;color:#55585f;padding:7px 0 7px 20px;position:relative;border-top:1px solid #efede7}
+.carte ul li::before{content:'';position:absolute;left:2px;top:14px;width:7px;height:7px;background:var(--accent);transform:rotate(45deg)}
+.gal figure img{transition:transform .4s}
+.gal figure:hover img{transform:scale(1.04)}
+.etape{border-top:4px solid var(--accent)}
+.faq-item h3{border-left:4px solid var(--accent);padding-left:12px}
+.check{list-style:none;margin-top:16px}
+.check li{padding:9px 0 9px 26px;position:relative;color:#44474e;font-size:15px;border-bottom:1px solid #e7e4db}
+.check li::before{content:'';position:absolute;left:2px;top:16px;width:8px;height:8px;background:var(--accent);transform:rotate(45deg)}
+.hero .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.hero .chip{border:1px solid rgba(255,255,255,.4);color:#fff;padding:7px 15px;border-radius:30px;font-size:13px;font-weight:600}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:1;color:#fff;font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.85;animation:cue 2s infinite}
+@keyframes cue{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+.bande-cta{background:var(--fonce);color:#fff}
+.bande-cta .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:40px 0}
+.bande-cta h2{color:#fff;margin-bottom:6px}
+.bande-cta p{color:#d9d7cf;max-width:560px}
+.form select{width:100%;padding:13px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:15px}
+.form select option{color:#22252a}
+.form input:focus,.form textarea:focus,.form select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.phrase{background:#fff;text-align:center}
+.phrase p{font-size:clamp(22px,3.6vw,32px);font-weight:800;color:var(--fonce);line-height:1.35;max-width:820px;margin:0 auto}
+.phrase p em{font-style:normal;color:var(--accent)}
+.phrase span{display:block;margin-top:14px;color:var(--accent);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+table.vue{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e4e1da;border-radius:12px;overflow:hidden}
+table.vue th{background:var(--fonce);color:#fff;text-align:left;padding:14px 18px;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+table.vue td{padding:13px 18px;font-size:15px;color:#55585f;border-top:1px solid #efede7}
+table.vue td:first-child{font-weight:700;color:var(--fonce);white-space:nowrap}
+table.vue tr:hover td{background:#faf9f5}
+.approche-txt{max-width:820px}
+.approche-txt p{color:#44474e;font-size:16px;margin-bottom:16px}
+.conseils{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.conseil{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:26px 22px}
+.conseil h3{font-size:16px;margin-bottom:8px;color:var(--fonce)}
+.conseil p{font-size:15px;color:#55585f}
 .rev{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
 .rev.vu{opacity:1;transform:none}
-@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 0 36px}.hero img{height:240px}.contact-box{grid-template-columns:1fr}nav a{font-size:13px}}
+@media(max-width:900px){.conseils{grid-template-columns:1fr}}
+@media(max-width:760px){.hero{min-height:86vh}.hero-in{padding:60px 0}.apropos{grid-template-columns:1fr}.apropos img{height:250px}.contact-box{grid-template-columns:1fr}nav a{font-size:13px}section{padding:48px 0}.bande-cta .wrap{padding:32px 0}}
+@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.cue{animation:none}html{scroll-behavior:auto}}
+@media print{header,#loader,.cue,.bande-cta,.form{display:none}.hero{min-height:auto;background:none;color:#222}.hero::before{display:none}}
 </style>
 </head>
 <body>
 <div id="loader"><img src="photos/logo.jpg" alt="Asphalte TMS"><p>Asphalte TMS</p><span>Asphalte et pavé-uni — Montréal</span><div class="barre"><i></i></div></div>
 <header><div class="wrap haut">
 <a class="logo" href="#"><img src="photos/logo.jpg" alt="Asphalte TMS"><span><b>Asphalte TMS</b><small>Montréal</small></span></a>
-<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a><a class="tel-top" href="tel:+15144942151">514-494-2151</a></nav>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="tel-top" href="tel:+15144942151">514-494-2151</a></nav>
 </div></header>
 <div class="hero"><div class="wrap hero-in">
-<div>
 <span class="badge">Asphalte et pavé-uni — Montréal</span>
 <h1>Une entrée qui a <em>fière allure</em>, pour longtemps</h1>
 <p>Asphalte TMS réalise vos travaux d'asphalte, de pavé-uni, d'excavation et de béton à Montréal : une base solide, une finition propre, un résultat durable.</p>
-<div class="cta"><a class="btn btn-a" href="tel:+15144942151">Appeler le 514-494-2151</a><a class="btn btn-b" href="#services">Voir nos services</a></div>
-</div>
-<img src="photos/photo1.jpg" alt="Asphalte TMS">
-</div></div>
+<div class="cta"><a class="btn btn-a" href="tel:+15144942151">Appeler le 514-494-2151</a><a class="btn btn-b" href="#contact">Demander une soumission</a></div>
+<div class="chips"><span class="chip">Asphaltage</span>
+<span class="chip">Pavé-uni</span>
+<span class="chip">Excavation</span>
+<span class="chip">Béton</span>
+<span class="chip">Réparations</span>
+<span class="chip">Murets et bordures</span></div>
+<p style="margin-top:26px;font-size:15px;color:#d9d7cf">Estimation gratuite, une seule équipe de l'excavation à la finition, et des surfaces pensées pour traverser nos hivers : voilà comment on travaille, projet après projet, à Montréal et sur les deux rives. Entrées, stationnements, pavé-uni, dalles de béton et réparations : si ça se roule ou se marche dehors, on s'en occupe.</p>
+</div><span class="cue">Défiler</span></div>
 <div class="bande"><div class="wrap"><b>Estimation gratuite</b>
 <b>Asphalte et pavé-uni</b>
 <b>Excavation</b>
 <b>Montréal et environs</b>
 </div></div>
-<section id="services"><div class="wrap">
-<h2>Nos services</h2>
-<p class="sous">De l'excavation à la finition, on s'occupe de tout votre projet extérieur.</p>
-<div class="grille"><div class="carte rev"><h3>Asphaltage</h3><p>Entrées, stationnements et surfaces en asphalte, résidentiel et commercial.</p></div><div class="carte rev"><h3>Pavé-uni</h3><p>Pose de pavé-uni : entrées, trottoirs, terrasses et contours de piscine.</p></div><div class="carte rev"><h3>Excavation</h3><p>Excavation et préparation de terrain avant vos travaux.</p></div><div class="carte rev"><h3>Béton</h3><p>Dalles, trottoirs et ouvrages de béton bien finis.</p></div><div class="carte rev"><h3>Réparations</h3><p>Réparation de surfaces endommagées, fissures et affaissements.</p></div><div class="carte rev"><h3>Murets et bordures</h3><p>Murets décoratifs et bordures pour finir le projet en beauté.</p></div></div>
+<section class="phrase"><div class="wrap">
+<p>Une entrée qui a <em>fière allure</em>, pour longtemps</p>
+<span>Asphalte TMS — Montréal</span>
 </div></section>
-<section id="realisations" class="fond-alt"><div class="wrap">
-<h2>Nos chantiers, en images</h2>
-<p class="sous">Des photos tirées de nos projets récents et de nos réseaux sociaux.</p>
-<div class="gal"><img class="rev" src="photos/photo2.jpg" alt="Asphalte TMS">
+<section id="apropos"><div class="wrap">
+<div class="apropos">
 <img class="rev" src="photos/photo3.jpg" alt="Asphalte TMS">
-<img class="rev" src="photos/photo4.jpg" alt="Asphalte TMS">
-<img class="rev" src="photos/photo5.jpg" alt="Asphalte TMS"></div>
-</div></section>
-<section id="contact"><div class="wrap">
-<div class="contact-box">
-<div><h2>Demandez une estimation</h2><p>Une entrée à refaire ou un projet de pavé-uni? Appelez-nous — l'estimation est gratuite.</p><div class="cta" style="margin-top:18px"><a class="btn btn-a" href="tel:+15144942151">Appeler le 514-494-2151</a></div></div>
-<div class="infos">Téléphone : <b>514-494-2151</b><br>Courriel : <b>asphaltetms@hotmail.com</b><br>Secteur : <b>Montréal et environs</b></div>
+<div>
+<h2>À propos</h2>
+<p>Asphalte TMS réalise vos travaux d'asphalte, de pavé-uni, d'excavation et de béton à Montréal, pour les particuliers comme pour les commerces.</p>
+<p>De l'excavation à la finition, la même équipe s'occupe de tout votre projet extérieur : pas de sous-traitants qui se renvoient la balle.</p>
+<p>Le résultat : une base solide, une finition propre et des surfaces pensées pour traverser nos hivers.</p>
+<ul class="check"><li>Estimation gratuite</li>
+<li>Asphalte et pavé-uni</li>
+<li>Excavation</li>
+<li>Montréal et environs</li></ul>
+</div>
 </div>
 </div></section>
-<footer><div class="wrap">Asphalte TMS — Montréal. Site de démonstration préparé pour l'entreprise.</div></footer>
+<section id="services" class="fond-alt"><div class="wrap">
+<h2>Nos services</h2>
+<p class="sous">De l'excavation à la finition, on s'occupe de tout votre projet extérieur.</p>
+<div class="grille"><div class="carte rev"><h3>Asphaltage</h3><p>Entrées, stationnements et surfaces en asphalte, résidentiel et commercial. Une pose sur une base bien préparée, pour une surface droite qui dure.</p><ul><li>Entrées et stationnements</li><li>Résidentiel et commercial</li><li>Pose sur base préparée</li></ul></div>
+<div class="carte rev"><h3>Pavé-uni</h3><p>Pose de pavé-uni : entrées, trottoirs, terrasses et contours de piscine. Des motifs et des couleurs qui rehaussent l'allure de votre propriété.</p><ul><li>Entrées, trottoirs et terrasses</li><li>Contours de piscine</li><li>Motifs et couleurs variés</li></ul></div>
+<div class="carte rev"><h3>Excavation</h3><p>Excavation et préparation de terrain avant vos travaux. On creuse, on nivelle et on compacte pour partir le projet sur des bases solides.</p><ul><li>Préparation de terrain</li><li>Nivellement et compaction</li><li>La base avant vos travaux</li></ul></div>
+<div class="carte rev"><h3>Béton</h3><p>Dalles, trottoirs et ouvrages de béton bien finis. Un coffrage précis et une finition propre, pour un résultat net et durable.</p><ul><li>Dalles et trottoirs</li><li>Ouvrages de béton finis propres</li><li>Coffrage précis</li></ul></div>
+<div class="carte rev"><h3>Réparations</h3><p>Réparation de surfaces endommagées, fissures et affaissements. On corrige le problème à la source pour éviter qu'il revienne l'année suivante.</p><ul><li>Fissures et affaissements</li><li>Correction à la source</li><li>Surfaces remises de niveau</li></ul></div>
+<div class="carte rev"><h3>Murets et bordures</h3><p>Murets décoratifs et bordures pour finir le projet en beauté. La touche finale qui structure vos plates-bandes et vos allées.</p><ul><li>Murets décoratifs</li><li>Bordures d'allées et de plates-bandes</li><li>La finition qui structure le terrain</li></ul></div></div>
+</div></section>
+<section id="coupdoeil"><div class="wrap"><h2>Nos services en un coup d'œil</h2><table class="vue"><tr><th>Service</th><th>Idéal pour</th></tr><tr><td>Asphaltage</td><td>Entrées et stationnements neufs</td></tr>
+<tr><td>Pavé-uni</td><td>Allées, terrasses et piscines</td></tr>
+<tr><td>Excavation</td><td>Avant tout projet de surface</td></tr>
+<tr><td>Béton</td><td>Dalles et trottoirs durables</td></tr>
+<tr><td>Réparations</td><td>Fissures et affaissements</td></tr>
+<tr><td>Murets et bordures</td><td>La touche finale du terrain</td></tr></table></div></section>
+<section id="avantages"><div class="wrap">
+<h2>Pourquoi nous choisir</h2>
+<p class="sous">Ce qui fait la différence, projet après projet.</p>
+<div class="grille"><div class="carte rev"><h3>Estimation gratuite</h3><p>Appelez-nous pour votre projet : l'estimation est gratuite et sans engagement. Vous savez où vous vous en allez avant de décider.</p><ul><li>Estimation sur place, sans frais</li><li>Aucun engagement de votre part</li></ul></div>
+<div class="carte rev"><h3>Tout sous un même toit</h3><p>Excavation, pose et finition par la même équipe. Un seul interlocuteur du début à la fin du chantier, sans perte d'information.</p><ul><li>Excavation, pose et finition</li><li>Un seul interlocuteur du début à la fin</li></ul></div>
+<div class="carte rev"><h3>Résidentiel et commercial</h3><p>Entrées de maison, stationnements de commerces et surfaces de toutes tailles : l'équipement et l'expérience s'adaptent à votre projet.</p><ul><li>Entrées de maisons et commerces</li><li>Stationnements de toutes tailles</li></ul></div>
+<div class="carte rev"><h3>Base solide, finition propre</h3><p>On ne saute pas l'étape de la préparation : c'est elle qui décide si votre surface reste belle dans cinq ans ou si elle s'affaisse.</p><ul><li>Préparation qui tient des années</li><li>Finition propre, sans raccourcis</li></ul></div></div>
+</div></section>
+<section id="approche"><div class="wrap"><div class="approche-txt"><h2>Notre approche, de la base à la finition</h2><p>Chaque projet commence par une estimation gratuite sur place : on prend les mesures, on regarde l'état du terrain et on vous explique ce qu'il faut faire — et ce qu'il ne faut pas faire. Pas de surprises en cours de chantier.</p><p>Le jour des travaux, on suit toujours le même ordre : excavation et préparation de la base, compaction, puis pose du revêtement et finition. C'est cette discipline-là qui fait qu'une surface reste droite et belle des années, au lieu de s'affaisser au premier hiver.</p><p>Résidentiel ou commercial, petit trottoir ou grand stationnement : la méthode reste la même, seule l'échelle change. Appelez-nous pour une estimation gratuite — on passe chez vous, on mesure, et on vous dit franchement ce que votre projet demande.</p></div></div></section>
+<section id="realisations" class="fond-alt"><div class="wrap">
+<h2>Nos réalisations, en images</h2>
+<p class="sous">Des photos tirées de nos projets récents et de nos réseaux sociaux.</p>
+<div class="gal"><figure class="rev"><img src="photos/photo1.jpg" alt="Asphalte TMS"><figcaption>Entrée en asphalte récente</figcaption></figure>
+<figure class="rev"><img src="photos/photo2.jpg" alt="Asphalte TMS"><figcaption>Pavé-uni et bordures</figcaption></figure>
+<figure class="rev"><img src="photos/photo3.jpg" alt="Asphalte TMS"><figcaption>Travaux d'excavation</figcaption></figure>
+<figure class="rev"><img src="photos/photo4.jpg" alt="Asphalte TMS"><figcaption>Dalle et trottoir de béton</figcaption></figure>
+<figure class="rev"><img src="photos/photo5.jpg" alt="Asphalte TMS"><figcaption>Finition soignée</figcaption></figure></div>
+</div></section>
+<section id="processus"><div class="wrap">
+<h2>Comment ça fonctionne</h2>
+<p class="sous">Un déroulement simple, du premier contact au résultat final.</p>
+<div class="etapes"><div class="etape rev"><div class="num">1</div><h3>Estimation gratuite</h3><p>On passe voir votre projet, on prend les mesures et on vous remet une estimation claire, sans frais.</p></div>
+<div class="etape rev"><div class="num">2</div><h3>Excavation et préparation</h3><p>On prépare le terrain : excavation, nivellement et compaction de la base, la partie la plus importante du travail.</p></div>
+<div class="etape rev"><div class="num">3</div><h3>Pose et finition</h3><p>Asphalte, pavé-uni ou béton : on pose le revêtement et on finit chaque détail avec soin.</p></div>
+<div class="etape rev"><div class="num">4</div><h3>Vérification finale</h3><p>On inspecte le résultat avec vous et on vous donne les conseils d'entretien pour garder la surface belle longtemps.</p></div></div>
+</div></section>
+<section id="zones" class="fond-alt"><div class="wrap">
+<h2>Zones desservies</h2>
+<p class="sous">Asphalte TMS dessert Montréal et les municipalités environnantes, sur les deux rives.</p>
+<div class="zones"><span class="zone">Montréal</span>
+<span class="zone">Laval</span>
+<span class="zone">Longueuil</span>
+<span class="zone">Brossard</span>
+<span class="zone">Terrebonne</span>
+<span class="zone">Repentigny</span></div>
+<p style="margin-top:22px;color:#44474e;max-width:720px">Vous êtes dans une municipalité voisine qui n'est pas dans la liste? Appelez le 514-494-2151 : selon le projet, on se déplace plus loin que notre secteur habituel. Le mieux est toujours de demander — l'estimation est gratuite. Les travaux extérieurs se planifiant pendant la belle saison, les appels du printemps réservent les meilleures places dans l'horaire des chantiers.</p>
+</div></section>
+<section id="faq"><div class="wrap">
+<h2>Questions fréquentes</h2>
+<p class="sous">Les réponses aux questions qu'on nous pose le plus souvent.</p>
+<div class="faq-item rev"><h3>L'estimation est-elle vraiment gratuite?</h3><p>Oui. On se déplace, on prend les mesures et on vous remet une estimation pour votre projet, sans frais et sans engagement.</p></div>
+<div class="faq-item rev"><h3>Faites-vous du résidentiel et du commercial?</h3><p>Les deux : entrées et terrasses de maisons, stationnements et surfaces commerciales. Dites-nous votre projet, on vous dira ce qu'on peut faire.</p></div>
+<div class="faq-item rev"><h3>Mon entrée est affaissée, pouvez-vous la réparer?</h3><p>Oui. On évalue la cause de l'affaissement, on corrige la base au besoin et on répare la surface pour un résultat durable.</p></div>
+<div class="faq-item rev"><h3>Quand faut-il planifier les travaux?</h3><p>Les travaux d'asphalte et de pavé-uni se font pendant la belle saison, et l'horaire se remplit vite. Appelez tôt pour réserver votre place.</p></div>
+</div></section>
+<section id="conseils" class="fond-alt"><div class="wrap">
+<h2>Conseils pour une surface qui dure</h2>
+<p class="sous">Des réponses pratiques, tirées de notre métier.</p>
+<div class="conseils"><div class="conseil rev"><h3>Tout se joue dans la base</h3><p>Une entrée d'asphalte ne vaut que ce que vaut sa fondation. Une base bien excavée, nivelée et compactée, c'est ce qui empêche les affaissements et les flaques après deux hivers.</p></div>
+<div class="conseil rev"><h3>Le pavé-uni se répare bien</h3><p>Contrairement à une dalle, le pavé-uni se relève et se repose par sections. Une bordure qui bouge ou quelques pavés affaissés se corrigent sans tout refaire.</p></div>
+<div class="conseil rev"><h3>Sceller ou pas?</h3><p>Un scellant protège l'asphalte des taches et des rayons du soleil et lui redonne son noir. Ce n'est pas obligatoire chaque année, mais appliqué au bon moment, il prolonge l'allure de votre entrée.</p></div>
+<div class="conseil rev"><h3>Les flaques sont un message</h3><p>L'eau qui reste sur votre entrée après la pluie signale un problème de pente ou d'affaissement. Corrigé tôt, ça évite que le gel de l'hiver transforme une petite dépression en gros dommage.</p></div></div>
+</div></section>
+<div class="bande-cta"><div class="wrap">
+<div><h2>Demandez une estimation</h2><p>Une entrée à refaire ou un projet de pavé-uni? Appelez-nous — l'estimation est gratuite.</p></div>
+<a class="btn btn-a" href="tel:+15144942151">Appeler le 514-494-2151</a>
+</div></div>
+<section id="contact"><div class="wrap">
+<div class="contact-box">
+<div><h2>Demandez une estimation</h2><p>Une entrée à refaire ou un projet de pavé-uni? Appelez-nous — l'estimation est gratuite.</p><div class="cta" style="margin-top:18px"><a class="btn btn-a" href="tel:+15144942151">Appeler le 514-494-2151</a></div>
+<div class="infos">Téléphone : <b>514-494-2151</b><br>Courriel : <b>asphaltetms@hotmail.com</b><br>Secteur : <b>Montréal et environs</b></div></div>
+<div>
+<h2 style="font-size:22px;margin-bottom:16px">Demande de soumission</h2>
+<form class="form" onsubmit="return false">
+<div><label>Nom</label><input type="text" placeholder="Votre nom"></div>
+<div><label>Téléphone</label><input type="tel" placeholder="Votre numéro"></div>
+<div><label>Service souhaité</label><select><option>Choisissez un service...</option>
+<option>Asphaltage</option>
+<option>Pavé-uni</option>
+<option>Excavation</option>
+<option>Béton</option>
+<option>Réparations</option>
+<option>Murets et bordures</option></select></div>
+<div><label>Message</label><textarea rows="4" placeholder="Décrivez votre projet ou votre besoin..."></textarea></div>
+<button class="btn btn-a" type="submit">Envoyer la demande</button>
+</form>
+</div>
+</div>
+</div></section>
+<footer><div class="wrap pied"><span>Asphalte TMS. Site de démonstration préparé pour l'entreprise.</span><nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav></div></footer>
 <script>
 window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},900)});
-var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}}) },{threshold:.12});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rev').forEach(function(el){obs.observe(el)});
 </script>
 </body>
