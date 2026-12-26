@@ -30,84 +30,251 @@ nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 nav a{color:#eceae4;font-size:14px;font-weight:600}
 nav a:hover{color:var(--accent2)}
 .tel-top{background:var(--accent);padding:10px 16px;border-radius:30px;font-weight:800;color:var(--suraccent)!important}
-.hero{background:var(--fonce);color:#fff}
-.hero-in{padding:56px 0 50px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px;text-transform:uppercase}
-.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin-bottom:16px}
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;color:#fff;background:url('photos/photo1.jpg') center/cover no-repeat}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--fonce) 92%,transparent) 0%,color-mix(in srgb,var(--fonce) 68%,transparent) 60%,color-mix(in srgb,var(--fonce) 30%,transparent) 100%)}
+.hero-in{position:relative;z-index:1;padding:90px 0}
+.badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:18px;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bottom:18px;max-width:640px}
 .hero h1 em{font-style:normal;color:var(--accent2)}
-.hero p{color:#d9d7cf;font-size:17px;max-width:520px;margin-bottom:26px}
+.hero p{color:#e8e6de;font-size:18px;max-width:560px;margin-bottom:30px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent}
+.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent;cursor:pointer}
 .btn-a{background:var(--accent);color:var(--suraccent)}
-.btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-.hero img{border-radius:14px;width:100%;height:340px;object-fit:cover}
-section{padding:56px 0}
-h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:10px;color:var(--fonce)}
-.sous{color:#5c6068;max-width:640px;margin-bottom:30px}
-.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.carte{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 20px}
-.carte h3{font-size:17px;margin-bottom:8px;color:var(--fonce)}
-.carte p{font-size:15px;color:#55585f}
-.fond-alt{background:#fff}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.gal img{width:100%;height:220px;object-fit:cover;border-radius:12px}
+.btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
 .bande{background:var(--accent);color:var(--suraccent)}
 .bande .wrap{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;padding:26px 0}
 .bande b{font-size:16px}
-.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:34px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+section{padding:64px 0}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:10px;color:var(--fonce)}
+.sous{color:#5c6068;max-width:640px;margin-bottom:30px}
+.apropos{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center}
+.apropos img{border-radius:14px;width:100%;height:360px;object-fit:cover}
+.apropos p{color:#44474e;margin-bottom:14px;font-size:16px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.carte{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:26px 22px}
+.carte h3{font-size:17px;margin-bottom:8px;color:var(--fonce)}
+.carte p{font-size:15px;color:#55585f}
+.fond-alt{background:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.gal figure{background:#fff;border-radius:12px;overflow:hidden}
+.gal img{width:100%;height:210px;object-fit:cover}
+.gal figcaption{font-size:14px;color:#55585f;padding:10px 14px 14px}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.etape{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:26px 22px}
+.etape .num{width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--suraccent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-bottom:14px}
+.etape h3{font-size:16px;margin-bottom:8px;color:var(--fonce)}
+.etape p{font-size:15px;color:#55585f}
+.zones{display:flex;gap:10px;flex-wrap:wrap}
+.zone{background:#fff;border:1px solid #e4e1da;padding:9px 18px;border-radius:30px;font-weight:600;font-size:14px;color:var(--fonce)}
+.faq-item{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 22px;margin-bottom:14px}
+.faq-item h3{font-size:16px;margin-bottom:8px;color:var(--fonce)}
+.faq-item p{font-size:15px;color:#55585f}
+.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:38px 30px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
 .contact-box h2{color:#fff}
 .contact-box p{color:#d9d7cf}
-.contact-box .infos{font-size:16px;line-height:2}
+.contact-box .infos{font-size:16px;line-height:2;margin-top:18px}
 .contact-box .infos b{color:var(--accent2)}
-footer{background:var(--fonce);color:#b9b7ae;padding:26px 0;font-size:14px;margin-top:0}
+.form{display:grid;gap:12px}
+.form label{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2)}
+.form input,.form textarea{width:100%;padding:13px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:15px}
+.form input::placeholder,.form textarea::placeholder{color:#b9b7ae}
+.form .btn{justify-self:start}
+footer{background:var(--fonce);color:#b9b7ae;padding:34px 0;font-size:14px}
+footer .pied{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer nav a{color:#b9b7ae}
+footer nav a:hover{color:var(--accent2)}
+::selection{background:var(--accent);color:var(--suraccent)}
+.btn{transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.carte{transition:transform .25s,box-shadow .25s}
+.carte:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.09)}
+.carte ul{list-style:none;margin-top:12px}
+.carte ul li{font-size:14px;color:#55585f;padding:7px 0 7px 20px;position:relative;border-top:1px solid #efede7}
+.carte ul li::before{content:'';position:absolute;left:2px;top:14px;width:7px;height:7px;background:var(--accent);transform:rotate(45deg)}
+.gal figure img{transition:transform .4s}
+.gal figure:hover img{transform:scale(1.04)}
+.etape{border-top:4px solid var(--accent)}
+.faq-item h3{border-left:4px solid var(--accent);padding-left:12px}
+.check{list-style:none;margin-top:16px}
+.check li{padding:9px 0 9px 26px;position:relative;color:#44474e;font-size:15px;border-bottom:1px solid #e7e4db}
+.check li::before{content:'';position:absolute;left:2px;top:16px;width:8px;height:8px;background:var(--accent);transform:rotate(45deg)}
+.hero .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.hero .chip{border:1px solid rgba(255,255,255,.4);color:#fff;padding:7px 15px;border-radius:30px;font-size:13px;font-weight:600}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:1;color:#fff;font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.85;animation:cue 2s infinite}
+@keyframes cue{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+.bande-cta{background:var(--fonce);color:#fff}
+.bande-cta .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:40px 0}
+.bande-cta h2{color:#fff;margin-bottom:6px}
+.bande-cta p{color:#d9d7cf;max-width:560px}
+.form select{width:100%;padding:13px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:15px}
+.form select option{color:#22252a}
+.form input:focus,.form textarea:focus,.form select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.phrase{background:#fff;text-align:center}
+.phrase p{font-size:clamp(22px,3.6vw,32px);font-weight:800;color:var(--fonce);line-height:1.35;max-width:820px;margin:0 auto}
+.phrase p em{font-style:normal;color:var(--accent)}
+.phrase span{display:block;margin-top:14px;color:var(--accent);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+table.vue{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e4e1da;border-radius:12px;overflow:hidden}
+table.vue th{background:var(--fonce);color:#fff;text-align:left;padding:14px 18px;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+table.vue td{padding:13px 18px;font-size:15px;color:#55585f;border-top:1px solid #efede7}
+table.vue td:first-child{font-weight:700;color:var(--fonce);white-space:nowrap}
+table.vue tr:hover td{background:#faf9f5}
+.approche-txt{max-width:820px}
+.approche-txt p{color:#44474e;font-size:16px;margin-bottom:16px}
+.conseils{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.conseil{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:26px 22px}
+.conseil h3{font-size:16px;margin-bottom:8px;color:var(--fonce)}
+.conseil p{font-size:15px;color:#55585f}
 .rev{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
 .rev.vu{opacity:1;transform:none}
-@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 0 36px}.hero img{height:240px}.contact-box{grid-template-columns:1fr}nav a{font-size:13px}}
+@media(max-width:900px){.conseils{grid-template-columns:1fr}}
+@media(max-width:760px){.hero{min-height:86vh}.hero-in{padding:60px 0}.apropos{grid-template-columns:1fr}.apropos img{height:250px}.contact-box{grid-template-columns:1fr}nav a{font-size:13px}section{padding:48px 0}.bande-cta .wrap{padding:32px 0}}
+@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.cue{animation:none}html{scroll-behavior:auto}}
+@media print{header,#loader,.cue,.bande-cta,.form{display:none}.hero{min-height:auto;background:none;color:#222}.hero::before{display:none}}
 </style>
 </head>
 <body>
 <div id="loader"><img src="photos/logo.jpg" alt="NOĒM Rembourrage"><p>NOĒM Rembourrage</p><span>Rembourrage artisanal — Montréal</span><div class="barre"><i></i></div></div>
 <header><div class="wrap haut">
 <a class="logo" href="#"><img src="photos/logo.jpg" alt="NOĒM Rembourrage"><span><b>NOĒM Rembourrage</b><small>Montréal</small></span></a>
-<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a><a class="tel-top" href="https://www.instagram.com/noem_rembourrage/">Instagram</a></nav>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="tel-top" href="https://www.instagram.com/noem_rembourrage/">Instagram</a></nav>
 </div></header>
 <div class="hero"><div class="wrap hero-in">
-<div>
 <span class="badge">Rembourrage artisanal — Montréal</span>
 <h1>Faire durer <em>le beau</em></h1>
 <p>NOĒM redonne vie à vos fauteuils, chaises et canapés grâce au rembourrage artisanal : des pièces restaurées avec soin, pensées pour durer des décennies plutôt que de finir au rebut.</p>
-<div class="cta"><a class="btn btn-a" href="https://www.instagram.com/noem_rembourrage/">Écrivez-nous sur Instagram</a><a class="btn btn-b" href="#services">Voir nos services</a></div>
-</div>
-<img src="photos/photo1.jpg" alt="NOĒM Rembourrage">
-</div></div>
+<div class="cta"><a class="btn btn-a" href="https://www.instagram.com/noem_rembourrage/">Écrivez-nous sur Instagram</a><a class="btn btn-b" href="#contact">Parler de mon projet</a></div>
+<div class="chips"><span class="chip">Rembourrage complet</span>
+<span class="chip">Restauration de meubles anciens</span>
+<span class="chip">Projets sur mesure</span>
+<span class="chip">Tissus et matériaux</span>
+<span class="chip">Clientèle commerciale</span>
+<span class="chip">Réparation et regarnissage</span></div>
+<p style="margin-top:26px;font-size:15px;color:#d9d7cf">Rembourrage complet, restauration de pièces anciennes et projets sur mesure, pour les particuliers comme pour les commerces. Envoyez-nous une photo de votre meuble : tout commence là.</p>
+</div><span class="cue">Défiler</span></div>
 <div class="bande"><div class="wrap"><b>Rembourrage artisanal</b>
 <b>Projets sur mesure</b>
 <b>Particuliers et commerces</b>
 <b>Démarche durable</b>
 </div></div>
-<section id="services"><div class="wrap">
+<section class="phrase"><div class="wrap">
+<p>Faire durer <em>le beau</em></p>
+<span>NOĒM Rembourrage — Montréal</span>
+</div></section>
+<section id="apropos"><div class="wrap">
+<div class="apropos">
+<img class="rev" src="photos/photo3.jpg" alt="NOĒM Rembourrage">
+<div>
+<h2>À propos</h2>
+<p>NOĒM est un atelier de rembourrage artisanal à Montréal qui redonne vie aux fauteuils, chaises et canapés.</p>
+<p>Plutôt que de jeter un meuble de qualité, on le regarnit, on le recouvre et on le restaure pour des décennies de plus — une démarche durable, dans les règles de l'art.</p>
+<p>Pour les particuliers comme pour les commerces, chaque pièce est traitée à l'atelier avec le même soin : préserver son caractère, renouveler son confort.</p>
+<ul class="check"><li>Rembourrage artisanal</li>
+<li>Projets sur mesure</li>
+<li>Particuliers et commerces</li>
+<li>Démarche durable</li></ul>
+</div>
+</div>
+</div></section>
+<section id="services" class="fond-alt"><div class="wrap">
 <h2>Nos services</h2>
 <p class="sous">Un savoir-faire d'atelier, du classique au contemporain, pour vos pièces préférées.</p>
-<div class="grille"><div class="carte rev"><h3>Rembourrage complet</h3><p>Fauteuils, chaises et canapés entièrement regarnis et recouverts, dans les règles de l'art.</p></div><div class="carte rev"><h3>Restauration de meubles anciens</h3><p>Vos pièces de famille ou trouvailles vintage remises à neuf en respectant leur caractère.</p></div><div class="carte rev"><h3>Projets sur mesure</h3><p>Banquettes, têtes de lit et coussins faits selon vos mesures et vos tissus.</p></div><div class="carte rev"><h3>Tissus et matériaux</h3><p>Un vaste choix de tissus durables, du lin au velours, pour un résultat à votre image.</p></div><div class="carte rev"><h3>Clientèle commerciale</h3><p>Restaurants, bureaux et commerces : banquettes et sièges restaurés ou créés sur mesure.</p></div><div class="carte rev"><h3>Réparation et regarnissage</h3><p>Assises affaissées, mousse fatiguée, tissu usé : on prolonge la vie de vos meubles.</p></div></div>
+<div class="grille"><div class="carte rev"><h3>Rembourrage complet</h3><p>Fauteuils, chaises et canapés entièrement regarnis et recouverts, dans les règles de l'art. On repart de la structure pour un confort et une tenue comme neufs.</p><ul><li>Fauteuils, chaises et canapés</li><li>Regarnis et recouverts au complet</li><li>Confort et tenue comme neufs</li></ul></div>
+<div class="carte rev"><h3>Restauration de meubles anciens</h3><p>Vos pièces de famille ou trouvailles vintage remises à neuf en respectant leur caractère. La forme et l'âme de la pièce sont préservées, le confort est renouvelé.</p><ul><li>Pièces de famille et vintage</li><li>Caractère et âme préservés</li><li>Confort entièrement renouvelé</li></ul></div>
+<div class="carte rev"><h3>Projets sur mesure</h3><p>Banquettes, têtes de lit et coussins faits selon vos mesures et vos tissus. Des pièces uniques, pensées pour votre espace précis et votre décor.</p><ul><li>Banquettes et têtes de lit</li><li>Coussins selon vos mesures</li><li>Pièces uniques pour votre espace</li></ul></div>
+<div class="carte rev"><h3>Tissus et matériaux</h3><p>Un vaste choix de tissus durables, du lin au velours, pour un résultat à votre image. On vous guide selon l'usage : famille, animaux ou commerce achalandé.</p><ul><li>Du lin au velours</li><li>Tissus durables et variés</li><li>Guidés selon votre usage</li></ul></div>
+<div class="carte rev"><h3>Clientèle commerciale</h3><p>Restaurants, bureaux et commerces : banquettes et sièges restaurés ou créés sur mesure. Des matériaux pensés pour un usage intensif, sans sacrifier le style.</p><ul><li>Restaurants, bureaux et commerces</li><li>Matériaux pour usage intensif</li><li>Créés ou restaurés sur mesure</li></ul></div>
+<div class="carte rev"><h3>Réparation et regarnissage</h3><p>Assises affaissées, mousse fatiguée, tissu usé : on prolonge la vie de vos meubles. Souvent, une bonne réparation suffit à retrouver le confort d'origine.</p><ul><li>Assises affaissées regarnies</li><li>Mousse et tissu renouvelés</li><li>La vie de vos meubles prolongée</li></ul></div></div>
 </div></section>
+<section id="coupdoeil"><div class="wrap"><h2>Nos services en un coup d'œil</h2><table class="vue"><tr><th>Service</th><th>Idéal pour</th></tr><tr><td>Rembourrage complet</td><td>Le rembourrage au complet</td></tr>
+<tr><td>Restauration de meubles anciens</td><td>Les pièces qui ont une histoire</td></tr>
+<tr><td>Projets sur mesure</td><td>Du mobilier qui n'existe pas en magasin</td></tr>
+<tr><td>Tissus et matériaux</td><td>Le bon tissu pour votre usage</td></tr>
+<tr><td>Clientèle commerciale</td><td>Banquettes et sièges de commerce</td></tr>
+<tr><td>Réparation et regarnissage</td><td>Retrouver le confort d'origine</td></tr></table></div></section>
+<section id="avantages"><div class="wrap">
+<h2>Pourquoi nous choisir</h2>
+<p class="sous">Ce qui fait la différence, projet après projet.</p>
+<div class="grille"><div class="carte rev"><h3>Savoir-faire artisanal</h3><p>Le rembourrage est un métier d'atelier : chaque pièce est regarnie et recouverte à la main, dans les règles de l'art, pas à la chaîne.</p><ul><li>Travail à la main, à l'atelier</li><li>Dans les règles de l'art</li></ul></div>
+<div class="carte rev"><h3>Durable par choix</h3><p>Un meuble de qualité mérite mieux que le rebut. Le restaurer, c'est garder une pièce solide et éviter d'en racheter une qui durera moins longtemps.</p><ul><li>Garder plutôt que jeter</li><li>Une pièce solide, des décennies de plus</li></ul></div>
+<div class="carte rev"><h3>Sur mesure, vraiment</h3><p>Tissus, finitions, confort de l'assise : tout est choisi avec vous, pour une pièce qui vous ressemble et qui s'intègre à votre décor.</p><ul><li>Tissus et finitions choisis avec vous</li><li>Une pièce qui vous ressemble</li></ul></div>
+<div class="carte rev"><h3>Particuliers et commerces</h3><p>Le fauteuil de grand-maman comme les banquettes d'un restaurant : l'atelier prend les projets résidentiels et commerciaux.</p><ul><li>Résidentiel et commercial</li><li>Du fauteuil familial aux banquettes de resto</li></ul></div></div>
+</div></section>
+<section id="approche"><div class="wrap"><div class="approche-txt"><h2>Notre approche, l'atelier avant tout</h2><p>Chaque pièce qui entre à l'atelier est d'abord examinée : structure, ressorts, état du bois. C'est cet examen qui détermine le bon traitement — réparation ciblée, regarnissage ou rembourrage complet — et on vous l'explique avant de commencer.</p><p>Le travail se fait ensuite à la main, dans les règles de l'art : démontage soigneux, regarnissage, choix du tissu avec vous, puis recouvrement et finitions. Le but n'est pas de faire « comme neuf » à tout prix, mais de redonner à la pièce son confort et sa présence, pour des décennies.</p><p>Particuliers et commerces de Montréal et des environs : écrivez-nous sur Instagram avec une photo de votre pièce. On vous dira ce qu'on peut en faire — réparation, regarnissage ou transformation complète — et on planifiera votre projet ensemble.</p></div></div></section>
 <section id="realisations" class="fond-alt"><div class="wrap">
 <h2>Nos réalisations, en images</h2>
 <p class="sous">Des photos tirées de notre atelier et de nos réseaux sociaux.</p>
-<div class="gal"><img class="rev" src="photos/photo2.jpg" alt="NOĒM Rembourrage">
-<img class="rev" src="photos/photo3.jpg" alt="NOĒM Rembourrage">
-<img class="rev" src="photos/photo4.jpg" alt="NOĒM Rembourrage">
-<img class="rev" src="photos/photo5.jpg" alt="NOĒM Rembourrage"></div>
+<div class="gal"><figure class="rev"><img src="photos/photo1.jpg" alt="NOĒM Rembourrage"><figcaption>Fauteuil rembourré à l'atelier</figcaption></figure>
+<figure class="rev"><img src="photos/photo2.jpg" alt="NOĒM Rembourrage"><figcaption>Restauration d'une pièce ancienne</figcaption></figure>
+<figure class="rev"><img src="photos/photo3.jpg" alt="NOĒM Rembourrage"><figcaption>Tissus et matériaux</figcaption></figure>
+<figure class="rev"><img src="photos/photo4.jpg" alt="NOĒM Rembourrage"><figcaption>Banquette sur mesure</figcaption></figure>
+<figure class="rev"><img src="photos/photo5.jpg" alt="NOĒM Rembourrage"><figcaption>Le beau qui dure</figcaption></figure></div>
 </div></section>
+<section id="processus"><div class="wrap">
+<h2>Comment ça fonctionne</h2>
+<p class="sous">Un déroulement simple, du premier contact au résultat final.</p>
+<div class="etapes"><div class="etape rev"><div class="num">1</div><h3>Envoyez une photo</h3><p>Écrivez-nous sur Instagram avec une photo de votre pièce : fauteuil, chaise, canapé ou banquette.</p></div>
+<div class="etape rev"><div class="num">2</div><h3>On évalue les possibilités</h3><p>On vous dit ce qu'on peut en faire : réparation, regarnissage ou rembourrage complet, selon l'état de la structure.</p></div>
+<div class="etape rev"><div class="num">3</div><h3>Choix des tissus</h3><p>Vous choisissez parmi des tissus durables, selon votre style, votre usage et votre décor.</p></div>
+<div class="etape rev"><div class="num">4</div><h3>Le travail d'atelier</h3><p>Votre meuble est restauré à l'atelier, dans les règles de l'art — puis il reprend sa place chez vous, pour des années.</p></div></div>
+</div></section>
+<section id="zones" class="fond-alt"><div class="wrap">
+<h2>Zones desservies</h2>
+<p class="sous">NOĒM est un atelier situé à Montréal, qui sert les particuliers et les commerces du Grand Montréal.</p>
+<div class="zones"><span class="zone">Montréal</span>
+<span class="zone">Laval</span>
+<span class="zone">Longueuil</span>
+<span class="zone">Brossard</span>
+<span class="zone">Westmount</span>
+<span class="zone">Outremont</span>
+<span class="zone">Le Plateau-Mont-Royal</span></div>
+<p style="margin-top:22px;color:#44474e;max-width:720px">Les projets commerciaux — banquettes de restaurant, sièges de bureau — viennent de partout dans le Grand Montréal. Pour les particuliers, l'atelier est à Montréal et les pièces voyagent facilement : écrivez-nous avec une photo pour commencer.</p>
+</div></section>
+<section id="faq"><div class="wrap">
+<h2>Questions fréquentes</h2>
+<p class="sous">Les réponses aux questions qu'on nous pose le plus souvent.</p>
+<div class="faq-item rev"><h3>Est-ce que ça vaut la peine de faire rembourrer?</h3><p>Si la structure de votre meuble est de qualité, oui : un bon rembourrage lui redonne des décennies de vie, souvent avec un meilleur confort que le neuf d'entrée de gamme.</p></div>
+<div class="faq-item rev"><h3>Faites-vous des projets commerciaux?</h3><p>Oui : banquettes, sièges et chaises pour restaurants, bureaux et commerces, restaurés ou créés sur mesure avec des matériaux pour usage intensif.</p></div>
+<div class="faq-item rev"><h3>Puis-je choisir mon tissu?</h3><p>Bien sûr. Un vaste choix de tissus durables vous est proposé, du lin au velours, et on vous guide selon votre usage et votre décor.</p></div>
+<div class="faq-item rev"><h3>Faites-vous du sur mesure?</h3><p>Oui : banquettes, têtes de lit et coussins faits selon vos mesures et vos tissus, pour les résidences comme pour les commerces.</p></div>
+</div></section>
+<section id="conseils" class="fond-alt"><div class="wrap">
+<h2>Conseils avant de jeter un meuble</h2>
+<p class="sous">Des réponses pratiques, tirées de notre métier.</p>
+<div class="conseils"><div class="conseil rev"><h3>Regardez la structure, pas le tissu</h3><p>Un tissu usé se remplace; c'est la structure qui décide si un meuble vaut la peine. Un cadre en bois massif bien construit mérite presque toujours une deuxième vie.</p></div>
+<div class="conseil rev"><h3>Le tissu se choisit selon la vie réelle</h3><p>Enfants, animaux, restaurant achalandé : le bon tissu dépend de l'usage, pas juste de la couleur. Un tissu durable bien choisi gardera votre pièce belle des années.</p></div>
+<div class="conseil rev"><h3>Photographiez avant de décider</h3><p>Une simple photo suffit souvent pour une première évaluation : structure visible, état du tissu, forme de la pièce. Envoyez-la-nous sur Instagram avant de penser à vous départir de votre meuble.</p></div>
+<div class="conseil rev"><h3>Gardez les bonnes structures</h3><p>Les meubles récents d'entrée de gamme ont souvent des cadres fragiles; les pièces plus anciennes sont fréquemment en bois massif. Si votre fauteuil est solide et confortable dans sa forme, il mérite presque toujours d'être restauré.</p></div></div>
+</div></section>
+<div class="bande-cta"><div class="wrap">
+<div><h2>Parlez-nous de votre meuble</h2><p>Écrivez-nous sur Instagram avec une photo de votre pièce : on vous dit ce qu'on peut en faire et on planifie votre projet.</p></div>
+<a class="btn btn-a" href="https://www.instagram.com/noem_rembourrage/">Écrivez-nous sur Instagram</a>
+</div></div>
 <section id="contact"><div class="wrap">
 <div class="contact-box">
-<div><h2>Parlez-nous de votre meuble</h2><p>Écrivez-nous sur Instagram avec une photo de votre pièce : on vous dit ce qu'on peut en faire et on planifie votre projet.</p><div class="cta" style="margin-top:18px"><a class="btn btn-a" href="https://www.instagram.com/noem_rembourrage/">Écrivez-nous sur Instagram</a></div></div>
-<div class="infos">Instagram : <b>@noem_rembourrage</b><br>Secteur : <b>Montréal</b><br>Clientèle : <b>particuliers et commerces</b></div>
+<div><h2>Parlez-nous de votre meuble</h2><p>Écrivez-nous sur Instagram avec une photo de votre pièce : on vous dit ce qu'on peut en faire et on planifie votre projet.</p><div class="cta" style="margin-top:18px"><a class="btn btn-a" href="https://www.instagram.com/noem_rembourrage/">Écrivez-nous sur Instagram</a></div>
+<div class="infos">Instagram : <b>@noem_rembourrage</b><br>Secteur : <b>Montréal</b><br>Clientèle : <b>particuliers et commerces</b></div></div>
+<div>
+<h2 style="font-size:22px;margin-bottom:16px">Parlez-nous de votre projet</h2>
+<form class="form" onsubmit="return false">
+<div><label>Nom</label><input type="text" placeholder="Votre nom"></div>
+<div><label>Téléphone</label><input type="tel" placeholder="Votre numéro"></div>
+<div><label>Service souhaité</label><select><option>Choisissez un service...</option>
+<option>Rembourrage complet</option>
+<option>Restauration de meubles anciens</option>
+<option>Projets sur mesure</option>
+<option>Tissus et matériaux</option>
+<option>Clientèle commerciale</option>
+<option>Réparation et regarnissage</option></select></div>
+<div><label>Message</label><textarea rows="4" placeholder="Décrivez votre projet ou votre besoin..."></textarea></div>
+<button class="btn btn-a" type="submit">Envoyer la demande</button>
+</form>
+</div>
 </div>
 </div></section>
-<footer><div class="wrap">NOĒM Rembourrage — Montréal. Site de démonstration préparé pour l'entreprise.</div></footer>
+<footer><div class="wrap pied"><span>NOĒM Rembourrage. Site de démonstration préparé pour l'entreprise.</span><nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav></div></footer>
 <script>
 window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},900)});
-var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}}) },{threshold:.12});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rev').forEach(function(el){obs.observe(el)});
 </script>
 </body>
