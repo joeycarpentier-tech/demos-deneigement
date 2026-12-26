@@ -8,7 +8,7 @@
 <style>:root{--fonce:#101010;--accent:#c9a227;--accent2:#e8cf9a;--suraccent:#ffffff;--fond:#f5f2ec}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#22252a;background:var(--fond);line-height:1.6}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#22252a;background:var(--fond);line-height:1.65}
 .wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
 img{max-width:100%;display:block}
 a{text-decoration:none}
@@ -31,52 +31,84 @@ nav a{color:#eceae4;font-size:14px;font-weight:600}
 nav a:hover{color:var(--accent2)}
 .tel-top{background:var(--accent);padding:10px 16px;border-radius:30px;font-weight:800;color:var(--suraccent)!important}
 .hero{background:var(--fonce);color:#fff}
-.hero-in{padding:56px 0 50px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero-in{min-height:88vh;padding:64px 0 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
 .badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px;text-transform:uppercase}
-.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin-bottom:16px}
+.hero h1{font-size:clamp(32px,5.4vw,50px);line-height:1.12;margin-bottom:16px}
 .hero h1 em{font-style:normal;color:var(--accent2)}
-.hero p{color:#d9d7cf;font-size:17px;max-width:520px;margin-bottom:26px}
+.hero p{color:#d9d7cf;font-size:17px;max-width:540px;margin-bottom:26px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent}
+.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent;cursor:pointer}
 .btn-a{background:var(--accent);color:var(--suraccent)}
 .btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-.hero img{border-radius:14px;width:100%;height:340px;object-fit:cover}
-section{padding:56px 0}
+.hero img{border-radius:14px;width:100%;height:420px;object-fit:cover}
+section{padding:64px 0}
 h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:10px;color:var(--fonce)}
-.sous{color:#5c6068;max-width:640px;margin-bottom:30px}
+.sous{color:#5c6068;max-width:660px;margin-bottom:30px}
 .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
 .carte{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 20px}
 .carte h3{font-size:17px;margin-bottom:8px;color:var(--fonce)}
 .carte p{font-size:15px;color:#55585f}
 .fond-alt{background:#fff}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.gal img{width:100%;height:220px;object-fit:cover;border-radius:12px}
+.apropos{display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center}
+.apropos img{border-radius:14px;width:100%;height:340px;object-fit:cover}
+.apropos p{color:#55585f;margin-bottom:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.gal figure{border-radius:12px;overflow:hidden;background:#fff;border:1px solid #e4e1da}
+.gal img{width:100%;height:210px;object-fit:cover}
+.gal figcaption{padding:10px 14px;font-size:14px;font-weight:600;color:var(--fonce)}
 .bande{background:var(--accent);color:var(--suraccent)}
 .bande .wrap{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;padding:26px 0}
 .bande b{font-size:16px}
-.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:34px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:etape}
+.etape{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 20px;position:relative}
+.etape .num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--suraccent);font-weight:800;margin-bottom:12px}
+.etape h3{font-size:16px;margin-bottom:8px;color:var(--fonce)}
+.etape p{font-size:15px;color:#55585f}
+.zones{display:flex;gap:10px;flex-wrap:wrap}
+.zones span{background:#fff;border:1px solid #e4e1da;border-radius:30px;padding:9px 18px;font-size:14px;font-weight:600;color:var(--fonce)}
+.points{list-style:none;margin:0 0 26px;display:grid;gap:9px}
+.points li{color:#e8e6df;font-size:15px;padding-left:22px;position:relative}
+.points li:before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.approche-txt{max-width:820px;color:#55585f;font-size:16px}
+.approche-txt p{margin-bottom:14px}
+.faq details{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:18px 20px;margin-bottom:12px}
+.faq summary{font-weight:700;color:var(--fonce);cursor:pointer;font-size:16px}
+.faq details p{margin-top:10px;color:#55585f;font-size:15px}
+.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:34px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
 .contact-box h2{color:#fff}
 .contact-box p{color:#d9d7cf}
 .contact-box .infos{font-size:16px;line-height:2}
 .contact-box .infos b{color:var(--accent2)}
-footer{background:var(--fonce);color:#b9b7ae;padding:26px 0;font-size:14px;margin-top:0}
+.formulaire{background:#fff;border-radius:12px;padding:22px;color:#22252a}
+.formulaire h3{color:var(--fonce);margin-bottom:6px;font-size:17px}
+.formulaire p{color:#5c6068;font-size:13px;margin-bottom:14px}
+.formulaire label{display:block;font-size:13px;font-weight:700;margin-bottom:4px;color:var(--fonce)}
+.formulaire input,.formulaire textarea{width:100%;border:1px solid #d8d5cd;border-radius:8px;padding:11px 12px;font-size:15px;margin-bottom:14px;font-family:inherit;background:#faf9f6}
+.formulaire .btn{width:100%;text-align:center}
+footer{background:var(--fonce);color:#b9b7ae;padding:28px 0;font-size:14px;margin-top:0}
+footer .cols{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 .rev{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
 .rev.vu{opacity:1;transform:none}
-@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 0 36px}.hero img{height:240px}.contact-box{grid-template-columns:1fr}nav a{font-size:13px}}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 0 36px;min-height:0}.hero img{height:250px}.contact-box{grid-template-columns:1fr}.apropos{grid-template-columns:1fr}nav a{font-size:13px}section{padding:46px 0}}
 </style>
 </head>
 <body>
 <div id="loader"><img src="photos/logo.jpg" alt="Rockcuts Le Barbier"><p>Rockcuts Le Barbier</p><span>Barbier — Coupes — Barbe</span><div class="barre"><i></i></div></div>
 <header><div class="wrap haut">
 <a class="logo" href="#"><img src="photos/logo.jpg" alt="Rockcuts Le Barbier"><span><b>Rockcuts Le Barbier</b><small>Salon de barbier</small></span></a>
-<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a><a class="tel-top" href="tel:+15145826131">514-582-6131</a></nav>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="tel-top" href="tel:+15145826131">5145826131</a></nav>
 </div></header>
 <div class="hero"><div class="wrap hero-in">
 <div>
 <span class="badge">Coupes • Dégradés • Barbe</span>
 <h1>Un style net, <em>une coupe qui a du caractère</em></h1>
 <p>Chez Rockcuts, on prend le temps de bien faire : dégradés précis, finitions propres et une ambiance qui donne le goût de revenir. Réservez votre place en ligne en quelques clics.</p>
-<div class="cta"><a class="btn btn-a" href="https://squareup.com/appointments/book/L26FNZ2F70QJF" target="_blank" rel="noopener">Réserver en ligne</a><a class="btn btn-b" href="#services">Voir nos services</a></div>
+<p>Dégradés au cordeau, barbes sculptées et rasage traditionnel à la serviette chaude : Rockcuts fait du salon de barbier un rendez-vous qu'on prend pour soi, dans une ambiance qui ne ressemble à aucun autre salon.</p>
+<ul class="points"><li>Dégradés précis</li>
+<li>Taille de barbe</li>
+<li>Réservation en ligne</li>
+<li>Ambiance unique</li></ul>
+<div class="cta"><a class="btn btn-a" href="tel:+15145826131">Appeler maintenant</a><a class="btn btn-b" href="#contact">Demander une soumission</a></div>
 </div>
 <img src="photos/photo1.jpg" alt="Rockcuts Le Barbier">
 </div></div>
@@ -85,35 +117,122 @@ footer{background:var(--fonce);color:#b9b7ae;padding:26px 0;font-size:14px;margi
 <b>Réservation en ligne</b>
 <b>Ambiance unique</b>
 </div></div>
-<section id="services"><div class="wrap">
+<section id="apropos"><div class="wrap apropos">
+<img class="rev" src="photos/photo2.jpg" alt="Rockcuts Le Barbier">
+<div>
+<h2>À propos de Rockcuts Le Barbier</h2>
+<p>Chez Rockcuts, on prend le temps de bien faire : dégradés précis, finitions propres et une ambiance qui donne le goût de revenir. Réservez votre place en ligne en quelques clics.</p>
+<p>Rockcuts, c'est un salon de barbier où le métier se fait dans les règles de l'art : on consulte, on conseille, puis on exécute. Chaque client repart avec une coupe adaptée à son style et à sa physionomie, pas une coupe copiée-collée.</p>
+<p>Avec la réservation en ligne via Square et des plages after hours sur demande, on s'adapte à votre horaire autant qu'à votre style.</p>
+<p>Concrètement, Rockcuts Le Barbier s'occupe de tout ce qui touche à son métier : coupe de cheveux, dégradés (fade), taille de barbe, rasage traditionnel, réservation en ligne, service after hours. Chaque demande est traitée directement par l'entreprise — pas d'intermédiaire, pas de centre d'appels.</p>
+<p>Les réalisations présentées dans la galerie de cette page sont celles de Rockcuts Le Barbier : de vrais projets et de vrais résultats, réalisés pour de vrais clients du secteur. C'est ce niveau de soin qui guide chaque nouveau mandat.</p>
+</div>
+</div></section>
+<section id="approche" class="fond-alt"><div class="wrap">
+<h2>Notre approche</h2>
+<p class="sous">Comment on travaille, concrètement.</p>
+<div class="approche-txt"><p>Chez Rockcuts, une coupe commence toujours par une conversation. On regarde la forme de votre visage, votre type de cheveux et le temps que vous voulez passer devant le miroir le matin, puis on vous propose ce qui vous ira vraiment — pas juste ce qui est à la mode cette semaine. Le travail se fait ensuite sans se presser : des transitions propres, des contours vérifiés à la lame et une finition qu'on inspecte sous tous les angles avant de vous laisser partir.</p><p>Travailler avec Rockcuts Le Barbier, c'est traiter directement avec les gens qui font le travail. On prend le temps d'écouter votre besoin, de regarder la situation réelle et de vous proposer la solution qui a du sens — pas la plus compliquée, pas la plus chère, la bonne. Et quand le travail est fait, on s'assure que le résultat est à la hauteur avant de vous laisser avec. C'est cette façon de faire, simple et honnête, qui bâtit une clientèle fidèle dans le secteur.</p></div>
+</div></section>
+<section id="services" class="fond-alt"><div class="wrap">
 <h2>Nos services</h2>
-<p class="sous">Les classiques du barbier, exécutés avec précision.</p>
-<div class="grille"><div class="carte rev"><h3>Coupe de cheveux</h3><p>La coupe adaptée à votre style et à la forme de votre visage, finie proprement.</p></div>
-<div class="carte rev"><h3>Dégradés (fade)</h3><p>Dégradés hauts, moyens ou bas : des transitions nettes, sans démarcation.</p></div>
-<div class="carte rev"><h3>Taille de barbe</h3><p>Barbe sculptée et entretenue, contours précis à la lame.</p></div>
-<div class="carte rev"><h3>Rasage traditionnel</h3><p>Le rituel complet : serviette chaude, lame droite et finition soignée.</p></div>
-<div class="carte rev"><h3>Réservation en ligne</h3><p>Réservez votre chaise en quelques clics, au moment qui vous convient.</p></div>
-<div class="carte rev"><h3>Service after hours</h3><p>Des plages en dehors des heures régulières sur demande — écrivez-nous en DM.</p></div>
+<p class="sous">Les classiques du barbier, exécutés avec précision — de la coupe au rasage traditionnel.</p>
+<div class="grille"><div class="carte rev"><h3>Coupe de cheveux</h3><p>La coupe adaptée à votre style et à la forme de votre visage, finie proprement. Un service réalisé avec soin, du premier contact jusqu'à la finition. Le résultat visé : un travail propre, durable et dont vous serez fier. Un service offert avec la même attention, petit ou grand projet.</p></div>
+<div class="carte rev"><h3>Dégradés (fade)</h3><p>Dégradés hauts, moyens ou bas : des transitions nettes, sans démarcation. On prend le temps de bien faire les choses, sans couper les coins ronds. Vous savez toujours ce qui sera fait, avant que le travail commence. C'est souvent le premier pas vers un projet réussi : nous en discuter, sans engagement.</p></div>
+<div class="carte rev"><h3>Taille de barbe</h3><p>Barbe sculptée et entretenue, contours précis à la lame. Contactez-nous pour en discuter : on vous répond franchement et sans pression. Chaque demande est évaluée individuellement, selon votre situation réelle. La qualité se voit dans les détails, et c'est là qu'on met le soin.</p></div>
+<div class="carte rev"><h3>Rasage traditionnel</h3><p>Le rituel complet : serviette chaude, lame droite et finition soignée. Un service réalisé avec soin, du premier contact jusqu'à la finition. Le résultat visé : un travail propre, durable et dont vous serez fier. Un service offert avec la même attention, petit ou grand projet.</p></div>
+<div class="carte rev"><h3>Réservation en ligne</h3><p>Réservez votre chaise en quelques clics, au moment qui vous convient. On prend le temps de bien faire les choses, sans couper les coins ronds. Vous savez toujours ce qui sera fait, avant que le travail commence. C'est souvent le premier pas vers un projet réussi : nous en discuter, sans engagement.</p></div>
+<div class="carte rev"><h3>Service after hours</h3><p>Des plages en dehors des heures régulières sur demande — écrivez-nous en DM. Contactez-nous pour en discuter : on vous répond franchement et sans pression. Chaque demande est évaluée individuellement, selon votre situation réelle. La qualité se voit dans les détails, et c'est là qu'on met le soin.</p></div>
+</div>
+</div></section>
+<section id="avantages"><div class="wrap">
+<h2>Pourquoi choisir Rockcuts Le Barbier</h2>
+<p class="sous">Ce qui fait la différence, projet après projet.</p>
+<div class="grille"><div class="carte rev"><h3>Des dégradés précis</h3><p>Des transitions nettes, sans démarcation, vérifiées sous tous les angles avant que vous quittiez la chaise.</p></div>
+<div class="carte rev"><h3>Une vraie consultation</h3><p>On discute de votre style, de vos habitudes et de la repousse avant de sortir les tondeuses.</p></div>
+<div class="carte rev"><h3>Réservation en ligne simple</h3><p>Votre chaise se réserve en quelques clics via Square, au moment qui vous convient.</p></div>
+<div class="carte rev"><h3>After hours sur demande</h3><p>Un horaire impossible? Des plages en dehors des heures régulières sont offertes sur demande, en message privé.</p></div>
+<div class="carte rev"><h3>Produits et finition soignés</h3><p>La visite se termine par une finition propre et les conseils pour reproduire le style à la maison, jour après jour.</p></div>
+<div class="carte rev"><h3>Une ambiance unique</h3><p>Un décor et une atmosphère qui font partie de l'expérience — on vient pour la coupe, on revient aussi pour le moment.</p></div>
 </div>
 </div></section>
 <section id="realisations" class="fond-alt"><div class="wrap">
-<h2>Notre travail, en images</h2>
-<p class="sous">Des photos tirées de nos projets récents.</p>
-<div class="gal"><img class="rev" src="photos/photo2.jpg" alt="Rockcuts Le Barbier">
-<img class="rev" src="photos/photo3.jpg" alt="Rockcuts Le Barbier">
-<img class="rev" src="photos/photo4.jpg" alt="Rockcuts Le Barbier">
+<h2>Nos réalisations, en images</h2>
+<p class="sous">Des photos tirées de nos projets récents — le vrai travail, sans retouches.</p>
+<div class="gal"><figure class="rev"><img src="photos/photo1.jpg" alt="Rockcuts Le Barbier — Coupe de cheveux"><figcaption>Coupe de cheveux</figcaption></figure>
+<figure class="rev"><img src="photos/photo2.jpg" alt="Rockcuts Le Barbier — Dégradés (fade)"><figcaption>Dégradés (fade)</figcaption></figure>
+<figure class="rev"><img src="photos/photo3.jpg" alt="Rockcuts Le Barbier — Taille de barbe"><figcaption>Taille de barbe</figcaption></figure>
+<figure class="rev"><img src="photos/photo4.jpg" alt="Rockcuts Le Barbier — Rasage traditionnel"><figcaption>Rasage traditionnel</figcaption></figure>
+<figure class="rev"><img src="photos/photo5.jpg" alt="Rockcuts Le Barbier — Le salon"><figcaption>Le salon</figcaption></figure>
 </div>
+<p class="sous" style="margin-top:22px">Chaque photo de cette galerie montre le travail réel de Rockcuts Le Barbier : les mêmes gestes, le même équipement et le même souci du détail que pour votre projet. Parcourez-les pour vous faire une idée concrète du résultat auquel vous pouvez vous attendre.</p>
+</div></section>
+<section id="processus"><div class="wrap">
+<h2>Comment ça se passe</h2>
+<p class="sous">Un déroulement simple et clair, du premier contact à la fin du projet.</p>
+<div class="etapes"><div class="etape rev"><span class="num">1</span><h3>Réservez votre place</h3><p>Choisissez votre plage en ligne via Square, ou écrivez-nous pour une plage after hours. Tout est confirmé avant de passer à l'étape suivante.</p></div>
+<div class="etape rev"><span class="num">2</span><h3>Consultation</h3><p>On regarde ensemble la coupe visée, votre type de cheveux et le niveau d'entretien souhaité. On vous tient au courant de l'avancement, sans que vous ayez à courir après l'information.</p></div>
+<div class="etape rev"><span class="num">3</span><h3>Coupe et finition</h3><p>Coupe, dégradé, barbe ou rasage : le travail se fait avec précision, fini à la lame. Aucune surprise : ce qui a été convenu est ce qui est livré.</p></div>
+<div class="etape rev"><span class="num">4</span><h3>Conseils d'entretien</h3><p>On vous montre comment garder le style à la maison et quand revenir pour l'entretien. C'est l'étape où les détails font toute la différence, et on les soigne.</p></div>
+</div>
+</div></section>
+<section id="conseils" class="fond-alt"><div class="wrap">
+<h2>Conseils de pro</h2>
+<p class="sous">Quelques conseils pratiques, tirés du métier — à appliquer entre nos visites.</p>
+<div class="grille"><div class="carte rev"><h3>Gardez votre dégradé net</h3><p>Un fade reste impeccable environ deux à trois semaines. Passé ce délai, la repousse adoucit les transitions : un petit rendez-vous d'entretien suffit à retrouver le look du premier jour.</p></div>
+<div class="carte rev"><h3>Entretenez votre barbe entre les visites</h3><p>Un brossage quotidien, un peu d'huile à barbe et une retouche des contours à la maison gardent votre barbe propre entre deux tailles en salon.</p></div>
+<div class="carte rev"><h3>Choisissez la coupe selon votre repousse</h3><p>Épis, densité, sens de pousse : une bonne coupe travaille avec votre chevelure plutôt que contre elle. C'est exactement ce qu'on évalue pendant la consultation.</p></div>
+<div class="carte rev"><h3>Arrivez avec une idée, repartez avec la vôtre</h3><p>Une photo de référence aide la consultation, mais la meilleure coupe reste celle adaptée à vos cheveux et à votre visage — faites confiance à l'œil du barbier.</p></div>
+</div>
+</div></section>
+<section id="zones" class="fond-alt"><div class="wrap">
+<h2>Zones desservies</h2>
+<p class="sous">Le salon accueille sa clientèle de Montréal et des environs. Réservez en ligne pour garantir votre place.</p>
+<div class="zones"><span>Montréal</span>
+<span>Centre-ville</span>
+<span>Le Plateau-Mont-Royal</span>
+<span>Rosemont–La Petite-Patrie</span>
+<span>Villeray</span>
+<span>Hochelaga-Maisonneuve</span>
+</div>
+<p class="sous" style="margin-top:22px">Votre secteur n'est pas dans la liste? Écrivez à Rockcuts Le Barbier en précisant votre municipalité : selon la nature et l'ampleur du projet, un déplacement à l'extérieur des zones habituelles peut être possible. La réponse est franche dans un cas comme dans l'autre.</p>
+</div></section>
+<section id="faq"><div class="wrap faq">
+<h2>Questions fréquentes</h2>
+<p class="sous">Les réponses aux questions qu'on nous pose le plus souvent.</p>
+<details class="rev"><summary>Puis-je venir sans rendez-vous?</summary><p>Oui, le service sans rendez-vous est aussi possible selon les disponibilités. Pour garantir votre place à l'heure qui vous convient, la réservation en ligne reste le plus simple.</p></details>
+<details class="rev"><summary>Comment fonctionne la réservation en ligne?</summary><p>Cliquez sur « Réserver en ligne » : vous choisissez le service, le barbier et la plage horaire, en quelques clics, via la plateforme Square.</p></details>
+<details class="rev"><summary>Faites-vous aussi les barbes et le rasage?</summary><p>Oui : taille et sculpture de barbe avec contours à la lame, et rasage traditionnel complet avec serviette chaude et lame droite.</p></details>
+<details class="rev"><summary>C'est quoi le service after hours?</summary><p>Ce sont des plages de rendez-vous en dehors des heures régulières, offertes sur demande. Écrivez-nous en message privé sur Instagram pour en réserver une.</p></details>
+<details class="rev"><summary>Comment vous joindre rapidement?</summary><p>Le plus simple : par téléphone au 5145826131. Décrivez votre besoin en quelques mots et on vous revient avec les prochaines étapes.</p></details>
+<details class="rev"><summary>Vous déplacez-vous dans mon secteur?</summary><p>Nous desservons principalement : Montréal, Centre-ville, Le Plateau-Mont-Royal, Rosemont–La Petite-Patrie, Villeray, Hochelaga-Maisonneuve. Si votre secteur n'y figure pas, écrivez-nous quand même : selon le projet, un déplacement peut être possible.</p></details>
+</div></section>
+<section id="engagements"><div class="wrap">
+<h2>Nos engagements</h2>
+<p class="sous">Quatre engagements simples, tenus sur chaque mandat.</p>
+<div class="grille"><div class="carte rev"><h3>Transparence</h3><p>Ce qui sera fait, dans quel ordre et dans quel délai : tout est expliqué avant le début des travaux, en mots simples.</p></div>
+<div class="carte rev"><h3>Communication directe</h3><p>Vous parlez directement à l'entreprise, du premier appel à la fin du projet. Les réponses sont franches et rapides.</p></div>
+<div class="carte rev"><h3>Propreté des lieux</h3><p>Un chantier ou un service bien fait laisse les lieux propres. On repart en laissant votre propriété en ordre.</p></div>
+<div class="carte rev"><h3>Soin de la finition</h3><p>Le travail n'est pas terminé quand il est fait, mais quand il est bien fait — c'est dans la finition que ça se voit.</p></div>
+</div>
+</div></section>
+<section id="resume" class="fond-alt"><div class="wrap">
+<h2>En résumé</h2>
+<div class="approche-txt"><p>Rockcuts Le Barbier — Salon de barbier — offre ses services dans le secteur de Montréal, Centre-ville, Le Plateau-Mont-Royal, Rosemont–La Petite-Patrie, Villeray, Hochelaga-Maisonneuve. L'entreprise se spécialise en coupe de cheveux, dégradés (fade), taille de barbe, rasage traditionnel, réservation en ligne, service after hours. On la reconnaît à son approche directe : évaluer honnêtement, expliquer clairement, puis livrer un travail propre et durable. Que votre projet soit petit ou d'envergure, la première étape est la même : en discuter. Parcourez les services, les réalisations et les questions fréquentes de cette page, puis écrivez ou appelez : la réponse vient directement de l'entreprise, sans intermédiaire.</p><p>Les points forts de l'entreprise : dégradés précis, taille de barbe, réservation en ligne, ambiance unique. Pour une soumission, une question ou un projet à discuter, utilisez les coordonnées de la section contact ou le formulaire ci-dessous. Vous obtiendrez une réponse directement de Rockcuts Le Barbier, sans intermédiaire et sans pression.</p></div>
 </div></section>
 <section id="contact"><div class="wrap">
 <div class="contact-box">
-<div><h2>Réservez votre chaise</h2><p>Réservez en ligne ou appelez-nous. Pour un rendez-vous after hours, écrivez-nous en message privé sur Instagram.</p><div class="cta" style="margin-top:18px"><a class="btn btn-a" href="https://squareup.com/appointments/book/L26FNZ2F70QJF" target="_blank" rel="noopener">Réserver en ligne</a></div></div>
-<div class="infos">Téléphone : <b>514-582-6131</b><br>Instagram : <b>@rockcuts</b><br>Réservation : <b>en ligne via Square</b></div>
+<div><h2>Réservez votre chaise</h2><p>Réservez en ligne ou appelez-nous. Pour un rendez-vous after hours, écrivez-nous en message privé sur Instagram.</p><div class="cta" style="margin:18px 0 22px"><a class="btn btn-a" href="tel:+15145826131">Appeler</a><a class="btn btn-a" href="https://squareup.com/appointments/book/L26FNZ2F70QJF" target="_blank" rel="noopener">Réserver en ligne</a></div><div class="infos">Téléphone : <b>514-582-6131</b><br>Instagram : <b>@rockcuts</b><br>Réservation : <b>en ligne via Square</b></div></div>
+<div class="formulaire"><h3>Demande de soumission</h3><p>Aperçu du formulaire — laissez vos coordonnées et décrivez votre projet, on vous revient rapidement.</p>
+<label for="f-nom">Nom</label><input id="f-nom" type="text" placeholder="Votre nom">
+<label for="f-tel">Téléphone</label><input id="f-tel" type="tel" placeholder="Votre numéro">
+<label for="f-msg">Message</label><textarea id="f-msg" rows="4" placeholder="Décrivez votre projet..."></textarea>
+<a class="btn btn-a" href="#contact">Envoyer la demande</a></div>
 </div>
 </div></section>
-<footer><div class="wrap">Rockcuts Le Barbier — Salon de barbier. Site de démonstration préparé pour l'entreprise.</div></footer>
+<footer><div class="wrap cols"><span>Rockcuts Le Barbier — Salon de barbier. Site de démonstration préparé pour l'entreprise.</span><span>Rockcuts Le Barbier — Barbier — Coupes — Barbe</span><span><a href="#services" style="color:#b9b7ae">Services</a> · <a href="#realisations" style="color:#b9b7ae">Réalisations</a> · <a href="#faq" style="color:#b9b7ae">FAQ</a> · <a href="#contact" style="color:#b9b7ae">Contact</a></span></div><div class="wrap" style="margin-top:10px;font-size:13px">coupe de cheveux, dégradés (fade), taille de barbe, rasage traditionnel, réservation en ligne, service after hours</div></footer>
 <script>
 window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},900)});
-var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}})},{threshold:.12});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}}) },{threshold:.12});
 document.querySelectorAll('.rev').forEach(function(el){obs.observe(el)});
 </script>
 </body>
