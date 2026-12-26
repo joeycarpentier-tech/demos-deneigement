@@ -3,118 +3,322 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Entretien Extérieur DM — Entretien extérieur résidentiel et commercial dans Lanaudière</title>
-<meta name="description" content="Entretien Extérieur DM : nettoyage de terrain, ramassage de feuilles, sablage et remise à neuf de terrasses et clôtures, résidentiel et commercial, dans Lanaudière. Soumission rapide : 450-916-5784.">
-<style>:root{--fonce:#1d241f;--accent:#4a7c59;--accent2:#b9cdbd;--suraccent:#ffffff;--fond:#f4f6f3}
-*{box-sizing:border-box;margin:0;padding:0}
+<title>Entretien Extérieur DM — Entretien de terrain dans Lanaudière</title>
+<meta name="description" content="Entretien Extérieur DM : nettoyage de terrain, ramassage de feuilles, sablage de terrasses et remise à neuf de clôtures dans Lanaudière. Résidentiel et commercial, soumission gratuite.">
+<style>
+:root{--fonce:#1d241f;--accent:#4a7c59;--accent2:#b9cdbd;--suraccent:#ffffff;--fond:#f4f6f3}
+*{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#22252a;background:var(--fond);line-height:1.6}
-.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+body{font-family:'Segoe UI',Arial,Helvetica,sans-serif;background:var(--fond);color:#26302a;line-height:1.6}
 img{max-width:100%;display:block}
 a{text-decoration:none}
-#loader{position:fixed;inset:0;background:var(--fonce);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s;padding:20px;text-align:center}
-#loader.hide{opacity:0;pointer-events:none}
-#loader img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--accent)}
-#loader p{color:#fff;font-weight:800;letter-spacing:1px;font-size:17px}
-#loader span{color:var(--accent2);font-size:12px;letter-spacing:3px;text-transform:uppercase}
-.barre{width:170px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
-.barre i{display:block;height:100%;width:0;background:var(--accent);animation:charge 1.1s forwards}
-@keyframes charge{to{width:100%}}
-header{position:sticky;top:0;z-index:50;background:var(--fonce);box-shadow:0 4px 18px rgba(0,0,0,.22)}
-.haut{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px;color:#fff}
-.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
-.logo b{font-size:18px;line-height:1.15;display:block}
-.logo small{color:var(--accent2);letter-spacing:2px;font-size:11px;text-transform:uppercase}
-nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-nav a{color:#eceae4;font-size:14px;font-weight:600}
+.conteneur{max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:84px 0}
+h2{font-size:2rem;color:var(--fonce);margin-bottom:14px;line-height:1.2}
+.sous-titre{color:#55645a;max-width:640px;margin-bottom:38px}
+.etiquette{display:inline-block;background:var(--accent2);color:var(--fonce);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:30px;margin-bottom:16px}
+.rev{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rev.visible{opacity:1;transform:none}
+#loader{position:fixed;inset:0;background:var(--fonce);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s ease,visibility .6s}
+#loader.cache{opacity:0;visibility:hidden}
+#loader img{width:92px;height:92px;object-fit:cover;border-radius:50%;border:3px solid var(--accent2)}
+#loader .nom{color:var(--suraccent);font-size:1.5rem;font-weight:800;letter-spacing:.02em}
+#loader .metier{color:var(--accent2);font-size:.95rem}
+.barre{width:220px;height:6px;background:rgba(255,255,255,.25);border-radius:10px;overflow:hidden}
+.barre span{display:block;height:100%;width:0;background:var(--accent2);animation:chargement 1.4s ease forwards}
+@keyframes chargement{to{width:100%}}
+header{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--fonce);box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.barre-entete{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1140px;margin:0 auto}
+.marque{display:flex;align-items:center;gap:12px;color:var(--suraccent)}
+.marque img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--accent2)}
+.marque .nom{font-weight:800;font-size:1.08rem;line-height:1.15}
+.marque .metier{font-size:.75rem;color:var(--accent2)}
+nav{display:flex;gap:22px}
+nav a{color:var(--suraccent);font-weight:600;font-size:.95rem}
 nav a:hover{color:var(--accent2)}
-.tel-top{background:var(--accent);padding:10px 16px;border-radius:30px;font-weight:800;color:var(--suraccent)!important}
-.hero{background:var(--fonce);color:#fff}
-.hero-in{padding:56px 0 50px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px;text-transform:uppercase}
-.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin-bottom:16px}
-.hero h1 em{font-style:normal;color:var(--accent2)}
-.hero p{color:#d9d7cf;font-size:17px;max-width:520px;margin-bottom:26px}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent}
-.btn-a{background:var(--accent);color:var(--suraccent)}
-.btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-.hero img{border-radius:14px;width:100%;height:340px;object-fit:cover}
-section{padding:56px 0}
-h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:10px;color:var(--fonce)}
-.sous{color:#5c6068;max-width:640px;margin-bottom:30px}
-.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.carte{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 20px}
-.carte h3{font-size:17px;margin-bottom:8px;color:var(--fonce)}
-.carte p{font-size:15px;color:#55585f}
-.fond-alt{background:#fff}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.gal img{width:100%;height:220px;object-fit:cover;border-radius:12px}
-.bande{background:var(--accent);color:var(--suraccent)}
-.bande .wrap{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;padding:26px 0}
-.bande b{font-size:16px}
-.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:34px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
-.contact-box h2{color:#fff}
-.contact-box p{color:#d9d7cf}
-.contact-box .infos{font-size:16px;line-height:2}
-.contact-box .infos b{color:var(--accent2)}
-footer{background:var(--fonce);color:#b9b7ae;padding:26px 0;font-size:14px;margin-top:0}
-.rev{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
-.rev.vu{opacity:1;transform:none}
-@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 0 36px}.hero img{height:240px}.contact-box{grid-template-columns:1fr}nav a{font-size:13px}}
+.btn{display:inline-block;background:var(--accent);color:var(--suraccent);font-weight:700;padding:13px 26px;border-radius:8px;transition:background .3s,transform .3s;border:2px solid var(--accent)}
+.btn:hover{background:var(--fonce);border-color:var(--fonce);transform:translateY(-2px)}
+.btn.clair{background:transparent;color:var(--suraccent);border-color:var(--suraccent)}
+.btn.clair:hover{background:var(--suraccent);color:var(--fonce)}
+.btn.entete{padding:9px 18px;font-size:.9rem}
+.hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(rgba(10,16,11,.6),rgba(10,16,11,.6)),url('photos/photo1.jpg') center/cover no-repeat;color:var(--suraccent);padding:130px 0 90px}
+.hero h1{font-size:2.9rem;line-height:1.12;margin-bottom:18px;max-width:720px}
+.hero p{font-size:1.18rem;max-width:600px;margin-bottom:32px;color:#e8efe9}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+.confiance{background:var(--fonce);color:var(--suraccent);padding:34px 0}
+.confiance .grille{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.confiance .fait{font-weight:700;font-size:1.02rem;padding:6px 4px}
+.confiance .fait small{display:block;font-weight:400;color:var(--accent2);font-size:.85rem;margin-top:4px}
+.apropos .grille{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.apropos img{border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.16);width:100%;height:100%;object-fit:cover;min-height:300px}
+.apropos p{margin-bottom:16px;color:#3d4a41}
+.services{background:#fff}
+.grille-cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.carte{background:var(--fond);border-top:4px solid var(--accent);border-radius:12px;padding:28px 24px;box-shadow:0 6px 18px rgba(0,0,0,.06);transition:transform .3s,box-shadow .3s}
+.carte:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(0,0,0,.12)}
+.carte h3{color:var(--fonce);font-size:1.12rem;margin-bottom:10px}
+.carte p{color:#55645a;font-size:.96rem}
+.grille-avantages{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.avantage{display:flex;gap:16px;background:#fff;border-radius:12px;padding:24px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.avantage .numero{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--suraccent);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.avantage h3{color:var(--fonce);font-size:1.05rem;margin-bottom:6px}
+.avantage p{color:#55645a;font-size:.95rem}
+.galerie{background:#fff}
+.grille-photos{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+figure{border-radius:14px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.12);background:var(--fonce)}
+figure img{width:100%;height:300px;object-fit:cover;transition:transform .5s}
+figure:hover img{transform:scale(1.04)}
+figcaption{color:var(--suraccent);padding:14px 18px;font-size:.95rem}
+.grille-etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.etape{text-align:center;padding:26px 16px;background:#fff;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.etape .numero{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;background:var(--fonce);color:var(--suraccent);font-weight:800;font-size:1.2rem;display:flex;align-items:center;justify-content:center}
+.etape h3{color:var(--fonce);font-size:1.02rem;margin-bottom:8px}
+.etape p{color:#55645a;font-size:.92rem}
+.saisons{background:#fff}
+.grille-saisons{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.saison{border:1px solid #dde5dc;border-top:4px solid var(--accent2);border-radius:10px;padding:24px;background:var(--fond)}
+.saison h3{color:var(--fonce);font-size:1.05rem;margin-bottom:8px}
+.saison p{color:#55645a;font-size:.94rem}
+.appel-bande{background:linear-gradient(rgba(10,16,11,.72),rgba(10,16,11,.72)),url('photos/photo3.jpg') center/cover no-repeat;color:var(--suraccent);text-align:center;padding:70px 0}
+.appel-bande h2{color:var(--suraccent)}
+.appel-bande p{max-width:560px;margin:0 auto 26px;color:#e8efe9}
+.zones{background:var(--fonce);color:var(--suraccent)}
+.zones h2{color:var(--suraccent)}
+.zones .sous-titre{color:var(--accent2)}
+.liste-zones{display:flex;flex-wrap:wrap;gap:12px}
+.liste-zones span{border:1px solid var(--accent2);color:var(--suraccent);padding:9px 18px;border-radius:30px;font-size:.95rem}
+.faq-item{background:#fff;border-radius:12px;padding:24px 26px;margin-bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.05);border-left:4px solid var(--accent2)}
+.faq-item h3{color:var(--fonce);font-size:1.05rem;margin-bottom:8px}
+.faq-item p{color:#55645a;font-size:.96rem}
+.contact{background:#fff}
+.contact .grille{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.coordonnees p{margin-bottom:14px;color:#3d4a41}
+.coordonnees strong{color:var(--fonce)}
+.coordonnees a{color:var(--accent);font-weight:700}
+form{display:grid;gap:14px}
+form label{font-weight:600;font-size:.92rem;color:var(--fonce)}
+form input,form textarea{width:100%;padding:13px 15px;border:1px solid #ccd6cc;border-radius:8px;font-family:inherit;font-size:1rem;background:var(--fond)}
+form textarea{min-height:110px;resize:vertical}
+.note-form{font-size:.85rem;color:#7d8b80}
+footer{background:#10140f;color:#bfcabd;padding:36px 0;text-align:center}
+footer .nom{color:var(--suraccent);font-weight:800;font-size:1.1rem;margin-bottom:6px}
+footer p{font-size:.9rem}
+@media(max-width:900px){
+.grille-cartes{grid-template-columns:repeat(2,1fr)}
+.grille-etapes{grid-template-columns:repeat(2,1fr)}
+.confiance .grille{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+.grille-saisons{grid-template-columns:1fr}
+nav{display:none}
+.hero h1{font-size:2.1rem}
+section{padding:60px 0}
+.apropos .grille,.contact .grille,.grille-avantages,.grille-photos{grid-template-columns:1fr}
+.grille-cartes,.grille-etapes{grid-template-columns:1fr}
+.btn.entete{padding:8px 13px;font-size:.82rem}
+}
 </style>
 </head>
 <body>
-<div id="loader"><img src="photos/logo.jpg" alt="Entretien Extérieur DM"><p>Entretien Extérieur DM</p><span>Entretien extérieur — Lanaudière</span><div class="barre"><i></i></div></div>
-<header><div class="wrap haut">
-<a class="logo" href="#"><img src="photos/logo.jpg" alt="Entretien Extérieur DM"><span><b>Entretien Extérieur DM</b><small>Lanaudière et environs</small></span></a>
-<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a><a class="tel-top" href="tel:+14509165784">450-916-5784</a></nav>
-</div></header>
-<div class="hero"><div class="wrap hero-in">
-<div>
-<span class="badge">Résidentiel et commercial</span>
-<h1>Un terrain propre, <em>sans lever le petit doigt</em></h1>
+<div id="loader">
+<img src="photos/logo.jpg" alt="Logo Entretien Extérieur DM">
+<div class="nom">Entretien Extérieur DM</div>
+<div class="metier">Entretien extérieur résidentiel et commercial</div>
+<div class="barre"><span></span></div>
+</div>
+<header>
+<div class="barre-entete">
+<a class="marque" href="#accueil">
+<img src="photos/logo.jpg" alt="Logo Entretien Extérieur DM">
+<span><span class="nom">Entretien Extérieur DM</span><br><span class="metier">Entretien de terrain — Lanaudière</span></span>
+</a>
+<nav>
+<a href="#services">Services</a>
+<a href="#realisations">Réalisations</a>
+<a href="#faq">FAQ</a>
+<a href="#contact">Contact</a>
+</nav>
+<a class="btn entete" href="tel:+14509165784">450-916-5784</a>
+</div>
+</header>
+<section class="hero" id="accueil">
+<div class="conteneur">
+<span class="etiquette">Lanaudière et environs</span>
+<h1>Un terrain propre, sans lever le petit doigt</h1>
+<p>Nettoyages de saison, ramassage de feuilles, sablage de terrasses et remise à neuf de clôtures en bois. Vous profitez de votre cour — on s'occupe du reste.</p>
+<div class="actions">
+<a class="btn" href="tel:+14509165784">Appeler le 450-916-5784</a>
+<a class="btn clair" href="#contact">Demander une soumission gratuite</a>
+</div>
+</div>
+</section>
+<div class="confiance">
+<div class="conteneur grille">
+<div class="fait">Résidentiel et commercial<small>Propriétés de toutes tailles</small></div>
+<div class="fait">Nettoyage de terrain<small>Printemps et automne</small></div>
+<div class="fait">Terrasses et clôtures<small>Sablage et remise à neuf du bois</small></div>
+<div class="fait">Soumission gratuite<small>Sans engagement de votre part</small></div>
+</div>
+</div>
+<section class="apropos" id="apropos">
+<div class="conteneur grille">
+<div class="rev">
+<span class="etiquette">À propos</span>
+<h2>Votre terrain entre bonnes mains, toute l'année</h2>
 <p>Entretien Extérieur DM prend en charge l'entretien de votre terrain dans Lanaudière : nettoyages de saison, ramassage de feuilles et remise à neuf de vos terrasses et clôtures en bois. Un travail soigné, fait avec fierté.</p>
-<div class="cta"><a class="btn btn-a" href="tel:+14509165784">450-916-5784</a><a class="btn btn-b" href="#services">Voir nos services</a></div>
+<p>Chaque propriété a ses besoins : un grand terrain boisé ne demande pas la même attention qu'une petite cour de banlieue. On prend le temps de regarder l'ensemble avant de commencer, et on laisse les lieux propres à notre départ.</p>
+<p>Que ce soit pour remettre la cour en ordre au printemps, préparer l'hiver à l'automne ou redonner vie à une terrasse grisonnante, un seul appel suffit.</p>
+<a class="btn" href="#contact">Demander ma soumission gratuite</a>
 </div>
-<img src="photos/photo1.jpg" alt="Entretien Extérieur DM">
-</div></div>
-<div class="bande"><div class="wrap"><b>Nettoyage de terrain</b>
-<b>Terrasses et clôtures</b>
-<b>Soumission gratuite</b>
-<b>Lanaudière et environs</b>
-</div></div>
-<section id="services"><div class="wrap">
-<h2>Nos services</h2>
-<p class="sous">Ouverture au printemps, fermeture à l'automne et remises à neuf entre les deux.</p>
-<div class="grille"><div class="carte rev"><h3>Nettoyage de terrain</h3><p>Nettoyage en profondeur de votre terrain au printemps et à l'automne : débris, branches et feuilles, tout est ramassé.</p></div>
-<div class="carte rev"><h3>Ramassage de feuilles</h3><p>Les feuilles mortes et les débris s'accumulent vite — on s'en occupe avant qu'ils étouffent votre terrain.</p></div>
-<div class="carte rev"><h3>Sablage de terrasses</h3><p>Sablage minutieux de votre terrasse en bois pour lui redonner son apparence d'origine, prête pour la teinture.</p></div>
-<div class="carte rev"><h3>Remise à neuf de clôtures</h3><p>Nettoyage, sablage et finition de vos clôtures de bois : le souci du détail fait la différence.</p></div>
-<div class="carte rev"><h3>Avant / après complets</h3><p>Des projets de remise en état complète de l'extérieur, du nettoyage au fini soigné.</p></div>
-<div class="carte rev"><h3>Résidentiel et commercial</h3><p>Propriétés résidentielles et commerciales dans Lanaudière et les environs.</p></div>
+<div class="rev"><img src="photos/photo6.jpg" alt="Entretien de terrain par Entretien Extérieur DM dans Lanaudière"></div>
 </div>
-</div></section>
-<section id="realisations" class="fond-alt"><div class="wrap">
-<h2>Notre travail, en images</h2>
-<p class="sous">Des photos tirées de nos projets récents.</p>
-<div class="gal"><img class="rev" src="photos/photo2.jpg" alt="Entretien Extérieur DM">
-<img class="rev" src="photos/photo4.jpg" alt="Entretien Extérieur DM">
-<img class="rev" src="photos/photo5.jpg" alt="Entretien Extérieur DM">
+</section>
+<section class="services" id="services">
+<div class="conteneur">
+<span class="etiquette rev">Nos services</span>
+<h2 class="rev">Tout pour un extérieur impeccable</h2>
+<p class="sous-titre rev">Du grand nettoyage de saison à la finition d'une clôture, chaque service est pensé pour vous redonner une cour dont vous êtes fier — sans y passer vos fins de semaine.</p>
+<div class="grille-cartes">
+<article class="carte rev"><h3>Nettoyage de terrain</h3><p>Nettoyage en profondeur de votre terrain au printemps et à l'automne : débris, branches et feuilles, tout est ramassé.</p></article>
+<article class="carte rev"><h3>Ramassage de feuilles</h3><p>Les feuilles mortes et les débris s'accumulent vite — on s'en occupe avant qu'ils étouffent votre terrain.</p></article>
+<article class="carte rev"><h3>Sablage de terrasses</h3><p>Sablage minutieux de votre terrasse en bois pour lui redonner son apparence d'origine, prête pour la teinture.</p></article>
+<article class="carte rev"><h3>Remise à neuf de clôtures</h3><p>Nettoyage, sablage et finition de vos clôtures de bois : le souci du détail fait la différence.</p></article>
+<article class="carte rev"><h3>Avant / après complets</h3><p>Des projets de remise en état complète de l'extérieur, du nettoyage au fini soigné.</p></article>
+<article class="carte rev"><h3>Résidentiel et commercial</h3><p>Propriétés résidentielles et commerciales dans Lanaudière et les environs.</p></article>
 </div>
-</div></section>
-<section id="contact"><div class="wrap">
-<div class="contact-box">
-<div><h2>Demandez une soumission</h2><p>Un terrain à nettoyer ou une terrasse à remettre à neuf? Écrivez-nous ou appelez-nous pour une soumission gratuite et rapide.</p><div class="cta" style="margin-top:18px"><a class="btn btn-a" href="tel:+14509165784">450-916-5784</a></div></div>
-<div class="infos">Téléphone : <b>450-916-5784</b><br>Courriel : <b>entretienexterieurdm@gmail.com</b><br>Secteur : <b>Lanaudière et environs</b></div>
 </div>
-</div></section>
-<footer><div class="wrap">Entretien Extérieur DM — Lanaudière et environs. Site de démonstration préparé pour l'entreprise.</div></footer>
+</section>
+<section id="avantages">
+<div class="conteneur">
+<span class="etiquette rev">Pourquoi nous</span>
+<h2 class="rev">Pourquoi confier votre terrain à DM</h2>
+<p class="sous-titre rev">Entretenir un terrain, c'est du temps et de l'équipement. Voici ce que vous gagnez en nous le confiant.</p>
+<div class="grille-avantages">
+<div class="avantage rev"><div class="numero">1</div><div><h3>Vos fins de semaine vous appartiennent</h3><p>Ramasser les feuilles, nettoyer le terrain, sabler la terrasse : on prend la corvée à votre place, au bon moment de la saison.</p></div></div>
+<div class="avantage rev"><div class="numero">2</div><div><h3>Un bois qui dure plus longtemps</h3><p>Une terrasse ou une clôture sablée et bien finie résiste mieux aux hivers d'ici. L'entretien régulier repousse les gros travaux de remplacement.</p></div></div>
+<div class="avantage rev"><div class="numero">3</div><div><h3>Le souci du détail</h3><p>On termine ce qu'on commence : débris ramassés, coins soignés, lieux propres à notre départ. C'est dans les détails que le résultat se voit.</p></div></div>
+<div class="avantage rev"><div class="numero">4</div><div><h3>Soumission gratuite et sans pression</h3><p>On évalue vos besoins, on vous explique ce qui est proposé, et vous décidez. Aucun engagement de votre part pour demander une soumission.</p></div></div>
+</div>
+</div>
+</section>
+<section class="galerie" id="realisations">
+<div class="conteneur">
+<span class="etiquette rev">Réalisations</span>
+<h2 class="rev">Des terrains transformés, saison après saison</h2>
+<p class="sous-titre rev">Nettoyages de terrain, terrasses sablées et clôtures remises à neuf : un aperçu de nos travaux dans Lanaudière.</p>
+<div class="grille-photos">
+<figure class="rev"><img src="photos/photo1.jpg" alt="Terrain entretenu dans Lanaudière"><figcaption>Un terrain nettoyé et prêt pour la belle saison</figcaption></figure>
+<figure class="rev"><img src="photos/photo2.jpg" alt="Travaux d'entretien extérieur"><figcaption>Nettoyage de terrain en profondeur</figcaption></figure>
+<figure class="rev"><img src="photos/photo3.jpg" alt="Terrasse en bois remise à neuf"><figcaption>Terrasse en bois sablée et remise à neuf</figcaption></figure>
+<figure class="rev"><img src="photos/photo4.jpg" alt="Clôture de bois restaurée"><figcaption>Clôture de bois nettoyée, sablée et finie</figcaption></figure>
+<figure class="rev"><img src="photos/photo5.jpg" alt="Remise en état complète d'un extérieur"><figcaption>Remise en état complète d'un extérieur</figcaption></figure>
+</div>
+</div>
+</section>
+<section id="processus">
+<div class="conteneur">
+<span class="etiquette rev">Comment ça marche</span>
+<h2 class="rev">Quatre étapes, zéro casse-tête</h2>
+<p class="sous-titre rev">De la demande de soumission au dernier coup de râteau, voici comment se déroule un projet avec Entretien Extérieur DM.</p>
+<div class="grille-etapes">
+<div class="etape rev"><div class="numero">1</div><h3>L'appel</h3><p>Vous nous décrivez vos besoins : nettoyage, feuilles, terrasse ou clôture. On convient du meilleur moment pour passer.</p></div>
+<div class="etape rev"><div class="numero">2</div><h3>La soumission</h3><p>On évalue le travail à faire et on vous remet une soumission gratuite, claire et sans engagement.</p></div>
+<div class="etape rev"><div class="numero">3</div><h3>Les travaux</h3><p>On réalise les travaux avec soin, du nettoyage jusqu'à la finition, en gardant les lieux propres au fur et à mesure.</p></div>
+<div class="etape rev"><div class="numero">4</div><h3>Le suivi</h3><p>On fait le tour du résultat avec vous et on peut planifier le prochain entretien de saison au besoin.</p></div>
+</div>
+</div>
+</section>
+<section class="saisons" id="saisons">
+<div class="conteneur">
+<span class="etiquette rev">Au fil des saisons</span>
+<h2 class="rev">Le bon travail, au bon moment</h2>
+<p class="sous-titre rev">Un terrain au Québec vit au rythme des saisons. Chaque période a ses travaux — et ses fenêtres idéales pour les faire.</p>
+<div class="grille-saisons">
+<div class="saison rev"><h3>Au printemps</h3><p>Après la fonte, le terrain a besoin d'un grand ménage : branches tombées, débris de l'hiver et feuilles oubliées à l'automne. C'est aussi le moment de regarder l'état de la terrasse et des clôtures après l'hiver.</p></div>
+<div class="saison rev"><h3>À l'automne</h3><p>Les feuilles mortes s'accumulent vite et peuvent étouffer le gazon si elles passent l'hiver en place. Un bon nettoyage d'automne prépare le terrain à repartir en force au printemps suivant.</p></div>
+<div class="saison rev"><h3>Le bois, quand il fait sec</h3><p>Le sablage d'une terrasse ou d'une clôture se fait sur un bois bien sec. On planifie ces travaux dans les bonnes conditions pour que la finition tienne et que le résultat soit à la hauteur.</p></div>
+<div class="saison rev"><h3>Les projets complets</h3><p>Une cour négligée depuis quelques saisons peut revenir de loin : nettoyage complet, ramassage, sablage et finition du bois. Les avant / après complets sont souvent les transformations les plus spectaculaires.</p></div>
+</div>
+</div>
+</section>
+<div class="appel-bande">
+<div class="conteneur rev">
+<h2>La saison avance — votre terrain est-il prêt?</h2>
+<p>Demandez votre soumission gratuite dès maintenant et profitez de votre cour sans passer vos fins de semaine à l'entretenir.</p>
+<a class="btn" href="tel:+14509165784">Appeler le 450-916-5784</a>
+</div>
+</div>
+<section class="zones" id="zones">
+<div class="conteneur">
+<span class="etiquette rev">Secteurs desservis</span>
+<h2 class="rev">Zones desservies</h2>
+<p class="sous-titre rev">Entretien Extérieur DM se déplace partout dans Lanaudière et les environs, pour le résidentiel comme pour le commercial.</p>
+<div class="liste-zones rev">
+<span>Joliette</span><span>Repentigny</span><span>Terrebonne</span><span>Mascouche</span><span>L'Assomption</span><span>Saint-Charles-Borromée</span><span>Notre-Dame-des-Prairies</span><span>Lavaltrie</span><span>Et les environs</span>
+</div>
+</div>
+</section>
+<section id="approche">
+<div class="conteneur">
+<span class="etiquette rev">Notre approche</span>
+<h2 class="rev">Un travail soigné, comme si c'était notre terrain</h2>
+<p class="sous-titre rev">Entretien Extérieur DM est né d'un constat simple : beaucoup de propriétaires aiment leur cour, mais n'ont ni le temps ni l'équipement pour l'entretenir comme elle le mérite. On s'en occupe à leur place, avec le même soin qu'à la maison.</p>
+<p class="rev" style="margin-bottom:16px;color:#3d4a41">Chaque mandat commence par un tour du terrain. On regarde ce qui a besoin d'être fait maintenant, ce qui peut attendre, et on vous le dit franchement. Un nettoyage de printemps complet n'a pas de sens si la moitié du terrain est encore sous la neige; une clôture dont le bois est pourri par endroits ne reviendra pas avec un simple sablage — et on vous le dira avant de commencer, pas après.</p>
+<p class="rev" style="margin-bottom:16px;color:#3d4a41">Pendant les travaux, on garde les lieux propres au fur et à mesure : les débris sont ramassés, les branches et les feuilles ne restent pas en tas dans un coin. À la fin, on fait le tour avec vous. Si quelque chose vous chicote, c'est le moment de le dire — on préfère régler un détail tout de suite que de vous laisser avec une petite déception.</p>
+<p class="rev" style="color:#3d4a41">Au fil des saisons, plusieurs clients nous rappellent pour le nettoyage suivant ou pour s'occuper de la terrasse qu'on avait repérée ensemble. C'est exactement le genre de relation qu'on veut bâtir dans Lanaudière : un service de proximité, fiable, qu'on recommande à ses voisins.</p>
+</div>
+</section>
+<section id="faq">
+<div class="conteneur">
+<span class="etiquette rev">Questions fréquentes</span>
+<h2 class="rev">FAQ</h2>
+<p class="sous-titre rev">Les questions qu'on nous pose le plus souvent avant un premier entretien.</p>
+<div class="faq-item rev"><h3>Quand faire le nettoyage de terrain, au printemps ou à l'automne?</h3><p>Les deux ont leur utilité : le printemps remet le terrain en ordre après l'hiver, et l'automne retire les feuilles et débris avant la neige. Ça dépend de l'état de votre terrain — on peut vous conseiller selon ce qu'on voit.</p></div>
+<div class="faq-item rev"><h3>Ma terrasse en bois est devenue grise. Peut-on la ramener?</h3><p>Dans bien des cas, oui : un sablage minutieux enlève la couche grisonnée et redonne au bois son apparence d'origine, prêt pour la teinture. L'état du bois joue pour beaucoup, donc on commence par l'évaluer.</p></div>
+<div class="faq-item rev"><h3>Est-ce que vous desservez les commerces aussi?</h3><p>Oui, on entretient des propriétés résidentielles et commerciales dans Lanaudière et les environs. Les besoins varient d'un site à l'autre, la soumission tient compte de votre réalité.</p></div>
+<div class="faq-item rev"><h3>Combien coûte un entretien de terrain?</h3><p>Le coût dépend de la taille du terrain, des services demandés et de l'état de départ. La soumission est gratuite : contactez-nous, on évalue le tout et on vous explique ce qui est proposé, sans engagement.</p></div>
+</div>
+</section>
+<section class="contact" id="contact">
+<div class="conteneur grille">
+<div class="coordonnees rev">
+<span class="etiquette">Contact</span>
+<h2>Prêt à retrouver votre cour?</h2>
+<p>Appelez-nous, écrivez-nous un courriel ou laissez un message avec le formulaire : on vous revient avec une soumission gratuite.</p>
+<p><strong>Téléphone :</strong> <a href="tel:+14509165784">450-916-5784</a></p>
+<p><strong>Courriel :</strong> <a href="mailto:entretienexterieurdm@gmail.com">entretienexterieurdm@gmail.com</a></p>
+<p><strong>Secteur :</strong> Lanaudière et environs</p>
+<p><strong>Clientèle :</strong> résidentielle et commerciale</p>
+<a class="btn" href="tel:+14509165784">Appeler maintenant</a>
+</div>
+<div class="rev">
+<form action="#" method="post" onsubmit="return false">
+<div><label for="nom">Nom</label><input type="text" id="nom" name="nom" placeholder="Votre nom"></div>
+<div><label for="tel">Téléphone</label><input type="tel" id="tel" name="tel" placeholder="Votre numéro de téléphone"></div>
+<div><label for="message">Message</label><textarea id="message" name="message" placeholder="Décrivez vos besoins d'entretien..."></textarea></div>
+<button class="btn" type="submit">Envoyer ma demande</button>
+<p class="note-form">Pour une réponse rapide, appelez le 450-916-5784 ou écrivez à entretienexterieurdm@gmail.com.</p>
+</form>
+</div>
+</div>
+</section>
+<footer>
+<div class="conteneur">
+<p class="nom">Entretien Extérieur DM</p>
+<p>Entretien extérieur résidentiel et commercial — Lanaudière et environs</p>
+<p>Site de démonstration préparé pour l'entreprise.</p>
+</div>
+</footer>
 <script>
-window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},900)});
-var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}})},{threshold:.12});
-document.querySelectorAll('.rev').forEach(function(el){obs.observe(el)});
+window.addEventListener('load',function(){
+setTimeout(function(){document.getElementById('loader').classList.add('cache');},900);
+});
+var observateur=new IntersectionObserver(function(entrees){
+entrees.forEach(function(e){
+if(e.isIntersecting){e.target.classList.add('visible');observateur.unobserve(e.target);}
+});
+},{threshold:0.12});
+document.querySelectorAll('.rev').forEach(function(el){observateur.observe(el);});
 </script>
 </body>
 </html>
