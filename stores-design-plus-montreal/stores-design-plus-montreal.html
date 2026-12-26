@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stores Design Plus — Stores et toiles sur mesure, Montréal</title>
+<meta name="description" content="Stores Design Plus à Montréal : toiles alternées, toiles opaques, stores horizontaux, voilages et draperies sur mesure. Estimation et installation à domicile. 514-917-3424.">
+<style>:root{--fonce:#191c17;--accent:#7ac142;--accent2:#c4e39a;--suraccent:#ffffff;--fond:#f4f6f0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#22252a;background:var(--fond);line-height:1.6}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+img{max-width:100%;display:block}
+a{text-decoration:none}
+#loader{position:fixed;inset:0;background:var(--fonce);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s;padding:20px;text-align:center}
+#loader.hide{opacity:0;pointer-events:none}
+#loader img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--accent)}
+#loader p{color:#fff;font-weight:800;letter-spacing:1px;font-size:17px}
+#loader span{color:var(--accent2);font-size:12px;letter-spacing:3px;text-transform:uppercase}
+.barre{width:170px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--accent);animation:charge 1.1s forwards}
+@keyframes charge{to{width:100%}}
+header{position:sticky;top:0;z-index:50;background:var(--fonce);box-shadow:0 4px 18px rgba(0,0,0,.22)}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;color:#fff}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+.logo b{font-size:18px;line-height:1.15;display:block}
+.logo small{color:var(--accent2);letter-spacing:2px;font-size:11px;text-transform:uppercase}
+nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+nav a{color:#eceae4;font-size:14px;font-weight:600}
+nav a:hover{color:var(--accent2)}
+.tel-top{background:var(--accent);padding:10px 16px;border-radius:30px;font-weight:800;color:var(--suraccent)!important}
+.hero{background:var(--fonce);color:#fff}
+.hero-in{padding:56px 0 50px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--accent2)}
+.hero p{color:#d9d7cf;font-size:17px;max-width:520px;margin-bottom:26px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent}
+.btn-a{background:var(--accent);color:var(--suraccent)}
+.btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.hero img{border-radius:14px;width:100%;height:340px;object-fit:cover}
+section{padding:56px 0}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:10px;color:var(--fonce)}
+.sous{color:#5c6068;max-width:640px;margin-bottom:30px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.carte{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 20px}
+.carte h3{font-size:17px;margin-bottom:8px;color:var(--fonce)}
+.carte p{font-size:15px;color:#55585f}
+.fond-alt{background:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.gal img{width:100%;height:220px;object-fit:cover;border-radius:12px}
+.bande{background:var(--accent);color:var(--suraccent)}
+.bande .wrap{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;padding:26px 0}
+.bande b{font-size:16px}
+.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:34px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.contact-box h2{color:#fff}
+.contact-box p{color:#d9d7cf}
+.contact-box .infos{font-size:16px;line-height:2}
+.contact-box .infos b{color:var(--accent2)}
+footer{background:var(--fonce);color:#b9b7ae;padding:26px 0;font-size:14px;margin-top:0}
+.rev{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.rev.vu{opacity:1;transform:none}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 0 36px}.hero img{height:240px}.contact-box{grid-template-columns:1fr}nav a{font-size:13px}}
+</style>
+</head>
+<body>
+<div id="loader"><img src="photos/logo.jpg" alt="Stores Design Plus"><p>Stores Design Plus</p><span>Stores sur mesure — Montréal</span><div class="barre"><i></i></div></div>
+<header><div class="wrap haut">
+<a class="logo" href="#"><img src="photos/logo.jpg" alt="Stores Design Plus"><span><b>Stores Design Plus</b><small>Montréal</small></span></a>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a><a class="tel-top" href="tel:+15149173424">514-917-3424</a></nav>
+</div></header>
+<div class="hero"><div class="wrap hero-in">
+<div>
+<span class="badge">Stores et toiles sur mesure</span>
+<h1>La lumière de vos pièces, <em>exactement comme vous l'aimez</em></h1>
+<p>Stores Design Plus fabrique et installe des stores et toiles sur mesure depuis plus de 25 ans : service à domicile, estimation gratuite et installation incluse, à Montréal et environs.</p>
+<div class="cta"><a class="btn btn-a" href="tel:+15149173424">Appeler le 514-917-3424</a><a class="btn btn-b" href="#services">Voir nos services</a></div>
+</div>
+<img src="photos/photo1.jpg" alt="Stores Design Plus">
+</div></div>
+<div class="bande"><div class="wrap"><b>Estimation gratuite à domicile</b>
+<b>Installation incluse</b>
+<b>Fait au Québec</b>
+<b>Plus de 25 ans d'expérience</b>
+</div></div>
+<section id="services"><div class="wrap">
+<h2>Nos services</h2>
+<p class="sous">Des habillages de fenêtres faits sur mesure au Québec, mesurés et installés chez vous.</p>
+<div class="grille"><div class="carte rev"><h3>Toiles alternées</h3><p>Le contrôle de la lumière en douceur, jour et soir, avec un look moderne.</p></div><div class="carte rev"><h3>Toiles opaques</h3><p>Blocage complet de la lumière pour les chambres et les salles de cinéma maison.</p></div><div class="carte rev"><h3>Toiles à rouleau</h3><p>Toiles solaires et translucides qui filtrent les rayons sans perdre la vue.</p></div><div class="carte rev"><h3>Stores horizontaux</h3><p>Stores en bois, faux-bois et aluminium, ajustés au millimètre.</p></div><div class="carte rev"><h3>Voilages et draperies</h3><p>Voilages et rideaux sur mesure pour une finition douce et élégante.</p></div><div class="carte rev"><h3>Service à domicile</h3><p>On se déplace avec les échantillons : mesures, conseils et installation.</p></div></div>
+</div></section>
+<section id="realisations" class="fond-alt"><div class="wrap">
+<h2>Notre travail, en images</h2>
+<p class="sous">Des photos tirées de nos chantiers et de nos projets récents.</p>
+<div class="gal"><img class="rev" src="photos/photo2.jpg" alt="Stores Design Plus">
+<img class="rev" src="photos/photo3.jpg" alt="Stores Design Plus">
+<img class="rev" src="photos/photo4.jpg" alt="Stores Design Plus">
+<img class="rev" src="photos/photo5.jpg" alt="Stores Design Plus"></div>
+</div></section>
+<section id="contact"><div class="wrap">
+<div class="contact-box">
+<div><h2>Demandez une soumission</h2><p>Un projet de fenêtres à habiller? Appelez-nous — on passe chez vous avec les échantillons, estimation gratuite.</p><div class="cta" style="margin-top:18px"><a class="btn btn-a" href="tel:+15149173424">Appeler le 514-917-3424</a></div></div>
+<div class="infos">Téléphone : <b>514-917-3424</b><br>Secteur : <b>Montréal et environs</b></div>
+</div>
+</div></section>
+<footer><div class="wrap">Stores Design Plus — Montréal et environs. Site de démonstration préparé pour l'entreprise.</div></footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},900)});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rev').forEach(function(el){obs.observe(el)});
+</script>
+</body>
+</html>
