@@ -30,84 +30,251 @@ nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 nav a{color:#eceae4;font-size:14px;font-weight:600}
 nav a:hover{color:var(--accent2)}
 .tel-top{background:var(--accent);padding:10px 16px;border-radius:30px;font-weight:800;color:var(--suraccent)!important}
-.hero{background:var(--fonce);color:#fff}
-.hero-in{padding:56px 0 50px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px;text-transform:uppercase}
-.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin-bottom:16px}
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;color:#fff;background:url('photos/photo1.jpg') center/cover no-repeat}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--fonce) 92%,transparent) 0%,color-mix(in srgb,var(--fonce) 68%,transparent) 60%,color-mix(in srgb,var(--fonce) 30%,transparent) 100%)}
+.hero-in{position:relative;z-index:1;padding:90px 0}
+.badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:18px;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bottom:18px;max-width:640px}
 .hero h1 em{font-style:normal;color:var(--accent2)}
-.hero p{color:#d9d7cf;font-size:17px;max-width:520px;margin-bottom:26px}
+.hero p{color:#e8e6de;font-size:18px;max-width:560px;margin-bottom:30px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent}
+.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent;cursor:pointer}
 .btn-a{background:var(--accent);color:var(--suraccent)}
-.btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-.hero img{border-radius:14px;width:100%;height:340px;object-fit:cover}
-section{padding:56px 0}
-h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:10px;color:var(--fonce)}
-.sous{color:#5c6068;max-width:640px;margin-bottom:30px}
-.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.carte{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 20px}
-.carte h3{font-size:17px;margin-bottom:8px;color:var(--fonce)}
-.carte p{font-size:15px;color:#55585f}
-.fond-alt{background:#fff}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.gal img{width:100%;height:220px;object-fit:cover;border-radius:12px}
+.btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
 .bande{background:var(--accent);color:var(--suraccent)}
 .bande .wrap{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;padding:26px 0}
 .bande b{font-size:16px}
-.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:34px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+section{padding:64px 0}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:10px;color:var(--fonce)}
+.sous{color:#5c6068;max-width:640px;margin-bottom:30px}
+.apropos{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center}
+.apropos img{border-radius:14px;width:100%;height:360px;object-fit:cover}
+.apropos p{color:#44474e;margin-bottom:14px;font-size:16px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.carte{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:26px 22px}
+.carte h3{font-size:17px;margin-bottom:8px;color:var(--fonce)}
+.carte p{font-size:15px;color:#55585f}
+.fond-alt{background:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.gal figure{background:#fff;border-radius:12px;overflow:hidden}
+.gal img{width:100%;height:210px;object-fit:cover}
+.gal figcaption{font-size:14px;color:#55585f;padding:10px 14px 14px}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.etape{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:26px 22px}
+.etape .num{width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--suraccent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-bottom:14px}
+.etape h3{font-size:16px;margin-bottom:8px;color:var(--fonce)}
+.etape p{font-size:15px;color:#55585f}
+.zones{display:flex;gap:10px;flex-wrap:wrap}
+.zone{background:#fff;border:1px solid #e4e1da;padding:9px 18px;border-radius:30px;font-weight:600;font-size:14px;color:var(--fonce)}
+.faq-item{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 22px;margin-bottom:14px}
+.faq-item h3{font-size:16px;margin-bottom:8px;color:var(--fonce)}
+.faq-item p{font-size:15px;color:#55585f}
+.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:38px 30px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
 .contact-box h2{color:#fff}
 .contact-box p{color:#d9d7cf}
-.contact-box .infos{font-size:16px;line-height:2}
+.contact-box .infos{font-size:16px;line-height:2;margin-top:18px}
 .contact-box .infos b{color:var(--accent2)}
-footer{background:var(--fonce);color:#b9b7ae;padding:26px 0;font-size:14px;margin-top:0}
+.form{display:grid;gap:12px}
+.form label{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2)}
+.form input,.form textarea{width:100%;padding:13px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:15px}
+.form input::placeholder,.form textarea::placeholder{color:#b9b7ae}
+.form .btn{justify-self:start}
+footer{background:var(--fonce);color:#b9b7ae;padding:34px 0;font-size:14px}
+footer .pied{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer nav a{color:#b9b7ae}
+footer nav a:hover{color:var(--accent2)}
+::selection{background:var(--accent);color:var(--suraccent)}
+.btn{transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.carte{transition:transform .25s,box-shadow .25s}
+.carte:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.09)}
+.carte ul{list-style:none;margin-top:12px}
+.carte ul li{font-size:14px;color:#55585f;padding:7px 0 7px 20px;position:relative;border-top:1px solid #efede7}
+.carte ul li::before{content:'';position:absolute;left:2px;top:14px;width:7px;height:7px;background:var(--accent);transform:rotate(45deg)}
+.gal figure img{transition:transform .4s}
+.gal figure:hover img{transform:scale(1.04)}
+.etape{border-top:4px solid var(--accent)}
+.faq-item h3{border-left:4px solid var(--accent);padding-left:12px}
+.check{list-style:none;margin-top:16px}
+.check li{padding:9px 0 9px 26px;position:relative;color:#44474e;font-size:15px;border-bottom:1px solid #e7e4db}
+.check li::before{content:'';position:absolute;left:2px;top:16px;width:8px;height:8px;background:var(--accent);transform:rotate(45deg)}
+.hero .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.hero .chip{border:1px solid rgba(255,255,255,.4);color:#fff;padding:7px 15px;border-radius:30px;font-size:13px;font-weight:600}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:1;color:#fff;font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.85;animation:cue 2s infinite}
+@keyframes cue{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+.bande-cta{background:var(--fonce);color:#fff}
+.bande-cta .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:40px 0}
+.bande-cta h2{color:#fff;margin-bottom:6px}
+.bande-cta p{color:#d9d7cf;max-width:560px}
+.form select{width:100%;padding:13px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:15px}
+.form select option{color:#22252a}
+.form input:focus,.form textarea:focus,.form select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.phrase{background:#fff;text-align:center}
+.phrase p{font-size:clamp(22px,3.6vw,32px);font-weight:800;color:var(--fonce);line-height:1.35;max-width:820px;margin:0 auto}
+.phrase p em{font-style:normal;color:var(--accent)}
+.phrase span{display:block;margin-top:14px;color:var(--accent);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+table.vue{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e4e1da;border-radius:12px;overflow:hidden}
+table.vue th{background:var(--fonce);color:#fff;text-align:left;padding:14px 18px;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+table.vue td{padding:13px 18px;font-size:15px;color:#55585f;border-top:1px solid #efede7}
+table.vue td:first-child{font-weight:700;color:var(--fonce);white-space:nowrap}
+table.vue tr:hover td{background:#faf9f5}
+.approche-txt{max-width:820px}
+.approche-txt p{color:#44474e;font-size:16px;margin-bottom:16px}
+.conseils{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.conseil{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:26px 22px}
+.conseil h3{font-size:16px;margin-bottom:8px;color:var(--fonce)}
+.conseil p{font-size:15px;color:#55585f}
 .rev{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
 .rev.vu{opacity:1;transform:none}
-@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 0 36px}.hero img{height:240px}.contact-box{grid-template-columns:1fr}nav a{font-size:13px}}
+@media(max-width:900px){.conseils{grid-template-columns:1fr}}
+@media(max-width:760px){.hero{min-height:86vh}.hero-in{padding:60px 0}.apropos{grid-template-columns:1fr}.apropos img{height:250px}.contact-box{grid-template-columns:1fr}nav a{font-size:13px}section{padding:48px 0}.bande-cta .wrap{padding:32px 0}}
+@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.cue{animation:none}html{scroll-behavior:auto}}
+@media print{header,#loader,.cue,.bande-cta,.form{display:none}.hero{min-height:auto;background:none;color:#222}.hero::before{display:none}}
 </style>
 </head>
 <body>
 <div id="loader"><img src="photos/logo.jpg" alt="Lave-Auto Varennes"><p>Lave-Auto Varennes</p><span>Lave-auto à la main — Varennes</span><div class="barre"><i></i></div></div>
 <header><div class="wrap haut">
 <a class="logo" href="#"><img src="photos/logo.jpg" alt="Lave-Auto Varennes"><span><b>Lave-Auto Varennes</b><small>Varennes</small></span></a>
-<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a><a class="tel-top" href="https://www.instagram.com/laveautovarennes/">Instagram</a></nav>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="tel-top" href="https://www.instagram.com/laveautovarennes/">Instagram</a></nav>
 </div></header>
 <div class="hero"><div class="wrap hero-in">
-<div>
 <span class="badge">Lave-auto à la main — Varennes</span>
 <h1>Le lavage à la main, <em>fait avec soin</em></h1>
 <p>Lave-Auto Varennes nettoie votre véhicule à la main, intérieur comme extérieur — pas de machine, juste du travail soigné pour un résultat qui paraît.</p>
-<div class="cta"><a class="btn btn-a" href="https://www.instagram.com/laveautovarennes/">Écrivez-nous sur Instagram</a><a class="btn btn-b" href="#services">Voir nos services</a></div>
-</div>
-<img src="photos/photo1.jpg" alt="Lave-Auto Varennes">
-</div></div>
+<div class="cta"><a class="btn btn-a" href="https://www.instagram.com/laveautovarennes/">Écrivez-nous sur Instagram</a><a class="btn btn-b" href="#contact">Prendre rendez-vous</a></div>
+<div class="chips"><span class="chip">Lavage extérieur à la main</span>
+<span class="chip">Nettoyage intérieur</span>
+<span class="chip">Shampoing et extraction</span>
+<span class="chip">Cire et protection</span>
+<span class="chip">Détail des roues et pneus</span>
+<span class="chip">Forfaits saisonniers</span></div>
+<p style="margin-top:26px;font-size:15px;color:#d9d7cf">Pas de machine, pas de brosses : chaque véhicule est lavé à la main, dedans comme dehors, par des gens qui aiment les autos propres. Écrivez-nous sur Instagram pour réserver votre place.</p>
+</div><span class="cue">Défiler</span></div>
 <div class="bande"><div class="wrap"><b>Lavage 100 % à la main</b>
 <b>Intérieur et extérieur</b>
 <b>Varennes et Rive-Sud</b>
 <b>Autos, VUS et camions</b>
 </div></div>
-<section id="services"><div class="wrap">
-<h2>Nos services</h2>
-<p class="sous">Un nettoyage complet, adapté à l'état de votre véhicule et à votre horaire.</p>
-<div class="grille"><div class="carte rev"><h3>Lavage extérieur à la main</h3><p>Carrosserie, roues, pneus et vitres, lavés et essuyés à la main.</p></div><div class="carte rev"><h3>Nettoyage intérieur</h3><p>Aspirateur complet, surfaces, vitres intérieures et coffre.</p></div><div class="carte rev"><h3>Shampoing et extraction</h3><p>Tapis et sièges en tissu nettoyés en profondeur pour enlever taches et odeurs.</p></div><div class="carte rev"><h3>Cire et protection</h3><p>Une couche de protection pour garder l'éclat plus longtemps.</p></div><div class="carte rev"><h3>Détail des roues et pneus</h3><p>Jantes nettoyées et pneus habillés pour la touche finale.</p></div><div class="carte rev"><h3>Forfaits saisonniers</h3><p>Grand nettoyage de printemps ou préparation pour l'hiver.</p></div></div>
+<section class="phrase"><div class="wrap">
+<p>Le lavage à la main, <em>fait avec soin</em></p>
+<span>Lave-Auto Varennes — Varennes</span>
 </div></section>
-<section id="realisations" class="fond-alt"><div class="wrap">
-<h2>Nos résultats, en images</h2>
-<p class="sous">Des photos tirées de notre travail et de nos réseaux sociaux.</p>
-<div class="gal"><img class="rev" src="photos/photo2.jpg" alt="Lave-Auto Varennes">
+<section id="apropos"><div class="wrap">
+<div class="apropos">
 <img class="rev" src="photos/photo3.jpg" alt="Lave-Auto Varennes">
-<img class="rev" src="photos/photo4.jpg" alt="Lave-Auto Varennes">
-<img class="rev" src="photos/photo5.jpg" alt="Lave-Auto Varennes"></div>
-</div></section>
-<section id="contact"><div class="wrap">
-<div class="contact-box">
-<div><h2>Prenez rendez-vous</h2><p>Écrivez-nous sur Instagram pour réserver votre lavage — dites-nous le véhicule et le forfait qui vous intéresse.</p><div class="cta" style="margin-top:18px"><a class="btn btn-a" href="https://www.instagram.com/laveautovarennes/">Écrivez-nous sur Instagram</a></div></div>
-<div class="infos">Instagram : <b>@laveautovarennes</b><br>Secteur : <b>Varennes et Rive-Sud</b></div>
+<div>
+<h2>À propos</h2>
+<p>Lave-Auto Varennes nettoie votre véhicule à la main, à Varennes, pour les conducteurs de la Rive-Sud.</p>
+<p>Pas de machine ni de brosses automatiques : chaque lavage est fait au savon, à l'éponge et au souci du détail, dedans comme dehors.</p>
+<p>Autos, VUS et camions ressortent propres, secs et prêts à rouler — comme au premier jour, ou presque.</p>
+<ul class="check"><li>Lavage 100 % à la main</li>
+<li>Intérieur et extérieur</li>
+<li>Varennes et Rive-Sud</li>
+<li>Autos, VUS et camions</li></ul>
+</div>
 </div>
 </div></section>
-<footer><div class="wrap">Lave-Auto Varennes — Varennes. Site de démonstration préparé pour l'entreprise.</div></footer>
+<section id="services" class="fond-alt"><div class="wrap">
+<h2>Nos services</h2>
+<p class="sous">Un nettoyage complet, adapté à l'état de votre véhicule et à votre horaire.</p>
+<div class="grille"><div class="carte rev"><h3>Lavage extérieur à la main</h3><p>Carrosserie, roues, pneus et vitres, lavés et essuyés à la main. Un lavage doux pour la peinture, sans les marques des brosses automatiques.</p><ul><li>Carrosserie, roues et vitres</li><li>Lavé et essuyé à la main</li><li>Doux pour la peinture</li></ul></div>
+<div class="carte rev"><h3>Nettoyage intérieur</h3><p>Aspirateur complet, surfaces, vitres intérieures et coffre. On enlève la poussière, le sable et les traces du quotidien, jusque dans les recoins.</p><ul><li>Aspirateur complet et coffre</li><li>Surfaces et vitres intérieures</li><li>Jusque dans les recoins</li></ul></div>
+<div class="carte rev"><h3>Shampoing et extraction</h3><p>Tapis et sièges en tissu nettoyés en profondeur pour enlever taches et odeurs. Le traitement qui redonne une impression de neuf à l'habitacle.</p><ul><li>Tapis et sièges en tissu</li><li>Taches et odeurs en profondeur</li><li>Impression de neuf dans l'habitacle</li></ul></div>
+<div class="carte rev"><h3>Cire et protection</h3><p>Une couche de protection pour garder l'éclat plus longtemps. La cire aide aussi la saleté à moins coller entre les lavages.</p><ul><li>Protection qui dure des mois</li><li>L'éclat se garde plus longtemps</li><li>La saleté colle moins</li></ul></div>
+<div class="carte rev"><h3>Détail des roues et pneus</h3><p>Jantes nettoyées et pneus habillés pour la touche finale. C'est souvent ce petit détail-là qui fait toute la différence sur le résultat.</p><ul><li>Jantes nettoyées en détail</li><li>Pneus habillés</li><li>La touche finale du lavage</li></ul></div>
+<div class="carte rev"><h3>Forfaits saisonniers</h3><p>Grand nettoyage de printemps ou préparation pour l'hiver. On adapte le forfait à l'état de votre véhicule et à la saison qui s'en vient.</p><ul><li>Grand nettoyage de printemps</li><li>Préparation pour l'hiver</li><li>Adapté à l'état du véhicule</li></ul></div></div>
+</div></section>
+<section id="coupdoeil"><div class="wrap"><h2>Nos services en un coup d'œil</h2><table class="vue"><tr><th>Service</th><th>Idéal pour</th></tr><tr><td>Lavage extérieur à la main</td><td>La carrosserie, en douceur</td></tr>
+<tr><td>Nettoyage intérieur</td><td>L'habitacle au complet</td></tr>
+<tr><td>Shampoing et extraction</td><td>Taches et odeurs tenaces</td></tr>
+<tr><td>Cire et protection</td><td>Un éclat qui dure des mois</td></tr>
+<tr><td>Détail des roues et pneus</td><td>La finition qui fait la différence</td></tr>
+<tr><td>Forfaits saisonniers</td><td>Printemps et préparation hivernale</td></tr></table></div></section>
+<section id="avantages"><div class="wrap">
+<h2>Pourquoi nous choisir</h2>
+<p class="sous">Ce qui fait la différence, projet après projet.</p>
+<div class="grille"><div class="carte rev"><h3>100 % à la main</h3><p>Aucune machine, aucune brosse automatique. Le travail à la main voit les détails et respecte votre peinture, lavage après lavage.</p><ul><li>Aucune machine, aucune brosse</li><li>Le détail vu à l'œil, à la main</li></ul></div>
+<div class="carte rev"><h3>Intérieur comme extérieur</h3><p>Un seul arrêt pour tout : carrosserie, habitacle, tapis, vitres et coffre. Vous repartez avec un véhicule propre de partout.</p><ul><li>Carrosserie et habitacle complets</li><li>Un seul rendez-vous pour tout</li></ul></div>
+<div class="carte rev"><h3>Sur rendez-vous</h3><p>Écrivez-nous sur Instagram : on vous trouve une place selon votre horaire, et votre véhicule est prêt quand promis.</p><ul><li>Une place selon votre horaire</li><li>Prêt quand promis</li></ul></div>
+<div class="carte rev"><h3>Varennes et Rive-Sud</h3><p>Un service local, à Varennes, pour les conducteurs de toute la Rive-Sud qui veulent mieux qu'un tunnel de lavage.</p><ul><li>Un service de Varennes</li><li>Pour toute la Rive-Sud</li></ul></div></div>
+</div></section>
+<section id="approche"><div class="wrap"><div class="approche-txt"><h2>Notre approche, à la main du début à la fin</h2><p>Ici, il n'y a ni tunnel ni brosses : votre véhicule est lavé à la main, du premier rinçage au dernier essuyage. Cette façon de faire prend plus de temps, mais elle voit ce que les machines manquent — et elle respecte votre peinture.</p><p>Chaque forfait s'adapte à l'état réel de votre véhicule : un auto propre qui a besoin d'un entretien n'a pas besoin du même traitement qu'un VUS qui sort de l'hiver. On vous propose ce qu'il faut, ni plus, ni moins.</p><p>Écrivez-nous sur Instagram pour réserver : dites-nous votre type de véhicule et le forfait qui vous intéresse, et on vous trouve une place. Autos, VUS et camions de Varennes et de toute la Rive-Sud sont les bienvenus.</p></div></div></section>
+<section id="realisations" class="fond-alt"><div class="wrap">
+<h2>Nos réalisations, en images</h2>
+<p class="sous">Des photos tirées de notre travail et de nos réseaux sociaux.</p>
+<div class="gal"><figure class="rev"><img src="photos/photo1.jpg" alt="Lave-Auto Varennes"><figcaption>Lavage extérieur à la main</figcaption></figure>
+<figure class="rev"><img src="photos/photo2.jpg" alt="Lave-Auto Varennes"><figcaption>Nettoyage intérieur complet</figcaption></figure>
+<figure class="rev"><img src="photos/photo3.jpg" alt="Lave-Auto Varennes"><figcaption>Détail des roues</figcaption></figure>
+<figure class="rev"><img src="photos/photo4.jpg" alt="Lave-Auto Varennes"><figcaption>Shampoing des tapis</figcaption></figure>
+<figure class="rev"><img src="photos/photo5.jpg" alt="Lave-Auto Varennes"><figcaption>Le résultat final</figcaption></figure></div>
+</div></section>
+<section id="processus"><div class="wrap">
+<h2>Comment ça fonctionne</h2>
+<p class="sous">Un déroulement simple, du premier contact au résultat final.</p>
+<div class="etapes"><div class="etape rev"><div class="num">1</div><h3>Écrivez-nous</h3><p>Un message sur Instagram avec votre type de véhicule et le forfait qui vous intéresse.</p></div>
+<div class="etape rev"><div class="num">2</div><h3>On réserve votre place</h3><p>On s'entend sur le moment qui vous convient, selon votre horaire et l'état du véhicule.</p></div>
+<div class="etape rev"><div class="num">3</div><h3>On lave à la main</h3><p>Intérieur, extérieur et détails : tout est fait à la main, avec soin, sans rien précipiter.</p></div>
+<div class="etape rev"><div class="num">4</div><h3>Vous repartez</h3><p>Votre véhicule est propre, sec et prêt à rouler. On fait le tour avec vous avant le départ.</p></div></div>
+</div></section>
+<section id="zones" class="fond-alt"><div class="wrap">
+<h2>Zones desservies</h2>
+<p class="sous">Lave-Auto Varennes dessert Varennes et les municipalités de la Rive-Sud, de Boucherville à Contrecœur.</p>
+<div class="zones"><span class="zone">Varennes</span>
+<span class="zone">Boucherville</span>
+<span class="zone">Sainte-Julie</span>
+<span class="zone">Saint-Amable</span>
+<span class="zone">Verchères</span>
+<span class="zone">Contrecœur</span>
+<span class="zone">Longueuil</span></div>
+<p style="margin-top:22px;color:#44474e;max-width:720px">Vous venez d'une municipalité voisine de la Rive-Sud? Écrivez-nous : les rendez-vous se prennent sur Instagram et on sert déjà des clients de Boucherville, Sainte-Julie, Verchères et Contrecœur qui font le petit détour pour un vrai lavage à la main.</p>
+</div></section>
+<section id="faq"><div class="wrap">
+<h2>Questions fréquentes</h2>
+<p class="sous">Les réponses aux questions qu'on nous pose le plus souvent.</p>
+<div class="faq-item rev"><h3>Comment prendre rendez-vous?</h3><p>Écrivez-nous en message privé sur Instagram : dites-nous votre type de véhicule et le forfait souhaité, on vous trouve une place.</p></div>
+<div class="faq-item rev"><h3>Quels véhicules lavez-vous?</h3><p>Autos, VUS et camions. Le forfait s'adapte à la taille du véhicule et à son état, dedans comme dehors.</p></div>
+<div class="faq-item rev"><h3>Pourquoi à la main plutôt qu'au lave-auto automatique?</h3><p>Les brosses automatiques rayent la peinture à la longue et manquent les détails. À la main, le résultat est plus propre et plus doux.</p></div>
+<div class="faq-item rev"><h3>Pouvez-vous faire seulement l'intérieur?</h3><p>Oui. Les forfaits sont adaptés à vos besoins : intérieur seulement, extérieur seulement, ou le grand complet avec shampoing et cire.</p></div>
+</div></section>
+<section id="conseils" class="fond-alt"><div class="wrap">
+<h2>Conseils pour garder l'éclat</h2>
+<p class="sous">Des réponses pratiques, tirées de notre métier.</p>
+<div class="conseils"><div class="conseil rev"><h3>Le printemps et l'automne sont clés</h3><p>Après l'hiver, le sel s'est logé partout, tapis compris; avant l'hiver, une cire protège la peinture des mois difficiles. Ce sont les deux meilleurs moments pour un grand nettoyage complet.</p></div>
+<div class="conseil rev"><h3>Les tapis racontent l'hiver</h3><p>Le sable et le calcium s'incrustent dans les tapis et les sièges. Un shampoing avec extraction les retire en profondeur et enlève les odeurs qui viennent avec.</p></div>
+<div class="conseil rev"><h3>L'intérieur mérite autant d'amour</h3><p>On passe plus de temps dans l'habitacle qu'à regarder la carrosserie. Un intérieur propre — tapis shampooés, surfaces dépoussiérées, vitres claires — change autant l'expérience que l'extérieur.</p></div>
+<div class="conseil rev"><h3>Après la tempête, rincez</h3><p>Le sel et le calcium font leur dommage quand ils restent collés. Un bon lavage après les grosses bordées — châssis et tapis inclus à l'occasion — garde la rouille loin de votre véhicule.</p></div></div>
+</div></section>
+<div class="bande-cta"><div class="wrap">
+<div><h2>Prenez rendez-vous</h2><p>Écrivez-nous sur Instagram pour réserver votre lavage — dites-nous le véhicule et le forfait qui vous intéresse.</p></div>
+<a class="btn btn-a" href="https://www.instagram.com/laveautovarennes/">Écrivez-nous sur Instagram</a>
+</div></div>
+<section id="contact"><div class="wrap">
+<div class="contact-box">
+<div><h2>Prenez rendez-vous</h2><p>Écrivez-nous sur Instagram pour réserver votre lavage — dites-nous le véhicule et le forfait qui vous intéresse.</p><div class="cta" style="margin-top:18px"><a class="btn btn-a" href="https://www.instagram.com/laveautovarennes/">Écrivez-nous sur Instagram</a></div>
+<div class="infos">Instagram : <b>@laveautovarennes</b><br>Secteur : <b>Varennes et Rive-Sud</b></div></div>
+<div>
+<h2 style="font-size:22px;margin-bottom:16px">Demande de rendez-vous</h2>
+<form class="form" onsubmit="return false">
+<div><label>Nom</label><input type="text" placeholder="Votre nom"></div>
+<div><label>Téléphone</label><input type="tel" placeholder="Votre numéro"></div>
+<div><label>Service souhaité</label><select><option>Choisissez un service...</option>
+<option>Lavage extérieur à la main</option>
+<option>Nettoyage intérieur</option>
+<option>Shampoing et extraction</option>
+<option>Cire et protection</option>
+<option>Détail des roues et pneus</option>
+<option>Forfaits saisonniers</option></select></div>
+<div><label>Message</label><textarea rows="4" placeholder="Décrivez votre projet ou votre besoin..."></textarea></div>
+<button class="btn btn-a" type="submit">Envoyer la demande</button>
+</form>
+</div>
+</div>
+</div></section>
+<footer><div class="wrap pied"><span>Lave-Auto Varennes. Site de démonstration préparé pour l'entreprise.</span><nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav></div></footer>
 <script>
 window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},900)});
-var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}}) },{threshold:.12});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rev').forEach(function(el){obs.observe(el)});
 </script>
 </body>
