@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUGI Construction — Construction générale et rénovations, Longueuil et Rive-Sud</title>
+<meta name="description" content="LUGI Construction à Longueuil : construction générale et rénovations résidentielles et commerciales sur la Rive-Sud. Armoires, finition, cuisines et salles de bain. Lucas 514-583-1562, Michael 514-718-3357.">
+<style>:root{--fonce:#22282e;--accent:#cf6b1f;--accent2:#f5ddba;--suraccent:#ffffff;--fond:#f5f2ec}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#22252a;background:var(--fond);line-height:1.65}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+img{max-width:100%;display:block}
+a{text-decoration:none}
+.rev{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rev.vu{opacity:1;transform:none}
+#loader{position:fixed;inset:0;background:var(--fonce);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s;padding:20px;text-align:center}
+#loader.hide{opacity:0;pointer-events:none}
+#loader img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--accent)}
+#loader p{color:#fff;font-weight:800;letter-spacing:1px;font-size:17px}
+#loader span{color:var(--accent2);font-size:12px;letter-spacing:3px;text-transform:uppercase}
+.barre{width:170px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--accent);animation:charge 1.1s forwards}
+@keyframes charge{to{width:100%}}
+header{position:sticky;top:0;z-index:50;background:var(--fonce);box-shadow:0 4px 18px rgba(0,0,0,.22)}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;color:#fff}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+.logo b{font-size:18px;line-height:1.15;display:block}
+.logo small{color:var(--accent2);letter-spacing:2px;font-size:11px;text-transform:uppercase}
+nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+nav a{color:#eceae4;font-size:14px;font-weight:600}
+nav a:hover{color:var(--accent2)}
+.tel-top{background:var(--accent);padding:10px 16px;border-radius:30px;font-weight:800;color:var(--suraccent)!important}
+.hero{min-height:94vh;display:flex;align-items:center;background-size:cover;background-position:center;color:#fff;padding:70px 0}
+.hero-in{max-width:640px}
+.badge{display:inline-block;background:rgba(0,0,0,.35);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:18px;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,5.4vw,50px);line-height:1.12;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--accent2)}
+.hero p{color:#e8e6df;font-size:18px;max-width:540px;margin-bottom:30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:30px;font-weight:800;font-size:15px}
+.btn-a{background:var(--accent);color:var(--suraccent)}
+.btn-b{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.55)}
+.bande{background:var(--accent);color:var(--suraccent)}
+.bande .wrap{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;padding:16px 0}
+.bande b{font-size:14px;letter-spacing:.4px}
+section{padding:74px 0}
+.fond-alt{background:#fff}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.2;margin-bottom:12px;color:var(--fonce)}
+.sous{color:#5a5e63;max-width:640px;margin-bottom:36px;font-size:16.5px}
+.apropos{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.apropos img{border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.18);width:100%;height:100%;object-fit:cover;min-height:280px}
+.apropos p{margin-bottom:16px;color:#3c4046}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.carte{background:#fff;border:1px solid #e6e2d8;border-top:4px solid var(--accent);border-radius:12px;padding:26px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.fond-alt .carte{background:var(--fond)}
+.carte h3{font-size:18px;margin-bottom:9px;color:var(--fonce)}
+.carte p{color:#4c5054;font-size:15px;margin-bottom:12px}
+.carte ul{list-style:none;margin-top:4px}
+.carte ul li{font-size:14px;color:#3c4046;padding:5px 0 5px 20px;position:relative;border-top:1px dashed #e0ddd2}
+.carte ul li:before{content:"";position:absolute;left:2px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.avantages{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.avantage{background:var(--fonce);color:#eee;border-radius:12px;padding:26px}
+.avantage b{display:block;font-size:17px;margin-bottom:8px;color:var(--accent2)}
+.avantage p{font-size:14.5px;color:#cfd2cc}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.gal figure{border-radius:12px;overflow:hidden;background:#111;box-shadow:0 8px 22px rgba(0,0,0,.14)}
+.gal img{width:100%;height:230px;object-fit:cover}
+.gal figcaption{color:#e9e7e0;font-size:13.5px;padding:11px 14px;background:var(--fonce)}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.etape{background:#fff;border:1px solid #e6e2d8;border-radius:12px;padding:26px}
+.etape .num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--suraccent);font-weight:800;margin-bottom:12px}
+.etape h3{font-size:16.5px;margin-bottom:7px;color:var(--fonce)}
+.etape p{font-size:14.5px;color:#4c5054}
+.savoir{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.savoir .bloc{background:#fff;border:1px solid #e6e2d8;border-left:4px solid var(--accent);border-radius:12px;padding:24px}
+.savoir h3{font-size:16.5px;margin-bottom:8px;color:var(--fonce)}
+.savoir p{font-size:14.5px;color:#4c5054}
+.zones{display:flex;flex-wrap:wrap;gap:10px}
+.zones span{background:#fff;border:1px solid var(--accent);color:var(--fonce);padding:9px 18px;border-radius:30px;font-weight:700;font-size:14px}
+.faq details{background:#fff;border:1px solid #e6e2d8;border-radius:12px;margin-bottom:12px;padding:18px 22px}
+.faq summary{font-weight:800;cursor:pointer;color:var(--fonce);font-size:16px}
+.faq details p{margin-top:10px;color:#4c5054;font-size:15px}
+.avis-box{background:var(--fonce);border-radius:16px;padding:42px;text-align:center;color:#fff}
+.avis-box h2{color:#fff}
+.avis-box p{color:#d8dad4;max-width:560px;margin:0 auto 24px}
+.contact-box{display:grid;grid-template-columns:1fr 1fr;gap:40px;background:#fff;border:1px solid #e6e2d8;border-radius:16px;padding:40px;box-shadow:0 12px 30px rgba(0,0,0,.06)}
+.infos{font-size:15.5px;color:#3c4046;line-height:2}
+.infos b{color:var(--fonce)}
+form{display:grid;gap:12px}
+form label{font-size:13.5px;font-weight:700;color:var(--fonce)}
+form input,form textarea{width:100%;padding:12px 14px;border:1px solid #cfccc2;border-radius:10px;font:inherit;font-size:15px;background:var(--fond)}
+form input:focus,form textarea:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+form textarea{min-height:110px;resize:vertical}
+form button{background:var(--accent);color:var(--suraccent);border:0;padding:14px;border-radius:30px;font-weight:800;font-size:15px;cursor:pointer}
+.form-note{font-size:12.5px;color:#7a7e83}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chips span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.4);color:#fff;padding:7px 15px;border-radius:30px;font-size:13px;font-weight:700}
+.ctaband{background:var(--accent);color:var(--suraccent);text-align:center;padding:56px 0}
+.ctaband h2{color:var(--suraccent);margin-bottom:10px}
+.ctaband p{max-width:560px;margin:0 auto 24px;font-size:16px}
+.ctaband .btn-a{background:var(--fonce);color:#fff}
+.ctaband .btn-b{border-color:rgba(255,255,255,.7)}
+footer{background:var(--fonce);color:#cfd2cc;padding:46px 0 30px;font-size:14px}
+footer .cols{display:flex;gap:34px;flex-wrap:wrap;justify-content:space-between;margin-bottom:26px}
+footer b{color:#fff;display:inline-block;margin-bottom:6px}
+footer a{color:#cfd2cc}
+footer a:hover{color:var(--accent2)}
+footer .bas{border-top:1px solid rgba(255,255,255,.16);padding-top:18px;font-size:13px;color:#9ba09a}
+@media(max-width:820px){.apropos,.contact-box{grid-template-columns:1fr}.hero{min-height:88vh}nav{gap:11px}nav a{font-size:13px}.contact-box{padding:26px}}
+</style>
+</head>
+<body>
+<div id="loader"><img src="photos/logo.jpg" alt="LUGI Construction"><p>LUGI Construction</p><span>Construction et rénovations — Rive-Sud</span><div class="barre"><i></i></div></div>
+<header><div class="wrap haut">
+<a class="logo" href="#"><img src="photos/logo.jpg" alt="LUGI Construction"><span><b>LUGI Construction</b><small>Longueuil et Rive-Sud</small></span></a>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#avis">Avis</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="tel-top" href="tel:+15145831562">514-583-1562</a></nav>
+</div></header>
+<div class="hero" style="background-image:linear-gradient(rgba(18,20,23,.78),rgba(18,20,23,.84)),url('photos/photo1.jpg')">
+<div class="wrap"><div class="hero-in">
+<span class="badge">Construction générale — Longueuil et Rive-Sud</span>
+<h1>Vos projets de construction, <em>faits avec soin</em></h1>
+<p>De l'assemblage à l'installation, LUGI Construction concrétise vos idées avec un travail de qualité et une attention particulière aux détails, projet après projet.</p>
+<div class="cta"><a class="btn btn-a" href="tel:+15145831562">Appeler : 514-583-1562</a><a class="btn btn-b" href="#contact">Demander une soumission</a></div>
+<div class="chips"><span>Armoires et finition</span><span>Cuisines et salles de bain</span><span>Résidentiel et commercial</span></div>
+</div></div>
+</div>
+<div class="bande"><div class="wrap"><b>Longueuil et Rive-Sud</b>
+<b>Résidentiel et commercial</b>
+<b>Lucas : 514-583-1562</b>
+<b>Michael : 514-718-3357</b>
+</div></div>
+<section id="apropos"><div class="wrap">
+<div class="apropos">
+<div class="rev"><h2>À propos</h2>
+<p>LUGI Construction, c'est l'équipe de Lucas et Michael : deux entrepreneurs qui prennent chaque projet personnellement, de la première discussion jusqu'à la dernière finition.</p>
+<p>Leur mission est simple : concrétiser les idées de leurs clients en offrant un travail de qualité et une attention particulière aux détails. La satisfaction du client passe toujours en premier — et ça se voit dans le résultat final.</p>
+<p>Récemment, l'équipe a transformé un espace de bureau en y installant des armoires aux couleurs parfaitement agencées au décor, un appui de fenêtre en marbre et toutes les finitions — de l'assemblage à l'installation, chaque étape faite à l'interne.</p>
+<div class="cta" style="margin-top:8px"><a class="btn btn-a" href="#realisations">Voir nos réalisations</a></div>
+</div>
+<img class="rev" src="photos/photo2.jpg" alt="LUGI Construction">
+</div>
+</div></section>
+<section id="services" class="fond-alt"><div class="wrap">
+<h2>Nos services</h2>
+<p class="sous">Construction générale et rénovations pour la maison et le bureau, du petit rafraîchissement au projet complet.</p>
+<div class="grille"><div class="carte rev"><h3>Rénovations de cuisine</h3><p>Pose d'armoires, comptoirs et finitions : on assemble, on installe et on ajuste chaque élément pour un résultat propre et durable. Une cuisine bien finie, c'est une cuisine dont chaque porte ferme droit et dont chaque joint est à sa place.</p><ul><li>Assemblage et installation d'armoires</li><li>Ajustement des portes et tiroirs</li><li>Finitions et retouches incluses</li></ul></div><div class="carte rev"><h3>Rénovations de salle de bain</h3><p>Rafraîchissement complet ou partiel de votre salle de bain, avec une finition soignée et des matériaux bien installés. On s'occupe des détails qui font que la pièce a l'air neuve, pas juste retouchée.</p><ul><li>Vanités et rangement installés</li><li>Finitions propres autour des appareils</li><li>Chantier protégé pendant les travaux</li></ul></div><div class="carte rev"><h3>Armoires et rangement sur mesure</h3><p>Assemblage et installation d'armoires aux couleurs agencées à votre décor, pour la cuisine, le bureau ou le salon. Comme pour notre projet de bureau récent : des armoires choisies pour s'harmoniser parfaitement à la pièce.</p><ul><li>Couleurs agencées à votre décor</li><li>Installation au niveau, solidement fixée</li><li>Pour cuisines, bureaux et salons</li></ul></div><div class="carte rev"><h3>Finition intérieure</h3><p>Appuis de fenêtre, moulures, portes et touches finales : ce sont les finitions qui font la différence entre un travail correct et un travail impeccable. On installe même les appuis en marbre et les éléments décoratifs délicats.</p><ul><li>Appuis de fenêtre, y compris en marbre</li><li>Moulures et cadres de porte</li><li>Retouches de peinture de finition</li></ul></div><div class="carte rev"><h3>Aménagement de bureau</h3><p>Espaces de travail fonctionnels et bien finis, pensés pour votre quotidien, à la maison comme au bureau. Rangement intégré, surfaces propres et finition qui donne une allure professionnelle à la pièce.</p><ul><li>Armoires et rangement sur mesure</li><li>Installation complète, finitions comprises</li><li>Résidentiel et commercial</li></ul></div><div class="carte rev"><h3>Projets résidentiels et commerciaux</h3><p>Petits et grands projets de construction et de rénovation, réalisés avec le même souci du détail, du premier appel à la livraison. Maison, condo, bureau ou commerce : on adapte le chantier à votre réalité.</p><ul><li>Soumission détaillée avant de commencer</li><li>Chantier propre pendant et après</li><li>Résidentiel et commercial</li></ul></div></div>
+</div></section>
+<section id="avantages"><div class="wrap">
+<h2>Pourquoi nous choisir</h2>
+<p class="sous">Ce que nos clients remarquent le plus : le soin apporté aux détails, du début à la fin du chantier.</p>
+<div class="avantages"><div class="avantage rev"><b>Souci du détail</b><p>Chaque étape est vérifiée : alignements, joints, finitions. On ne coupe pas les coins ronds, on les finit comme il faut, même dans les endroits que personne ne regarde.</p></div><div class="avantage rev"><b>De l'idée à la livraison</b><p>Assemblage, installation, finitions : on s'occupe de tout, vous n'avez pas à courir après plusieurs corps de métier ni à coordonner le chantier vous-même.</p></div><div class="avantage rev"><b>Communication directe</b><p>Vous parlez directement à Lucas ou Michael, les personnes qui font le travail. Pas d'intermédiaire, pas de surprises, des réponses rapides.</p></div><div class="avantage rev"><b>Fiers de chaque projet</b><p>On livre un travail dont on peut être fiers, projet après projet — c'est comme ça qu'on bâtit notre réputation sur la Rive-Sud.</p></div></div>
+</div></section>
+<section id="realisations" class="fond-alt"><div class="wrap">
+<h2>Nos réalisations</h2>
+<p class="sous">Des photos récentes tirées de nos réseaux sociaux : le vrai travail, sur de vrais chantiers, chez de vrais clients du secteur.</p>
+<div class="gal">
+<figure class="rev"><img src="photos/photo1.jpg" alt="LUGI Construction"><figcaption>Armoires installées dans un espace bureau</figcaption></figure>
+<figure class="rev"><img src="photos/photo2.jpg" alt="LUGI Construction"><figcaption>Projet de rénovation en cours</figcaption></figure>
+<figure class="rev"><img src="photos/photo3.jpg" alt="LUGI Construction"><figcaption>Finition et installation sur mesure</figcaption></figure>
+<figure class="rev"><img src="photos/photo4.jpg" alt="LUGI Construction"><figcaption>Travail de menuiserie et d'assemblage</figcaption></figure>
+<figure class="rev"><img src="photos/photo5.jpg" alt="LUGI Construction"><figcaption>Résultat final d'un projet récent</figcaption></figure></div>
+</div></section>
+<section id="processus"><div class="wrap">
+<h2>Comment ça se passe</h2>
+<p class="sous">Un déroulement simple et transparent, du premier contact à la fin des travaux.</p>
+<div class="etapes"><div class="etape rev"><span class="num">1</span><h3>Votre demande</h3><p>Vous nous appelez ou nous écrivez avec votre projet, vos idées et vos délais. On vous répond rapidement et on vous pose les bonnes questions dès le départ.</p></div><div class="etape rev"><span class="num">2</span><h3>Visite et soumission</h3><p>On passe voir le projet, on prend les mesures et on vous prépare une soumission claire, détaillée, sans frais cachés ni surprises en cours de route.</p></div><div class="etape rev"><span class="num">3</span><h3>Les travaux</h3><p>On réalise les travaux selon l'échéancier convenu, en gardant le chantier propre et en vous tenant au courant de l'avancement, étape par étape.</p></div><div class="etape rev"><span class="num">4</span><h3>Finition et suivi</h3><p>On passe chaque détail en revue avec vous avant de considérer le travail terminé. Votre satisfaction d'abord — c'est notre priorité, pas un slogan.</p></div></div>
+</div></section>
+<section id="projets" class="fond-alt"><div class="wrap">
+<h2>Types de projets qu'on réalise</h2>
+<p class="sous">Des exemples concrets de demandes qu'on reçoit régulièrement — la vôtre ressemble probablement à l'une d'elles.</p>
+<div class="savoir"><div class="bloc rev"><h3>Une cuisine à moderniser</h3><p>Armoires neuves, comptoirs et finitions : la pièce la plus utilisée de la maison mérite une installation au niveau, faite par les gens qui l'ont mesurée.</p></div><div class="bloc rev"><h3>Un bureau à domicile qui a de l'allure</h3><p>Armoires intégrées, appuis en marbre et finitions coordonnées : un espace de travail professionnel, comme notre récent projet de bureau.</p></div><div class="bloc rev"><h3>Une salle de bain à rafraîchir</h3><p>Vanité, rangement et finitions : un rafraîchissement complet qui change l'allure de la pièce sans tout démolir.</p></div><div class="bloc rev"><h3>Des finitions qui traînent</h3><p>Appuis de fenêtre, moulures, portes à ajuster : les petits travaux de finition que tout le monde remet à plus tard, réglés proprement.</p></div></div>
+</div></section>
+<section id="savoir" class="fond-alt"><div class="wrap">
+<h2>Bon à savoir avant de commencer</h2>
+<p class="sous">Trois choses qui influencent le déroulement et la soumission de votre projet — sans surprises.</p>
+<div class="savoir"><div class="bloc rev"><h3>L'ampleur réelle du projet</h3><p>Une pièce à rafraîchir et une rénovation complète ne demandent ni le même temps ni les mêmes étapes. La visite permet de mesurer exactement ce qu'il y a à faire avant de chiffrer.</p></div><div class="bloc rev"><h3>Les matériaux choisis</h3><p>Armoires, comptoirs, appuis en marbre ou en stratifié : vos choix de matériaux influencent la soumission et les délais de commande. On vous aide à choisir selon votre budget de projet.</p></div><div class="bloc rev"><h3>L'état de l'existant</h3><p>Ouvrir un mur ou retirer d'anciennes installations réserve parfois des surprises. Une visite sur place permet d'anticiper plutôt que d'improviser en cours de chantier.</p></div><div class="bloc rev"><h3>Préparer la visite</h3><p>Prenez quelques photos de la pièce et mesurez-la grossièrement avant notre appel : la visite sera plus efficace et la soumission plus précise.</p></div></div>
+</div></section>
+<section id="zones"><div class="wrap">
+<h2>Zones desservies</h2>
+<p class="sous">Basés sur la Rive-Sud, on se déplace dans les secteurs suivants pour vos projets de construction et de rénovation.</p>
+<div class="zones"><span>Longueuil</span><span>Brossard</span><span>Saint-Hubert</span><span>Boucherville</span><span>Sainte-Julie</span><span>Saint-Bruno-de-Montarville</span><span>La Prairie</span><span>Candiac</span></div>
+</div></section>
+<section id="faq" class="fond-alt"><div class="wrap">
+<h2>Questions fréquentes</h2>
+<p class="sous">Les réponses aux questions qu'on nous pose le plus souvent avant un premier projet.</p>
+<div class="faq"><details class="rev"><summary>Comment obtenir une soumission?</summary><p>Appelez Lucas au 514-583-1562 ou Michael au 514-718-3357, ou écrivez-nous sur Instagram. On discute de votre projet, on passe le voir au besoin et on vous prépare une soumission détaillée.</p></details><details class="rev"><summary>Faites-vous autant les petits que les gros projets?</summary><p>Oui. Une installation d'armoires, une finition de fenêtre ou une rénovation complète : chaque projet reçoit la même attention aux détails, peu importe sa taille.</p></details><details class="rev"><summary>Travaillez-vous dans le commercial aussi?</summary><p>Oui, on réalise des projets résidentiels et commerciaux, comme l'aménagement d'espaces de bureau avec armoires et finitions sur mesure.</p></details><details class="rev"><summary>Quels sont vos délais pour commencer?</summary><p>Les délais varient selon l'ampleur du projet et le carnet de commandes du moment. Appelez-nous : on vous donnera un échéancier réaliste dès la soumission.</p></details><details class="rev"><summary>Qui sera sur mon chantier?</summary><p>Lucas et Michael eux-mêmes. C'est nous qui prenons les mesures, qui faisons les travaux et qui vérifions les finitions avec vous à la fin.</p></details><details class="rev"><summary>Dois-je vider la pièce avant les travaux?</summary><p>Idéalement, oui pour les petits objets et ce qui est fragile. Pour le reste, on protège les surfaces et les planchers, et on vous dit à l'avance ce qui doit être déplacé pour que le chantier avance bien.</p></details></div>
+</div></section>
+<section id="avis"><div class="wrap">
+<div class="avis-box rev">
+<h2>Suivez notre travail de près</h2>
+<p>Nos clients nous réfèrent à leurs voisins, leurs amis et leur famille — c'est notre plus belle carte de visite. Voyez nos projets récents et jugez par vous-même.</p>
+<a class="btn btn-a" href="https://www.instagram.com/lugi_construction/" target="_blank" rel="noopener">Voir nos réalisations sur Instagram</a>
+</div>
+</div></section>
+<section id="contact" class="fond-alt"><div class="wrap">
+<div class="contact-box">
+<div><h2>Un projet en tête?</h2><p style="color:#4c5054;margin-bottom:20px">Parlez-nous de votre projet : on vous répond rapidement et on vous prépare une soumission sans obligation.</p><div class="infos">Lucas : <b>514-583-1562</b><br>Michael : <b>514-718-3357</b><br>Instagram : <b>@lugi_construction</b><br>Secteur : <b>Longueuil et Rive-Sud</b></div><div class="cta" style="margin-top:20px"><a class="btn btn-a" href="tel:+15145831562">Appeler : 514-583-1562</a></div></div>
+<div><form id="demo-form">
+<div><label for="f-nom">Votre nom</label><input id="f-nom" type="text" placeholder="Nom complet"></div>
+<div><label for="f-tel">Votre téléphone</label><input id="f-tel" type="tel" placeholder="514 000-0000"></div>
+<div><label for="f-msg">Votre projet</label><textarea id="f-msg" placeholder="Décrivez votre projet en quelques mots : type de travaux, ville, échéancier souhaité"></textarea></div>
+<button type="submit">Envoyer ma demande</button>
+<p class="form-note" id="form-note">Formulaire de démonstration : sur le vrai site, votre demande arriverait directement à l'entreprise, par courriel ou par texto.</p>
+</form></div>
+</div>
+</div></section>
+<div class="ctaband"><div class="wrap">
+<h2>Prêt à concrétiser votre projet?</h2>
+<p>Un appel suffit pour démarrer : on discute de vos idées, on passe les voir et on vous chiffre le tout, sans obligation.</p>
+<div class="cta" style="justify-content:center"><a class="btn btn-a" href="tel:+15145831562">Appeler : 514-583-1562</a><a class="btn btn-b" href="#contact">Écrire une demande</a></div>
+</div></div>
+<footer><div class="wrap">
+<div class="cols">
+<div><b>LUGI Construction</b><br>Longueuil et Rive-Sud<br>Instagram : <a href="https://www.instagram.com/lugi_construction/" target="_blank" rel="noopener">@lugi_construction</a></div>
+<div><b>Services</b><br>Rénovations de cuisine<br>Rénovations de salle de bain<br>Armoires et rangement sur mesure<br>Finition intérieure</div>
+<div><b>Navigation</b><br><a href="#services">Services</a><br><a href="#realisations">Réalisations</a><br><a href="#faq">FAQ</a><br><a href="#contact">Contact</a></div>
+<div><b>Contact</b><br>Lucas : <b>514-583-1562</b><br>Michael : <b>514-718-3357</b><br>Instagram : <b>@lugi_construction</b><br>Secteur : <b>Longueuil et Rive-Sud</b></div>
+</div>
+<div class="bas">LUGI Construction — Longueuil et Rive-Sud. Site de démonstration préparé pour l'entreprise : les coordonnées et les photos sont celles de l'entreprise, le reste est un aperçu de présentation. Démonstration réalisée à partir des photos et des informations publiques de l'entreprise, pour lui montrer concrètement ce qu'un vrai site web pourrait lui apporter.</div>
+</div></footer>
+<script>var loader=document.getElementById('loader');
+window.addEventListener('load',function(){setTimeout(function(){loader.classList.add('hide');},700);});
+setTimeout(function(){loader.classList.add('hide');},2600);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.rev').forEach(function(el){io.observe(el);});
+var form=document.getElementById('demo-form');
+if(form){form.addEventListener('submit',function(ev){ev.preventDefault();var n=document.getElementById('form-note');if(n){n.textContent='Aperçu seulement : sur le vrai site, ce formulaire enverrait votre demande directement à l\'entreprise.';}});}
+</script>
+</body>
+</html>
