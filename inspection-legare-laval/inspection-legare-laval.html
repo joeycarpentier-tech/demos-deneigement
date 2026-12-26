@@ -4,111 +4,258 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Inspection Légaré — Inspecteur en bâtiment, Laval et Grand Montréal</title>
-<meta name="description" content="Inspection Légaré : inspection pré-achat, pré-vente et préréception dans le Grand Montréal et à Laval. Inspecteur membre AIBQ. 514-615-1439.">
-<style>:root{--fonce:#12283f;--accent:#1f6fb2;--accent2:#a9cdea;--suraccent:#ffffff;--fond:#f4f3ef}
-*{box-sizing:border-box;margin:0;padding:0}
+<meta name="description" content="Inspection Légaré inspecte votre future maison ou condo dans le Grand Montréal : inspection pré-achat, pré-vente et préréception, rapport détaillé avec photos. Membre AIBQ.">
+<style>
+:root{--fonce:#12283f;--accent:#1f6fb2;--accent2:#a9cdea;--suraccent:#ffffff;--fond:#f4f3ef}
+
+*{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#22252a;background:var(--fond);line-height:1.6}
-.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#22252a;background:var(--fond);line-height:1.6;font-size:16px}
 img{max-width:100%;display:block}
 a{text-decoration:none}
+.wrap{width:calc(100% - 40px);max-width:1140px;margin:0 auto}
 #loader{position:fixed;inset:0;background:var(--fonce);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s;padding:20px;text-align:center}
 #loader.hide{opacity:0;pointer-events:none}
-#loader img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--accent)}
-#loader p{color:#fff;font-weight:800;letter-spacing:1px;font-size:17px}
+#loader img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--accent)}
+#loader p{color:#fff;font-weight:800;letter-spacing:1px;font-size:18px}
 #loader span{color:var(--accent2);font-size:12px;letter-spacing:3px;text-transform:uppercase}
 .barre{width:170px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
-.barre i{display:block;height:100%;width:0;background:var(--accent);animation:charge 1.1s forwards}
-@keyframes charge{to{width:100%}}
-header{position:sticky;top:0;z-index:50;background:var(--fonce);box-shadow:0 4px 18px rgba(0,0,0,.22)}
-.haut{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px;color:#fff}
-.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
-.logo b{font-size:18px;line-height:1.15;display:block}
-.logo small{color:var(--accent2);letter-spacing:2px;font-size:11px;text-transform:uppercase}
-nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-nav a{color:#eceae4;font-size:14px;font-weight:600}
+.barre i{display:block;height:100%;width:40%;background:var(--accent);border-radius:4px;animation:charg 1s infinite alternate}
+@keyframes charg{from{transform:translateX(-60%)}to{transform:translateX(280%)}}
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--fonce);box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.hbar{display:flex;align-items:center;gap:12px;padding:10px 0}
+.hbar img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+.hnom{color:#fff;font-weight:800;font-size:17px;line-height:1.2}
+.hnom small{display:block;color:var(--accent2);font-weight:600;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+nav{margin-left:auto;display:flex;gap:20px;align-items:center}
+nav a{color:#e8e8e8;font-size:14px;font-weight:600}
 nav a:hover{color:var(--accent2)}
-.tel-top{background:var(--accent);padding:10px 16px;border-radius:30px;font-weight:800;color:var(--suraccent)!important}
-.hero{background:var(--fonce);color:#fff}
-.hero-in{padding:56px 0 50px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px;text-transform:uppercase}
-.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin-bottom:16px}
-.hero h1 em{font-style:normal;color:var(--accent2)}
-.hero p{color:#d9d7cf;font-size:17px;max-width:520px;margin-bottom:26px}
+.hcta{background:var(--accent);color:var(--suraccent);padding:9px 16px;border-radius:30px;font-weight:700;font-size:14px;white-space:nowrap}
+.hcta:hover{opacity:.9}
+@media(max-width:760px){nav a:not(.hcta){display:none}.hnom{font-size:15px}}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;background:var(--fonce);padding:130px 0 80px;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{color:var(--accent2);font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:13px;margin-bottom:14px}
+.hero h1{color:#fff;font-size:44px;line-height:1.12;font-weight:900;max-width:640px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:#e6e6e6;font-size:18px;max-width:560px;margin:20px 0 30px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent}
+.btn{display:inline-block;padding:14px 26px;border-radius:30px;font-weight:700;font-size:15px;transition:.2s}
 .btn-a{background:var(--accent);color:var(--suraccent)}
-.btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-.hero img{border-radius:14px;width:100%;height:340px;object-fit:cover}
-section{padding:56px 0}
-h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:10px;color:var(--fonce)}
-.sous{color:#5c6068;max-width:640px;margin-bottom:30px}
-.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.carte{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 20px}
-.carte h3{font-size:17px;margin-bottom:8px;color:var(--fonce)}
-.carte p{font-size:15px;color:#55585f}
+.btn-a:hover{opacity:.88;transform:translateY(-2px)}
+.btn-b{background:transparent;color:#fff;border:2px solid #fff}
+.btn-b:hover{background:#fff;color:var(--fonce)}
+@media(max-width:760px){.hero h1{font-size:32px}.hero p{font-size:16px}}
+.confiance{background:var(--accent);color:var(--suraccent)}
+.conf-in{display:flex;flex-wrap:wrap}
+.conf{flex:1 1 180px;display:flex;align-items:center;gap:12px;padding:18px 14px;font-weight:700;font-size:15px}
+.conf svg{flex:0 0 auto}
+section{padding:74px 0}
 .fond-alt{background:#fff}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.gal img{width:100%;height:220px;object-fit:cover;border-radius:12px}
-.bande{background:var(--accent);color:var(--suraccent)}
-.bande .wrap{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;padding:26px 0}
-.bande b{font-size:16px}
-.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:34px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
-.contact-box h2{color:#fff}
-.contact-box p{color:#d9d7cf}
-.contact-box .infos{font-size:16px;line-height:2}
-.contact-box .infos b{color:var(--accent2)}
-footer{background:var(--fonce);color:#b9b7ae;padding:26px 0;font-size:14px;margin-top:0}
-.rev{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.kicker{color:var(--accent);font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:12px;margin-bottom:8px}
+h2{font-size:31px;line-height:1.2;color:var(--fonce);margin-bottom:14px;font-weight:900}
+.sous{color:#55595f;max-width:640px;margin-bottom:36px;font-size:16.5px}
+.apropos{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.apropos img{border-radius:16px;height:100%;min-height:300px;object-fit:cover;box-shadow:0 14px 34px rgba(0,0,0,.16)}
+.apropos p{color:#41454b;margin-bottom:14px}
+.apropos .sig{font-weight:800;color:var(--fonce)}
+@media(max-width:760px){.apropos{grid-template-columns:1fr}}
+.grille{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.grille{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.grille{grid-template-columns:1fr}}
+.carte{background:#fff;border-radius:14px;padding:26px 22px;box-shadow:0 4px 18px rgba(0,0,0,.06);border-top:4px solid var(--accent)}
+.fond-alt .carte{background:var(--fond)}
+.carte .ic{width:50px;height:50px;border-radius:12px;background:var(--fonce);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.carte h3{font-size:17.5px;color:var(--fonce);margin-bottom:8px}
+.carte p{color:#55595f;font-size:14.5px}
+.grille-av{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:700px){.grille-av{grid-template-columns:1fr}}
+.av{display:flex;gap:16px;background:#fff;border-radius:14px;padding:24px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.av .ic{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.av h3{font-size:16.5px;color:var(--fonce);margin-bottom:6px}
+.av p{color:#55595f;font-size:14.5px}
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.galerie figure{border-radius:14px;overflow:hidden;position:relative;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.galerie img{width:100%;height:250px;object-fit:cover;transition:transform .4s}
+.galerie figure:hover img{transform:scale(1.05)}
+.galerie figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;padding:26px 14px 12px;font-size:13.5px;font-weight:600}
+.galerie figure:first-child{grid-column:span 2}
+.galerie figure:first-child img{height:250px}
+@media(max-width:700px){.galerie{grid-template-columns:repeat(2,1fr)}.galerie figure:first-child{grid-column:span 2}}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:900px){.etapes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.etapes{grid-template-columns:1fr}}
+.etape{background:var(--fonce);color:#e9e9e9;border-radius:14px;padding:26px 22px}
+.etape .num{width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--suraccent);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;margin-bottom:14px}
+.etape h3{color:#fff;font-size:16.5px;margin-bottom:8px}
+.etape p{font-size:14px;color:#cfd3d8}
+.zones{display:flex;flex-wrap:wrap;gap:10px}
+.zones span{background:#fff;border:1.5px solid var(--accent);color:var(--fonce);padding:8px 16px;border-radius:30px;font-weight:600;font-size:14px}
+.faq details{background:#fff;border-radius:12px;padding:18px 22px;margin-bottom:12px;box-shadow:0 3px 12px rgba(0,0,0,.05)}
+.faq summary{font-weight:700;color:var(--fonce);cursor:pointer;font-size:16px}
+.faq details p{color:#55595f;margin-top:10px;font-size:15px}
+.contact-g{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+@media(max-width:760px){.contact-g{grid-template-columns:1fr}}
+.cinfo p{color:#41454b;margin-bottom:12px}
+.cinfo .ligne{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;color:#2c2f34}
+.cinfo .ligne svg{flex:0 0 auto;margin-top:3px}
+.cinfo .ligne b{color:var(--fonce)}
+form.visuel{background:#fff;border-radius:16px;padding:28px;box-shadow:0 8px 26px rgba(0,0,0,.09)}
+form.visuel h3{color:var(--fonce);margin-bottom:6px;font-size:19px}
+form.visuel p{color:#55595f;font-size:14px;margin-bottom:16px}
+form.visuel label{display:block;font-weight:600;font-size:13.5px;color:var(--fonce);margin-bottom:5px}
+form.visuel input,form.visuel textarea{width:100%;border:1.5px solid #d8d8d8;border-radius:9px;padding:11px 13px;font-family:inherit;font-size:15px;margin-bottom:14px;background:#fbfbf9}
+form.visuel button{width:100%;background:var(--accent);color:var(--suraccent);border:none;padding:14px;border-radius:30px;font-weight:800;font-size:15px;cursor:pointer}
+footer{background:var(--fonce);color:#cfd3d8;padding:38px 0 28px;text-align:center}
+footer .fnom{color:#fff;font-weight:800;font-size:18px;margin-bottom:6px}
+footer p{font-size:13.5px}
+footer .demo{margin-top:14px;color:var(--accent2);font-size:12.5px;letter-spacing:1px}
+.dist{list-style:none;margin-top:18px}
+.dist li{display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;font-weight:600;color:var(--fonce);font-size:15px}
+.dist li svg{flex:0 0 auto;margin-top:3px}
+.ctaband{background:var(--fonce);text-align:center}
+.ctaband h2{color:#fff}
+.ctaband p{color:#d7dbe0;max-width:560px;margin:0 auto 26px}
+::selection{background:var(--accent);color:var(--suraccent)}
+.faq summary::-webkit-details-marker{color:var(--accent)}
+form.visuel input:focus,form.visuel textarea:focus{outline:none;border-color:var(--accent)}
+.rev{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
 .rev.vu{opacity:1;transform:none}
-@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 0 36px}.hero img{height:240px}.contact-box{grid-template-columns:1fr}nav a{font-size:13px}}
+
 </style>
 </head>
 <body>
-<div id="loader"><img src="photos/logo.jpg" alt="Inspection Légaré"><p>Inspection Légaré</p><span>Inspection en bâtiment — Grand Montréal</span><div class="barre"><i></i></div></div>
-<header><div class="wrap haut">
-<a class="logo" href="#"><img src="photos/logo.jpg" alt="Inspection Légaré"><span><b>Inspection Légaré</b><small>Laval — Grand Montréal</small></span></a>
-<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a><a class="tel-top" href="tel:+15146151439">514-615-1439</a></nav>
+<div id="loader"><img src="photos/logo.jpg" alt="Inspection Légaré"><p>Inspection Légaré</p><span>Inspecteur en bâtiment</span><div class="barre"><i></i></div></div>
+<header><div class="wrap hbar">
+<img src="photos/logo.jpg" alt="Inspection Légaré">
+<div class="hnom">Inspection Légaré<small>Laval — Grand Montréal</small></div>
+<nav>
+<a href="#services">Services</a>
+<a href="#realisations">Réalisations</a>
+<a href="#faq">FAQ</a>
+<a href="#contact">Contact</a>
+<a class="hcta" href="tel:+15146151439">514-615-1439</a>
+</nav>
 </div></header>
-<div class="hero"><div class="wrap hero-in">
-<div>
-<span class="badge">Inspection en bâtiment — Grand Montréal</span>
+<div class="hero">
+<img class="bg" src="photos/photo1.jpg" alt="Inspection Légaré">
+<div class="wrap">
+<div class="eyebrow">Inspection en bâtiment — Laval et Grand Montréal</div>
 <h1>Achetez ou vendez <em>en toute confiance</em></h1>
 <p>Inspection Légaré inspecte votre future maison ou condo dans le Grand Montréal : un rapport clair et détaillé, pour décider sans mauvaises surprises.</p>
-<div class="cta"><a class="btn btn-a" href="tel:+15146151439">Appeler le 514-615-1439</a><a class="btn btn-b" href="#services">Voir nos services</a></div>
+<div class="cta">
+<a class="btn btn-a" href="tel:+15146151439">Appeler le 514-615-1439</a>
+<a class="btn btn-b" href="#services">Voir nos services</a>
 </div>
-<img src="photos/photo1.jpg" alt="Inspection Légaré">
-</div></div>
-<div class="bande"><div class="wrap"><b>Inspecteur membre AIBQ</b>
-<b>Rapport détaillé avec photos</b>
-<b>Pré-achat et pré-vente</b>
-<b>Grand Montréal et Laval</b>
-</div></div>
-<section id="services"><div class="wrap">
-<h2>Nos services</h2>
-<p class="sous">Une inspection complète de la structure aux finitions, expliquée dans des mots simples.</p>
-<div class="grille"><div class="carte rev"><h3>Inspection pré-achat</h3><p>Avant d'acheter : l'état réel de la propriété, pour négocier et décider en connaissance de cause.</p></div><div class="carte rev"><h3>Inspection pré-vente</h3><p>Avant de vendre : identifiez ce qui pourrait freiner un acheteur et préparez votre mise en marché.</p></div><div class="carte rev"><h3>Inspection préréception</h3><p>Pour une maison ou un condo neuf : la visite avant la remise des clés, pour faire corriger ce qui doit l'être.</p></div><div class="carte rev"><h3>Rapport détaillé</h3><p>Un rapport clair, avec photos et priorités, remis après l'inspection.</p></div><div class="carte rev"><h3>Conseils d'entretien</h3><p>Des recommandations concrètes pour garder votre propriété en bon état.</p></div><div class="carte rev"><h3>Suivi personnalisé</h3><p>Des questions après le rapport? On prend le temps de vous expliquer.</p></div></div>
-</div></section>
-<section id="realisations" class="fond-alt"><div class="wrap">
+</div>
+</div>
+<div class="confiance"><div class="wrap conf-in"><div class="conf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg><span>Inspecteur membre AIBQ</span></div><div class="conf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg><span>Rapport détaillé avec photos</span></div><div class="conf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg><span>Pré-achat et pré-vente</span></div><div class="conf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Grand Montréal et Laval</span></div></div></div>
+<section id="apropos">
+<div class="wrap apropos">
+<div class="rev">
+<div class="kicker">À propos</div>
+<h2>Un œil d'expert avant la plus grosse décision de votre vie</h2>
+<p>Acheter une propriété, c'est souvent la plus grosse transaction d'une vie. Inspection Légaré vous aide à la faire les yeux ouverts : une inspection complète, de la structure aux finitions, expliquée dans des mots simples, pas en jargon.</p><p>Inspecteur membre de l'AIBQ, on suit une méthodologie rigoureuse et on documente chaque observation avec des photos. Vous recevez un rapport clair, avec les priorités bien identifiées : ce qui est urgent, ce qui s'entretient, ce qui est normal.</p><p>Et notre travail ne s'arrête pas au rapport : des questions après la lecture? On prend le temps de vous expliquer, pour que vous décidiez — ou négociiez — en connaissance de cause.</p>
+<p class="sig">Inspection Légaré — Laval et Grand Montréal</p>
+<ul class="dist"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Membre AIBQ</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Rien ne passe sous le radar</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Un rapport qui se comprend</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Disponible pour vos délais</span></li></ul>
+</div>
+<img class="rev" src="photos/photo2.jpg" alt="Inspection Légaré">
+</div>
+</section>
+<section id="services" class="fond-alt">
+<div class="wrap">
+<div class="kicker">Nos services</div>
+<h2>Le bon type d'inspection pour votre situation</h2>
+<p class="sous">Achat, vente ou construction neuve : chaque contexte a son inspection, et chacune vient avec le même rapport détaillé.</p>
+<div class="grille"><div class="carte rev"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></div><h3>Inspection pré-achat</h3><p>Avant d'acheter : l'état réel de la propriété, pour négocier et décider en connaissance de cause. C'est le moment de découvrir ce que les visites libres ne montrent pas.</p></div><div class="carte rev"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></div><h3>Inspection pré-vente</h3><p>Avant de vendre : identifiez ce qui pourrait freiner un acheteur et préparez votre mise en marché. Mieux vaut le savoir avant les visites qu'à l'offre d'achat.</p></div><div class="carte rev"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><h3>Inspection préréception</h3><p>Pour une maison ou un condo neuf : la visite avant la remise des clés, pour faire corriger ce qui doit l'être pendant que c'est encore la responsabilité du constructeur.</p></div><div class="carte rev"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></div><h3>Rapport détaillé</h3><p>Un rapport clair, avec photos et priorités, remis après l'inspection. Chaque point important est documenté et expliqué, pas juste listé.</p></div><div class="carte rev"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div><h3>Conseils d'entretien</h3><p>Des recommandations concrètes pour garder votre propriété en bon état : drainage, calfeutrage, ventilation, et les petits gestes qui évitent les gros problèmes.</p></div><div class="carte rev"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></div><h3>Suivi personnalisé</h3><p>Des questions après le rapport? On prend le temps de vous expliquer. Vous ne restez pas seul avec un document de 40 pages.</p></div></div>
+</div>
+</section>
+<section id="avantages">
+<div class="wrap">
+<div class="kicker">Pourquoi nous</div>
+<h2>Pourquoi choisir Inspection Légaré</h2>
+<p class="sous">Une inspection vaut ce que vaut l'inspecteur : sa formation, sa rigueur et sa façon de vous expliquer les choses.</p>
+<div class="grille-av"><div class="av rev"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg></div><div><h3>Membre AIBQ</h3><p>Inspecteur membre de l'Association des inspecteurs en bâtiments du Québec : une pratique encadrée, une formation continue et un code d'éthique.</p></div></div><div class="av rev"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></div><div><h3>Rien ne passe sous le radar</h3><p>Structure, toiture, plomberie, électricité, chauffage, isolation, ventilation : on examine méthodiquement, et on photographie ce qu'on observe.</p></div></div><div class="av rev"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></div><div><h3>Un rapport qui se comprend</h3><p>Des photos, des priorités et des mots simples. Vous saurez ce qui est urgent, ce qui s'entretient et ce qui est sans conséquence.</p></div></div><div class="av rev"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div><div><h3>Disponible pour vos délais</h3><p>Les transactions n'attendent pas. On s'adapte à vos échéances d'offre d'achat et on remet le rapport rapidement après l'inspection.</p></div></div></div>
+</div>
+</section>
+<section id="realisations" class="fond-alt">
+<div class="wrap">
+<div class="kicker">Réalisations</div>
 <h2>Sur le terrain, en images</h2>
 <p class="sous">Des photos tirées de nos inspections et de nos réseaux sociaux.</p>
-<div class="gal"><img class="rev" src="photos/photo2.jpg" alt="Inspection Légaré">
-<img class="rev" src="photos/photo3.jpg" alt="Inspection Légaré">
-<img class="rev" src="photos/photo4.jpg" alt="Inspection Légaré">
-<img class="rev" src="photos/photo5.jpg" alt="Inspection Légaré"></div>
-</div></section>
-<section id="contact"><div class="wrap">
-<div class="contact-box">
-<div><h2>Réservez votre inspection</h2><p>Une transaction qui s'en vient ou une remise de clés qui approche? Appelez-nous pour réserver votre inspection.</p><div class="cta" style="margin-top:18px"><a class="btn btn-a" href="tel:+15146151439">Appeler le 514-615-1439</a></div></div>
-<div class="infos">Téléphone : <b>514-615-1439</b><br>Courriel : <b>info@inspectionlegare.com</b><br>Secteur : <b>Grand Montréal et Laval</b></div>
+<div class="galerie"><figure class="rev"><img src="photos/photo1.jpg" alt="Inspection extérieure complète"><figcaption>Inspection extérieure complète</figcaption></figure><figure class="rev"><img src="photos/photo2.jpg" alt="Vérification de la toiture"><figcaption>Vérification de la toiture</figcaption></figure><figure class="rev"><img src="photos/photo3.jpg" alt="Examen de la structure et des fondations"><figcaption>Examen de la structure et des fondations</figcaption></figure><figure class="rev"><img src="photos/photo4.jpg" alt="Inspection intérieure détaillée"><figcaption>Inspection intérieure détaillée</figcaption></figure><figure class="rev"><img src="photos/photo5.jpg" alt="Documentation photographique du rapport"><figcaption>Documentation photographique du rapport</figcaption></figure></div>
 </div>
-</div></section>
-<footer><div class="wrap">Inspection Légaré — Grand Montréal et Laval. Site de démonstration préparé pour l'entreprise.</div></footer>
+</section>
+<section id="processus">
+<div class="wrap">
+<div class="kicker">Comment ça marche</div>
+<h2>De la prise de rendez-vous à la décision</h2>
+<p class="sous">Un processus simple, pensé pour vos délais de transaction.</p>
+<div class="etapes"><div class="etape rev"><div class="num">1</div><h3>Vous réservez</h3><p>Appelez-nous dès que votre offre est acceptée : on réserve votre plage d'inspection selon vos délais.</p></div><div class="etape rev"><div class="num">2</div><h3>On inspecte sur place</h3><p>Visite complète de la propriété, à l'intérieur comme à l'extérieur. Vous êtes bienvenu d'y assister et de poser vos questions.</p></div><div class="etape rev"><div class="num">3</div><h3>Vous recevez le rapport</h3><p>Un rapport détaillé avec photos et priorités, remis après l'inspection. On vous en explique les grandes lignes.</p></div><div class="etape rev"><div class="num">4</div><h3>Vous décidez éclairé</h3><p>Acheter, négocier ou passer : vous avez les faits en main. Et on reste disponible pour vos questions.</p></div></div>
+</div>
+</section>
+<section id="zones" class="fond-alt">
+<div class="wrap">
+<div class="kicker">Zones desservies</div>
+<h2>Laval et tout le Grand Montréal</h2>
+<p class="sous">On se déplace partout dans le Grand Montréal pour vos inspections résidentielles.</p>
+<div class="zones"><span>Laval</span><span>Montréal</span><span>Longueuil</span><span>Terrebonne</span><span>Blainville</span><span>Brossard</span><span>Repentigny</span><span>Mascouche</span><span>Sainte-Thérèse</span><span>Boisbriand</span></div>
+</div>
+</section>
+<section id="faq">
+<div class="wrap">
+<div class="kicker">FAQ</div>
+<h2>Questions fréquentes</h2>
+<p class="sous">Ce que les acheteurs et vendeurs nous demandent le plus souvent.</p>
+<div class="faq"><details class="rev"><summary>Combien de temps dure une inspection?</summary><p>Pour une maison unifamiliale, comptez généralement de deux à trois heures sur place, selon la taille et l'état de la propriété. Le rapport détaillé, avec photos, suit après l'inspection.</p></details><details class="rev"><summary>Est-ce que je peux assister à l'inspection?</summary><p>Oui, c'est même recommandé. Vous verrez de vos yeux ce qu'on observe, vous pourrez poser vos questions en direct et vous comprendrez encore mieux le rapport.</p></details><details class="rev"><summary>Que contient le rapport?</summary><p>Un compte rendu complet de l'état de la propriété : structure, toiture, extérieur, intérieur, plomberie, électricité, chauffage, isolation et ventilation — avec photos et priorités d'intervention.</p></details><details class="rev"><summary>Une inspection, est-ce obligatoire pour acheter?</summary><p>Ce n'est pas obligatoire, mais c'est fortement recommandé — et plusieurs prêteurs et courtiers l'exigent ou le conseillent. C'est votre seule occasion de connaître l'état réel de la propriété avant de vous engager.</p></details></div>
+</div>
+</section>
+<section class="ctaband">
+<div class="wrap rev">
+<h2>Réservez votre inspection</h2>
+<p>Une transaction qui s'en vient ou une remise de clés qui approche? Appelez-nous pour réserver votre inspection.</p>
+<a class="btn btn-a" href="tel:+15146151439">Appeler le 514-615-1439</a>
+</div>
+</section>
+<section id="contact" class="fond-alt">
+<div class="wrap contact-g">
+<div class="cinfo rev">
+<div class="kicker">Contact</div>
+<h2>Réservez votre inspection</h2>
+<p>Une transaction qui s'en vient ou une remise de clés qui approche? Appelez-nous pour réserver votre inspection.</p>
+<div class="ligne"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><div><b>Téléphone</b><br>514-615-1439</div></div><div class="ligne"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg><div><b>Courriel</b><br>info@inspectionlegare.com</div></div><div class="ligne"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><div><b>Secteur desservi</b><br>Grand Montréal et Laval</div></div>
+<div class="cta" style="margin-top:20px">
+<a class="btn btn-a" href="tel:+15146151439">Appeler le 514-615-1439</a>
+</div>
+</div>
+<form class="visuel rev">
+<h3>Demandez une soumission</h3>
+<p>Parlez-nous de votre projet — ce formulaire d'aperçu montre comment les clients vous écriront sur le vrai site.</p>
+<label>Votre nom</label>
+<input type="text" placeholder="Votre nom">
+<label>Votre téléphone</label>
+<input type="tel" placeholder="Votre téléphone">
+<label>Votre projet</label>
+<textarea rows="4" placeholder="Décrivez ce que vous avez à faire..."></textarea>
+<button type="submit" data-ok="Demande reçue — merci!">Envoyer la demande</button>
+</form>
+</div>
+</section>
+<footer>
+<div class="wrap">
+<div class="fnom">Inspection Légaré</div>
+<p>Inspection Légaré — Grand Montréal et Laval.</p>
+<p class="demo">Site de démonstration préparé pour l'entreprise.</p>
+</div>
+</footer>
 <script>
+
 window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},900)});
-var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}}) },{threshold:.12});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rev').forEach(function(el){obs.observe(el)});
+document.querySelector('form.visuel').addEventListener('submit',function(ev){ev.preventDefault();var b=this.querySelector('button');b.textContent=b.getAttribute('data-ok');});
+
 </script>
 </body>
 </html>
