@@ -8,7 +8,7 @@
 <style>:root{--fonce:#1f2a44;--accent:#2e7fc2;--accent2:#a9cdf0;--suraccent:#ffffff;--fond:#f2f5f9}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#22252a;background:var(--fond);line-height:1.6}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#22252a;background:var(--fond);line-height:1.65}
 .wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
 img{max-width:100%;display:block}
 a{text-decoration:none}
@@ -31,52 +31,84 @@ nav a{color:#eceae4;font-size:14px;font-weight:600}
 nav a:hover{color:var(--accent2)}
 .tel-top{background:var(--accent);padding:10px 16px;border-radius:30px;font-weight:800;color:var(--suraccent)!important}
 .hero{background:var(--fonce);color:#fff}
-.hero-in{padding:56px 0 50px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero-in{min-height:88vh;padding:64px 0 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
 .badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px;text-transform:uppercase}
-.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin-bottom:16px}
+.hero h1{font-size:clamp(32px,5.4vw,50px);line-height:1.12;margin-bottom:16px}
 .hero h1 em{font-style:normal;color:var(--accent2)}
-.hero p{color:#d9d7cf;font-size:17px;max-width:520px;margin-bottom:26px}
+.hero p{color:#d9d7cf;font-size:17px;max-width:540px;margin-bottom:26px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent}
+.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent;cursor:pointer}
 .btn-a{background:var(--accent);color:var(--suraccent)}
 .btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-.hero img{border-radius:14px;width:100%;height:340px;object-fit:cover}
-section{padding:56px 0}
+.hero img{border-radius:14px;width:100%;height:420px;object-fit:cover}
+section{padding:64px 0}
 h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:10px;color:var(--fonce)}
-.sous{color:#5c6068;max-width:640px;margin-bottom:30px}
+.sous{color:#5c6068;max-width:660px;margin-bottom:30px}
 .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
 .carte{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 20px}
 .carte h3{font-size:17px;margin-bottom:8px;color:var(--fonce)}
 .carte p{font-size:15px;color:#55585f}
 .fond-alt{background:#fff}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.gal img{width:100%;height:220px;object-fit:cover;border-radius:12px}
+.apropos{display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center}
+.apropos img{border-radius:14px;width:100%;height:340px;object-fit:cover}
+.apropos p{color:#55585f;margin-bottom:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.gal figure{border-radius:12px;overflow:hidden;background:#fff;border:1px solid #e4e1da}
+.gal img{width:100%;height:210px;object-fit:cover}
+.gal figcaption{padding:10px 14px;font-size:14px;font-weight:600;color:var(--fonce)}
 .bande{background:var(--accent);color:var(--suraccent)}
 .bande .wrap{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;padding:26px 0}
 .bande b{font-size:16px}
-.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:34px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:etape}
+.etape{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 20px;position:relative}
+.etape .num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--suraccent);font-weight:800;margin-bottom:12px}
+.etape h3{font-size:16px;margin-bottom:8px;color:var(--fonce)}
+.etape p{font-size:15px;color:#55585f}
+.zones{display:flex;gap:10px;flex-wrap:wrap}
+.zones span{background:#fff;border:1px solid #e4e1da;border-radius:30px;padding:9px 18px;font-size:14px;font-weight:600;color:var(--fonce)}
+.points{list-style:none;margin:0 0 26px;display:grid;gap:9px}
+.points li{color:#e8e6df;font-size:15px;padding-left:22px;position:relative}
+.points li:before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.approche-txt{max-width:820px;color:#55585f;font-size:16px}
+.approche-txt p{margin-bottom:14px}
+.faq details{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:18px 20px;margin-bottom:12px}
+.faq summary{font-weight:700;color:var(--fonce);cursor:pointer;font-size:16px}
+.faq details p{margin-top:10px;color:#55585f;font-size:15px}
+.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:34px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
 .contact-box h2{color:#fff}
 .contact-box p{color:#d9d7cf}
 .contact-box .infos{font-size:16px;line-height:2}
 .contact-box .infos b{color:var(--accent2)}
-footer{background:var(--fonce);color:#b9b7ae;padding:26px 0;font-size:14px;margin-top:0}
+.formulaire{background:#fff;border-radius:12px;padding:22px;color:#22252a}
+.formulaire h3{color:var(--fonce);margin-bottom:6px;font-size:17px}
+.formulaire p{color:#5c6068;font-size:13px;margin-bottom:14px}
+.formulaire label{display:block;font-size:13px;font-weight:700;margin-bottom:4px;color:var(--fonce)}
+.formulaire input,.formulaire textarea{width:100%;border:1px solid #d8d5cd;border-radius:8px;padding:11px 12px;font-size:15px;margin-bottom:14px;font-family:inherit;background:#faf9f6}
+.formulaire .btn{width:100%;text-align:center}
+footer{background:var(--fonce);color:#b9b7ae;padding:28px 0;font-size:14px;margin-top:0}
+footer .cols{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 .rev{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
 .rev.vu{opacity:1;transform:none}
-@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 0 36px}.hero img{height:240px}.contact-box{grid-template-columns:1fr}nav a{font-size:13px}}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 0 36px;min-height:0}.hero img{height:250px}.contact-box{grid-template-columns:1fr}.apropos{grid-template-columns:1fr}nav a{font-size:13px}section{padding:46px 0}}
 </style>
 </head>
 <body>
 <div id="loader"><img src="photos/logo.jpg" alt="Dodo Déménagement"><p>Dodo Déménagement</p><span>Déménagement — Terrebonne</span><div class="barre"><i></i></div></div>
 <header><div class="wrap haut">
 <a class="logo" href="#"><img src="photos/logo.jpg" alt="Dodo Déménagement"><span><b>Dodo Déménagement</b><small>Terrebonne</small></span></a>
-<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a><a class="tel-top" href="tel:+14388830624">438-883-0624</a></nav>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="tel-top" href="tel:+14388830624">4388830624</a></nav>
 </div></header>
 <div class="hero"><div class="wrap hero-in">
 <div>
 <span class="badge">Déménagement, entretien et nettoyage</span>
 <h1>On déménage, <em>vous soufflez</em></h1>
 <p>Dodo Déménagement Entretien et Nettoyage, à Terrebonne : une seule équipe pour votre déménagement, votre entretien ménager et vos petits travaux de réparation. Simple, soigné et sans casse-tête.</p>
-<div class="cta"><a class="btn btn-a" href="tel:+14388830624">Appeler le 438-883-0624</a><a class="btn btn-b" href="#services">Voir nos services</a></div>
+<p>Déménager, nettoyer, réparer : Dodo regroupe les services dont on a besoin autour d'un déménagement, pour que le jour J — et les jours autour — se passent sans casse-tête, à Terrebonne et dans les environs.</p>
+<ul class="points"><li>Déménagement résidentiel et commercial</li>
+<li>Entretien ménager</li>
+<li>Petites réparations</li>
+<li>Terrebonne et environs</li></ul>
+<div class="cta"><a class="btn btn-a" href="tel:+14388830624">Appeler maintenant</a><a class="btn btn-b" href="#contact">Demander une soumission</a></div>
 </div>
 <img src="photos/photo1.jpg" alt="Dodo Déménagement">
 </div></div>
@@ -85,29 +117,124 @@ footer{background:var(--fonce);color:#b9b7ae;padding:26px 0;font-size:14px;margi
 <b>Petites réparations</b>
 <b>Terrebonne et environs</b>
 </div></div>
-<section id="services"><div class="wrap">
+<section id="apropos"><div class="wrap apropos">
+<img class="rev" src="photos/photo2.jpg" alt="Dodo Déménagement">
+<div>
+<h2>À propos de Dodo Déménagement</h2>
+<p>Dodo Déménagement Entretien et Nettoyage, à Terrebonne : une seule équipe pour votre déménagement, votre entretien ménager et vos petits travaux de réparation. Simple, soigné et sans casse-tête.</p>
+<p>Dodo Déménagement Entretien et Nettoyage est née d'une idée simple : pourquoi appeler trois entreprises quand une seule équipe de confiance peut déménager, nettoyer et réparer?</p>
+<p>Basée à Terrebonne, l'équipe dessert les résidences et les commerces des environs avec un service soigné, autonome et sans casse-tête.</p>
+<p>Concrètement, Dodo Déménagement s'occupe de tout ce qui touche à son métier : déménagement résidentiel, déménagement commercial, entretien ménager, nettoyage, petites réparations, service autonome. Chaque demande est traitée directement par l'entreprise — pas d'intermédiaire, pas de centre d'appels.</p>
+<p>Les réalisations présentées dans la galerie de cette page sont celles de Dodo Déménagement : de vrais projets et de vrais résultats, réalisés pour de vrais clients du secteur. C'est ce niveau de soin qui guide chaque nouveau mandat.</p>
+</div>
+</div></section>
+<section id="approche" class="fond-alt"><div class="wrap">
+<h2>Notre approche</h2>
+<p class="sous">Comment on travaille, concrètement.</p>
+<div class="approche-txt"><p>Un déménagement réussi, c'est une question d'organisation autant que de bras. L'équipe Dodo planifie chaque mandat à l'avance — volumes, accès, protection des meubles — puis enchaîne avec le nettoyage et les petites réparations si vous le souhaitez. Une seule équipe, une seule journée bien orchestrée, et vous soufflez.</p><p>Travailler avec Dodo Déménagement, c'est traiter directement avec les gens qui font le travail. On prend le temps d'écouter votre besoin, de regarder la situation réelle et de vous proposer la solution qui a du sens — pas la plus compliquée, pas la plus chère, la bonne. Et quand le travail est fait, on s'assure que le résultat est à la hauteur avant de vous laisser avec. C'est cette façon de faire, simple et honnête, qui bâtit une clientèle fidèle dans le secteur.</p></div>
+</div></section>
+<section id="services" class="fond-alt"><div class="wrap">
 <h2>Nos services</h2>
-<p class="sous">Trois services, une seule équipe de confiance à Terrebonne et dans les environs.</p>
-<div class="grille"><div class="carte rev"><h3>Déménagement résidentiel</h3><p>Déménagement de maisons et de logements, avec le soin de vos biens du début à la fin.</p></div><div class="carte rev"><h3>Déménagement commercial</h3><p>Bureaux et commerces déménagés efficacement, avec un minimum d'interruption.</p></div><div class="carte rev"><h3>Entretien ménager</h3><p>Service d'entretien ménager résidentiel et de conciergerie, régulier ou ponctuel.</p></div><div class="carte rev"><h3>Nettoyage</h3><p>Nettoyage en profondeur, après déménagement ou avant l'arrivée des nouveaux occupants.</p></div><div class="carte rev"><h3>Petites réparations</h3><p>Menus travaux et réparations autour de la maison, avant ou après le déménagement.</p></div><div class="carte rev"><h3>Service autonome</h3><p>Une conciergerie autonome et fiable : vous nous confiez les clés, on s'occupe du reste.</p></div></div>
+<p class="sous">Déménagement, entretien ménager, nettoyage et petites réparations — une seule équipe pour tout régler.</p>
+<div class="grille"><div class="carte rev"><h3>Déménagement résidentiel</h3><p>Déménagement de maisons et de logements, avec le soin de vos biens du début à la fin. Un service réalisé avec soin, du premier contact jusqu'à la finition. Le résultat visé : un travail propre, durable et dont vous serez fier. Un service offert avec la même attention, petit ou grand projet.</p></div>
+<div class="carte rev"><h3>Déménagement commercial</h3><p>Bureaux et commerces déménagés efficacement, avec un minimum d'interruption. On prend le temps de bien faire les choses, sans couper les coins ronds. Vous savez toujours ce qui sera fait, avant que le travail commence. C'est souvent le premier pas vers un projet réussi : nous en discuter, sans engagement.</p></div>
+<div class="carte rev"><h3>Entretien ménager</h3><p>Service d'entretien ménager résidentiel et de conciergerie, régulier ou ponctuel. Contactez-nous pour en discuter : on vous répond franchement et sans pression. Chaque demande est évaluée individuellement, selon votre situation réelle. La qualité se voit dans les détails, et c'est là qu'on met le soin.</p></div>
+<div class="carte rev"><h3>Nettoyage</h3><p>Nettoyage en profondeur, après déménagement ou avant l'arrivée des nouveaux occupants. Un service réalisé avec soin, du premier contact jusqu'à la finition. Le résultat visé : un travail propre, durable et dont vous serez fier. Un service offert avec la même attention, petit ou grand projet.</p></div>
+<div class="carte rev"><h3>Petites réparations</h3><p>Menus travaux et réparations autour de la maison, avant ou après le déménagement. On prend le temps de bien faire les choses, sans couper les coins ronds. Vous savez toujours ce qui sera fait, avant que le travail commence. C'est souvent le premier pas vers un projet réussi : nous en discuter, sans engagement.</p></div>
+<div class="carte rev"><h3>Service autonome</h3><p>Une conciergerie autonome et fiable : vous nous confiez les clés, on s'occupe du reste. Contactez-nous pour en discuter : on vous répond franchement et sans pression. Chaque demande est évaluée individuellement, selon votre situation réelle. La qualité se voit dans les détails, et c'est là qu'on met le soin.</p></div>
+</div>
+</div></section>
+<section id="avantages"><div class="wrap">
+<h2>Pourquoi choisir Dodo Déménagement</h2>
+<p class="sous">Ce qui fait la différence, projet après projet.</p>
+<div class="grille"><div class="carte rev"><h3>Une seule équipe pour tout</h3><p>Déménagement, ménage, nettoyage et petites réparations : un seul appel, un seul interlocuteur, du début à la fin.</p></div>
+<div class="carte rev"><h3>Le soin de vos biens</h3><p>Vos meubles et vos objets sont manipulés avec attention, du premier carton au dernier meuble installé.</p></div>
+<div class="carte rev"><h3>Un service autonome</h3><p>Confiez-nous les clés : la conciergerie et l'entretien se font de façon fiable, sans que vous ayez à tout superviser.</p></div>
+<div class="carte rev"><h3>Résidentiel et commercial</h3><p>Maisons, logements, bureaux et commerces : on s'adapte à la taille et à la nature de chaque mandat.</p></div>
+<div class="carte rev"><h3>Des services qui se combinent</h3><p>Ajoutez le nettoyage des lieux ou de petites réparations au même mandat : tout se planifie en un seul appel.</p></div>
+<div class="carte rev"><h3>Une équipe de confiance</h3><p>Un service autonome et fiable, autant pour un déménagement que pour l'entretien régulier de votre propriété.</p></div>
+</div>
 </div></section>
 <section id="realisations" class="fond-alt"><div class="wrap">
-<h2>Notre travail, en images</h2>
-<p class="sous">Des photos tirées de nos chantiers et de nos projets récents.</p>
-<div class="gal"><img class="rev" src="photos/photo2.jpg" alt="Dodo Déménagement">
-<img class="rev" src="photos/photo3.jpg" alt="Dodo Déménagement">
-<img class="rev" src="photos/photo4.jpg" alt="Dodo Déménagement">
-<img class="rev" src="photos/photo5.jpg" alt="Dodo Déménagement"></div>
+<h2>Nos réalisations, en images</h2>
+<p class="sous">Des photos tirées de nos projets récents — le vrai travail, sans retouches.</p>
+<div class="gal"><figure class="rev"><img src="photos/photo1.jpg" alt="Dodo Déménagement — Déménagement résidentiel"><figcaption>Déménagement résidentiel</figcaption></figure>
+<figure class="rev"><img src="photos/photo2.jpg" alt="Dodo Déménagement — Déménagement commercial"><figcaption>Déménagement commercial</figcaption></figure>
+<figure class="rev"><img src="photos/photo3.jpg" alt="Dodo Déménagement — Entretien ménager"><figcaption>Entretien ménager</figcaption></figure>
+<figure class="rev"><img src="photos/photo4.jpg" alt="Dodo Déménagement — Nettoyage en profondeur"><figcaption>Nettoyage en profondeur</figcaption></figure>
+<figure class="rev"><img src="photos/photo5.jpg" alt="Dodo Déménagement — Petites réparations"><figcaption>Petites réparations</figcaption></figure>
+</div>
+<p class="sous" style="margin-top:22px">Chaque photo de cette galerie montre le travail réel de Dodo Déménagement : les mêmes gestes, le même équipement et le même souci du détail que pour votre projet. Parcourez-les pour vous faire une idée concrète du résultat auquel vous pouvez vous attendre.</p>
+</div></section>
+<section id="processus"><div class="wrap">
+<h2>Comment ça se passe</h2>
+<p class="sous">Un déroulement simple et clair, du premier contact à la fin du projet.</p>
+<div class="etapes"><div class="etape rev"><span class="num">1</span><h3>Demandez une soumission</h3><p>Appelez au 438-883-0624 ou écrivez à infododonettoyage@gmail.com en décrivant votre déménagement ou vos besoins d'entretien. Tout est confirmé avant de passer à l'étape suivante.</p></div>
+<div class="etape rev"><span class="num">2</span><h3>Planification ensemble</h3><p>On confirme la date, l'ampleur du travail et les services combinés — déménagement, nettoyage, réparations. On vous tient au courant de l'avancement, sans que vous ayez à courir après l'information.</p></div>
+<div class="etape rev"><span class="num">3</span><h3>Le jour venu</h3><p>L'équipe arrive à l'heure, protège et transporte vos biens, puis installe le tout à destination. Aucune surprise : ce qui a été convenu est ce qui est livré.</p></div>
+<div class="etape rev"><span class="num">4</span><h3>Finition propre</h3><p>Nettoyage des lieux, petites réparations au besoin : vous retrouvez un espace prêt à vivre ou à remettre. C'est l'étape où les détails font toute la différence, et on les soigne.</p></div>
+</div>
+</div></section>
+<section id="conseils" class="fond-alt"><div class="wrap">
+<h2>Conseils de pro</h2>
+<p class="sous">Quelques conseils pratiques, tirés du métier — à appliquer entre nos visites.</p>
+<div class="grille"><div class="carte rev"><h3>Étiquetez chaque boîte par pièce</h3><p>Inscrivez la pièce de destination sur chaque boîte, pas seulement son contenu : à l'arrivée, tout se place deux fois plus vite et rien ne se perd.</p></div>
+<div class="carte rev"><h3>Gardez une boîte « première nuit »</h3><p>Draps, essuie-tout, chargeurs, articles de toilette et café : une seule boîte clairement identifiée vous évite de tout déballer le premier soir.</p></div>
+<div class="carte rev"><h3>Triez avant, pas après</h3><p>Donnez, vendez ou jetez ce qui ne vous suit pas avant le jour J : moins de volume à transporter, c'est un déménagement plus rapide et moins coûteux.</p></div>
+<div class="carte rev"><h3>Photographiez vos branchements</h3><p>Avant de débrancher télé, console et ordinateur, prenez une photo des câbles : le rebranchement à destination prendra deux minutes au lieu de vingt.</p></div>
+</div>
+</div></section>
+<section id="zones" class="fond-alt"><div class="wrap">
+<h2>Zones desservies</h2>
+<p class="sous">Dodo est basée à Terrebonne et dessert les municipalités environnantes de Lanaudière, de Laval et de la couronne nord.</p>
+<div class="zones"><span>Terrebonne</span>
+<span>Mascouche</span>
+<span>Laval</span>
+<span>Repentigny</span>
+<span>Blainville</span>
+<span>Rosemère</span>
+<span>Bois-des-Filion</span>
+<span>L'Assomption</span>
+</div>
+<p class="sous" style="margin-top:22px">Votre secteur n'est pas dans la liste? Écrivez à Dodo Déménagement en précisant votre municipalité : selon la nature et l'ampleur du projet, un déplacement à l'extérieur des zones habituelles peut être possible. La réponse est franche dans un cas comme dans l'autre.</p>
+</div></section>
+<section id="faq"><div class="wrap faq">
+<h2>Questions fréquentes</h2>
+<p class="sous">Les réponses aux questions qu'on nous pose le plus souvent.</p>
+<details class="rev"><summary>Comment obtenir une soumission?</summary><p>Appelez au 438-883-0624 ou écrivez à infododonettoyage@gmail.com avec la date visée, les adresses de départ et d'arrivée et le volume approximatif à déménager.</p></details>
+<details class="rev"><summary>Déménagez-vous aussi les commerces?</summary><p>Oui, les déménagements commerciaux font partie de l'offre : bureaux et commerces sont déménagés efficacement, avec un minimum d'interruption pour vos activités.</p></details>
+<details class="rev"><summary>Pouvez-vous nettoyer après le déménagement?</summary><p>Oui, le nettoyage en profondeur après déménagement — ou avant l'arrivée des nouveaux occupants — peut être combiné au même mandat.</p></details>
+<details class="rev"><summary>Offrez-vous l'entretien ménager régulier?</summary><p>Oui, l'entretien ménager résidentiel et la conciergerie sont offerts en service régulier ou ponctuel, de façon autonome et fiable.</p></details>
+<details class="rev"><summary>Comment vous joindre rapidement?</summary><p>Le plus simple : par téléphone au 4388830624, par courriel à infododonettoyage@gmail.com. Décrivez votre besoin en quelques mots et on vous revient avec les prochaines étapes.</p></details>
+<details class="rev"><summary>Vous déplacez-vous dans mon secteur?</summary><p>Nous desservons principalement : Terrebonne, Mascouche, Laval, Repentigny, Blainville, Rosemère, Bois-des-Filion, L'Assomption. Si votre secteur n'y figure pas, écrivez-nous quand même : selon le projet, un déplacement peut être possible.</p></details>
+</div></section>
+<section id="engagements"><div class="wrap">
+<h2>Nos engagements</h2>
+<p class="sous">Quatre engagements simples, tenus sur chaque mandat.</p>
+<div class="grille"><div class="carte rev"><h3>Transparence</h3><p>Ce qui sera fait, dans quel ordre et dans quel délai : tout est expliqué avant le début des travaux, en mots simples.</p></div>
+<div class="carte rev"><h3>Communication directe</h3><p>Vous parlez directement à l'entreprise, du premier appel à la fin du projet. Les réponses sont franches et rapides.</p></div>
+<div class="carte rev"><h3>Propreté des lieux</h3><p>Un chantier ou un service bien fait laisse les lieux propres. On repart en laissant votre propriété en ordre.</p></div>
+<div class="carte rev"><h3>Soin de la finition</h3><p>Le travail n'est pas terminé quand il est fait, mais quand il est bien fait — c'est dans la finition que ça se voit.</p></div>
+</div>
+</div></section>
+<section id="resume" class="fond-alt"><div class="wrap">
+<h2>En résumé</h2>
+<div class="approche-txt"><p>Dodo Déménagement — Terrebonne — offre ses services dans le secteur de Terrebonne, Mascouche, Laval, Repentigny, Blainville, Rosemère, Bois-des-Filion, L'Assomption. L'entreprise se spécialise en déménagement résidentiel, déménagement commercial, entretien ménager, nettoyage, petites réparations, service autonome. On la reconnaît à son approche directe : évaluer honnêtement, expliquer clairement, puis livrer un travail propre et durable. Que votre projet soit petit ou d'envergure, la première étape est la même : en discuter. Parcourez les services, les réalisations et les questions fréquentes de cette page, puis écrivez ou appelez : la réponse vient directement de l'entreprise, sans intermédiaire.</p><p>Les points forts de l'entreprise : déménagement résidentiel et commercial, entretien ménager, petites réparations, terrebonne et environs. Pour une soumission, une question ou un projet à discuter, utilisez les coordonnées de la section contact ou le formulaire ci-dessous. Vous obtiendrez une réponse directement de Dodo Déménagement, sans intermédiaire et sans pression.</p></div>
 </div></section>
 <section id="contact"><div class="wrap">
 <div class="contact-box">
-<div><h2>Demandez une soumission</h2><p>Un déménagement qui s'en vient ou un ménage à confier? Appelez-nous pour une soumission simple et rapide.</p><div class="cta" style="margin-top:18px"><a class="btn btn-a" href="tel:+14388830624">Appeler le 438-883-0624</a></div></div>
-<div class="infos">Téléphone : <b>438-883-0624</b><br>Courriel : <b>infododonettoyage@gmail.com</b><br>Secteur : <b>Terrebonne et les environs</b></div>
+<div><h2>Demandez une soumission</h2><p>Un déménagement qui s'en vient ou un ménage à confier? Appelez-nous pour une soumission simple et rapide.</p><div class="cta" style="margin:18px 0 22px"><a class="btn btn-a" href="tel:+14388830624">Appeler</a><a class="btn btn-b" href="mailto:infododonettoyage@gmail.com">Courriel</a></div><div class="infos">Téléphone : <b>438-883-0624</b><br>Courriel : <b>infododonettoyage@gmail.com</b><br>Secteur : <b>Terrebonne et les environs</b></div></div>
+<div class="formulaire"><h3>Demande de soumission</h3><p>Aperçu du formulaire — laissez vos coordonnées et décrivez votre projet, on vous revient rapidement.</p>
+<label for="f-nom">Nom</label><input id="f-nom" type="text" placeholder="Votre nom">
+<label for="f-tel">Téléphone</label><input id="f-tel" type="tel" placeholder="Votre numéro">
+<label for="f-msg">Message</label><textarea id="f-msg" rows="4" placeholder="Décrivez votre projet..."></textarea>
+<a class="btn btn-a" href="#contact">Envoyer la demande</a></div>
 </div>
 </div></section>
-<footer><div class="wrap">Dodo Déménagement — Terrebonne et les environs. Site de démonstration préparé pour l'entreprise.</div></footer>
+<footer><div class="wrap cols"><span>Dodo Déménagement — Terrebonne et les environs. Site de démonstration préparé pour l'entreprise.</span><span>Dodo Déménagement — Déménagement — Terrebonne</span><span><a href="#services" style="color:#b9b7ae">Services</a> · <a href="#realisations" style="color:#b9b7ae">Réalisations</a> · <a href="#faq" style="color:#b9b7ae">FAQ</a> · <a href="#contact" style="color:#b9b7ae">Contact</a></span></div><div class="wrap" style="margin-top:10px;font-size:13px">déménagement résidentiel, déménagement commercial, entretien ménager, nettoyage, petites réparations, service autonome</div></footer>
 <script>
 window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},900)});
-var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}})},{threshold:.12});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}}) },{threshold:.12});
 document.querySelectorAll('.rev').forEach(function(el){obs.observe(el)});
 </script>
 </body>
