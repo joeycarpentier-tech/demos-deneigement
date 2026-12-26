@@ -4,119 +4,974 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GHB Scellant d'asphalte — Montréal-Est · Pointe-aux-Trembles · Anjou</title>
-<meta name="description" content="GHB Scellant d'asphalte — Scellant d'asphalte — Montréal-Est et l'est de Montréal. Soumission gratuite — places limitées chaque saison.">
 <style>
-:root{--fond:#101418;--fond2:#181e24;--accent:#E86A17;--accent2:#B34E0E;--texte:#f2f0eb;--muted:#a7adb5;--ligne:rgba(255,255,255,.12)}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--fond);color:var(--texte);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden}
-#loader{position:fixed;inset:0;z-index:200;background:var(--fond);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .6s,visibility .6s}
-#loader.done{opacity:0;visibility:hidden}
-#loader img{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-#loader p{font-size:22px;font-weight:800;letter-spacing:.5px;text-align:center;padding:0 20px}
-#loader span{color:var(--muted);font-size:14px;text-align:center;padding:0 24px}
-#loader .barre{width:180px;height:4px;background:var(--ligne);border-radius:4px;overflow:hidden}
-#loader .barre i{display:block;height:100%;width:40%;background:var(--accent);border-radius:4px;animation:slide 1.1s ease-in-out infinite}
-@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(280%)}}
-header{position:sticky;top:0;z-index:100;background:rgba(10,12,10,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--ligne)}
-.bar{max-width:1140px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--texte)}
-.logo img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
-.logo b{font-size:16px;line-height:1.15;display:block}
-.logo small{color:var(--muted);font-size:12px}
-nav{display:flex;gap:20px}
-nav a{color:var(--texte);text-decoration:none;font-size:14.5px;font-weight:600}
-nav a:hover{color:var(--accent)}
-.btn{display:inline-block;background:var(--accent);color:#141414;text-decoration:none;font-weight:800;padding:13px 24px;border-radius:10px;font-size:15.5px;border:0;cursor:pointer;transition:.25s}
-.btn:hover{background:var(--accent2);transform:translateY(-2px)}
-.btn.ghost{background:transparent;color:var(--texte);border:2px solid var(--ligne)}
-.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-.hero{position:relative;padding:84px 0 70px;background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.78)),url('photos/photo1.jpg') center/cover no-repeat}
-.hero h1{font-size:clamp(32px,5.4vw,54px);line-height:1.08;font-weight:900;max-width:720px}
-.hero h1 em{color:var(--accent);font-style:normal}
-.hero p{color:#e8e4da;font-size:18px;max-width:600px;margin:18px 0 28px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.bande{background:var(--accent);color:#141414;text-align:center;font-weight:800;padding:11px 20px;font-size:15.5px}
-section{padding:64px 0}
-h2{font-size:clamp(25px,3.6vw,36px);font-weight:900;margin-bottom:8px}
-.sub{color:var(--muted);margin-bottom:32px;max-width:640px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{background:var(--fond2);border:1px solid var(--ligne);border-radius:14px;padding:24px 20px}
-.card h3{font-size:18px;margin-bottom:8px;color:var(--accent)}
-.card p{color:var(--muted);font-size:15px}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.gal img{width:100%;height:250px;object-fit:cover;border-radius:14px;border:1px solid var(--ligne)}
-.zones{background:var(--fond2);border:1px solid var(--ligne);border-radius:14px;padding:26px;text-align:center}
-.zones p{font-size:17px}
-form{background:var(--fond2);border:1px solid var(--ligne);border-radius:14px;padding:26px;max-width:620px}
-label{display:block;font-weight:700;font-size:14.5px;margin:14px 0 6px}
-label:first-child{margin-top:0}
-input,select,textarea{width:100%;background:var(--fond);border:1px solid var(--ligne);border-radius:9px;color:var(--texte);padding:12px 13px;font-size:15.5px;font-family:inherit}
-textarea{min-height:96px;resize:vertical}
-form .btn{margin-top:20px;width:100%}
-.ok{display:none;background:#1d3320;border:1px solid var(--accent);border-radius:10px;padding:16px;margin-top:16px;font-weight:600}
-footer{border-top:1px solid var(--ligne);padding:30px 0 40px;color:var(--muted);font-size:14px;text-align:center}
-.rev{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
-.rev.vue{opacity:1;transform:none}
-@media(max-width:640px){nav{display:none}.hero{padding:56px 0 48px}section{padding:46px 0}.bar,.wrap{padding-left:20px;padding-right:20px}}
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box
+}
+
+:root {
+  --fonce:#0a0d10;
+  --fond:#101418;
+  --fond2:#181e24;
+  --carte:#1f262e;
+  --accent:#E86A17;
+  --accent2:#B34E0E;
+  --suraccent:#ffffff;
+  --texte:#f2f0eb;
+  --muted:#a7adb5;
+  --ligne:rgba(255,255,255,.12)
+}
+
+html {
+  scroll-behavior:smooth
+}
+
+body {
+  font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+  background:var(--fond);
+  color:var(--texte);
+  line-height:1.6;
+  overflow-x:hidden
+}
+
+img {
+  max-width:100%;
+  display:block
+}
+
+a {
+  text-decoration:none;
+  color:inherit
+}
+
+.wrap {
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 20px
+}
+
+#loader {
+  position:fixed;
+  inset:0;
+  background:var(--fonce);
+  z-index:999;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  transition:opacity .5s;
+  padding:20px;
+  text-align:center
+}
+
+#loader.hide {
+  opacity:0;
+  pointer-events:none
+}
+
+#loader img {
+  width:88px;
+  height:88px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid var(--accent)
+}
+
+#loader p {
+  color:#fff;
+  font-weight:800;
+  letter-spacing:1px;
+  font-size:18px
+}
+
+#loader span {
+  color:var(--accent2);
+  font-size:12px;
+  letter-spacing:3px;
+  text-transform:uppercase
+}
+
+.barre {
+  width:170px;
+  height:4px;
+  background:rgba(255,255,255,.2);
+  border-radius:4px;
+  overflow:hidden
+}
+
+.barre i {
+  display:block;
+  height:100%;
+  width:40%;
+  background:var(--accent);
+  border-radius:4px;
+  animation:charge 1s infinite alternate
+}
+
+@keyframes charge {
+  from {
+  transform:translateX(-60%)
+}
+to {
+  transform:translateX(280%)
+}
+
+}
+
+header {
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:100;
+  background:var(--fonce);
+  box-shadow:0 2px 14px rgba(0,0,0,.25)
+}
+
+.header-in {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:10px 20px;
+  max-width:1180px;
+  margin:0 auto
+}
+
+header img.logo {
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--accent)
+}
+
+.header-txt {
+  flex:1;
+  min-width:0
+}
+
+.header-txt b {
+  display:block;
+  color:#fff;
+  font-size:16px;
+  line-height:1.2
+}
+
+.header-txt span {
+  color:var(--accent2);
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase
+}
+
+nav {
+  display:flex;
+  gap:18px
+}
+
+nav a {
+  color:#fff;
+  font-size:14px;
+  font-weight:600;
+  opacity:.9
+}
+
+nav a:hover {
+  opacity:1;
+  color:var(--accent2)
+}
+
+.btn-tel {
+  background:var(--accent);
+  color:var(--suraccent);
+  padding:9px 16px;
+  border-radius:30px;
+  font-weight:700;
+  font-size:14px;
+  white-space:nowrap
+}
+
+.hero {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  position:relative;
+  background-size:cover;
+  background-position:center;
+  padding:130px 0 80px
+}
+
+.hero::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.25) 100%)
+}
+
+.hero-in {
+  position:relative;
+  z-index:2;
+  max-width:720px
+}
+
+.hero .kicker {
+  color:var(--accent2);
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  font-size:13px;
+  margin-bottom:14px
+}
+
+.hero h1 {
+  color:#fff;
+  font-size:clamp(38px,7vw,62px);
+  line-height:1.08;
+  font-weight:900;
+  margin-bottom:18px
+}
+
+.hero h1 em {
+  font-style:normal;
+  color:var(--accent)
+}
+
+.hero p {
+  color:rgba(255,255,255,.92);
+  font-size:18px;
+  margin-bottom:28px;
+  max-width:560px
+}
+
+.cta {
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap
+}
+
+.btn {
+  display:inline-block;
+  padding:14px 26px;
+  border-radius:30px;
+  font-weight:700;
+  font-size:15px;
+  transition:transform .2s
+}
+
+.btn:hover {
+  transform:translateY(-2px)
+}
+
+.btn-a {
+  background:var(--accent);
+  color:var(--suraccent)
+}
+
+.btn-b {
+  background:transparent;
+  color:#fff;
+  border:2px solid rgba(255,255,255,.7)
+}
+
+.hero-note {
+  margin-top:22px;
+  color:rgba(255,255,255,.75);
+  font-size:14px
+}
+
+.bande {
+  background:var(--fonce);
+  padding:26px 0
+}
+
+.bande-in {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  text-align:center
+}
+
+.bande b {
+  display:block;
+  color:#fff;
+  font-size:17px;
+  margin-bottom:4px
+}
+
+.bande span {
+  color:var(--accent2);
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:1px
+}
+
+section {
+  padding:84px 0
+}
+
+.alt {
+  background:var(--fond2)
+}
+
+h2 {
+  font-size:clamp(28px,4.5vw,40px);
+  font-weight:900;
+  line-height:1.15;
+  margin-bottom:14px
+}
+
+h2 em {
+  font-style:normal;
+  color:var(--accent)
+}
+
+.lead {
+  color:var(--muted);
+  font-size:17px;
+  max-width:680px;
+  margin-bottom:38px
+}
+
+.kicker2 {
+  color:var(--accent);
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  font-size:12px;
+  margin-bottom:10px
+}
+
+.split {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:44px;
+  align-items:center
+}
+
+.split img {
+  border-radius:18px;
+  box-shadow:0 18px 40px rgba(0,0,0,.25);
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  max-height:460px
+}
+
+.split p {
+  color:var(--muted);
+  margin-bottom:16px;
+  font-size:16.5px
+}
+
+.grid3 {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px
+}
+
+.carte {
+  background:var(--carte);
+  border:1px solid var(--ligne);
+  border-radius:16px;
+  padding:28px 24px;
+  transition:transform .25s,box-shadow .25s
+}
+
+.carte:hover {
+  transform:translateY(-5px);
+  box-shadow:0 16px 34px rgba(0,0,0,.18)
+}
+
+.carte .num {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  background:var(--accent);
+  color:var(--suraccent);
+  font-weight:900;
+  font-size:18px;
+  margin-bottom:16px
+}
+
+.carte h3 {
+  font-size:19px;
+  margin-bottom:8px
+}
+
+.carte p {
+  color:var(--muted);
+  font-size:15px
+}
+
+.grid2 {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px
+}
+
+.avantage {
+  display:flex;
+  gap:18px;
+  background:var(--carte);
+  border:1px solid var(--ligne);
+  border-radius:16px;
+  padding:26px
+}
+
+.avantage .ic {
+  flex:none;
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--suraccent);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+  font-size:20px
+}
+
+.avantage h3 {
+  font-size:18px;
+  margin-bottom:6px
+}
+
+.avantage p {
+  color:var(--muted);
+  font-size:15px
+}
+
+.galerie {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px
+}
+
+.galerie figure {
+  border-radius:16px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 10px 26px rgba(0,0,0,.18)
+}
+
+.galerie img {
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  transition:transform .4s
+}
+
+.galerie figure:hover img {
+  transform:scale(1.06)
+}
+
+.galerie figcaption {
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  padding:26px 16px 12px;
+  background:linear-gradient(transparent,rgba(0,0,0,.75));
+  color:#fff;
+  font-size:14px;
+  font-weight:600
+}
+
+.etapes {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px
+}
+
+.etape {
+  text-align:center;
+  padding:10px
+}
+
+.etape .n {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  border:3px solid var(--accent);
+  color:var(--accent);
+  font-weight:900;
+  font-size:22px;
+  margin-bottom:14px;
+  background:var(--carte)
+}
+
+.etape h3 {
+  font-size:17px;
+  margin-bottom:6px
+}
+
+.etape p {
+  color:var(--muted);
+  font-size:14.5px
+}
+
+.zones {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px
+}
+
+.zones span {
+  border:1.5px solid var(--accent);
+  color:var(--texte);
+  padding:8px 18px;
+  border-radius:30px;
+  font-size:14.5px;
+  font-weight:600
+}
+
+.faq details {
+  background:var(--carte);
+  border:1px solid var(--ligne);
+  border-radius:14px;
+  margin-bottom:12px;
+  padding:0 22px
+}
+
+.faq summary {
+  cursor:pointer;
+  font-weight:700;
+  font-size:16.5px;
+  padding:18px 0;
+  list-style:none
+}
+
+.faq summary::-webkit-details-marker {
+  display:none
+}
+
+.faq details p {
+  color:var(--muted);
+  padding:0 0 18px;
+  font-size:15.5px
+}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:40px;
+  align-items:start
+}
+
+.infos b {
+  display:block;
+  font-size:15px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:var(--accent);
+  margin:20px 0 4px
+}
+
+.infos p {
+  font-size:17px
+}
+
+.infos b:first-child {
+  margin-top:0
+}
+
+form {
+  background:var(--carte);
+  border:1px solid var(--ligne);
+  border-radius:18px;
+  padding:30px
+}
+
+form label {
+  display:block;
+  font-weight:600;
+  font-size:14.5px;
+  margin:0 0 6px
+}
+
+form input,form select,form textarea {
+  width:100%;
+  padding:12px 14px;
+  border:1.5px solid var(--ligne);
+  border-radius:10px;
+  background:var(--fond);
+  color:var(--texte);
+  font-size:15px;
+  margin-bottom:16px;
+  font-family:inherit
+}
+
+form button {
+  width:100%;
+  background:var(--accent);
+  color:var(--suraccent);
+  border:none;
+  padding:15px;
+  border-radius:30px;
+  font-weight:800;
+  font-size:16px;
+  cursor:pointer
+}
+
+.merci {
+  display:none;
+  background:var(--accent);
+  color:var(--suraccent);
+  padding:14px;
+  border-radius:10px;
+  text-align:center;
+  font-weight:700;
+  margin-top:14px
+}
+
+footer {
+  background:var(--fonce);
+  color:rgba(255,255,255,.85);
+  padding:44px 0 30px;
+  text-align:center
+}
+
+footer b {
+  color:#fff;
+  font-size:18px
+}
+
+footer p {
+  font-size:14px;
+  margin-top:8px;
+  color:rgba(255,255,255,.65)
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(26px);
+  transition:opacity .7s ease,transform .7s ease
+}
+
+.reveal.vu {
+  opacity:1;
+  transform:none
+}
+
+@media(max-width:900px) {
+  nav {
+  display:none
+}
+.grid3,.galerie {
+  grid-template-columns:repeat(2,1fr)
+}
+.etapes {
+  grid-template-columns:repeat(2,1fr)
+}
+.bande-in {
+  grid-template-columns:repeat(2,1fr)
+}
+.split,.contact-grid {
+  grid-template-columns:1fr
+}
+
+}
+
+@media(max-width:560px) {
+  .grid3,.grid2,.galerie {
+  grid-template-columns:1fr
+}
+.header-txt span {
+  display:none
+}
+.btn-tel {
+  padding:8px 12px;
+  font-size:13px
+}
+section {
+  padding:60px 0
+}
+
+}
+
+::selection {
+  background:var(--accent);
+  color:var(--suraccent)
+}
+
+::-webkit-scrollbar {
+  width:11px
+}
+
+::-webkit-scrollbar-track {
+  background:var(--fond2)
+}
+
+::-webkit-scrollbar-thumb {
+  background:var(--accent);
+  border-radius:6px
+}
+
+a,button,summary,input,select,textarea {
+  outline:none
+}
+
+a:focus-visible,button:focus-visible,summary:focus-visible {
+  outline:3px solid var(--accent);
+  outline-offset:2px
+}
+
+form input:focus,form select:focus,form textarea:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(128,128,128,.18)
+}
+
+form button {
+  transition:transform .2s,box-shadow .2s
+}
+
+form button:hover {
+  transform:translateY(-2px);
+  box-shadow:0 12px 24px rgba(0,0,0,.22)
+}
+
+.btn {
+  box-shadow:0 8px 20px rgba(0,0,0,.22)
+}
+
+.btn-b {
+  box-shadow:none;
+  backdrop-filter:blur(2px)
+}
+
+.btn-b:hover {
+  background:rgba(255,255,255,.14)
+}
+
+.carte {
+  position:relative;
+  overflow:hidden
+}
+
+.carte::after {
+  content:'';
+  position:absolute;
+  left:0;
+  top:0;
+  height:4px;
+  width:0;
+  background:var(--accent);
+  transition:width .35s ease
+}
+
+.carte:hover::after {
+  width:100%
+}
+
+.avantage {
+  transition:transform .25s,box-shadow .25s
+}
+
+.avantage:hover {
+  transform:translateY(-4px);
+  box-shadow:0 14px 30px rgba(0,0,0,.16)
+}
+
+.etape .n {
+  transition:background .3s,color .3s
+}
+
+.etape:hover .n {
+  background:var(--accent);
+  color:var(--suraccent)
+}
+
+.zones span {
+  transition:background .25s,color .25s
+}
+
+.zones span:hover {
+  background:var(--accent);
+  color:var(--suraccent)
+}
+
+.faq summary {
+  position:relative;
+  padding-right:34px
+}
+
+.faq summary::after {
+  content:'+';
+  position:absolute;
+  right:2px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:24px;
+  color:var(--accent);
+  font-weight:900
+}
+
+.faq details[open ] summary::after {
+  content:'–'
+}
+
+.faq details[open ] {
+  border-color:var(--accent)
+}
+
+.hero-in {
+  animation:monte .9s ease both
+}
+
+@keyframes monte {
+  from {
+  opacity:0;
+  transform:translateY(24px)
+}
+to {
+  opacity:1;
+  transform:none
+}
+
+}
+
+.bande b {
+  font-size:18px
+}
+
+.infos p a {
+  color:var(--accent);
+  font-weight:700
+}
+
+footer .fnav {
+  margin:16px 0 6px;
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  flex-wrap:wrap
+}
+
+footer .fnav a {
+  color:rgba(255,255,255,.85);
+  font-size:14px;
+  font-weight:600
+}
+
+footer .fnav a:hover {
+  color:#fff
+}
+
+header {
+  backdrop-filter:blur(4px)
+}
+
+.galerie figure:first-child {
+  grid-column:span 2
+}
+
+.galerie figure:first-child img {
+  height:250px
+}
+
+@media(max-width:560px) {
+  .galerie figure:first-child {
+  grid-column:span 1
+}
+
+}
+
+.split p:last-child {
+  margin-bottom:0
+}
+
+.lead {
+  line-height:1.7
+}
+
 </style>
 </head>
 <body>
-<div id="loader"><img src="photos/logo.jpg" alt="GHB Scellant d'asphalte"><p>GHB Scellant d'asphalte</p><span>Scellant d'asphalte — Montréal-Est et l'est de Montréal</span><div class="barre"><i></i></div></div>
-<header><div class="bar">
-<a class="logo" href="#"><img src="photos/logo.jpg" alt="GHB Scellant d'asphalte"><span><b>GHB Scellant d'asphalte</b><small>Montréal-Est · Pointe-aux-Trembles · Anjou</small></span></a>
-<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a></nav>
-<a class="btn" href="tel:+15144466884">Appeler 514-446-6884</a>
+<div id="loader"><img src="photos/logo.jpg" alt="GHB Scellant d'asphalte"><p>GHB Scellant d'asphalte</p><span>Scellant d'asphalte</span><div class="barre"><i></i></div></div>
+<header><div class="header-in">
+<img class="logo" src="photos/logo.jpg" alt="GHB Scellant d'asphalte">
+<div class="header-txt"><b>GHB Scellant d'asphalte</b><span>Scellant d'asphalte</span></div>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<a class="btn-tel" href="tel:+15144466884">Appeler 514-446-6884</a>
 </div></header>
-<div class="hero"><div class="wrap">
-<h1>Une entrée d’asphalte <em>protégée</em>, année après année.</h1>
+<div class="hero" style="background-image:url('photos/photo1.jpg')">
+<div class="wrap hero-in">
+<p class="kicker">Montréal-Est · Pointe-aux-Trembles · Anjou</p>
+<h1>Une entrée d'asphalte <em>protégée</em>, année après année.</h1>
 <p>Scellant au bitume appliqué par des pros, réparation de fissures et installation d'abris Tempo pour l'hiver.</p>
-<div class="cta"><a class="btn" href="#contact">Demander une soumission</a><a class="btn ghost" href="tel:+15144466884">Appeler 514-446-6884</a></div>
+<div class="cta"><a class="btn btn-a" href="#contact">Demander une soumission</a><a class="btn btn-b" href="tel:+15144466884">Appeler 514-446-6884</a></div>
+<p class="hero-note">Soumission gratuite — places limitées chaque saison</p>
 </div></div>
-<div class="bande">Soumission gratuite — places limitées chaque saison</div>
+<div class="bande"><div class="wrap bande-in"><div><b>Scellant au bitume</b><span>Spécialité</span></div><div><b>Montréal-Est</b><span>Base locale</span></div><div><b>Résidentiel et commercial</b><span>Tous les projets</span></div><div><b>Soumission gratuite</b><span>Sans obligation</span></div></div></div>
+<section id="apropos"><div class="wrap split">
+<div class="reveal"><p class="kicker2">À propos</p><h2>L'asphalte, <em>c'est notre affaire</em></h2><p>GHB Scellant d'asphalte protège les entrées et stationnements de Montréal-Est, Pointe-aux-Trembles, Anjou et les environs. Le soleil, l'eau et le gel vieillissent l'asphalte : sans protection, il grisonne, s'effrite et finit par fissurer.</p><p>Avec un scellant au bitume appliqué au bon moment et des fissures colmatées avant l'hiver, on prolonge la vie de votre surface de plusieurs années — pour une fraction du coût d'un repavage.</p></div>
+<div class="reveal"><img src="photos/photo2.jpg" alt="GHB Scellant d'asphalte"></div>
+</div></section>
+<section id="endetail" class="alt"><div class="wrap split">
+<div class="reveal"><img src="photos/photo1.jpg" alt="GHB Scellant d'asphalte"></div>
+<div class="reveal"><p class="kicker2">En détail</p><h2>L'asphalte, <em>c'est notre affaire</em></h2><p>L'asphalte est un matériau vivant : sous l'effet du soleil, il s'oxyde, devient gris et perd son liant. L'eau s'infiltre ensuite dans les microfissures, gèle l'hiver et fait éclater la surface petit à petit. Le scellant au bitume sert justement à interrompre ce cycle : il nourrit l'asphalte, referme sa surface et lui redonne sa souplesse protectrice.</p><p>Appliqué au bon intervalle et précédé d'une vraie préparation — nettoyage, traitement des taches et colmatage des fissures — le scellant transforme aussi l'allure de votre propriété. Dans les quartiers de l'est de Montréal, où les entrées ont souvent plusieurs décennies, c'est souvent le geste qui fait la plus grande différence visuelle pour le moindre coût.</p><p>On travaille dans un rayon serré — Montréal-Est, Pointe-aux-Trembles, Anjou et les environs — parce que c'est ce qui nous permet de répondre vite, de passer voir votre surface sans frais et de regrouper les travaux du secteur efficacement. Un service local, joignable et imputable.</p></div>
+</div></section>
 <section id="services"><div class="wrap">
-<h2>Nos services</h2>
-<p class="sub">Un service professionnel, un travail soigné et des clients qui nous rappellent saison après saison.</p>
-<div class="grid">
-<div class="card rev"><h3>Scellant au bitume</h3><p>Une couche protectrice qui redonne un beau noir uniforme et prolonge la vie de votre asphalte.</p></div>
-<div class="card rev"><h3>Réparation de fissures</h3><p>On colmate les fissures avant qu&#x27;elles ne s&#x27;élargissent et laissent l&#x27;eau s&#x27;infiltrer.</p></div>
-<div class="card rev"><h3>Entrées et stationnements</h3><p>Résidentiel et commercial : entrées de garage, cours et stationnements.</p></div>
-<div class="card rev"><h3>Abris Tempo</h3><p>Installation d&#x27;abris Tempo pour protéger vos véhicules tout l&#x27;hiver.</p></div>
-</div>
+<p class="kicker2">Services</p><h2>Nos services</h2><p class="lead">Un entretien complet pour garder votre asphalte beau et solide, saison après saison.</p>
+<div class="grid3"><div class="carte reveal"><span class="num">1</span><h3>Scellant au bitume</h3><p>Une couche protectrice qui redonne un beau noir uniforme et prolonge la vie de votre asphalte. Le bitume nourrit la surface et la protège des rayons UV et de l'eau.</p></div><div class="carte reveal"><span class="num">2</span><h3>Réparation de fissures</h3><p>On colmate les fissures avant qu'elles ne s'élargissent et laissent l'eau s'infiltrer. C'est le gel de l'eau emprisonnée qui cause les gros dommages.</p></div><div class="carte reveal"><span class="num">3</span><h3>Entrées résidentielles</h3><p>Entrées de garage et cours privées : un fini propre, uniforme et durable qui rehausse l'allure de votre maison dès la première journée.</p></div><div class="carte reveal"><span class="num">4</span><h3>Stationnements commerciaux</h3><p>Stationnements et voies d'accès pour commerces et immeubles : un coup d'œil professionnel pour vos clients et vos locataires.</p></div><div class="carte reveal"><span class="num">5</span><h3>Préparation de surface</h3><p>Nettoyage, dégraissage des taches d'huile et sablage des fissures avant l'application : c'est la préparation qui fait la différence sur la durée du scellant.</p></div><div class="carte reveal"><span class="num">6</span><h3>Abris Tempo</h3><p>Installation d'abris Tempo pour protéger vos véhicules tout l'hiver. On l'installe solidement, vous passez l'hiver tranquille.</p></div></div>
 </div></section>
-<section id="realisations" style="padding-top:0"><div class="wrap">
-<h2>Nos réalisations</h2>
-<p class="sub">Du vrai travail, chez de vrais clients. Voici des projets récents de notre équipe.</p>
-<div class="gal">
-<img class="rev" src="photos/photo2.jpg" alt="GHB Scellant d&#x27;asphalte">
-</div>
+<section id="avantages"><div class="wrap">
+<p class="kicker2">Pourquoi nous</p><h2>Pourquoi choisir <em>GHB</em></h2><p class="lead">Un travail fait dans les règles, avec les bons produits et le souci du détail.</p>
+<div class="grid2"><div class="avantage reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>Application professionnelle</h3><p>Scellant appliqué uniformément, avec une attention particulière aux bordures, aux joints et aux zones de passage.</p></div></div><div class="avantage reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>Fissures traitées avant</h3><p>On ne cache pas les problèmes sous le scellant : les fissures sont nettoyées et colmatées avant l'application.</p></div></div><div class="avantage reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>Produits de qualité</h3><p>Un scellant au bitume fait pour le climat québécois, qui résiste au gel, au sel et à l'usure des pneus.</p></div></div><div class="avantage reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>Service local rapide</h3><p>Basés dans l'est de Montréal, on se déplace vite pour les soumissions comme pour les travaux.</p></div></div></div>
 </div></section>
-<section style="padding-top:0"><div class="wrap"><div class="zones rev">
-<h2>Secteurs desservis</h2>
-<p>Montréal-Est · Pointe-aux-Trembles · Anjou · Rivière-des-Prairies · et les environs</p>
-</div></div></section>
-<section id="contact" style="padding-top:0"><div class="wrap">
-<h2>Parlez-nous de votre projet</h2>
-<p class="sub">Remplissez le formulaire et on vous rappelle pour une soumission gratuite, sans obligation.</p>
-<form id="f">
-<label>Nom</label><input required name="nom" autocomplete="name">
-<label>Téléphone</label><input required name="tel" type="tel" autocomplete="tel">
-<label>Service souhaité</label>
-<select name="service"><option>Scellant au bitume</option><option>Réparation de fissures</option><option>Entrées et stationnements</option><option>Abris Tempo</option></select>
-<label>Détails (optionnel)</label><textarea name="details"></textarea>
-<button class="btn" type="submit">Envoyer ma demande</button>
-<div class="ok" id="ok">Merci! Votre demande est bien reçue. On vous rappelle très bientôt.</div>
+<section id="realisations" class="alt"><div class="wrap">
+<p class="kicker2">Réalisations</p><h2>Nos réalisations</h2><p class="lead">Du vrai travail, chez de vrais clients. Voici des projets récents de notre équipe.</p>
+<div class="galerie"><figure class="reveal"><img src="photos/photo2.jpg" alt="Entrée scellée au bitume"><figcaption>Entrée scellée au bitume</figcaption></figure><figure class="reveal"><img src="photos/photo2.jpg" alt="Réparation de fissures"><figcaption>Réparation de fissures</figcaption></figure><figure class="reveal"><img src="photos/photo1.jpg" alt="Stationnement commercial"><figcaption>Stationnement commercial</figcaption></figure><figure class="reveal"><img src="photos/photo2.jpg" alt="Fini noir uniforme"><figcaption>Fini noir uniforme</figcaption></figure><figure class="reveal"><img src="photos/photo1.jpg" alt="Entrée scellée au bitume"><figcaption>Entrée scellée au bitume</figcaption></figure></div>
+</div></section>
+<section id="conseils"><div class="wrap">
+<p class="kicker2">Conseils d'entretien</p><h2>Protégez votre asphalte <em>entre les scellants</em></h2><p class="lead">De petits gestes qui évitent de grosses réparations.</p>
+<div class="grid3"><div class="carte reveal"><h3>Comblez les petites fissures tôt</h3><p>Une fissure de quelques millimètres devient un nid-de-poule après deux hivers de gel et de dégel. La colmater tôt, c'est le geste le plus rentable pour votre asphalte.</p></div><div class="carte reveal"><h3>Évitez les charges lourdes prolongées</h3><p>Les conteneurs, remorques et équipements lourds laissés longtemps au même endroit peuvent marquer et enfoncer l'asphalte, surtout par temps chaud.</p></div><div class="carte reveal"><h3>Surveillez le drainage</h3><p>L'eau qui stagne sur ou au bord de votre entrée accélère la dégradation. Assurez-vous que l'eau s'écoule loin de la surface et des fondations.</p></div></div>
+</div></section>
+<section id="processus" class="alt"><div class="wrap">
+<p class="kicker2">Comment ça marche</p><h2>De la soumission <em>au fini noir</em></h2><p class="lead">Un processus simple et bien rodé.</p>
+<div class="etapes"><div class="etape reveal"><span class="n">1</span><h3>Demande de soumission</h3><p>Vous nous appelez ou remplissez le formulaire avec la taille approximative de votre surface.</p></div><div class="etape reveal"><span class="n">2</span><h3>Évaluation</h3><p>On regarde l'état de l'asphalte : fissures, taches, usure. On vous dit exactement ce qu'il faut.</p></div><div class="etape reveal"><span class="n">3</span><h3>Préparation et réparation</h3><p>Nettoyage complet, colmatage des fissures et traitement des taches avant toute application.</p></div><div class="etape reveal"><span class="n">4</span><h3>Application du scellant</h3><p>On applique le scellant au bitume et on vous indique le temps de séchage à respecter.</p></div></div>
+</div></section>
+<section id="zones"><div class="wrap">
+<p class="kicker2">Zones desservies</p><h2>Dans l'est de Montréal <em>et les environs</em></h2><p class="lead">On dessert Montréal-Est et les quartiers voisins.</p>
+<div class="zones"><span>Montréal-Est</span><span>Pointe-aux-Trembles</span><span>Anjou</span><span>Rivière-des-Prairies</span><span>Tétreaultville</span><span>Montréal</span></div>
+</div></section>
+<section id="faq"><div class="wrap faq">
+<p class="kicker2">FAQ</p><h2>Questions fréquentes</h2><p class="lead">Ce que nos clients nous demandent le plus souvent.</p>
+<details class="reveal"><summary>À quelle fréquence faut-il sceller son asphalte?</summary><p>En général aux deux ou trois ans, selon l'usure et l'exposition. Sceller trop souvent est aussi mauvais que pas assez : on vous conseille selon l'état réel de votre surface.</p></details><details class="reveal"><summary>Combien de temps avant de marcher ou rouler dessus?</summary><p>Il faut laisser le scellant sécher complètement — en général 24 à 48 heures selon la température — avant de stationner un véhicule.</p></details><details class="reveal"><summary>Le scellant répare-t-il les fissures?</summary><p>Non : les fissures doivent être colmatées avant l'application. C'est inclus dans notre préparation quand on fait votre scellant.</p></details><details class="reveal"><summary>Quelle est la meilleure période pour sceller?</summary><p>Du printemps à l'automne, par temps sec et doux. Les places partent vite au printemps : réservez tôt.</p></details><details class="reveal"><summary>Mon asphalte est très vieux et effrité, le scellant suffit-il?</summary><p>Le scellant protège, mais il ne reconstruit pas une base finie. Si votre asphalte s'effrite partout, on vous le dira honnêtement : un resurfaçage ou un repavage serait plus rentable.</p></details><details class="reveal"><summary>Faites-vous aussi les abris Tempo à l'automne seulement?</summary><p>L'installation se fait surtout à l'automne avant la neige. Écrivez-nous tôt : les fins de semaine d'octobre et de novembre se remplissent vite.</p></details>
+</div></section>
+<section id="contact" class="alt"><div class="wrap">
+<p class="kicker2">Contact</p><h2>Parlez-nous de votre projet</h2><p class="lead">Remplissez le formulaire et on vous rappelle pour une soumission gratuite, sans obligation.</p>
+<div class="contact-grid">
+<div class="infos reveal"><b>Téléphone</b><p>514-446-6884</p><b>Secteur desservi</b><p>Montréal-Est et l'est de Montréal</p></div>
+<form id="form-demande" class="reveal">
+<label>Nom</label><input type="text" required>
+<label>Téléphone</label><input type="tel" required>
+<label>Service souhaité</label><select><option>Scellant au bitume</option><option>Réparation de fissures</option><option>Entrées résidentielles</option><option>Stationnements commerciaux</option><option>Préparation de surface</option><option>Abris Tempo</option></select>
+<label>Détails (optionnel)</label><textarea rows="4"></textarea>
+<button type="submit">Envoyer ma demande</button>
+<div class="merci" id="merci">Merci! Votre demande est bien reçue. On vous rappelle très bientôt.</div>
 </form>
+</div>
 </div></section>
-<footer><div class="wrap">GHB Scellant d'asphalte — Montréal-Est · Pointe-aux-Trembles · Anjou<br>Appelez-nous : 514-446-6884</div></footer>
+<footer><div class="wrap"><b>GHB Scellant d'asphalte</b><div class="fnav"><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div><p>GHB Scellant d'asphalte — Montréal-Est · Pointe-aux-Trembles · Anjou</p></div></footer>
 <script>
-window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('done')},900)});
-setTimeout(function(){document.getElementById('loader').classList.add('done')},3200);
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vue');io.unobserve(e.target)}})} ,{threshold:.12});
-document.querySelectorAll('.rev').forEach(function(el){io.observe(el)});
-document.getElementById('f').addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('ok').style.display='block';this.reset();document.getElementById('ok').scrollIntoView({behavior:'smooth',block:'center'})});
+var loader=document.getElementById('loader');
+window.addEventListener('load',function(){setTimeout(function(){loader.classList.add('hide')},900)});
+setTimeout(function(){loader.classList.add('hide')},3500);
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+var form=document.getElementById('form-demande');
+if(form){form.addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('merci').style.display='block';form.reset();document.getElementById('merci').scrollIntoView({behavior:'smooth',block:'center'})})}
 </script>
 </body>
 </html>
