@@ -4,111 +4,258 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calfeutrage Plus — Calfeutrage, Pointe-Calumet</title>
-<meta name="description" content="Calfeutrage Plus à Pointe-Calumet : silicone de portes, fenêtres, portes-patio, gouttières et joints d'expansion. Soumission au 438-404-5497.">
-<style>:root{--fonce:#161616;--accent:#f5b921;--accent2:#ffd968;--suraccent:#ffffff;--fond:#f6f5f1}
-*{box-sizing:border-box;margin:0;padding:0}
+<meta name="description" content="Calfeutrage Plus refait les joints de silicone de vos portes, fenêtres, portes-patio et gouttières à Pointe-Calumet et sur la Rive-Nord. Soumission gratuite.">
+<style>
+:root{--fonce:#161616;--accent:#f5b921;--accent2:#ffd968;--suraccent:#ffffff;--fond:#f6f5f1}
+
+*{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#22252a;background:var(--fond);line-height:1.6}
-.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#22252a;background:var(--fond);line-height:1.6;font-size:16px}
 img{max-width:100%;display:block}
 a{text-decoration:none}
+.wrap{width:calc(100% - 40px);max-width:1140px;margin:0 auto}
 #loader{position:fixed;inset:0;background:var(--fonce);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s;padding:20px;text-align:center}
 #loader.hide{opacity:0;pointer-events:none}
-#loader img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--accent)}
-#loader p{color:#fff;font-weight:800;letter-spacing:1px;font-size:17px}
+#loader img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--accent)}
+#loader p{color:#fff;font-weight:800;letter-spacing:1px;font-size:18px}
 #loader span{color:var(--accent2);font-size:12px;letter-spacing:3px;text-transform:uppercase}
 .barre{width:170px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
-.barre i{display:block;height:100%;width:0;background:var(--accent);animation:charge 1.1s forwards}
-@keyframes charge{to{width:100%}}
-header{position:sticky;top:0;z-index:50;background:var(--fonce);box-shadow:0 4px 18px rgba(0,0,0,.22)}
-.haut{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px;color:#fff}
-.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
-.logo b{font-size:18px;line-height:1.15;display:block}
-.logo small{color:var(--accent2);letter-spacing:2px;font-size:11px;text-transform:uppercase}
-nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-nav a{color:#eceae4;font-size:14px;font-weight:600}
+.barre i{display:block;height:100%;width:40%;background:var(--accent);border-radius:4px;animation:charg 1s infinite alternate}
+@keyframes charg{from{transform:translateX(-60%)}to{transform:translateX(280%)}}
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--fonce);box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.hbar{display:flex;align-items:center;gap:12px;padding:10px 0}
+.hbar img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+.hnom{color:#fff;font-weight:800;font-size:17px;line-height:1.2}
+.hnom small{display:block;color:var(--accent2);font-weight:600;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+nav{margin-left:auto;display:flex;gap:20px;align-items:center}
+nav a{color:#e8e8e8;font-size:14px;font-weight:600}
 nav a:hover{color:var(--accent2)}
-.tel-top{background:var(--accent);padding:10px 16px;border-radius:30px;font-weight:800;color:var(--suraccent)!important}
-.hero{background:var(--fonce);color:#fff}
-.hero-in{padding:56px 0 50px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px;text-transform:uppercase}
-.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin-bottom:16px}
-.hero h1 em{font-style:normal;color:var(--accent2)}
-.hero p{color:#d9d7cf;font-size:17px;max-width:520px;margin-bottom:26px}
+.hcta{background:var(--accent);color:var(--suraccent);padding:9px 16px;border-radius:30px;font-weight:700;font-size:14px;white-space:nowrap}
+.hcta:hover{opacity:.9}
+@media(max-width:760px){nav a:not(.hcta){display:none}.hnom{font-size:15px}}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;background:var(--fonce);padding:130px 0 80px;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{color:var(--accent2);font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:13px;margin-bottom:14px}
+.hero h1{color:#fff;font-size:44px;line-height:1.12;font-weight:900;max-width:640px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:#e6e6e6;font-size:18px;max-width:560px;margin:20px 0 30px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent}
+.btn{display:inline-block;padding:14px 26px;border-radius:30px;font-weight:700;font-size:15px;transition:.2s}
 .btn-a{background:var(--accent);color:var(--suraccent)}
-.btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-.hero img{border-radius:14px;width:100%;height:340px;object-fit:cover}
-section{padding:56px 0}
-h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:10px;color:var(--fonce)}
-.sous{color:#5c6068;max-width:640px;margin-bottom:30px}
-.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.carte{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 20px}
-.carte h3{font-size:17px;margin-bottom:8px;color:var(--fonce)}
-.carte p{font-size:15px;color:#55585f}
+.btn-a:hover{opacity:.88;transform:translateY(-2px)}
+.btn-b{background:transparent;color:#fff;border:2px solid #fff}
+.btn-b:hover{background:#fff;color:var(--fonce)}
+@media(max-width:760px){.hero h1{font-size:32px}.hero p{font-size:16px}}
+.confiance{background:var(--accent);color:var(--suraccent)}
+.conf-in{display:flex;flex-wrap:wrap}
+.conf{flex:1 1 180px;display:flex;align-items:center;gap:12px;padding:18px 14px;font-weight:700;font-size:15px}
+.conf svg{flex:0 0 auto}
+section{padding:74px 0}
 .fond-alt{background:#fff}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.gal img{width:100%;height:220px;object-fit:cover;border-radius:12px}
-.bande{background:var(--accent);color:var(--suraccent)}
-.bande .wrap{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;padding:26px 0}
-.bande b{font-size:16px}
-.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:34px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
-.contact-box h2{color:#fff}
-.contact-box p{color:#d9d7cf}
-.contact-box .infos{font-size:16px;line-height:2}
-.contact-box .infos b{color:var(--accent2)}
-footer{background:var(--fonce);color:#b9b7ae;padding:26px 0;font-size:14px;margin-top:0}
-.rev{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.kicker{color:var(--accent);font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:12px;margin-bottom:8px}
+h2{font-size:31px;line-height:1.2;color:var(--fonce);margin-bottom:14px;font-weight:900}
+.sous{color:#55595f;max-width:640px;margin-bottom:36px;font-size:16.5px}
+.apropos{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.apropos img{border-radius:16px;height:100%;min-height:300px;object-fit:cover;box-shadow:0 14px 34px rgba(0,0,0,.16)}
+.apropos p{color:#41454b;margin-bottom:14px}
+.apropos .sig{font-weight:800;color:var(--fonce)}
+@media(max-width:760px){.apropos{grid-template-columns:1fr}}
+.grille{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.grille{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.grille{grid-template-columns:1fr}}
+.carte{background:#fff;border-radius:14px;padding:26px 22px;box-shadow:0 4px 18px rgba(0,0,0,.06);border-top:4px solid var(--accent)}
+.fond-alt .carte{background:var(--fond)}
+.carte .ic{width:50px;height:50px;border-radius:12px;background:var(--fonce);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.carte h3{font-size:17.5px;color:var(--fonce);margin-bottom:8px}
+.carte p{color:#55595f;font-size:14.5px}
+.grille-av{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:700px){.grille-av{grid-template-columns:1fr}}
+.av{display:flex;gap:16px;background:#fff;border-radius:14px;padding:24px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.av .ic{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.av h3{font-size:16.5px;color:var(--fonce);margin-bottom:6px}
+.av p{color:#55595f;font-size:14.5px}
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.galerie figure{border-radius:14px;overflow:hidden;position:relative;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.galerie img{width:100%;height:250px;object-fit:cover;transition:transform .4s}
+.galerie figure:hover img{transform:scale(1.05)}
+.galerie figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;padding:26px 14px 12px;font-size:13.5px;font-weight:600}
+.galerie figure:first-child{grid-column:span 2}
+.galerie figure:first-child img{height:250px}
+@media(max-width:700px){.galerie{grid-template-columns:repeat(2,1fr)}.galerie figure:first-child{grid-column:span 2}}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:900px){.etapes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.etapes{grid-template-columns:1fr}}
+.etape{background:var(--fonce);color:#e9e9e9;border-radius:14px;padding:26px 22px}
+.etape .num{width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--suraccent);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;margin-bottom:14px}
+.etape h3{color:#fff;font-size:16.5px;margin-bottom:8px}
+.etape p{font-size:14px;color:#cfd3d8}
+.zones{display:flex;flex-wrap:wrap;gap:10px}
+.zones span{background:#fff;border:1.5px solid var(--accent);color:var(--fonce);padding:8px 16px;border-radius:30px;font-weight:600;font-size:14px}
+.faq details{background:#fff;border-radius:12px;padding:18px 22px;margin-bottom:12px;box-shadow:0 3px 12px rgba(0,0,0,.05)}
+.faq summary{font-weight:700;color:var(--fonce);cursor:pointer;font-size:16px}
+.faq details p{color:#55595f;margin-top:10px;font-size:15px}
+.contact-g{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+@media(max-width:760px){.contact-g{grid-template-columns:1fr}}
+.cinfo p{color:#41454b;margin-bottom:12px}
+.cinfo .ligne{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;color:#2c2f34}
+.cinfo .ligne svg{flex:0 0 auto;margin-top:3px}
+.cinfo .ligne b{color:var(--fonce)}
+form.visuel{background:#fff;border-radius:16px;padding:28px;box-shadow:0 8px 26px rgba(0,0,0,.09)}
+form.visuel h3{color:var(--fonce);margin-bottom:6px;font-size:19px}
+form.visuel p{color:#55595f;font-size:14px;margin-bottom:16px}
+form.visuel label{display:block;font-weight:600;font-size:13.5px;color:var(--fonce);margin-bottom:5px}
+form.visuel input,form.visuel textarea{width:100%;border:1.5px solid #d8d8d8;border-radius:9px;padding:11px 13px;font-family:inherit;font-size:15px;margin-bottom:14px;background:#fbfbf9}
+form.visuel button{width:100%;background:var(--accent);color:var(--suraccent);border:none;padding:14px;border-radius:30px;font-weight:800;font-size:15px;cursor:pointer}
+footer{background:var(--fonce);color:#cfd3d8;padding:38px 0 28px;text-align:center}
+footer .fnom{color:#fff;font-weight:800;font-size:18px;margin-bottom:6px}
+footer p{font-size:13.5px}
+footer .demo{margin-top:14px;color:var(--accent2);font-size:12.5px;letter-spacing:1px}
+.dist{list-style:none;margin-top:18px}
+.dist li{display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;font-weight:600;color:var(--fonce);font-size:15px}
+.dist li svg{flex:0 0 auto;margin-top:3px}
+.ctaband{background:var(--fonce);text-align:center}
+.ctaband h2{color:#fff}
+.ctaband p{color:#d7dbe0;max-width:560px;margin:0 auto 26px}
+::selection{background:var(--accent);color:var(--suraccent)}
+.faq summary::-webkit-details-marker{color:var(--accent)}
+form.visuel input:focus,form.visuel textarea:focus{outline:none;border-color:var(--accent)}
+.rev{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
 .rev.vu{opacity:1;transform:none}
-@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 0 36px}.hero img{height:240px}.contact-box{grid-template-columns:1fr}nav a{font-size:13px}}
+
 </style>
 </head>
 <body>
 <div id="loader"><img src="photos/logo.jpg" alt="Calfeutrage Plus"><p>Calfeutrage Plus</p><span>Calfeutrage — Rive-Nord</span><div class="barre"><i></i></div></div>
-<header><div class="wrap haut">
-<a class="logo" href="#"><img src="photos/logo.jpg" alt="Calfeutrage Plus"><span><b>Calfeutrage Plus</b><small>Pointe-Calumet</small></span></a>
-<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a><a class="tel-top" href="tel:+14384045497">438-404-5497</a></nav>
+<header><div class="wrap hbar">
+<img src="photos/logo.jpg" alt="Calfeutrage Plus">
+<div class="hnom">Calfeutrage Plus<small>Pointe-Calumet</small></div>
+<nav>
+<a href="#services">Services</a>
+<a href="#realisations">Réalisations</a>
+<a href="#faq">FAQ</a>
+<a href="#contact">Contact</a>
+<a class="hcta" href="tel:+14384045497">438-404-5497</a>
+</nav>
 </div></header>
-<div class="hero"><div class="wrap hero-in">
-<div>
-<span class="badge">Calfeutrage résidentiel</span>
+<div class="hero">
+<img class="bg" src="photos/photo1.jpg" alt="Calfeutrage Plus">
+<div class="wrap">
+<div class="eyebrow">Calfeutrage résidentiel — Pointe-Calumet</div>
 <h1>On scelle, <em>vous êtes tranquille</em></h1>
 <p>Calfeutrage Plus refait les joints de silicone de vos portes, fenêtres, portes-patio et gouttières pour empêcher l'eau, l'humidité et les insectes d'entrer chez vous.</p>
-<div class="cta"><a class="btn btn-a" href="tel:+14384045497">Appeler le 438-404-5497</a><a class="btn btn-b" href="#services">Voir nos services</a></div>
+<div class="cta">
+<a class="btn btn-a" href="tel:+14384045497">Appeler le 438-404-5497</a>
+<a class="btn btn-b" href="#services">Voir nos services</a>
 </div>
-<img src="photos/photo1.jpg" alt="Calfeutrage Plus">
-</div></div>
-<div class="bande"><div class="wrap"><b>Soumission gratuite</b>
-<b>Portes et fenêtres</b>
-<b>Joints d'expansion</b>
-<b>Pointe-Calumet — Rive-Nord</b>
-</div></div>
-<section id="services"><div class="wrap">
-<h2>Nos services</h2>
-<p class="sous">Chaque joint est retiré, nettoyé et refait avec un silicone de qualité professionnelle.</p>
-<div class="grille"><div class="carte rev"><h3>Portes et fenêtres</h3><p>Nouveaux joints de silicone étanches autour de toutes vos ouvertures.</p></div><div class="carte rev"><h3>Portes-patio</h3><p>Scellement complet des portes-patio, souvent la première source d'infiltrations.</p></div><div class="carte rev"><h3>Gouttières</h3><p>Joints de gouttières scellés pour stopper les gouttes et les débordements.</p></div><div class="carte rev"><h3>Joints d'expansion</h3><p>Refonte des joints d'expansion entre la brique, le béton et le revêtement.</p></div><div class="carte rev"><h3>Protection contre l'humidité</h3><p>Une enveloppe bien scellée, c'est moins de moisissures et de dommages cachés.</p></div><div class="carte rev"><h3>Résidentiel et commercial</h3><p>Maisons, condos et petits commerces, partout sur la Rive-Nord.</p></div></div>
-</div></section>
-<section id="realisations" class="fond-alt"><div class="wrap">
+</div>
+</div>
+<div class="confiance"><div class="wrap conf-in"><div class="conf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span>Soumission gratuite</span></div><div class="conf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg><span>Portes et fenêtres</span></div><div class="conf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg><span>Joints d'expansion</span></div><div class="conf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Pointe-Calumet — Rive-Nord</span></div></div></div>
+<section id="apropos">
+<div class="wrap apropos">
+<div class="rev">
+<div class="kicker">À propos</div>
+<h2>Des joints refaits comme il faut, du premier coup</h2>
+<p>Chaque joint est retiré, nettoyé et refait avec un silicone de qualité professionnelle. Pas de silicone par-dessus l'ancien : on enlève ce qui est décollé, noirci ou fissuré, on prépare la surface et on applique un joint neuf, propre et étanche.</p><p>Une enveloppe bien scellée, c'est moins d'infiltrations d'eau, moins de courants d'air et moins de moisissures cachées dans les murs. C'est un petit travail qui protège gros — et qui se voit : des contours de fenêtres propres et nets, comme au premier jour.</p><p>On sert les maisons, condos et petits commerces de Pointe-Calumet et de partout sur la Rive-Nord, avec le même soin, peu importe la grosseur du projet.</p>
+<p class="sig">Calfeutrage Plus — Pointe-Calumet</p>
+<ul class="dist"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>L'ancien joint est retiré au complet</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Silicone de qualité professionnelle</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Finition propre et droite</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Soumission gratuite et sans pression</span></li></ul>
+</div>
+<img class="rev" src="photos/photo2.jpg" alt="Calfeutrage Plus">
+</div>
+</section>
+<section id="services" class="fond-alt">
+<div class="wrap">
+<div class="kicker">Nos services</div>
+<h2>Un calfeutrage complet, ouverture par ouverture</h2>
+<p class="sous">De la porte d'entrée à la gouttière, on refait tous les joints qui protègent votre maison contre l'eau et l'air.</p>
+<div class="grille"><div class="carte rev"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></div><h3>Portes et fenêtres</h3><p>Nouveaux joints de silicone étanches autour de toutes vos ouvertures. On retire l'ancien joint au complet avant d'appliquer le neuf, pour une adhérence durable.</p></div><div class="carte rev"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><h3>Portes-patio</h3><p>Scellement complet des portes-patio, souvent la première source d'infiltrations. Le cadre, les rails et les jonctions sont vérifiés et rescellés.</p></div><div class="carte rev"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg></div><h3>Gouttières</h3><p>Joints de gouttières scellés pour stopper les gouttes et les débordements qui tachent le revêtement et abîment les fondations à la longue.</p></div><div class="carte rev"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div><h3>Joints d'expansion</h3><p>Refonte des joints d'expansion entre la brique, le béton et le revêtement. Ces joints absorbent les mouvements du bâtiment : ils doivent rester souples et étanches.</p></div><div class="carte rev"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></div><h3>Protection contre l'humidité</h3><p>Une enveloppe bien scellée, c'est moins de moisissures et de dommages cachés. On repère aussi les signes d'infiltration pendant qu'on travaille.</p></div><div class="carte rev"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div><h3>Résidentiel et commercial</h3><p>Maisons, condos et petits commerces, partout sur la Rive-Nord. Le même protocole, la même finition propre, quelle que soit la taille du bâtiment.</p></div></div>
+</div>
+</section>
+<section id="avantages">
+<div class="wrap">
+<div class="kicker">Pourquoi nous</div>
+<h2>Pourquoi confier vos joints à Calfeutrage Plus</h2>
+<p class="sous">Le calfeutrage a l'air simple, mais c'est la préparation qui fait la différence entre un joint qui dure et un joint qui décolle l'hiver suivant.</p>
+<div class="grille-av"><div class="av rev"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div><h3>L'ancien joint est retiré au complet</h3><p>On ne scelle jamais par-dessus un vieux joint. Retrait, nettoyage et préparation de la surface : c'est ce qui fait tenir le nouveau silicone des années.</p></div></div><div class="av rev"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div><div><h3>Silicone de qualité professionnelle</h3><p>On utilise des produits faits pour notre climat, qui restent souples malgré le gel et les écarts de température du Québec.</p></div></div><div class="av rev"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></div><div><h3>Finition propre et droite</h3><p>Des lignes nettes, sans bavures ni débordements sur le revêtement ou la brique. Le résultat se voit de la rue.</p></div></div><div class="av rev"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div><div><h3>Soumission gratuite et sans pression</h3><p>Des joints noircis, fissurés ou décollés? On passe voir ça, on vous explique ce qui presse et ce qui peut attendre — la soumission est gratuite.</p></div></div></div>
+</div>
+</section>
+<section id="realisations" class="fond-alt">
+<div class="wrap">
+<div class="kicker">Réalisations</div>
 <h2>Notre travail, en images</h2>
-<p class="sous">Des photos tirées de nos chantiers et de nos projets récents.</p>
-<div class="gal"><img class="rev" src="photos/photo2.jpg" alt="Calfeutrage Plus">
-<img class="rev" src="photos/photo3.jpg" alt="Calfeutrage Plus">
-<img class="rev" src="photos/photo4.jpg" alt="Calfeutrage Plus">
-<img class="rev" src="photos/photo5.jpg" alt="Calfeutrage Plus"></div>
-</div></section>
-<section id="contact"><div class="wrap">
-<div class="contact-box">
-<div><h2>Demandez une soumission</h2><p>Des joints noircis, fissurés ou décollés? Appelez-nous — on passe voir ça et la soumission est gratuite.</p><div class="cta" style="margin-top:18px"><a class="btn btn-a" href="tel:+14384045497">Appeler le 438-404-5497</a></div></div>
-<div class="infos">Téléphone : <b>438-404-5497</b><br>Secteur : <b>Pointe-Calumet et la Rive-Nord</b></div>
+<p class="sous">Des photos tirées de nos chantiers et de nos projets récents sur la Rive-Nord.</p>
+<div class="galerie"><figure class="rev"><img src="photos/photo1.jpg" alt="Joints de fenêtres refaits à neuf"><figcaption>Joints de fenêtres refaits à neuf</figcaption></figure><figure class="rev"><img src="photos/photo2.jpg" alt="Scellement de porte-patio"><figcaption>Scellement de porte-patio</figcaption></figure><figure class="rev"><img src="photos/photo3.jpg" alt="Joints d'expansion entre brique et revêtement"><figcaption>Joints d'expansion entre brique et revêtement</figcaption></figure><figure class="rev"><img src="photos/photo4.jpg" alt="Contours propres et étanches"><figcaption>Contours propres et étanches</figcaption></figure><figure class="rev"><img src="photos/photo5.jpg" alt="Finition de joints de gouttières"><figcaption>Finition de joints de gouttières</figcaption></figure></div>
 </div>
-</div></section>
-<footer><div class="wrap">Calfeutrage Plus — Pointe-Calumet et la Rive-Nord. Site de démonstration préparé pour l'entreprise.</div></footer>
+</section>
+<section id="processus">
+<div class="wrap">
+<div class="kicker">Comment ça marche</div>
+<h2>Simple, du premier appel à la finition</h2>
+<p class="sous">Quatre étapes claires, sans surprises.</p>
+<div class="etapes"><div class="etape rev"><div class="num">1</div><h3>Vous nous appelez</h3><p>Décrivez-nous ce que vous voyez : joints décollés, noircis ou fissurés. On vous pose les bonnes questions.</p></div><div class="etape rev"><div class="num">2</div><h3>On passe voir ça</h3><p>On évalue l'état des joints sur place et on vous remet une soumission gratuite, détaillée et sans pression.</p></div><div class="etape rev"><div class="num">3</div><h3>On refait les joints</h3><p>Retrait de l'ancien silicone, nettoyage des surfaces et application du nouveau joint, propre et étanche.</p></div><div class="etape rev"><div class="num">4</div><h3>On vérifie tout avec vous</h3><p>Un dernier tour ensemble pour s'assurer que chaque ouverture est bien scellée et que la finition est impeccable.</p></div></div>
+</div>
+</section>
+<section id="zones" class="fond-alt">
+<div class="wrap">
+<div class="kicker">Zones desservies</div>
+<h2>Pointe-Calumet et toute la Rive-Nord</h2>
+<p class="sous">On se déplace partout sur la Rive-Nord de Montréal pour vos travaux de calfeutrage.</p>
+<div class="zones"><span>Pointe-Calumet</span><span>Saint-Eustache</span><span>Sainte-Marthe-sur-le-Lac</span><span>Deux-Montagnes</span><span>Oka</span><span>Mirabel</span><span>Blainville</span><span>Sainte-Thérèse</span><span>Boisbriand</span><span>Rosemère</span></div>
+</div>
+</section>
+<section id="faq">
+<div class="wrap">
+<div class="kicker">FAQ</div>
+<h2>Questions fréquentes</h2>
+<p class="sous">Ce que les propriétaires nous demandent le plus souvent avant de refaire leurs joints.</p>
+<div class="faq"><details class="rev"><summary>Comment savoir si mon calfeutrage est à refaire?</summary><p>Les signes sont faciles à repérer : silicone noirci, fissuré, décollé ou durci, courants d'air près des fenêtres, ou traces d'humidité au bas des murs. Si le joint se décolle quand vous tirez doucement dessus, il ne protège plus votre maison.</p></details><details class="rev"><summary>Est-ce que vous enlevez l'ancien silicone?</summary><p>Oui, toujours. Sceller par-dessus un vieux joint donne un résultat qui décolle rapidement. On retire l'ancien produit, on nettoie la surface, puis on applique le nouveau joint : c'est ce qui assure sa durée de vie.</p></details><details class="rev"><summary>Combien de temps dure un bon calfeutrage?</summary><p>Avec un produit de qualité professionnelle et une bonne préparation, un joint extérieur dure généralement plusieurs années. La durée varie selon l'exposition au soleil et aux intempéries de chaque façade.</p></details><details class="rev"><summary>Faites-vous les condos et les petits commerces?</summary><p>Oui. On refait les joints de maisons, de condos et de petits bâtiments commerciaux partout sur la Rive-Nord. Pour une copropriété complète, écrivez-nous : on évalue le projet avec vous.</p></details></div>
+</div>
+</section>
+<section class="ctaband">
+<div class="wrap rev">
+<h2>Demandez une soumission</h2>
+<p>Des joints noircis, fissurés ou décollés? Appelez-nous — on passe voir ça et la soumission est gratuite.</p>
+<a class="btn btn-a" href="tel:+14384045497">Appeler le 438-404-5497</a>
+</div>
+</section>
+<section id="contact" class="fond-alt">
+<div class="wrap contact-g">
+<div class="cinfo rev">
+<div class="kicker">Contact</div>
+<h2>Demandez une soumission</h2>
+<p>Des joints noircis, fissurés ou décollés? Appelez-nous — on passe voir ça et la soumission est gratuite.</p>
+<div class="ligne"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><div><b>Téléphone</b><br>438-404-5497</div></div><div class="ligne"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><div><b>Secteur desservi</b><br>Pointe-Calumet et la Rive-Nord</div></div>
+<div class="cta" style="margin-top:20px">
+<a class="btn btn-a" href="tel:+14384045497">Appeler le 438-404-5497</a>
+</div>
+</div>
+<form class="visuel rev">
+<h3>Demandez une soumission</h3>
+<p>Parlez-nous de votre projet — ce formulaire d'aperçu montre comment les clients vous écriront sur le vrai site.</p>
+<label>Votre nom</label>
+<input type="text" placeholder="Votre nom">
+<label>Votre téléphone</label>
+<input type="tel" placeholder="Votre téléphone">
+<label>Votre projet</label>
+<textarea rows="4" placeholder="Décrivez ce que vous avez à faire..."></textarea>
+<button type="submit" data-ok="Demande reçue — merci!">Envoyer la demande</button>
+</form>
+</div>
+</section>
+<footer>
+<div class="wrap">
+<div class="fnom">Calfeutrage Plus</div>
+<p>Calfeutrage Plus — Pointe-Calumet et la Rive-Nord.</p>
+<p class="demo">Site de démonstration préparé pour l'entreprise.</p>
+</div>
+</footer>
 <script>
+
 window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},900)});
 var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rev').forEach(function(el){obs.observe(el)});
+document.querySelector('form.visuel').addEventListener('submit',function(ev){ev.preventDefault();var b=this.querySelector('button');b.textContent=b.getAttribute('data-ok');});
+
 </script>
 </body>
 </html>
