@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Céramique SG — Installation de céramique, L’Assomption et Montréal</title>
+<meta name="description" content="Céramique SG : installation de céramique tous formats à L’Assomption, Montréal et environs. Planchers, murs, douches et dosserets, résidentiel et commercial. RBQ 5874-9722-01.">
+<style>:root{--accent:#a44a24;--accent2:#e3a857;--fonce:#1c1714;--suraccent:#ffffff;--fond:#f7f4ef}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;color:#22252a;background:var(--fond);line-height:1.65}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}img{max-width:100%;display:block}a{text-decoration:none}
+#loader{position:fixed;inset:0;background:var(--fonce);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s;padding:20px;text-align:center}
+#loader.hide{opacity:0;pointer-events:none}
+.l-rings{width:84px;height:84px;border-radius:50%;border:3px solid var(--accent)}
+#loader p{color:#fff;font-weight:800;letter-spacing:1px;font-size:17px}#loader span{color:var(--accent2);font-size:12px;letter-spacing:3px;text-transform:uppercase}
+.barre{width:170px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}.barre i{display:block;height:100%;width:0;background:var(--accent);animation:charge 1.1s forwards}@keyframes charge{to{width:100%}}
+header{position:sticky;top:0;z-index:50;background:var(--fonce);box-shadow:0 4px 18px rgba(0,0,0,.22)}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;color:#fff}.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+.logo b{font-size:18px;display:block;line-height:1.2}.logo small{color:var(--accent2);letter-spacing:2px;font-size:11px;text-transform:uppercase}
+nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}nav a{color:#eceae4;font-size:14px;font-weight:600}
+.tel-top{background:var(--accent);padding:10px 16px;border-radius:30px;font-weight:800;color:var(--suraccent)!important}
+.hero{background:var(--fonce);color:#fff}.hero-in{min-height:88vh;padding:64px 0 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.badge{display:inline-block;border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,5.4vw,50px);line-height:1.12;margin-bottom:16px}.hero h1 em{font-style:normal;color:var(--accent2)}
+.hero p{color:#d9d7cf;font-size:17px;max-width:540px;margin-bottom:26px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px}
+.btn-a{background:var(--accent);color:var(--suraccent)}.btn-b{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4)}
+.hero img{border-radius:14px;width:100%;height:420px;object-fit:cover}
+section{padding:64px 0}h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:10px;color:var(--fonce)}.sous{color:#5c6068;max-width:660px;margin-bottom:30px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.carte{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 20px}.carte h3{font-size:17px;margin-bottom:8px;color:var(--fonce)}.carte p{font-size:15px;color:#55585f}
+.fond-alt{background:#fff}.apropos{display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center}.apropos img{border-radius:14px;width:100%;height:340px;object-fit:cover}.apropos p{color:#55585f;margin-bottom:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.gal figure{border-radius:12px;overflow:hidden;background:#fff;border:1px solid #e4e1da}.gal img{width:100%;height:210px;object-fit:cover}.gal figcaption{padding:10px 14px;font-size:14px;font-weight:600}
+.bande{background:var(--accent);color:var(--suraccent)}.bande .wrap{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;padding:26px 0}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.etape{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 20px}.etape .num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--suraccent);font-weight:800;margin-bottom:12px}.etape h3{font-size:16px;margin-bottom:8px}.etape p{font-size:15px;color:#55585f}
+.zones{display:flex;gap:10px;flex-wrap:wrap}.zones span{background:#fff;border:1px solid #e4e1da;border-radius:30px;padding:9px 18px;font-size:14px;font-weight:600}
+.faq details{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:18px 20px;margin-bottom:12px}.faq summary{font-weight:700;cursor:pointer}.faq details p{margin-top:10px;color:#55585f;font-size:15px}
+.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:34px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px}.contact-box h2{color:#fff}.contact-box p{color:#d9d7cf}.contact-box .infos{font-size:16px;line-height:2}.contact-box .infos b{color:var(--accent2)}
+.formulaire{background:#fff;border-radius:12px;padding:22px;color:#22252a}.formulaire h3{margin-bottom:6px;font-size:17px}.formulaire p{color:#5c6068;font-size:13px;margin-bottom:14px}.formulaire label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}.formulaire input,.formulaire textarea{width:100%;border:1px solid #d8d5cd;border-radius:8px;padding:11px 12px;font-size:15px;margin-bottom:14px;font-family:inherit}.formulaire .btn{width:100%;text-align:center}
+footer{background:var(--fonce);color:#b9b7ae;padding:28px 0;font-size:14px}
+.rev{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}.rev.vu{opacity:1;transform:none}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 0 36px;min-height:0}.hero img{height:250px}.contact-box{grid-template-columns:1fr}.apropos{grid-template-columns:1fr}section{padding:46px 0}}
+
+/* ===== LOADER THÉMATIQUE (standard Joey 2026-12-26 soir) ===== */
+.l-scene{width:150px;height:112px;display:flex;align-items:flex-end;justify-content:center;animation:lpop .5s cubic-bezier(.2,1.4,.4,1) both}
+.l-scene svg{width:150px;height:112px;overflow:visible}
+.l-scene .draw{stroke-dasharray:300;stroke-dashoffset:300;animation:ldraw 1.3s .1s ease forwards}
+@keyframes ldraw{to{stroke-dashoffset:0}}
+.l-scene .rise{transform:translateY(26px);opacity:0;animation:lrise .55s ease forwards}
+@keyframes lrise{to{transform:translateY(0);opacity:1}}
+.l-scene .drop{transform:translateY(-30px);opacity:0;animation:ldrop .5s cubic-bezier(.3,1.3,.5,1) forwards}
+@keyframes ldrop{to{transform:translateY(0);opacity:1}}
+.l-scene .grow{transform:scale(0);transform-origin:bottom center;animation:lgrow .6s cubic-bezier(.3,1.3,.5,1) forwards}
+@keyframes lgrow{to{transform:scale(1)}}
+.l-scene .spin{transform-origin:center;animation:lspin2 2.6s linear infinite}
+@keyframes lspin2{to{transform:rotate(360deg)}}
+.l-scene .fall{animation:lfall 1.15s linear infinite}
+@keyframes lfall{0%{transform:translateY(-8px);opacity:0}25%{opacity:1}100%{transform:translateY(64px);opacity:0}}
+.l-scene .bob{animation:lbob 1.1s ease-in-out infinite}
+@keyframes lbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.l-scene .steam{opacity:0;animation:lsteam 1.4s ease-in-out infinite}
+@keyframes lsteam{0%{transform:translateY(0);opacity:0}35%{opacity:.85}100%{transform:translateY(-13px);opacity:0}}
+.l-scene .twinkle{animation:ltw 1s ease-in-out infinite}
+@keyframes ltw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+</style></head><body>
+<div id="loader"><div class="l-scene"><svg viewBox="0 0 150 112" fill="none">
+<line x1="18" y1="102" x2="132" y2="102" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+<g class="rise" style="animation-delay:.15s"><rect x="42" y="62" width="66" height="40" rx="2" stroke="var(--accent)" stroke-width="4" fill="color-mix(in srgb,var(--accent) 14%,transparent)"/></g>
+<g class="drop" style="animation-delay:.55s"><path d="M32 64 L75 34 L118 64" stroke="var(--accent2,var(--accent))" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="grow" style="animation-delay:.95s"><rect x="67" y="80" width="16" height="22" rx="2" fill="var(--accent2,var(--accent))"/></g>
+<g class="grow" style="animation-delay:1.1s"><rect x="50" y="72" width="12" height="12" rx="2" fill="#ffd76a"/></g>
+<line x1="118" y1="10" x2="118" y2="36" stroke="var(--accent)" stroke-width="2" stroke-dasharray="3 4"/>
+<g class="bob"><path d="M112 4 h12 l-6 8 z" fill="var(--accent)"/></g>
+</svg></div><p>Céramique SG</p><span>Céramique — L’Assomption · Montréal</span><div class="barre"><i></i></div></div>
+<header><div class="wrap haut"><a class="logo" href="#"><img src="logo.jpg" alt="Logo Céramique SG"><span><b>Céramique SG</b><small>Installation de céramique</small></span></a>
+<nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="tel-top" href="https://www.instagram.com/ceramiquesg/" target="_blank" rel="noopener">Instagram</a></nav></div></header>
+<div class="hero"><div class="wrap hero-in"><div>
+<span class="badge">Entrepreneur spécialisé — RBQ 5874-9722-01</span>
+<h1>Une céramique posée <em>au niveau, pour longtemps.</em></h1>
+<p>Céramique SG installe la céramique sous toutes ses formes : planchers, murs, douches et dosserets, en résidentiel comme en commercial, avec la précision que le métier exige.</p>
+<p>Basée à L’Assomption, l’entreprise dessert Montréal et les environs — des petits formats classiques aux grandes dalles de porcelaine.</p>
+<div class="cta"><a class="btn btn-a" href="https://www.instagram.com/ceramiquesg/" target="_blank" rel="noopener">Écrire sur Instagram</a><a class="btn btn-b" href="#contact">Demander une soumission</a></div>
+</div><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?q=80&w=1600&auto=format&fit=crop" alt="Céramique SG — Installation de céramique"></div></div>
+<div class="bande"><div class="wrap"><b>Tous formats</b><b>Planchers et murs</b><b>Douches</b><b>Dosserets</b><b>Résidentiel et commercial</b><b>RBQ 5874-9722-01</b></div></div>
+<section id="apropos"><div class="wrap apropos"><img class="rev" src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=1200&auto=format&fit=crop" alt="Céramique SG">
+<div><h2>À propos de Céramique SG</h2>
+<p>Céramique SG est le nom commercial de 9553-9664 Québec inc., un entrepreneur spécialisé en travaux de marbre et de céramique détenteur de la licence RBQ 5874-9722-01.</p>
+<p>L’entreprise pose la céramique dans tous les formats : mosaïques de douche, dosserets de cuisine, planchers de salle de bain comme grandes dalles de porcelaine au sol. Chaque projet est préparé avec soin — surface, niveau, membrane — avant la première tuile.</p>
+<p>Un travail de céramique bien fait, ça se voit dans les joints : droits, égaux, et une finition qui tient des années. C’est exactement ce que Céramique SG livre, projet après projet.</p></div></div></section>
+<section id="services" class="fond-alt"><div class="wrap"><h2>Nos services</h2><p class="sous">De la préparation de la surface à la finition des joints, tout est fait dans les règles de l’art.</p><div class="grille"><div class="carte rev"><h3>Planchers de céramique</h3><p>Pose de céramique et de porcelaine au sol : entrées, cuisines, salles de bain et sous-sols. Préparation du support, membrane de désolidarisation au besoin et joints droits, égaux, durables.</p></div>
+<div class="carte rev"><h3>Murs et dosserets</h3><p>Dosserets de cuisine et murs d’accent en céramique, porcelaine ou pierre : la touche qui transforme une pièce, posée proprement, sans dégâts autour.</p></div>
+<div class="carte rev"><h3>Douches sur mesure</h3><p>Douches en céramique avec membrane d’étanchéité, niches et drains linéaires : le cœur de notre spécialité, fait pour rester étanche des années.</p></div>
+<div class="carte rev"><h3>Tous formats</h3><p>Petites mosaïques, formats classiques ou grandes dalles de porcelaine : chaque format a sa technique, et on maîtrise chacune d’elles.</p></div>
+<div class="carte rev"><h3>Résidentiel</h3><p>Salles de bain, cuisines, entrées et mudrooms pour les maisons et condos de la région : un chantier propre et un résultat qui augmente la valeur de la maison.</p></div>
+<div class="carte rev"><h3>Commercial</h3><p>Locaux commerciaux, restaurants et bureaux : une pose durable, pensée pour l’achalandage, réalisée selon votre horaire d’opération.</p></div>
+<div class="carte rev"><h3>Pierre naturelle et marbre</h3><p>La licence couvre aussi le marbre et la pierre naturelle : comptoirs d’appoint, foyers, entrées — des matériaux nobles posés avec la même rigueur.</p></div></div></div></section>
+<section id="avantages"><div class="wrap"><h2>Pourquoi choisir Céramique SG</h2><p class="sous">Un entrepreneur licencié, une pose soignée, un résultat qui dure.</p><div class="grille"><div class="carte rev"><h3>Licence RBQ vérifiée</h3><p>Entrepreneur spécialisé détenteur de la licence RBQ 5874-9722-01, catégorie marbre et céramique : un travail couvert et conforme.</p></div>
+<div class="carte rev"><h3>Préparation rigoureuse</h3><p>Surface, niveau et étanchéité vérifiés avant la pose : c’est là que se joue la durée de vie d’un plancher ou d’une douche.</p></div>
+<div class="carte rev"><h3>Joints droits et égaux</h3><p>La finition qu’on remarque : des lignes nettes, des joints réguliers et des coupes précises, jusque dans les coins.</p></div>
+<div class="carte rev"><h3>Chantier propre</h3><p>Protection des surfaces autour, ramassage au fur et à mesure : on quitte votre maison comme on l’a trouvée, la céramique en plus.</p></div>
+<div class="carte rev"><h3>Soumission détaillée</h3><p>Mesures prises sur place et soumission claire avant le début des travaux : vous savez ce qui sera fait, dans quel ordre.</p></div></div></div></section>
+<section id="realisations" class="fond-alt"><div class="wrap"><h2>Le travail, en images</h2><p class="sous">Des projets récents, du mudroom à la salle de bain. Photos d’illustration — les réalisations de l’entreprise sont sur son Instagram.</p><div class="gal"><figure class="rev"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?q=80&w=1200&auto=format&fit=crop" alt="Céramique SG — Salles de bain et douches"><figcaption>Salles de bain et douches</figcaption></figure>
+<figure class="rev"><img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=1200&auto=format&fit=crop" alt="Céramique SG — Céramique de salle de bain"><figcaption>Céramique de salle de bain</figcaption></figure>
+<figure class="rev"><img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?q=80&w=1200&auto=format&fit=crop" alt="Céramique SG — Dosserets de cuisine"><figcaption>Dosserets de cuisine</figcaption></figure>
+<figure class="rev"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop" alt="Céramique SG — Planchers résidentiels"><figcaption>Planchers résidentiels</figcaption></figure>
+<figure class="rev"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=1200&auto=format&fit=crop" alt="Céramique SG — Grands formats et porcelaine"><figcaption>Grands formats et porcelaine</figcaption></figure>
+<figure class="rev"><img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?q=80&w=1200&auto=format&fit=crop" alt="Céramique SG — Entrées et mudrooms"><figcaption>Entrées et mudrooms</figcaption></figure></div></div></section>
+<section id="expertise"><div class="wrap"><h2>La pose de céramique, dans les règles de l’art</h2><p class="sous">Ce qui sépare une céramique qui dure d’une céramique qui fissure, c’est tout ce qui ne se voit pas.</p>
+<p style="color:#55585f;margin-bottom:14px;max-width:820px">Un plancher ou une douche en céramique, ça commence avant la première tuile : la planéité du support, la rigidité du plancher, le choix de la membrane. Une surface mal préparée, c’est un coulis qui craque et des tuiles qui sonnent creux deux ans plus tard. Céramique SG prépare chaque surface comme il faut — nivellement, membrane de désolidarisation quand le support le demande, et membrane d’étanchéité complète dans les douches.</p>
+<p style="color:#55585f;margin-bottom:14px;max-width:820px">Le choix du motif compte autant que la pose : pose droite, en chevron, en brique, en damier ou en grand format aligné — chaque disposition change le caractère d’une pièce. On vous aide à visualiser le résultat selon votre tuile, votre pièce et la lumière qu’elle reçoit, avant de commencer.</p>
+<p style="color:#55585f;margin-bottom:14px;max-width:820px">Et parce qu’une entreprise sérieuse laisse des traces vérifiables, Céramique SG affiche sa licence RBQ 5874-9722-01 et son identité légale, 9553-9664 Québec inc. : vous savez exactement à qui vous confiez votre salle de bain ou votre plancher, et le travail est couvert en conséquence.</p></div></section>
+<section id="processus"><div class="wrap"><h2>Comment ça se passe</h2><p class="sous">Du premier message à la finition des joints, voici comment se déroule un projet.</p><div class="etapes"><div class="etape rev"><span class="num">1</span><h3>Écrivez ou appelez</h3><p>Décrivez votre projet — pièce, dimensions approximatives, type de tuile si vous l’avez déjà : on vous revient avec les prochaines étapes.</p></div>
+<div class="etape rev"><span class="num">2</span><h3>Visite et mesures</h3><p>On passe prendre les mesures exactes et vérifier l’état des surfaces, puis on vous remet une soumission claire.</p></div>
+<div class="etape rev"><span class="num">3</span><h3>Préparation et pose</h3><p>Préparation du support, étanchéité au besoin, puis la pose avec des joints droits et égaux.</p></div>
+<div class="etape rev"><span class="num">4</span><h3>Finition et inspection</h3><p>Coulis, scellant, nettoyage complet et inspection finale avec vous avant de quitter.</p></div></div></div></section>
+<section id="zones" class="fond-alt"><div class="wrap"><h2>Zones desservies</h2><p class="sous">Le secteur principal de Céramique SG, entre Lanaudière et Montréal.</p><div class="zones"><span>L’Assomption</span><span>Montréal</span><span>Repentigny</span><span>Terrebonne</span><span>Laval</span><span>Mascouche</span></div><p class="sous" style="margin-top:22px">Votre secteur n’est pas dans la liste? Écrivez quand même : selon le projet, un déplacement peut être possible.</p></div></section>
+<section id="faq"><div class="wrap faq"><h2>Questions fréquentes</h2><p class="sous">Les réponses aux questions qu’on nous pose le plus souvent.</p><details class="rev"><summary>Faites-vous les douches complètes?</summary><p>Oui : douches en céramique sur mesure avec membrane d’étanchéité, niches intégrées et drains linéaires ou centraux.</p></details>
+<details class="rev"><summary>Posez-vous les grandes dalles de porcelaine?</summary><p>Oui, tous les formats sont possibles — les grandes dalles demandent une préparation et des outils particuliers, que nous avons.</p></details>
+<details class="rev"><summary>Faut-il acheter la céramique moi-même?</summary><p>Les deux sont possibles : apportez votre tuile ou laissez-vous guider dans le choix selon votre pièce et votre budget de matériaux.</p></details>
+<details class="rev"><summary>Êtes-vous licenciés?</summary><p>Oui, licence RBQ 5874-9722-01 (9553-9664 Québec inc.), catégorie entrepreneur spécialisé en marbre et céramique.</p></details>
+<details class="rev"><summary>Combien de temps prend une salle de bain?</summary><p>Selon la surface et la complexité, la pose s’échelonne sur quelques jours après la préparation; on vous donne un échéancier réaliste avant de commencer.</p></details></div></section>
+<section id="contact"><div class="wrap"><div class="contact-box">
+<div><h2>Parlez-nous de votre projet</h2><p>Une salle de bain, une cuisine, un plancher complet? Décrivez votre projet et vos dimensions approximatives : on vous revient avec les prochaines étapes.</p><div class="cta" style="margin:18px 0 22px"><a class="btn btn-a" href="https://www.instagram.com/ceramiquesg/" target="_blank" rel="noopener">Écrire sur Instagram</a></div>
+<div class="infos"><b>Téléphone :</b> 438 777-5268<br><b>Courriel :</b> ceramiquesg@gmail.com<br><b>Secteur :</b> L’Assomption, Montréal et environs<br><b>Licence :</b> RBQ 5874-9722-01</div></div>
+<div class="formulaire"><h3>Demande de soumission</h3><p>Aperçu du formulaire — laissez vos coordonnées et décrivez votre projet, on vous revient rapidement.</p>
+<label for="f-nom">Nom</label><input id="f-nom" type="text" placeholder="Votre nom">
+<label for="f-tel">Téléphone</label><input id="f-tel" type="tel" placeholder="Votre numéro">
+<label for="f-msg">Message</label><textarea id="f-msg" rows="4" placeholder="Pièce, dimensions, type de tuile..."></textarea>
+<a class="btn btn-a" href="#contact">Envoyer la demande</a></div>
+</div></div></section>
+<footer><div class="wrap"><span>Céramique SG — 9553-9664 Québec inc. — Installation de céramique — L’Assomption et Montréal — RBQ 5874-9722-01</span></div></footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},900)});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}}) },{threshold:.12});
+document.querySelectorAll('.rev').forEach(function(el){obs.observe(el)});
+</script>
+</body></html>
