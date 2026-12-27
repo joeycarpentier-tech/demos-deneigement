@@ -149,10 +149,40 @@ form.visuel input:focus,form.visuel textarea:focus{outline:none;border-color:var
 .l-dots i:nth-child(2){animation-delay:.15s}
 .l-dots i:nth-child(3){animation-delay:.3s}
 @keyframes lbounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-7px);opacity:1}}
+
+/* ===== LOADER THÉMATIQUE (standard Joey 2026-12-26 soir) ===== */
+.l-scene{width:150px;height:112px;display:flex;align-items:flex-end;justify-content:center;animation:lpop .5s cubic-bezier(.2,1.4,.4,1) both}
+.l-scene svg{width:150px;height:112px;overflow:visible}
+.l-scene .draw{stroke-dasharray:300;stroke-dashoffset:300;animation:ldraw 1.3s .1s ease forwards}
+@keyframes ldraw{to{stroke-dashoffset:0}}
+.l-scene .rise{transform:translateY(26px);opacity:0;animation:lrise .55s ease forwards}
+@keyframes lrise{to{transform:translateY(0);opacity:1}}
+.l-scene .drop{transform:translateY(-30px);opacity:0;animation:ldrop .5s cubic-bezier(.3,1.3,.5,1) forwards}
+@keyframes ldrop{to{transform:translateY(0);opacity:1}}
+.l-scene .grow{transform:scale(0);transform-origin:bottom center;animation:lgrow .6s cubic-bezier(.3,1.3,.5,1) forwards}
+@keyframes lgrow{to{transform:scale(1)}}
+.l-scene .spin{transform-origin:center;animation:lspin2 2.6s linear infinite}
+@keyframes lspin2{to{transform:rotate(360deg)}}
+.l-scene .fall{animation:lfall 1.15s linear infinite}
+@keyframes lfall{0%{transform:translateY(-8px);opacity:0}25%{opacity:1}100%{transform:translateY(64px);opacity:0}}
+.l-scene .bob{animation:lbob 1.1s ease-in-out infinite}
+@keyframes lbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.l-scene .steam{opacity:0;animation:lsteam 1.4s ease-in-out infinite}
+@keyframes lsteam{0%{transform:translateY(0);opacity:0}35%{opacity:.85}100%{transform:translateY(-13px);opacity:0}}
+.l-scene .twinkle{animation:ltw 1s ease-in-out infinite}
+@keyframes ltw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
 </style>
 </head>
 <body>
-<div id="loader"><div class="l-rings"><i class="ring r1"></i><i class="ring r2"></i><img src="photos/logo.jpg" alt="EGA — Solutions Après Sinistre"></div><p class="l-name">EGA — Solutions Après Sinistre</p><span class="l-tag">Solutions après sinistre</span><div class="l-bar"><i></i></div><div class="l-pct">0%</div><div class="l-dots"><i></i><i></i><i></i></div></div>
+<div id="loader"><div class="l-scene"><svg viewBox="0 0 150 112" fill="none">
+<line x1="18" y1="102" x2="132" y2="102" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+<g class="rise" style="animation-delay:.15s"><rect x="42" y="62" width="66" height="40" rx="2" stroke="var(--accent)" stroke-width="4" fill="color-mix(in srgb,var(--accent) 14%,transparent)"/></g>
+<g class="drop" style="animation-delay:.55s"><path d="M32 64 L75 34 L118 64" stroke="var(--accent2,var(--accent))" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="grow" style="animation-delay:.95s"><rect x="67" y="80" width="16" height="22" rx="2" fill="var(--accent2,var(--accent))"/></g>
+<g class="grow" style="animation-delay:1.1s"><rect x="50" y="72" width="12" height="12" rx="2" fill="#ffd76a"/></g>
+<line x1="118" y1="10" x2="118" y2="36" stroke="var(--accent)" stroke-width="2" stroke-dasharray="3 4"/>
+<g class="bob"><path d="M112 4 h12 l-6 8 z" fill="var(--accent)"/></g>
+</svg></div><p class="l-name">EGA — Solutions Après Sinistre</p><span class="l-tag">Solutions après sinistre</span><div class="l-bar"><i></i></div><div class="l-pct">0%</div><div class="l-dots"><i></i><i></i><i></i></div></div>
 <header><div class="wrap hbar">
 <img src="photos/logo.jpg" alt="EGA — Solutions Après Sinistre">
 <div class="hnom">EGA — Solutions Après Sinistre<small>Après sinistre</small></div>
