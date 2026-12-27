@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zanema Plomberie Inc. — Plomberie résidentielle, commerciale et industrielle | Laval et Rive-Nord</title>
+<meta name="description" content="Zanema Plomberie Inc. : service complet en plomberie, urgence 24/7, débouchage, inspection par caméra, chauffe-eau. Laval, Rive-Nord de Montréal et Hautes-Laurentides.">
+<style>
+:root{--bleu:#0a4d8c;--bleu2:#063a6b;--nuit:#07263f;--or:#c9a227;--or2:#e6c85a;--clair:#eef6fc;--gris:#5b6b7a;--blanc:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#12242f;background:#f7fafc;line-height:1.6}
+.wrap{width:calc(100% - 40px);max-width:1180px;margin:0 auto}
+img{max-width:100%;display:block}
+a{text-decoration:none}
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--nuit);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader .goutte{animation:rebond 1.2s ease-in-out infinite}
+@keyframes rebond{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+#loader p{color:#fff;font-weight:700;letter-spacing:3px;font-size:15px}
+#loader span{color:var(--or2);font-size:13px;letter-spacing:2px}
+.barre{width:180px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--or);animation:charge 1.4s forwards}
+@keyframes charge{to{width:100%}}
+/* HEADER */
+header{position:sticky;top:0;z-index:50;background:rgba(7,38,63,.97);box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;color:#fff}
+.logo b{font-size:20px;letter-spacing:1px;display:block;line-height:1.1}
+.logo small{color:var(--or2);letter-spacing:3px;font-size:11px}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#dcecf7;font-size:14px;font-weight:600}
+nav a:hover{color:var(--or2)}
+.tel-top{background:var(--or);color:#1d2b12 !important;padding:10px 16px;border-radius:30px;font-weight:800;color:#12242f}
+/* HERO */
+.hero{position:relative;background:linear-gradient(135deg,var(--nuit),var(--bleu2) 55%,var(--bleu));color:#fff;overflow:hidden}
+#bulles{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.hero-in{position:relative;padding:84px 0 70px;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.badge{display:inline-block;background:rgba(201,162,39,.18);border:1px solid var(--or);color:var(--or2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--or2)}
+.hero p{color:#cfe4f3;font-size:17px;max-width:560px;margin-bottom:26px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:15px 26px;border-radius:32px;font-weight:800;font-size:15px;transition:.25s;border:2px solid transparent}
+.btn-or{background:var(--or);color:#12242f}
+.btn-or:hover{background:var(--or2);transform:translateY(-2px)}
+.btn-ligne{border-color:#7fb2d9;color:#fff}
+.btn-ligne:hover{background:rgba(255,255,255,.1)}
+.carte-hero{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:26px;backdrop-filter:blur(4px)}
+.carte-hero h3{color:var(--or2);letter-spacing:2px;font-size:13px;margin-bottom:14px}
+.carte-hero li{list-style:none;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px;color:#e8f3fb}
+.carte-hero li:last-child{border:none}
+.carte-hero li b{color:#fff}
+/* BANDEAU */
+.bandeau{background:var(--or);color:#12242f}
+.bandeau .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:16px 0;font-weight:800;font-size:14px;letter-spacing:.5px}
+/* SECTIONS */
+section{padding:72px 0}
+.titre{text-align:center;max-width:720px;margin:0 auto 44px}
+.titre small{color:var(--bleu);font-weight:800;letter-spacing:3px;font-size:12px}
+.titre h2{font-size:clamp(26px,3.6vw,38px);color:var(--nuit);margin:8px 0 10px;line-height:1.2}
+.titre p{color:var(--gris)}
+/* ONGLETS */
+.onglets{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.onglets button{border:2px solid var(--bleu);background:#fff;color:var(--bleu);padding:11px 22px;border-radius:30px;font-weight:800;cursor:pointer;font-size:14px;transition:.2s}
+.onglets button.actif{background:var(--bleu);color:#fff}
+.panneau{display:none;background:#fff;border-radius:18px;padding:30px;box-shadow:0 10px 30px rgba(7,38,63,.08);grid-template-columns:1fr 1fr;gap:26px}
+.panneau.actif{display:grid}
+.panneau h3{color:var(--nuit);font-size:22px;margin-bottom:10px}
+.panneau p{color:var(--gris);margin-bottom:14px}
+.panneau li{margin-left:18px;color:#33475a;padding:3px 0}
+/* SERVICES */
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.carte{background:#fff;border-radius:16px;padding:26px;box-shadow:0 8px 24px rgba(7,38,63,.07);border-top:4px solid var(--bleu);transition:.25s}
+.carte:hover{transform:translateY(-5px);border-top-color:var(--or)}
+.carte .ic{width:52px;height:52px;border-radius:14px;background:var(--clair);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.carte h3{font-size:17px;color:var(--nuit);margin-bottom:8px}
+.carte p{font-size:14px;color:var(--gris)}
+/* DIAGNOSTIC */
+.diag{background:linear-gradient(135deg,var(--nuit),var(--bleu2));color:#fff}
+.diag .titre h2{color:#fff}.diag .titre p{color:#cfe4f3}.diag .titre small{color:var(--or2)}
+.diag-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:28px;max-width:820px;margin:0 auto}
+.diag-box label{font-weight:700;display:block;margin-bottom:10px}
+.choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.choix button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;padding:14px;border-radius:12px;cursor:pointer;font-weight:700;font-size:14px;transition:.2s}
+.choix button:hover,.choix button.sel{background:var(--or);color:#12242f;border-color:var(--or)}
+#resultat{background:rgba(201,162,39,.12);border-left:4px solid var(--or);border-radius:10px;padding:18px;font-size:15px;color:#eef6fc;min-height:74px}
+/* GALERIE */
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.galerie figure{border-radius:16px;overflow:hidden;position:relative;box-shadow:0 10px 26px rgba(7,38,63,.14)}
+.galerie img{height:230px;width:100%;object-fit:cover;transition:.4s}
+.galerie figure:hover img{transform:scale(1.06)}
+.galerie figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(7,38,63,.92));color:#fff;padding:34px 16px 12px;font-size:13px;font-weight:700}
+.galerie figcaption span{display:block;font-weight:400;color:#cfe4f3;font-size:12px}
+/* PROCESSUS */
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:etape}
+.etape{background:#fff;border-radius:16px;padding:26px;position:relative;box-shadow:0 8px 24px rgba(7,38,63,.07)}
+.etape::before{counter-increment:etape;content:counter(etape);position:absolute;top:-16px;left:22px;width:38px;height:38px;border-radius:50%;background:var(--or);color:#12242f;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:18px}
+.etape h3{margin:8px 0;color:var(--nuit);font-size:16px}
+.etape p{font-size:14px;color:var(--gris)}
+/* SECTEURS */
+.secteurs{background:var(--clair)}
+.villes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:860px;margin:0 auto}
+.villes span{background:#fff;border:1px solid #cfe0ee;padding:9px 18px;border-radius:30px;font-weight:700;color:var(--bleu2);font-size:14px}
+/* FAQ */
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:#fff;border-radius:12px;margin-bottom:12px;box-shadow:0 6px 18px rgba(7,38,63,.06);overflow:hidden}
+.faq summary{padding:18px 22px;font-weight:800;color:var(--nuit);cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{padding:0 22px 18px;color:var(--gris);font-size:15px}
+/* FORM */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:34px;align-items:start}
+.coord{background:var(--nuit);color:#fff;border-radius:18px;padding:30px}
+.coord h3{color:var(--or2);margin-bottom:16px}
+.coord p{margin-bottom:12px;color:#dcecf7;font-size:15px}
+.coord a{color:#fff;font-weight:800;font-size:19px}
+form{background:#fff;border-radius:18px;padding:30px;box-shadow:0 10px 30px rgba(7,38,63,.09)}
+form label{font-weight:700;font-size:14px;color:var(--nuit);display:block;margin:14px 0 6px}
+form label:first-child{margin-top:0}
+form input,form select,form textarea{width:100%;padding:13px;border:2px solid #d7e5ef;border-radius:10px;font-family:inherit;font-size:15px}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--bleu)}
+form button{margin-top:20px;width:100%;background:var(--bleu);color:#fff;border:none;padding:15px;border-radius:30px;font-weight:800;font-size:15px;cursor:pointer}
+form button:hover{background:var(--bleu2)}
+#msg-form{display:none;margin-top:16px;background:#e9f7ee;border:1px solid #9fd3ae;color:#14532d;padding:14px;border-radius:10px;font-size:14px}
+.note{font-size:12px;color:var(--gris);margin-top:12px;text-align:center}
+footer{background:var(--nuit);color:#9fc0d8;padding:36px 0;text-align:center;font-size:14px}
+footer b{color:#fff}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}
+.reveal.vu{opacity:1;transform:none}
+@media(max-width:820px){.hero-in,.panneau,.contact-grid{grid-template-columns:1fr}nav{display:none}.hero-in{padding:56px 0}}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <svg class="goutte" width="72" height="92" viewBox="0 0 72 92"><path d="M36 2 C36 2 6 40 6 58 a30 30 0 0 0 60 0 C66 40 36 2 36 2Z" fill="#0a4d8c" stroke="#c9a227" stroke-width="3"/><text x="36" y="70" text-anchor="middle" font-size="30" font-weight="900" fill="#c9a227" font-family="Arial">Z</text></svg>
+  <p>ZANEMA PLOMBERIE</p><span>URGENCE 24/7</span>
+  <div class="barre"><i></i></div>
+</div>
+
+<header>
+  <div class="wrap haut">
+    <a class="logo" href="#accueil">
+      <svg width="42" height="54" viewBox="0 0 72 92"><path d="M36 2 C36 2 6 40 6 58 a30 30 0 0 0 60 0 C66 40 36 2 36 2Z" fill="#0a4d8c" stroke="#c9a227" stroke-width="3"/><text x="36" y="70" text-anchor="middle" font-size="30" font-weight="900" fill="#c9a227" font-family="Arial">Z</text></svg>
+      <span><b>ZANEMA</b><small>PLOMBERIE INC.</small></span>
+    </a>
+    <nav>
+      <a href="#services">Services</a><a href="#diagnostic">Diagnostic</a><a href="#secteurs">Secteurs</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      <a class="tel-top" href="tel:+15146290699">514 629-0699</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="accueil">
+  <canvas id="bulles"></canvas>
+  <div class="wrap hero-in">
+    <div>
+      <span class="badge">SERVICE COMPLET EN PLOMBERIE — URGENCE 24/7</span>
+      <h1>La qualité du travail.<br>La confiance du <em>service.</em></h1>
+      <p>Zanema Plomberie Inc. offre une gamme complète de services de plomberie pour les secteurs résidentiel, commercial et industriel : installation, réparation, rénovation, débouchage, récurage et inspection par caméra.</p>
+      <div class="cta">
+        <a class="btn btn-or" href="tel:+15146290699">Appeler — 514 629-0699</a>
+        <a class="btn btn-ligne" href="#services">Voir les services</a>
+      </div>
+    </div>
+    <div class="carte-hero">
+      <h3>EN BREF</h3>
+      <ul>
+        <li><b>Clientèles :</b> résidentiel, commercial, industriel</li>
+        <li><b>Urgence :</b> service 24 heures sur 24, 7 jours sur 7</li>
+        <li><b>Spécialités :</b> débouchage, récurage, inspection vidéo par caméra</li>
+        <li><b>Territoire :</b> Laval, Rive-Nord de Montréal, Hautes-Laurentides</li>
+        <li><b>Licence RBQ :</b> 5885-8051-01</li>
+        <li><b>Deux numéros :</b> 514 629-0699 et 438 342-3395</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="bandeau"><div class="wrap">
+  <span>SERVICE RAPIDE</span><span>PROFESSIONNEL</span><span>FIABLE</span><span>TRAVAIL DE QUALITÉ</span><span>URGENCE 24/7</span>
+</div></div>
+
+<section id="clienteles">
+  <div class="wrap">
+    <div class="titre"><small>CLIENTÈLES</small><h2>Un service adapté à votre bâtiment</h2><p>Choisissez votre type de propriété pour voir les interventions les plus demandées.</p></div>
+    <div class="onglets">
+      <button class="actif" data-p="res">Résidentiel</button>
+      <button data-p="com">Commercial</button>
+      <button data-p="ind">Industriel</button>
+    </div>
+    <div class="panneau actif" id="p-res">
+      <div><h3>Plomberie résidentielle</h3><p>Pour les propriétaires : installation neuve, réparation ou rénovation, avec des solutions durables et un travail réalisé avec le souci du détail.</p><a class="btn btn-or" href="#contact">Demander une soumission</a></div>
+      <ul><li>Installation et remplacement de chauffe-eau</li><li>Réparation de fuites d'eau et de tuyauterie</li><li>Robinets, toilettes, lavabos et éviers</li><li>Appareils sanitaires</li><li>Conduites d'alimentation en eau et d'évacuation</li><li>Maisons neuves et projets de rénovation</li></ul>
+    </div>
+    <div class="panneau" id="p-com">
+      <div><h3>Plomberie commerciale</h3><p>Des services adaptés aux commerces et aux entreprises, en tenant compte des particularités de chaque bâtiment et de chaque projet.</p><a class="btn btn-or" href="#contact">Demander une soumission</a></div>
+      <ul><li>Installation de systèmes de plomberie</li><li>Réparation et remplacement de composantes</li><li>Réseaux de tuyauterie</li><li>Cuisines commerciales</li><li>Séparateurs de graisse</li><li>Entretien et réparation des installations existantes</li></ul>
+    </div>
+    <div class="panneau" id="p-ind">
+      <div><h3>Plomberie industrielle</h3><p>Des interventions planifiées ou urgentes pour les installations industrielles, de la construction neuve à la mise à niveau des réseaux existants.</p><a class="btn btn-or" href="#contact">Demander une soumission</a></div>
+      <ul><li>Systèmes d'alimentation en eau et d'évacuation</li><li>Modification de réseaux de distribution</li><li>Drains de plancher et pompes de puisard</li><li>Travaux de construction et de rénovation</li><li>Entretien préventif des canalisations</li><li>Inspection vidéo par caméra</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="padding-top:10px">
+  <div class="wrap">
+    <div class="titre"><small>NOS SERVICES</small><h2>Le service complet, de la fuite au grand projet</h2><p>Les services réellement offerts par Zanema Plomberie Inc., tels que présentés par l'entreprise.</p></div>
+    <div class="grille">
+      <div class="carte reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a4d8c" stroke-width="2"><path d="M12 2s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></div><h3>Réparation de fuites</h3><p>Réparation de fuites d'eau et de tuyauterie, remplacement de composantes et mise à niveau des installations existantes.</p></div>
+      <div class="carte reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a4d8c" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Urgence 24/7</h3><p>Fuite importante, canalisation obstruée ou bris imprévu : un service d'urgence offert 24 heures sur 24, 7 jours sur 7.</p></div>
+      <div class="carte reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a4d8c" stroke-width="2"><path d="M4 17c4-1 4-6 8-6s4 5 8 4"/><path d="M4 21c4-1 4-6 8-6"/></svg></div><h3>Débouchage</h3><p>Débouchage de drains, de conduites d'évacuation et de tuyauterie obstruée, avec recherche des causes de l'obstruction.</p></div>
+      <div class="carte reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a4d8c" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div><h3>Récurage et hydro-jet</h3><p>Nettoyage et récurage de la tuyauterie pour éliminer résidus et dépôts, et entretien préventif des canalisations.</p></div>
+      <div class="carte reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a4d8c" stroke-width="2"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l7-3v10l-7-3"/></svg></div><h3>Inspection par caméra</h3><p>Inspection visuelle de l'intérieur des conduits : obstructions, fissures, déformations ou infiltrations de racines, lorsque présentes.</p></div>
+      <div class="carte reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="2"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-4 3-6 5-9z"/></svg></div><h3>Chauffe-eau</h3><p>Installation et remplacement de chauffe-eau, pour les résidences comme pour les bâtiments commerciaux.</p></div>
+      <div class="carte reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a4d8c" stroke-width="2"><rect x="3" y="4" width="18" height="7" rx="2"/><path d="M7 11v9M17 11v9"/></svg></div><h3>Salles de bain et cuisines</h3><p>Toilettes et urinoirs, robinets et éviers, douches et baignoires : installation, remplacement et rénovation complète.</p></div>
+      <div class="carte reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a4d8c" stroke-width="2"><path d="M4 20V8l8-5 8 5v12"/><path d="M9 20v-6h6v6"/></svg></div><h3>Construction et rénovation</h3><p>Travaux de plomberie pour projets de construction neuve et rénovations, résidentiels, commerciaux et industriels.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="diag" id="diagnostic">
+  <div class="wrap">
+    <div class="titre"><small>DIAGNOSTIC EXPRESS</small><h2>Quel est votre problème ?</h2><p>Sélectionnez un symptôme : voici le service Zanema qui correspond, et la première chose à faire.</p></div>
+    <div class="diag-box">
+      <label>Choisissez un symptôme :</label>
+      <div class="choix">
+        <button data-r="Drain ou toilette qui refoule : c'est un cas de débouchage. Zanema débouchera la conduite, cherchera la cause de l'obstruction et, au besoin, confirmera par inspection caméra. En attendant : cessez d'utiliser l'appareil touché.">Drain qui refoule</button>
+        <button data-r="Fuite d'eau active : fermez l'entrée d'eau principale si possible, puis appelez le service d'urgence 24/7 au 514 629-0699. Zanema répare les fuites d'eau et la tuyauterie.">Fuite d'eau</button>
+        <button data-r="Plus d'eau chaude : il s'agit probablement du chauffe-eau. Zanema assure l'installation et le remplacement de chauffe-eau, résidentiel et commercial.">Plus d'eau chaude</button>
+        <button data-r="Écoulement lent récurrent : un récurage (nettoyage en profondeur de la tuyauterie) ou une inspection vidéo par caméra permettra de trouver les dépôts ou l'anomalie qui reviennent sans cesse.">Écoulement lent</button>
+        <button data-r="Projet de salle de bain ou de cuisine : Zanema installe et remplace robinets, toilettes, lavabos, éviers, douches et baignoires, et réalise la plomberie de rénovation complète.">Rénovation</button>
+        <button data-r="Odeur ou bruit dans les conduits : une inspection par caméra permet d'examiner l'intérieur des conduits et de cibler l'intervention nécessaire, sans travaux inutiles lorsque c'est possible.">Odeur / bruit</button>
+      </div>
+      <div id="resultat">Votre recommandation s'affichera ici après votre choix.</div>
+    </div>
+  </div>
+</section>
+
+<section id="galerie">
+  <div class="wrap">
+    <div class="titre"><small>AMBIANCE</small><h2>Le métier, en images</h2><p>Photos d'ambiance à titre d'illustration — elles ne montrent pas des chantiers de Zanema Plomberie.</p></div>
+    <div class="galerie">
+      <figure><img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=800&q=80" alt="Plombier au travail, ambiance" loading="lazy"><figcaption>Intervention sur le terrain<span>Photo d'ambiance — illustration</span></figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=800&q=80" alt="Outils de travail, ambiance" loading="lazy"><figcaption>Équipement professionnel<span>Photo d'ambiance — illustration</span></figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80" alt="Salle de bain moderne, ambiance" loading="lazy"><figcaption>Salles de bain et cuisines<span>Photo d'ambiance — illustration</span></figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80" alt="Robinetterie moderne, ambiance" loading="lazy"><figcaption>Robinetterie et appareils sanitaires<span>Photo d'ambiance — illustration</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="processus" style="padding-top:6px">
+  <div class="wrap">
+    <div class="titre"><small>PROCESSUS</small><h2>Comprendre avant d'intervenir</h2><p>L'approche de Zanema : comprendre le problème avant d'intervenir, afin de proposer une solution adaptée à la situation.</p></div>
+    <div class="etapes">
+      <div class="etape reveal"><h3>L'appel</h3><p>Vous décrivez le problème au 514 629-0699 ou au 438 342-3395. En urgence, le service répond 24/7.</p></div>
+      <div class="etape reveal"><h3>Le diagnostic</h3><p>Sur place ou par inspection caméra, on identifie la cause réelle : obstruction, dépôt, fissure ou composante en fin de vie.</p></div>
+      <div class="etape reveal"><h3>La solution expliquée</h3><p>Une recommandation réfléchie en fonction du problème rencontré, expliquée clairement avant les travaux.</p></div>
+      <div class="etape reveal"><h3>Le travail durable</h3><p>Intervention réalisée avec rigueur, puis recommandations pour prévenir les problèmes récurrents.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="secteurs" id="secteurs">
+  <div class="wrap">
+    <div class="titre"><small>TERRITOIRE DESSERVI</small><h2>Laval, la Rive-Nord et les Hautes-Laurentides</h2><p>Le territoire annoncé par l'entreprise, jusqu'à Mont-Tremblant.</p></div>
+    <div class="villes"><span>Laval</span><span>Mirabel</span><span>Terrebonne</span><span>Repentigny</span><span>Saint-Jérôme</span><span>Sainte-Agathe-des-Monts</span><span>Mont-Tremblant</span><span>Rive-Nord de Montréal</span><span>Hautes-Laurentides</span></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="titre"><small>QUESTIONS FRÉQUENTES</small><h2>FAQ</h2></div>
+    <div class="faq">
+      <details><summary>Offrez-vous un service d'urgence la nuit et la fin de semaine ?</summary><p>Oui. Zanema Plomberie Inc. propose un service d'urgence 24 heures sur 24, 7 jours sur 7, pour une fuite importante, une canalisation obstruée ou un bris imprévu. Appelez le 514 629-0699 ou le 438 342-3395.</p></details>
+      <details><summary>Servez-vous autant les maisons que les commerces ?</summary><p>Oui : l'entreprise dessert les secteurs résidentiel, commercial et industriel, pour les particuliers comme pour les entreprises.</p></details>
+      <details><summary>À quoi sert l'inspection par caméra ?</summary><p>Elle permet d'examiner l'intérieur des conduits pour repérer obstructions, accumulations, fissures, déformations ou infiltrations de racines, et de cibler les interventions nécessaires.</p></details>
+      <details><summary>Remplacez-vous les chauffe-eau ?</summary><p>Oui, l'installation et le remplacement de chauffe-eau font partie des services résidentiels et commerciaux de l'entreprise.</p></details>
+      <details><summary>Quels secteurs desservez-vous ?</summary><p>Laval, la Rive-Nord de Montréal et les municipalités environnantes, ainsi que les Hautes-Laurentides, jusqu'à Mont-Tremblant.</p></details>
+      <details><summary>L'entreprise est-elle licenciée ?</summary><p>Zanema Plomberie Inc. détient la licence RBQ 5885-8051-01, active au registre.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:10px">
+  <div class="wrap">
+    <div class="titre"><small>CONTACT</small><h2>Parlez à Zanema Plomberie</h2><p>Pour une urgence, appelez directement. Pour un projet, décrivez votre besoin.</p></div>
+    <div class="contact-grid">
+      <div class="coord">
+        <h3>COORDONNÉES</h3>
+        <p>Téléphone principal<br><a href="tel:+15146290699">514 629-0699</a></p>
+        <p>Deuxième numéro<br><a href="tel:+14383423395">438 342-3395</a></p>
+        <p>Disponibilité<br><strong style="color:#fff">Urgence 24 heures sur 24, 7 jours sur 7</strong></p>
+        <p>Territoire<br>Laval — Rive-Nord de Montréal — Hautes-Laurentides</p>
+        <p>Licence RBQ<br>5885-8051-01</p>
+      </div>
+      <form id="form-demo" novalidate>
+        <label for="nom">Votre nom</label><input id="nom" type="text" placeholder="Nom complet" required>
+        <label for="tel">Votre téléphone</label><input id="tel" type="tel" placeholder="514 000-0000" required>
+        <label for="ville">Ville</label><input id="ville" type="text" placeholder="Laval, Terrebonne, Saint-Jérôme...">
+        <label for="service">Service demandé</label>
+        <select id="service"><option>Urgence — fuite ou refoulement</option><option>Débouchage</option><option>Inspection par caméra</option><option>Chauffe-eau</option><option>Réparation</option><option>Rénovation / construction</option><option>Autre</option></select>
+        <label for="message">Décrivez le problème</label><textarea id="message" rows="4" placeholder="Ex. : drain de sous-sol qui refoule depuis hier soir..."></textarea>
+        <button type="submit">Envoyer ma demande</button>
+        <div id="msg-form">Merci — ceci est une maquette de démonstration : le formulaire n'est pas encore branché. Pour joindre Zanema Plomberie dès maintenant, appelez le 514 629-0699.</div>
+        <p class="note">Formulaire de démonstration — aucune donnée n'est transmise.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <p><b>Zanema Plomberie Inc.</b> — Résidentiel • Commercial • Industriel — Urgence 24/7</p>
+  <p>514 629-0699 — 438 342-3395 — RBQ 5885-8051-01</p>
+  <p style="margin-top:10px;font-size:12px">Maquette de site web réalisée à titre de démonstration.</p>
+</div></footer>
+
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},900)});
+setTimeout(function(){document.getElementById('loader').classList.add('hide')},2600);
+/* Bulles du hero */
+(function(){var c=document.getElementById('bulles'),x=c.getContext('2d'),b=[],W,H;
+function dim(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}dim();window.addEventListener('resize',dim);
+for(var i=0;i<26;i++){b.push({x:Math.random()*2000,y:Math.random()*800,r:2+Math.random()*7,s:.3+Math.random()*.9,o:.15+Math.random()*.4})}
+(function anim(){x.clearRect(0,0,W,H);b.forEach(function(p){p.y-=p.s;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}
+x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.strokeStyle='rgba(230,200,90,'+p.o+')';x.lineWidth=1.4;x.stroke()});requestAnimationFrame(anim)})();})();
+/* Onglets clienteles */
+document.querySelectorAll('.onglets button').forEach(function(btn){btn.addEventListener('click',function(){
+document.querySelectorAll('.onglets button').forEach(function(b){b.classList.remove('actif')});btn.classList.add('actif');
+document.querySelectorAll('.panneau').forEach(function(p){p.classList.remove('actif')});
+document.getElementById('p-'+btn.dataset.p).classList.add('actif')})});
+/* Diagnostic */
+document.querySelectorAll('.choix button').forEach(function(btn){btn.addEventListener('click',function(){
+document.querySelectorAll('.choix button').forEach(function(b){b.classList.remove('sel')});btn.classList.add('sel');
+document.getElementById('resultat').textContent=btn.dataset.r})});
+/* Reveal au defilement */
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+/* Formulaire demo non branche */
+document.getElementById('form-demo').addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('msg-form').style.display='block'});
+</script>
+</body>
+</html>
