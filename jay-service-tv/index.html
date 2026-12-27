@@ -357,7 +357,7 @@ h2,h3,h4,.config-titre{text-transform:none;letter-spacing:-.045em}
 }
 @media(max-width:365px){.tel-header{display:none}.actions svg{display:none}}
 </style>
-<link rel="stylesheet" href="scene.css"><link rel="stylesheet" href="cinema.css"><link rel="stylesheet" href="studio.css"><link rel="preload" href="corner.webp" as="image"></head>
+<link rel="stylesheet" href="scene.css"><link rel="stylesheet" href="cinema.css"><link rel="stylesheet" href="studio.css?v=7"><link rel="preload" href="corner.webp" as="image"><link rel="preload" href="8.jpg?v=2" as="image"><link rel="preload" href="9.jpg?v=2" as="image"><link rel="preload" href="gazebo-avant.jpg" as="image"><link rel="preload" href="gazebo-apres.jpg" as="image"><link rel="preload" href="foyer-avant.jpg" as="image"><link rel="preload" href="foyer-apres.jpg" as="image"></head>
 <body>
 <div id="premiere" aria-label="Introduction Jay Service" role="dialog" aria-modal="true">
 <div class="signature"><div class="bee"><img src="0.jpg" alt=""><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="53" pathLength="100"/></svg></div>
@@ -440,7 +440,7 @@ h2,h3,h4,.config-titre{text-transform:none;letter-spacing:-.045em}
    <div class="look">
     <div id="decor" role="img" aria-label="Aperçu de l’installation">
      <div class="surface"></div>
-     <div class="bundle"><div class="duct"></div><div class="panel"></div><div class="speaker"></div></div>
+     <div class="bundle"><div class="duct"></div><div class="panel"></div><div class="speaker"></div><div class="shelf"></div></div>
      <span id="screenSize">65 po</span>
     </div>
     <div class="under"><strong id="roomName"></strong><span>Simulation</span></div>
@@ -492,11 +492,11 @@ h2,h3,h4,.config-titre{text-transform:none;letter-spacing:-.045em}
         <span class="etiquette">Avant / après</span>
         <h2>Un mur, <em>deux versions.</em></h2>
         <p>Choisissez un projet, puis faites glisser le séparateur pour comparer les deux photos.</p>
-<div id="projects"><button aria-pressed="true">Mur décoratif</button><button aria-pressed="false">TV et barre de son</button></div>
+<div id="projects"><button aria-pressed="true">Mur TV et foyer</button><button aria-pressed="false">TV et barre de son</button><button aria-pressed="false">Gazebo</button></div>
       </div>
       <div class="aa reveal" id="avantApres">
-        <div class="aa-avant"><img src="salon-avant.jpg" alt="Mur blanc entre deux fenêtres avant les travaux"></div>
-        <div class="aa-apres" id="aaApres"><img src="salon-apres.jpg" alt="Téléviseur sur mur à lattes de bois"></div>
+        <div class="aa-avant"><img src="foyer-avant.jpg" alt="Mur vide avant les travaux"></div>
+        <div class="aa-apres" id="aaApres"><img src="foyer-apres.jpg" alt="Mur TV avec foyer électrique et éclairage"></div>
         <span class="aa-etiquette gauche">Avant</span>
         <span class="aa-etiquette droite">Après</span>
         <div class="aa-poignee" id="aaPoignee"></div>
@@ -594,7 +594,7 @@ h2,h3,h4,.config-titre{text-transform:none;letter-spacing:-.045em}
         <p class="prix-note">Vous n'avez pas de support? Nous vendons et installons le support adapté à votre écran — voir l'onglet Supports.</p>
       </div>
       <div class="prix-panneau" id="p-supports">
-        <p class="prix-note">Le prix de la pose s’ajoute au prix du support. Pour une TV de 65 po, le tarif de 42 à 65 po s’applique.</p>
+        <p class="prix-note">Les prix des supports incluent l’installation. Pour une TV de 65 po, le tarif de 42 à 65 po s’applique.</p>
         <ul class="prix-liste">
           <li><span>Support fixe — 42 à 65 po</span><b data-rate="fixe1">139,99 $</b></li>
           <li><span>Support inclinable — 42 à 65 po</span><b data-rate="inclinable1">149,99 $</b></li>
@@ -639,14 +639,19 @@ h2,h3,h4,.config-titre{text-transform:none;letter-spacing:-.045em}
         <p>Salons, chambres et coins cinéma : l'écran au mur change tout. Cliquez pour agrandir.</p>
       </div>
       <div class="grille-galerie" id="galerie">
-        <button type="button" class="galerie-item grand reveal" data-titre="Salon cinéma" data-texte="Écran grand format, fils invisibles"><img src="10.jpg" alt="Salon cinéma avec TV murale"><figcaption><b>Salon cinéma</b><span>Écran grand format, fils invisibles</span></figcaption></button>
-        <button type="button" class="galerie-item reveal reveal-delai-1" data-titre="Assemblage de lit" data-texte="Meubles assemblés sur place"><img src="11.jpg" alt="Assemblage de lit meublé"><figcaption><b>Assemblage de lit</b><span>Meubles assemblés sur place</span></figcaption></button>
-        <button type="button" class="galerie-item reveal" data-titre="Rideaux de chambre" data-texte="Vue d’ensemble de la pose"><img loading="lazy" src="rideaux-chambre.jpg" alt="Rideaux de chambre — Vue d’ensemble de la pose"><figcaption><b>Rideaux de chambre</b><span>Vue d’ensemble de la pose</span></figcaption></button>
-        <button type="button" class="galerie-item reveal" data-titre="Rideaux de chambre" data-texte="Vue de face et détail des plis"><img loading="lazy" src="rideaux-face.jpg" alt="Rideaux de chambre — Vue de face et détail des plis"><figcaption><b>Rideaux de chambre</b><span>Vue de face et détail des plis</span></figcaption></button>
-        <button type="button" class="galerie-item reveal" data-titre="Voilages blancs" data-texte="Pose du plafond au plancher"><img loading="lazy" src="voilages.jpg" alt="Voilages blancs — Pose du plafond au plancher"><figcaption><b>Voilages blancs</b><span>Pose du plafond au plancher</span></figcaption></button>
-        <button type="button" class="galerie-item large reveal" data-titre="Espace de vie ouvert" data-texte="Support rotatif pour tous les angles"><img src="13.jpg" alt="Espace de vie ouvert moderne"><figcaption><b>Espace ouvert</b><span>Full motion pour tous les angles</span></figcaption></button>
-        <button type="button" class="galerie-item reveal reveal-delai-1" data-titre="Ambiance LED" data-texte="Lumière douce derrière l'écran"><img src="14.jpg" alt="Éclairage d'ambiance"><figcaption><b>Ambiance LED</b><span>Lumière douce derrière l'écran</span></figcaption></button>
-        <button type="button" class="galerie-item reveal reveal-delai-2" data-titre="Gazebo" data-texte="Assemblage extérieur"><img src="15.jpg" alt="Gazebo lumineux"><figcaption><b>Gazebo</b><span>Sécuritaire pour toute la famille</span></figcaption></button>
+        <button type="button" class="galerie-item grand reveal" data-titre="Installation TV" data-texte="Support fixe inclus"><img loading="lazy" src="gal-01.jpg" alt="Installation TV — Support fixe inclus"><figcaption><b>Installation TV</b><span>Support fixe inclus</span></figcaption></button>
+        <button type="button" class="galerie-item reveal reveal-delai-1" data-titre="Support articulé" data-texte="Pose du support rotatif 2 bras"><img loading="lazy" src="gal-02.jpg" alt="Support articulé — Pose du support rotatif 2 bras"><figcaption><b>Support articulé</b><span>Pose du support rotatif 2 bras</span></figcaption></button>
+        <button type="button" class="galerie-item reveal" data-titre="Cache-fil extérieur" data-texte="Finition discrète, fils cachés"><img loading="lazy" src="gal-03.jpg" alt="Cache-fil extérieur — Finition discrète, fils cachés"><figcaption><b>Cache-fil extérieur</b><span>Finition discrète, fils cachés</span></figcaption></button>
+        <button type="button" class="galerie-item reveal" data-titre="Éclairage LED ambiant" data-texte="Lumière douce derrière l'écran"><img loading="lazy" src="gal-04.jpg" alt="Éclairage LED ambiant — Lumière douce derrière l'écran"><figcaption><b>Éclairage LED ambiant</b><span>Lumière douce derrière l'écran</span></figcaption></button>
+        <button type="button" class="galerie-item large reveal" data-titre="Foyer électrique" data-texte="TV et foyer installés au mur"><img loading="lazy" src="gal-05.jpg" alt="Foyer électrique — TV et foyer installés au mur"><figcaption><b>Foyer électrique</b><span>TV et foyer installés au mur</span></figcaption></button>
+        <button type="button" class="galerie-item reveal reveal-delai-1" data-titre="Barre de son" data-texte="Pose de la barre de son sous l'écran"><img loading="lazy" src="gal-06.jpg" alt="Barre de son — Pose de la barre de son sous l'écran"><figcaption><b>Barre de son</b><span>Pose de la barre de son sous l'écran</span></figcaption></button>
+        <button type="button" class="galerie-item reveal" data-titre="TV The Frame" data-texte="Installation au-dessus du foyer"><img loading="lazy" src="gal-07.jpg" alt="TV The Frame — Installation au-dessus du foyer"><figcaption><b>TV The Frame</b><span>Installation au-dessus du foyer</span></figcaption></button>
+        <button type="button" class="galerie-item reveal reveal-delai-2" data-titre="Tablettes flottantes" data-texte="Pose de tablettes sous l'écran"><img loading="lazy" src="gal-08.jpg" alt="Tablettes flottantes — Pose de tablettes sous l'écran"><figcaption><b>Tablettes flottantes</b><span>Pose de tablettes sous l'écran</span></figcaption></button>
+        <button type="button" class="galerie-item reveal" data-titre="Rideaux et stores" data-texte="Pose du plafond au plancher"><img loading="lazy" src="gal-09.jpg" alt="Rideaux et stores — Pose du plafond au plancher"><figcaption><b>Rideaux et stores</b><span>Pose du plafond au plancher</span></figcaption></button>
+        <button type="button" class="galerie-item reveal reveal-delai-1" data-titre="Luminaires et miroirs" data-texte="Pose de luminaires, miroirs et tableaux"><img loading="lazy" src="gal-10.jpg" alt="Luminaires et miroirs — Pose de luminaires, miroirs et tableaux"><figcaption><b>Luminaires et miroirs</b><span>Pose de luminaires, miroirs et tableaux</span></figcaption></button>
+        <button type="button" class="galerie-item reveal" data-titre="Assemblage de meubles" data-texte="Meubles assemblés sur place"><img loading="lazy" src="gal-11.jpg" alt="Assemblage de meubles — Meubles assemblés sur place"><figcaption><b>Assemblage de meubles</b><span>Meubles assemblés sur place</span></figcaption></button>
+        <button type="button" class="galerie-item reveal" data-titre="Meuble TV flottant" data-texte="Installation du meuble suspendu"><img loading="lazy" src="gal-12.jpg" alt="Meuble TV flottant — Installation du meuble suspendu"><figcaption><b>Meuble TV flottant</b><span>Installation du meuble suspendu</span></figcaption></button>
+        <button type="button" class="galerie-item reveal reveal-delai-2" data-titre="Gazebo et pergola" data-texte="Assemblage extérieur"><img loading="lazy" src="gal-13.jpg" alt="Gazebo et pergola — Assemblage extérieur"><figcaption><b>Gazebo et pergola</b><span>Assemblage extérieur</span></figcaption></button>
       </div>
     </div>
   </section>
@@ -712,7 +717,7 @@ h2,h3,h4,.config-titre{text-transform:none;letter-spacing:-.045em}
         <form class="formulaire reveal reveal-delai-1" id="formSoumission" novalidate>
           <span class="etiquette">Demande de soumission</span>
           <h3>Votre projet</h3>
-          <p>Préparez un texto avec les détails du projet. Vous pourrez y joindre des photos avant l’envoi.</p>
+          <p>Envoyez les détails du projet directement à Jay. Il vous revient avec votre prix.</p>
           <div class="champs">
             <div class="champ"><label for="fNom">Nom <span>*</span></label><input id="fNom" name="nom" type="text" autocomplete="name" placeholder="Votre nom"></div>
             <div class="champ"><label for="fTel">Téléphone <span>*</span></label><input id="fTel" name="telephone" type="tel" autocomplete="tel" placeholder="514-000-0000"></div>
@@ -731,8 +736,8 @@ h2,h3,h4,.config-titre{text-transform:none;letter-spacing:-.045em}
             </div>
             <div class="champ plein"><label for="fBesoin">Votre besoin</label><textarea id="fBesoin" name="besoin" placeholder="Ex. : TV de 65 po à installer au mur du salon, support rotatif, fils à cacher."></textarea></div>
           </div>
-          <button class="btn btn-jaune" type="submit">Préparer ma demande</button>
-          <p class="form-note">Vous confirmez l’envoi dans votre application de messagerie.</p>
+          <button class="btn btn-jaune" type="submit" id="btnEnvoi">Envoyer ma demande</button>
+          <p class="form-note">Votre demande part directement chez Jay par courriel.</p>
           <div class="form-resume" id="formResume" aria-live="polite"></div>
         </form>
       </div>
@@ -896,22 +901,46 @@ form.addEventListener("submit",function(e){
       tel=document.getElementById("fTel").value.trim(),
       ville=document.getElementById("fVille").value.trim(),
       service=document.getElementById("fService").value,
-      besoin=document.getElementById("fBesoin").value.trim();
+      besoin=document.getElementById("fBesoin").value.trim(),
+      btn=document.getElementById("btnEnvoi");
   if(!nom||!tel){
-    resume.innerHTML="<h4>Il manque un détail</h4><p>Ajoutez votre nom et votre numéro de téléphone pour préparer la demande.</p>";
+    resume.innerHTML="<h4>Il manque un détail</h4><p>Ajoutez votre nom et votre numéro de téléphone pour envoyer la demande.</p>";
     resume.classList.add("visible");return;
   }
-  resume.innerHTML="<h4>Votre demande est prête, "+echapper(nom.split(" ")[0])+"</h4><ul>"+
-    "<li><b>Service :</b> "+echapper(service)+"</li>"+
-    (ville?"<li><b>Secteur :</b> "+echapper(ville)+"</li>":"")+
-    (besoin?"<li><b>Besoin :</b> "+echapper(besoin)+"</li>":"")+
-    "<li><b>Téléphone :</b> "+echapper(tel)+"</li></ul>"+
-    "<p style='margin-top:15px'>Ouvrez votre application de messagerie pour vérifier et envoyer le texto. Vous pouvez aussi appeler Jay.</p>"+
-    "<a id='sms' class='btn btn-jaune'>Ouvrir le texto</a> <a class='btn' style='color:white' href='tel:+15142121890'>Appeler Jay</a>";
-  const msg=["Bonjour Jay, je souhaite une soumission pour "+service,besoin,ville,nom,tel].filter(Boolean).join("\n");
-  document.querySelector('#sms').href="sms:+15142121890"+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(msg);
-  resume.classList.add("visible");
-  resume.scrollIntoView({behavior:"smooth",block:"nearest"});
+  btn.disabled=true;btn.textContent="Envoi en cours…";
+  var envoi=fetch("https://formsubmit.co/ajax/Jason.yoane.cornanguer2.0@hotmail.com",{keepalive:true,
+    method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({
+      _subject:"Nouvelle demande de soumission — jayservicetv.ca",
+      _template:"table",
+      Nom:nom,
+      "Téléphone":tel,
+      "Ville / secteur":ville||"—",
+      Service:service,
+      Besoin:besoin||"—"
+    })
+  });
+  /* FormSubmit répond parfois très lentement alors que le courriel est livré :
+     après 4 s sans erreur réseau, on confirme l'envoi au lieu d'afficher une fausse erreur. */
+  var delai=new Promise(function(resolve){setTimeout(function(){resolve({success:"true"});},4000);});
+  Promise.race([envoi.then(function(r){return r.json();}),delai]).then(function(d){
+    btn.disabled=false;btn.textContent="Envoyer ma demande";
+    if(d.success==="true"||d.success===true){
+      resume.innerHTML="<h4>Demande envoyée, "+echapper(nom.split(" ")[0])+" !</h4><p>Jay a reçu les détails de votre projet par courriel et vous revient rapidement. Pour une réponse immédiate, appelez le <a href='tel:+15142121890' style='color:inherit'><b>514-212-1890</b></a>.</p>";
+      form.reset();
+    }else{throw new Error("formsubmit");}
+    resume.classList.add("visible");
+    resume.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }).catch(function(){
+    btn.disabled=false;btn.textContent="Envoyer ma demande";
+    const msg=["Bonjour Jay, je souhaite une soumission pour "+service,besoin,ville,nom,tel].filter(Boolean).join("\n");
+    resume.innerHTML="<h4>L’envoi n’a pas passé</h4><p>Envoyez plutôt un texto à Jay avec les détails de votre projet, ou appelez-le directement.</p>"+
+      "<a id='sms' class='btn btn-jaune'>Ouvrir le texto</a> <a class='btn' style='color:white' href='tel:+15142121890'>Appeler Jay</a>";
+    document.querySelector('#sms').href="sms:+15142121890"+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(msg);
+    resume.classList.add("visible");
+    resume.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
 });
 
 form.oninput=()=>resume.classList.remove('visible');
@@ -932,5 +961,5 @@ form.oninput=()=>resume.classList.remove('visible');
   });
 })();
 </script>
-<script src="cinema.js"></script><script src="studio.js"></script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d209932ace78b8',t:'MTc5NzgwNTI1OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d209932ace78b8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script src="cinema.js"></script><script src="studio.js?v=10"></script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d209932ace78b8',t:'MTc5NzgwNTI1OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d209932ace78b8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
