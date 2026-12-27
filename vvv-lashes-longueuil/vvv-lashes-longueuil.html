@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VVV Lashes — Extensions de cils à Longueuil</title><meta name="description" content="VVV Lashes, technicienne en cils certifiée à Longueuil (home-based) : poses classiques, hybrides et volume, remplissages et retrait, sur rendez-vous en message privé.">
+<style>:root{--fonce:#2b2126;--accent:#a05c7a;--accent2:#d9a7bc;--fond:#fdf8fa;--suraccent:#ffffff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#22252a;background:var(--fond);line-height:1.65}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+img{max-width:100%;display:block}
+a{text-decoration:none}
+#loader{position:fixed;inset:0;background:var(--fonce);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s;padding:20px;text-align:center}
+#loader.hide{opacity:0;pointer-events:none}
+#loader img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--accent)}
+#loader p{color:#fff;font-weight:800;letter-spacing:1px;font-size:17px}
+#loader span{color:var(--accent2);font-size:12px;letter-spacing:3px;text-transform:uppercase}
+.barre{width:170px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--accent);animation:charge 1.1s forwards}
+@keyframes charge{to{width:100%}}
+header{position:sticky;top:0;z-index:50;background:var(--fonce);box-shadow:0 4px 18px rgba(0,0,0,.22)}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;color:#fff}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+.logo b{font-size:18px;line-height:1.15;display:block}
+.logo small{color:var(--accent2);letter-spacing:2px;font-size:11px;text-transform:uppercase}
+nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+nav a{color:#eceae4;font-size:14px;font-weight:600}
+nav a:hover{color:var(--accent2)}
+.tel-top{background:var(--accent);padding:10px 16px;border-radius:30px;font-weight:800;color:var(--suraccent)!important}
+.hero{background:var(--fonce);color:#fff}
+.hero-in{min-height:88vh;padding:64px 0 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,5.4vw,50px);line-height:1.12;margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--accent2)}
+.hero p{color:#d9d7cf;font-size:17px;max-width:540px;margin-bottom:26px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent;cursor:pointer}
+.btn-a{background:var(--accent);color:var(--suraccent)}
+.btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.hero img{border-radius:14px;width:100%;height:420px;object-fit:cover}
+section{padding:64px 0}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:10px;color:var(--fonce)}
+.sous{color:#5c6068;max-width:660px;margin-bottom:30px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.carte{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 20px}
+.carte h3{font-size:17px;margin-bottom:8px;color:var(--fonce)}
+.carte p{font-size:15px;color:#55585f}
+.fond-alt{background:#fff}
+.apropos{display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center}
+.apropos img{border-radius:14px;width:100%;height:340px;object-fit:cover}
+.apropos p{color:#55585f;margin-bottom:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.gal figure{border-radius:12px;overflow:hidden;background:#fff;border:1px solid #e4e1da}
+.gal img{width:100%;height:210px;object-fit:cover}
+.gal figcaption{padding:10px 14px;font-size:14px;font-weight:600;color:var(--fonce)}
+.bande{background:var(--accent);color:var(--suraccent)}
+.bande .wrap{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;padding:26px 0}
+.bande b{font-size:16px}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:etape}
+.etape{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:24px 20px;position:relative}
+.etape .num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--suraccent);font-weight:800;margin-bottom:12px}
+.etape h3{font-size:16px;margin-bottom:8px;color:var(--fonce)}
+.etape p{font-size:15px;color:#55585f}
+.zones{display:flex;gap:10px;flex-wrap:wrap}
+.zones span{background:#fff;border:1px solid #e4e1da;border-radius:30px;padding:9px 18px;font-size:14px;font-weight:600;color:var(--fonce)}
+.points{list-style:none;margin:0 0 26px;display:grid;gap:9px}
+.points li{color:#e8e6df;font-size:15px;padding-left:22px;position:relative}
+.points li:before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.approche-txt{max-width:820px;color:#55585f;font-size:16px}
+.approche-txt p{margin-bottom:14px}
+.faq details{background:#fff;border:1px solid #e4e1da;border-radius:12px;padding:18px 20px;margin-bottom:12px}
+.faq summary{font-weight:700;color:var(--fonce);cursor:pointer;font-size:16px}
+.faq details p{margin-top:10px;color:#55585f;font-size:15px}
+.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:34px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+.contact-box h2{color:#fff}
+.contact-box p{color:#d9d7cf}
+.contact-box .infos{font-size:16px;line-height:2}
+.contact-box .infos b{color:var(--accent2)}
+.formulaire{background:#fff;border-radius:12px;padding:22px;color:#22252a}
+.formulaire h3{color:var(--fonce);margin-bottom:6px;font-size:17px}
+.formulaire p{color:#5c6068;font-size:13px;margin-bottom:14px}
+.formulaire label{display:block;font-size:13px;font-weight:700;margin-bottom:4px;color:var(--fonce)}
+.formulaire input,.formulaire textarea{width:100%;border:1px solid #d8d5cd;border-radius:8px;padding:11px 12px;font-size:15px;margin-bottom:14px;font-family:inherit;background:#faf9f6}
+.formulaire .btn{width:100%;text-align:center}
+footer{background:var(--fonce);color:#b9b7ae;padding:28px 0;font-size:14px;margin-top:0}
+footer .cols{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+.rev{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.rev.vu{opacity:1;transform:none}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 0 36px;min-height:0}.hero img{height:250px}.contact-box{grid-template-columns:1fr}.apropos{grid-template-columns:1fr}nav a{font-size:13px}section{padding:46px 0}}
+
+/* ===== LOADER ANIMÉ (standard Joey 2026-12-26) ===== */
+#loader{background:radial-gradient(1200px 700px at 50% 38%,color-mix(in srgb,var(--accent) 22%,var(--fonce)),var(--fonce) 62%);overflow:hidden}
+#loader::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 40%,rgba(255,255,255,.05) 50%,transparent 60% 100%);animation:lspin 7s linear infinite}
+#loader.hide{opacity:0;transform:translateY(-100%);transition:transform .65s cubic-bezier(.7,0,.3,1),opacity .65s}
+.l-rings{position:relative;width:118px;height:118px;display:flex;align-items:center;justify-content:center;animation:lpop .7s cubic-bezier(.2,1.4,.4,1) both}
+.l-rings img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);position:relative;z-index:2;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.l-rings .ring{position:absolute;border-radius:50%;inset:0}
+.l-rings .r1{border:2px dashed color-mix(in srgb,var(--accent) 75%,#fff);animation:lspin 5s linear infinite}
+.l-rings .r2{border:2px solid color-mix(in srgb,var(--accent) 55%,transparent);animation:lpulse 1.8s ease-out infinite}
+@keyframes lspin{to{transform:rotate(360deg)}}
+@keyframes lpulse{0%{transform:scale(.86);opacity:.9}100%{transform:scale(1.28);opacity:0}}
+@keyframes lpop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+#loader .l-name{color:#fff;font-weight:800;letter-spacing:1px;font-size:19px;margin:0;animation:lup .6s .25s ease both}
+#loader .l-tag{color:var(--accent2,var(--accent));font-size:12px;letter-spacing:3px;text-transform:uppercase;animation:lup .6s .45s ease both}
+@keyframes lup{0%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.l-bar{width:230px;height:6px;background:rgba(255,255,255,.16);border-radius:6px;overflow:hidden;animation:lup .6s .6s ease both}
+.l-bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#fff));background-size:200% 100%;animation:lcharge 1.5s .15s cubic-bezier(.3,.7,.4,1) forwards,lshimmer 1s linear infinite}
+@keyframes lcharge{to{width:100%}}
+@keyframes lshimmer{0%{background-position:0 0}100%{background-position:200% 0}}
+.l-pct{color:#fff;font-weight:800;font-size:14px;letter-spacing:2px;min-height:18px}
+.l-dots{display:flex;gap:7px}
+.l-dots i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:lbounce 1s infinite}
+.l-dots i:nth-child(2){animation-delay:.15s}
+.l-dots i:nth-child(3){animation-delay:.3s}
+@keyframes lbounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-7px);opacity:1}}
+
+/* ===== LOADER THÉMATIQUE (standard Joey 2026-12-26 soir) ===== */
+.l-scene{width:150px;height:112px;display:flex;align-items:flex-end;justify-content:center;animation:lpop .5s cubic-bezier(.2,1.4,.4,1) both}
+.l-scene svg{width:150px;height:112px;overflow:visible}
+.l-scene .draw{stroke-dasharray:300;stroke-dashoffset:300;animation:ldraw 1.3s .1s ease forwards}
+@keyframes ldraw{to{stroke-dashoffset:0}}
+.l-scene .rise{transform:translateY(26px);opacity:0;animation:lrise .55s ease forwards}
+@keyframes lrise{to{transform:translateY(0);opacity:1}}
+.l-scene .drop{transform:translateY(-30px);opacity:0;animation:ldrop .5s cubic-bezier(.3,1.3,.5,1) forwards}
+@keyframes ldrop{to{transform:translateY(0);opacity:1}}
+.l-scene .grow{transform:scale(0);transform-origin:bottom center;animation:lgrow .6s cubic-bezier(.3,1.3,.5,1) forwards}
+@keyframes lgrow{to{transform:scale(1)}}
+.l-scene .spin{transform-origin:center;animation:lspin2 2.6s linear infinite}
+@keyframes lspin2{to{transform:rotate(360deg)}}
+.l-scene .fall{animation:lfall 1.15s linear infinite}
+@keyframes lfall{0%{transform:translateY(-8px);opacity:0}25%{opacity:1}100%{transform:translateY(64px);opacity:0}}
+.l-scene .bob{animation:lbob 1.1s ease-in-out infinite}
+@keyframes lbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.l-scene .steam{opacity:0;animation:lsteam 1.4s ease-in-out infinite}
+@keyframes lsteam{0%{transform:translateY(0);opacity:0}35%{opacity:.85}100%{transform:translateY(-13px);opacity:0}}
+.l-scene .twinkle{animation:ltw 1s ease-in-out infinite}
+@keyframes ltw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+</style></head><body>
+<div id="loader"><div class="l-scene"><svg viewBox="0 0 150 112" fill="none">
+<g stroke="var(--accent)" stroke-width="4" stroke-linecap="round">
+<line x1="52" y1="34" x2="92" y2="76"/>
+<line x1="92" y1="34" x2="52" y2="76"/>
+</g>
+<circle cx="46" cy="84" r="8" stroke="var(--accent2,var(--accent))" stroke-width="4" fill="none"/>
+<circle cx="98" cy="84" r="8" stroke="var(--accent2,var(--accent))" stroke-width="4" fill="none"/>
+<path class="twinkle" d="M118 20 l2.2 5.6 5.6 2.2 -5.6 2.2 -2.2 5.6 -2.2 -5.6 -5.6 -2.2 5.6 -2.2z" fill="#ffd76a"/>
+<path class="twinkle" style="animation-delay:.35s" d="M30 16 l1.7 4.3 4.3 1.7 -4.3 1.7 -1.7 4.3 -1.7 -4.3 -4.3 -1.7 4.3 -1.7z" fill="var(--accent2,var(--accent))"/>
+<path class="twinkle" style="animation-delay:.65s" d="M126 62 l1.5 3.8 3.8 1.5 -3.8 1.5 -1.5 3.8 -1.5 -3.8 -3.8 -1.5 3.8 -1.5z" fill="#fff"/>
+</svg></div><p class="l-name">VVV Lashes</p><span class="l-tag">Extensions de cils — Longueuil</span><div class="l-bar"><i></i></div><div class="l-pct">0%</div><div class="l-dots"><i></i><i></i><i></i></div></div>
+<header><div class="wrap haut"><a class="logo" href="#"><img src="photos/logo.jpg" alt="VVV Lashes"><span><b>VVV Lashes</b><small>Extensions de cils — Longueuil</small></span></a>
+<nav><a href="#services">Services</a><a href="#apropos">À propos</a><a href="#galerie">Réalisations</a><a href="#contact">Contact</a></nav></div></header>
+<div class="hero"><div class="wrap hero-in"><div><span class="badge">Longueuil — Cils classiques, hybrides et volume</span><h1>Un regard qui <em>parle de lui-même</em></h1><p>Technicienne certifiée en extensions de cils, à Longueuil : chaque pose est adaptée à vos yeux et à votre style — naturel au quotidien ou volume assumé, vous choisissez, je m'occupe du reste.</p><ul class="points"><li>Pose classique</li>
+<li>Pose hybride</li>
+<li>Volume</li>
+<li>Remplissages</li></ul><div class="cta"><a class="btn btn-a" href="https://www.instagram.com/vvv.lashesss/" target="_blank" rel="noopener">Écrivez-nous sur Facebook</a><a class="btn btn-b" href="#contact">Demander une soumission</a></div></div><img src="photos/photo1.jpg" alt="VVV Lashes"></div></div>
+<div class="bande"><div class="wrap"><b>Pose classique</b>
+<b>Pose hybride</b>
+<b>Volume</b>
+<b>Remplissages</b></div></div>
+<section id="services"><div class="wrap"><h2>Nos services</h2><p class="sous">Des poses pour chaque style, réalisées une à une, cil par cil.</p><div class="grille"><div class="carte rev"><h3>Pose classique</h3><p>Un cil synthétique par cil naturel : un effet mascara propre et naturel, parfait au quotidien.</p></div>
+<div class="carte rev"><h3>Pose hybride</h3><p>Le mélange classique + volume : plus de densité, tout en gardant un fini doux.</p></div>
+<div class="carte rev"><h3>Pose volume</h3><p>Des éventails légers pour un regard plus intense et fourni, sans alourdir vos cils naturels.</p></div>
+<div class="carte rev"><h3>Effet wet / wispy</h3><p>La tendance du moment : des pointes définies et un fini texturé, comme un effet mascara mouillé.</p></div>
+<div class="carte rev"><h3>Remplissage (infill)</h3><p>Aux 2-3 semaines, on remplace les cils tombés et votre pose retrouve son plein effet.</p></div>
+<div class="carte rev"><h3>Retrait en douceur</h3><p>Retrait professionnel sans tirer ni abîmer vos cils naturels, avant une nouvelle pose ou une pause.</p></div></div></div></section>
+<section class="fond-alt" id="apropos"><div class="wrap apropos"><img src="photos/photo2.jpg" alt="VVV Lashes"><div><h2>À propos</h2><p>VVV Lashes, c'est une technicienne en cils certifiée, en studio maison à Longueuil : poses classiques, hybrides et volume, réalisées sur mesure pour chaque cliente.</p><p>Ici, pas de chaîne ni de rendez-vous à la chaîne : une cliente à la fois, le temps de bien faire, et un résultat qui dure.</p></div></div></section>
+<section><div class="wrap"><h2>Pourquoi nous choisir</h2><p class="sous">Ce qui fait la différence, service après service.</p><div class="grille"><div class="carte rev"><h3>Technicienne certifiée</h3><p>Une pose réalisée par une technicienne formée et certifiée, avec des produits de qualité.</p></div>
+<div class="carte rev"><h3>Studio maison à Longueuil</h3><p>Un cadre calme et personnalisé, loin des grosses chaînes : vous êtes la seule cliente du rendez-vous.</p></div>
+<div class="carte rev"><h3>Pose sur mesure</h3><p>Longueur, courbure et densité choisies selon vos yeux et vos cils naturels — jamais une pose copiée-collée.</p></div>
+<div class="carte rev"><h3>Conseils d'entretien inclus</h3><p>Vous repartez avec les bons gestes pour garder votre pose belle plus longtemps.</p></div></div></div></section>
+<section class="fond-alt" id="galerie"><div class="wrap"><h2>Nos réalisations</h2><p class="sous">Un aperçu de notre travail, sur le terrain.</p><div class="gal"><figure class="rev"><img src="photos/photo1.jpg" alt="VVV Lashes — Pose hybride, fini doux"><figcaption>Pose hybride, fini doux</figcaption></figure>
+<figure class="rev"><img src="photos/photo2.jpg" alt="VVV Lashes — Regard volume"><figcaption>Regard volume</figcaption></figure>
+<figure class="rev"><img src="photos/photo3.jpg" alt="VVV Lashes — Détail des éventails"><figcaption>Détail des éventails</figcaption></figure>
+<figure class="rev"><img src="photos/photo4.jpg" alt="VVV Lashes — Effet naturel au quotidien"><figcaption>Effet naturel au quotidien</figcaption></figure>
+<figure class="rev"><img src="photos/photo5.jpg" alt="VVV Lashes — Pose complète, regard ouvert"><figcaption>Pose complète, regard ouvert</figcaption></figure></div></div></section>
+<section><div class="wrap"><h2>Comment ça marche</h2><p class="sous">Simple, du premier contact à la fin du service.</p><div class="etapes"><div class="etape rev"><span class="num">1</span><h3>Vous écrivez en DM</h3><p>Envoyez « LASHES » en message privé sur Instagram pour réserver votre place.</p></div>
+<div class="etape rev"><span class="num">2</span><h3>On choisit votre style</h3><p>Classique, hybride ou volume : on discute de l'effet voulu et de l'état de vos cils naturels.</p></div>
+<div class="etape rev"><span class="num">3</span><h3>La pose</h3><p>Allongée, détendue, pendant que la pose est appliquée cil par cil avec précision.</p></div>
+<div class="etape rev"><span class="num">4</span><h3>Vous repartez rayonnante</h3><p>Avec vos conseils d'entretien et la date de votre prochain remplissage.</p></div></div></div></section>
+<section class="fond-alt"><div class="wrap"><h2>Nos engagements</h2><div class="grille"><div class="carte rev"><h3>Transparence</h3><p>Ce qui sera fait, dans quel ordre et dans quel délai : tout est expliqué avant le début, en mots simples.</p></div>
+<div class="carte rev"><h3>Communication directe</h3><p>Vous parlez directement à l'entreprise, du premier contact à la fin du service. Les réponses sont franches et rapides.</p></div>
+<div class="carte rev"><h3>Propreté des lieux</h3><p>Un service bien fait laisse les lieux propres. On repart en laissant votre propriété en ordre.</p></div>
+<div class="carte rev"><h3>Soin de la finition</h3><p>Le travail n'est pas terminé quand il est fait, mais quand il est bien fait — c'est dans la finition que ça se voit.</p></div></div></div></section>
+<section><div class="wrap"><h2>Conseils pratiques</h2><div class="grille"><div class="carte rev"><h3>Évitez l'eau et la vapeur 24 h après la pose</h3><p>Le temps que la colle finisse de polymériser, gardez vos cils au sec pour une tenue optimale.</p></div>
+<div class="carte rev"><h3>Brossez vos cils chaque matin</h3><p>Un petit coup de brosse propre garde les éventails en place et l'effet net.</p></div>
+<div class="carte rev"><h3>Pas de mascara sur les extensions</h3><p>Il alourdit la pose et complique le retrait — vos extensions font déjà tout le travail.</p></div></div></div></section>
+<section class="fond-alt"><div class="wrap"><h2>Zones desservies</h2><p class="sous">Studio maison situé à Longueuil, VVV Lashes accueille une clientèle de Longueuil et de toute la Rive-Sud.</p><div class="zones"><span>Longueuil</span>
+<span>Saint-Hubert</span>
+<span>Brossard</span>
+<span>Greenfield Park</span>
+<span>Saint-Lambert</span>
+<span>Boucherville</span>
+<span>Sainte-Julie</span>
+<span>Beloeil</span></div></div></section>
+<section><div class="wrap faq"><h2>Questions fréquentes</h2><details class="rev"><summary>Combien de temps dure une pose complète?</summary><p>Selon le style choisi, comptez environ 1 h 30 à 2 h pour une pose complète, et moins pour un remplissage.</p></details>
+<details class="rev"><summary>Comment réserver?</summary><p>En message privé sur Instagram : envoyez « LASHES » et on vous propose les prochaines disponibilités.</p></details>
+<details class="rev"><summary>Comment vous joindre rapidement?</summary><p>Le plus simple : en message privé sur Facebook. Décrivez votre besoin en quelques mots et on vous revient avec les prochaines étapes.</p></details>
+<details class="rev"><summary>Vous déplacez-vous dans mon secteur?</summary><p>Nous desservons principalement : Longueuil, Saint-Hubert, Brossard, Greenfield Park, Saint-Lambert, Boucherville, Sainte-Julie, Beloeil. Si votre secteur n'y figure pas, écrivez-nous quand même : selon le projet, un déplacement peut être possible.</p></details></div></section>
+<section id="contact"><div class="wrap"><div class="contact-box"><div><h2>Demandez une soumission</h2><p>Parlez-nous de votre besoin : on vous revient rapidement avec les prochaines étapes, sans pression.</p><p class="infos"><b>Facebook</b> : VVV Lashes<br><b>Secteur</b> : Longueuil</p></div>
+<div class="formulaire"><h3>Écrivez-nous</h3><p>Formulaire de démonstration — le vrai site le reliera directement à l'entreprise.</p><label>Nom</label><input type="text" placeholder="Votre nom"><label>Téléphone</label><input type="tel" placeholder="Votre téléphone"><label>Votre besoin</label><textarea rows="4" placeholder="Décrivez votre besoin en quelques mots"></textarea><a class="btn btn-a" href="https://www.instagram.com/vvv.lashesss/" target="_blank" rel="noopener">Envoyer via Facebook</a></div></div></div></section>
+<footer><div class="wrap cols"><span>VVV Lashes — Longueuil</span><span>Site de démonstration préparé pour l'entreprise.</span></div></footer>
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rev').forEach(function(el){io.observe(el)});
+</script>
+
+<script>
+(function(){var L=document.getElementById('loader');if(!L)return;var P=L.querySelector('.l-pct');var t0=null;
+function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1500);if(P)P.textContent=Math.round(p*100)+'%';
+if(p<1){requestAnimationFrame(step)}else{setTimeout(function(){L.classList.add('hide')},180)}}
+window.addEventListener('load',function(){requestAnimationFrame(step)});
+setTimeout(function(){L.classList.add('hide')},3200);})();
+</script>
+
+</body></html>
