@@ -920,10 +920,45 @@ header {
 .l-dots i:nth-child(2){animation-delay:.15s}
 .l-dots i:nth-child(3){animation-delay:.3s}
 @keyframes lbounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-7px);opacity:1}}
+
+/* ===== LOADER THÉMATIQUE (standard Joey 2026-12-26 soir) ===== */
+.l-scene{width:150px;height:112px;display:flex;align-items:flex-end;justify-content:center;animation:lpop .5s cubic-bezier(.2,1.4,.4,1) both}
+.l-scene svg{width:150px;height:112px;overflow:visible}
+.l-scene .draw{stroke-dasharray:300;stroke-dashoffset:300;animation:ldraw 1.3s .1s ease forwards}
+@keyframes ldraw{to{stroke-dashoffset:0}}
+.l-scene .rise{transform:translateY(26px);opacity:0;animation:lrise .55s ease forwards}
+@keyframes lrise{to{transform:translateY(0);opacity:1}}
+.l-scene .drop{transform:translateY(-30px);opacity:0;animation:ldrop .5s cubic-bezier(.3,1.3,.5,1) forwards}
+@keyframes ldrop{to{transform:translateY(0);opacity:1}}
+.l-scene .grow{transform:scale(0);transform-origin:bottom center;animation:lgrow .6s cubic-bezier(.3,1.3,.5,1) forwards}
+@keyframes lgrow{to{transform:scale(1)}}
+.l-scene .spin{transform-origin:center;animation:lspin2 2.6s linear infinite}
+@keyframes lspin2{to{transform:rotate(360deg)}}
+.l-scene .fall{animation:lfall 1.15s linear infinite}
+@keyframes lfall{0%{transform:translateY(-8px);opacity:0}25%{opacity:1}100%{transform:translateY(64px);opacity:0}}
+.l-scene .bob{animation:lbob 1.1s ease-in-out infinite}
+@keyframes lbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.l-scene .steam{opacity:0;animation:lsteam 1.4s ease-in-out infinite}
+@keyframes lsteam{0%{transform:translateY(0);opacity:0}35%{opacity:.85}100%{transform:translateY(-13px);opacity:0}}
+.l-scene .twinkle{animation:ltw 1s ease-in-out infinite}
+@keyframes ltw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
 </style>
 </head>
 <body>
-<div id="loader"><div class="l-rings"><i class="ring r1"></i><i class="ring r2"></i><img src="photos/logo.jpg" alt="Namjay Plâtrage"></div><p class="l-name">Namjay Plâtrage</p><span class="l-tag">Plâtrage — tirage de joints</span><div class="l-bar"><i></i></div><div class="l-pct">0%</div><div class="l-dots"><i></i><i></i><i></i></div></div>
+<div id="loader"><div class="l-scene"><svg viewBox="0 0 150 112" fill="none">
+<line x1="14" y1="102" x2="136" y2="102" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+<g fill="var(--accent)">
+<rect class="rise" style="animation-delay:.05s" x="30" y="90" width="28" height="11" rx="2"/>
+<rect class="rise" style="animation-delay:.2s" x="61" y="90" width="28" height="11" rx="2" opacity=".8"/>
+<rect class="rise" style="animation-delay:.35s" x="92" y="90" width="28" height="11" rx="2" opacity=".65"/>
+<rect class="rise" style="animation-delay:.5s" x="45" y="77" width="28" height="11" rx="2" opacity=".9"/>
+<rect class="rise" style="animation-delay:.65s" x="76" y="77" width="28" height="11" rx="2" opacity=".75"/>
+<rect class="rise" style="animation-delay:.8s" x="30" y="64" width="28" height="11" rx="2" opacity=".85"/>
+<rect class="rise" style="animation-delay:.95s" x="61" y="64" width="28" height="11" rx="2"/>
+<rect class="drop" style="animation-delay:1.15s" x="76" y="51" width="28" height="11" rx="2" fill="var(--accent2,var(--accent))"/>
+</g>
+<path class="bob" d="M112 34 l14 6 -14 6 -3 -6 z" fill="var(--accent2,var(--accent))"/>
+</svg></div><p class="l-name">Namjay Plâtrage</p><span class="l-tag">Plâtrage — tirage de joints</span><div class="l-bar"><i></i></div><div class="l-pct">0%</div><div class="l-dots"><i></i><i></i><i></i></div></div>
 <header><div class="header-in">
 <img class="logo" src="photos/logo.jpg" alt="Namjay Plâtrage">
 <div class="header-txt"><b>Namjay Plâtrage</b><span>Plâtrage — tirage de joints</span></div>
