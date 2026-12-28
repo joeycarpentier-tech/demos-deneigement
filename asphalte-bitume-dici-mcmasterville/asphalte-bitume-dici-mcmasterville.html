@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asphalte Bitume D'ici — Scellant d'asphalte, réparation d'entrées et déneigement à McMasterville</title><meta name="description" content="Asphalte Bitume D'ici, rue Bernard-Pilon à McMasterville : scellant d'asphalte au bitume, réparation de fissures, resurfaçage d'entrées, stationnements résidentiels et déneigement résidentiel. (514) 562-6635.">
+<style>:root{--fonce:#17181a;--accent:#e39a2d;--accent2:#c9cdd4;--fond:#f5f4f1;--suraccent:#17181a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#24262a;background:var(--fond);line-height:1.65}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+img{max-width:100%;display:block}
+a{text-decoration:none}
+#loader{position:fixed;inset:0;background:var(--fonce);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s;padding:20px;text-align:center}
+#loader.hide{opacity:0;pointer-events:none}
+.l-rings{position:relative;width:118px;height:118px;display:flex;align-items:center;justify-content:center;animation:lpop .7s cubic-bezier(.2,1.4,.4,1) both}
+.l-rings img{width:88px;height:88px;border-radius:14px;object-fit:cover;border:3px solid var(--accent);position:relative;z-index:2;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.l-rings .ring{position:absolute;border-radius:50%;inset:0}
+.l-rings .r1{border:2px dashed color-mix(in srgb,var(--accent) 75%,#fff);animation:lspin 5s linear infinite}
+.l-rings .r2{border:2px solid color-mix(in srgb,var(--accent) 55%,transparent);animation:lpulse 1.8s ease-out infinite}
+@keyframes lpop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes lspin{to{transform:rotate(360deg)}}
+@keyframes lpulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@keyframes lup{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
+#loader .l-name{color:#fff;font-weight:800;letter-spacing:1px;font-size:19px;margin:0;animation:lup .6s .25s ease both}
+#loader .l-tag{color:var(--accent2);font-size:13px;letter-spacing:2px;text-transform:uppercase;animation:lup .6s .4s ease both}
+.l-bar{width:230px;height:6px;background:rgba(255,255,255,.16);border-radius:6px;overflow:hidden;animation:lup .6s .6s ease both}
+.l-bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#fff));background-size:200% 100%;animation:lcharge 1.5s .15s cubic-bezier(.3,.7,.4,1) forwards,lshimmer 1s linear infinite}
+@keyframes lcharge{to{width:100%}}
+@keyframes lshimmer{to{background-position:-200% 0}}
+.l-pct{color:#fff;font-weight:800;font-size:14px;letter-spacing:2px;min-height:18px}
+.l-dots{display:flex;gap:7px;animation:lup .6s .75s ease both}
+.l-dots i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:ldot 1s ease-in-out infinite}
+.l-dots i:nth-child(2){animation-delay:.18s}
+.l-dots i:nth-child(3){animation-delay:.36s}
+@keyframes ldot{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-5px);opacity:1}}
+header{position:sticky;top:0;z-index:50;background:var(--fonce);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;color:#fff}
+.logo img{width:46px;height:46px;border-radius:8px;object-fit:cover;border:2px solid var(--accent)}
+.logo b{font-size:18px;line-height:1.15;display:block}
+.logo small{color:var(--accent2);letter-spacing:2px;font-size:11px;text-transform:uppercase}
+nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+nav a{color:#e8eaed;font-size:14px;font-weight:600}
+nav a:hover{color:var(--accent)}
+.tel-top{background:var(--accent);padding:10px 16px;border-radius:30px;font-weight:800;color:var(--suraccent)!important}
+.hero{background:var(--fonce);color:#fff}
+.hero-in{min-height:88vh;padding:64px 0 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.badge{display:inline-block;background:rgba(255,255,255,.07);border:1px solid var(--accent);color:#f3cd8d;padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,5.4vw,50px);line-height:1.12;margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:#cfd3da;font-size:17px;max-width:540px;margin-bottom:26px}
+.points{list-style:none;margin-bottom:28px}
+.points li{padding:5px 0 5px 26px;position:relative;color:#e8eaed;font-size:15px}
+.points li::before{content:"";position:absolute;left:0;top:13px;width:12px;height:3px;background:var(--accent);border-radius:2px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent;cursor:pointer}
+.btn-a{background:var(--accent);color:var(--suraccent)}
+.btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.hero img{border-radius:14px;width:100%;height:420px;object-fit:cover}
+.bande{background:var(--accent);color:var(--suraccent)}
+.bande .wrap{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;padding:16px 0;font-weight:800;font-size:14px;letter-spacing:.4px}
+section{padding:64px 0}
+.fond-alt{background:#eceae5}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.2;margin-bottom:14px}
+.sous{color:#5a5e66;max-width:720px;margin-bottom:34px;font-size:16px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.carte{background:#fff;border-radius:12px;padding:24px;box-shadow:0 4px 16px rgba(20,20,25,.07);border-top:4px solid var(--accent)}
+.carte h3{font-size:17px;margin-bottom:8px}
+.carte p{color:#5a5e66;font-size:15px}
+.apropos{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center}
+.apropos img{border-radius:14px;width:100%;height:380px;object-fit:cover}
+.apropos p{color:#43464d;margin-bottom:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.gal figure{border-radius:12px;overflow:hidden;position:relative;background:#222}
+.gal img{width:100%;height:240px;object-fit:cover}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;color:#fff;font-size:13.5px;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:etape}
+.etape{background:#fff;border-radius:12px;padding:24px;box-shadow:0 4px 16px rgba(20,20,25,.07)}
+.etape::before{counter-increment:etape;content:counter(etape);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--fonce);color:var(--accent);font-weight:800;font-size:17px;margin-bottom:12px}
+.etape h3{font-size:16.5px;margin-bottom:7px}
+.etape p{color:#5a5e66;font-size:14.5px}
+details.rev{background:#fff;border-radius:10px;padding:16px 20px;margin-bottom:12px;box-shadow:0 3px 12px rgba(20,20,25,.06)}
+details.rev summary{font-weight:700;cursor:pointer;font-size:16px}
+details.rev p{color:#5a5e66;margin-top:8px;font-size:15px}
+.contact-box{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;background:var(--fonce);color:#fff;border-radius:16px;padding:38px}
+.contact-box p{color:#cfd3da;margin-bottom:14px}
+.contact-box .infos{line-height:2;color:#e8eaed}
+.contact-box .infos a{color:var(--accent);font-weight:700}
+.formulaire{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:24px}
+.formulaire h3{margin-bottom:6px;font-size:18px}
+.formulaire p{font-size:13.5px;margin-bottom:14px}
+.formulaire label{display:block;font-size:13px;font-weight:700;letter-spacing:.5px;margin:12px 0 5px;color:#e8eaed}
+.formulaire input,.formulaire textarea{width:100%;padding:11px 13px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:14.5px}
+.formulaire input::placeholder,.formulaire textarea::placeholder{color:#9aa0a9}
+.formulaire .btn{margin-top:18px;width:100%;text-align:center}
+footer{background:#101114;color:#9aa0a9;padding:26px 0;font-size:13.5px}
+footer .cols{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.rev{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rev.vu{opacity:1;transform:none}
+@media(max-width:820px){.hero-in{grid-template-columns:1fr;min-height:0}.hero img{height:300px}.apropos{grid-template-columns:1fr}.apropos img{height:280px}.contact-box{grid-template-columns:1fr;padding:26px}nav{display:none}}
+
+/* ===== LOADER THÉMATIQUE (standard Joey 2026-12-26 soir) ===== */
+.l-scene{width:150px;height:112px;display:flex;align-items:flex-end;justify-content:center;animation:lpop .5s cubic-bezier(.2,1.4,.4,1) both}
+.l-scene svg{width:150px;height:112px;overflow:visible}
+.l-scene .draw{stroke-dasharray:300;stroke-dashoffset:300;animation:ldraw 1.3s .1s ease forwards}
+@keyframes ldraw{to{stroke-dashoffset:0}}
+.l-scene .rise{transform:translateY(26px);opacity:0;animation:lrise .55s ease forwards}
+@keyframes lrise{to{transform:translateY(0);opacity:1}}
+.l-scene .drop{transform:translateY(-30px);opacity:0;animation:ldrop .5s cubic-bezier(.3,1.3,.5,1) forwards}
+@keyframes ldrop{to{transform:translateY(0);opacity:1}}
+.l-scene .grow{transform:scale(0);transform-origin:bottom center;animation:lgrow .6s cubic-bezier(.3,1.3,.5,1) forwards}
+@keyframes lgrow{to{transform:scale(1)}}
+.l-scene .spin{transform-origin:center;animation:lspin2 2.6s linear infinite}
+@keyframes lspin2{to{transform:rotate(360deg)}}
+.l-scene .fall{animation:lfall 1.15s linear infinite}
+@keyframes lfall{0%{transform:translateY(-8px);opacity:0}25%{opacity:1}100%{transform:translateY(64px);opacity:0}}
+.l-scene .bob{animation:lbob 1.1s ease-in-out infinite}
+@keyframes lbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.l-scene .steam{opacity:0;animation:lsteam 1.4s ease-in-out infinite}
+@keyframes lsteam{0%{transform:translateY(0);opacity:0}35%{opacity:.85}100%{transform:translateY(-13px);opacity:0}}
+.l-scene .roll{animation:lroll 1.7s ease-in-out infinite}
+@keyframes lroll{0%,100%{transform:translateX(0)}50%{transform:translateX(44px)}}
+.l-scene .band{transform:scaleX(.18);transform-origin:left center;animation:lband 1.7s ease-in-out infinite}
+@keyframes lband{0%,100%{transform:scaleX(.18)}50%{transform:scaleX(1)}}
+.l-scene .twinkle{animation:ltw 1s ease-in-out infinite}
+@keyframes ltw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+</style></head>
+<body>
+<div id="loader"><div class="l-scene"><svg viewBox="0 0 150 112" fill="none">
+<path d="M8 102 H142" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+<rect x="14" y="84" width="122" height="16" rx="3" fill="#23272e"/>
+<line class="draw" x1="20" y1="92" x2="130" y2="92" stroke="#ffd76a" stroke-width="3" stroke-dasharray="10 8"/>
+<g class="bob">
+<circle cx="52" cy="72" r="13" fill="var(--accent)"/>
+<circle cx="52" cy="72" r="5" fill="#23272e"/>
+<rect x="60" y="52" width="26" height="14" rx="3" fill="var(--accent2,var(--accent))"/>
+<rect x="80" y="40" width="6" height="14" fill="var(--accent2,var(--accent))"/>
+</g>
+</svg></div><p class="l-name">Asphalte Bitume D'ici</p><span class="l-tag">Scellant d'asphalte — McMasterville</span><div class="l-bar"><i></i></div><div class="l-pct">0%</div><div class="l-dots"><i></i><i></i><i></i></div></div>
+<header><div class="wrap haut"><a class="logo" href="#"><img src="photos/logo.jpg" alt="Logo Asphalte Bitume D'ici"><span><b>Asphalte Bitume D'ici</b><small>McMasterville</small></span></a>
+<nav><a href="#services">Services</a><a href="#apropos">À propos</a><a href="#galerie">Réalisations</a><a href="#processus">Processus</a><a href="#faq">FAQ</a><a class="tel-top" href="tel:+15145626635">(514) 562-6635</a></nav></div></header>
+<div class="hero"><div class="wrap hero-in"><div><span class="badge">McMasterville — Vallée-du-Richelieu</span><h1>Une entrée noire comme neuve, <em>protégée pour vrai</em></h1><p>Le soleil, l'eau et les gels-dégels finissent par griser et craqueler n'importe quel asphalte. Asphalte Bitume D'ici redonne à votre entrée son noir profond et la scelle contre ce qui l'abîme, avec un scellant au bitume appliqué comme il se doit.</p><ul class="points"><li>Scellant d'asphalte au bitume</li><li>Réparation de fissures et patchage</li><li>Déneigement résidentiel l'hiver</li></ul>
+<div class="cta"><a class="btn btn-a" href="#contact">Demander une soumission</a><a class="btn btn-b" href="#galerie">Voir nos chantiers</a></div></div>
+<img src="photos/photo1.jpg" alt="Entrée résidentielle fraîchement scellée au bitume, fini noir uniforme"></div></div>
+<div class="bande"><div class="wrap"><span>Scellant au bitume</span><span>Réparation de fissures</span><span>Resurfaçage d'entrées</span><span>Stationnements</span><span>Déneigement résidentiel</span></div></div>
+<section id="services"><div class="wrap"><h2>Nos services</h2><p class="sous">De l'entretien annuel au resurfaçage complet, on s'occupe de votre asphalte du printemps à l'automne — et de votre déneigement quand l'hiver arrive.</p>
+<div class="grille">
+<div class="carte rev"><h3>Scellant d'asphalte au bitume</h3><p>Application d'un scellant au bitume qui nourrit et protège la surface : l'asphalte retrouve son noir d'origine et résiste mieux à l'eau, au sel et aux rayons du soleil.</p></div>
+<div class="carte rev"><h3>Réparation et patchage de fissures</h3><p>Les fissures sont nettoyées puis remplies avant qu'elles ne s'élargissent. Un petit patch fait à temps évite souvent une réparation beaucoup plus coûteuse.</p></div>
+<div class="carte rev"><h3>Resurfaçage d'entrées</h3><p>Quand la surface est fatiguée mais que la base est encore bonne, le resurfaçage redonne une entrée droite, uniforme et facile d'entretien pour des années.</p></div>
+<div class="carte rev"><h3>Stationnements résidentiels et petits commerciaux</h3><p>Cours de multilogements, petites entreprises et commerces de quartier : on entretient et on scelle vos surfaces de stationnement sans nuire à vos activités.</p></div>
+<div class="carte rev"><h3>Déneigement résidentiel</h3><p>L'hiver, la même équipe déneige votre entrée et vos accès. Un contrat de saison, un passage fiable après chaque bordée, sans avoir à y penser.</p></div>
+<div class="carte rev"><h3>Préparation et nettoyage de surface</h3><p>Balayage, soufflage et lavage des bords avant chaque application : un scellant tient seulement aussi bien que la surface sur laquelle on l'applique.</p></div>
+</div></div></section>
+<section class="fond-alt" id="apropos"><div class="wrap apropos"><img src="photos/photo4.jpg" alt="Application de scellant sur une entrée résidentielle à McMasterville"><div><h2>À propos</h2><p>Asphalte Bitume D'ici est une entreprise d'ici, basée sur la rue Bernard-Pilon à McMasterville. On travaille dans les entrées et les stationnements de la Vallée-du-Richelieu, un chantier à la fois, avec le souci du fini propre : des bords droits, un scellant égal partout et un terrain laissé propre en repartant.</p><p>Notre créneau, c'est l'entretien intelligent : sceller et réparer au bon moment pour prolonger la vie de votre asphalte au lieu de le remplacer au complet. Et quand l'hiver arrive, on reste dans le coin avec le déneigement résidentiel pour nos clients.</p><p>Les photos de cette page viennent de nos propres chantiers — c'est ce résultat-là qui vous attend.</p></div></div></section>
+<section><div class="wrap"><h2>Pourquoi faire sceller votre asphalte</h2><p class="sous">Un scellant, ce n'est pas juste une question de look. C'est la différence entre une entrée qui dure et une entrée qui se dégrade un peu plus chaque hiver.</p>
+<div class="grille">
+<div class="carte rev"><h3>Contre l'eau et le gel</h3><p>L'eau qui entre dans les microfissures gèle, prend de l'expansion et fait éclater la surface. Le scellant bloque cette infiltration avant qu'elle ne fasse des dégâts.</p></div>
+<div class="carte rev"><h3>Contre le soleil et l'oxydation</h3><p>Les rayons UV assèchent le bitume et le rendent gris et cassant. Le scellant au bitume réhydrate la surface et lui redonne sa souplesse.</p></div>
+<div class="carte rev"><h3>Un fini noir uniforme</h3><p>Une entrée fraîchement scellée change l'allure de toute la façade. C'est le coup d'œil que vos voisins remarquent en passant.</p></div>
+<div class="carte rev"><h3>Moins cher que remplacer</h3><p>Entretenir régulièrement coûte une fraction du prix d'une nouvelle entrée. On vous dit franchement quand un resurfaçage suffit — et quand ça ne vaut plus la peine.</p></div>
+</div></div></section>
+<section class="fond-alt" id="galerie"><div class="wrap"><h2>Réalisations récentes</h2><p class="sous">Des chantiers réels, photographiés sur place dans la région.</p>
+<div class="gal">
+<figure class="rev"><img src="photos/photo1.jpg" alt="Entrée résidentielle scellée, fini noir uniforme"><figcaption>Scellant au bitume — entrée résidentielle</figcaption></figure>
+<figure class="rev"><img src="photos/photo2.jpg" alt="Réparation d'une section d'asphalte endommagée"><figcaption>Réparation et patchage</figcaption></figure>
+<figure class="rev"><img src="photos/photo3.jpg" alt="Travaux d'asphalte en cours sur une entrée"><figcaption>Chantier en cours</figcaption></figure>
+<figure class="rev"><img src="photos/photo4.jpg" alt="Application de scellant au rouleau sur une entrée"><figcaption>Application du scellant</figcaption></figure>
+<figure class="rev"><img src="photos/photo5.jpg" alt="Résultat final d'une entrée resurfacée et scellée"><figcaption>Résultat final — entrée comme neuve</figcaption></figure>
+</div></div></section>
+<section id="processus"><div class="wrap"><h2>Comment ça se passe</h2><p class="sous">Quatre étapes, pas de surprises : vous savez ce qu'on fait, quand on le fait et ce que ça donne.</p>
+<div class="etapes">
+<div class="etape rev"><h3>Évaluation sur place</h3><p>On passe voir votre entrée ou votre stationnement, on regarde l'état de la surface et des fissures, puis on vous remet une soumission claire.</p></div>
+<div class="etape rev"><h3>Préparation de la surface</h3><p>Balayage complet, nettoyage des bords et des fissures, patchage au besoin. C'est l'étape qui fait toute la différence sur la durée du résultat.</p></div>
+<div class="etape rev"><h3>Application du scellant</h3><p>Le scellant au bitume est appliqué en couche uniforme, avec des bords nets le long du pavé, du trottoir et du garage.</p></div>
+<div class="etape rev"><h3>Séchage et retour</h3><p>On vous indique le temps de séchage à respecter avant de rouler dessus, et on laisse le chantier propre, comme si on n'était jamais passé — sauf pour l'entrée.</p></div>
+</div></div></section>
+<section class="fond-alt"><div class="wrap"><h2>Zones desservies</h2><p class="sous">Basés à McMasterville, on se déplace dans toute la Vallée-du-Richelieu et les environs pour le scellant, les réparations et le déneigement résidentiel.</p>
+<div class="grille">
+<div class="carte rev"><h3>McMasterville et Beloeil</h3><p>Notre secteur principal : entrées résidentielles, cours et petits stationnements, du Vieux-Beloeil aux nouveaux quartiers.</p></div>
+<div class="carte rev"><h3>Mont-Saint-Hilaire et Saint-Basile-le-Grand</h3><p>Au pied de la montagne comme dans les quartiers résidentiels, on entretient les entrées saison après saison.</p></div>
+<div class="carte rev"><h3>Sainte-Julie et Saint-Bruno-de-Montarville</h3><p>Scellant, resurfaçage et déneigement pour les résidences de Sainte-Julie, Saint-Bruno et des environs.</p></div>
+</div></div></section>
+<section id="faq"><div class="wrap"><h2>Questions fréquentes</h2>
+<details class="rev"><summary>À quelle fréquence faut-il faire sceller son entrée?</summary><p>En général, aux deux ou trois ans selon l'usure et l'exposition au soleil. Si votre asphalte commence à griser et que de petites fissures apparaissent, c'est le bon moment d'appeler.</p></details>
+<details class="rev"><summary>Combien de temps avant de pouvoir rouler sur l'entrée?</summary><p>On vous donne le délai exact selon la météo du jour du chantier. En règle générale, il faut laisser le scellant bien sécher avant d'y stationner un véhicule — on vous l'indique avant de partir.</p></details>
+<details class="rev"><summary>Est-ce que vous réparez les grosses fissures et les nids-de-poule?</summary><p>Oui : les fissures sont remplies et les sections affaissées ou brisées sont patchées avant le scellant. Si la base est trop endommagée, on vous le dit et on vous propose la bonne solution, comme un resurfaçage.</p></details>
+<details class="rev"><summary>Le déneigement, ça fonctionne comment?</summary><p>C'est un contrat pour la saison hivernale : on déneige votre entrée et vos accès après les bordées, dans le secteur de McMasterville et des environs. Les places sont limitées, mieux vaut réserver avant l'automne.</p></details>
+<details class="rev"><summary>Comment obtenir une soumission?</summary><p>Par téléphone au (514) 562-6635, par courriel à asphaltebitumedici@gmail.com ou en message privé sur notre page Facebook. On passe évaluer la surface et on vous remet le prix sans engagement.</p></details>
+</div></section>
+<section id="contact"><div class="wrap"><div class="contact-box"><div><h2>Votre entrée mérite mieux qu'un asphalte gris</h2><p>Appelez-nous ou écrivez-nous : on évalue votre surface, on vous dit franchement ce qu'elle a besoin et on vous remet une soumission claire.</p><p class="infos"><b>Adresse</b> : rue Bernard-Pilon, McMasterville QC J3G 1L6<br><b>Téléphone</b> : <a href="tel:+15145626635">(514) 562-6635</a><br><b>Courriel</b> : <a href="mailto:asphaltebitumedici@gmail.com">asphaltebitumedici@gmail.com</a><br><b>Facebook</b> : Asphalte Bitume D'ici<br><b>Services</b> : scellant au bitume, réparation de fissures, resurfaçage, stationnements, déneigement</p></div>
+<div class="formulaire"><h3>Demande de soumission</h3><p>Formulaire de démonstration — le vrai site le reliera directement à l'entreprise.</p><label>Nom</label><input type="text" placeholder="Votre nom"><label>Téléphone</label><input type="text" placeholder="Votre numéro"><label>Service souhaité</label><input type="text" placeholder="Ex. : scellant pour une entrée double"><label>Détails sur votre surface</label><textarea rows="4" placeholder="Dimensions approximatives, état de l'asphalte, fissures..."></textarea><a class="btn btn-a" href="https://www.facebook.com/profile.php?id=61589006219111" target="_blank" rel="noopener">Envoyer la demande</a></div></div></div></section>
+<footer><div class="wrap cols"><span>Asphalte Bitume D'ici — rue Bernard-Pilon, McMasterville — (514) 562-6635</span><span>Site de démonstration préparé pour l'entreprise.</span></div></footer>
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rev').forEach(function(el){io.observe(el)});
+</script>
+<script>
+(function(){var L=document.getElementById('loader');if(!L)return;var P=L.querySelector('.l-pct');var t0=null;
+function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1500);if(P)P.textContent=Math.round(p*100)+'%';
+if(p<1){requestAnimationFrame(step)}else{setTimeout(function(){L.classList.add('hide')},180)}}
+window.addEventListener('load',function(){requestAnimationFrame(step)});
+setTimeout(function(){L.classList.add('hide')},3200);})();
+</script>
+</body></html>
