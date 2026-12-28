@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encre Addicte Tattoo — Tatouage black and grey à Granby</title><meta name="description" content="Encre Addicte Tattoo, artiste tatoueur Menard dans la région de Granby : tatouage black and grey sur mesure, grandes pièces, lettrage, cover-up et retouches. Sur rendez-vous seulement, via Instagram.">
+<style>:root{--fonce:#0b0b0d;--accent:#a7a7b1;--accent2:#e6e6eb;--fond:#121214;--carte:#1a1a1e;--ligne:#2d2d33;--suraccent:#0b0b0d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#d9d9de;background:var(--fond);line-height:1.65}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+img{max-width:100%;display:block}
+a{text-decoration:none}
+#loader{position:fixed;inset:0;background:var(--fonce);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s;padding:20px;text-align:center}
+#loader.hide{opacity:0;pointer-events:none}
+#loader p{color:#fff;font-weight:800;letter-spacing:1px;font-size:17px}
+#loader span{color:var(--accent2);font-size:12px;letter-spacing:3px;text-transform:uppercase}
+.barre{width:170px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--accent);animation:charge 1.1s forwards}
+@keyframes charge{to{width:100%}}
+header{position:sticky;top:0;z-index:50;background:var(--fonce);box-shadow:0 4px 18px rgba(0,0,0,.5);border-bottom:1px solid var(--ligne)}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:13px;color:#fff}
+.logo-mark{width:48px;height:48px;border:2px solid var(--accent);outline:1px solid var(--ligne);outline-offset:3px;display:flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:700;letter-spacing:1px;color:var(--accent2);flex:none}
+.logo b{font-size:19px;line-height:1.15;display:block;font-family:Georgia,'Times New Roman',serif;letter-spacing:3px;text-transform:uppercase}
+.logo small{color:var(--accent);letter-spacing:3px;font-size:10px;text-transform:uppercase}
+nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+nav a{color:#cfcfd6;font-size:14px;font-weight:600}
+nav a:hover{color:#fff}
+.tel-top{background:var(--accent2);padding:10px 16px;border-radius:30px;font-weight:800;color:var(--suraccent)!important}
+.hero{background:var(--fonce);color:#fff}
+.hero-in{min-height:88vh;padding:64px 0 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.badge{display:inline-block;background:rgba(255,255,255,.06);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,5.4vw,50px);line-height:1.12;margin-bottom:16px;font-family:Georgia,'Times New Roman',serif;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:#c6c6cd;font-size:17px;max-width:540px;margin-bottom:26px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent;cursor:pointer}
+.btn-a{background:var(--accent2);color:var(--suraccent)}
+.btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.hero img{border-radius:14px;width:100%;height:420px;object-fit:cover;border:1px solid var(--ligne)}
+section{padding:64px 0}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:10px;color:#f2f2f4;font-family:Georgia,'Times New Roman',serif}
+.sous{color:#9d9da6;max-width:660px;margin-bottom:30px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.carte{background:var(--carte);border:1px solid var(--ligne);border-radius:12px;padding:24px 20px}
+.carte h3{font-size:17px;margin-bottom:8px;color:#f2f2f4}
+.carte p{font-size:15px;color:#a9a9b2}
+.fond-alt{background:#17171a}
+.apropos{display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center}
+.apropos img{border-radius:14px;width:100%;height:340px;object-fit:cover;border:1px solid var(--ligne)}
+.apropos p{color:#a9a9b2;margin-bottom:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.gal figure{border-radius:12px;overflow:hidden;background:var(--carte);border:1px solid var(--ligne)}
+.gal img{width:100%;height:280px;object-fit:cover}
+.gal figcaption{padding:10px 14px;font-size:14px;font-weight:600;color:#e6e6eb}
+.bande{background:#0b0b0d;color:#e6e6eb;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
+.bande .wrap{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;padding:26px 0}
+.bande b{font-size:15px;letter-spacing:2px;text-transform:uppercase;font-family:Georgia,'Times New Roman',serif}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.etape{background:var(--carte);border:1px solid var(--ligne);border-radius:12px;padding:24px 20px;position:relative}
+.etape .num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--accent2);color:var(--suraccent);font-weight:800;margin-bottom:12px}
+.etape h3{font-size:16px;margin-bottom:8px;color:#f2f2f4}
+.etape p{font-size:15px;color:#a9a9b2}
+.zones{display:flex;gap:10px;flex-wrap:wrap}
+.zones span{background:var(--carte);border:1px solid var(--ligne);border-radius:30px;padding:9px 18px;font-size:14px;font-weight:600;color:#e6e6eb}
+.points{list-style:none;margin:0 0 26px;display:grid;gap:9px}
+.points li{color:#d5d5da;font-size:15px;padding-left:22px;position:relative}
+.points li:before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.faq details{background:var(--carte);border:1px solid var(--ligne);border-radius:12px;padding:18px 20px;margin-bottom:12px}
+.faq summary{font-weight:700;color:#f2f2f4;cursor:pointer;font-size:16px}
+.faq details p{margin-top:10px;color:#a9a9b2;font-size:15px}
+.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:34px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start;border:1px solid var(--ligne)}
+.contact-box h2{color:#fff}
+.contact-box p{color:#c6c6cd}
+.contact-box .infos{font-size:16px;line-height:2}
+.contact-box .infos b{color:var(--accent2)}
+.contact-box .infos a{color:#fff;text-decoration:underline}
+.formulaire{background:#1a1a1e;border:1px solid var(--ligne);border-radius:12px;padding:22px;color:#d9d9de}
+.formulaire h3{color:#f2f2f4;margin-bottom:6px;font-size:17px}
+.formulaire p{color:#9d9da6;font-size:13px;margin-bottom:14px}
+.formulaire label{display:block;font-size:13px;font-weight:700;margin-bottom:4px;color:#e6e6eb}
+.formulaire input,.formulaire textarea{width:100%;border:1px solid var(--ligne);border-radius:8px;padding:11px 12px;font-size:15px;margin-bottom:14px;font-family:inherit;background:#101012;color:#eee}
+.formulaire .btn{width:100%;text-align:center}
+footer{background:var(--fonce);color:#8f8f98;padding:28px 0;font-size:14px;border-top:1px solid var(--ligne)}
+footer .cols{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+.rev{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.rev.vu{opacity:1;transform:none}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 0 36px;min-height:0}.hero img{height:250px}.contact-box{grid-template-columns:1fr}.apropos{grid-template-columns:1fr}nav a{font-size:13px}section{padding:46px 0}}
+
+/* ===== LOADER ANIMÉ (standard Joey 2026-12-26) ===== */
+#loader{background:radial-gradient(1200px 700px at 50% 38%,color-mix(in srgb,var(--accent) 20%,var(--fonce)),var(--fonce) 62%);overflow:hidden}
+#loader::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 40%,rgba(255,255,255,.05) 50%,transparent 60% 100%);animation:lspin 7s linear infinite}
+#loader.hide{opacity:0;transform:translateY(-100%);transition:transform .65s cubic-bezier(.7,0,.3,1),opacity .65s}
+.l-rings{position:relative;width:118px;height:118px;display:flex;align-items:center;justify-content:center;animation:lpop .7s cubic-bezier(.2,1.4,.4,1) both}
+.l-rings .mono{font-family:Georgia,'Times New Roman',serif;font-size:34px;font-weight:700;letter-spacing:2px;color:var(--accent2);position:relative;z-index:2;text-shadow:0 10px 34px rgba(0,0,0,.6)}
+.l-rings .ring{position:absolute;border-radius:50%;inset:0}
+.l-rings .r1{border:2px dashed color-mix(in srgb,var(--accent) 75%,#fff);animation:lspin 5s linear infinite}
+.l-rings .r2{border:2px solid color-mix(in srgb,var(--accent) 55%,transparent);animation:lpulse 1.8s ease-out infinite}
+@keyframes lspin{to{transform:rotate(360deg)}}
+@keyframes lpulse{0%{transform:scale(.86);opacity:.9}100%{transform:scale(1.28);opacity:0}}
+@keyframes lpop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+#loader .l-name{color:#fff;font-weight:800;letter-spacing:2px;font-size:19px;margin:0;animation:lup .6s .25s ease both;font-family:Georgia,'Times New Roman',serif;text-transform:uppercase}
+#loader .l-tag{color:var(--accent2,var(--accent));font-size:12px;letter-spacing:3px;text-transform:uppercase;animation:lup .6s .45s ease both}
+@keyframes lup{0%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.l-bar{width:230px;height:6px;background:rgba(255,255,255,.16);border-radius:6px;overflow:hidden;animation:lup .6s .6s ease both}
+.l-bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#fff));background-size:200% 100%;animation:lcharge 1.5s .15s cubic-bezier(.3,.7,.4,1) forwards,lshimmer 1s linear infinite}
+@keyframes lcharge{to{width:100%}}
+@keyframes lshimmer{0%{background-position:0 0}100%{background-position:200% 0}}
+.l-pct{color:#fff;font-weight:800;font-size:14px;letter-spacing:2px;min-height:18px}
+.l-dots{display:flex;gap:7px}
+.l-dots i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:lbounce 1s infinite}
+.l-dots i:nth-child(2){animation-delay:.15s}
+.l-dots i:nth-child(3){animation-delay:.3s}
+@keyframes lbounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-7px);opacity:1}}
+
+/* ===== LOADER THÉMATIQUE (standard Joey 2026-12-26 soir) ===== */
+.l-scene{width:150px;height:112px;display:flex;align-items:flex-end;justify-content:center;animation:lpop .5s cubic-bezier(.2,1.4,.4,1) both}
+.l-scene svg{width:150px;height:112px;overflow:visible}
+.l-scene .draw{stroke-dasharray:300;stroke-dashoffset:300;animation:ldraw 1.3s .1s ease forwards}
+@keyframes ldraw{to{stroke-dashoffset:0}}
+.l-scene .rise{transform:translateY(26px);opacity:0;animation:lrise .55s ease forwards}
+@keyframes lrise{to{transform:translateY(0);opacity:1}}
+.l-scene .drop{transform:translateY(-30px);opacity:0;animation:ldrop .5s cubic-bezier(.3,1.3,.5,1) forwards}
+@keyframes ldrop{to{transform:translateY(0);opacity:1}}
+.l-scene .grow{transform:scale(0);transform-origin:bottom center;animation:lgrow .6s cubic-bezier(.3,1.3,.5,1) forwards}
+@keyframes lgrow{to{transform:scale(1)}}
+.l-scene .spin{transform-origin:center;animation:lspin2 2.6s linear infinite}
+@keyframes lspin2{to{transform:rotate(360deg)}}
+.l-scene .fall{animation:lfall 1.15s linear infinite}
+@keyframes lfall{0%{transform:translateY(-8px);opacity:0}25%{opacity:1}100%{transform:translateY(64px);opacity:0}}
+.l-scene .bob{animation:lbob 1.1s ease-in-out infinite}
+@keyframes lbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.l-scene .steam{opacity:0;animation:lsteam 1.4s ease-in-out infinite}
+@keyframes lsteam{0%{transform:translateY(0);opacity:0}35%{opacity:.85}100%{transform:translateY(-13px);opacity:0}}
+.l-scene .roll{animation:lroll 1.7s ease-in-out infinite}
+@keyframes lroll{0%,100%{transform:translateX(0)}50%{transform:translateX(44px)}}
+.l-scene .band{transform:scaleX(.18);transform-origin:left center;animation:lband 1.7s ease-in-out infinite}
+@keyframes lband{0%,100%{transform:scaleX(.18)}50%{transform:scaleX(1)}}
+.l-scene .twinkle{animation:ltw 1s ease-in-out infinite}
+@keyframes ltw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+</style></head><body>
+<div id="loader"><div class="l-scene"><svg viewBox="0 0 150 112" fill="none">
+<rect class="draw" x="40" y="16" width="70" height="80" rx="10" stroke="var(--accent)" stroke-width="4"/>
+<circle class="grow" style="animation-delay:.7s" cx="75" cy="48" r="10" fill="var(--accent2,var(--accent))"/>
+<line class="draw" x1="58" y1="76" x2="92" y2="76" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" style="animation-delay:.3s"/>
+<circle class="twinkle" cx="122" cy="26" r="3" fill="var(--accent)"/>
+<circle class="twinkle" style="animation-delay:.5s" cx="28" cy="84" r="2.6" fill="var(--accent2,var(--accent))"/>
+</svg></div><p class="l-name">Encre Addicte Tattoo</p><span class="l-tag">Black and grey — Granby</span><div class="l-bar"><i></i></div><div class="l-pct">0%</div><div class="l-dots"><i></i><i></i><i></i></div></div>
+<header><div class="wrap haut"><a class="logo" href="#"><span class="logo-mark">EA</span><span><b>Encre Addicte</b><small>Tattoo — Black and Grey</small></span></a>
+<nav><a href="#services">Services</a><a href="#apropos">L'artiste</a><a href="#galerie">Galerie</a><a href="#contact">Rendez-vous</a><a class="tel-top" href="https://www.instagram.com/encreaddictetattoo/" target="_blank" rel="noopener">Écrire sur Instagram</a></nav></div></header>
+<div class="hero"><div class="wrap hero-in"><div><span class="badge">Région de Granby — Sur rendez-vous seulement</span><h1>Le black and grey, <em>signé à l'encre pour la vie</em></h1><p>Encre Addicte Tattoo, c'est le travail de Menard, artiste tatoueur de la région de Granby spécialisé dans le noir et gris : des pièces sur mesure, pensées avec vous, dessinées pour vous, et réalisées avec la patience que demande un tatouage qui traverse les années sans perdre son caractère.</p><ul class="points"><li>Black and grey sur mesure, du petit motif à la manche complète</li>
+<li>Cover-up : une deuxième vie pour un ancien tatouage</li>
+<li>Matériel stérile à usage unique, sans exception</li>
+<li>Consultation et dessin personnalisé avant chaque projet</li>
+<li>Rendez-vous seulement — un client à la fois, sans presse</li></ul><div class="cta"><a class="btn btn-a" href="https://www.instagram.com/encreaddictetattoo/" target="_blank" rel="noopener">Discuter de mon projet</a><a class="btn btn-b" href="#galerie">Voir les pièces</a></div></div><img src="photos/photo1.jpg" alt="Tatouage black and grey par Encre Addicte Tattoo"></div></div>
+<div class="bande"><div class="wrap"><b>Black and grey</b>
+<b>Sur mesure</b>
+<b>Grandes pièces</b>
+<b>Lettrage</b>
+<b>Cover-up</b>
+<b>Retouches</b></div></div>
+<section id="services"><div class="wrap"><h2>Services</h2><p class="sous">Un seul style, maîtrisé à fond : le noir et gris. Chaque projet commence par une conversation et un dessin fait pour votre corps, pas un motif pris dans un catalogue.</p><div class="grille"><div class="carte rev"><h3>Black and grey sur mesure</h3><p>Le cœur du métier : portraits, pièces réalistes, motifs symboliques ou compositions originales, travaillés en dégradés de gris qui tiennent bien dans le temps. Votre idée devient un dessin unique, ajusté à l'endroit du corps où il vivra.</p></div>
+<div class="carte rev"><h3>Grandes pièces et manches complètes</h3><p>Dos, bras complet, jambe, torse : les grands projets se construisent en plusieurs séances, avec un plan d'ensemble dès le départ. On avance section par section, en gardant une composition cohérente du début à la fin.</p></div>
+<div class="carte rev"><h3>Pièces fines et lettrage</h3><p>Une date, un nom, une phrase qui compte : le lettrage et les petites pièces fines demandent une main stable et un œil pour le détail. Calligraphie choisie avec vous, tracé net, et un rendu qui reste lisible avec les années.</p></div>
+<div class="carte rev"><h3>Cover-up — recouvrement</h3><p>Un ancien tatouage que vous ne voulez plus voir? Le cover-up le transforme en une pièce dont vous serez fier. On étudie ce qui existe, on vous dit honnêtement ce qui est possible, et on dessine par-dessus en conséquence.</p></div>
+<div class="carte rev"><h3>Retouches</h3><p>Une ligne qui a pâli, un gris qui a perdu de sa profondeur : une retouche redonne son éclat à une pièce existante, qu'elle vienne d'ici ou d'ailleurs. On évalue l'état du tatouage avant de vous proposer quoi que ce soit.</p></div>
+<div class="carte rev"><h3>Consultation et dessin personnalisé</h3><p>Chaque projet sérieux commence par là : on discute de votre idée, de l'emplacement et de la taille, puis le dessin est préparé pour vous. Vous voyez la proposition avant la séance — aucune surprise le jour venu.</p></div></div></div></section>
+<section class="fond-alt" id="apropos"><div class="wrap apropos"><img src="photos/photo2.jpg" alt="Pièce black and grey en cours de réalisation"><div><h2>L'artiste — Menard</h2><p>Derrière Encre Addicte Tattoo, il y a Menard, artiste tatoueur solo de la région de Granby. Travailler seul, c'est un choix : chaque client est reçu un à un, chaque dessin est préparé à la main pour la personne qui va le porter, et chaque séance se déroule sans presse.</p><p>Sa signature, c'est le black and grey : les dégradés, les ombres et les contrastes qui donnent aux pièces leur profondeur. Un bon tatouage noir et gris ne se juge pas seulement le jour où il est fait — il se juge cinq ou dix ans plus tard. C'est pour ça que la préparation, le choix des valeurs de gris et le temps pris en séance comptent autant que le dessin lui-même.</p><p>Que ce soit votre premier tatouage ou le dixième, le processus reste le même : écoute, honnêteté sur ce qui est réalisable, et un travail soigné du premier trait à la dernière retouche de gris.</p></div></div></section>
+<section><div class="wrap"><h2>Pourquoi Encre Addicte</h2><p class="sous">Un tatouage, c'est permanent. L'expérience autour devrait être à la hauteur.</p><div class="grille"><div class="carte rev"><h3>Hygiène irréprochable</h3><p>Matériel stérile à usage unique, surfaces désinfectées entre chaque client, gants et protections à chaque étape. Ce qui touche votre peau est neuf ou stérilisé — sans exception, sans raccourci.</p></div>
+<div class="carte rev"><h3>Sur rendez-vous seulement</h3><p>Pas de file d'attente, pas de séance bâclée entre deux clients. Votre plage horaire est la vôtre : on prend le temps qu'il faut pour le placement, les ajustements de dernière minute et le travail lui-même.</p></div>
+<div class="carte rev"><h3>Accompagnement avant et après</h3><p>Avant : une vraie consultation pour valider l'idée, la taille et l'emplacement. Après : des conseils de soins clairs pour la guérison, et un suivi si une question ou une retouche se présente une fois la pièce guérie.</p></div></div></div></section>
+<section class="fond-alt" id="galerie"><div class="wrap"><h2>Pièces récentes</h2><p class="sous">Un aperçu du travail de Menard en black and grey. Pour voir les pièces au fil des semaines, suivez le compte Instagram.</p><div class="gal"><figure class="rev"><img src="photos/photo1.jpg" alt="Tatouage black and grey — pièce 1"><figcaption>Black and grey sur mesure</figcaption></figure>
+<figure class="rev"><img src="photos/photo2.jpg" alt="Tatouage black and grey — pièce 2"><figcaption>Dégradés et contrastes</figcaption></figure>
+<figure class="rev"><img src="photos/photo3.jpg" alt="Tatouage black and grey — pièce 3"><figcaption>Travail de précision</figcaption></figure>
+<figure class="rev"><img src="photos/photo4.jpg" alt="Tatouage black and grey — pièce 4"><figcaption>Pièce personnalisée</figcaption></figure></div></div></section>
+<section><div class="wrap"><h2>Le processus</h2><p class="sous">D'une idée à une pièce guérie : voici comment se déroule un projet, étape par étape.</p><div class="etapes"><div class="etape rev"><span class="num">1</span><h3>Consultation</h3><p>Écrivez sur Instagram avec votre idée, l'emplacement envisagé et des images de référence si vous en avez. On discute de ce qui est possible, de la taille réaliste et du nombre de séances à prévoir.</p></div>
+<div class="etape rev"><span class="num">2</span><h3>Le dessin</h3><p>Menard prépare un dessin personnalisé à partir de vos références. Vous le voyez avant la séance et les ajustements se font à cette étape — le jour du tatouage, tout est déjà décidé.</p></div>
+<div class="etape rev"><span class="num">3</span><h3>La séance</h3><p>Placement du transfert, validation avec vous devant le miroir, puis le travail commence. Pauses au besoin, ambiance détendue, et aucun autre client en même temps : la séance est entièrement à vous.</p></div>
+<div class="etape rev"><span class="num">4</span><h3>Les soins après tatouage</h3><p>Vous repartez avec des instructions claires : nettoyage, hydratation, quoi éviter pendant la guérison. Une question en cours de route? Un message suffit — et une fois guérie, la pièce peut être évaluée pour une retouche au besoin.</p></div></div></div></section>
+<section class="fond-alt"><div class="wrap"><h2>Secteur desservi</h2><p class="sous">Basé dans la région de Granby, Encre Addicte Tattoo reçoit des clients de toute la Haute-Yamaska et des environs. Les rendez-vous se prennent à l'avance via Instagram.</p><div class="zones"><span>Granby</span>
+<span>Bromont</span>
+<span>Cowansville</span>
+<span>Waterloo</span>
+<span>Shefford</span>
+<span>Roxton Pond</span>
+<span>Saint-Hyacinthe</span>
+<span>Magog</span></div></div></section>
+<section><div class="wrap faq"><h2>Questions fréquentes</h2><details class="rev"><summary>Est-ce que ça fait mal?</summary><p>Honnêtement : oui, un peu — mais c'est très supportable pour la plupart des gens, et ça varie selon l'emplacement. Les zones près des os ou à la peau fine sont plus sensibles. Les séances sont ponctuées de pauses au besoin, et on y va à votre rythme.</p></details>
+<details class="rev"><summary>Comment prendre soin de mon tatouage après la séance?</summary><p>Vous repartez avec des instructions précises : garder la zone propre, laver en douceur, hydrater légèrement et éviter le soleil, la baignade et les frottements pendant la guérison. La règle d'or : ne grattez pas, laissez les petites peaux partir d'elles-mêmes — c'est ce qui protège les dégradés.</p></details>
+<details class="rev"><summary>Les retouches sont-elles possibles?</summary><p>Oui. Une fois la pièce complètement guérie, on peut évaluer si une retouche est nécessaire — une ligne à renfoncer, un gris à raviver. Écrivez sur Instagram avec une photo de la pièce guérie et on regardera ça ensemble.</p></details>
+<details class="rev"><summary>Quel est l'âge minimum?</summary><p>18 ans. Aucune exception : une pièce d'identité peut être demandée. Un tatouage, c'est pour la vie — ça vaut la peine d'attendre d'en avoir vraiment le droit et la certitude.</p></details>
+<details class="rev"><summary>Je veux recouvrir un ancien tatouage, c'est possible?</summary><p>Souvent, oui. Le cover-up dépend de la taille, de la noirceur et de l'âge de l'ancien tatouage. Envoyez une photo claire de la pièce actuelle sur Instagram : vous aurez une réponse honnête sur ce qui est réalisable avant tout engagement.</p></details>
+<details class="rev"><summary>Comment réserver une consultation?</summary><p>Tout passe par Instagram : écrivez à @encreaddictetattoo avec votre idée, l'emplacement, la taille approximative et vos références. C'est aussi là que se prennent les rendez-vous, selon les disponibilités.</p></details></div></section>
+<section id="contact"><div class="wrap"><div class="contact-box"><div><h2>Un projet en tête?</h2><p>Une première pièce, une manche qui commence, un ancien tatouage à recouvrir? La première étape est simple : écrivez à Menard sur Instagram avec votre idée. Vous aurez une réponse franche sur ce qui est possible, sans pression.</p><p class="infos"><b>Instagram</b> : <a href="https://www.instagram.com/encreaddictetattoo/" target="_blank" rel="noopener">@encreaddictetattoo</a><br><b>Style</b> : black and grey, sur mesure<br><b>Secteur</b> : Granby et environs<br><b>Rendez-vous</b> : sur réservation seulement</p></div>
+<div class="formulaire"><h3>Décrire mon projet</h3><p>Formulaire de démonstration — le vrai site le reliera directement à l'artiste. En attendant, tout se passe sur Instagram.</p><label>Nom</label><input type="text" placeholder="Votre nom"><label>Idée et emplacement</label><input type="text" placeholder="Ex. : avant-bras, motif floral en noir et gris"><label>Votre projet en détail</label><textarea rows="4" placeholder="Taille approximative, références, premier tatouage ou cover-up..."></textarea><a class="btn btn-a" href="https://www.instagram.com/encreaddictetattoo/" target="_blank" rel="noopener">Envoyer via Instagram</a></div></div></div></section>
+<footer><div class="wrap cols"><span>Encre Addicte Tattoo — Black and grey, région de Granby — @encreaddictetattoo</span><span>Site de démonstration préparé pour l'entreprise.</span></div></footer>
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rev').forEach(function(el){io.observe(el)});
+</script>
+
+<script>
+(function(){var L=document.getElementById('loader');if(!L)return;var P=L.querySelector('.l-pct');var t0=null;
+function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1500);if(P)P.textContent=Math.round(p*100)+'%';
+if(p<1){requestAnimationFrame(step)}else{setTimeout(function(){L.classList.add('hide')},180)}}
+window.addEventListener('load',function(){requestAnimationFrame(step)});
+setTimeout(function(){L.classList.add('hide')},3200);})();
+</script>
+
+</body></html>
