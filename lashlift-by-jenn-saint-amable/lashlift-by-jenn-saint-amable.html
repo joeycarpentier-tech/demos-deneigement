@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lashlift by Jenn — Lash lift coréen et brow lamination à Saint-Amable</title><meta name="description" content="Lashlift by Jenn : lash lift coréen, brow lamination, mapping, épilation et teinture de sourcils à Saint-Amable, sur la Rive-Sud. Technicienne certifiée. Réservation par message Instagram @lashliftbyjenn.">
+<style>:root{--fonce:#46323a;--accent:#b76e79;--accent2:#e3bfa5;--fond:#faf5f1;--suraccent:#ffffff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#43323a;background:var(--fond);line-height:1.65}
+h1,h2,.logo b{font-family:Georgia,'Times New Roman',serif;font-weight:600}
+.wrap{width:calc(100% - 40px);max-width:1120px;margin:0 auto}
+img{max-width:100%;display:block}
+a{text-decoration:none}
+#loader{position:fixed;inset:0;background:var(--fonce);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s;padding:20px;text-align:center}
+#loader.hide{opacity:0;pointer-events:none}
+#loader p{color:#fff;font-weight:800;letter-spacing:1px;font-size:17px}
+#loader span{color:var(--accent2);font-size:12px;letter-spacing:3px;text-transform:uppercase}
+header{position:sticky;top:0;z-index:50;background:var(--fonce);box-shadow:0 4px 18px rgba(0,0,0,.22)}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;color:#fff}
+.logo .mono{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:2px solid var(--accent);color:var(--accent2);font-weight:800;font-size:15px;letter-spacing:.5px;background:rgba(255,255,255,.05);font-family:Georgia,serif}
+.logo b{font-size:20px;line-height:1.15;display:block;letter-spacing:.3px}
+.logo small{color:var(--accent2);letter-spacing:2px;font-size:11px;text-transform:uppercase}
+nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+nav a{color:#f3e3dc;font-size:14px;font-weight:600}
+nav a:hover{color:var(--accent2)}
+.ig-top{background:var(--accent);padding:10px 16px;border-radius:30px;font-weight:800;color:var(--suraccent)!important}
+.hero{background:var(--fonce);color:#fff}
+.hero-in{min-height:88vh;padding:64px 0 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--accent);color:var(--accent2);padding:6px 14px;border-radius:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:16px;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,5.4vw,50px);line-height:1.12;margin-bottom:16px}
+.hero h1 em{font-style:italic;color:var(--accent2)}
+.hero p{color:#eedae2;font-size:17px;max-width:540px;margin-bottom:26px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:32px;font-weight:800;font-size:15px;border:2px solid transparent;cursor:pointer}
+.btn-a{background:var(--accent);color:var(--suraccent)}
+.btn-b{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.hero img{border-radius:14px;width:100%;height:420px;object-fit:cover}
+section{padding:64px 0}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:10px;color:var(--fonce)}
+.sous{color:#7a5f68;max-width:660px;margin-bottom:30px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.carte{background:#fff;border:1px solid #e8d5d8;border-radius:12px;padding:24px 20px}
+.carte h3{font-size:17px;margin-bottom:8px;color:var(--fonce)}
+.carte p{font-size:15px;color:#6d545e}
+.fond-alt{background:#fff}
+.apropos{display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center}
+.apropos img{border-radius:14px;width:100%;height:340px;object-fit:cover}
+.apropos p{color:#6d545e;margin-bottom:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.gal figure{border-radius:12px;overflow:hidden;background:#fff;border:1px solid #e8d5d8}
+.gal img{width:100%;height:300px;object-fit:cover}
+.gal figcaption{padding:10px 14px;font-size:14px;font-weight:600;color:var(--fonce)}
+.bande{background:var(--accent);color:var(--suraccent)}
+.bande .wrap{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;padding:26px 0}
+.bande b{font-size:16px}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.etape{background:#fff;border:1px solid #e8d5d8;border-radius:12px;padding:24px 20px;position:relative}
+.etape .num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--suraccent);font-weight:800;margin-bottom:12px}
+.etape h3{font-size:16px;margin-bottom:8px;color:var(--fonce)}
+.etape p{font-size:15px;color:#6d545e}
+.zones{display:flex;gap:10px;flex-wrap:wrap}
+.zones span{background:#fff;border:1px solid #e8d5d8;border-radius:30px;padding:9px 18px;font-size:14px;font-weight:600;color:var(--fonce)}
+.points{list-style:none;margin:0 0 26px;display:grid;gap:9px}
+.points li{color:#f0dde2;font-size:15px;padding-left:22px;position:relative}
+.points li:before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.faq details{background:#fff;border:1px solid #e8d5d8;border-radius:12px;padding:18px 20px;margin-bottom:12px}
+.faq summary{font-weight:700;color:var(--fonce);cursor:pointer;font-size:16px}
+.faq details p{margin-top:10px;color:#6d545e;font-size:15px}
+.contact-box{background:var(--fonce);color:#fff;border-radius:14px;padding:34px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+.contact-box h2{color:#fff}
+.contact-box p{color:#eedae2}
+.contact-box .infos{font-size:16px;line-height:2}
+.contact-box .infos b{color:var(--accent2)}
+.contact-box .infos a{color:#fff;text-decoration:underline}
+.rdv{background:#fff;border-radius:12px;padding:22px;color:#43323a;text-align:center}
+.rdv h3{color:var(--fonce);margin-bottom:6px;font-size:17px}
+.rdv p{color:#7a5f68;font-size:14px;margin-bottom:16px}
+.rdv .btn{width:100%;text-align:center}
+footer{background:var(--fonce);color:#cbb3ba;padding:28px 0;font-size:14px;margin-top:0}
+footer .cols{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+.rev{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.rev.vu{opacity:1;transform:none}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:40px 0 36px;min-height:0}.hero img{height:250px}.contact-box{grid-template-columns:1fr}.apropos{grid-template-columns:1fr}nav a{font-size:13px}section{padding:46px 0}}
+
+/* ===== LOADER ANIMÉ (standard Joey 2026-12-26) ===== */
+#loader{background:radial-gradient(1200px 700px at 50% 38%,color-mix(in srgb,var(--accent) 22%,var(--fonce)),var(--fonce) 62%);overflow:hidden}
+#loader::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 40%,rgba(255,255,255,.05) 50%,transparent 60% 100%);animation:lspin 7s linear infinite}
+#loader.hide{opacity:0;transform:translateY(-100%);transition:transform .65s cubic-bezier(.7,0,.3,1),opacity .65s}
+.l-rings{position:relative;width:118px;height:118px;display:flex;align-items:center;justify-content:center;animation:lpop .7s cubic-bezier(.2,1.4,.4,1) both}
+.l-rings .l-mono{position:relative;z-index:2;color:#fff;font-weight:800;font-size:24px;letter-spacing:.5px}
+.l-rings .ring{position:absolute;border-radius:50%;inset:0}
+.l-rings .r1{border:2px dashed color-mix(in srgb,var(--accent) 75%,#fff);animation:lspin 5s linear infinite}
+.l-rings .r2{border:2px solid color-mix(in srgb,var(--accent) 55%,transparent);animation:lpulse 1.8s ease-out infinite}
+@keyframes lspin{to{transform:rotate(360deg)}}
+@keyframes lpulse{0%{transform:scale(.86);opacity:.9}100%{transform:scale(1.28);opacity:0}}
+@keyframes lpop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+#loader .l-name{color:#fff;font-weight:800;letter-spacing:1px;font-size:19px;margin:0;animation:lup .6s .25s ease both}
+#loader .l-tag{color:var(--accent2,var(--accent));font-size:12px;letter-spacing:3px;text-transform:uppercase;animation:lup .6s .45s ease both}
+@keyframes lup{0%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.l-bar{width:230px;height:6px;background:rgba(255,255,255,.16);border-radius:6px;overflow:hidden;animation:lup .6s .6s ease both}
+.l-bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#fff));background-size:200% 100%;animation:lcharge 1.5s .15s cubic-bezier(.3,.7,.4,1) forwards,lshimmer 1s linear infinite}
+@keyframes lcharge{to{width:100%}}
+@keyframes lshimmer{0%{background-position:0 0}100%{background-position:200% 0}}
+.l-pct{color:#fff;font-weight:800;font-size:14px;letter-spacing:2px;min-height:18px}
+.l-dots{display:flex;gap:7px}
+.l-dots i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:lbounce 1s infinite}
+.l-dots i:nth-child(2){animation-delay:.15s}
+.l-dots i:nth-child(3){animation-delay:.3s}
+@keyframes lbounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-7px);opacity:1}}
+
+/* ===== LOADER THÉMATIQUE (standard Joey 2026-12-26 soir) ===== */
+.l-scene{width:150px;height:112px;display:flex;align-items:flex-end;justify-content:center;animation:lpop .5s cubic-bezier(.2,1.4,.4,1) both}
+.l-scene svg{width:150px;height:112px;overflow:visible}
+.l-scene .draw{stroke-dasharray:300;stroke-dashoffset:300;animation:ldraw 1.3s .1s ease forwards}
+@keyframes ldraw{to{stroke-dashoffset:0}}
+.l-scene .rise{transform:translateY(26px);opacity:0;animation:lrise .55s ease forwards}
+@keyframes lrise{to{transform:translateY(0);opacity:1}}
+.l-scene .drop{transform:translateY(-30px);opacity:0;animation:ldrop .5s cubic-bezier(.3,1.3,.5,1) forwards}
+@keyframes ldrop{to{transform:translateY(0);opacity:1}}
+.l-scene .grow{transform:scale(0);transform-origin:bottom center;animation:lgrow .6s cubic-bezier(.3,1.3,.5,1) forwards}
+@keyframes lgrow{to{transform:scale(1)}}
+.l-scene .spin{transform-origin:center;animation:lspin2 2.6s linear infinite}
+@keyframes lspin2{to{transform:rotate(360deg)}}
+.l-scene .fall{animation:lfall 1.15s linear infinite}
+@keyframes lfall{0%{transform:translateY(-8px);opacity:0}25%{opacity:1}100%{transform:translateY(64px);opacity:0}}
+.l-scene .bob{animation:lbob 1.1s ease-in-out infinite}
+@keyframes lbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.l-scene .steam{opacity:0;animation:lsteam 1.4s ease-in-out infinite}
+@keyframes lsteam{0%{transform:translateY(0);opacity:0}35%{opacity:.85}100%{transform:translateY(-13px);opacity:0}}
+.l-scene .roll{animation:lroll 1.7s ease-in-out infinite}
+@keyframes lroll{0%,100%{transform:translateX(0)}50%{transform:translateX(44px)}}
+.l-scene .band{transform:scaleX(.18);transform-origin:left center;animation:lband 1.7s ease-in-out infinite}
+@keyframes lband{0%,100%{transform:scaleX(.18)}50%{transform:scaleX(1)}}
+.l-scene .twinkle{animation:ltw 1s ease-in-out infinite}
+@keyframes ltw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+</style></head><body>
+<div id="loader"><div class="l-scene"><svg viewBox="0 0 150 112" fill="none">
+<g stroke="var(--accent)" stroke-width="4" stroke-linecap="round">
+<line x1="52" y1="34" x2="92" y2="76"/>
+<line x1="92" y1="34" x2="52" y2="76"/>
+</g>
+<circle cx="46" cy="84" r="8" stroke="var(--accent2,var(--accent))" stroke-width="4" fill="none"/>
+<circle cx="98" cy="84" r="8" stroke="var(--accent2,var(--accent))" stroke-width="4" fill="none"/>
+<path class="twinkle" d="M118 20 l2.2 5.6 5.6 2.2 -5.6 2.2 -2.2 5.6 -2.2 -5.6 -5.6 -2.2 5.6 -2.2z" fill="#ffd76a"/>
+<path class="twinkle" style="animation-delay:.35s" d="M30 16 l1.7 4.3 4.3 1.7 -4.3 1.7 -1.7 4.3 -1.7 -4.3 -4.3 -1.7 4.3 -1.7z" fill="var(--accent2,var(--accent))"/>
+<path class="twinkle" style="animation-delay:.65s" d="M126 62 l1.5 3.8 3.8 1.5 -3.8 1.5 -1.5 3.8 -1.5 -3.8 -3.8 -1.5 3.8 -1.5z" fill="#fff"/>
+</svg></div><p class="l-name">Lashlift by Jenn</p><span class="l-tag">Lash lift coréen — Brow lamination</span><div class="l-bar"><i></i></div><div class="l-pct">0%</div><div class="l-dots"><i></i><i></i><i></i></div></div>
+<header><div class="wrap haut"><a class="logo" href="#"><span class="mono">LJ</span><span><b>Lashlift by Jenn</b><small>Saint-Amable — Rive-Sud</small></span></a>
+<nav><a href="#services">Services</a><a href="#apropos">À propos</a><a href="#galerie">En images</a><a href="#contact">Contact</a><a class="ig-top" href="https://www.instagram.com/lashliftbyjenn" target="_blank" rel="noopener">Réserver en DM</a></nav></div></header>
+<div class="hero"><div class="wrap hero-in"><div><span class="badge">Technicienne certifiée</span><h1>Un regard <em>naturellement relevé</em>, dès le réveil</h1><p>Lashlift by Jenn, c'est le lash lift coréen et la brow lamination offerts à Saint-Amable, sur la Rive-Sud. Vos propres cils, recourbés et définis ; vos sourcils, structurés et disciplinés — sans extensions, sans entretien compliqué, juste votre regard, en mieux.</p><ul class="points"><li>Lash lift coréen : courbure élégante et tenue durable</li>
+<li>Brow lamination : des sourcils fournis et en place</li>
+<li>Mapping personnalisé selon votre œil et votre visage</li>
+<li>Épilation et teinture des sourcils (brow tint)</li>
+<li>Réservation simple, par message Instagram</li></ul><div class="cta"><a class="btn btn-a" href="https://www.instagram.com/lashliftbyjenn" target="_blank" rel="noopener">Écrire à Jenn sur Instagram</a><a class="btn btn-b" href="#services">Voir les services</a></div></div><img src="photos/photo1.jpg" alt="Résultat de lash lift réalisé par Lashlift by Jenn"></div></div>
+<div class="bande"><div class="wrap"><b>Lash lift coréen</b>
+<b>Brow lamination</b>
+<b>Mapping</b>
+<b>Épilation des sourcils</b>
+<b>Brow tint</b>
+<b>Saint-Amable</b></div></div>
+<section id="services"><div class="wrap"><h2>Les services</h2><p class="sous">Des soins du regard pensés pour sublimer ce que vous avez déjà : vos cils naturels, vos sourcils naturels — travaillés avec précision, un visage à la fois.</p><div class="grille"><div class="carte rev"><h3>Lash lift coréen</h3><p>Le rehaussement de cils à la coréenne travaille vos cils naturels pour leur donner une belle courbure, de la racine à la pointe. Le regard s'ouvre, les cils paraissent plus longs — sans extensions et sans recourbe-cils au quotidien. C'est le soin signature de la maison.</p></div>
+<div class="carte rev"><h3>Brow lamination</h3><p>La lamination discipline les poils du sourcil et les fixe dans la direction souhaitée : l'effet est plus fourni, plus structuré, comme brossé vers le haut. Idéale pour les sourcils rebelles, clairsemés ou qui ne tiennent pas en place.</p></div>
+<div class="carte rev"><h3>Mapping personnalisé</h3><p>Avant chaque soin, le mapping trace la forme idéale de vos sourcils et la courbure adaptée à vos cils, selon la forme de votre œil et de votre visage. Rien n'est laissé au hasard : le résultat est dessiné pour vous, pas copié d'un modèle.</p></div>
+<div class="carte rev"><h3>Épilation des sourcils</h3><p>Une ligne nette fait toute la différence. L'épilation des sourcils nettoie et précise le tracé défini au mapping, pour un cadre du regard propre qui met les yeux en valeur — sans agresser la peau délicate du contour de l'œil.</p></div>
+<div class="carte rev"><h3>Brow tint — teinture des sourcils</h3><p>La teinture colore les poils, y compris les plus fins et les plus pâles qu'on ne voit presque pas. Le sourcil gagne en densité et en définition, et le regard en intensité. Le complément parfait de la lamination.</p></div>
+<div class="carte rev"><h3>Combo cils + sourcils</h3><p>Le duo complet en un seul rendez-vous : lash lift coréen pour les cils, lamination et teinture pour les sourcils. Vous repartez avec un regard entièrement redéfini, harmonieux de haut en bas — et une routine du matin drôlement simplifiée.</p></div></div></div></section>
+<section class="fond-alt" id="apropos"><div class="wrap apropos"><img src="photos/photo2.jpg" alt="Soin des cils et des sourcils par Jenn, technicienne certifiée"><div><h2>À propos</h2><p>Derrière Lashlift by Jenn, il y a Jenn — technicienne certifiée, passionnée du regard, installée à Saint-Amable. Sa spécialité : le lash lift coréen, une technique reconnue pour la beauté de sa courbure et la qualité de sa tenue, travaillée avec des produits coréens choisis pour le soin du cil naturel.</p><p>Chaque rendez-vous commence par l'écoute et le mapping : comprendre la forme de votre œil, l'état de vos cils et de vos sourcils, et le résultat que vous avez en tête. Le but n'est pas de transformer votre visage, mais de révéler ce qu'il a déjà de plus beau — un regard frais, ouvert, naturel, qui tient semaine après semaine sans que vous ayez à y penser.</p></div></div></section>
+<section><div class="wrap"><h2>Pourquoi choisir Lashlift by Jenn</h2><p class="sous">Quatre raisons de confier votre regard à Jenn.</p><div class="grille"><div class="carte rev"><h3>Technicienne certifiée</h3><p>Vos cils et vos sourcils sont confiés à une technicienne formée et certifiée, qui maîtrise les protocoles du lash lift coréen et de la brow lamination, étape par étape.</p></div>
+<div class="carte rev"><h3>Produits coréens</h3><p>La technique coréenne mise sur la qualité des produits et le respect du cil naturel : on recourbe et on définit, sans alourdir ni fragiliser inutilement vos cils.</p></div>
+<div class="carte rev"><h3>Naturel, sans extensions</h3><p>Pas de faux cils, pas de colle au quotidien, pas de remplissages à prévoir : le soin travaille vos cils et vos sourcils naturels, pour un résultat qui reste le vôtre.</p></div>
+<div class="carte rev"><h3>Entretien facile</h3><p>Après le soin, la routine reste simple : quelques précautions au début, puis vous profitez du résultat. Au réveil, le regard est déjà fait — le mascara devient optionnel.</p></div></div></div></section>
+<section class="fond-alt" id="galerie"><div class="wrap"><h2>Le regard en images</h2><p class="sous">Des photos réelles des soins de Lashlift by Jenn, telles que publiées par Jenn sur son Instagram.</p><div class="gal"><figure class="rev"><img src="photos/photo1.jpg" alt="Lash lift coréen — résultat"><figcaption>Lash lift coréen</figcaption></figure>
+<figure class="rev"><img src="photos/photo2.jpg" alt="Soin des cils et des sourcils en cours"><figcaption>Le soin, en douceur</figcaption></figure>
+<figure class="rev"><img src="photos/photo3.jpg" alt="Sourcils structurés après lamination"><figcaption>Brow lamination</figcaption></figure></div></div></section>
+<section><div class="wrap"><h2>Comment se déroule un rendez-vous</h2><p class="sous">Trois étapes, en toute douceur.</p><div class="etapes"><div class="etape rev"><span class="num">1</span><h3>Consultation et mapping</h3><p>On discute du résultat souhaité, puis le mapping dessine la courbure de vos cils et la forme de vos sourcils, adaptées à votre œil et à votre visage.</p></div>
+<div class="etape rev"><span class="num">2</span><h3>La pose</h3><p>Installez-vous confortablement, fermez les yeux et relaxez : Jenn applique le soin étape par étape, que ce soit le lash lift, la lamination, l'épilation ou la teinture.</p></div>
+<div class="etape rev"><span class="num">3</span><h3>Le résultat et les conseils</h3><p>Vous découvrez votre nouveau regard, et Jenn vous explique les conseils d'entretien simples pour garder le résultat beau le plus longtemps possible.</p></div></div></div></section>
+<section class="fond-alt"><div class="wrap"><h2>Zones desservies</h2><p class="sous">Lashlift by Jenn est basée à Saint-Amable et accueille une clientèle de partout sur la Rive-Sud. Si vous êtes dans le coin, votre prochain rendez-vous beauté est peut-être plus près que vous pensez.</p><div class="zones"><span>Saint-Amable</span>
+<span>Boucherville</span>
+<span>Sainte-Julie</span>
+<span>Varennes</span>
+<span>Saint-Bruno-de-Montarville</span>
+<span>Beloeil</span>
+<span>Et les environs de la Rive-Sud</span></div></div></section>
+<section><div class="wrap faq"><h2>Questions fréquentes</h2><details class="rev"><summary>Combien de temps dure le soin?</summary><p>Prévoyez un vrai moment pour vous : le rendez-vous comprend la consultation, le mapping et la pose complète du soin, sans presse. Le combo cils + sourcils demande un peu plus de temps qu'un soin seul — Jenn vous le précisera au moment de la réservation en DM.</p></details>
+<details class="rev"><summary>Combien de temps le résultat tient-il?</summary><p>Le lash lift et la brow lamination suivent le cycle naturel de vos cils et de vos poils : le résultat se compte en semaines et s'estompe graduellement, à mesure que les cils se renouvellent. Un nouveau soin peut ensuite être refait pour retrouver la courbure et la structure.</p></details>
+<details class="rev"><summary>Quel entretien faut-il prévoir après?</summary><p>L'entretien est simple : il suffit d'éviter l'eau, la vapeur et les produits gras sur la zone traitée pendant les premières 24 heures, le temps que le soin se fixe bien. Jenn vous remet les conseils adaptés à votre soin à la fin du rendez-vous.</p></details>
+<details class="rev"><summary>Le lash lift coréen, c'est pour qui?</summary><p>Pour toutes celles et ceux qui trouvent leurs cils trop droits, trop tournés vers le bas ou peu visibles, et qui veulent un regard plus ouvert sans passer aux extensions. C'est aussi une belle option si vos sourcils sont rebelles ou clairsemés : la lamination et le brow tint leur redonnent structure et densité.</p></details>
+<details class="rev"><summary>Puis-je me maquiller après le soin?</summary><p>Après les premières 24 heures, oui — et vous verrez que le maquillage devient souvent optionnel : beaucoup de clientes laissent le mascara de côté, leurs cils recourbés suffisant à ouvrir le regard. Pour les sourcils laminés, un simple brossage le matin les remet en place.</p></details>
+<details class="rev"><summary>Comment réserver mon rendez-vous?</summary><p>Directement sur Instagram : écrivez à @lashliftbyjenn en message privé (DM). Dites-lui le soin qui vous intéresse — lash lift, brow lamination ou le combo — et vos disponibilités, et elle vous répondra pour fixer le rendez-vous.</p></details></div></section>
+<section id="contact"><div class="wrap"><div class="contact-box"><div><h2>Prête pour un regard qui se réveille avant vous?</h2><p>Écrivez à Jenn en message privé sur Instagram pour poser vos questions ou réserver votre soin. Elle vous répondra personnellement pour trouver le bon moment.</p><p class="infos"><b>Instagram</b> : <a href="https://www.instagram.com/lashliftbyjenn" target="_blank" rel="noopener">@lashliftbyjenn</a><br><b>Réservation</b> : par message privé (DM) sur Instagram<br><b>Secteur</b> : Saint-Amable, Rive-Sud<br><b>Spécialités</b> : lash lift coréen et brow lamination</p></div>
+<div class="rdv"><h3>Réserver votre soin</h3><p>Un simple message suffit : dites à Jenn le soin qui vous intéresse et vos disponibilités.</p><a class="btn btn-a" href="https://www.instagram.com/lashliftbyjenn" target="_blank" rel="noopener">Écrire à @lashliftbyjenn</a></div></div></div></section>
+<footer><div class="wrap cols"><span>Lashlift by Jenn — Saint-Amable — Lash lift coréen et brow lamination</span><span>Site de démonstration préparé pour l'entreprise.</span></div></footer>
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rev').forEach(function(el){io.observe(el)});
+</script>
+<script>
+(function(){var L=document.getElementById('loader');if(!L)return;var P=L.querySelector('.l-pct');var t0=null;
+function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1500);if(P)P.textContent=Math.round(p*100)+'%';
+if(p<1){requestAnimationFrame(step)}else{setTimeout(function(){L.classList.add('hide')},180)}}
+window.addEventListener('load',function(){requestAnimationFrame(step)});
+setTimeout(function(){L.classList.add('hide')},3200);})();
+</script>
+</body></html>
