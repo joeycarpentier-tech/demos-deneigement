@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garage Mécanaud Inc. — Mécanique générale et performance à Roxton Pond</title>
+<meta name="description" content="Garage Mécanaud Inc. à Roxton Pond : mécanique générale, entretiens, réparations, pneus neufs, pose et balancement, personnalisation et moteurs performance. Demande de soumission en ligne.">
+<style>
+:root{--noir:#14161A;--noir2:#1E2126;--rouge:#D7263D;--rouge2:#A8122A;--blanc:#F7F7F5;--gris:#5C626B;--ligne:#D9DBDE}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Arial,sans-serif;color:var(--noir);background:var(--blanc);line-height:1.6}
+.wrap{width:calc(100% - 40px);max-width:1140px;margin:0 auto}
+img{max-width:100%;display:block}
+a{color:var(--rouge2)}
+/* ===== LOADER THÉMATIQUE MÉCANIQUE : engrenage + piston ===== */
+#loader{position:fixed;inset:0;z-index:999;background:radial-gradient(circle at 50% 36%,#26292F 0%,#101216 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:transform .6s ease,opacity .6s ease}
+#loader.done{transform:translateY(-100%);opacity:.4}
+#loader .l-name{color:#F7F7F5;font-size:clamp(20px,5vw,30px);letter-spacing:.05em;text-align:center;padding:0 20px;animation:lfade .7s .3s ease both;font-weight:800}
+#loader .l-name b{color:var(--rouge)}
+#loader .l-slogan{color:#C7CBD1;font-size:14px;text-align:center;padding:0 20px;animation:lfade .7s .5s ease both}
+@keyframes lfade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.gear{animation:spin 2.6s linear infinite;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.piston{animation:pump 1.1s ease-in-out infinite}
+@keyframes pump{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.l-bar{width:210px;height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.l-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rouge),#FF7A8A);border-radius:3px;transition:width .12s linear}
+.l-pct{color:#F7F7F5;font-size:13px;letter-spacing:.15em}
+.l-dots{display:flex;gap:6px}.l-dots span{width:7px;height:7px;border-radius:50%;background:var(--rouge);animation:lbounce 1s infinite}
+.l-dots span:nth-child(2){animation-delay:.15s}.l-dots span:nth-child(3){animation-delay:.3s}
+@keyframes lbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+/* ===== ENTÊTE ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(20,22,26,.97);box-shadow:0 2px 12px rgba(0,0,0,.3)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:10px}
+.logo{color:#F7F7F5;font-size:16px;line-height:1.25;text-decoration:none;font-weight:800;letter-spacing:.03em}
+.logo b{color:var(--rouge)}
+.logo span{display:block;color:#C7CBD1;font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase}
+nav{display:none;gap:22px}
+nav a{color:#F7F7F5;text-decoration:none;font-size:14px}
+nav a:hover{color:#FF7A8A}
+.tel-head{background:var(--rouge);color:#fff;text-decoration:none;padding:9px 14px;border-radius:6px;font-size:14px;font-weight:bold;white-space:nowrap}
+@media(min-width:900px){nav{display:flex}}
+/* ===== HERO ===== */
+.hero{margin-top:64px;background:linear-gradient(rgba(16,18,21,.72),rgba(16,18,21,.82)),url('photos/batiment.jpg') center/cover no-repeat;color:#fff;padding:96px 0 84px;text-align:center}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.12;font-weight:900;letter-spacing:.01em}
+.hero h1 b{color:var(--rouge)}
+.hero p{max-width:640px;margin:18px auto 0;font-size:clamp(15px,2.4vw,19px);color:#E8EAED}
+.hero .cta{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:7px;text-decoration:none;font-weight:700;font-size:15px}
+.btn-r{background:var(--rouge);color:#fff}
+.btn-o{border:2px solid #fff;color:#fff}
+.hero .infos{margin-top:26px;font-size:14px;color:#C7CBD1}
+/* ===== SECTIONS ===== */
+section{padding:64px 0}
+section.alt{background:#EFEFF0}
+h2{font-size:clamp(24px,4.4vw,36px);line-height:1.2;margin-bottom:12px}
+h2 b{color:var(--rouge)}
+.kicker{color:var(--rouge2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-bottom:8px}
+.lead{color:var(--gris);max-width:760px}
+.grid{display:grid;gap:20px;margin-top:34px}
+@media(min-width:760px){.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2{grid-template-columns:repeat(2,1fr)}}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:10px;padding:26px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--gris);font-size:15px}
+.card .ico{width:46px;height:46px;border-radius:50%;background:#FDECEF;color:var(--rouge);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.split{display:grid;gap:30px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1.05fr 1fr}}
+.split img{border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.check{list-style:none;margin-top:16px}
+.check li{padding:7px 0 7px 28px;position:relative;color:#33373D}
+.check li::before{content:"";position:absolute;left:0;top:13px;width:12px;height:7px;border-left:3px solid var(--rouge);border-bottom:3px solid var(--rouge);transform:rotate(-45deg)}
+.galerie{display:grid;gap:14px;margin-top:30px}
+@media(min-width:700px){.galerie{grid-template-columns:repeat(2,1fr)}}
+.galerie figure{border-radius:10px;overflow:hidden;position:relative}
+.galerie img{width:100%;height:280px;object-fit:cover}
+.galerie figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(10,11,13,.85));color:#fff;padding:26px 16px 12px;font-size:14px}
+.steps{counter-reset:etape}
+.step{background:#fff;border:1px solid var(--ligne);border-radius:10px;padding:24px;position:relative}
+.step::before{counter-increment:etape;content:counter(etape);position:absolute;top:-16px;left:20px;width:34px;height:34px;border-radius:50%;background:var(--rouge);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step h3{margin:8px 0 6px;font-size:17px}.step p{color:var(--gris);font-size:15px}
+.faq details{background:#fff;border:1px solid var(--ligne);border-radius:9px;padding:16px 20px;margin-top:12px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{color:var(--gris);margin-top:8px;font-size:15px}
+/* ===== CONTACT ===== */
+.contact-box{background:var(--noir);color:#fff;border-radius:14px;padding:38px 28px;display:grid;gap:28px}
+@media(min-width:900px){.contact-box{grid-template-columns:1fr 1.1fr;padding:48px}}
+.contact-box h2{color:#fff}
+.contact-box p,.contact-box li{color:#C7CBD1}
+.contact-box ul{list-style:none;margin-top:14px}
+.contact-box li{padding:5px 0}
+.contact-box a{color:#FF8B99}
+form{display:grid;gap:12px}
+form label{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#C7CBD1}
+form input,form select,form textarea{width:100%;padding:12px 14px;border-radius:7px;border:1px solid #3A3E45;background:#22252B;color:#fff;font-size:15px;font-family:inherit}
+form button{background:var(--rouge);color:#fff;border:none;padding:14px;border-radius:7px;font-weight:800;font-size:16px;cursor:pointer}
+footer{background:#0D0F12;color:#9BA1A9;padding:30px 0;font-size:14px;text-align:center}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.vu{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <svg width="92" height="92" viewBox="0 0 100 100" fill="none">
+    <g class="gear">
+      <circle cx="50" cy="50" r="17" stroke="#D7263D" stroke-width="5"/>
+      <g stroke="#D7263D" stroke-width="7" stroke-linecap="round">
+        <line x1="50" y1="14" x2="50" y2="26"/><line x1="50" y1="74" x2="50" y2="86"/>
+        <line x1="14" y1="50" x2="26" y2="50"/><line x1="74" y1="50" x2="86" y2="50"/>
+        <line x1="25" y1="25" x2="33" y2="33"/><line x1="67" y1="67" x2="75" y2="75"/>
+        <line x1="75" y1="25" x2="67" y2="33"/><line x1="33" y1="67" x2="25" y2="75"/>
+      </g>
+    </g>
+    <g class="piston"><rect x="44" y="42" width="12" height="16" rx="2" fill="#F7F7F5"/></g>
+  </svg>
+  <div class="l-name">GARAGE <b>MÉCANAUD</b></div>
+  <div class="l-slogan">On met le moteur en marche…</div>
+  <div class="l-bar"><i id="lbar"></i></div>
+  <div class="l-pct"><span id="lpct">0</span> %</div>
+  <div class="l-dots"><span></span><span></span><span></span></div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">GARAGE <b>MÉCANAUD</b><span>Roxton Pond</span></a>
+    <nav>
+      <a href="#apropos">À propos</a><a href="#services">Services</a><a href="#pneus">Pneus</a>
+      <a href="#performance">Performance</a><a href="#galerie">Galerie</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="tel-head" href="tel:+14505210709">450 521-0709</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Votre garage de confiance<br>à <b>Roxton Pond</b></h1>
+    <p>Mécanique générale, entretiens, réparations, pneus et personnalisation — un travail soigné, fait par des passionnés, pour les gens d'ici.</p>
+    <div class="cta">
+      <a class="btn btn-r" href="#contact">Demander une soumission</a>
+      <a class="btn btn-o" href="#services">Voir nos services</a>
+    </div>
+    <div class="infos">818, rue Principale, Roxton Pond (QC) J0E 1Z0 &nbsp;•&nbsp; Lun.–Ven. 7 h 30 à 16 h 30</div>
+  </div>
+</div>
+
+<section id="apropos">
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="kicker">À propos</div>
+      <h2>Un atelier d'ici, <b>un travail de passionnés</b></h2>
+      <p class="lead">Garage Mécanaud Inc. s'occupe de votre véhicule au quotidien : de l'entretien régulier aux réparations complexes, jusqu'aux projets de performance et de personnalisation. Ici, chaque auto est traitée comme si c'était la nôtre.</p>
+      <ul class="check">
+        <li>Mécanique générale pour voitures et camions</li>
+        <li>Reconstruction et assemblage de moteurs</li>
+        <li>Vente de pneus neufs, pose et balancement</li>
+        <li>Personnalisations et installations sur mesure</li>
+      </ul>
+    </div>
+    <img class="reveal" src="photos/batiment.jpg" alt="Le bâtiment du Garage Mécanaud à Roxton Pond">
+  </div>
+</section>
+
+<section id="services" class="alt">
+  <div class="wrap">
+    <div class="kicker">Services</div>
+    <h2>Tout pour garder votre véhicule <b>en forme</b></h2>
+    <p class="lead">Des services complets, expliqués clairement, sans surprise. Voici ce qu'on fait à l'atelier, chaque semaine.</p>
+    <div class="grid c3">
+      <div class="card reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div><h3>Mécanique générale</h3><p>Diagnostic, réparations et remplacement de pièces pour voitures et camions, toutes marques. On trouve le problème et on le règle comme il faut.</p></div>
+      <div class="card reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Entretiens</h3><p>Changements d'huile, freins, filtres, courroies et inspections : l'entretien régulier qui prolonge la vie de votre véhicule et évite les grosses réparations.</p></div>
+      <div class="card reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div><h3>Freins et suspension</h3><p>Remplacement de freins, amortisseurs et suspensions — y compris les suspensions rabaissées de type coilover pour ceux qui veulent une tenue de route sur mesure.</p></div>
+      <div class="card reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 11V5M9 5h6"/></svg></div><h3>Embrayage et transmission</h3><p>Remplacement de kits d'embrayage complets, joints d'étanchéité et entretien de transmission. Un travail de précision, fait dans les règles.</p></div>
+      <div class="card reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M5 20V9l7-5 7 5v11"/></svg></div><h3>Échappement</h3><p>Installation et remplacement de silencieux et de systèmes d'échappement, d'origine ou personnalisés, pour le son et la performance que vous cherchez.</p></div>
+      <div class="card reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><h3>Moteurs</h3><p>Reconstruction et assemblage de moteurs, pompes à huile, courroies de distribution et composantes internes : notre spécialité quand ça compte vraiment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pneus">
+  <div class="wrap split">
+    <img class="reveal" src="photos/moteur3.jpg" alt="Travail de précision sur un moteur au Garage Mécanaud">
+    <div class="reveal">
+      <div class="kicker">Pneus</div>
+      <h2>Pneus neufs, <b>posés et balancés</b></h2>
+      <p class="lead">On vend et on installe des pneus neufs pour voitures et camions, été comme hiver. Passez nous voir avant le changement de saison : on s'occupe de la pose, du balancement et de la vérification complète.</p>
+      <ul class="check">
+        <li>Vente de pneus neufs, toutes saisons</li>
+        <li>Pose et balancement sur place</li>
+        <li>Vérification des freins pendant le changement</li>
+      </ul>
+      <p style="margin-top:16px"><a class="btn btn-r" href="#contact">Demander un prix pour vos pneus</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="performance" class="alt">
+  <div class="wrap">
+    <div class="kicker">Performance et personnalisation</div>
+    <h2>Votre projet, <b>monté avec soin</b></h2>
+    <p class="lead">Moteur reconstruit pièce par pièce, suspension ajustable, échappement sur mesure : les projets de passionnés, c'est aussi chez nous. Parlez-nous de votre idée, on la réalise dans les règles de l'art.</p>
+    <div class="grid c3" style="margin-top:38px">
+      <div class="step reveal"><h3>On discute du projet</h3><p>Vos objectifs, votre budget, vos pièces : on planifie le travail ensemble avant de toucher à quoi que ce soit.</p></div>
+      <div class="step reveal"><h3>On fait le travail</h3><p>Assemblage, installation et ajustements à l'atelier, avec le souci du détail qu'on met dans nos propres projets.</p></div>
+      <div class="step reveal"><h3>Vous repartez satisfait</h3><p>Vérifications finales et explications claires : vous savez exactement ce qui a été fait sur votre véhicule.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="galerie">
+  <div class="wrap">
+    <div class="kicker">Galerie</div>
+    <h2>Du travail <b>réel</b>, de notre atelier</h2>
+    <p class="lead">Des images de nos projets récents : reconstruction de moteur, distribution et assemblage de précision.</p>
+    <div class="galerie">
+      <figure class="reveal"><img src="photos/moteur1.jpg" alt="Moteur reconstruit avec poulies de distribution rouges"><figcaption>Reconstruction complète d'un moteur — assemblage et distribution</figcaption></figure>
+      <figure class="reveal"><img src="photos/moteur2.jpg" alt="Courroie de distribution et poulies rouges en gros plan"><figcaption>Courroie de distribution et poulies — travail de précision</figcaption></figure>
+      <figure class="reveal"><img src="photos/moteur3.jpg" alt="Moteur avec fils d'allumage bleus"><figcaption>Assemblage moteur — fils d'allumage et finition soignée</figcaption></figure>
+      <figure class="reveal"><img src="photos/moteur4.jpg" alt="Dessous de moteur et carter d'huile"><figcaption>Inspection et assemblage — chaque pièce vérifiée</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker">Questions fréquentes</div>
+    <h2>Avant de <b>passer nous voir</b></h2>
+    <div class="faq">
+      <details class="reveal"><summary>Faut-il prendre rendez-vous ?</summary><p>Oui, c'est préférable : appelez-nous au 450 521-0709 ou remplissez la demande de soumission ci-dessous, on vous confirme un moment qui vous convient.</p></details>
+      <details class="reveal"><summary>Quelles marques de véhicules servez-vous ?</summary><p>Nous faisons la mécanique générale pour la plupart des voitures et camions, peu importe la marque.</p></details>
+      <details class="reveal"><summary>Vendez-vous des pneus ?</summary><p>Oui, nous vendons des pneus neufs et nous nous occupons de la pose et du balancement sur place.</p></details>
+      <details class="reveal"><summary>Prenez-vous des projets de performance ?</summary><p>Oui : reconstruction de moteurs, suspensions ajustables, échappements personnalisés et plus. Parlez-nous de votre projet, on vous dira franchement ce qu'on peut faire.</p></details>
+      <details class="reveal"><summary>Quelles sont vos heures d'ouverture ?</summary><p>Du lundi au vendredi, de 7 h 30 à 16 h 30, au 818, rue Principale à Roxton Pond.</p></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Pourquoi nous</div>
+    <h2>Ce qui fait la différence <b>chez Mécanaud</b></h2>
+    <div class="grid c3">
+      <div class="card reveal"><h3>Du travail documenté</h3><p>On photographie nos gros travaux étape par étape — reconstruction de moteur, distribution, assemblage. Vous voyez exactement ce qui a été fait sur votre véhicule, pas juste une facture.</p></div>
+      <div class="card reveal"><h3>Des explications claires</h3><p>Pas de jargon inutile ni de pièces changées sans raison : on vous explique le problème, les options et les coûts avant de commencer, et vous décidez en connaissance de cause.</p></div>
+      <div class="card reveal"><h3>Un seul endroit pour tout</h3><p>Entretien quotidien, pneus de saison, freins, échappement, moteur ou projet de performance : pas besoin de courir trois garages, on s'occupe de tout sous un même toit.</p></div>
+    </div>
+    <div style="margin-top:36px" class="reveal">
+      <h3 style="font-size:20px;margin-bottom:10px">Zones desservies</h3>
+      <p class="lead">Roxton Pond, Granby, Saint-Paul-d'Abbotsford, Roxton Falls, Sainte-Cécile-de-Milton, Waterloo, Shefford, Acton Vale, Upton et les environs. Vous êtes un peu plus loin ? Appelez-nous, on trouve souvent une façon de s'arranger.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <div>
+        <div class="kicker" style="color:#FF8B99">Contact</div>
+        <h2>Parlez-nous de <b>votre véhicule</b></h2>
+        <p>Un bruit bizarre, un entretien qui s'en vient, un projet en tête ? Écrivez-nous ou appelez-nous : ça nous fera plaisir de vous répondre.</p>
+        <ul>
+          <li><strong>Adresse :</strong> 818, rue Principale, Roxton Pond (QC) J0E 1Z0</li>
+          <li><strong>Téléphone :</strong> <a href="tel:+14505210709">450 521-0709</a></li>
+          <li><strong>Courriel :</strong> <a href="mailto:garagemecanaud@gmail.com">garagemecanaud@gmail.com</a></li>
+          <li><strong>Heures :</strong> Lun.–Ven. 7 h 30 à 16 h 30</li>
+        </ul>
+      </div>
+      <form action="https://formsubmit.co/garagemecanaud@gmail.com" method="POST">
+        <div><label for="nom">Nom</label><input id="nom" name="nom" type="text" required placeholder="Votre nom"></div>
+        <div><label for="tel">Téléphone</label><input id="tel" name="telephone" type="tel" required placeholder="Votre numéro"></div>
+        <div><label for="svc">Service demandé</label>
+          <select id="svc" name="service">
+            <option>Entretien / réparation</option><option>Pneus neufs</option>
+            <option>Freins / suspension</option><option>Projet performance</option><option>Autre</option>
+          </select></div>
+        <div><label for="msg">Message</label><textarea id="msg" name="message" rows="4" placeholder="Décrivez votre véhicule et ce qu'il vous faut"></textarea></div>
+        <button type="submit">Envoyer ma demande</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Garage Mécanaud Inc. — 818, rue Principale, Roxton Pond (QC) J0E 1Z0 — 450 521-0709<br>© 2026 Garage Mécanaud Inc. Tous droits réservés.</div>
+</footer>
+
+<script>
+// Loader thématique : progression puis rideau
+(function(){
+  var pct=0, bar=document.getElementById('lbar'), txt=document.getElementById('lpct'), loader=document.getElementById('loader');
+  var iv=setInterval(function(){
+    pct+=Math.floor(Math.random()*9)+4; if(pct>=100){pct=100;clearInterval(iv);
+      setTimeout(function(){loader.classList.add('done'); setTimeout(function(){loader.style.display='none';},700);},200);}
+    bar.style.width=pct+'%'; txt.textContent=pct;
+  },90);
+})();
+// Révélation au défilement
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu');});return;}
+  var ob=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('vu'); ob.unobserve(en.target); } });
+  },{threshold:0.12});
+  els.forEach(function(e){ob.observe(e);});
+})();
+</script>
+</body>
+</html>
