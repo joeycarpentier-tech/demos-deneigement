@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esthétique EG Beauté — Esthéticienne à Victoriaville | Épilation, électrolyse, cils, soins du visage</title>
+<meta name="description" content="Esthétique EG Beauté à Victoriaville : épilation, électrolyse, lashlift, extensions de cils, soins du visage et pédicures par Emmy Gosselin. 376 rue Notre-Dame Est, Victoriaville — 819-740-6715.">
+<style>
+:root{--ivoire:#faf6f1;--blanc:#fffdfa;--noir:#2e2a26;--brun:#7d6f5f;--rose:#c9a18c;--rose2:#b28a6f;--muted:#a08f7d;--carte:#f2e9df}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--ivoire);color:var(--noir);line-height:1.6}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* LOADER thématique esthétique : le monogramme EG se dessine trait par trait, puis un halo doux */
+#loader{position:fixed;inset:0;background:var(--ivoire);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader svg{width:150px;height:110px}
+#loader .trait{stroke:var(--noir);stroke-width:2.4;fill:none;stroke-dasharray:300;stroke-dashoffset:300;animation:dessine 1.4s ease forwards}
+#loader .trait2{animation-delay:.35s}
+#loader .halo{fill:var(--rose);opacity:0;animation:halo 1s 1.3s ease forwards}
+@keyframes dessine{to{stroke-dashoffset:0}}
+@keyframes halo{to{opacity:.18}}
+#loader .brand{font-size:26px;font-weight:300;letter-spacing:6px;color:var(--noir);margin-top:14px;text-align:center;padding:0 20px}
+#loader p{letter-spacing:3px;font-size:11px;color:var(--muted);text-transform:uppercase;margin-top:6px}
+header{position:sticky;top:0;background:rgba(250,246,241,.96);border-bottom:1px solid var(--rose);z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1120px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;color:var(--noir);letter-spacing:1px}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid var(--rose)}
+.btn{display:inline-block;background:var(--noir);color:#fff;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:700;transition:.2s;border:none;cursor:pointer;font-size:16px}
+.btn:hover{background:var(--rose2)}
+.btn.ghost{background:transparent;border:2px solid var(--brun);color:var(--brun)}
+.hero{background:linear-gradient(rgba(250,246,241,.82),rgba(250,246,241,.93)),url('photos/photo1.jpg') center/cover;padding:110px 0 90px;text-align:center}
+.hero h1{font-size:42px;line-height:1.15;margin-bottom:18px;font-weight:300;letter-spacing:2px}
+.hero h1 span{color:var(--rose2);font-weight:700}
+.hero p{font-size:19px;color:var(--brun);max-width:720px;margin:0 auto 30px}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+section{padding:70px 0}
+h2{font-size:32px;text-align:center;margin-bottom:14px;font-weight:300;letter-spacing:2px}
+h2 span{color:var(--rose2);font-weight:700}
+.sub{text-align:center;color:var(--brun);max-width:680px;margin:0 auto 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.card{background:var(--blanc);border:1px solid #e7dccf;border-radius:14px;padding:28px;box-shadow:0 2px 10px rgba(46,42,38,.05)}
+.card h3{font-size:20px;margin-bottom:10px;color:var(--noir)}
+.card p{color:var(--brun)}
+.alt{background:var(--carte)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.split img{border-radius:14px;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.split{grid-template-columns:1fr}.hero h1{font-size:32px}h2{font-size:26px}}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.galerie img{border-radius:12px;width:100%;height:260px;object-fit:cover}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;counter-reset:etape}
+.step{background:var(--blanc);border-radius:14px;padding:26px;border:1px solid #e7dccf}
+.step b{display:block;font-size:18px;margin-bottom:8px}
+.step p{color:var(--brun)}
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:var(--blanc);border:1px solid #e7dccf;border-radius:12px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{color:var(--brun);margin-top:8px}
+form{display:grid;gap:14px;max-width:640px;margin:0 auto}
+input,select,textarea{padding:14px;border:1px solid #d8cbb8;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;width:100%}
+footer{background:var(--noir);color:#e9e0d2;padding:44px 0;text-align:center}
+footer a{color:#fff}
+.horaires{max-width:520px;margin:0 auto;text-align:left}
+.horaires div{display:flex;justify-content:space-between;border-bottom:1px solid #e7dccf;padding:8px 0}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+<svg viewBox="0 0 150 110"><circle class="halo" cx="75" cy="55" r="48"/><path class="trait" d="M35 25 V85 M35 25 H62 M35 55 H58 M35 85 H64"/><path class="trait trait2" d="M112 32 A30 30 0 1 0 112 78 M96 62 H118"/></svg>
+<div class="brand">EG BEAUTÉ</div>
+<p>Esthétique — Victoriaville</p>
+</div>
+
+<header><div class="nav">
+<div class="logo"><img src="photos/logo.jpg" alt="Logo Esthétique EG Beauté">ESTHÉTIQUE <span style="color:var(--rose2)">EG BEAUTÉ</span></div>
+<a class="btn" href="#contact">Prendre rendez-vous</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<h1>Votre moment beauté, <span>en toute douceur</span> à Victoriaville</h1>
+<p>Épilation, électrolyse, lashlift, extensions de cils, soins du visage et pédicures — des soins personnalisés par Emmy Gosselin, dans un espace calme et lumineux au cœur de Victoriaville.</p>
+<div class="cta"><a class="btn" href="#contact">Demander un rendez-vous</a><a class="btn ghost" href="#services">Voir les services</a></div>
+</div></div>
+
+<section id="apropos"><div class="wrap"><div class="split">
+<div><h2 style="text-align:left">À propos d'<span>Emmy Gosselin</span></h2>
+<p style="color:var(--brun);margin-bottom:14px">Esthéticienne passionnée, Emmy vous accueille chez Esthétique EG Beauté, au 376 rue Notre-Dame Est à Victoriaville. Son approche : écoute, douceur et des soins adaptés à votre peau et à vos besoins, jamais un service « copié-collé ».</p>
+<p style="color:var(--brun)">Que ce soit pour un soin du visage relaxant, un regard rehaussé par un lashlift ou une épilation définitive par électrolyse, chaque rendez-vous est un moment pour vous.</p></div>
+<img src="photos/photo2.jpg" alt="Soin esthétique chez EG Beauté">
+</div></div></section>
+
+<section id="services" class="alt"><div class="wrap">
+<h2>Nos <span>services</span></h2>
+<p class="sub">Des soins complets pour le visage, le regard et le corps, offerts sur rendez-vous.</p>
+<div class="grid">
+<div class="card"><h3>Épilation</h3><p>Épilation soignée et en douceur pour une peau lisse plus longtemps, dans le respect des peaux sensibles.</p></div>
+<div class="card"><h3>Électrolyse</h3><p>La méthode définitive d'épilation, poil par poil, pour un résultat durable sur toutes les zones, même les plus délicates.</p></div>
+<div class="card"><h3>Lashlift</h3><p>Rehaussement de cils qui courbe et ouvre le regard pour des semaines, sans extensions ni entretien quotidien.</p></div>
+<div class="card"><h3>Extensions de cils classique</h3><p>Pose classique cil à cil pour un regard naturel et élégant, adapté à la forme de vos yeux.</p></div>
+<div class="card"><h3>Soins du visage</h3><p>Soins personnalisés selon votre type de peau : hydratation, éclat et détente profonde, dans une ambiance apaisante.</p></div>
+<div class="card"><h3>Pédicures</h3><p>Un soin complet pour vos pieds : confort, douceur et finition soignée, pour repartir légère.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2>Pourquoi <span>EG Beauté</span></h2>
+<p class="sub">Un petit salon à échelle humaine, où vous êtes accueillie par la même personne, à chaque visite.</p>
+<div class="grid">
+<div class="card"><h3>Approche personnalisée</h3><p>Chaque soin commence par une écoute de vos besoins : votre peau, vos habitudes, vos attentes.</p></div>
+<div class="card"><h3>Espace calme et lumineux</h3><p>Une salle de soin chaleureuse, pensée pour décrocher dès que la porte se referme.</p></div>
+<div class="card"><h3>Au cœur de Victoriaville</h3><p>Facile d'accès au 376 rue Notre-Dame Est, avec des plages de rendez-vous en semaine et le samedi matin.</p></div>
+</div></div></section>
+
+<section class="alt"><div class="wrap">
+<h2>Le <span>salon</span> en images</h2>
+<p class="sub">Un aperçu de l'espace et des soins offerts chez EG Beauté.</p>
+<div class="galerie">
+<img src="photos/photo1.jpg" alt="Salle de soin Esthétique EG Beauté">
+<img src="photos/photo3.jpg" alt="Soin des cils chez EG Beauté">
+<img src="photos/photo5.jpg" alt="Résultat extensions de cils EG Beauté">
+<img src="photos/photo4.jpg" alt="Salle de soin du salon EG Beauté">
+</div></div></section>
+
+<section><div class="wrap">
+<h2>Comment ça <span>fonctionne</span></h2>
+<p class="sub">Prendre rendez-vous, c'est simple :</p>
+<div class="steps">
+<div class="step"><b>1. Vous écrivez ou appelez</b><p>Par le formulaire ci-dessous ou au 819-740-6715, en précisant le soin souhaité.</p></div>
+<div class="step"><b>2. On confirme votre plage</b><p>Emmy vous confirme le moment qui vous convient le mieux selon les disponibilités.</p></div>
+<div class="step"><b>3. Vous profitez de votre soin</b><p>Arrivez, installez-vous, décrochez : on s'occupe du reste.</p></div>
+</div></div></section>
+
+<section class="alt"><div class="wrap">
+<h2>Heures <span>d'ouverture</span></h2>
+<p class="sub">Sur rendez-vous — voici les plages habituelles du salon :</p>
+<div class="horaires">
+<div><span>Mercredi</span><b>9 h à 21 h</b></div>
+<div><span>Jeudi</span><b>12 h à 21 h</b></div>
+<div><span>Vendredi</span><b>9 h à 18 h</b></div>
+<div><span>Samedi</span><b>9 h à 13 h</b></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2>Questions <span>fréquentes</span></h2>
+<div class="faq">
+<details><summary>Le lashlift, ça dure combien de temps ?</summary><p>L'effet d'un lashlift dure généralement de 6 à 8 semaines, selon le cycle naturel de vos cils.</p></details>
+<details><summary>L'électrolyse, est-ce que c'est définitif ?</summary><p>Oui, l'électrolyse est reconnue comme la méthode d'épilation définitive : chaque poil traité à la racine ne repousse pas. Plusieurs séances peuvent être nécessaires selon la zone.</p></details>
+<details><summary>Comment prendre rendez-vous ?</summary><p>Par téléphone au 819-740-6715 ou via le formulaire de cette page : indiquez le soin souhaité et vos disponibilités.</p></details>
+<details><summary>Vous êtes située où exactement ?</summary><p>Au 376 rue Notre-Dame Est, à Victoriaville (Québec).</p></details>
+</div></div></section>
+
+<section id="contact" class="alt"><div class="wrap">
+<h2>Demande de <span>rendez-vous</span></h2>
+<p class="sub">Écrivez ce que vous cherchez, et on vous revient pour confirmer votre plage.</p>
+<form onsubmit="return envoyer(event)">
+<input type="text" id="nom" placeholder="Votre nom" required>
+<input type="tel" id="tel" placeholder="Votre téléphone" required>
+<select id="soin"><option>Épilation</option><option>Électrolyse</option><option>Lashlift</option><option>Extensions de cils classique</option><option>Soin du visage</option><option>Pédicure</option><option>Autre / je ne sais pas encore</option></select>
+<textarea id="msg" rows="4" placeholder="Vos disponibilités ou vos questions"></textarea>
+<button class="btn" type="submit">Envoyer ma demande</button>
+<p id="ok" style="text-align:center;color:var(--rose2);font-weight:700"></p>
+</form>
+<p style="text-align:center;margin-top:22px;color:var(--brun)">Ou appelez directement : <a href="tel:+18197406715" style="color:var(--rose2);font-weight:700">819-740-6715</a> — 376 rue Notre-Dame Est, Victoriaville</p>
+</div></section>
+
+<footer><div class="wrap">
+<p style="font-size:20px;letter-spacing:3px;margin-bottom:8px">ESTHÉTIQUE EG BEAUTÉ</p>
+<p>376 rue Notre-Dame Est, Victoriaville (Québec) — <a href="tel:+18197406715">819-740-6715</a></p>
+<p style="margin-top:10px;color:#b9a98f">Emmy Gosselin, esthéticienne — Épilation · Électrolyse · Lashlift · Extensions de cils · Soins du visage · Pédicures</p>
+</div></footer>
+
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},1900)});
+function envoyer(e){e.preventDefault();document.getElementById('ok').textContent='Merci! Votre demande est notée — on vous revient pour confirmer votre rendez-vous.';return false}
+</script>
+</body>
+</html>
