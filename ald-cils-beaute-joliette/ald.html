@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALD Cils &amp; Beauté — Extensions de cils, ongles et soins beauté à Joliette</title>
+<meta name="description" content="ALD Cils & Beauté à Joliette : extensions de cils classique, hybride et volume, pose d'ongles en gel, manucure, pédicure, lamination de sourcils et lashlift.">
+<style>
+:root{--beige:#f6efe6;--creme:#fffaf3;--or:#b98a2f;--sauge:#7d8b6a;--rose:#d9a7a0;--brun:#3d2f28;--gris:#6f6259}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--brun);background:var(--creme);line-height:1.6}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+#loader{position:fixed;inset:0;background:var(--beige);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader .marque{font-size:28px;letter-spacing:3px;color:var(--brun)}
+#loader .marque span{color:var(--or)}
+#loader p{color:var(--gris);font-style:italic;font-size:15px}
+.eye{width:220px;height:110px}
+.eye .oeil{fill:none;stroke:var(--brun);stroke-width:3}
+.eye .iris{fill:var(--sauge)}
+.eye .cil{stroke:var(--brun);stroke-width:3;stroke-linecap:round;stroke-dasharray:40;stroke-dashoffset:40;animation:cil 1.6s ease forwards}
+.eye .cil:nth-child(3){animation-delay:.1s}.eye .cil:nth-child(4){animation-delay:.2s}.eye .cil:nth-child(5){animation-delay:.3s}.eye .cil:nth-child(6){animation-delay:.4s}.eye .cil:nth-child(7){animation-delay:.5s}.eye .cil:nth-child(8){animation-delay:.6s}
+@keyframes cil{to{stroke-dashoffset:0}}
+.barre{width:200px;height:4px;background:#e3d5c2;border-radius:2px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--or);animation:charge 1.8s ease forwards}
+@keyframes charge{to{width:100%}}
+header{background:var(--creme);border-bottom:1px solid #eadfce;position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;font-size:20px;letter-spacing:2px}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.logo span{color:var(--or)}
+.nav a{color:var(--brun);text-decoration:none;margin-left:18px;font-size:15px}
+.btn{display:inline-block;background:var(--or);color:#fff;padding:12px 26px;border-radius:30px;text-decoration:none;font-size:16px;border:none;cursor:pointer}
+.btn.sauge{background:var(--sauge)}
+.hero{background:linear-gradient(rgba(61,47,40,.45),rgba(61,47,40,.45)),url('photos/photo2.jpg') center/cover;color:#fff;text-align:center;padding:110px 20px}
+.hero h1{font-size:42px;letter-spacing:2px;margin-bottom:14px}
+.hero h1 span{color:#ecd9ac}
+.hero p{font-size:19px;max-width:640px;margin:0 auto 26px}
+section{padding:64px 0}
+h2{font-size:30px;text-align:center;margin-bottom:10px;letter-spacing:1px}
+.sous{text-align:center;color:var(--gris);font-style:italic;margin-bottom:36px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.deux img{border-radius:14px}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.carte{background:#fff;border:1px solid #eadfce;border-radius:14px;padding:26px 20px}
+.carte h3{color:var(--or);margin-bottom:8px;font-size:19px}
+.fond{background:var(--beige)}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.galerie img{border-radius:12px;aspect-ratio:1;object-fit:cover;width:100%}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center}
+.etape b{display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--sauge);color:#fff;align-items:center;justify-content:center;font-size:19px;margin-bottom:10px}
+details{background:#fff;border:1px solid #eadfce;border-radius:10px;padding:16px 20px;margin-bottom:12px}
+summary{font-weight:bold;cursor:pointer}
+form{display:grid;gap:12px;max-width:560px;margin:0 auto}
+input,select,textarea{padding:13px;border:1px solid #d8c9b4;border-radius:8px;font-family:inherit;font-size:15px;width:100%}
+footer{background:var(--brun);color:#f3e9da;padding:44px 20px;text-align:center}
+footer a{color:#ecd9ac}
+@media(max-width:700px){.deux{grid-template-columns:1fr}.hero h1{font-size:31px}.nav a{display:none}.nav a.btn{display:inline-block}}
+.reveal{opacity:0;transform:translateY(24px);transition:all .7s}
+.reveal.vu{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+<svg class="eye" viewBox="0 0 220 110">
+<path class="oeil" d="M10 60 Q110 -10 210 60 Q110 105 10 60 Z"/>
+<line class="cil" x1="40" y1="38" x2="28" y2="16"/>
+<line class="cil" x1="70" y1="26" x2="62" y2="3"/>
+<line class="cil" x1="105" y1="20" x2="105" y2="-4"/>
+<line class="cil" x1="140" y1="25" x2="148" y2="2"/>
+<line class="cil" x1="172" y1="36" x2="186" y2="15"/>
+<line class="cil" x1="196" y1="50" x2="214" y2="36"/>
+<circle class="iris" cx="110" cy="52" r="17"/>
+<circle cx="110" cy="52" r="7" fill="#3d2f28"/>
+</svg>
+<div class="marque">ALD <span>CILS &amp; BEAUTÉ</span></div>
+<div class="barre"><i></i></div>
+<p>Le regard se prépare…</p>
+</div>
+<header><div class="nav">
+<div class="logo"><img src="photos/logo.jpg" alt="Logo ALD Cils et Beauté"><div>ALD <span>CILS &amp; BEAUTÉ</span></div></div>
+<nav><a href="#apropos">À propos</a><a href="#services">Services</a><a href="#galerie">Galerie</a><a href="#faq">FAQ</a><a class="btn" href="#contact">Rendez-vous</a></nav>
+</div></header>
+<div class="hero">
+<h1>Un regard qui <span>vous ressemble</span></h1>
+<p>Extensions de cils, ongles en gel et soins beauté au cœur de Joliette, dans une ambiance douce et soignée.</p>
+<a class="btn" href="#contact">Prendre rendez-vous</a>
+</div>
+<section id="apropos"><div class="wrap deux reveal">
+<div><h2 style="text-align:left">À propos d'ALD Cils &amp; Beauté</h2>
+<p>Situé au 26, place Bourget Nord à Joliette, ALD Cils &amp; Beauté est un institut de beauté indépendant spécialisé dans la mise en valeur du regard et des ongles. Chaque pose est réalisée sur mesure, selon votre morphologie, votre style et le résultat que vous recherchez : naturel, glamour ou intense.</p>
+<p style="margin-top:12px">De la pose de cils classique à la pose volume, en passant par la lamination des sourcils, le lashlift et la pose d'ongles en gel, tout est pensé pour que vous repartiez avec un résultat propre, durable et élégant.</p>
+<a class="btn sauge" href="#services" style="margin-top:18px">Découvrir les services</a></div>
+<img src="photos/photo4.jpg" alt="Réalisation ALD Cils et Beauté">
+</div></section>
+<section id="services" class="fond"><div class="wrap">
+<h2>Nos services</h2><p class="sous">Des soins précis, des produits de qualité, un résultat qui dure</p>
+<div class="cartes">
+<div class="carte reveal"><h3>Pose de cils classique</h3><p>Une extension par cil naturel pour un effet mascara élégant et un regard ouvert, tout en légèreté.</p></div>
+<div class="carte reveal"><h3>Pose hybride et volume</h3><p>Un mélange de cils classiques et de bouquets volume pour plus de densité, jusqu'aux poses intenses de type YY et méga volume.</p></div>
+<div class="carte reveal"><h3>Lashlift</h3><p>Le rehaussement de vos cils naturels : recourbés et mis en valeur, sans extensions, pour un effet naturel au quotidien.</p></div>
+<div class="carte reveal"><h3>Lamination de sourcils</h3><p>Des sourcils disciplinés, plus fournis et structurés, qui encadrent le regard avec un fini soigné.</p></div>
+<div class="carte reveal"><h3>Pose d'ongles en gel</h3><p>Pose complète en gel, gainage sur ongle naturel et finitions personnalisées, du style épuré aux designs plus travaillés.</p></div>
+<div class="carte reveal"><h3>Manucure et pédicure</h3><p>Le soin complet des mains et des pieds : préparation de l'ongle, hydratation et finition impeccable.</p></div>
+</div></div></section>
+<section><div class="wrap">
+<h2>Pourquoi choisir ALD</h2><p class="sous">Un institut à échelle humaine, à Joliette</p>
+<div class="cartes">
+<div class="carte reveal"><h3>Sur mesure</h3><p>Chaque pose est adaptée à votre visage, à vos cils naturels et au résultat souhaité. Rien n'est copié-collé.</p></div>
+<div class="carte reveal"><h3>Savoir-faire local</h3><p>Une entreprise indépendante de Joliette, qui connaît sa clientèle et mise sur la qualité plutôt que la quantité.</p></div>
+<div class="carte reveal"><h3>Suivi et retouches</h3><p>Conseils d'entretien à la fin de chaque rendez-vous et retouches planifiées pour garder un résultat impeccable.</p></div>
+<div class="carte reveal"><h3>Ambiance douce</h3><p>Un moment pour vous, dans un cadre apaisant aux tons naturels, du premier café au résultat final.</p></div>
+</div></div></section>
+<section id="galerie" class="fond"><div class="wrap">
+<h2>Galerie</h2><p class="sous">Quelques réalisations récentes de l'institut</p>
+<div class="galerie">
+<img src="photos/photo2.jpg" alt="Pose de cils réalisée chez ALD Cils et Beauté">
+<img src="photos/photo3.jpg" alt="Résultat beauté ALD Cils et Beauté Joliette">
+<img src="photos/photo5.jpg" alt="Travail de cils et ongles ALD">
+<img src="photos/photo6.jpg" alt="Réalisation récente ALD Cils et Beauté">
+<img src="photos/photo7.jpg" alt="Détail d'une pose chez ALD Cils et Beauté">
+<img src="photos/photo1.jpg" alt="Annonce de l'institut ALD Cils et Beauté">
+</div></div></section>
+<section><div class="wrap">
+<h2>Comment ça se passe</h2><p class="sous">Simple, du premier message au résultat final</p>
+<div class="etapes">
+<div class="etape reveal"><b>1</b><h3>Prise de rendez-vous</h3><p>Écrivez-nous via le formulaire ou par téléphone en indiquant le service souhaité.</p></div>
+<div class="etape reveal"><b>2</b><h3>Consultation</h3><p>On discute du style recherché et on choisit la pose adaptée à vos cils et à votre visage.</p></div>
+<div class="etape reveal"><b>3</b><h3>La pose</h3><p>Installation confortable, application précise, dans le respect de vos cils naturels.</p></div>
+<div class="etape reveal"><b>4</b><h3>Entretien</h3><p>Vous repartez avec les conseils d'entretien et, au besoin, votre retouche planifiée.</p></div>
+</div></div></section>
+<section class="fond"><div class="wrap">
+<h2>Zones desservies</h2><p class="sous">Une clientèle qui vient de partout dans Lanaudière</p>
+<div class="cartes">
+<div class="carte"><h3>Joliette</h3><p>Au 26, place Bourget Nord, en plein centre-ville de Joliette.</p></div>
+<div class="carte"><h3>Les environs</h3><p>Notre-Dame-des-Prairies, Saint-Charles-Borromée, Saint-Paul et Crabtree.</p></div>
+<div class="carte"><h3>Lanaudière</h3><p>Lavaltrie, Berthierville, Rawdon, L'Assomption et les municipalités avoisinantes.</p></div>
+</div></div></section>
+<section id="faq"><div class="wrap">
+<h2>Questions fréquentes</h2><p class="sous">Ce qu'on nous demande souvent</p>
+<details><summary>Combien de temps dure une pose de cils ?</summary><p>La durée varie selon le type de pose choisi, de la classique à la pose volume. Le temps exact vous est confirmé lors de la prise de rendez-vous, selon le service demandé.</p></details>
+<details><summary>Quelle est la différence entre classique, hybride et volume ?</summary><p>La pose classique applique une extension par cil naturel pour un effet mascara. L'hybride mélange classique et bouquets pour plus de texture, et le volume utilise des bouquets de plusieurs extensions pour un regard plus dense.</p></details>
+<details><summary>Le lashlift abîme-t-il les cils naturels ?</summary><p>Réalisé correctement, le lashlift rehausse vos propres cils sans extensions. On vous explique les soins à suivre à la maison pour garder l'effet le plus longtemps possible.</p></details>
+<details><summary>Faites-vous aussi les ongles ?</summary><p>Oui : pose d'ongles en gel, gainage sur ongle naturel, manucure et pédicure font partie des services offerts à l'institut.</p></details>
+<details><summary>Comment prendre rendez-vous ?</summary><p>Par le formulaire ci-dessous, par téléphone au 514 779-8121 ou via notre page Instagram @ald.cils.beaute. L'institut est ouvert du mercredi au vendredi, de 10 h à 17 h.</p></details>
+</div></section>
+<section id="contact" class="fond"><div class="wrap">
+<h2>Prendre rendez-vous</h2><p class="sous">26, place Bourget Nord, Joliette (Québec) J6E 5E4 — 514 779-8121 — Mercredi au vendredi, 10 h à 17 h</p>
+<form onsubmit="return envoyer(event)">
+<input type="text" id="nom" placeholder="Votre nom" required>
+<input type="tel" id="tel" placeholder="Votre téléphone" required>
+<select id="service"><option>Extensions de cils — classique</option><option>Extensions de cils — hybride ou volume</option><option>Lashlift</option><option>Lamination de sourcils</option><option>Pose d'ongles en gel</option><option>Manucure ou pédicure</option><option>Autre demande</option></select>
+<textarea id="msg" rows="4" placeholder="Votre message (date souhaitée, questions…)"></textarea>
+<button class="btn" type="submit">Envoyer ma demande</button>
+<p id="retour" style="text-align:center;color:var(--sauge)"></p>
+</form></div></section>
+<footer>
+<p><strong>ALD Cils &amp; Beauté</strong> — 26, place Bourget Nord, Joliette, QC J6E 5E4</p>
+<p>Téléphone : <a href="tel:+15147798121">514 779-8121</a> — Instagram : @ald.cils.beaute</p>
+<p style="margin-top:10px;font-size:14px">Ouvert du mercredi au vendredi, de 10 h à 17 h.</p>
+</footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},1900)});
+setTimeout(function(){document.getElementById('loader').classList.add('hide')},3200);
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+function envoyer(ev){ev.preventDefault();var n=document.getElementById('nom').value;document.getElementById('retour').textContent='Merci '+n+' ! Votre demande est notée. Pour confirmer rapidement, écrivez-nous sur Instagram @ald.cils.beaute ou appelez au 514 779-8121.';return false}
+</script>
+</body>
+</html>
