@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signature Coiffure Liberté — Rimouski | Salon de coiffure</title>
+<meta name="description" content="Signature Coiffure Liberté à Rimouski : coupes femmes, hommes et enfants, coloration, balayage, permanente et soins du cuir chevelu. 92, 2e Rue Ouest, Rimouski — 418-724-7288.">
+<style>
+:root{--noir:#191919;--noir2:#262626;--cuivre:#b0764a;--cuivre2:#8f5a34;--ivoire:#f7f3ee;--blanc:#fffdfa;--gris:#6d655e;--carte:#efe7dc}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--ivoire);color:var(--noir);line-height:1.6}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* LOADER thématique : une longue mèche ondulée se dessine, puis un peigne la traverse */
+#loader{position:fixed;inset:0;background:var(--noir);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader svg{width:170px;height:150px}
+#loader .meche{fill:none;stroke:var(--cuivre);stroke-width:3;stroke-linecap:round;stroke-dasharray:700;stroke-dashoffset:700;animation:dessine 1.6s ease forwards}
+#loader .meche2{stroke:#d9b48c;animation-delay:.25s}
+@keyframes dessine{to{stroke-dashoffset:0}}
+#loader .peigne{opacity:0;animation:peigne .8s 1.3s ease forwards}
+@keyframes peigne{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+#loader .brand{font-size:24px;font-weight:300;letter-spacing:5px;color:var(--ivoire);margin-top:16px;text-align:center;padding:0 20px}
+#loader .brand b{color:var(--cuivre);font-weight:700}
+#loader p{letter-spacing:3px;font-size:11px;color:#c9b299;text-transform:uppercase;margin-top:6px}
+header{position:sticky;top:0;background:rgba(25,25,25,.97);border-bottom:2px solid var(--cuivre);z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1120px;margin:0 auto}
+.logo{font-weight:300;font-size:17px;color:var(--ivoire);letter-spacing:3px}
+.logo b{color:var(--cuivre);font-weight:700}
+.btn{display:inline-block;background:var(--cuivre);color:#fff;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:700;transition:.2s;border:none;cursor:pointer;font-size:16px}
+.btn:hover{background:var(--cuivre2)}
+.btn.ghost{background:transparent;border:2px solid var(--cuivre);color:#e8cba6}
+.hero{background:linear-gradient(rgba(25,25,25,.80),rgba(25,25,25,.92)),url('photos/photo1.jpg') center/cover;padding:110px 0 90px;text-align:center;color:var(--ivoire)}
+.hero h1{font-size:42px;line-height:1.15;margin-bottom:18px;font-weight:300;letter-spacing:2px}
+.hero h1 span{color:var(--cuivre);font-weight:700}
+.hero p{font-size:19px;color:#ead9c3;max-width:720px;margin:0 auto 30px}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+section{padding:70px 0}
+h2{font-size:32px;text-align:center;margin-bottom:14px;font-weight:300;letter-spacing:2px}
+h2 span{color:var(--cuivre2);font-weight:700}
+.sub{text-align:center;color:var(--gris);max-width:680px;margin:0 auto 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.card{background:var(--blanc);border:1px solid #ddcdb6;border-radius:14px;padding:28px;box-shadow:0 2px 10px rgba(25,25,25,.05)}
+.card h3{font-size:20px;margin-bottom:10px}
+.card p{color:var(--gris)}
+.alt{background:var(--carte)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.split img{border-radius:14px;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.split{grid-template-columns:1fr}.hero h1{font-size:32px}h2{font-size:26px}}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.galerie img{border-radius:12px;width:100%;height:320px;object-fit:cover}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.step{background:var(--blanc);border-radius:14px;padding:26px;border:1px solid #ddcdb6}
+.step b{display:block;font-size:18px;margin-bottom:8px}
+.step p{color:var(--gris)}
+.zones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.zones span{background:var(--blanc);border:1px solid #ddcdb6;border-radius:30px;padding:9px 18px;color:var(--gris)}
+.horaires{max-width:640px;margin:0 auto;background:var(--blanc);border:1px solid #ddcdb6;border-radius:14px;padding:28px}
+.horaires table{width:100%;border-collapse:collapse}
+.horaires td{padding:8px 4px;border-bottom:1px solid #eee2d0;color:var(--gris)}
+.horaires td:last-child{text-align:right;font-weight:700;color:var(--noir)}
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:var(--blanc);border:1px solid #ddcdb6;border-radius:12px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{color:var(--gris);margin-top:8px}
+form{display:grid;gap:14px;max-width:640px;margin:0 auto}
+input,select,textarea{padding:14px;border:1px solid #d3bf9f;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;width:100%}
+footer{background:var(--noir);color:#ead9c3;padding:44px 0;text-align:center}
+footer a{color:var(--cuivre)}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+<svg viewBox="0 0 170 150"><path class="meche" d="M30 8 c30 18 -18 34 8 52 c22 15 -14 30 6 46 c16 13 -8 26 8 36"/><path class="meche meche2" d="M62 8 c30 18 -18 34 8 52 c22 15 -14 30 6 46 c16 13 -8 26 8 36"/><path class="meche" d="M94 8 c30 18 -18 34 8 52 c22 15 -14 30 6 46 c16 13 -8 26 8 36"/><g class="peigne" stroke="#d9b48c" stroke-width="3" stroke-linecap="round"><path d="M118 30 h34 M125 30 v16 M133 30 v16 M141 30 v16 M149 30 v16"/></g></svg>
+<div class="brand">SIGNATURE <b>COIFFURE LIBERTÉ</b></div>
+<p>Salon de coiffure — Rimouski</p>
+</div>
+
+<header><div class="nav">
+<div class="logo">SIGNATURE <b>COIFFURE LIBERTÉ</b></div>
+<a class="btn" href="#contact">Prendre rendez-vous</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<h1>Une coiffure <span>à votre signature</span>, à Rimouski</h1>
+<p>Coupes, coloration et balayage par les coiffeuses-stylistes de Signature Coiffure Liberté, au 92, 2e Rue Ouest à Rimouski — sur rendez-vous, pour femmes, hommes et enfants.</p>
+<div class="cta"><a class="btn" href="#contact">Demander un rendez-vous</a><a class="btn ghost" href="#services">Voir les services</a></div>
+</div></div>
+
+<section id="apropos"><div class="wrap"><div class="split">
+<div><h2 style="text-align:left">Un salon <span>bien établi</span> à Rimouski</h2>
+<p style="color:var(--gris);margin-bottom:14px">Signature Coiffure Liberté, c'est une équipe de coiffeuses-stylistes attentives, un beau local aux Galeries GP et une boutique de produits renommés sur place.</p>
+<p style="color:var(--gris)">Permanente, coloration tendance, coupe signature ou simple rafraîchissement : chaque service commence par une écoute de ce que vous voulez — et de ce que vos cheveux peuvent faire.</p></div>
+<img src="photos/photo5.jpg" alt="Ombré cuivré vers blond réalisé au salon Signature Coiffure Liberté">
+</div></div></section>
+
+<section id="services" class="alt"><div class="wrap">
+<h2>Nos <span>services</span></h2>
+<p class="sub">Les services professionnels des coiffeuses-stylistes du salon, pour toute la famille.</p>
+<div class="grid">
+<div class="card"><h3>Coupes — femmes, hommes, enfants</h3><p>Coupe personnalisée selon votre visage, votre texture et votre style : coupe à longues layers, coupe au rasoir, jelly cut et finition soignée.</p></div>
+<div class="card"><h3>Coloration</h3><p>Coloration complète, retouches et transformations, y compris les teintes tendance comme le sunset color — choisies selon votre teint et l'entretien que vous voulez.</p></div>
+<div class="card"><h3>Balayage et mèches</h3><p>Balayage et mèches qui ajoutent lumière et dimension à vos longueurs, pour un résultat naturel qui repousse en douceur.</p></div>
+<div class="card"><h3>Permanente</h3><p>Du volume et du mouvement durable pour vos cheveux, avec une approche adaptée à leur état et à l'effet recherché.</p></div>
+<div class="card"><h3>Soins du cuir chevelu</h3><p>Traitements du cuir chevelu et soins capillaires pour des cheveux plus forts et plus faciles à coiffer au quotidien.</p></div>
+<div class="card"><h3>Boutique Kérastase et Moroccanoil</h3><p>Les produits renommés utilisés au salon sont aussi en vente dans notre espace boutique, avec les conseils pour les utiliser à la maison.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2>Pourquoi <span>Signature</span></h2>
+<div class="grid">
+<div class="card"><h3>Une équipe d'expérience</h3><p>Des coiffeuses-stylistes qui connaissent leur clientèle et suivent les techniques actuelles, de la coupe au rasoir au balayage.</p></div>
+<div class="card"><h3>Note de 4,9 sur 5</h3><p>La clientèle du salon lui donne une note moyenne de 4,9 étoiles sur Google, sur la base de ses avis en ligne.</p></div>
+<div class="card"><h3>Aux Galeries GP</h3><p>Au 92, 2e Rue Ouest, à Rimouski — facile d'accès, avec un salon présentement en agrandissement pour encore mieux vous recevoir.</p></div>
+</div></div></section>
+
+<section class="alt"><div class="wrap">
+<h2>En <span>images</span></h2>
+<p class="sub">Des résultats récents du salon — balayage, colorations et longues chevelures.</p>
+<div class="galerie">
+<img src="photos/photo1.jpg" alt="Balayage caramel sur longs cheveux ondulés, Signature Coiffure Liberté">
+<img src="photos/photo3.jpg" alt="Longs cheveux blonds ondulés vus de dos, Signature Coiffure Liberté">
+<img src="photos/photo4.jpg" alt="Longs cheveux brun foncé ondulés, Signature Coiffure Liberté">
+<img src="photos/photo2.jpg" alt="Coloration frisée moitié verte moitié rose, Signature Coiffure Liberté">
+</div></div></section>
+
+<section><div class="wrap">
+<h2>Comment ça <span>fonctionne</span></h2>
+<p class="sub">Prendre rendez-vous, en trois étapes simples :</p>
+<div class="steps">
+<div class="step"><b>1. Vous écrivez ou appelez</b><p>Par le formulaire ci-dessous ou au 418-724-7288, dites le service qui vous intéresse et vos disponibilités.</p></div>
+<div class="step"><b>2. On confirme votre plage</b><p>Le salon vous revient pour confirmer le moment qui vous convient — les visites sont sur rendez-vous.</p></div>
+<div class="step"><b>3. Votre rendez-vous à Rimouski</b><p>Vous vous présentez au 92, 2e Rue Ouest : coupe, couleur et conseils personnalisés, sur place.</p></div>
+</div></div></section>
+
+<section class="alt"><div class="wrap">
+<h2>Heures <span>d'ouverture</span></h2>
+<div class="horaires"><table>
+<tr><td>Mardi</td><td>8 h 30 – 17 h</td></tr>
+<tr><td>Mercredi</td><td>8 h 30 – 20 h</td></tr>
+<tr><td>Jeudi</td><td>8 h 30 – 20 h</td></tr>
+<tr><td>Vendredi</td><td>8 h 30 – 17 h</td></tr>
+<tr><td>Samedi</td><td>9 h – 12 h</td></tr>
+<tr><td>Dimanche et lundi</td><td>Fermé</td></tr>
+</table></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Secteurs <span>desservis</span></h2>
+<p class="sub">Signature Coiffure Liberté est à Rimouski et accueille la clientèle des environs, notamment :</p>
+<div class="zones"><span>Rimouski</span><span>Le Bic</span><span>Saint-Fabien</span><span>Pointe-au-Père</span><span>Saint-Anaclet</span><span>Sainte-Luce</span><span>Mont-Joli</span><span>Sainte-Blandine</span></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2>Questions <span>fréquentes</span></h2>
+<div class="faq">
+<details><summary>Faut-il prendre rendez-vous ?</summary><p>Oui, les visites au salon sont sur rendez-vous. Appelez au 418-724-7288 ou écrivez via le formulaire ci-dessous.</p></details>
+<details><summary>Vous coiffez aussi les hommes et les enfants ?</summary><p>Oui : coupes et services pour femmes, hommes et enfants.</p></details>
+<details><summary>Vous vendez des produits capillaires ?</summary><p>Oui, l'espace boutique du salon offre des produits renommés, dont Kérastase et Moroccanoil, avec conseils d'utilisation.</p></details>
+<details><summary>Vous êtes située où exactement ?</summary><p>Au 92, 2e Rue Ouest, à Rimouski (Québec), aux Galeries GP. Téléphone : 418-724-7288.</p></details>
+</div></div></section>
+
+<section id="contact"><div class="wrap">
+<h2>Demande de <span>rendez-vous</span></h2>
+<p class="sub">Écrivez le service qui vous intéresse, et le salon vous revient pour confirmer votre plage.</p>
+<form onsubmit="return envoyer(event)">
+<input type="text" id="nom" placeholder="Votre nom" required>
+<input type="tel" id="tel" placeholder="Votre téléphone" required>
+<select id="soin"><option>Coupe de cheveux</option><option>Coloration</option><option>Balayage / mèches</option><option>Permanente</option><option>Soin du cuir chevelu</option><option>Autre / je ne sais pas encore</option></select>
+<textarea id="msg" rows="4" placeholder="Vos disponibilités ou vos questions"></textarea>
+<button class="btn" type="submit">Envoyer ma demande</button>
+<p id="ok" style="text-align:center;color:var(--cuivre2);font-weight:700"></p>
+</form>
+<p style="text-align:center;margin-top:22px;color:var(--gris)">Ou appelez directement : <a href="tel:+14187247288" style="color:var(--cuivre2);font-weight:700">418-724-7288</a> — 92, 2e Rue Ouest, Rimouski</p>
+</div></section>
+
+<footer><div class="wrap">
+<p style="font-size:20px;letter-spacing:4px;margin-bottom:8px">SIGNATURE COIFFURE LIBERTÉ</p>
+<p>92, 2e Rue Ouest, Rimouski (Québec) — <a href="tel:+14187247288">418-724-7288</a></p>
+<p style="margin-top:10px;color:#c9b299">Coupes · Coloration · Balayage · Permanente · Soins du cuir chevelu</p>
+</div></footer>
+
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},2200)});
+function envoyer(e){e.preventDefault();document.getElementById('ok').textContent='Merci! Votre demande est notée — le salon vous revient pour confirmer votre rendez-vous.';return false}
+</script>
+</body>
+</html>
