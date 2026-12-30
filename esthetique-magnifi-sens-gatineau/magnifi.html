@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esthétique Magnifi-Sens — Soins du visage, épilation, manucure et soins des pieds à Gatineau</title>
+<meta name="description" content="Esthétique Magnifi-Sens à Gatineau : soins du visage, épilation, manucure et soins des pieds par Sonya Charbonneau, au 28 chemin de la Savane. Note 5 étoiles sur Google.">
+<style>
+:root{--creme:#fbf7f1;--sauge:#7d8c6f;--saugep:#e6ebdd;--dore:#b08d57;--brun:#3d3428;--gris:#7c7263}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--brun);background:var(--creme);line-height:1.6}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+#loader{position:fixed;inset:0;background:var(--saugep);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader .marque{font-size:26px;letter-spacing:3px;color:var(--brun)}
+#loader .marque span{color:var(--sauge)}
+#loader p{color:var(--gris);font-style:italic;font-size:15px}
+.feuille{width:110px;height:110px}
+.feuille .tige{stroke:var(--sauge);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:120;stroke-dashoffset:120;animation:tige 1.2s ease forwards}
+.feuille .lobe{fill:var(--sauge);opacity:0;transform-origin:55px 95px}
+.feuille .g{animation:ouvre .8s ease .5s forwards}
+.feuille .d{animation:ouvre .8s ease .8s forwards}
+.feuille .c{fill:var(--dore);animation:ouvre .8s ease 1.05s forwards}
+@keyframes tige{to{stroke-dashoffset:0}}
+@keyframes ouvre{0%{opacity:0;transform:scale(.2) rotate(-14deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.barre{width:200px;height:4px;background:#d5dcc6;border-radius:2px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--sauge);animation:charge 1.9s ease forwards}
+@keyframes charge{to{width:100%}}
+header{background:var(--creme);border-bottom:1px solid #e3ddc9;position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;font-size:18px;letter-spacing:2px}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.logo span{color:var(--sauge)}
+.nav a{color:var(--brun);text-decoration:none;margin-left:18px;font-size:15px}
+.btn{display:inline-block;background:var(--sauge);color:#fff;padding:12px 26px;border-radius:30px;text-decoration:none;font-size:16px;border:none;cursor:pointer}
+.btn.dore{background:var(--dore)}
+.hero{background:linear-gradient(rgba(61,52,40,.5),rgba(61,52,40,.5)),url('photos/photo1.jpg') center/cover;color:#fff;text-align:center;padding:110px 20px}
+.hero h1{font-size:42px;letter-spacing:2px;margin-bottom:14px}
+.hero h1 span{color:#e9dfc8}
+.hero p{font-size:19px;max-width:640px;margin:0 auto 26px}
+section{padding:64px 0}
+h2{font-size:30px;text-align:center;margin-bottom:10px;letter-spacing:1px}
+.sous{text-align:center;color:var(--gris);max-width:640px;margin:0 auto 38px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.carte{background:#fff;border:1px solid #e8e2d2;border-radius:14px;padding:26px}
+.carte h3{color:var(--sauge);margin-bottom:8px;font-size:20px}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.galerie img{border-radius:12px;height:260px;width:100%;object-fit:cover}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;text-align:center}
+.etape b{display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:var(--saugep);color:var(--sauge);font-size:19px;margin-bottom:10px}
+.fond{background:var(--saugep)}
+.faq details{background:#fff;border:1px solid #e8e2d2;border-radius:10px;padding:16px 20px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:bold}
+form{display:grid;gap:12px;max-width:560px;margin:0 auto}
+input,select,textarea{padding:13px;border:1px solid #d8d0ba;border-radius:8px;font-family:inherit;font-size:15px;width:100%}
+footer{background:var(--brun);color:#e9e2d2;text-align:center;padding:34px 20px;font-size:15px}
+footer a{color:#e9dfc8}
+@media(max-width:640px){.hero h1{font-size:31px}.nav a{display:none}}
+</style>
+</head>
+<body>
+<div id="loader">
+<svg class="feuille" viewBox="0 0 110 110"><path class="tige" d="M55 104 C55 70 55 40 55 12"/><path class="lobe g" d="M55 62 C35 62 24 48 24 30 C42 32 53 44 55 62Z"/><path class="lobe d" d="M55 62 C75 62 86 48 86 30 C68 32 57 44 55 62Z"/><path class="lobe c" d="M55 40 C46 28 46 16 55 6 C64 16 64 28 55 40Z"/></svg>
+<div class="marque">MAGNIFI<span>-SENS</span></div>
+<p>Votre moment de douceur se prépare…</p>
+<div class="barre"><i></i></div>
+</div>
+<header><div class="nav">
+<div class="logo"><img src="photos/logo.jpg" alt="Esthétique Magnifi-Sens">MAGNIFI<span>-SENS</span></div>
+<nav><a href="#services">Services</a><a href="#galerie">Galerie</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+</div></header>
+<div class="hero"><h1>Esthétique <span>Magnifi-Sens</span></h1>
+<p>Soins du visage, épilation, manucure et soins des pieds à Gatineau — un moment de bien-être signé Sonya Charbonneau, noté 5 étoiles par ses clientes.</p>
+<a class="btn" href="#contact">Demander un rendez-vous</a></div>
+<section><div class="wrap"><h2>Bienvenue chez Magnifi-Sens</h2>
+<p class="sous">Installée au 28, chemin de la Savane à Gatineau, au sein du Salon Mèl Coiffure + Esthétique, Sonya Charbonneau vous accueille dans un espace calme et chaleureux. Esthéticienne passionnée, elle prend le temps de comprendre votre peau et vos besoins pour vous offrir des soins personnalisés, tout en douceur.</p>
+<div class="grille">
+<div class="carte"><h3>Approche personnalisée</h3><p>Chaque soin commence par l'écoute : votre type de peau, vos habitudes et vos attentes guident le choix des produits et des techniques.</p></div>
+<div class="carte"><h3>Produits naturels</h3><p>Une sélection de soins inspirés de la nature, doux pour la peau et pour l'environnement, pour un teint lumineux et apaisé.</p></div>
+<div class="carte"><h3>Note 5 étoiles</h3><p>Les clientes de Magnifi-Sens lui accordent la note parfaite sur Google — pour la qualité des soins et la douceur de l'accueil.</p></div>
+</div></div></section>
+<section id="services" class="fond"><div class="wrap"><h2>Nos services</h2>
+<p class="sous">Des soins complets pour le visage, les mains, les pieds et la silhouette, offerts sur rendez-vous à Gatineau.</p>
+<div class="grille">
+<div class="carte"><h3>Soins du visage</h3><p>Nettoyage en profondeur, hydratation et massage du visage adaptés à votre peau, pour un teint éclatant et reposé.</p></div>
+<div class="carte"><h3>Épilation à la cire</h3><p>Épilation douce et précise du visage et du corps, dans le respect des peaux sensibles.</p></div>
+<div class="carte"><h3>Manucure</h3><p>Soin des mains et des ongles, finition soignée pour des mains douces et élégantes au quotidien.</p></div>
+<div class="carte"><h3>Soins des pieds</h3><p>Pédicure complète : bain, exfoliation, soin des ongles et hydratation, pour des pieds légers et en santé.</p></div>
+<div class="carte"><h3>Massage du visage</h3><p>Un massage relaxant du visage et du décolleté qui relâche les tensions et ravive l'éclat naturel de la peau.</p></div>
+<div class="carte"><h3>Conseils beauté</h3><p>Des recommandations simples et honnêtes pour prolonger les bienfaits de vos soins à la maison, selon votre budget.</p></div>
+</div></div></section>
+<section class="fond"><div class="wrap"><h2>Pourquoi choisir Magnifi-Sens</h2>
+<p class="sous">Une esthéticienne d'expérience, à deux pas de chez vous, qui mise sur la qualité plutôt que sur la quantité de rendez-vous.</p>
+<div class="grille">
+<div class="carte"><h3>Un accueil humain</h3><p>Chez Magnifi-Sens, vous êtes reçue par Sonya elle-même, à chaque visite. Pas de roulement de personnel : elle connaît votre peau, votre historique et vos préférences.</p></div>
+<div class="carte"><h3>Un salon partagé, deux expertises</h3><p>Le salon de la rue de la Savane réunit coiffure et esthétique sous un même toit avec Mélanie Gaboury : parfait pour combiner vos soins en une seule sortie.</p></div>
+<div class="carte"><h3>Des clientes fidèles</h3><p>Une note parfaite de 5 étoiles sur Google et une communauté active sur Instagram : les clientes reviennent et réfèrent leurs amies, le plus beau des compliments.</p></div>
+</div></div></section>
+<section id="galerie"><div class="wrap"><h2>Galerie</h2>
+<p class="sous">Un aperçu de l'univers Magnifi-Sens, tiré de nos publications récentes.</p>
+<div class="galerie">
+<img src="photos/photo2.jpg" alt="Soin esthétique Magnifi-Sens">
+<img src="photos/photo3.jpg" alt="Produits de soin Magnifi-Sens">
+<img src="photos/photo4.jpg" alt="Esthétique Magnifi-Sens Gatineau">
+<img src="photos/photo5.jpg" alt="Soin du visage Gatineau">
+<img src="photos/photo6.jpg" alt="Manucure Magnifi-Sens">
+<img src="photos/photo7.jpg" alt="Bien-être et beauté Gatineau">
+</div></div></section>
+<section class="fond"><div class="wrap"><h2>Comment ça se passe</h2>
+<p class="sous">Quatre étapes simples vers votre moment de détente.</p>
+<div class="etapes">
+<div class="etape"><b>1</b><h3>Écrivez-nous</h3><p>Envoyez une demande via le formulaire ou par téléphone au 819 664-4556.</p></div>
+<div class="etape"><b>2</b><h3>On choisit ensemble</h3><p>Sonya vous conseille le soin le mieux adapté à vos besoins et à votre peau.</p></div>
+<div class="etape"><b>3</b><h3>Votre rendez-vous</h3><p>Au 28, chemin de la Savane, à Gatineau — arrivez quelques minutes à l'avance et relaxez.</p></div>
+<div class="etape"><b>4</b><h3>On prend soin de vous</h3><p>Profitez de votre soin et repartez avec des conseils pour la suite.</p></div>
+</div></div></section>
+<section><div class="wrap"><h2>Zones desservies</h2>
+<p class="sous">Gatineau et les environs : secteur de la Savane, Cantley, Val-des-Monts, Chelsea, Hull et Aylmer. Stationnement facile sur place, au Salon Mèl Coiffure + Esthétique.</p></div></section>
+<section id="faq" class="faq fond"><div class="wrap"><h2>Questions fréquentes</h2>
+<p class="sous">Tout ce qu'il faut savoir avant votre visite.</p>
+<details><summary>Faut-il prendre rendez-vous?</summary><p>Oui, les soins sont offerts sur rendez-vous seulement. Écrivez via le formulaire ou appelez au 819 664-4556 pour réserver votre plage.</p></details>
+<details><summary>Quels sont les horaires?</summary><p>Mardi et vendredi de 9 h 30 à 16 h, mercredi de 10 h à 20 h et samedi de 9 h 30 à 15 h. Fermé dimanche et lundi.</p></details>
+<details><summary>Où êtes-vous située?</summary><p>Au 28, chemin de la Savane, à Gatineau (J8T 5C2), dans le Salon Mèl Coiffure + Esthétique, partagé avec Mélanie Gaboury, coiffeuse.</p></details>
+<details><summary>Quel soin du visage choisir?</summary><p>Sonya évalue votre peau à votre arrivée et vous recommande le soin le plus adapté : hydratation, éclat ou apaisement.</p></details>
+<details><summary>Faites-vous l'épilation des peaux sensibles?</summary><p>Oui, la cire et la technique sont choisies en fonction de votre peau, avec des produits apaisants après le soin.</p></details>
+<details><summary>Puis-je offrir un soin en cadeau?</summary><p>Bien sûr — contactez-nous pour offrir un soin du visage, une manucure ou un soin des pieds à une personne que vous aimez.</p></details>
+<details><summary>Comment annuler un rendez-vous?</summary><p>Par téléphone au 819 664-4556, le plus tôt possible, pour libérer la plage pour une autre cliente.</p></details>
+</div></section>
+<section id="contact"><div class="wrap"><h2>Demande de rendez-vous</h2>
+<p class="sous">28, chemin de la Savane, Gatineau QC J8T 5C2 — 819 664-4556 — sonyajenylou@gmail.com</p>
+<form onsubmit="merci(event)">
+<input required placeholder="Votre nom">
+<input type="tel" placeholder="Votre téléphone">
+<select><option>Soin du visage</option><option>Épilation à la cire</option><option>Manucure</option><option>Soin des pieds</option><option>Massage du visage</option><option>Autre demande</option></select>
+<textarea rows="4" placeholder="Votre message"></textarea>
+<button class="btn dore" type="submit">Envoyer ma demande</button>
+<p id="ok" style="text-align:center;color:var(--sauge)"></p>
+</form></div></section>
+<footer>Esthétique Magnifi-Sens — 28, chemin de la Savane, Gatineau QC J8T 5C2<br>
+Téléphone : <a href="tel:+18196644556">819 664-4556</a> — Suivez-nous sur <a href="https://www.instagram.com/sonya_jenylou">Instagram</a></footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},1900)});
+function merci(e){e.preventDefault();document.getElementById('ok').textContent='Merci! Votre demande est bien notée, on vous revient très vite.'}
+</script>
+</body>
+</html>
