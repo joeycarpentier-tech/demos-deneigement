@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paysagistes Chantal Lambert et associés — Aménagement paysager en Estrie</title>
+<meta name="description" content="Aménagement paysager clé en main à Sherbrooke, Magog et partout en Estrie : entrées invitantes, aires de détente, matières au naturel, jardins de verdure. Demande de soumission en ligne.">
+<style>
+:root{--vert:#24352A;--vert2:#2C3B30;--vertclair:#8DB84A;--vertmoyen:#3F641A;--creme:#F7F6F1;--gris:#5B6359;--ligne:#C5CDC6}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--vert);background:var(--creme);line-height:1.6}
+.wrap{width:calc(100% - 40px);max-width:1140px;margin:0 auto}
+img{max-width:100%;display:block}
+a{color:var(--vertmoyen)}
+/* ===== LOADER ===== */
+#loader{position:fixed;inset:0;z-index:999;background:radial-gradient(circle at 50% 38%,#2C3B30 0%,#18231B 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:transform .6s ease,opacity .6s ease}
+#loader.done{transform:translateY(-100%);opacity:.4}
+#loader .l-name{color:#F7F6F1;font-size:clamp(20px,5vw,30px);letter-spacing:.04em;text-align:center;padding:0 20px;animation:lfade .7s .3s ease both}
+#loader .l-slogan{color:#C9DDA8;font-size:14px;font-style:italic;text-align:center;padding:0 20px;animation:lfade .7s .5s ease both}
+@keyframes lfade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes lpop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.l-bar{width:210px;height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.l-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8DB84A,#C9DDA8);border-radius:3px;transition:width .12s linear}
+.l-pct{color:#F7F6F1;font-size:13px;letter-spacing:.15em}
+.l-dots{display:flex;gap:6px}.l-dots span{width:7px;height:7px;border-radius:50%;background:#8DB84A;animation:lbounce 1s infinite}
+.l-dots span:nth-child(2){animation-delay:.15s}.l-dots span:nth-child(3){animation-delay:.3s}
+@keyframes lbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+/* ===== ENTÊTE ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(36,53,42,.97);box-shadow:0 2px 12px rgba(0,0,0,.25)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:10px}
+.logo{color:#F7F6F1;font-size:17px;line-height:1.25;text-decoration:none}
+.logo b{display:block;font-size:19px}
+.logo span{color:#C9DDA8;font-size:12px;font-style:italic}
+nav{display:none;gap:22px}
+nav a{color:#F7F6F1;text-decoration:none;font-size:14px}
+nav a:hover{color:#C9DDA8}
+.tel-head{background:var(--vertclair);color:#18231B;text-decoration:none;padding:9px 14px;border-radius:6px;font-size:14px;font-weight:bold;white-space:nowrap}
+@media(min-width:900px){nav{display:flex}}
+/* ===== HERO ===== */
+.hero{min-height:92vh;display:flex;align-items:flex-end;background:url('photos/pergola-etang.jpg') center/cover no-repeat;position:relative;color:#fff}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(20,27,22,.88) 0%,rgba(20,27,22,.25) 55%,rgba(20,27,22,.15) 100%)}
+.hero .wrap{position:relative;padding:120px 0 56px}
+.hero .sur{color:#C9DDA8;letter-spacing:.22em;font-size:13px;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-size:clamp(32px,6.5vw,56px);line-height:1.12;font-weight:normal;max-width:720px}
+.hero p{max-width:600px;margin:16px 0 26px;font-size:17px;color:#E7EDDF}
+.btn{display:inline-block;background:var(--vertclair);color:#18231B;padding:14px 26px;border-radius:6px;text-decoration:none;font-weight:bold;margin-right:10px;margin-bottom:10px}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
+/* ===== BANDES / SECTIONS ===== */
+.bande{background:var(--vert);color:#F7F6F1}
+.bande .wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:28px 0}
+@media(min-width:800px){.bande .wrap{grid-template-columns:repeat(4,1fr)}}
+.bande .chiffre{font-size:26px;color:#C9DDA8}
+.bande .lbl{font-size:13px;color:#E3E3DC}
+section{padding:64px 0}
+section.alt{background:#fff}
+h2{font-size:clamp(26px,4.5vw,38px);font-weight:normal;line-height:1.2;margin-bottom:14px}
+.kicker{color:var(--vertmoyen);letter-spacing:.2em;font-size:12px;text-transform:uppercase;margin-bottom:8px}
+.lead{color:var(--gris);max-width:680px;margin-bottom:34px}
+.grid{display:grid;gap:20px}
+@media(min-width:700px){.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:10px;padding:26px}
+section.alt .card{background:var(--creme)}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--gris);font-size:15px}
+.card ul{margin:10px 0 0 18px;color:var(--gris);font-size:15px}
+.split{display:grid;gap:30px;align-items:center}
+@media(min-width:850px){.split{grid-template-columns:1fr 1fr}}
+.split img{border-radius:12px;width:100%;height:100%;object-fit:cover}
+.galerie{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(min-width:850px){.galerie{grid-template-columns:repeat(3,1fr)}}
+.galerie figure{border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--ligne)}
+.galerie img{width:100%;height:210px;object-fit:cover}
+.galerie figcaption{padding:10px 14px;font-size:13px;color:var(--gris)}
+.etapes{display:grid;gap:20px}
+@media(min-width:800px){.etapes{grid-template-columns:repeat(4,1fr)}}
+.etape{background:var(--vert);color:#F7F6F1;border-radius:10px;padding:24px}
+.etape .num{font-size:30px;color:var(--vertclair)}
+.etape h3{font-size:17px;margin:6px 0}
+.etape p{font-size:14px;color:#E3E3DC}
+.zones{display:flex;flex-wrap:wrap;gap:10px}
+.zones span{background:#fff;border:1px solid var(--ligne);border-radius:20px;padding:8px 16px;font-size:14px}
+.faq details{background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:16px 20px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-size:16px}
+.faq p{color:var(--gris);margin-top:8px;font-size:15px}
+/* ===== CONTACT / FORMULAIRE ===== */
+.contact-grid{display:grid;gap:30px}
+@media(min-width:850px){.contact-grid{grid-template-columns:1fr 1.2fr}}
+form{background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:26px}
+form h3{font-size:20px;margin-bottom:6px}
+form .sous{color:var(--gris);font-size:14px;margin-bottom:18px}
+label{display:block;font-size:14px;margin-bottom:14px}
+input,select,textarea{width:100%;margin-top:5px;padding:11px 12px;border:1px solid var(--ligne);border-radius:6px;font:inherit;font-size:15px;background:var(--creme)}
+button[type=submit]{background:var(--vert);color:#F7F6F1;border:none;padding:14px 28px;border-radius:6px;font:inherit;font-weight:bold;cursor:pointer;width:100%}
+.coord p{margin-bottom:12px}
+.coord b{color:var(--vertmoyen)}
+footer{background:#141B16;color:#C5CDC6;padding:36px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vu{opacity:1;transform:none}
+.demo-note{background:#E7EDDF;color:var(--vert);text-align:center;font-size:13px;padding:8px 20px}
+
+/* ===== LOADER THÉMATIQUE (standard Joey 2026-12-26 soir) ===== */
+.l-scene{width:150px;height:112px;display:flex;align-items:flex-end;justify-content:center;animation:lpop .5s cubic-bezier(.2,1.4,.4,1) both}
+.l-scene svg{width:150px;height:112px;overflow:visible}
+.l-scene .draw{stroke-dasharray:300;stroke-dashoffset:300;animation:ldraw 1.3s .1s ease forwards}
+@keyframes ldraw{to{stroke-dashoffset:0}}
+.l-scene .rise{transform:translateY(26px);opacity:0;animation:lrise .55s ease forwards}
+@keyframes lrise{to{transform:translateY(0);opacity:1}}
+.l-scene .drop{transform:translateY(-30px);opacity:0;animation:ldrop .5s cubic-bezier(.3,1.3,.5,1) forwards}
+@keyframes ldrop{to{transform:translateY(0);opacity:1}}
+.l-scene .grow{transform:scale(0);transform-origin:bottom center;animation:lgrow .6s cubic-bezier(.3,1.3,.5,1) forwards}
+@keyframes lgrow{to{transform:scale(1)}}
+.l-scene .spin{transform-origin:center;animation:lspin2 2.6s linear infinite}
+@keyframes lspin2{to{transform:rotate(360deg)}}
+.l-scene .fall{animation:lfall 1.15s linear infinite}
+@keyframes lfall{0%{transform:translateY(-8px);opacity:0}25%{opacity:1}100%{transform:translateY(64px);opacity:0}}
+.l-scene .bob{animation:lbob 1.1s ease-in-out infinite}
+@keyframes lbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.l-scene .steam{opacity:0;animation:lsteam 1.4s ease-in-out infinite}
+@keyframes lsteam{0%{transform:translateY(0);opacity:0}35%{opacity:.85}100%{transform:translateY(-13px);opacity:0}}
+.l-scene .roll{animation:lroll 1.7s ease-in-out infinite}
+@keyframes lroll{0%,100%{transform:translateX(0)}50%{transform:translateX(44px)}}
+.l-scene .band{transform:scaleX(.18);transform-origin:left center;animation:lband 1.7s ease-in-out infinite}
+@keyframes lband{0%,100%{transform:scaleX(.18)}50%{transform:scaleX(1)}}
+.l-scene .twinkle{animation:ltw 1s ease-in-out infinite}
+@keyframes ltw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="l-scene"><svg viewBox="0 0 150 112" fill="none">
+<line x1="14" y1="102" x2="136" y2="102" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+<g class="rise" style="animation-delay:.1s"><circle cx="122" cy="26" r="11" fill="#ffd76a"/></g>
+<path class="draw" d="M75 102 C75 84 75 74 75 62" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+<g class="grow" style="animation-delay:.6s"><path d="M75 76 C62 76 56 68 55 60 C64 61 72 66 75 76z" fill="var(--accent)"/></g>
+<g class="grow" style="animation-delay:.85s"><path d="M75 68 C88 68 94 60 95 52 C86 53 78 58 75 68z" fill="var(--accent2,var(--accent))"/></g>
+<g class="grow" style="animation-delay:1.1s"><circle cx="75" cy="50" r="7" fill="var(--accent2,var(--accent))"/></g>
+<g fill="var(--accent)" opacity=".7">
+<path class="grow" style="animation-delay:.3s" d="M40 102 l3 -10 3 10z"/>
+<path class="grow" style="animation-delay:.45s" d="M104 102 l3 -10 3 10z"/>
+<path class="grow" style="animation-delay:.55s" d="M52 102 l3 -8 3 8z"/>
+</g>
+</svg></div></div>
+  <div class="l-name">Paysagistes Chantal Lambert</div>
+  <div class="l-slogan">Des jardins qui prolongent la nature</div>
+  <div class="l-bar"><i id="lfill"></i></div>
+  <div class="l-pct"><span id="lpct">0</span> %</div>
+  <div class="l-dots"><span></span><span></span><span></span></div>
+</div>
+
+<div class="demo-note">Aperçu de refonte préparé pour Paysagistes Chantal Lambert et associés — démonstration seulement.</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#accueil"><b>Paysagistes Chantal Lambert</b><span>et associés — Estrie</span></a>
+    <nav>
+      <a href="#services">Services</a><a href="#apropos">L'entreprise</a><a href="#realisations">Réalisations</a><a href="#processus">Notre façon de faire</a><a href="#faq">Questions</a>
+    </nav>
+    <a class="tel-head" href="tel:+18198464464">819 846-4464</a>
+  </div>
+</header>
+
+<div class="hero" id="accueil">
+  <div class="wrap">
+    <div class="sur">Aménagement paysager · Estrie</div>
+    <h1>Des jardins qui prolongent la nature</h1>
+    <p>Nous concevons et réalisons, clé en main, des entrées, des aires de détente et des jardins de verdure à Sherbrooke, Magog et partout en Estrie. Une seule équipe, du premier croquis à la dernière plantation.</p>
+    <a class="btn" href="#contact">Demander une soumission</a>
+    <a class="btn ghost" href="#realisations">Voir nos réalisations</a>
+  </div>
+</div>
+
+<div class="bande">
+  <div class="wrap">
+    <div><div class="chiffre">11</div><div class="lbl">projets primés au concours de l'APPQ</div></div>
+    <div><div class="chiffre">1<sup>re</sup> au Québec</div><div class="lbl">entreprise d'aménagement paysager à recevoir le prix Environnement de l'APPQ</div></div>
+    <div><div class="chiffre">2 ans</div><div class="lbl">de garantie minimale sur les matériaux inertes et les végétaux</div></div>
+    <div><div class="chiffre">Depuis 1960</div><div class="lbl">une histoire de famille, de père en fille</div></div>
+  </div>
+</div>
+
+<section id="apropos">
+  <div class="wrap split reveal">
+    <div>
+      <div class="kicker">L'entreprise</div>
+      <h2>L'amour des jardins, de père en fille</h2>
+      <p>En 1960, Réal Lambert, pionnier de l'horticulture en Estrie, fonde l'une des premières entreprises horticoles du Québec. Sa fille Chantal grandit parmi les jardins et en fait son métier : en 2003, elle cofonde Paysagistes Chantal Lambert et associés.</p>
+      <p style="margin-top:12px">Aujourd'hui, notre équipe réalise des projets privés et commerciaux partout en Estrie : conception, réalisation et plantation, sous la supervision d'un contremaître, avec nos propres équipes.</p>
+      <p style="margin-top:12px">Maître Paysagiste certifié et membre de l'Association des paysagistes professionnels du Québec (APPQ), l'entreprise est évaluée chaque année sur la qualité de ses projets et de son service.</p>
+    </div>
+    <img src="photos/grand-terrain-automne.jpg" alt="Grand terrain aménagé en automne par Paysagistes Chantal Lambert">
+  </div>
+</section>
+
+<section class="alt" id="services">
+  <div class="wrap">
+    <div class="kicker">Nos services</div>
+    <h2>Un aménagement pensé pour votre terrain</h2>
+    <p class="lead">Un seul interlocuteur, de la conception à la réalisation. Vous n'avez pas à coordonner plusieurs entrepreneurs : nos équipes construisent et plantent.</p>
+    <div class="grid c3">
+      <div class="card reveal"><h3>Entrées invitantes</h3><p>Allées, stationnements, trottoirs et plantations de façade qui donnent le ton dès l'arrivée.</p><ul><li>Allées et stationnements</li><li>Trottoirs et marches</li><li>Plantations de façade</li></ul></div>
+      <div class="card reveal"><h3>Aires de détente</h3><p>Patios, terrasses, pergolas, coins feu et abords de piscine pour vivre dehors, du printemps à l'automne.</p><ul><li>Patios et terrasses</li><li>Pergolas et pavillons</li><li>Coins feu et abords de piscine</li></ul></div>
+      <div class="card reveal"><h3>Matières au naturel</h3><p>Murets, escaliers, dallages et pas japonais en pierre qui durent et vieillissent bien.</p><ul><li>Murets et escaliers de pierre</li><li>Dallages et pas japonais</li><li>Rocailles et pierres naturelles</li></ul></div>
+      <div class="card reveal"><h3>Jardins de verdure</h3><p>Plantations adaptées à notre climat, choisies et plantées par notre département horticole.</p><ul><li>Plates-bandes et massifs</li><li>Arbres, arbustes et vivaces</li><li>Choix des végétaux selon votre terrain</li></ul></div>
+      <div class="card reveal"><h3>Conception sur mesure</h3><p>Des premiers croquis d'ambiance jusqu'au plan d'aménagement, nous donnons forme à vos idées pour que vous puissiez imaginer votre projet avant les travaux.</p><ul><li>Croquis d'ambiance</li><li>Dossier d'inspiration</li><li>Plan d'aménagement à l'échelle</li></ul></div>
+      <div class="card reveal"><h3>Projets primés, presse et vidéos</h3><p>Nos réalisations récompensées par l'APPQ, nos projets publiés dans les magazines et nos chantiers en images : la preuve de notre savoir-faire, saison après saison.</p><ul><li>11 projets primés APPQ</li><li>Projets publiés dans la presse spécialisée</li><li>Vidéos de chantiers</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="avantages">
+  <div class="wrap">
+    <div class="kicker">Pourquoi nous choisir</div>
+    <h2>Des garanties concrètes</h2>
+    <p class="lead">La refonte met vos forces en avant dès la première visite — et vos visiteurs peuvent demander une soumission sans chercher la page de contact.</p>
+    <div class="grid c2">
+      <div class="card reveal"><h3>Maître Paysagiste certifié</h3><p>Membre d'un regroupement d'entreprises évaluées chaque année sur la qualité de leurs projets et de leur service.</p></div>
+      <div class="card reveal"><h3>Certifié APPQ</h3><p>Membre de l'Association des paysagistes professionnels du Québec, regroupement des meilleures entreprises d'aménagement extérieur.</p></div>
+      <div class="card reveal"><h3>Prix Environnement APPQ</h3><p>Première entreprise d'aménagement paysager au Québec à recevoir ce prix, pour des aménagements qui respectent les principes du développement durable.</p></div>
+      <div class="card reveal"><h3>Garantie de 2 ans</h3><p>Sur les matériaux inertes et sur les végétaux, au minimum. Une tranquillité d'esprit écrite noir sur blanc.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="realisations">
+  <div class="wrap">
+    <div class="kicker">Réalisations</div>
+    <h2>Projets récents et projets primés</h2>
+    <p class="lead">Parcourez nos aménagements partout en Estrie — les mêmes photos que votre site actuel, présentées en pleine largeur et chargées rapidement.</p>
+    <div class="galerie">
+      <figure><img src="photos/pergola-etang.jpg" alt="Pergola au bord d'un étang"><figcaption>Pergola et étang — aire de détente</figcaption></figure>
+      <figure><img src="photos/piscine-pavillon.jpg" alt="Piscine et pavillon"><figcaption>Abords de piscine et pavillon</figcaption></figure>
+      <figure><img src="photos/terrasse-lavande.jpg" alt="Terrasse avec lavande et parasol"><figcaption>Terrasse et plantations de lavande</figcaption></figure>
+      <figure><img src="photos/jardin-zen.jpg" alt="Jardin avec escalier de pierre"><figcaption>Jardin zen et escalier de pierre</figcaption></figure>
+      <figure><img src="photos/entree-allee.jpg" alt="Entrée et allée de résidence"><figcaption>Entrée invitante et allée de résidence</figcaption></figure>
+      <figure><img src="photos/prix-zeste.jpg" alt="Projet Un zeste de quiétude, premier prix APPQ 2019"><figcaption>« Un zeste de quiétude » — 1<sup>er</sup> prix APPQ 2019</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="prix">
+  <div class="wrap split reveal">
+    <img src="photos/prix-vibrato.jpg" alt="Projet Vibrato, premier prix APPQ 2018">
+    <div>
+      <div class="kicker">Projets primés</div>
+      <h2>Reconnus par nos pairs</h2>
+      <p>Onze de nos projets ont été primés au concours de l'Association des paysagistes professionnels du Québec, dont :</p>
+      <p style="margin-top:12px">« Un zeste de quiétude » — 1<sup>er</sup> prix APPQ 2019<br>« Chic-speare » — 2<sup>e</sup> prix APPQ 2019<br>« Les pas perdus » — 1<sup>er</sup> prix APPQ 2018<br>« Vibrato » — 1<sup>er</sup> prix APPQ 2018</p>
+      <p style="margin-top:12px">Nos projets paraissent aussi dans les magazines spécialisés, et nos chantiers sont présentés en vidéo : des preuves concrètes, visibles dès l'arrivée sur le site.</p>
+    </div>
+  </div>
+</section>
+
+<section id="processus">
+  <div class="wrap">
+    <div class="kicker">Notre façon de faire</div>
+    <h2>Du croquis à la dernière plantation</h2>
+    <p class="lead">Quatre étapes claires, un seul interlocuteur du début à la fin.</p>
+    <div class="etapes">
+      <div class="etape reveal"><div class="num">01</div><h3>Prise de contact et rencontre</h3><p>Vous nous appelez ou nous écrivez, puis nous visitons votre terrain pour écouter vos besoins et vos idées.</p></div>
+      <div class="etape reveal"><div class="num">02</div><h3>Conception</h3><p>Croquis d'ambiance et dossier d'inspiration, suivis du plan d'aménagement, que nous ajustons avec vous.</p></div>
+      <div class="etape reveal"><div class="num">03</div><h3>Estimation</h3><p>Une fois le plan approuvé, nous vous remettons une estimation détaillée des travaux.</p></div>
+      <div class="etape reveal"><div class="num">04</div><h3>Réalisation</h3><p>Nos propres équipes construisent et plantent, sous la supervision d'un contremaître.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="zones">
+  <div class="wrap">
+    <div class="kicker">Zones desservies</div>
+    <h2>Partout en Estrie</h2>
+    <p class="lead">Basés à Saint-Denis-de-Brompton, nous réalisons des projets privés et commerciaux dans toute la région.</p>
+    <div class="zones">
+      <span>Sherbrooke</span><span>Magog</span><span>Saint-Denis-de-Brompton</span><span>North Hatley</span><span>Orford</span><span>Windsor</span><span>Richmond</span><span>Valcourt</span><span>Coaticook</span><span>Partout en Estrie</span>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="kicker">Questions fréquentes</div>
+    <h2>Avant de nous appeler</h2>
+    <details><summary>Offrez-vous un service clé en main ?</summary><p>Oui. Conception, réalisation et plantation sont assurées par notre propre équipe : vous n'avez pas à coordonner plusieurs entrepreneurs.</p></details>
+    <details><summary>Comment se déroule un premier contact ?</summary><p>Par téléphone, par courriel ou par le formulaire de demande de soumission ci-dessous. Nous visitons ensuite votre terrain pour écouter vos besoins et vos idées, du lundi au vendredi.</p></details>
+    <details><summary>Vos travaux sont-ils garantis ?</summary><p>Oui : nous offrons une garantie minimale de 2 ans sur les matériaux inertes et sur les végétaux.</p></details>
+    <details><summary>Dans quelles villes travaillez-vous ?</summary><p>À Sherbrooke, Magog et partout en Estrie, pour des projets résidentiels et commerciaux.</p></details>
+  </div>
+</section>
+
+<section class="alt" id="contact">
+  <div class="wrap">
+    <div class="kicker">Nous joindre</div>
+    <h2>Parlons de votre projet</h2>
+    <p class="lead">Décrivez-nous votre terrain et vos idées. Nous vous répondons du lundi au vendredi. C'est le parcours qui manquait à votre site actuel : la demande de soumission, directement ici.</p>
+    <div class="contact-grid">
+      <div class="coord">
+        <p><b>Adresse</b><br>2500, chemin du Moulin<br>Saint-Denis-de-Brompton (Québec) J0B 2P0</p>
+        <p><b>Téléphone</b><br><a href="tel:+18198464464">819 846-4464</a></p>
+        <p><b>Courriel</b><br><a href="mailto:info@pclambert.com">info@pclambert.com</a></p>
+        <p><b>Heures</b><br>Lundi au vendredi, 8 h à 16 h 30</p>
+        <p><b>Instagram</b><br>@pclambert</p>
+      </div>
+      <form id="soumission" action="#" method="post" onsubmit="return false">
+        <h3>Demande de soumission</h3>
+        <p class="sous">Formulaire de démonstration — dans le vrai site, chaque demande arrive directement dans votre courriel.</p>
+        <label>Nom complet<input type="text" name="nom" placeholder="Votre nom" required></label>
+        <label>Téléphone<input type="tel" name="tel" placeholder="819 000-0000" required></label>
+        <label>Courriel<input type="email" name="courriel" placeholder="vous@exemple.ca"></label>
+        <label>Type de projet<select name="type"><option>Entrée invitante</option><option>Aire de détente</option><option>Matières au naturel (pierre, murets, escaliers)</option><option>Jardin de verdure (plantations)</option><option>Projet complet clé en main</option><option>Autre</option></select></label>
+        <label>Ville / secteur<input type="text" name="ville" placeholder="Ex. Sherbrooke"></label>
+        <label>Décrivez votre projet<textarea name="message" rows="4" placeholder="Votre terrain, vos idées, vos délais…"></textarea></label>
+        <button type="submit">Envoyer ma demande</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Paysagistes Chantal Lambert et associés — Aménagement paysager clé en main à Sherbrooke, Magog et partout en Estrie.</div>
+    <div>819 846-4464 · info@pclambert.com</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var fill=document.getElementById('lfill'),pct=document.getElementById('lpct'),loader=document.getElementById('loader'),n=0;
+  var iv=setInterval(function(){n+=Math.floor(Math.random()*14)+6;if(n>=100){n=100;clearInterval(iv);setTimeout(function(){loader.classList.add('done');setTimeout(function(){loader.style.display='none'},700)},250)}fill.style.width=n+'%';pct.textContent=n},110);
+  setTimeout(function(){loader.classList.add('done');setTimeout(function(){loader.style.display='none'},700)},3400);
+})();
+</script>
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('vu');io.unobserve(en.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
