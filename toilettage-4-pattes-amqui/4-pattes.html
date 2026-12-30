@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salon de Toilettage à 4 Pattes — Amqui | Tonte et toilettage chiens et chats</title>
+<meta name="description" content="Salon de Toilettage à 4 Pattes à Amqui : tonte et toilettage complet pour chiens et chats, bain, coupe de griffes pour chiens, chats et lapins, nettoyage d'oreilles et retouches. 157 boul. Saint-Benoît E, Amqui — 418-631-4744.">
+<style>
+:root{--bleu:#4aa3d8;--bleu2:#2f7fb3;--marine:#17394f;--ciel:#eaf5fc;--blanc:#ffffff;--brun:#6b5a4a;--carte:#dff0fa}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--ciel);color:var(--marine);line-height:1.6}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* LOADER thématique : une patte se dessine pendant que des bulles de bain montent */
+#loader{position:fixed;inset:0;background:var(--marine);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader svg{width:150px;height:160px}
+#loader .patte{fill:var(--bleu);opacity:0;animation:patte .8s .3s ease forwards}
+@keyframes patte{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+#loader .bulle{fill:#bfe3f7;opacity:0;animation:monte 1.4s ease-in infinite}
+#loader .b2{animation-delay:.4s}#loader .b3{animation-delay:.8s}
+@keyframes monte{0%{opacity:0;transform:translateY(14px)}30%{opacity:.85}100%{opacity:0;transform:translateY(-26px)}}
+#loader .brand{font-size:23px;font-weight:300;letter-spacing:3px;color:#fff;margin-top:16px;text-align:center;padding:0 20px}
+#loader .brand b{color:var(--bleu);font-weight:700}
+#loader p{letter-spacing:3px;font-size:11px;color:#a9cfe6;text-transform:uppercase;margin-top:6px}
+header{position:sticky;top:0;background:rgba(23,57,79,.97);border-bottom:3px solid var(--bleu);z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1120px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px;color:#fff;letter-spacing:1px}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--bleu)}
+.btn{display:inline-block;background:var(--bleu);color:#fff;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:700;transition:.2s;border:none;cursor:pointer;font-size:16px}
+.btn:hover{background:var(--bleu2)}
+.btn.ghost{background:transparent;border:2px solid #fff;color:#fff}
+.hero{background:linear-gradient(rgba(23,57,79,.72),rgba(23,57,79,.85)),url('photos/photo1.jpg') center/cover;padding:110px 0 90px;text-align:center;color:#fff}
+.hero h1{font-size:42px;line-height:1.15;margin-bottom:18px;font-weight:300;letter-spacing:1px}
+.hero h1 span{color:#8ecdf3;font-weight:700}
+.hero p{font-size:19px;color:#dceef9;max-width:720px;margin:0 auto 30px}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+section{padding:70px 0}
+h2{font-size:32px;text-align:center;margin-bottom:14px;font-weight:300;letter-spacing:1px}
+h2 span{color:var(--bleu2);font-weight:700}
+.sub{text-align:center;color:var(--brun);max-width:680px;margin:0 auto 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.card{background:var(--blanc);border:1px solid #bcdcf2;border-radius:14px;padding:28px;box-shadow:0 2px 10px rgba(23,57,79,.05)}
+.card h3{font-size:20px;margin-bottom:10px}
+.card p{color:var(--brun)}
+.alt{background:var(--carte)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.split img{border-radius:14px;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.split{grid-template-columns:1fr}.hero h1{font-size:32px}h2{font-size:26px}}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.galerie img{border-radius:12px;width:100%;height:300px;object-fit:cover}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.step{background:var(--blanc);border-radius:14px;padding:26px;border:1px solid #bcdcf2}
+.step b{display:block;font-size:18px;margin-bottom:8px}
+.step p{color:var(--brun)}
+.zones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.zones span{background:var(--blanc);border:1px solid #bcdcf2;border-radius:30px;padding:9px 18px;color:var(--brun)}
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:var(--blanc);border:1px solid #bcdcf2;border-radius:12px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{color:var(--brun);margin-top:8px}
+form{display:grid;gap:14px;max-width:640px;margin:0 auto}
+input,select,textarea{padding:14px;border:1px solid #a9cfe6;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;width:100%}
+footer{background:var(--marine);color:#dceef9;padding:44px 0;text-align:center}
+footer a{color:#8ecdf3}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+<svg viewBox="0 0 150 160"><g class="patte"><ellipse cx="75" cy="102" rx="26" ry="21"/><circle cx="38" cy="72" r="11"/><circle cx="62" cy="58" r="12"/><circle cx="88" cy="58" r="12"/><circle cx="112" cy="72" r="11"/></g><circle class="bulle" cx="30" cy="130" r="6"/><circle class="bulle b2" cx="120" cy="136" r="8"/><circle class="bulle b3" cx="98" cy="126" r="5"/></svg>
+<div class="brand">TOILETTAGE <b>À 4 PATTES</b></div>
+<p>Chiens et chats — Amqui</p>
+</div>
+
+<header><div class="nav">
+<div class="logo"><img src="photos/logo.jpg" alt="Salon de Toilettage à 4 Pattes">SALON DE TOILETTAGE <span style="color:#8ecdf3">À 4 PATTES</span></div>
+<a class="btn" href="#contact">Prendre rendez-vous</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<h1>Un compagnon propre, doux et <span>bien dans ses pattes</span> à Amqui</h1>
+<p>Tonte et toilettage complet pour chiens et chats, bain, coupe de griffes, nettoyage d'oreilles et retouches — au 157 boul. Saint-Benoît E, à Amqui. Note Google de 5,0 sur 5, d'après 44 avis.</p>
+<div class="cta"><a class="btn" href="#contact">Demander un rendez-vous</a><a class="btn ghost" href="#services">Voir les services</a></div>
+</div></div>
+
+<section id="apropos"><div class="wrap"><div class="split">
+<div><h2 style="text-align:left">Un salon de quartier, <span>pensé pour eux</span></h2>
+<p style="color:var(--brun);margin-bottom:14px">Le Salon de Toilettage à 4 Pattes vous accueille au 157 boul. Saint-Benoît E, à Amqui. Chiens de toutes tailles, chats et même lapins pour la coupe de griffes : chaque animal est pris en charge à son rythme, sur la table de toilettage du salon.</p>
+<p style="color:var(--brun)">De la tonte complète au simple bain, en passant par les retouches entre deux toilettages, l'équipe s'occupe de votre compagnon comme du sien — les photos de ses clients sur les réseaux du salon en témoignent semaine après semaine.</p></div>
+<img src="photos/photo1.jpg" alt="Au salon à Amqui : une cliente, son jeune garçon et leur vieux labrador chocolat sur place">
+</div></div></section>
+
+<section id="services" class="alt"><div class="wrap">
+<h2>Nos <span>services</span></h2>
+<p class="sub">Pour chiens et chats, du toilettage complet au petit soin d'entretien.</p>
+<div class="grid">
+<div class="card"><h3>Tonte chiens et chats</h3><p>Tonte adaptée à la race, à la saison et à l'état du pelage, pour un compagnon confortable et facile à entretenir à la maison.</p></div>
+<div class="card"><h3>Toilettage complet</h3><p>Le service complet : bain, tonte ou coupe, brossage, coupe de griffes et nettoyage d'oreilles, pour repartir propre de la tête aux pattes.</p></div>
+<div class="card"><h3>Bain</h3><p>Un bon bain avec des produits adaptés aux animaux, suivi d'un séchage et d'un brossage — idéal entre deux toilettages complets.</p></div>
+<div class="card"><h3>Coupe de griffes</h3><p>Coupe de griffes pour chiens et chats, et aussi pour les lapins. Un petit soin rapide qui évite bien des inconforts.</p></div>
+<div class="card"><h3>Nettoyage d'oreilles</h3><p>Nettoyage des oreilles en douceur, inclus dans l'entretien régulier de votre compagnon.</p></div>
+<div class="card"><h3>Vidange de glandes</h3><p>La vidange des glandes anales, un soin d'entretien important pour le confort de votre chien, fait au salon sur demande.</p></div>
+<div class="card"><h3>Retouches</h3><p>Retouches ciblées entre deux rendez-vous : frange, pattes, contour des yeux ou petite zone à égaliser.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2>Pourquoi <span>À 4 Pattes</span></h2>
+<p class="sub">Une adresse bien notée à Amqui — 5,0 sur 5 sur Google, d'après 44 avis.</p>
+<div class="grid">
+<div class="card"><h3>Chiens, chats et lapins</h3><p>Le salon accueille les chiens et les chats pour le toilettage, et les lapins aussi pour la coupe de griffes.</p></div>
+<div class="card"><h3>Des soins à la carte</h3><p>Toilettage complet ou simple retouche, bain seul ou coupe de griffes : vous choisissez juste ce qu'il faut, quand il le faut.</p></div>
+<div class="card"><h3>Au cœur d'Amqui</h3><p>Facile d'accès au 157 boul. Saint-Benoît E, pour les familles d'Amqui et de la Vallée de la Matapédia.</p></div>
+</div></div></section>
+
+<section class="alt"><div class="wrap">
+<h2>En <span>images</span></h2>
+<p class="sub">De vrais clients du salon, sur la table de toilettage à Amqui.</p>
+<div class="galerie">
+<img src="photos/photo3.jpg" alt="Wilson, chow-chow roux toiletté, assis sur la table de toilettage du salon">
+<img src="photos/photo2.jpg" alt="Calendrier de l'Avent du salon : Yuki et Zia, chiens toilettés sur la table">
+<img src="photos/photo1.jpg" alt="Vieux labrador chocolat au salon, avec sa famille">
+</div></div></section>
+
+<section><div class="wrap">
+<h2>Comment ça <span>fonctionne</span></h2>
+<p class="sub">Prendre rendez-vous, en trois étapes simples :</p>
+<div class="steps">
+<div class="step"><b>1. Vous écrivez ou appelez</b><p>Par le formulaire ci-dessous ou au 418-631-4744, dites l'animal, le service voulu et vos disponibilités.</p></div>
+<div class="step"><b>2. On confirme votre plage</b><p>On vous revient pour confirmer le moment et la durée à prévoir selon le service et la taille de votre compagnon.</p></div>
+<div class="step"><b>3. Le rendez-vous au salon</b><p>Vous déposez votre compagnon au 157 boul. Saint-Benoît E, à Amqui, et vous le récupérez propre et toiletté.</p></div>
+</div></div></section>
+
+<section class="alt"><div class="wrap">
+<h2>Secteurs <span>desservis</span></h2>
+<p class="sub">Le salon est à Amqui et accueille la clientèle des environs, notamment :</p>
+<div class="zones"><span>Amqui</span><span>Causapscal</span><span>Lac-au-Saumon</span><span>Sayabec</span><span>Val-Brillant</span><span>Saint-Moïse</span><span>Albertville</span><span>Sainte-Florence</span></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Questions <span>fréquentes</span></h2>
+<div class="faq">
+<details><summary>Vous toilettez les chats aussi ?</summary><p>Oui, le salon offre la tonte et le toilettage pour chats, en plus des chiens. La coupe de griffes est aussi offerte pour les lapins.</p></details>
+<details><summary>Je peux venir juste pour une coupe de griffes ?</summary><p>Oui, la coupe de griffes se fait comme service seul, pour un chien, un chat ou un lapin. Appelez pour passer au bon moment.</p></details>
+<details><summary>Quelle est la différence entre un bain et un toilettage complet ?</summary><p>Le bain couvre le lavage, le séchage et le brossage. Le toilettage complet ajoute la tonte ou la coupe, la coupe de griffes et le nettoyage d'oreilles.</p></details>
+<details><summary>Vous êtes situé où exactement ?</summary><p>Au 157 boul. Saint-Benoît E, à Amqui (Québec) G5J 2C2. Téléphone : 418-631-4744.</p></details>
+</div></div></section>
+
+<section id="contact" class="alt"><div class="wrap">
+<h2>Demande de <span>rendez-vous</span></h2>
+<p class="sub">Écrivez le service voulu pour votre compagnon, et on vous revient pour confirmer votre plage.</p>
+<form onsubmit="return envoyer(event)">
+<input type="text" id="nom" placeholder="Votre nom" required>
+<input type="tel" id="tel" placeholder="Votre téléphone" required>
+<select id="service"><option>Toilettage complet — chien</option><option>Tonte — chien</option><option>Toilettage / tonte — chat</option><option>Bain seulement</option><option>Coupe de griffes — chien ou chat</option><option>Coupe de griffes — lapin</option><option>Retouches</option><option>Autre / je ne sais pas encore</option></select>
+<textarea id="msg" rows="4" placeholder="Race, taille de votre compagnon, vos disponibilités ou vos questions"></textarea>
+<button class="btn" type="submit">Envoyer ma demande</button>
+<p id="ok" style="text-align:center;color:var(--bleu2);font-weight:700"></p>
+</form>
+<p style="text-align:center;margin-top:22px;color:var(--brun)">Ou appelez directement : <a href="tel:+14186314744" style="color:var(--bleu2);font-weight:700">418-631-4744</a> — 157 boul. Saint-Benoît E, Amqui</p>
+</div></section>
+
+<footer><div class="wrap">
+<p style="font-size:20px;letter-spacing:2px;margin-bottom:8px">SALON DE TOILETTAGE À 4 PATTES</p>
+<p>157 boul. Saint-Benoît E, Amqui (Québec) G5J 2C2 — <a href="tel:+14186314744">418-631-4744</a></p>
+<p style="margin-top:10px;color:#a9cfe6">Tonte chiens et chats · Toilettage complet · Bain · Coupe de griffes · Nettoyage d'oreilles · Vidange de glandes · Retouches</p>
+</div></footer>
+
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},1900)});
+function envoyer(e){e.preventDefault();document.getElementById('ok').textContent='Merci! Votre demande est notée — on vous revient pour confirmer votre rendez-vous.';return false}
+</script>
+</body>
+</html>
