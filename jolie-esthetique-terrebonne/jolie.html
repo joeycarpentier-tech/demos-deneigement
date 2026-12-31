@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOlie Esthétique &amp; Madérothérapie — Soins de la peau à Terrebonne</title>
+<meta name="description" content="JOlie Esthétique & Madérothérapie, au 900 Montée Masson, suite 202 à Terrebonne : madérothérapie corps et visage, microneedling DP4, peelings et soins du visage. Rendez-vous au 438 886-0813.">
+<style>
+:root{--sauge:#7d8c6f;--saugep:#eef1e8;--bois:#b08968;--boisp:#f3e9dd;--noir:#2e2a26;--gris:#7a7268;--creme:#fbf8f3}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--noir);background:var(--creme);line-height:1.6}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+#loader{position:fixed;inset:0;background:var(--saugep);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader .marque{font-size:26px;letter-spacing:3px;color:var(--noir);text-align:center;padding:0 20px}
+#loader .marque span{color:var(--sauge)}
+#loader p{color:var(--gris);font-style:italic;font-size:15px}
+.rouleaux{display:flex;gap:14px;align-items:center;height:90px}
+.rouleau{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d9b48f,var(--bois) 65%,#8a6642);border:3px solid #8a6642;animation:roule 1.6s ease-in-out infinite}
+.rouleau:nth-child(2){width:48px;height:48px;animation-delay:.2s}.rouleau:nth-child(3){width:60px;height:60px;animation-delay:.4s}.rouleau:nth-child(4){width:48px;height:48px;animation-delay:.6s}.rouleau:nth-child(5){width:34px;height:34px;animation-delay:.8s}
+@keyframes roule{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-14px) rotate(180deg)}}
+.barre{width:200px;height:4px;background:#dde3d2;border-radius:2px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--sauge);animation:charge 1.9s ease forwards}
+@keyframes charge{to{width:100%}}
+header{background:var(--creme);border-bottom:1px solid #e6dfd2;position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:2px}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.logo span{color:var(--sauge)}
+.nav a{color:var(--noir);text-decoration:none;margin-left:18px;font-size:15px}
+.btn{display:inline-block;background:var(--sauge);color:#fff;padding:12px 26px;border-radius:30px;text-decoration:none;font-size:16px;border:none;cursor:pointer}
+.hero{background:linear-gradient(rgba(46,42,38,.58),rgba(46,42,38,.58)),url('photos/photo2.jpg') center/cover;color:#fff;text-align:center;padding:110px 20px}
+.hero h1{font-size:40px;letter-spacing:2px;margin-bottom:14px}
+.hero h1 span{color:#d9c7ae}
+.hero p{font-size:19px;max-width:700px;margin:0 auto 26px}
+section{padding:64px 0}
+h2{font-size:30px;text-align:center;margin-bottom:10px;letter-spacing:1px}
+.sous{text-align:center;color:var(--gris);max-width:700px;margin:0 auto 38px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.carte{background:#fff;border:1px solid #e9e1d3;border-radius:14px;padding:26px}
+.carte h3{color:var(--sauge);margin-bottom:8px;font-size:20px}
+.fond{background:var(--saugep)}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.galerie img{border-radius:12px;height:240px;width:100%;object-fit:cover}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;text-align:center}
+.etape b{display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:var(--bois);color:#fff;font-size:19px;margin-bottom:10px}
+.zones{text-align:center;color:var(--gris);max-width:760px;margin:0 auto}
+.faq{max-width:800px;margin:0 auto}
+.faq details{background:#fff;border:1px solid #e9e1d3;border-radius:12px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:bold;cursor:pointer;color:var(--noir)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;max-width:900px;margin:0 auto}
+form input,form textarea,form select{width:100%;padding:12px;margin-bottom:12px;border:1px solid #d8cfbe;border-radius:8px;font-family:inherit;font-size:15px;background:#fff}
+footer{background:var(--noir);color:#e9e2d6;text-align:center;padding:34px 20px;font-size:14px}
+@media(max-width:640px){.hero{padding:76px 20px}.hero h1{font-size:31px}h2{font-size:25px}.nav a{margin-left:10px;font-size:14px}}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+<div class="marque">JOlie <span>Esthétique</span></div>
+<div class="rouleaux"><div class="rouleau"></div><div class="rouleau"></div><div class="rouleau"></div><div class="rouleau"></div><div class="rouleau"></div></div>
+<p>Les outils en bois se préparent, votre moment de soin commence…</p>
+<div class="barre"><i></i></div>
+</div>
+<header><div class="nav"><div class="logo"><img src="photos/logo.jpg" alt="JOlie Esthétique et Madérothérapie"><div>JOlie <span>Esthétique</span></div></div><nav><a href="#services">Services</a><a href="#galerie">Galerie</a><a href="#contact">Contact</a></nav></div></header>
+
+<div class="hero"><h1>Madérothérapie et soins de la peau <span>à Terrebonne</span></h1><p>Experte en soins de la peau, madérothérapie corps et visage, microneedling DP4, peelings et facials — des traitements personnalisés pour révéler votre éclat naturel.</p><a class="btn" href="#contact">Demander un rendez-vous</a></div>
+
+<section id="apropos"><div class="wrap"><h2>À propos</h2><p class="sous">Au 900, Montée Masson, suite 202, à Terrebonne, JOlie Esthétique &amp; Madérothérapie vous accueille dans un cadre apaisant, avec une approche personnalisée : chaque peau est différente, chaque soin est adapté à vos besoins réels. Passionnée par la beauté naturelle et les produits professionnels de qualité, votre esthéticienne vous accompagne avec une routine ciblée, à la cabine comme à la maison.</p></div></section>
+
+<section id="services" class="fond"><div class="wrap"><h2>Services détaillés</h2><p class="sous">Des soins du corps et du visage, naturels et ciblés, selon vos objectifs.</p><div class="grille">
+<div class="carte"><h3>Madérothérapie du corps</h3><p>Technique naturelle réalisée avec des outils en bois, par zones ciblées — cuisses, fessier, abdomen, bras — pour stimuler la circulation, drainer et raffermir. Séances à la carte ou en forfaits de plusieurs séances.</p></div>
+<div class="carte"><h3>Madérothérapie du visage</h3><p>Version douce pour le visage, seule ou combinée à un soin glow, pour tonifier, lisser les traits et redonner de l'éclat à la peau.</p></div>
+<div class="carte"><h3>Microneedling DP4</h3><p>Traitement du visage avec la technologie DP4, aussi offert avec exosomes, pour aider la peau à se régénérer et à retrouver une apparence plus lisse et lumineuse.</p></div>
+<div class="carte"><h3>Peelings professionnels</h3><p>Peeling Vivier et peeling Tx Jessner Plus : des soins puissants mais sécuritaires pour améliorer la texture, l'uniformité et l'éclat de la peau, selon votre type de peau.</p></div>
+<div class="carte"><h3>Soin du visage Vivier</h3><p>Facial complet avec les produits professionnels Vivier, adapté à votre peau du moment : nettoyage, exfoliation, hydratation et routine recommandée à poursuivre à la maison.</p></div>
+<div class="carte"><h3>Consultation et routine adaptée</h3><p>Votre peau fait des siennes? Plutôt que de multiplier les produits au hasard, venez établir une routine ciblée avec des produits professionnels choisis pour vos besoins.</p></div>
+</div></div></section>
+
+<section id="pourquoi"><div class="wrap"><h2>Pourquoi JOlie Esthétique</h2><p class="sous">Une expertise de la peau, une approche humaine et des soins vraiment personnalisés.</p><div class="grille">
+<div class="carte"><h3>Expertise ciblée</h3><p>Spécialisation en madérothérapie corps et visage, microneedling DP4 et peelings professionnels.</p></div>
+<div class="carte"><h3>Produits professionnels</h3><p>Des gammes reconnues comme Vivier, choisies selon votre peau — jamais une routine copiée-collée.</p></div>
+<div class="carte"><h3>Suivi honnête</h3><p>Chaque peau réagit différemment : les attentes sont expliquées clairement et le plan de soin est ajusté au fil des séances.</p></div>
+</div></div></section>
+
+<section id="galerie" class="fond"><div class="wrap"><h2>Galerie</h2><p class="sous">Un aperçu réel de l'univers JOlie Esthétique &amp; Madérothérapie, tiré de ses publications.</p><div class="galerie">
+<img src="photos/photo1.jpg" alt="Résultat de soin de la peau chez JOlie Esthétique"><img src="photos/photo2.jpg" alt="Soin offert chez JOlie Esthétique à Terrebonne"><img src="photos/photo3.jpg" alt="Madérothérapie expliquée par JOlie Esthétique"><img src="photos/photo4.jpg" alt="Clientele de JOlie Esthétique à Terrebonne"><img src="photos/photo5.jpg" alt="Message aux clientes de JOlie Esthétique"><img src="photos/photo6.jpg" alt="Idées de soins et certificats chez JOlie Esthétique"><img src="photos/photo7.jpg" alt="Microneedling et exosomes chez JOlie Esthétique"><img src="photos/photo8.jpg" alt="Nouveauté soins chez JOlie Esthétique">
+</div></div></section>
+
+<section id="processus"><div class="wrap"><h2>Comment ça se passe</h2><p class="sous">Un parcours simple, du premier message à votre plan de soin.</p><div class="etapes">
+<div class="etape"><b>1</b><h3>Premier contact</h3><p>Écrivez ou appelez pour parler de votre peau, de vos objectifs et du soin qui vous intéresse.</p></div>
+<div class="etape"><b>2</b><h3>Évaluation</h3><p>On regarde ensemble l'état de votre peau et on choisit le traitement adapté — madérothérapie, peeling, microneedling ou facial.</p></div>
+<div class="etape"><b>3</b><h3>Votre soin</h3><p>Séance personnalisée à Terrebonne, avec des produits professionnels et des techniques ciblées.</p></div>
+<div class="etape"><b>4</b><h3>Routine et suivi</h3><p>Vous repartez avec une routine adaptée à poursuivre à la maison et, au besoin, un plan de séances.</p></div>
+</div></div></section>
+
+<section id="zones" class="fond"><div class="wrap"><h2>Zones desservies</h2><p class="zones">Basée à Terrebonne, JOlie Esthétique &amp; Madérothérapie accueille une clientèle de Terrebonne, Lachenaie, Mascouche, Repentigny, Laval, L'Assomption et des environs de Lanaudière et des Basses-Laurentides.</p></div></section>
+
+<section id="faq"><div class="wrap"><h2>Questions fréquentes</h2><div class="faq">
+<details><summary>Qu'est-ce que la madérothérapie?</summary><p>C'est une technique naturelle et non invasive réalisée avec des outils en bois de différentes formes, adaptés aux zones du corps ou du visage, pour stimuler la circulation et travailler les tissus en profondeur.</p></details>
+<details><summary>Combien de séances faut-il prévoir?</summary><p>Cela dépend de vos objectifs et de votre peau. Des forfaits de plusieurs séances existent pour la madérothérapie; votre plan est discuté lors de l'évaluation.</p></details>
+<details><summary>Le microneedling DP4 convient-il à ma peau?</summary><p>Une évaluation préalable permet de vérifier si le traitement convient à votre type de peau et à vos objectifs, et de vous expliquer le déroulement et les suites normales.</p></details>
+<details><summary>Comment prendre rendez-vous?</summary><p>Par téléphone au 438 886-0813, par le formulaire ci-dessous, ou via la réservation en ligne Square déjà en place pour l'entreprise.</p></details>
+<details><summary>Quels sont les horaires?</summary><p>Lundi, mardi, jeudi et vendredi de 10 h à 15 h 30, et mercredi de 9 h à 21 h. Il est recommandé de réserver à l'avance.</p></details>
+</div></div></section>
+
+<section id="contact" class="fond"><div class="wrap"><h2>Contact et demande de soumission</h2><p class="sous">900, Montée Masson, suite 202, Terrebonne (Québec) J6W 2C9 — 438 886-0813</p><div class="contact">
+<div><h3>Coordonnées</h3><p>JOlie Esthétique &amp; Madérothérapie<br>900, Montée Masson, suite 202<br>Terrebonne (Québec) J6W 2C9</p><p>Téléphone : <a href="tel:+14388860813">438 886-0813</a><br>Instagram : @jolieesthetiquemadero</p><p>Horaires : lun., mar., jeu. et ven. 10 h à 15 h 30; mer. 9 h à 21 h.</p><p><a class="btn" href="https://book.squareup.com/appointments/aa5orvlt2xckyi/location/LBB6H9MS7XPT0/services">Réserver en ligne (Square)</a></p></div>
+<form onsubmit="return envoyer(event)"><input required name="nom" placeholder="Votre nom"><input required type="tel" name="tel" placeholder="Votre téléphone"><select name="soin"><option>Madérothérapie du corps</option><option>Madérothérapie du visage</option><option>Microneedling DP4</option><option>Peeling</option><option>Soin du visage</option><option>Consultation peau</option></select><textarea name="msg" rows="4" placeholder="Décrivez votre besoin"></textarea><button class="btn" type="submit">Envoyer ma demande</button><p id="merci" style="color:var(--sauge);margin-top:10px"></p></form>
+</div></div></section>
+
+<footer>JOlie Esthétique &amp; Madérothérapie — 900, Montée Masson, suite 202, Terrebonne — 438 886-0813<br>Madérothérapie corps et visage · Microneedling DP4 · Peelings · Soins du visage</footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},1900)});
+function envoyer(e){e.preventDefault();document.getElementById('merci').textContent='Merci! Votre demande est prête — appelez le 438 886-0813 pour confirmer votre rendez-vous.';return false}
+</script>
+</body>
+</html>
