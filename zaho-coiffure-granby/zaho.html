@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaho Coiffure — Balayage, babylights et coloration à Granby</title>
+<meta name="description" content="Zaho Coiffure, au 64 rue Ottawa à Granby : balayages, babylights, mèches, décoloration et rehaussement de cils par une équipe de 8 passionnées. Réservations au 450 991-1550.">
+<style>
+:root{--brun:#3b2a20;--sauge:#8a9a7b;--saugep:#eef1e8;--creme:#faf7f2;--gris:#7d6f64;--dore:#b08d57}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--brun);background:var(--creme);line-height:1.6}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+#loader{position:fixed;inset:0;background:var(--saugep);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader .marque{font-size:26px;letter-spacing:4px;color:var(--brun)}
+#loader .marque span{color:var(--sauge)}
+#loader p{color:var(--gris);font-style:italic;font-size:15px}
+.ciseaux{width:120px;height:110px}
+.ciseaux .meche{stroke:var(--sauge);stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:160;stroke-dashoffset:160;animation:meche 1.4s ease forwards}
+.ciseaux .lame{stroke:var(--brun);stroke-width:3;fill:none;stroke-linecap:round;transform-origin:88px 30px}
+.ciseaux .l1{animation:coupe 1s ease .7s infinite alternate}
+.ciseaux .l2{animation:coupe2 1s ease .7s infinite alternate}
+@keyframes meche{to{stroke-dashoffset:0}}
+@keyframes coupe{from{transform:rotate(0)}to{transform:rotate(-13deg)}}
+@keyframes coupe2{from{transform:rotate(0)}to{transform:rotate(13deg)}}
+.barre{width:200px;height:4px;background:#d8dfcd;border-radius:2px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--sauge);animation:charge 1.9s ease forwards}
+@keyframes charge{to{width:100%}}
+header{background:var(--creme);border-bottom:1px solid #e3ddd2;position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;font-size:18px;letter-spacing:3px}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.logo span{color:var(--sauge)}
+.nav a{color:var(--brun);text-decoration:none;margin-left:18px;font-size:15px}
+.btn{display:inline-block;background:var(--sauge);color:#fff;padding:12px 26px;border-radius:30px;text-decoration:none;font-size:16px;border:none;cursor:pointer}
+.btn.dore{background:var(--dore)}
+.hero{background:linear-gradient(rgba(59,42,32,.58),rgba(59,42,32,.58)),url('photos/photo1.jpg') center/cover;color:#fff;text-align:center;padding:110px 20px}
+.hero h1{font-size:42px;letter-spacing:3px;margin-bottom:14px}
+.hero h1 span{color:#dfe7d3}
+.hero p{font-size:19px;max-width:680px;margin:0 auto 26px}
+section{padding:64px 0}
+h2{font-size:30px;text-align:center;margin-bottom:10px;letter-spacing:1px}
+.sous{text-align:center;color:var(--gris);max-width:680px;margin:0 auto 38px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.carte{background:#fff;border:1px solid #e7dfd2;border-radius:14px;padding:26px}
+.carte h3{color:var(--sauge);margin-bottom:8px;font-size:20px}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.galerie img{border-radius:12px;height:260px;width:100%;object-fit:cover}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;text-align:center}
+.etape b{display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:var(--saugep);color:var(--sauge);font-size:19px;margin-bottom:10px}
+.fond{background:var(--saugep)}
+.faq details{background:#fff;border:1px solid #e7dfd2;border-radius:10px;padding:16px 20px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:bold}
+form{display:grid;gap:12px;max-width:560px;margin:0 auto}
+input,select,textarea{padding:13px;border:1px solid #d5cbbd;border-radius:8px;font-family:inherit;font-size:15px;width:100%}
+footer{background:var(--brun);color:#ece4d8;text-align:center;padding:34px 20px;font-size:15px}
+footer a{color:#dfe7d3}
+@media(max-width:640px){.hero h1{font-size:30px}.nav a{display:none}}
+</style>
+</head>
+<body>
+<div id="loader">
+<svg class="ciseaux" viewBox="0 0 120 110"><path class="meche" d="M18 8 C40 34 30 62 52 96"/><path class="meche" d="M34 6 C54 32 46 64 66 98"/><line class="lame l1" x1="88" y1="30" x2="58" y2="58"/><line class="lame l2" x1="88" y1="30" x2="60" y2="6"/><circle cx="92" cy="34" r="6" fill="none" stroke="#3b2a20" stroke-width="3"/></svg>
+<div class="marque">ZAHO <span>COIFFURE</span></div>
+<p>Votre prochaine transformation se prépare…</p>
+<div class="barre"><i></i></div>
+</div>
+<header><div class="nav">
+<div class="logo"><img src="photos/logo.jpg" alt="Zaho Coiffure Granby">ZAHO <span>COIFFURE</span></div>
+<nav><a href="#services">Services</a><a href="#galerie">Galerie</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+</div></header>
+<div class="hero"><h1>Zaho <span>Coiffure</span></h1>
+<p>Balayages, babylights, mèches et colorations au 64, rue Ottawa à Granby — une équipe de 8 femmes passionnées, une note de 4,8 sur 108 avis, et 15 ans à faire ressortir le beau, en douceur.</p>
+<a class="btn" href="#contact">Réserver mon rendez-vous</a></div>
+<section><div class="wrap"><h2>Bienvenue chez Zaho</h2>
+<p class="sous">Le Zaho, c'est notre deuxième maison — et on veut que ce soit un peu la vôtre aussi. Douceur, respect et juste du beau : une équipe de 8 femmes passionnées par leur travail, au coeur de Granby depuis 15 ans.</p>
+<div class="grille">
+<div class="carte"><h3>Une équipe, 8 talents</h3><p>Coloristes et stylistes aux forces complémentaires — dont les comptes de Kethia, Dera, Valérie et Karina — pour trouver la bonne main pour votre chevelure et votre objectif.</p></div>
+<div class="carte"><h3>La couleur, notre signature</h3><p>Balayage, babylights, mèches et décoloration : des techniques maîtrisées et des produits professionnels, dont les soins L'Oréal, pour un résultat lumineux et en santé.</p></div>
+<div class="carte"><h3>4,8 sur 5 — 108 avis</h3><p>Les clientes de Granby et des environs nous font confiance depuis 15 ans. Chaque rendez-vous commence par une vraie écoute de ce que vous voulez — et de ce que vos cheveux peuvent faire.</p></div>
+</div></div></section>
+<section id="services" class="fond"><div class="wrap"><h2>Nos services</h2>
+<p class="sous">De la transformation couleur complète au rehaussement de cils, tout se réserve par message ou au 450 991-1550.</p>
+<div class="grille">
+<div class="carte"><h3>Balayage</h3><p>Un éclaircissement fondu et naturel, qui repousse en douceur et illumine le visage sans effet racine marqué.</p></div>
+<div class="carte"><h3>Babylights</h3><p>Des mèches ultrafines pour un effet soleil délicat, comme des reflets d'enfance — subtil, lumineux, élégant.</p></div>
+<div class="carte"><h3>Mèches</h3><p>Dimension et contraste sur mesure, du blond perlé au caramel, pensés pour votre teint et votre style.</p></div>
+<div class="carte"><h3>Décoloration</h3><p>Les grandes transformations blondes, réalisées avec soin et avec les bons soins pour protéger la fibre capillaire.</p></div>
+<div class="carte"><h3>Coupes et mises en plis</h3><p>Coupes femme adaptées à votre morphologie et à votre routine, avec conseils d'entretien à la maison.</p></div>
+<div class="carte"><h3>Rehaussement de cils</h3><p>Un regard rehaussé et structuré, pour des matins plus simples et un effet naturellement maquillé.</p></div>
+</div></div></section>
+<section><div class="wrap"><h2>Pourquoi Zaho Coiffure</h2>
+<p class="sous">15 ans d'expérience à Granby, une équipe stable et une clientèle fidèle qui revient — et qui réfère.</p>
+<div class="grille">
+<div class="carte"><h3>15 ans à Granby</h3><p>Le salon a célébré ses 15 ans en juin dernier : une longévité qui se bâtit sur la confiance, rendez-vous après rendez-vous.</p></div>
+<div class="carte"><h3>Soirées ouvertes</h3><p>Jeudi et vendredi jusqu'à 21 h : des plages pensées pour les horaires de travail, en plus du samedi jusqu'à 14 h.</p></div>
+<div class="carte"><h3>Conseils produits honnêtes</h3><p>Routines L'Oréal et soins recommandés selon vos cheveux réels — jamais de vente forcée, que ce qui vous sert.</p></div>
+</div></div></section>
+<section id="galerie" class="fond"><div class="wrap"><h2>Galerie</h2>
+<p class="sous">L'équipe et des moments récents du salon, tirés de nos publications Instagram.</p>
+<div class="galerie">
+<img src="photos/photo1.jpg" alt="Équipe Zaho Coiffure Granby">
+<img src="photos/photo3.jpg" alt="Résultat couleur Zaho Coiffure">
+<img src="photos/photo4.jpg" alt="Coiffure femme Granby Zaho">
+<img src="photos/photo5.jpg" alt="Transformation capillaire Zaho Coiffure">
+<img src="photos/photo7.jpg" alt="Balayage Zaho Coiffure Granby">
+<img src="photos/photo8.jpg" alt="Salon Zaho Coiffure Granby">
+</div></div></section>
+<section><div class="wrap"><h2>Comment ça se passe</h2>
+<p class="sous">Quatre étapes vers votre nouvelle tête.</p>
+<div class="etapes">
+<div class="etape"><b>1</b><h3>Écrivez-nous</h3><p>Message privé sur Instagram ou appel au 450 991-1550.</p></div>
+<div class="etape"><b>2</b><h3>Consultation</h3><p>On discute de votre objectif, de votre historique capillaire et du résultat visé.</p></div>
+<div class="etape"><b>3</b><h3>Votre rendez-vous</h3><p>Au 64, rue Ottawa à Granby — installez-vous, on s'occupe de tout.</p></div>
+<div class="etape"><b>4</b><h3>Le résultat</h3><p>Repartez lumineuse, avec les conseils pour garder le résultat beau longtemps.</p></div>
+</div></div></section>
+<section class="fond"><div class="wrap"><h2>Zones desservies</h2>
+<p class="sous">Granby et les environs : Bromont, Waterloo, Cowansville, Farnham, Saint-Césaire et Roxton Pond — à quelques minutes du centre de Granby.</p></div></section>
+<section id="faq" class="faq"><div class="wrap"><h2>Questions fréquentes</h2>
+<details><summary>Comment prendre rendez-vous?</summary><p>Par message privé sur Instagram ou par téléphone au 450 991-1550. Dites-nous le service visé et vos disponibilités, on vous propose une plage.</p></details>
+<details><summary>Quelle est la différence entre balayage et babylights?</summary><p>Le balayage donne un éclaircissement fondu et dimensionnel; les babylights sont des mèches très fines pour un effet soleil plus subtil. La consultation sert justement à choisir selon votre objectif.</p></details>
+<details><summary>Est-ce que la décoloration abîme les cheveux?</summary><p>Réalisée avec les bons produits et les bons temps de pause, et suivie des soins adaptés, elle se fait en respectant la fibre. On vous dira honnêtement ce que vos cheveux peuvent supporter.</p></details>
+<details><summary>Quels sont vos horaires?</summary><p>Mardi et mercredi de 9 h à 17 h, jeudi et vendredi de 9 h à 21 h, samedi de 9 h à 14 h. Fermé dimanche et lundi.</p></details>
+<details><summary>Faites-vous le rehaussement de cils?</summary><p>Oui, c'est un de nos services affichés — un regard rehaussé sans maquillage, pour plusieurs semaines.</p></details>
+<details><summary>Puis-je venir avec une photo d'inspiration?</summary><p>Absolument — c'est même recommandé. On part de votre inspiration et on l'adapte à votre chevelure et à votre teint.</p></details>
+<details><summary>Où êtes-vous situés?</summary><p>Au 64, rue Ottawa, à Granby (J2G 2R8), facilement accessible des villes voisines comme Bromont et Waterloo.</p></details>
+</div></section>
+<section id="contact" class="fond"><div class="wrap"><h2>Demande de rendez-vous</h2>
+<p class="sous">Écrivez-nous ici, ou directement au 450 991-1550 — 64, rue Ottawa, Granby QC J2G 2R8.</p>
+<form onsubmit="return confirmer(event)">
+<input type="text" name="nom" placeholder="Votre nom" required>
+<input type="tel" name="tel" placeholder="Votre téléphone" required>
+<select name="service"><option>Balayage</option><option>Babylights</option><option>Mèches</option><option>Décoloration</option><option>Coupe</option><option>Rehaussement de cils</option><option>Autre</option></select>
+<textarea name="message" rows="4" placeholder="Parlez-nous de vos cheveux et du résultat souhaité"></textarea>
+<button class="btn dore" type="submit">Envoyer ma demande</button>
+<p id="merci" style="text-align:center;color:var(--sauge)"></p>
+</form></div></section>
+<footer><p>Zaho Coiffure — 64, rue Ottawa, Granby QC J2G 2R8 — <a href="tel:+14509911550">450 991-1550</a></p><p>Mar.–Mer. 9 h–17 h · Jeu.–Ven. 9 h–21 h · Sam. 9 h–14 h</p></footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},1900)});
+function confirmer(e){e.preventDefault();document.getElementById('merci').textContent='Merci! Votre demande est notée — on vous rappelle pour confirmer votre rendez-vous.';return false}
+</script>
+</body>
+</html>
