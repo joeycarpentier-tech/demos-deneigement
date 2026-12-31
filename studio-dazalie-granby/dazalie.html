@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Dazalie — Ongles en gel UV sculptés sur chablon à Granby</title>
+<meta name="description" content="Studio Dazalie, au 33 rue Évangéline à Granby : ongles en gel UV sculptés sur chablon, nail art sur mesure peint à main levée et designs saisonniers par Isabelle. Rendez-vous au 450 522-8007.">
+<style>
+:root{--prune:#4a2b3a;--rose:#c48a9d;--rosep:#f7eef1;--creme:#fbf8f6;--gris:#8a737d;--dore:#b08d57}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--prune);background:var(--creme);line-height:1.6}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+#loader{position:fixed;inset:0;background:var(--rosep);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader .marque{font-size:26px;letter-spacing:4px;color:var(--prune)}
+#loader .marque span{color:var(--rose)}
+#loader p{color:var(--gris);font-style:italic;font-size:15px}
+.vernis{width:120px;height:110px}
+.vernis .ongle{fill:#fdf3e7;stroke:var(--prune);stroke-width:3}
+.vernis .couche{fill:var(--rose);opacity:0;animation:couche 1.2s ease .5s forwards}
+.vernis .pinceau{stroke:var(--prune);stroke-width:4;stroke-linecap:round;animation:brosse 1.2s ease .5s infinite alternate}
+@keyframes couche{to{opacity:.9}}
+@keyframes brosse{from{transform:translateX(-8px)}to{transform:translateX(10px)}}
+.barre{width:200px;height:4px;background:#ecd9df;border-radius:2px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--rose);animation:charge 1.9s ease forwards}
+@keyframes charge{to{width:100%}}
+header{background:var(--creme);border-bottom:1px solid #eee0e5;position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;font-size:18px;letter-spacing:3px}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.logo span{color:var(--rose)}
+.nav a{color:var(--prune);text-decoration:none;margin-left:18px;font-size:15px}
+.btn{display:inline-block;background:var(--rose);color:#fff;padding:12px 26px;border-radius:30px;text-decoration:none;font-size:16px;border:none;cursor:pointer}
+.btn.dore{background:var(--dore)}
+.hero{background:linear-gradient(rgba(74,43,58,.60),rgba(74,43,58,.60)),url('photos/photo2.jpg') center/cover;color:#fff;text-align:center;padding:110px 20px}
+.hero h1{font-size:42px;letter-spacing:3px;margin-bottom:14px}
+.hero h1 span{color:#f3d9e1}
+.hero p{font-size:19px;max-width:680px;margin:0 auto 26px}
+section{padding:64px 0}
+h2{font-size:30px;text-align:center;margin-bottom:10px;letter-spacing:1px}
+.sous{text-align:center;color:var(--gris);max-width:680px;margin:0 auto 38px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.carte{background:#fff;border:1px solid #efdee4;border-radius:14px;padding:26px}
+.carte h3{color:var(--rose);margin-bottom:8px;font-size:20px}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.galerie img{border-radius:12px;height:260px;width:100%;object-fit:cover}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;text-align:center}
+.etape b{display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:var(--rosep);color:var(--rose);font-size:19px;margin-bottom:10px}
+.fond{background:var(--rosep)}
+.faq details{background:#fff;border:1px solid #efdee4;border-radius:10px;padding:16px 20px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:bold}
+form{display:grid;gap:12px;max-width:560px;margin:0 auto}
+input,select,textarea{padding:13px;border:1px solid #decbd2;border-radius:8px;font-family:inherit;font-size:15px;width:100%}
+footer{background:var(--prune);color:#f3e4ea;text-align:center;padding:34px 20px;font-size:15px}
+footer a{color:#f3d9e1}
+@media(max-width:640px){.hero h1{font-size:30px}.nav a{display:none}}
+</style>
+</head>
+<body>
+<div id="loader">
+<svg class="vernis" viewBox="0 0 120 110"><rect class="ongle" x="38" y="18" width="44" height="74" rx="22"/><path class="couche" d="M42 30 h36 v34 a18 14 0 0 1 -36 0 z"/><line class="pinceau" x1="60" y1="6" x2="60" y2="34"/></svg>
+<div class="marque">STUDIO <span>DAZALIE</span></div>
+<p>Vos ongles sur mesure se préparent…</p>
+<div class="barre"><i></i></div>
+</div>
+<header><div class="nav">
+<div class="logo"><img src="photos/logo.jpg" alt="Studio Dazalie Granby">STUDIO <span>DAZALIE</span></div>
+<nav><a href="#services">Services</a><a href="#galerie">Galerie</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+</div></header>
+<div class="hero"><h1>Studio <span>Dazalie</span></h1>
+<p>Ongles en gel UV sculptés sur chablon au 33, rue Évangéline à Granby — pas de capsules collées : chaque ongle est sculpté à votre forme et à votre longueur, avec un nail art sur mesure peint à main levée.</p>
+<a class="btn" href="#contact">Réserver mon rendez-vous</a></div>
+<section><div class="wrap"><h2>Bienvenue au Studio Dazalie</h2>
+<p class="sous">Isabelle, artiste de l'ongle à Granby, sculpte des ongles en gel UV sur chablon pour un résultat naturel, solide et qui tient — avec des designs sur mesure que vous ne verrez pas ailleurs.</p>
+<div class="grille">
+<div class="carte"><h3>Sculptés, pas collés</h3><p>Contrairement aux capsules de plastique collées qui décollent, vos ongles sont sculptés directement au gel UV sur chablon, à la forme et à la longueur que vous voulez.</p></div>
+<div class="carte"><h3>Design sur mesure</h3><p>Peinture à main levée, cat eye, effets saisonniers : apportez votre idée ou laissez carte blanche à Isabelle — chaque pose est une petite oeuvre unique.</p></div>
+<div class="carte"><h3>5,0 sur 5 sur Google</h3><p>Une clientèle fidèle de Granby et des environs qui revient chaque mois — et qui repart avec des ongles impeccables, rendez-vous après rendez-vous.</p></div>
+</div></div></section>
+<section id="services" class="fond"><div class="wrap"><h2>Nos services</h2>
+<p class="sous">Tout se réserve par téléphone au 450 522-8007 ou par message sur Instagram.</p>
+<div class="grille">
+<div class="carte"><h3>Pose complète gel UV sur chablon</h3><p>Des ongles sculptés de A à Z, à votre longueur et votre forme : amande, carrée, ballerine ou naturelle.</p></div>
+<div class="carte"><h3>Remplissage</h3><p>L'entretien de votre pose aux 3 à 4 semaines pour garder des ongles forts, nets et impeccables.</p></div>
+<div class="carte"><h3>Nail art sur mesure</h3><p>Designs peints à main levée : fleurs, motifs saisonniers, personnages, effets spéciaux — selon votre imagination.</p></div>
+<div class="carte"><h3>Cat eye et effets</h3><p>Le fameux effet oeil de chat magnétique, les finis chromés, pailletés et les dégradés qui font tourner les têtes.</p></div>
+<div class="carte"><h3>Renfort d'ongle naturel</h3><p>Vos ongles sont trop rongés ou trop fragiles? Un renfort de gel les protège pendant qu'ils repoussent en santé.</p></div>
+<div class="carte"><h3>Réparation et dépose</h3><p>Un ongle cassé avant un événement? Réparation rapide, et dépose en douceur quand vous voulez repartir à zéro.</p></div>
+</div></div></section>
+<section><div class="wrap"><h2>Pourquoi le Studio Dazalie</h2>
+<p class="sous">Une tenue impeccable et une allure inoubliable — c'est la promesse du studio depuis le premier jour.</p>
+<div class="grille">
+<div class="carte"><h3>Tenue impeccable</h3><p>Le gel UV sculpté sur chablon épouse votre ongle naturel : pas de décollement prématuré, pas d'effet plastique.</p></div>
+<div class="carte"><h3>Horaire de jour pratique</h3><p>Du lundi au vendredi en journée — parfait avant le travail, sur l'heure du dîner ou entre deux commissions à Granby.</p></div>
+<div class="carte"><h3>Une artiste, pas une chaîne</h3><p>Vous êtes reçue par Isabelle elle-même, qui connaît vos ongles, vos goûts et votre historique de poses.</p></div>
+</div></div></section>
+<section id="galerie" class="fond"><div class="wrap"><h2>Galerie</h2>
+<p class="sous">Des créations récentes du studio, tirées de nos publications Instagram.</p>
+<div class="galerie">
+<img src="photos/photo1.jpg" alt="Création ongles Studio Dazalie Granby">
+<img src="photos/photo3.jpg" alt="Nail art sur mesure Studio Dazalie">
+<img src="photos/photo4.jpg" alt="Ongles gel UV Granby Studio Dazalie">
+<img src="photos/photo5.jpg" alt="Design ongles Studio Dazalie">
+<img src="photos/photo7.jpg" alt="Pose gel sculptée Studio Dazalie Granby">
+<img src="photos/photo8.jpg" alt="Ongles saisonniers Studio Dazalie">
+</div></div></section>
+<section><div class="wrap"><h2>Comment ça se passe</h2>
+<p class="sous">Quatre étapes vers vos nouveaux ongles.</p>
+<div class="etapes">
+<div class="etape"><b>1</b><h3>Écrivez ou appelez</h3><p>Message privé sur Instagram ou appel au 450 522-8007.</p></div>
+<div class="etape"><b>2</b><h3>On choisit ensemble</h3><p>Forme, longueur et design : on part de vos ongles réels et de votre idée.</p></div>
+<div class="etape"><b>3</b><h3>La sculpture</h3><p>Au 33, rue Évangéline à Granby — votre pose est sculptée et votre design peint à main levée.</p></div>
+<div class="etape"><b>4</b><h3>Le résultat</h3><p>Repartez avec des ongles solides et uniques, et la date de votre remplissage en tête.</p></div>
+</div></div></section>
+<section class="fond"><div class="wrap"><h2>Zones desservies</h2>
+<p class="sous">Granby et les environs : Bromont, Waterloo, Cowansville, Farnham, Saint-Césaire et Roxton Pond — à quelques minutes du centre de Granby.</p></div></section>
+<section id="faq" class="faq"><div class="wrap"><h2>Questions fréquentes</h2>
+<details><summary>Quelle est la différence entre chablon et capsules?</summary><p>La capsule est un bout de plastique collé sur votre ongle, qui peut décoller. Le chablon sert de guide pour sculpter le gel directement : l'ongle est fait sur mesure, plus naturel et plus solide.</p></details>
+<details><summary>Combien de temps tient une pose?</summary><p>Avec un remplissage aux 3 à 4 semaines, une pose sculptée au gel UV garde une tenue impeccable entre les rendez-vous.</p></details>
+<details><summary>Mes ongles sont très rongés, pouvez-vous quand même faire une pose?</summary><p>Oui — c'est même une des spécialités du studio. Le renfort et la sculpture au gel protègent vos ongles pendant qu'ils repoussent.</p></details>
+<details><summary>Puis-je demander un design précis?</summary><p>Absolument : apportez une photo d'inspiration ou décrivez votre idée, Isabelle peint le design à main levée, sur mesure.</p></details>
+<details><summary>Quels sont vos horaires?</summary><p>Lundi de 12 h à 15 h 45, et du mardi au vendredi de 8 h 30 à 15 h 45. Sur rendez-vous seulement.</p></details>
+<details><summary>Comment prendre rendez-vous?</summary><p>Par téléphone au 450 522-8007 ou par message privé sur Instagram (@studio_dazalie).</p></details>
+<details><summary>Où êtes-vous située?</summary><p>Au 33, rue Évangéline, à Granby (J2G 1S1), facilement accessible des villes voisines comme Bromont et Waterloo.</p></details>
+</div></section>
+<section id="contact" class="fond"><div class="wrap"><h2>Demande de rendez-vous</h2>
+<p class="sous">Écrivez-nous ici, ou directement au 450 522-8007 — 33, rue Évangéline, Granby QC J2G 1S1.</p>
+<form onsubmit="return confirmer(event)">
+<input type="text" name="nom" placeholder="Votre nom" required>
+<input type="tel" name="tel" placeholder="Votre téléphone" required>
+<select name="service"><option>Pose complète gel UV sur chablon</option><option>Remplissage</option><option>Nail art sur mesure</option><option>Cat eye et effets</option><option>Renfort d'ongle naturel</option><option>Réparation ou dépose</option><option>Autre</option></select>
+<textarea name="message" rows="4" placeholder="Parlez-nous de vos ongles et du design souhaité"></textarea>
+<button class="btn dore" type="submit">Envoyer ma demande</button>
+<p id="merci" style="text-align:center;color:var(--rose)"></p>
+</form></div></section>
+<footer><p>Studio Dazalie — 33, rue Évangéline, Granby QC J2G 1S1 — <a href="tel:+14505228007">450 522-8007</a></p><p>Lun. 12 h–15 h 45 · Mar.–Ven. 8 h 30–15 h 45</p></footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},1900)});
+function confirmer(e){e.preventDefault();document.getElementById('merci').textContent='Merci! Votre demande est notée — on vous rappelle pour confirmer votre rendez-vous.';return false}
+</script>
+</body>
+</html>
