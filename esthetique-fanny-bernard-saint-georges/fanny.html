@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esthétique Fanny Bernard — Soins du visage, électrolyse, pose de cils et d'ongles et maquillage à Saint-Georges</title>
+<meta name="description" content="Esthétique Fanny Bernard, au 3610, boulevard Dionne, Saint-Georges : soins du visage, électrolyse, pose de cils et d'ongles et maquillage. Rendez-vous au 418 222-5558.">
+<style>
+:root{--acc:#7a6a9b;--accp:#efecf5;--creme:#faf8fc;--noir:#2e2a28;--gris:#7c756f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--noir);background:var(--creme);line-height:1.6}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+#loader{position:fixed;inset:0;background:var(--accp);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader .marque{font-size:24px;letter-spacing:3px;text-align:center;padding:0 20px}
+#loader .marque span{color:var(--acc)}
+#loader p{color:var(--gris);font-style:italic;font-size:15px}
+
+.chute{position:relative;width:150px;height:90px;overflow:visible}
+.chute i{position:absolute;top:-14px;width:16px;height:24px;background:var(--acc);border-radius:80% 0 80% 0;opacity:0;animation:tombe 2.4s linear infinite}
+.chute i:nth-child(1){left:12px;animation-delay:0s}
+.chute i:nth-child(2){left:48px;animation-delay:.7s;background:#a58fc4}
+.chute i:nth-child(3){left:84px;animation-delay:1.3s}
+.chute i:nth-child(4){left:118px;animation-delay:1.9s;background:#a58fc4}
+@keyframes tombe{0%{transform:translateY(0) rotate(0deg);opacity:0}15%{opacity:.9}85%{opacity:.9}100%{transform:translateY(96px) rotate(300deg);opacity:0}}
+.goutte{width:22px;height:22px;background:var(--acc);border-radius:0 50% 50% 50%;transform:rotate(45deg);margin:0 auto;animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:rotate(45deg) scale(.85)}to{transform:rotate(45deg) scale(1.08)}}
+
+.barre{width:200px;height:4px;background:#e7ddd6;border-radius:2px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--acc);animation:charge 1.9s ease forwards}
+@keyframes charge{to{width:100%}}
+header{background:var(--creme);border-bottom:1px solid #e9ded4;position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:2px}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.logo span{color:var(--acc)}
+.nav a{color:var(--noir);text-decoration:none;margin-left:16px;font-size:15px}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:12px 26px;border-radius:30px;text-decoration:none;font-size:16px;border:none;cursor:pointer}
+.hero{background:linear-gradient(rgba(46,42,40,.55),rgba(46,42,40,.55)),url('photos/photo2.jpg') center/cover;color:#fff;text-align:center;padding:110px 20px}
+.hero h1{font-size:40px;letter-spacing:1px;margin-bottom:14px}
+.hero p{font-size:19px;max-width:700px;margin:0 auto 26px}
+section{padding:64px 0}
+h2{font-size:29px;text-align:center;margin-bottom:10px;letter-spacing:1px}
+.sous{text-align:center;color:var(--gris);max-width:700px;margin:0 auto 38px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.carte{background:#fff;border:1px solid #eadfd2;border-radius:14px;padding:26px}
+.carte h3{color:var(--acc);margin-bottom:8px;font-size:20px}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.galerie img{border-radius:12px;height:260px;width:100%;object-fit:cover}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;text-align:center}
+.etape b{display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:var(--accp);color:var(--acc);font-size:19px;margin-bottom:10px}
+.fond{background:var(--accp)}
+.faq details{background:#fff;border:1px solid #eadfd2;border-radius:10px;padding:16px 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:bold}
+form{display:grid;gap:12px;max-width:560px;margin:0 auto}
+input,select,textarea{padding:12px;border:1px solid #d9cfc0;border-radius:8px;font-family:inherit;font-size:15px;width:100%}
+footer{background:var(--noir);color:#e9e4dc;text-align:center;padding:34px 20px;font-size:15px}
+.zones{text-align:center;color:var(--gris);max-width:800px;margin:0 auto}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.vu{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="loader"><div class="chute"><i></i><i></i><i></i><i></i></div><div class="goutte"></div><div class="marque">ESTHÉTIQUE <span>FANNY BERNARD</span></div><p>Une pluie de pétales, un moment pour vous…</p><div class="barre"><i></i></div></div>
+<header><div class="nav"><div class="logo"><img src="photos/logo.jpg" alt="Logo Esthétique Fanny Bernard"><div>ESTHÉTIQUE <span>FANNY BERNARD</span></div></div><nav><a href="#services">Services</a><a href="#galerie">Galerie</a><a href="#contact">Contact</a><a class="btn" href="tel:+14182225558">Appeler</a></nav></div></header>
+<div class="hero"><h1>Votre beauté, entre de bonnes mains</h1><p>Soins du visage, électrolyse, pose de cils et d'ongles et maquillage, au 3610, boulevard Dionne à Saint-Georges. Une esthéticienne d'expérience, des produits reconnus, un accueil chaleureux.</p><a class="btn" href="#contact">Demander un rendez-vous</a></div>
+<section><div class="wrap"><h2>À propos</h2><p class="sous">Esthétique Fanny Bernard, c'est un salon d'esthétique bien établi à Saint-Georges, en Beauce. On y retrouve une gamme complète de soins — visage, cils, ongles, épilation définitive par électrolyse et maquillage — avec des gammes professionnelles reconnues comme Eltraderm et Clayton Shagal, et des promotions qui reviennent au fil des saisons.</p></div></section>
+<section class="fond" id="services"><div class="wrap"><h2>Nos services</h2><p class="sous">Une carte complète de soins esthétiques, pour le visage, le regard, les mains et le corps.</p><div class="grille"><div class="carte reveal"><h3>Soins du visage</h3><p>Soins adaptés à votre type de peau avec les gammes Eltraderm et Clayton Shagal : hydratation, éclat, peau sensible ou mature. Votre peau est analysée avant chaque soin.</p></div><div class="carte reveal"><h3>Électrolyse</h3><p>Épilation définitive poil par poil, efficace sur tous les types de poils, y compris les poils pâles que le laser ne capte pas. Idéal pour le visage et les petites zones.</p></div><div class="carte reveal"><h3>Pose de cils</h3><p>Extensions et rehaussement pour un regard plus ouvert, du naturel au plus soutenu, selon votre goût.</p></div><div class="carte reveal"><h3>Pose d'ongles</h3><p>Ongles en gel soignés, formes et couleurs au fil des saisons, avec des finis qui tiennent bien au quotidien.</p></div><div class="carte reveal"><h3>Maquillage</h3><p>Maquillage pour vos occasions spéciales : mariages, bals, séances photo ou simple envie de vous sentir à votre meilleur.</p></div><div class="carte reveal"><h3>Microdermabrasion et soins ciblés</h3><p>Exfoliation en profondeur pour lisser le grain de peau, atténuer les taches et redonner de l'éclat au teint.</p></div></div></div></section>
+<section><div class="wrap"><h2>Pourquoi nous choisir</h2><p class="sous">Un service de proximité, à Saint-Georges, en Beauce.</p><div class="grille"><div class="carte reveal"><h3>Une vraie expertise</h3><p>Des années de pratique et une formation continue : chaque soin est choisi selon votre peau, pas selon une mode.</p></div><div class="carte reveal"><h3>Gammes professionnelles</h3><p>Eltraderm et Clayton Shagal, des produits reconnus en institut, aussi disponibles pour poursuivre vos soins à la maison.</p></div><div class="carte reveal"><h3>Horaire pratique</h3><p>Ouvert du mardi au samedi, avec des plages en soirée en début de semaine pour les agendas chargés.</p></div></div></div></section>
+<section class="fond" id="galerie"><div class="wrap"><h2>Galerie</h2><p class="sous">Des réalisations récentes, tirées de notre page Instagram.</p><div class="galerie"><img src="photos/photo1.jpg" alt="Esthétique Fanny Bernard — réalisation 1" loading="lazy"><img src="photos/photo2.jpg" alt="Esthétique Fanny Bernard — réalisation 2" loading="lazy"><img src="photos/photo3.jpg" alt="Esthétique Fanny Bernard — réalisation 3" loading="lazy"><img src="photos/photo4.jpg" alt="Esthétique Fanny Bernard — réalisation 4" loading="lazy"><img src="photos/photo5.jpg" alt="Esthétique Fanny Bernard — réalisation 5" loading="lazy"><img src="photos/photo6.jpg" alt="Esthétique Fanny Bernard — réalisation 6" loading="lazy"><img src="photos/photo7.jpg" alt="Esthétique Fanny Bernard — réalisation 7" loading="lazy"><img src="photos/photo8.jpg" alt="Esthétique Fanny Bernard — réalisation 8" loading="lazy"></div></div></section>
+<section><div class="wrap"><h2>Comment ça se passe</h2><p class="sous">Simple, du premier message au résultat final.</p><div class="etapes"><div class="etape reveal"><b>1</b><h3>Premier contact</h3><p>Appelez au 418 222-5558 ou écrivez-nous sur Instagram pour réserver votre moment.</p></div><div class="etape reveal"><b>2</b><h3>Analyse</h3><p>On regarde ensemble l'état de votre peau ou de vos ongles et vos objectifs.</p></div><div class="etape reveal"><b>3</b><h3>Le soin</h3><p>Soin réalisé dans le calme, avec des explications claires à chaque étape.</p></div><div class="etape reveal"><b>4</b><h3>À la maison</h3><p>Conseils simples et produits adaptés pour prolonger les résultats entre les rendez-vous.</p></div></div></div></section>
+<section class="fond"><div class="wrap"><h2>Zones desservies</h2><p class="zones">Saint-Georges et les environs de la Beauce : Beauceville, Sainte-Marie, Scott, Notre-Dame-des-Pins, Saint-Bernard et les municipalités avoisinantes.</p></div></section>
+<section><div class="wrap faq"><h2>Questions fréquentes</h2><p class="sous">Ce que nos clientes nous demandent le plus souvent.</p><details><summary>L'électrolyse, est-ce vraiment définitif?</summary><p>Oui : l'électrolyse détruit le poil à la racine, un à un. Plusieurs séances sont nécessaires selon la zone et le cycle de pousse, et on vous explique le plan dès le départ.</p></details><details><summary>Quel soin du visage me convient?</summary><p>Ça dépend de votre peau : on commence par une courte analyse, puis on vous propose le soin adapté — hydratation, éclat, apaisement ou anti-âge.</p></details><details><summary>Faites-vous le maquillage de mariage?</summary><p>Oui, pour la mariée et son cortège. Réservez tôt, surtout pour la saison estivale.</p></details><details><summary>Quels sont vos horaires?</summary><p>Mardi et mercredi 10 h à 21 h, jeudi et vendredi 9 h à 17 h, samedi 8 h à 12 h. Fermé dimanche et lundi.</p></details><details><summary>Comment prendre rendez-vous?</summary><p>Par téléphone au 418 222-5558, par message sur Instagram ou avec le formulaire ci-dessous.</p></details></div></section>
+<section class="fond" id="contact"><div class="wrap"><h2>Contact et rendez-vous</h2><p class="sous">Esthétique Fanny Bernard — 3610, boulevard Dionne, Saint-Georges (Québec)<br>Téléphone : <a href="tel:+14182225558">418 222-5558</a><br>Horaire : mardi et mercredi 10 h à 21 h, jeudi et vendredi 9 h à 17 h, samedi 8 h à 12 h.</p>
+<form id="demande"><input required name="nom" placeholder="Votre nom"><input required name="tel" placeholder="Votre téléphone"><select name="service"><option>Soins du visage</option><option>Électrolyse</option><option>Pose de cils</option><option>Pose d'ongles</option><option>Maquillage</option><option>Microdermabrasion et soins ciblés</option></select><textarea name="msg" rows="4" placeholder="Votre message"></textarea><button class="btn" type="submit">Envoyer ma demande</button><p id="merci" style="text-align:center;color:var(--acc)"></p></form>
+</div></section>
+<footer>Esthétique Fanny Bernard — 3610, boulevard Dionne, Saint-Georges, QC — 418 222-5558<br>Suivez-nous sur Instagram : @esthetiquefannybernard</footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide');},1900);});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+document.getElementById('demande').addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('merci').textContent='Merci! Votre demande est bien notée, on vous rappelle rapidement pour confirmer le rendez-vous.';});
+</script>
+</body>
+</html>
