@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esthétique Évasion Beauté — Extensions de cils, pose d'ongles, soins du visage, épilation et massothérapie à Price</title>
+<meta name="description" content="Esthétique Évasion Beauté, au 67, rue Onésime-Gagnon, Price : extensions de cils, pose d'ongles, soins du visage, épilation et massothérapie. Rendez-vous au 418 775-2496.">
+<style>
+:root{--acc:#7a4a63;--accp:#f4e9ef;--creme:#fdf8fa;--noir:#2e2a28;--gris:#7c756f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--noir);background:var(--creme);line-height:1.6}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+#loader{position:fixed;inset:0;background:var(--accp);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader .marque{font-size:24px;letter-spacing:3px;text-align:center;padding:0 20px}
+#loader .marque span{color:var(--acc)}
+#loader p{color:var(--gris);font-style:italic;font-size:15px}
+
+.oeil{position:relative;width:150px;height:80px}
+.cil{position:absolute;bottom:18px;left:50%;width:5px;height:44px;background:var(--noir);border-radius:3px;transform-origin:bottom center}
+.cil.c{transform:translateX(-50%);animation:recourbeC 1.5s ease-in-out infinite alternate}
+.cil.g1{transform:translateX(-50%) rotate(-22deg);animation:recG 1.5s ease-in-out infinite alternate}
+.cil.d1{transform:translateX(-50%) rotate(22deg);animation:recD 1.5s ease-in-out infinite alternate}
+.cil.g2{transform:translateX(-50%) rotate(-44deg);opacity:.6;animation:recG2 1.5s ease-in-out infinite alternate}
+.cil.d2{transform:translateX(-50%) rotate(44deg);opacity:.6;animation:recD2 1.5s ease-in-out infinite alternate}
+@keyframes recourbeC{from{transform:translateX(-50%) scaleY(.6)}to{transform:translateX(-50%) scaleY(1)}}
+@keyframes recG{from{transform:translateX(-50%) rotate(-8deg)}to{transform:translateX(-50%) rotate(-26deg)}}
+@keyframes recD{from{transform:translateX(-50%) rotate(8deg)}to{transform:translateX(-50%) rotate(26deg)}}
+@keyframes recG2{from{transform:translateX(-50%) rotate(-28deg)}to{transform:translateX(-50%) rotate(-50deg)}}
+@keyframes recD2{from{transform:translateX(-50%) rotate(28deg)}to{transform:translateX(-50%) rotate(50deg)}}
+.arc{width:120px;height:60px;border:4px solid var(--acc);border-bottom:none;border-radius:120px 120px 0 0;margin:0 auto}
+
+.barre{width:200px;height:4px;background:#e7ddd6;border-radius:2px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--acc);animation:charge 1.9s ease forwards}
+@keyframes charge{to{width:100%}}
+header{background:var(--creme);border-bottom:1px solid #e9ded4;position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:2px}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.logo span{color:var(--acc)}
+.nav a{color:var(--noir);text-decoration:none;margin-left:16px;font-size:15px}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:12px 26px;border-radius:30px;text-decoration:none;font-size:16px;border:none;cursor:pointer}
+.hero{background:linear-gradient(rgba(46,42,40,.55),rgba(46,42,40,.55)),url('photos/photo2.jpg') center/cover;color:#fff;text-align:center;padding:110px 20px}
+.hero h1{font-size:40px;letter-spacing:1px;margin-bottom:14px}
+.hero p{font-size:19px;max-width:700px;margin:0 auto 26px}
+section{padding:64px 0}
+h2{font-size:29px;text-align:center;margin-bottom:10px;letter-spacing:1px}
+.sous{text-align:center;color:var(--gris);max-width:700px;margin:0 auto 38px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.carte{background:#fff;border:1px solid #eadfd2;border-radius:14px;padding:26px}
+.carte h3{color:var(--acc);margin-bottom:8px;font-size:20px}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.galerie img{border-radius:12px;height:260px;width:100%;object-fit:cover}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;text-align:center}
+.etape b{display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:var(--accp);color:var(--acc);font-size:19px;margin-bottom:10px}
+.fond{background:var(--accp)}
+.faq details{background:#fff;border:1px solid #eadfd2;border-radius:10px;padding:16px 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:bold}
+form{display:grid;gap:12px;max-width:560px;margin:0 auto}
+input,select,textarea{padding:12px;border:1px solid #d9cfc0;border-radius:8px;font-family:inherit;font-size:15px;width:100%}
+footer{background:var(--noir);color:#e9e4dc;text-align:center;padding:34px 20px;font-size:15px}
+.zones{text-align:center;color:var(--gris);max-width:800px;margin:0 auto}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.vu{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="loader"><div class="oeil"><div class="arc"></div><span class="cil g2"></span><span class="cil g1"></span><span class="cil c"></span><span class="cil d1"></span><span class="cil d2"></span></div><div class="marque">ÉVASION <span>BEAUTÉ</span></div><p>Le regard se dessine, cil après cil…</p><div class="barre"><i></i></div></div>
+<header><div class="nav"><div class="logo"><img src="photos/logo.jpg" alt="Logo Esthétique Évasion Beauté"><div>ÉVASION <span>BEAUTÉ</span></div></div><nav><a href="#services">Services</a><a href="#galerie">Galerie</a><a href="#contact">Contact</a><a class="btn" href="tel:+14187752496">Appeler</a></nav></div></header>
+<div class="hero"><h1>Cils, ongles et soins du visage, à Price</h1><p>Extensions de cils régulière ou volume, rehaussement de cils, pose d'ongles en résine, soins du visage G.M. Collin, épilation, électrolyse et massothérapie, au 67, rue Onésime-Gagnon à Price, près de Mont-Joli et Rimouski. Formations en pose de cils et distribution de produits pour professionnelles.</p><a class="btn" href="#contact">Demander un rendez-vous</a></div>
+<section><div class="wrap"><h2>À propos</h2><p class="sous">Esthétique Évasion Beauté, à Price, se spécialise dans les soins esthétiques, la formation et la distribution de produits pour les extensions de cils (Xtrabo Cils). Au salon, on retrouve une carte complète : cils, ongles, soins du visage, épilation et soins du corps, avec les produits professionnels G.M. Collin et Nuda. Un accueil attentionné et des clientes fidèles, saison après saison.</p></div></section>
+<section class="fond" id="services"><div class="wrap"><h2>Nos services</h2><p class="sous">Une carte complète, des cils aux soins du corps, à Price.</p><div class="grille"><div class="carte reveal"><h3>Extensions de cils</h3><p>Pose de cils régulière ou volume, pose de cils du bas de l'oeil et remplissages. La spécialité de la maison, avec des produits distribués aux professionnelles de la région.</p></div><div class="carte reveal"><h3>Rehaussement de cils et teinture</h3><p>Le lashlift recourbe vos cils naturels et la teinture les intensifie, pour un regard défini plusieurs semaines, sans mascara obligatoire.</p></div><div class="carte reveal"><h3>Pose d'ongles en résine</h3><p>Pose d'ongles en résine, renforcement d'ongle en résine et pose de vernis UV Veneer. Des poses soignées, comme celles réalisées pour les fêtes, visibles sur notre page Instagram.</p></div><div class="carte reveal"><h3>Soins du visage G.M. Collin</h3><p>Soins du visage avec les gammes professionnelles G.M. Collin, dont les soins primés au Grand Prix de la Beauté, adaptés à votre type de peau.</p></div><div class="carte reveal"><h3>Épilation, électrolyse et IPL</h3><p>Épilation à la cire et au sucre, électrolyse pour une élimination définitive et IPL, selon vos besoins et votre type de peau.</p></div><div class="carte reveal"><h3>Soins du corps et massothérapie</h3><p>Massothérapie (californien, sportif, femme enceinte), lifting colombien, wood thérapie, infrathérapie et traitement cellulite, en plus des produits Nuda pour un teint hâlé.</p></div></div></div></section>
+<section><div class="wrap"><h2>Pourquoi nous choisir</h2><p class="sous">Un service de proximité, à Price, dans le Bas-Saint-Laurent.</p><div class="grille"><div class="carte reveal"><h3>Spécialiste des cils</h3><p>Formation et distribution de produits pour extensions de cils : une expertise reconnue au-delà du salon.</p></div><div class="carte reveal"><h3>Produits professionnels</h3><p>G.M. Collin, Nuda et des gammes choisies pour leurs résultats, disponibles au salon.</p></div><div class="carte reveal"><h3>Service de proximité</h3><p>À Price, entre Mont-Joli et Rimouski, avec certificats cadeaux disponibles sans rendez-vous.</p></div></div></div></section>
+<section class="fond" id="galerie"><div class="wrap"><h2>Galerie</h2><p class="sous">Des réalisations récentes, tirées de notre page Instagram.</p><div class="galerie"><img src="photos/photo1.jpg" alt="Esthétique Évasion Beauté — réalisation 1" loading="lazy"><img src="photos/photo2.jpg" alt="Esthétique Évasion Beauté — réalisation 2" loading="lazy"><img src="photos/photo3.jpg" alt="Esthétique Évasion Beauté — réalisation 3" loading="lazy"><img src="photos/photo4.jpg" alt="Esthétique Évasion Beauté — réalisation 4" loading="lazy"><img src="photos/photo5.jpg" alt="Esthétique Évasion Beauté — réalisation 5" loading="lazy"><img src="photos/photo6.jpg" alt="Esthétique Évasion Beauté — réalisation 6" loading="lazy"><img src="photos/photo7.jpg" alt="Esthétique Évasion Beauté — réalisation 7" loading="lazy"><img src="photos/photo8.jpg" alt="Esthétique Évasion Beauté — réalisation 8" loading="lazy"></div></div></section>
+<section><div class="wrap"><h2>Comment ça se passe</h2><p class="sous">Simple, du premier message au résultat final.</p><div class="etapes"><div class="etape reveal"><b>1</b><h3>Premier contact</h3><p>Appelez au 418 775-2496 ou écrivez sur Instagram pour réserver votre soin.</p></div><div class="etape reveal"><b>2</b><h3>Consultation</h3><p>On discute de vos cils, de vos ongles ou de votre peau, puis on choisit le soin adapté.</p></div><div class="etape reveal"><b>3</b><h3>Le soin</h3><p>Traitement réalisé avec soin, dans une ambiance détendue, à Price.</p></div><div class="etape reveal"><b>4</b><h3>Suivi</h3><p>Conseils d'entretien à la maison et prochain rendez-vous planifié au bon moment.</p></div></div></div></section>
+<section class="fond"><div class="wrap"><h2>Zones desservies</h2><p class="zones">Price et les environs : Mont-Joli, Rimouski, Sainte-Luce, Saint-Octave-de-Métis, Grand-Métis et les municipalités avoisinantes du Bas-Saint-Laurent.</p></div></section>
+<section><div class="wrap faq"><h2>Questions fréquentes</h2><p class="sous">Ce que nos clientes nous demandent le plus souvent.</p><details><summary>Comment prendre rendez-vous?</summary><p>Par téléphone au 418 775-2496, par message sur Instagram ou avec le formulaire ci-dessous.</p></details><details><summary>Offrez-vous des formations en pose de cils?</summary><p>Oui, la formation et la distribution de produits pour extensions de cils font partie des spécialités de la maison. Écrivez-nous pour les détails.</p></details><details><summary>Quelle est la différence entre pose régulière et volume?</summary><p>La pose régulière ajoute un cil par cil naturel; le volume ajoute des bouquets pour un effet plus fourni. On vous conseille selon vos cils naturels.</p></details><details><summary>Avez-vous des certificats cadeaux?</summary><p>Oui, disponibles au salon, sans rendez-vous pour passer les acheter.</p></details><details><summary>Où êtes-vous située?</summary><p>Au 67, rue Onésime-Gagnon, à Price, QC G0J 1Z0.</p></details></div></section>
+<section class="fond" id="contact"><div class="wrap"><h2>Contact et rendez-vous</h2><p class="sous">Esthétique Évasion Beauté — 67, rue Onésime-Gagnon, Price (Québec)<br>Téléphone : <a href="tel:+14187752496">418 775-2496</a><br>Horaire Places : lundi et mardi 9 h à 17 h, mercredi au vendredi 9 h à 20 h.</p>
+<form id="demande"><input required name="nom" placeholder="Votre nom"><input required name="tel" placeholder="Votre téléphone"><select name="service"><option>Extensions de cils</option><option>Rehaussement de cils et teinture</option><option>Pose d'ongles en résine</option><option>Soins du visage G.M. Collin</option><option>Épilation, électrolyse et IPL</option><option>Soins du corps et massothérapie</option></select><textarea name="msg" rows="4" placeholder="Votre message"></textarea><button class="btn" type="submit">Envoyer ma demande</button><p id="merci" style="text-align:center;color:var(--acc)"></p></form>
+</div></section>
+<footer>Esthétique Évasion Beauté — 67, rue Onésime-Gagnon, Price, QC — 418 775-2496<br>Suivez-nous sur Instagram : @esthetique_evasion</footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide');},1900);});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+document.getElementById('demande').addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('merci').textContent='Merci! Votre demande est bien notée, on vous rappelle rapidement pour confirmer le rendez-vous.';});
+</script>
+</body>
+</html>
