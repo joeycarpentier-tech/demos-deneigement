@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ongles Jackie — Pose d'ongles, manucure et pédicure à Trois-Rivières</title>
+<meta name="description" content="Ongles Jackie, au 399 rue Barkoff à Trois-Rivières : manucure russe, extensions d'ongles en gel, acrylique, poudre et pédicure. Rendez-vous au 819 375-4966.">
+<style>
+:root{--teal:#14666b;--tealp:#e6f2f2;--creme:#fbf8f4;--noir:#22302f;--gris:#77807d;--or:#c2a15c}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--noir);background:var(--creme);line-height:1.6}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+#loader{position:fixed;inset:0;background:var(--tealp);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader .marque{font-size:26px;letter-spacing:4px}
+#loader .marque span{color:var(--teal)}
+#loader p{color:var(--gris);font-style:italic;font-size:15px}
+.ongles{display:flex;gap:10px;align-items:flex-end;height:110px}
+.ongle{width:26px;border:3px solid var(--teal);border-radius:16px 16px 8px 8px;background:transparent;position:relative;overflow:hidden}
+.ongle i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#7fb5b8,var(--teal));animation:vernis 1.2s ease forwards}
+.ongle:nth-child(1){height:62px}.ongle:nth-child(2){height:84px}.ongle:nth-child(3){height:98px}.ongle:nth-child(4){height:88px}.ongle:nth-child(5){height:66px}
+.ongle:nth-child(1) i{animation-delay:.15s}.ongle:nth-child(2) i{animation-delay:.35s}.ongle:nth-child(3) i{animation-delay:.55s}.ongle:nth-child(4) i{animation-delay:.75s}.ongle:nth-child(5) i{animation-delay:.95s}
+@keyframes vernis{to{height:100%}}
+.barre{width:200px;height:4px;background:#cfe2e1;border-radius:2px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--teal);animation:charge 1.9s ease forwards}
+@keyframes charge{to{width:100%}}
+header{background:var(--creme);border-bottom:1px solid #dfe7e2;position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;font-size:18px;letter-spacing:3px}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.logo span{color:var(--teal)}
+.nav a{color:var(--noir);text-decoration:none;margin-left:18px;font-size:15px}
+.btn{display:inline-block;background:var(--teal);color:#fff;padding:12px 26px;border-radius:30px;text-decoration:none;font-size:16px;border:none;cursor:pointer}
+.hero{background:linear-gradient(rgba(34,48,47,.55),rgba(34,48,47,.55)),url('photos/photo1.jpg') center/cover;color:#fff;text-align:center;padding:110px 20px}
+.hero h1{font-size:42px;letter-spacing:2px;margin-bottom:14px}
+.hero h1 span{color:#bcdcdc}
+.hero p{font-size:19px;max-width:700px;margin:0 auto 26px}
+section{padding:64px 0}
+h2{font-size:30px;text-align:center;margin-bottom:10px;letter-spacing:1px}
+.sous{text-align:center;color:var(--gris);max-width:700px;margin:0 auto 38px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.carte{background:#fff;border:1px solid #dfe7e2;border-radius:14px;padding:26px}
+.carte h3{color:var(--teal);margin-bottom:8px;font-size:20px}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.galerie img{border-radius:12px;height:260px;width:100%;object-fit:cover}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;text-align:center}
+.etape b{display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:var(--tealp);color:var(--teal);font-size:19px;margin-bottom:10px}
+.fond{background:var(--tealp)}
+.faq details{background:#fff;border:1px solid #dfe7e2;border-radius:10px;padding:16px 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:bold}
+form{display:grid;gap:12px;max-width:560px;margin:0 auto}
+input,select,textarea{padding:12px;border:1px solid #ccd8d2;border-radius:8px;font-family:inherit;font-size:15px;width:100%}
+footer{background:var(--noir);color:#e6eae8;text-align:center;padding:34px 20px}
+footer a{color:#bcdcdc}
+@media(max-width:640px){.hero h1{font-size:30px}.nav a{margin-left:10px;font-size:13px}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="marque">ONGLES <span>JACKIE</span></div><div class="ongles"><div class="ongle"><i></i></div><div class="ongle"><i></i></div><div class="ongle"><i></i></div><div class="ongle"><i></i></div><div class="ongle"><i></i></div></div><p>On prépare vos ongles…</p><div class="barre"><i></i></div></div>
+<header><div class="nav"><div class="logo"><img src="photos/logo.jpg" alt="Ongles Jackie"><div>ONGLES <span>JACKIE</span></div></div><nav><a href="#services">Services</a><a href="#galerie">Galerie</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav></div></header>
+<div class="hero"><h1>Des ongles soignés, <span>jusqu'au bout des doigts</span></h1><p>Salon d'ongles au 399, rue Barkoff à Trois-Rivières : manucure russe, extensions en gel, acrylique, poudre et pédicure, sur rendez-vous.</p><a class="btn" href="#contact">Prendre rendez-vous — 819 375-4966</a></div>
+<section><div class="wrap"><h2>À propos</h2><p class="sous">Ongles Jackie accueille sa clientèle au 399, rue Barkoff, dans le secteur Lambert de Trois-Rivières. Un salon à taille humaine, ouvert sept jours sur sept, où chaque pose est réalisée avec soin et précision.</p>
+<div class="grille">
+<div class="carte"><h3>Ouvert 7 jours</h3><p>Du lundi au vendredi de 10 h à 19 h, le samedi de 10 h à 16 h et le dimanche de 10 h à 17 h : facile de trouver un moment qui vous convient.</p></div>
+<div class="carte"><h3>Techniques variées</h3><p>Manucure russe, gel, acrylique et poudre : la technique est choisie selon vos ongles, votre mode de vie et le résultat souhaité.</p></div>
+<div class="carte"><h3>Accès facile</h3><p>Entrée et stationnement accessibles, paiement par carte de débit accepté, au cœur de Trois-Rivières sur la rue Barkoff.</p></div>
+</div></div></section>
+<section class="fond" id="services"><div class="wrap"><h2>Nos services</h2><p class="sous">Une pose complète, un remplissage ou un moment de soin : décrivez-nous ce que vous cherchez.</p>
+<div class="grille">
+<div class="carte"><h3>Manucure russe</h3><p>Manucure de précision qui nettoie le contour de l'ongle en profondeur pour une finition nette et une repousse plus propre.</p></div>
+<div class="carte"><h3>Extensions d'ongles en gel</h3><p>Allongement et modelage en gel, pour la longueur et la forme que vous voulez, avec une finition naturelle et brillante.</p></div>
+<div class="carte"><h3>Ongles en acrylique</h3><p>Pose acrylique résistante, idéale pour les ongles qui ont besoin de renfort au quotidien.</p></div>
+<div class="carte"><h3>Ongles en poudre</h3><p>Technique de trempage en poudre, appréciée pour sa tenue et son fini uniforme, sans lampe UV.</p></div>
+<div class="carte"><h3>Pédicure</h3><p>Soin complet des pieds et pose de vernis, pour des pieds soignés et des ongles impeccables en toute saison.</p></div>
+<div class="carte"><h3>Nail art et finitions</h3><p>Effets cat eye, couleurs festives, décorations et finitions personnalisées selon vos envies du moment.</p></div>
+</div></div></section>
+<section><div class="wrap"><h2>Pourquoi Ongles Jackie</h2><p class="sous">Un service de proximité, à Trois-Rivières, pensé pour durer entre deux visites.</p>
+<div class="grille">
+<div class="carte"><h3>Rendez-vous simples</h3><p>Les rendez-vous sont requis et recommandés pour bien planifier votre visite — un simple appel au 819 375-4966 suffit.</p></div>
+<div class="carte"><h3>Travail de précision</h3><p>Les réalisations publiées sur notre Instagram montrent le soin porté aux détails, pose après pose.</p></div>
+<div class="carte"><h3>Clientèle locale fidèle</h3><p>Le salon sert la clientèle de Trois-Rivières et des environs depuis son adresse de la rue Barkoff, dans un cadre accueillant.</p></div>
+</div></div></section>
+<section class="fond" id="galerie"><div class="wrap"><h2>Galerie</h2><p class="sous">Réalisations récentes du salon, tirées de notre page Instagram @onglesjackie.</p>
+<div class="galerie"><img src="photos/photo1.jpg" alt="Réalisation ongles 1"><img src="photos/photo2.jpg" alt="Réalisation ongles 2"><img src="photos/photo3.jpg" alt="Réalisation ongles 3"><img src="photos/photo4.jpg" alt="Réalisation ongles 4"><img src="photos/photo5.jpg" alt="Réalisation ongles 5"><img src="photos/photo6.jpg" alt="Réalisation ongles 6"></div></div></section>
+<section><div class="wrap"><h2>Votre rendez-vous, étape par étape</h2><p class="sous">Quatre étapes simples, du premier appel à la finition.</p>
+<div class="etapes">
+<div class="etape"><b>1</b><h3>Réservation</h3><p>Appelez au 819 375-4966 ou remplissez le formulaire ci-dessous avec le service souhaité.</p></div>
+<div class="etape"><b>2</b><h3>Choix de la technique</h3><p>Gel, acrylique, poudre ou manucure russe : on choisit ensemble selon vos ongles et vos envies.</p></div>
+<div class="etape"><b>3</b><h3>Pose et finition</h3><p>Préparation, pose, forme, couleur et décorations : chaque détail est travaillé avec soin.</p></div>
+<div class="etape"><b>4</b><h3>Conseils d'entretien</h3><p>Vous repartez avec les conseils pour garder vos ongles beaux plus longtemps.</p></div>
+</div></div></section>
+<section class="fond"><div class="wrap"><h2>Zones desservies</h2><p class="sous">Le salon accueille la clientèle de Trois-Rivières, Shawinigan, Bécancour, Nicolet, Saint-Étienne-des-Grès, Cap-de-la-Madeleine, Pointe-du-Lac et des environs de la Mauricie.</p></div></section>
+<section class="faq" id="faq"><div class="wrap"><h2>Questions fréquentes</h2>
+<details><summary>Faut-il un rendez-vous?</summary><p>Oui, les rendez-vous sont requis — et recommandés pour que le salon puisse bien planifier votre visite. Appelez au 819 375-4966.</p></details>
+<details><summary>Quels sont les horaires?</summary><p>Lundi au vendredi 10 h à 19 h, samedi 10 h à 16 h, dimanche 10 h à 17 h.</p></details>
+<details><summary>Quelle technique choisir : gel, acrylique ou poudre?</summary><p>Ça dépend de vos ongles et de votre quotidien. Le gel donne un fini naturel, l'acrylique renforce, la poudre offre une belle tenue sans lampe. On vous conseille sur place.</p></details>
+<details><summary>Offrez-vous la pédicure?</summary><p>Oui, la pédicure complète fait partie des services du salon, avec pose de vernis.</p></details>
+<details><summary>Quels paiements acceptez-vous?</summary><p>Les cartes de débit sont acceptées au salon.</p></details>
+<details><summary>Où êtes-vous situés?</summary><p>Au 399, rue Barkoff, Trois-Rivières QC G8T 2A5, avec entrée et stationnement accessibles.</p></details>
+</div></section>
+<section class="fond" id="contact"><div class="wrap"><h2>Contact et rendez-vous</h2><p class="sous">399, rue Barkoff, Trois-Rivières QC G8T 2A5 — 819 375-4966. Lundi–vendredi 10 h–19 h, samedi 10 h–16 h, dimanche 10 h–17 h.</p>
+<form onsubmit="return confirmer(event)"><input required placeholder="Votre nom"><input type="tel" required placeholder="Votre téléphone"><select><option>Manucure russe</option><option>Extensions en gel</option><option>Acrylique</option><option>Poudre</option><option>Pédicure</option><option>Autre</option></select><textarea rows="4" placeholder="Décrivez ce que vous souhaitez"></textarea><button class="btn" type="submit">Envoyer ma demande</button><p id="msg" style="text-align:center;color:var(--teal)"></p></form>
+</div></section>
+<footer><p>Ongles Jackie — 399, rue Barkoff, Trois-Rivières QC G8T 2A5 — <a href="tel:+18193754966">819 375-4966</a></p><p>Suivez-nous sur Instagram : @onglesjackie</p></footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},2100)});
+function confirmer(e){e.preventDefault();document.getElementById('msg').textContent='Merci! Votre demande est notée — pour confirmer rapidement, appelez le salon au 819 375-4966.';return false}
+</script>
+</body>
+</html>
