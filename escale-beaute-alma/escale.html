@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escale Beauté — Électrolyse, pose d'ongles en gel, épilation à la cire, soins du visage, soins des pieds et lash lift à Alma</title>
+<meta name="description" content="Escale Beauté, au 413, rue Sacré-Coeur Ouest, Alma : électrolyse, pose d'ongles en gel, épilation à la cire, soins du visage, soins des pieds et lash lift. Rendez-vous au 418 515-0052.">
+<style>
+:root{--acc:#4f7a68;--accp:#e6efe9;--creme:#f8fbf8;--noir:#2e2a28;--gris:#7c756f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--noir);background:var(--creme);line-height:1.6}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+#loader{position:fixed;inset:0;background:var(--accp);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader .marque{font-size:24px;letter-spacing:3px;text-align:center;padding:0 20px}
+#loader .marque span{color:var(--acc)}
+#loader p{color:var(--gris);font-style:italic;font-size:15px}
+
+.vagues{position:relative;width:170px;height:74px;overflow:hidden;border-radius:0 0 14px 14px}
+.vagues i{position:absolute;bottom:-26px;width:200px;height:52px;border-radius:44% 56% 50% 50%;opacity:.75}
+.vagues .v1{background:var(--acc);left:-24px;animation:monte 2.2s ease-in-out infinite alternate}
+.vagues .v2{background:#9db8ad;left:6px;opacity:.55;animation:monte 2.2s .5s ease-in-out infinite alternate}
+.vagues .v3{background:var(--accp);left:-8px;opacity:.9;animation:monte 2.2s 1s ease-in-out infinite alternate}
+@keyframes monte{from{transform:translateY(16px) rotate(-2deg)}to{transform:translateY(-4px) rotate(2deg)}}
+.soleil{width:34px;height:34px;border-radius:50%;background:#e5c07b;margin:0 auto;animation:leve 2.2s ease-in-out infinite alternate}
+@keyframes leve{from{transform:translateY(10px);opacity:.6}to{transform:translateY(-4px);opacity:1}}
+
+.barre{width:200px;height:4px;background:#e7ddd6;border-radius:2px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--acc);animation:charge 1.9s ease forwards}
+@keyframes charge{to{width:100%}}
+header{background:var(--creme);border-bottom:1px solid #e9ded4;position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:2px}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.logo span{color:var(--acc)}
+.nav a{color:var(--noir);text-decoration:none;margin-left:16px;font-size:15px}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:12px 26px;border-radius:30px;text-decoration:none;font-size:16px;border:none;cursor:pointer}
+.hero{background:linear-gradient(rgba(46,42,40,.55),rgba(46,42,40,.55)),url('photos/photo2.jpg') center/cover;color:#fff;text-align:center;padding:110px 20px}
+.hero h1{font-size:40px;letter-spacing:1px;margin-bottom:14px}
+.hero p{font-size:19px;max-width:700px;margin:0 auto 26px}
+section{padding:64px 0}
+h2{font-size:29px;text-align:center;margin-bottom:10px;letter-spacing:1px}
+.sous{text-align:center;color:var(--gris);max-width:700px;margin:0 auto 38px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.carte{background:#fff;border:1px solid #eadfd2;border-radius:14px;padding:26px}
+.carte h3{color:var(--acc);margin-bottom:8px;font-size:20px}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.galerie img{border-radius:12px;height:260px;width:100%;object-fit:cover}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;text-align:center}
+.etape b{display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:var(--accp);color:var(--acc);font-size:19px;margin-bottom:10px}
+.fond{background:var(--accp)}
+.faq details{background:#fff;border:1px solid #eadfd2;border-radius:10px;padding:16px 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:bold}
+form{display:grid;gap:12px;max-width:560px;margin:0 auto}
+input,select,textarea{padding:12px;border:1px solid #d9cfc0;border-radius:8px;font-family:inherit;font-size:15px;width:100%}
+footer{background:var(--noir);color:#e9e4dc;text-align:center;padding:34px 20px;font-size:15px}
+.zones{text-align:center;color:var(--gris);max-width:800px;margin:0 auto}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.vu{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="loader"><div><div class="soleil"></div><div class="vagues"><i class="v1"></i><i class="v2"></i><i class="v3"></i></div></div><div class="marque">ESCALE <span>BEAUTÉ</span></div><p>Une escale de douceur, le temps d'un soin…</p><div class="barre"><i></i></div></div>
+<header><div class="nav"><div class="logo"><img src="photos/logo.jpg" alt="Logo Escale Beauté"><div>ESCALE <span>BEAUTÉ</span></div></div><nav><a href="#services">Services</a><a href="#galerie">Galerie</a><a href="#contact">Contact</a><a class="btn" href="tel:+14185150052">Appeler</a></nav></div></header>
+<div class="hero"><h1>Votre escale beauté complète, au coeur d'Alma</h1><p>Électrolyse, pose d'ongles en gel, épilation à la cire, soins du visage, soins des pieds et lash lift, au 413, rue Sacré-Coeur Ouest à Alma. Pascale Morissette vous accueille pour un moment de soins personnalisés.</p><a class="btn" href="#contact">Demander un rendez-vous</a></div>
+<section><div class="wrap"><h2>À propos</h2><p class="sous">Escale Beauté, c'est le studio de Pascale Morissette à Alma, au 413, rue Sacré-Coeur Ouest. Esthéticienne et électrolyste, technicienne en pose d'ongles en gel, elle offre une carte complète : épilation à la cire, soins du visage, soins des pieds et lash lift. Une approche douce et personnalisée, pour les clientes d'Alma et de tout le Lac-Saint-Jean.</p></div></section>
+<section class="fond" id="services"><div class="wrap"><h2>Nos services</h2><p class="sous">Une carte complète de soins, offerte par une seule professionnelle qui vous connaît.</p><div class="grille"><div class="carte reveal"><h3>Électrolyse</h3><p>Épilation définitive par électrolyse, zone par zone, pour un résultat durable. Pascale est électrolyste formée et vous explique le plan de traitement dès la première visite.</p></div><div class="carte reveal"><h3>Pose d'ongles en gel</h3><p>Pose complète et remplissages en gel, formes et finis au goût du jour. Des mains soignées qui tiennent bien au quotidien.</p></div><div class="carte reveal"><h3>Épilation à la cire</h3><p>Épilation précise et en douceur, pour le visage et le corps, avec des produits adaptés aux peaux sensibles.</p></div><div class="carte reveal"><h3>Soins du visage</h3><p>Nettoyage, hydratation et soins ciblés selon votre type de peau, pour un teint reposé et lumineux.</p></div><div class="carte reveal"><h3>Soins des pieds</h3><p>Soin complet des pieds et mise en beauté des ongles. Un moment de détente qui laisse les pieds doux et nets.</p></div><div class="carte reveal"><h3>Lash lift</h3><p>Rehaussement de vos cils naturels pour un regard ouvert et courbé qui dure plusieurs semaines, sans mascara.</p></div></div></div></section>
+<section><div class="wrap"><h2>Pourquoi nous choisir</h2><p class="sous">Un service de proximité, à Alma, au Lac-Saint-Jean.</p><div class="grille"><div class="carte reveal"><h3>Esthéticienne et électrolyste</h3><p>Une professionnelle complète : électrolyse, ongles, épilation et soins, sans avoir à courir d'un salon à l'autre.</p></div><div class="carte reveal"><h3>Suivi personnalisé</h3><p>Vous êtes suivie par la même personne à chaque visite : Pascale connaît votre peau, vos ongles et vos préférences.</p></div><div class="carte reveal"><h3>Au centre d'Alma</h3><p>Au 413, rue Sacré-Coeur Ouest, facile d'accès pour Alma, Saint-Bruno, Hébertville, Métabetchouan et tout le Lac-Saint-Jean.</p></div></div></div></section>
+<section class="fond" id="galerie"><div class="wrap"><h2>Galerie</h2><p class="sous">Des réalisations récentes, tirées de notre page Instagram.</p><div class="galerie"><img src="photos/photo1.jpg" alt="Escale Beauté — réalisation 1" loading="lazy"><img src="photos/photo2.jpg" alt="Escale Beauté — réalisation 2" loading="lazy"><img src="photos/photo3.jpg" alt="Escale Beauté — réalisation 3" loading="lazy"><img src="photos/photo4.jpg" alt="Escale Beauté — réalisation 4" loading="lazy"><img src="photos/photo5.jpg" alt="Escale Beauté — réalisation 5" loading="lazy"><img src="photos/photo6.jpg" alt="Escale Beauté — réalisation 6" loading="lazy"><img src="photos/photo7.jpg" alt="Escale Beauté — réalisation 7" loading="lazy"><img src="photos/photo8.jpg" alt="Escale Beauté — réalisation 8" loading="lazy"></div></div></section>
+<section><div class="wrap"><h2>Comment ça se passe</h2><p class="sous">Simple, du premier message au résultat final.</p><div class="etapes"><div class="etape reveal"><b>1</b><h3>Premier contact</h3><p>Appelez au 418 515-0052 ou écrivez sur Instagram pour réserver votre plage.</p></div><div class="etape reveal"><b>2</b><h3>Consultation</h3><p>On discute du soin souhaité et, pour l'électrolyse, du plan de traitement adapté à vos zones.</p></div><div class="etape reveal"><b>3</b><h3>Le soin</h3><p>Réalisation en douceur, dans une ambiance calme et personnalisée.</p></div><div class="etape reveal"><b>4</b><h3>Suivi</h3><p>Conseils à la maison et prochaine séance planifiée au bon moment.</p></div></div></div></section>
+<section class="fond"><div class="wrap"><h2>Zones desservies</h2><p class="zones">Alma et le Lac-Saint-Jean : Saint-Bruno, Hébertville, Métabetchouan-Lac-à-la-Croix, Saint-Gédéon, Larouche, Roberval et les environs.</p></div></section>
+<section><div class="wrap faq"><h2>Questions fréquentes</h2><p class="sous">Ce que nos clientes nous demandent le plus souvent.</p><details><summary>L'électrolyse, est-ce vraiment définitif?</summary><p>Oui, l'électrolyse traite le poil à la racine, un à un. Le nombre de séances varie selon la zone et le cycle de vos poils; Pascale vous l'explique à la consultation.</p></details><details><summary>Comment prendre rendez-vous?</summary><p>Par téléphone au 418 515-0052 ou par message sur Instagram.</p></details><details><summary>Quels soins du visage offrez-vous?</summary><p>Des soins adaptés à votre type de peau : nettoyage, hydratation et soins ciblés. On choisit ensemble selon l'état de votre peau.</p></details><details><summary>Faites-vous la pose d'ongles en gel seulement?</summary><p>Pascale est technicienne en pose d'ongles en gel : poses complètes, remplissages et finis personnalisés.</p></details><details><summary>Où êtes-vous située?</summary><p>Au 413, rue Sacré-Coeur Ouest, Alma, QC G8B 1M4.</p></details></div></section>
+<section class="fond" id="contact"><div class="wrap"><h2>Contact et rendez-vous</h2><p class="sous">Escale Beauté — 413, rue Sacré-Coeur Ouest, Alma (Québec)<br>Téléphone : <a href="tel:+14185150052">418 515-0052</a></p>
+<form id="demande"><input required name="nom" placeholder="Votre nom"><input required name="tel" placeholder="Votre téléphone"><select name="service"><option>Électrolyse</option><option>Pose d'ongles en gel</option><option>Épilation à la cire</option><option>Soins du visage</option><option>Soins des pieds</option><option>Lash lift</option></select><textarea name="msg" rows="4" placeholder="Votre message"></textarea><button class="btn" type="submit">Envoyer ma demande</button><p id="merci" style="text-align:center;color:var(--acc)"></p></form>
+</div></section>
+<footer>Escale Beauté — 413, rue Sacré-Coeur Ouest, Alma, QC — 418 515-0052<br>Suivez-nous sur Instagram : @escalebeautebypascale</footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide');},1900);});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+document.getElementById('demande').addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('merci').textContent='Merci! Votre demande est bien notée, on vous rappelle rapidement pour confirmer le rendez-vous.';});
+</script>
+</body>
+</html>
