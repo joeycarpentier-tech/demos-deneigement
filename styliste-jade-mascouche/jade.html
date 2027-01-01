@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Styliste Jade coiffure et spa — Coiffure, coloration et spa à Mascouche</title>
+<meta name="description" content="Styliste Jade coiffure et spa, au 2442 chemin Sainte-Marie à Mascouche : coupe, coloration, maître coloriste, botox capillaire, barbière, esthétique et maquillage. Rendez-vous au 514 265-4884.">
+<style>
+:root{--sauge:#7d8b74;--saugep:#eef1ea;--creme:#faf7f2;--noir:#2a2d27;--gris:#7a7d74;--or:#b99a5f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--noir);background:var(--creme);line-height:1.6}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+#loader{position:fixed;inset:0;background:var(--saugep);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader .marque{font-size:26px;letter-spacing:4px}
+#loader .marque span{color:var(--sauge)}
+#loader p{color:var(--gris);font-style:italic;font-size:15px}
+.ciseaux{position:relative;width:120px;height:80px}
+.lame{position:absolute;left:55px;top:6px;width:6px;height:64px;background:var(--sauge);border-radius:3px;transform-origin:bottom center}
+.lame.a{animation:cisa 1s ease-in-out infinite alternate}
+.lame.b{animation:cisb 1s ease-in-out infinite alternate}
+@keyframes cisa{from{transform:rotate(-24deg)}to{transform:rotate(4deg)}}
+@keyframes cisb{from{transform:rotate(24deg)}to{transform:rotate(-4deg)}}
+.peigne{width:110px;height:16px;background:var(--or);border-radius:4px;position:relative}
+.peigne i{position:absolute;top:16px;width:5px;height:20px;background:var(--or);border-radius:0 0 3px 3px}
+.peigne i:nth-child(1){left:6px}.peigne i:nth-child(2){left:22px}.peigne i:nth-child(3){left:38px}.peigne i:nth-child(4){left:54px}.peigne i:nth-child(5){left:70px}.peigne i:nth-child(6){left:86px}.peigne i:nth-child(7){left:100px}
+.barre{width:200px;height:4px;background:#dde3d8;border-radius:2px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--sauge);animation:charge 1.9s ease forwards}
+@keyframes charge{to{width:100%}}
+header{background:var(--creme);border-bottom:1px solid #e6e0d2;position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;font-size:18px;letter-spacing:3px}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.logo span{color:var(--sauge)}
+.nav a{color:var(--noir);text-decoration:none;margin-left:18px;font-size:15px}
+.btn{display:inline-block;background:var(--sauge);color:#fff;padding:12px 26px;border-radius:30px;text-decoration:none;font-size:16px;border:none;cursor:pointer}
+.hero{background:linear-gradient(rgba(42,45,39,.55),rgba(42,45,39,.55)),url('photos/photo3.jpg') center/cover;color:#fff;text-align:center;padding:110px 20px}
+.hero h1{font-size:42px;letter-spacing:2px;margin-bottom:14px}
+.hero h1 span{color:#d8e2cf}
+.hero p{font-size:19px;max-width:700px;margin:0 auto 26px}
+section{padding:64px 0}
+h2{font-size:30px;text-align:center;margin-bottom:10px;letter-spacing:1px}
+.sous{text-align:center;color:var(--gris);max-width:700px;margin:0 auto 38px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.carte{background:#fff;border:1px solid #e9e2d4;border-radius:14px;padding:26px}
+.carte h3{color:var(--sauge);margin-bottom:8px;font-size:20px}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.galerie img{border-radius:12px;height:260px;width:100%;object-fit:cover}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;text-align:center}
+.etape b{display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:var(--saugep);color:var(--sauge);font-size:19px;margin-bottom:10px}
+.fond{background:var(--saugep)}
+.faq details{background:#fff;border:1px solid #e9e2d4;border-radius:10px;padding:16px 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:bold}
+form{display:grid;gap:12px;max-width:560px;margin:0 auto}
+input,select,textarea{padding:12px;border:1px solid #d8d2c2;border-radius:8px;font-family:inherit;font-size:15px;width:100%}
+footer{background:var(--noir);color:#e8e6df;text-align:center;padding:34px 20px}
+footer a{color:#d8e2cf}
+@media(max-width:640px){.hero h1{font-size:30px}.nav a{margin-left:10px;font-size:13px}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="marque">STYLISTE <span>JADE</span></div><div class="ciseaux"><div class="lame a"></div><div class="lame b"></div></div><div class="peigne"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>On prépare votre moment beauté…</p><div class="barre"><i></i></div></div>
+<header><div class="nav"><div class="logo"><img src="photos/logo.jpg" alt="Styliste Jade"><div>STYLISTE <span>JADE</span></div></div><nav><a href="#services">Services</a><a href="#galerie">Galerie</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav></div></header>
+<div class="hero"><h1>Révéler ce qui était <span>déjà là</span></h1><p>Salon de coiffure et spa au 2442, chemin Sainte-Marie à Mascouche. Stylistes professionnelles, maître coloriste et visagiste, dans un endroit chaleureux.</p><a class="btn" href="#contact">Prendre rendez-vous — 514 265-4884</a></div>
+<section><div class="wrap"><h2>À propos</h2><p class="sous">« Les plus belles transformations ne changent pas l'apparence. Elles révèlent ce qui était déjà là. » Une équipe dynamique qui regroupe coiffure, barbière, esthétique et maquillage sous un même toit, au cœur de Mascouche.</p>
+<div class="grille">
+<div class="carte"><h3>Une équipe complète</h3><p>Stylistes professionnelles, maître coloriste, visagiste, barbière, esthéticienne professionnelle et maquilleuse professionnelle : tous vos services beauté au même endroit.</p></div>
+<div class="carte"><h3>Produits professionnels</h3><p>Le salon offre notamment la gamme Kevin Kyle, présentée en salon par son créateur, en plus des soins capillaires professionnels utilisés par l'équipe au quotidien.</p></div>
+<div class="carte"><h3>Note Google 4,9 sur 5</h3><p>Le salon affiche une note de 4,9 sur 5 basée sur 49 avis Google — un reflet du soin apporté à chaque cliente et chaque client, visite après visite.</p></div>
+</div></div></section>
+<section class="fond" id="services"><div class="wrap"><h2>Nos services</h2><p class="sous">De la coupe à la coloration, du soin capillaire à l'esthétique : décrivez-nous votre projet, on s'occupe du reste.</p>
+<div class="grille">
+<div class="carte"><h3>Coupe et mise en plis</h3><p>Coupes femmes, hommes et enfants, taillage, effilage, ondulation et mises en plis pour le quotidien comme pour les grandes occasions.</p></div>
+<div class="carte"><h3>Coloration et mèches</h3><p>Coloration complète, mèches, balayage et techniques de maître coloriste, avec une approche visagiste qui tient compte de votre visage et de votre teint.</p></div>
+<div class="carte"><h3>Botox capillaire et soins</h3><p>Botox capillaire, soins réparateurs et microneedling capillaire aux exosomes pour redonner force, brillance et douceur à vos cheveux.</p></div>
+<div class="carte"><h3>Barbière</h3><p>Notre barbière Kim Couillard reçoit les jeudis et vendredis — son horaire se remplit vite, réservez à l'avance par texto au 438 498-4285.</p></div>
+<div class="carte"><h3>Esthétique et spa</h3><p>Soins du visage, lash lift coréen et services d'esthétique professionnelle, pour un moment complet de détente au salon.</p></div>
+<div class="carte"><h3>Maquillage professionnel</h3><p>Maquillage pour événements, mariages et séances photo, réalisé par une maquilleuse professionnelle de l'équipe.</p></div>
+</div></div></section>
+<section><div class="wrap"><h2>Pourquoi Styliste Jade</h2><p class="sous">Un salon de quartier à Mascouche, une expertise de grande ville.</p>
+<div class="grille">
+<div class="carte"><h3>Approche visagiste</h3><p>Chaque coupe et chaque couleur sont pensées selon la forme de votre visage, votre type de cheveux et votre style de vie — jamais copiées-collées.</p></div>
+<div class="carte"><h3>Tout sous un même toit</h3><p>Coiffure, barbe, esthétique et maquillage : planifiez tout votre moment beauté en une seule visite, au 2442, chemin Sainte-Marie.</p></div>
+<div class="carte"><h3>Ambiance chaleureuse</h3><p>Une équipe dynamique et complice, dans un endroit où l'on prend le temps de vous écouter avant de commencer.</p></div>
+</div></div></section>
+<section class="fond" id="galerie"><div class="wrap"><h2>Galerie</h2><p class="sous">Réalisations et moments récents du salon, tirés de notre page Instagram @styliste_jade.</p>
+<div class="galerie"><img src="photos/photo3.jpg" alt="Réalisation coiffure 1"><img src="photos/photo4.jpg" alt="Réalisation coiffure 2"><img src="photos/photo5.jpg" alt="Réalisation coiffure 3"><img src="photos/photo6.jpg" alt="Réalisation coiffure 4"><img src="photos/photo7.jpg" alt="Réalisation coiffure 5"><img src="photos/photo8.jpg" alt="Réalisation coiffure 6"></div></div></section>
+<section><div class="wrap"><h2>Votre rendez-vous, étape par étape</h2><p class="sous">Simple, du premier appel à la sortie du salon.</p>
+<div class="etapes">
+<div class="etape"><b>1</b><h3>Contact</h3><p>Appelez au 514 265-4884 ou remplissez le formulaire ci-dessous avec le service souhaité.</p></div>
+<div class="etape"><b>2</b><h3>Consultation</h3><p>On discute de vos cheveux, de vos envies et de ce qui convient le mieux à votre visage.</p></div>
+<div class="etape"><b>3</b><h3>Réalisation</h3><p>Coupe, couleur ou soin : votre styliste réalise le service avec des produits professionnels.</p></div>
+<div class="etape"><b>4</b><h3>Conseils maison</h3><p>Vous repartez avec les conseils pour entretenir votre look entre deux visites.</p></div>
+</div></div></section>
+<section class="fond"><div class="wrap"><h2>Zones desservies</h2><p class="sous">Le salon accueille la clientèle de Mascouche, Terrebonne, Repentigny, Lachenaie, La Plaine, Saint-Lin-Laurentides, L'Assomption et des environs de Lanaudière.</p></div></section>
+<section class="faq" id="faq"><div class="wrap"><h2>Questions fréquentes</h2>
+<details><summary>Faut-il prendre rendez-vous?</summary><p>Oui, les rendez-vous sont recommandés, surtout pour la coloration et la barbière, dont les horaires se remplissent rapidement. Appelez au 514 265-4884.</p></details>
+<details><summary>Quels sont les horaires du salon?</summary><p>Lundi 9 h à 17 h, mardi et mercredi 9 h à 18 h, jeudi et vendredi 9 h à 20 h, samedi 9 h à 13 h. La barbière reçoit les jeudis et vendredis.</p></details>
+<details><summary>Offrez-vous la coloration et les mèches?</summary><p>Oui : coloration, mèches, balayage et techniques avancées, avec une maître coloriste et une approche visagiste.</p></details>
+<details><summary>Qu'est-ce que le botox capillaire?</summary><p>Un soin profond qui nourrit et lisse la fibre capillaire pour des cheveux plus doux, plus brillants et plus faciles à coiffer.</p></details>
+<details><summary>Y a-t-il des services d'esthétique sur place?</summary><p>Oui : soins du visage, lash lift coréen et maquillage professionnel sont offerts au même endroit que la coiffure.</p></details>
+<details><summary>Où êtes-vous situés?</summary><p>Au 2442, chemin Sainte-Marie, à Mascouche — facilement accessible depuis Terrebonne et Repentigny.</p></details>
+</div></section>
+<section class="fond" id="contact"><div class="wrap"><h2>Contact et rendez-vous</h2><p class="sous">2442, chemin Sainte-Marie, Mascouche QC — 514 265-4884. Lundi 9 h–17 h, mardi–mercredi 9 h–18 h, jeudi–vendredi 9 h–20 h, samedi 9 h–13 h.</p>
+<form onsubmit="return confirmer(event)"><input required placeholder="Votre nom"><input type="tel" required placeholder="Votre téléphone"><select><option>Coupe</option><option>Coloration / mèches</option><option>Botox capillaire / soin</option><option>Barbière</option><option>Esthétique / lash lift</option><option>Maquillage</option><option>Autre</option></select><textarea rows="4" placeholder="Décrivez ce que vous souhaitez"></textarea><button class="btn" type="submit">Envoyer ma demande</button><p id="msg" style="text-align:center;color:var(--sauge)"></p></form>
+</div></section>
+<footer><p>Styliste Jade coiffure et spa — 2442, chemin Sainte-Marie, Mascouche QC — <a href="tel:+15142654884">514 265-4884</a></p><p>Suivez-nous sur Instagram : @styliste_jade</p></footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide')},2100)});
+function confirmer(e){e.preventDefault();document.getElementById('msg').textContent='Merci! Votre demande est notée — pour confirmer rapidement, appelez le salon au 514 265-4884.';return false}
+</script>
+</body>
+</html>
