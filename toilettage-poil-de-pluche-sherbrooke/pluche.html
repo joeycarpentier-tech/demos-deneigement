@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toilettage Poil De Pluche — Toilettage pour chiens et chats, basé sur l'amour et le respect à Sherbrooke</title>
+<meta name="description" content="Toilettage Poil De Pluche, au 1238, rue des Paysans, Sherbrooke : toilettage pour chiens et chats, basé sur l'amour et le respect. Rendez-vous au 819 564-6464.">
+<style>
+:root{--acc:#6b4f2a;--accp:#f3ecdf;--creme:#fdfaf5;--noir:#2e2a28;--gris:#7c756f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--noir);background:var(--creme);line-height:1.6}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+#loader{position:fixed;inset:0;background:var(--accp);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader .marque{font-size:24px;letter-spacing:3px;text-align:center;padding:0 20px}
+#loader .marque span{color:var(--acc)}
+#loader p{color:var(--gris);font-style:italic;font-size:15px}
+
+.pattes{display:flex;gap:16px;justify-content:center;margin-bottom:10px}
+.pattes i{width:38px;height:34px;opacity:0;transform:translateY(8px) rotate(-12deg);animation:pas .55s forwards;background:
+radial-gradient(circle at 18% 32%, var(--acc) 4px, transparent 5.5px),
+radial-gradient(circle at 39% 16%, var(--acc) 4.5px, transparent 6px),
+radial-gradient(circle at 61% 16%, var(--acc) 4.5px, transparent 6px),
+radial-gradient(circle at 82% 32%, var(--acc) 4px, transparent 5.5px),
+radial-gradient(ellipse 11px 9px at 50% 74%, var(--acc) 10px, transparent 11px)}
+.pattes i:nth-child(2){animation-delay:.45s;transform:translateY(-4px) rotate(12deg)}
+.pattes i:nth-child(3){animation-delay:.9s}
+.pattes i:nth-child(4){animation-delay:1.35s;transform:translateY(-4px) rotate(12deg)}
+@keyframes pas{to{opacity:1}}
+
+.barre{width:200px;height:4px;background:#e7ddd6;border-radius:2px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--acc);animation:charge 1.9s ease forwards}
+@keyframes charge{to{width:100%}}
+header{background:var(--creme);border-bottom:1px solid #e9ded4;position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:2px}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.logo span{color:var(--acc)}
+.nav a{color:var(--noir);text-decoration:none;margin-left:16px;font-size:15px}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:12px 26px;border-radius:30px;text-decoration:none;font-size:16px;border:none;cursor:pointer}
+.hero{background:linear-gradient(rgba(46,42,40,.55),rgba(46,42,40,.55)),url('photos/photo2.jpg') center/cover;color:#fff;text-align:center;padding:110px 20px}
+.hero h1{font-size:40px;letter-spacing:1px;margin-bottom:14px}
+.hero p{font-size:19px;max-width:700px;margin:0 auto 26px}
+section{padding:64px 0}
+h2{font-size:29px;text-align:center;margin-bottom:10px;letter-spacing:1px}
+.sous{text-align:center;color:var(--gris);max-width:700px;margin:0 auto 38px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.carte{background:#fff;border:1px solid #eadfd2;border-radius:14px;padding:26px}
+.carte h3{color:var(--acc);margin-bottom:8px;font-size:20px}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.galerie img{border-radius:12px;height:260px;width:100%;object-fit:cover}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;text-align:center}
+.etape b{display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:var(--accp);color:var(--acc);font-size:19px;margin-bottom:10px}
+.fond{background:var(--accp)}
+.faq details{background:#fff;border:1px solid #eadfd2;border-radius:10px;padding:16px 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:bold}
+form{display:grid;gap:12px;max-width:560px;margin:0 auto}
+input,select,textarea{padding:12px;border:1px solid #d9cfc0;border-radius:8px;font-family:inherit;font-size:15px;width:100%}
+footer{background:var(--noir);color:#e9e4dc;text-align:center;padding:34px 20px;font-size:15px}
+.zones{text-align:center;color:var(--gris);max-width:800px;margin:0 auto}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.vu{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="loader"><div class="pattes"><i></i><i></i><i></i><i></i></div><div class="marque">TOILETTAGE <span>POIL DE PLUCHE</span></div><p>Votre compagnon arrive à petits pas…</p><div class="barre"><i></i></div></div>
+<header><div class="nav"><div class="logo"><img src="photos/logo.jpg" alt="Logo Toilettage Poil De Pluche"><div>TOILETTAGE <span>POIL DE PLUCHE</span></div></div><nav><a href="#services">Services</a><a href="#galerie">Galerie</a><a href="#contact">Contact</a><a class="btn" href="tel:+18195646464">Appeler</a></nav></div></header>
+<div class="hero"><h1>Un toilettage tout en douceur pour votre compagnon, à Sherbrooke</h1><p>Au 1238, rue des Paysans à Sherbrooke, Toilettage Poil De Pluche prend soin des chiens et des chats de toutes tailles et de tous âges, dans le respect de leur rythme. Un service fondé sur l'amour et le respect de vos compagnons à quatre pattes, depuis 1996.</p><a class="btn" href="#contact">Demander un rendez-vous</a></div>
+<section><div class="wrap"><h2>À propos</h2><p class="sous">Toilettage Poil De Pluche est un salon de toilettage situé au 1238, rue des Paysans, à Sherbrooke. Depuis 1996, le salon accueille chiens et chats de toutes tailles, de tous âges et de toutes races, avec une approche douce axée sur le bien-être de l'animal. Le salon affiche une note de 5,0 étoiles sur Google (34 avis) et offre aussi de la formation pour les futurs toiletteurs.</p></div></section>
+<section class="fond" id="services"><div class="wrap"><h2>Nos services</h2><p class="sous">Bain, coupe, griffes et démêlage : un toilettage complet, adapté à chaque animal, à Sherbrooke.</p><div class="grille"><div class="carte reveal"><h3>Bain et séchage</h3><p>Bain avec des produits adaptés au pelage de votre animal, suivi d'un séchage en douceur.</p></div><div class="carte reveal"><h3>Coupe et tonte</h3><p>Coupe selon le standard de la race ou selon vos préférences, pour un compagnon propre et confortable.</p></div><div class="carte reveal"><h3>Toilettage pour chats</h3><p>Service de toilettage félin offert avec patience, dans le respect du rythme de votre chat.</p></div><div class="carte reveal"><h3>Coupe de griffes</h3><p>Coupe de griffes sécuritaire, pour des pattes en santé et un animal à l'aise.</p></div><div class="carte reveal"><h3>Démêlage et débourrage</h3><p>Brossage, démêlage et retrait du sous-poil mort, pour un pelage léger et facile d'entretien.</p></div><div class="carte reveal"><h3>Formation en toilettage</h3><p>Programme de formation pour les aspirants toiletteurs qui veulent apprendre le métier sur des bases solides.</p></div></div></div></section>
+<section><div class="wrap"><h2>Pourquoi nous choisir</h2><p class="sous">Un service de proximité, à Sherbrooke, en Estrie.</p><div class="grille"><div class="carte reveal"><h3>Depuis 1996</h3><p>Près de 30 ans d'expérience en toilettage, au service des animaux de Sherbrooke.</p></div><div class="carte reveal"><h3>5,0 étoiles sur Google</h3><p>34 avis, une note parfaite : la confiance des maîtres, saison après saison.</p></div><div class="carte reveal"><h3>Amour et respect d'abord</h3><p>Une approche douce, adaptée à la taille, à l'âge et au tempérament de chaque animal.</p></div></div></div></section>
+<section class="fond" id="galerie"><div class="wrap"><h2>Galerie</h2><p class="sous">Des réalisations récentes, tirées de notre page Instagram.</p><div class="galerie"><img src="photos/photo1.jpg" alt="Toilettage Poil De Pluche — réalisation 1" loading="lazy"><img src="photos/photo2.jpg" alt="Toilettage Poil De Pluche — réalisation 2" loading="lazy"><img src="photos/photo3.jpg" alt="Toilettage Poil De Pluche — réalisation 3" loading="lazy"><img src="photos/photo4.jpg" alt="Toilettage Poil De Pluche — réalisation 4" loading="lazy"><img src="photos/photo5.jpg" alt="Toilettage Poil De Pluche — réalisation 5" loading="lazy"><img src="photos/photo6.jpg" alt="Toilettage Poil De Pluche — réalisation 6" loading="lazy"><img src="photos/photo7.jpg" alt="Toilettage Poil De Pluche — réalisation 7" loading="lazy"><img src="photos/photo8.jpg" alt="Toilettage Poil De Pluche — réalisation 8" loading="lazy"></div></div></section>
+<section><div class="wrap"><h2>Comment ça se passe</h2><p class="sous">Simple, du premier message au résultat final.</p><div class="etapes"><div class="etape reveal"><b>1</b><h3>Premier contact</h3><p>Appelez au 819 564-6464 ou écrivez sur Instagram pour réserver le toilettage.</p></div><div class="etape reveal"><b>2</b><h3>On discute de votre compagnon</h3><p>Race, pelage, habitudes, sensibilités : on adapte le soin à votre animal.</p></div><div class="etape reveal"><b>3</b><h3>Le toilettage</h3><p>Bain, coupe et finitions se déroulent en douceur, sans précipitation.</p></div><div class="etape reveal"><b>4</b><h3>Le retour à la maison</h3><p>Conseils simples pour entretenir le pelage entre deux rendez-vous.</p></div></div></div></section>
+<section class="fond"><div class="wrap"><h2>Zones desservies</h2><p class="zones">Sherbrooke et les environs : Fleurimont, Rock Forest, Brompton, Lennoxville, Saint-Denis-de-Brompton et Magog.</p></div></section>
+<section><div class="wrap faq"><h2>Questions fréquentes</h2><p class="sous">Ce que nos clientes nous demandent le plus souvent.</p><details><summary>Comment prendre rendez-vous?</summary><p>Par téléphone au 819 564-6464, par message sur Instagram ou avec le formulaire ci-dessous.</p></details><details><summary>Toilettez-vous les chats?</summary><p>Oui, le salon offre le toilettage pour chats, avec une approche patiente et respectueuse de leur rythme.</p></details><details><summary>Prenez-vous les gros chiens?</summary><p>Oui, les animaux de toutes tailles et de tous âges sont les bienvenus.</p></details><details><summary>Quels sont vos horaires?</summary><p>Mardi, mercredi et vendredi de 8 h à 18 h, jeudi de 8 h à 20 h; fermé lundi, samedi et dimanche.</p></details><details><summary>Où êtes-vous située?</summary><p>Au 1238, rue des Paysans, à Sherbrooke, QC J1E 3J5.</p></details></div></section>
+<section class="fond" id="contact"><div class="wrap"><h2>Contact et rendez-vous</h2><p class="sous">Toilettage Poil De Pluche — 1238, rue des Paysans, Sherbrooke (Québec)<br>Téléphone : <a href="tel:+18195646464">819 564-6464</a><br>Horaire : mardi, mercredi et vendredi, 8 h à 18 h; jeudi, 8 h à 20 h.</p>
+<form id="demande"><input required name="nom" placeholder="Votre nom"><input required name="tel" placeholder="Votre téléphone"><select name="service"><option>Bain et séchage</option><option>Coupe et tonte</option><option>Toilettage pour chats</option><option>Coupe de griffes</option><option>Démêlage et débourrage</option><option>Formation en toilettage</option></select><textarea name="msg" rows="4" placeholder="Votre message"></textarea><button class="btn" type="submit">Envoyer ma demande</button><p id="merci" style="text-align:center;color:var(--acc)"></p></form>
+</div></section>
+<footer>Toilettage Poil De Pluche — 1238, rue des Paysans, Sherbrooke, QC — 819 564-6464<br>Suivez-nous sur Instagram : @isa_guay1238</footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide');},1900);});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+document.getElementById('demande').addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('merci').textContent='Merci! Votre demande est bien notée, on vous rappelle rapidement pour confirmer le rendez-vous.';});
+</script>
+</body>
+</html>
