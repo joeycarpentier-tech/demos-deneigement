@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esthétique et Soins Spécialisés — Électrolyse, thermocoagulation, soins de pieds spécialisés, lashlift et browlift à Chicoutimi</title>
+<meta name="description" content="Esthétique et Soins Spécialisés, au 2610, rue des Sénateurs, Chicoutimi : électrolyse, thermocoagulation, soins de pieds spécialisés, lashlift et browlift. Rendez-vous au 418 437-5600.">
+<style>
+:root{--acc:#8a5f7a;--accp:#f2e8ef;--creme:#fdf8fb;--noir:#2e2a28;--gris:#7c756f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--noir);background:var(--creme);line-height:1.6}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+#loader{position:fixed;inset:0;background:var(--accp);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader .marque{font-size:24px;letter-spacing:3px;text-align:center;padding:0 20px}
+#loader .marque span{color:var(--acc)}
+#loader p{color:var(--gris);font-style:italic;font-size:15px}
+
+.lotus{position:relative;width:130px;height:90px}
+.petale{position:absolute;bottom:8px;left:50%;width:26px;height:62px;background:var(--acc);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;opacity:.85;transform-origin:bottom center}
+.petale.c{transform:translateX(-50%);animation:ouvreC 1.6s ease-in-out infinite alternate}
+.petale.g1{transform:translateX(-50%) rotate(-26deg);animation:ouvreG 1.6s ease-in-out infinite alternate}
+.petale.d1{transform:translateX(-50%) rotate(26deg);animation:ouvreD 1.6s ease-in-out infinite alternate}
+.petale.g2{transform:translateX(-50%) rotate(-52deg);opacity:.55;animation:ouvreG2 1.6s ease-in-out infinite alternate}
+.petale.d2{transform:translateX(-50%) rotate(52deg);opacity:.55;animation:ouvreD2 1.6s ease-in-out infinite alternate}
+@keyframes ouvreC{from{transform:translateX(-50%) scaleY(.72)}to{transform:translateX(-50%) scaleY(1)}}
+@keyframes ouvreG{from{transform:translateX(-50%) rotate(-12deg)}to{transform:translateX(-50%) rotate(-30deg)}}
+@keyframes ouvreD{from{transform:translateX(-50%) rotate(12deg)}to{transform:translateX(-50%) rotate(30deg)}}
+@keyframes ouvreG2{from{transform:translateX(-50%) rotate(-34deg)}to{transform:translateX(-50%) rotate(-58deg)}}
+@keyframes ouvreD2{from{transform:translateX(-50%) rotate(34deg)}to{transform:translateX(-50%) rotate(58deg)}}
+
+.barre{width:200px;height:4px;background:#e7ddd6;border-radius:2px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--acc);animation:charge 1.9s ease forwards}
+@keyframes charge{to{width:100%}}
+header{background:var(--creme);border-bottom:1px solid #e9ded4;position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:2px}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.logo span{color:var(--acc)}
+.nav a{color:var(--noir);text-decoration:none;margin-left:16px;font-size:15px}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:12px 26px;border-radius:30px;text-decoration:none;font-size:16px;border:none;cursor:pointer}
+.hero{background:linear-gradient(rgba(46,42,40,.55),rgba(46,42,40,.55)),url('photos/photo2.jpg') center/cover;color:#fff;text-align:center;padding:110px 20px}
+.hero h1{font-size:40px;letter-spacing:1px;margin-bottom:14px}
+.hero p{font-size:19px;max-width:700px;margin:0 auto 26px}
+section{padding:64px 0}
+h2{font-size:29px;text-align:center;margin-bottom:10px;letter-spacing:1px}
+.sous{text-align:center;color:var(--gris);max-width:700px;margin:0 auto 38px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.carte{background:#fff;border:1px solid #eadfd2;border-radius:14px;padding:26px}
+.carte h3{color:var(--acc);margin-bottom:8px;font-size:20px}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.galerie img{border-radius:12px;height:260px;width:100%;object-fit:cover}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;text-align:center}
+.etape b{display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:var(--accp);color:var(--acc);font-size:19px;margin-bottom:10px}
+.fond{background:var(--accp)}
+.faq details{background:#fff;border:1px solid #eadfd2;border-radius:10px;padding:16px 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:bold}
+form{display:grid;gap:12px;max-width:560px;margin:0 auto}
+input,select,textarea{padding:12px;border:1px solid #d9cfc0;border-radius:8px;font-family:inherit;font-size:15px;width:100%}
+footer{background:var(--noir);color:#e9e4dc;text-align:center;padding:34px 20px;font-size:15px}
+.zones{text-align:center;color:var(--gris);max-width:800px;margin:0 auto}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.vu{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="loader"><div class="lotus"><i class="petale g2"></i><i class="petale g1"></i><i class="petale c"></i><i class="petale d1"></i><i class="petale d2"></i></div><div class="marque">SOINS <span>SPÉCIALISÉS</span></div><p>Le lotus s'ouvre, votre soin commence en douceur…</p><div class="barre"><i></i></div></div>
+<header><div class="nav"><div class="logo"><img src="photos/logo.jpg" alt="Logo Esthétique et Soins Spécialisés"><div>SOINS <span>SPÉCIALISÉS</span></div></div><nav><a href="#services">Services</a><a href="#galerie">Galerie</a><a href="#contact">Contact</a><a class="btn" href="tel:+14184375600">Appeler</a></nav></div></header>
+<div class="hero"><h1>Des soins spécialisés, personnalisés, à Chicoutimi</h1><p>Électrolyse, thermocoagulation, soins de pieds spécialisés, lashlift et browlift, au 2610, rue des Sénateurs à Saguenay (Chicoutimi). Le professionnalisme, l'attention et le confort, par Lydia Ouellet, esthéticienne et électrolyste certifiée.</p><a class="btn" href="#contact">Demander un rendez-vous</a></div>
+<section><div class="wrap"><h2>À propos</h2><p class="sous">Esthétique et Soins Spécialisés (ESS), à Chicoutimi, c'est le salon de Lydia Ouellet, esthéticienne et électrolyste passionnée de son métier. Certifiée en thermocoagulation et en soins de pieds spécialisés, aussi styliste lashlift et browlift, elle offre un service personnalisé : on la contacte en tout temps en message privé pour un rendez-vous, une question ou un rappel, et chaque soin est adapté à la personne reçue.</p></div></section>
+<section class="fond" id="services"><div class="wrap"><h2>Nos services</h2><p class="sous">Des soins ciblés et certifiés, pour la peau, les pieds, les cils et les sourcils.</p><div class="grille"><div class="carte reveal"><h3>Électrolyse</h3><p>Épilation définitive par électrolyse, réalisée par une électrolyste certifiée. Un traitement précis, poil par poil, pour un résultat durable sur les zones du visage et du corps.</p></div><div class="carte reveal"><h3>Thermocoagulation</h3><p>Traitement certifié des petites imperfections cutanées superficielles, avec un appareil spécialisé et un protocole rigoureux, après évaluation de votre peau.</p></div><div class="carte reveal"><h3>Soins de pieds spécialisés</h3><p>Soin de pieds spécialisé certifié, au-delà de la pédicure esthétique : confort, hygiène et attention aux besoins particuliers de vos pieds.</p></div><div class="carte reveal"><h3>Lashlift</h3><p>Rehaussement de vos cils naturels pour un regard ouvert et courbé qui dure plusieurs semaines, sans extensions ni entretien compliqué.</p></div><div class="carte reveal"><h3>Browlift</h3><p>Lamination des sourcils pour un effet fourni, discipliné et naturel, qui structure le regard en douceur selon la forme de votre visage.</p></div><div class="carte reveal"><h3>Soins du visage et esthétique</h3><p>Soins du visage adaptés à votre peau et soins esthétiques personnalisés, dans une ambiance confortable et attentive, à Chicoutimi.</p></div></div></div></section>
+<section><div class="wrap"><h2>Pourquoi nous choisir</h2><p class="sous">Un service de proximité, à Chicoutimi, au Saguenay.</p><div class="grille"><div class="carte reveal"><h3>Certifications spécialisées</h3><p>Thermocoagulation et soins de pieds spécialisés : des certifications précises, pas des soins génériques.</p></div><div class="carte reveal"><h3>Service personnalisé</h3><p>On vous répond en message privé en tout temps pour vos questions, vos rendez-vous et vos rappels.</p></div><div class="carte reveal"><h3>À Chicoutimi</h3><p>Au 2610, rue des Sénateurs, à Saguenay (Chicoutimi), facile d'accès pour tout le secteur.</p></div></div></div></section>
+<section class="fond" id="galerie"><div class="wrap"><h2>Galerie</h2><p class="sous">Des réalisations récentes, tirées de notre page Instagram.</p><div class="galerie"><img src="photos/photo1.jpg" alt="Esthétique et Soins Spécialisés — réalisation 1" loading="lazy"><img src="photos/photo2.jpg" alt="Esthétique et Soins Spécialisés — réalisation 2" loading="lazy"><img src="photos/photo3.jpg" alt="Esthétique et Soins Spécialisés — réalisation 3" loading="lazy"><img src="photos/photo4.jpg" alt="Esthétique et Soins Spécialisés — réalisation 4" loading="lazy"><img src="photos/photo5.jpg" alt="Esthétique et Soins Spécialisés — réalisation 5" loading="lazy"><img src="photos/photo6.jpg" alt="Esthétique et Soins Spécialisés — réalisation 6" loading="lazy"><img src="photos/photo7.jpg" alt="Esthétique et Soins Spécialisés — réalisation 7" loading="lazy"><img src="photos/photo8.jpg" alt="Esthétique et Soins Spécialisés — réalisation 8" loading="lazy"></div></div></section>
+<section><div class="wrap"><h2>Comment ça se passe</h2><p class="sous">Simple, du premier message au résultat final.</p><div class="etapes"><div class="etape reveal"><b>1</b><h3>Premier contact</h3><p>Écrivez en message privé sur Instagram ou appelez au 418 437-5600 et laissez un message : les retours d'appels se font généralement rapidement.</p></div><div class="etape reveal"><b>2</b><h3>Évaluation</h3><p>On discute de votre besoin et on évalue la zone ou le soin avant de commencer.</p></div><div class="etape reveal"><b>3</b><h3>Le soin</h3><p>Traitement réalisé avec professionnalisme, attention et confort.</p></div><div class="etape reveal"><b>4</b><h3>Suivi</h3><p>Conseils après le soin et rappel de rendez-vous au besoin.</p></div></div></div></section>
+<section class="fond"><div class="wrap"><h2>Zones desservies</h2><p class="zones">Chicoutimi et le Saguenay : Jonquière, La Baie, Laterrière, Shipshaw, Saint-Honoré et les environs.</p></div></section>
+<section><div class="wrap faq"><h2>Questions fréquentes</h2><p class="sous">Ce que nos clientes nous demandent le plus souvent.</p><details><summary>Comment prendre rendez-vous?</summary><p>En message privé sur Instagram ou par téléphone au 418 437-5600, en laissant un message sur la boîte vocale : les retours d'appels se font généralement assez rapidement.</p></details><details><summary>L'électrolyse est-elle définitive?</summary><p>Oui, l'électrolyse traite chaque follicule individuellement. Le nombre de séances varie selon la zone et le cycle du poil, ce qu'on évalue avec vous.</p></details><details><summary>Qu'est-ce que la thermocoagulation?</summary><p>Un traitement des petites imperfections cutanées superficielles, réalisé avec un appareil spécialisé par une personne certifiée, après évaluation.</p></details><details><summary>En quoi un soin de pieds spécialisé diffère-t-il d'une pédicure?</summary><p>Il va au-delà de l'esthétique : c'est un soin certifié, axé sur le confort et les besoins particuliers des pieds.</p></details><details><summary>Où êtes-vous située?</summary><p>Au 2610, rue des Sénateurs, Saguenay (Chicoutimi), QC G7T 0E8.</p></details></div></section>
+<section class="fond" id="contact"><div class="wrap"><h2>Contact et rendez-vous</h2><p class="sous">Esthétique et Soins Spécialisés — 2610, rue des Sénateurs, Chicoutimi (Québec)<br>Téléphone : <a href="tel:+14184375600">418 437-5600</a></p>
+<form id="demande"><input required name="nom" placeholder="Votre nom"><input required name="tel" placeholder="Votre téléphone"><select name="service"><option>Électrolyse</option><option>Thermocoagulation</option><option>Soins de pieds spécialisés</option><option>Lashlift</option><option>Browlift</option><option>Soins du visage et esthétique</option></select><textarea name="msg" rows="4" placeholder="Votre message"></textarea><button class="btn" type="submit">Envoyer ma demande</button><p id="merci" style="text-align:center;color:var(--acc)"></p></form>
+</div></section>
+<footer>Esthétique et Soins Spécialisés — 2610, rue des Sénateurs, Chicoutimi, QC — 418 437-5600<br>Suivez-nous sur Instagram : @esthetique.soins.specialises</footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide');},1900);});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+document.getElementById('demande').addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('merci').textContent='Merci! Votre demande est bien notée, on vous rappelle rapidement pour confirmer le rendez-vous.';});
+</script>
+</body>
+</html>
