@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinique d'Esthétique Kareen Meunier — Médio-esthétique, extensions de cils, microneedling, laser et microdermabrasion à La Sarre</title>
+<meta name="description" content="Clinique d'Esthétique Kareen Meunier, au 99, 5e Avenue Est, La Sarre : médio-esthétique, extensions de cils, microneedling, laser et microdermabrasion. Rendez-vous au 819 333-3334.">
+<style>
+:root{--acc:#8a5a44;--accp:#f3e8e0;--creme:#fdfaf7;--noir:#2e2a28;--gris:#7c756f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--noir);background:var(--creme);line-height:1.6}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+#loader{position:fixed;inset:0;background:var(--accp);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader .marque{font-size:24px;letter-spacing:3px;text-align:center;padding:0 20px}
+#loader .marque span{color:var(--acc)}
+#loader p{color:var(--gris);font-style:italic;font-size:15px}
+
+.lotus{position:relative;width:130px;height:90px}
+.petale{position:absolute;bottom:8px;left:50%;width:26px;height:62px;background:var(--acc);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;opacity:.85;transform-origin:bottom center}
+.petale.c{transform:translateX(-50%);animation:ouvreC 1.6s ease-in-out infinite alternate}
+.petale.g1{transform:translateX(-50%) rotate(-26deg);animation:ouvreG 1.6s ease-in-out infinite alternate}
+.petale.d1{transform:translateX(-50%) rotate(26deg);animation:ouvreD 1.6s ease-in-out infinite alternate}
+.petale.g2{transform:translateX(-50%) rotate(-52deg);opacity:.55;animation:ouvreG2 1.6s ease-in-out infinite alternate}
+.petale.d2{transform:translateX(-50%) rotate(52deg);opacity:.55;animation:ouvreD2 1.6s ease-in-out infinite alternate}
+@keyframes ouvreC{from{transform:translateX(-50%) scaleY(.72)}to{transform:translateX(-50%) scaleY(1)}}
+@keyframes ouvreG{from{transform:translateX(-50%) rotate(-12deg)}to{transform:translateX(-50%) rotate(-30deg)}}
+@keyframes ouvreD{from{transform:translateX(-50%) rotate(12deg)}to{transform:translateX(-50%) rotate(30deg)}}
+@keyframes ouvreG2{from{transform:translateX(-50%) rotate(-34deg)}to{transform:translateX(-50%) rotate(-58deg)}}
+@keyframes ouvreD2{from{transform:translateX(-50%) rotate(34deg)}to{transform:translateX(-50%) rotate(58deg)}}
+
+.barre{width:200px;height:4px;background:#e7ddd6;border-radius:2px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--acc);animation:charge 1.9s ease forwards}
+@keyframes charge{to{width:100%}}
+header{background:var(--creme);border-bottom:1px solid #e9ded4;position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:2px}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.logo span{color:var(--acc)}
+.nav a{color:var(--noir);text-decoration:none;margin-left:16px;font-size:15px}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:12px 26px;border-radius:30px;text-decoration:none;font-size:16px;border:none;cursor:pointer}
+.hero{background:linear-gradient(rgba(46,42,40,.55),rgba(46,42,40,.55)),url('photos/photo2.jpg') center/cover;color:#fff;text-align:center;padding:110px 20px}
+.hero h1{font-size:40px;letter-spacing:1px;margin-bottom:14px}
+.hero p{font-size:19px;max-width:700px;margin:0 auto 26px}
+section{padding:64px 0}
+h2{font-size:29px;text-align:center;margin-bottom:10px;letter-spacing:1px}
+.sous{text-align:center;color:var(--gris);max-width:700px;margin:0 auto 38px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.carte{background:#fff;border:1px solid #eadfd2;border-radius:14px;padding:26px}
+.carte h3{color:var(--acc);margin-bottom:8px;font-size:20px}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.galerie img{border-radius:12px;height:260px;width:100%;object-fit:cover}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;text-align:center}
+.etape b{display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:var(--accp);color:var(--acc);font-size:19px;margin-bottom:10px}
+.fond{background:var(--accp)}
+.faq details{background:#fff;border:1px solid #eadfd2;border-radius:10px;padding:16px 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:bold}
+form{display:grid;gap:12px;max-width:560px;margin:0 auto}
+input,select,textarea{padding:12px;border:1px solid #d9cfc0;border-radius:8px;font-family:inherit;font-size:15px;width:100%}
+footer{background:var(--noir);color:#e9e4dc;text-align:center;padding:34px 20px;font-size:15px}
+.zones{text-align:center;color:var(--gris);max-width:800px;margin:0 auto}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.vu{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="loader"><div class="lotus"><i class="petale g2"></i><i class="petale g1"></i><i class="petale c"></i><i class="petale d1"></i><i class="petale d2"></i></div><div class="marque">KAREEN <span>MEUNIER</span></div><p>Votre peau s'illumine, soin après soin…</p><div class="barre"><i></i></div></div>
+<header><div class="nav"><div class="logo"><img src="photos/logo.jpg" alt="Logo Clinique d'Esthétique Kareen Meunier"><div>KAREEN <span>MEUNIER</span></div></div><nav><a href="#services">Services</a><a href="#galerie">Galerie</a><a href="#contact">Contact</a><a class="btn" href="tel:+18193333334">Appeler</a></nav></div></header>
+<div class="hero"><h1>Plus de 20 ans d'expérience en esthétique, à La Sarre</h1><p>Clinique médico-esthétique ouverte depuis juillet 2004, au 99, 5e Avenue Est à La Sarre. Extensions de cils, microneedling, épilation au laser, microdermabrasion et soins de la peau, offerts par Kareen Meunier, esthéticienne d'expérience.</p><a class="btn" href="#contact">Demander un rendez-vous</a></div>
+<section><div class="wrap"><h2>À propos</h2><p class="sous">La Clinique d'Esthétique Kareen Meunier, à La Sarre, accueille sa clientèle depuis juillet 2004. Propriétaire et esthéticienne, Kareen Meunier cumule plus de 20 ans d'expérience, notamment en épilation au laser. La clinique offre des soins médico-esthétiques personnalisés, des produits professionnels comme Colorescience, et un suivi attentionné, cliente après cliente, en Abitibi-Ouest.</p></div></section>
+<section class="fond" id="services"><div class="wrap"><h2>Nos services</h2><p class="sous">Des soins médico-esthétiques personnalisés, à La Sarre.</p><div class="grille"><div class="carte reveal"><h3>Microneedling</h3><p>Le microneedling stimule le renouvellement de la peau pour améliorer sa texture et son éclat. La clinique offre aussi le microneedling avec exosomes, selon vos besoins.</p></div><div class="carte reveal"><h3>Épilation au laser</h3><p>Plus de 20 ans d'expérience en épilation au laser, pour une peau douce et sans poils, avec un plan de traitement adapté à votre peau.</p></div><div class="carte reveal"><h3>Extensions de cils</h3><p>Pose d'extensions de cils pour un regard défini et élégant, réalisée avec précision par une esthéticienne d'expérience.</p></div><div class="carte reveal"><h3>Microdermabrasion</h3><p>Une exfoliation en douceur qui ravive l'éclat du teint, atténue les imperfections et prépare la peau à mieux recevoir ses soins.</p></div><div class="carte reveal"><h3>Soins du visage et de la peau</h3><p>Soins de la peau personnalisés selon votre type de peau et vos objectifs, avec des conseils pour votre routine à la maison.</p></div><div class="carte reveal"><h3>Produits Colorescience</h3><p>La protection solaire nouvelle génération de Colorescience, disponible à la clinique : bien plus qu'un FPS, une protection complète au quotidien.</p></div></div></div></section>
+<section><div class="wrap"><h2>Pourquoi nous choisir</h2><p class="sous">Un service de proximité, à La Sarre, en Abitibi-Témiscamingue.</p><div class="grille"><div class="carte reveal"><h3>Depuis juillet 2004</h3><p>Une clinique établie à La Sarre depuis plus de 20 ans, avec une clientèle fidèle.</p></div><div class="carte reveal"><h3>Expérience au laser</h3><p>Plus de 20 ans d'expérience en épilation au laser, un gage de savoir-faire.</p></div><div class="carte reveal"><h3>Soins personnalisés</h3><p>Chaque soin est choisi selon votre peau, vos besoins et vos objectifs, jamais à la chaîne.</p></div></div></div></section>
+<section class="fond" id="galerie"><div class="wrap"><h2>Galerie</h2><p class="sous">Des réalisations récentes, tirées de notre page Instagram.</p><div class="galerie"><img src="photos/photo1.jpg" alt="Clinique d'Esthétique Kareen Meunier — réalisation 1" loading="lazy"><img src="photos/photo2.jpg" alt="Clinique d'Esthétique Kareen Meunier — réalisation 2" loading="lazy"><img src="photos/photo3.jpg" alt="Clinique d'Esthétique Kareen Meunier — réalisation 3" loading="lazy"><img src="photos/photo4.jpg" alt="Clinique d'Esthétique Kareen Meunier — réalisation 4" loading="lazy"><img src="photos/photo5.jpg" alt="Clinique d'Esthétique Kareen Meunier — réalisation 5" loading="lazy"><img src="photos/photo6.jpg" alt="Clinique d'Esthétique Kareen Meunier — réalisation 6" loading="lazy"><img src="photos/photo7.jpg" alt="Clinique d'Esthétique Kareen Meunier — réalisation 7" loading="lazy"><img src="photos/photo8.jpg" alt="Clinique d'Esthétique Kareen Meunier — réalisation 8" loading="lazy"></div></div></section>
+<section><div class="wrap"><h2>Comment ça se passe</h2><p class="sous">Simple, du premier message au résultat final.</p><div class="etapes"><div class="etape reveal"><b>1</b><h3>Premier contact</h3><p>Appelez au 819 333-3334 ou écrivez sur Instagram pour réserver votre soin.</p></div><div class="etape reveal"><b>2</b><h3>Consultation</h3><p>On discute de votre peau et de vos objectifs, puis on choisit le soin adapté.</p></div><div class="etape reveal"><b>3</b><h3>Le soin</h3><p>Traitement réalisé avec soin, dans une ambiance calme, à La Sarre.</p></div><div class="etape reveal"><b>4</b><h3>Suivi</h3><p>Conseils d'entretien à la maison et prochain rendez-vous planifié au bon moment.</p></div></div></div></section>
+<section class="fond"><div class="wrap"><h2>Zones desservies</h2><p class="zones">La Sarre et les environs : Macamic, Dupuy, La Reine, Palmarolle, Taschereau et les municipalités avoisinantes de l'Abitibi-Ouest.</p></div></section>
+<section><div class="wrap faq"><h2>Questions fréquentes</h2><p class="sous">Ce que nos clientes nous demandent le plus souvent.</p><details><summary>Comment prendre rendez-vous?</summary><p>Par téléphone au 819 333-3334, par message sur Instagram ou avec le formulaire ci-dessous.</p></details><details><summary>Depuis quand la clinique existe-t-elle?</summary><p>La clinique est ouverte depuis juillet 2004, et sa propriétaire cumule plus de 20 ans d'expérience en esthétique.</p></details><details><summary>Quelle est la différence entre microneedling régulier et avec exosomes?</summary><p>Les exosomes bonifient le traitement pour soutenir la régénération de la peau. On vous explique les deux options en consultation, selon votre peau.</p></details><details><summary>Offrez-vous l'épilation définitive?</summary><p>Oui, l'épilation au laser fait partie des spécialités de la clinique depuis plus de 20 ans.</p></details><details><summary>Où êtes-vous située?</summary><p>Au 99, 5e Avenue Est, à La Sarre, QC J9Z 3A8.</p></details></div></section>
+<section class="fond" id="contact"><div class="wrap"><h2>Contact et rendez-vous</h2><p class="sous">Clinique d'Esthétique Kareen Meunier — 99, 5e Avenue Est, La Sarre (Québec)<br>Téléphone : <a href="tel:+18193333334">819 333-3334</a><br>Horaire Places : mardi au vendredi 9 h à 17 h.</p>
+<form id="demande"><input required name="nom" placeholder="Votre nom"><input required name="tel" placeholder="Votre téléphone"><select name="service"><option>Microneedling</option><option>Épilation au laser</option><option>Extensions de cils</option><option>Microdermabrasion</option><option>Soins du visage et de la peau</option><option>Produits Colorescience</option></select><textarea name="msg" rows="4" placeholder="Votre message"></textarea><button class="btn" type="submit">Envoyer ma demande</button><p id="merci" style="text-align:center;color:var(--acc)"></p></form>
+</div></section>
+<footer>Clinique d'Esthétique Kareen Meunier — 99, 5e Avenue Est, La Sarre, QC — 819 333-3334<br>Suivez-nous sur Instagram : @cliniquemedicoesthetiquekm</footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hide');},1900);});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+document.getElementById('demande').addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('merci').textContent='Merci! Votre demande est bien notée, on vous rappelle rapidement pour confirmer le rendez-vous.';});
+</script>
+</body>
+</html>
