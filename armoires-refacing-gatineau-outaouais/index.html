@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armoires et Refacing Gatineau Outaouais | AS Services 360</title>
+<meta name="description" content="Refacing d'armoires, portes et devantures de cuisine et de salle de bain à Gatineau et en Outaouais. AS Services 360, 1500, boulevard Saint-René Est, Gatineau.">
+<style>
+:root{--noir:#141414;--jaune:#f5b301;--jaune2:#ffcf3f;--creme:#faf7f1;--gris:#5b564d;--ligne:#e7dfd2;--marine:#1d2f4d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--noir);background:var(--creme);line-height:1.65}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:8px}
+p{color:#3d3a34}
+.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700;color:#9a7200;margin-bottom:10px}
+.btn{display:inline-block;background:var(--jaune);color:#141414;font-weight:700;padding:14px 26px;border-radius:8px;text-decoration:none;border:2px solid var(--jaune)}
+.btn:hover{background:var(--jaune2)}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff}
+/* Loader : portes d'armoires qui se posent une à une dans leur caisson */
+#loader{position:fixed;inset:0;background:#111;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .6s}
+#loader.done{opacity:0;pointer-events:none}
+.caisson{width:230px;height:170px;border:6px solid #2b2b2b;border-radius:6px;background:#1b1b1b;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.porte{position:absolute;width:104px;height:74px;background:linear-gradient(145deg,#f7f3ea,#e9e1d2);border:3px solid #cdbfa6;border-radius:4px;opacity:0;transform:translateY(-46px) rotate(-4deg)}
+.porte:after{content:"";position:absolute;inset:9px;border:2px solid #d8cbb2;border-radius:3px}
+.porte i{position:absolute;top:50%;width:22px;height:5px;background:#141414;border-radius:3px;transform:translateY(-50%)}
+.p1{left:5px;top:5px;animation:pose .55s .1s forwards}.p1 i{right:8px}
+.p2{right:5px;top:5px;animation:pose .55s .45s forwards}.p2 i{left:8px}
+.p3{left:5px;bottom:5px;animation:pose .55s .8s forwards}.p3 i{right:8px}
+.p4{right:5px;bottom:5px;animation:pose .55s 1.15s forwards}.p4 i{left:8px}
+@keyframes pose{to{opacity:1;transform:translateY(0) rotate(0)}}
+#loader .nom{color:#fff;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;text-align:center;padding:0 20px}
+#loader .nom b{color:var(--jaune)}
+header{position:sticky;top:0;background:#111;color:#fff;z-index:50;border-bottom:3px solid var(--jaune)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
+.logo{font-weight:800;line-height:1.2}.logo span{color:var(--jaune)}
+.logo small{display:block;font-weight:400;color:#cfc9bd;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+nav a{color:#fff;text-decoration:none;margin-left:20px;font-size:15px}
+nav a:hover{color:var(--jaune2)}
+.hero{background:linear-gradient(90deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.72) 52%,rgba(10,10,10,.25) 100%),url('browser-download-20270102T040610.162049841Z-6-122100066075577631.jpg') center/cover;color:#fff;padding:110px 0 96px}
+.hero h1{font-size:clamp(36px,6vw,62px);max-width:680px;margin-bottom:18px}
+.hero h1 em{color:var(--jaune);font-style:normal}
+.hero p{color:#f0ead d;color:#f0eadd;max-width:600px;font-size:18px;margin-bottom:28px}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+.bande{background:var(--jaune);color:#141414;padding:18px 0;font-weight:700}
+.bande .wrap{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:34px}
+.carte{background:#fff;border:1px solid var(--ligne);border-top:5px solid var(--jaune);border-radius:12px;padding:26px}
+.carte p{font-size:15px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.deux img{border-radius:14px;box-shadow:0 18px 44px rgba(20,20,20,.18);aspect-ratio:4/5;object-fit:cover;width:100%}
+.liste{list-style:none;margin-top:18px}
+.liste li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--ligne)}
+.liste li:before{content:"";position:absolute;left:2px;top:18px;width:14px;height:8px;border-left:3px solid var(--jaune);border-bottom:3px solid var(--jaune);transform:rotate(-45deg)}
+.sombre{background:#141414;color:#fff}.sombre p{color:#d9d2c4}.sombre .kicker{color:var(--jaune)}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:34px}
+.galerie figure{border-radius:12px;overflow:hidden;background:#222}
+.galerie img{width:100%;height:300px;object-fit:cover;transition:transform .4s}
+.galerie figure:hover img{transform:scale(1.04)}
+.galerie figcaption{padding:12px 16px;font-size:14px;color:#e8e1d2}
+.etapes{counter-reset:e}
+.etape{background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:26px;position:relative}
+.etape:before{counter-increment:e;content:counter(e);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--noir);color:var(--jaune);font-weight:800;margin-bottom:14px}
+.zones{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.zones span{background:#fff;border:1px solid var(--ligne);border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px}
+details{background:#fff;border:1px solid var(--ligne);border-radius:10px;padding:18px 22px;margin-top:12px}
+summary{font-weight:700;cursor:pointer}
+details p{margin-top:10px;font-size:15px}
+.contact{background:linear-gradient(135deg,#141414,#26221a);color:#fff}
+.contact p{color:#ddd5c5}
+.coord{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:34px}
+.coord div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:24px}
+.coord b{color:var(--jaune);display:block;margin-bottom:6px;text-transform:uppercase;font-size:12px;letter-spacing:.14em}
+.coord a{color:#fff;text-decoration:none;font-weight:700;word-break:break-word}
+footer{background:#0c0c0c;color:#b9b2a4;padding:30px 0;font-size:14px}
+.appel{position:fixed;right:18px;bottom:18px;z-index:60;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+@media(max-width:760px){section{padding:52px 0}.wrap{padding:0 20px}nav{display:none}.deux{grid-template-columns:1fr}.hero{padding:76px 0 66px}.galerie img{height:260px}}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <div class="caisson"><div class="porte p1"><i></i></div><div class="porte p2"><i></i></div><div class="porte p3"><i></i></div><div class="porte p4"><i></i></div></div>
+  <div class="nom">Armoires et Refacing <b>Gatineau Outaouais</b></div>
+</div>
+<header><div class="wrap nav">
+  <div class="logo">Armoires et Refacing <span>Gatineau Outaouais</span><small>AS Services 360</small></div>
+  <nav><a href="#apropos">À propos</a><a href="#services">Services</a><a href="#galerie">Réalisations</a><a href="#processus">Processus</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <p class="kicker">Refacing d'armoires à Gatineau</p>
+  <h1>Une cuisine qui a l'air neuve, <em>sans tout arracher.</em></h1>
+  <p>On remplace les portes, les devantures de tiroirs et les finitions de vos armoires existantes pour transformer votre cuisine ou votre salle de bain, ici même en Outaouais.</p>
+  <div class="actions"><a class="btn" href="tel:+18193601683">Appeler le (819) 360-1683</a><a class="btn ghost" href="#galerie">Voir nos réalisations</a></div>
+</div></section>
+<div class="bande"><div class="wrap"><span>Cuisines</span><span>Salles de bain</span><span>Portes et devantures</span><span>Finitions sur mesure</span><span>Gatineau et Outaouais</span></div></div>
+<section id="apropos"><div class="wrap deux">
+  <div><p class="kicker">À propos</p><h2>Le refacing, fait par du monde d'ici</h2>
+  <p>Armoires et Refacing Gatineau Outaouais, c'est l'équipe d'AS Services 360, basée au 1500, boulevard Saint-René Est à Gatineau. Notre spécialité : redonner vie aux armoires que vous avez déjà, plutôt que de tout démolir et recommencer à zéro.</p>
+  <p style="margin-top:14px">Quand les caissons sont encore solides, changer les portes, les devantures et les moulures suffit souvent pour obtenir un résultat qui change complètement la pièce. C'est le principe du refacing, et c'est ce qu'on fait, projet après projet, dans les maisons de l'Outaouais.</p>
+  <ul class="liste"><li>Entreprise locale de Gatineau, facile à rejoindre</li><li>Travail soigné, du premier appel à la dernière poignée</li><li>Photos de vrais projets, pas des images de catalogue</li><li>Conseils honnêtes sur ce qui vaut la peine d'être gardé</li></ul></div>
+  <img src="browser-download-20270102T040302.314332011Z-0-122104199481577631.jpg" alt="Armoire encastrée bleu marine avec portes shaker réalisée par l'équipe">
+</div></section>
+<section id="services" style="background:#fff"><div class="wrap">
+  <p class="kicker">Nos services</p><h2>Ce qu'on peut faire pour votre cuisine</h2>
+  <p style="max-width:720px">Chaque projet commence par un regard honnête sur vos armoires actuelles. Voici les services qu'on offre le plus souvent aux propriétaires de Gatineau et des environs.</p>
+  <div class="grille">
+    <div class="carte"><h3>Refacing complet de cuisine</h3><p>Remplacement de toutes les portes et devantures de tiroirs, nouvelles moulures et finition assortie sur les caissons visibles. Votre cuisine change de visage sans chantier de démolition.</p></div>
+    <div class="carte"><h3>Portes et devantures neuves</h3><p>Styles shaker, plat ou classique, dans la couleur de votre choix : blanc cassé, bleu marine, tons de bois et bien d'autres. On vous aide à choisir ce qui s'agence à votre pièce.</p></div>
+    <div class="carte"><h3>Armoires de salle de bain</h3><p>Vanités et armoires de rangement refaites avec le même soin que la cuisine, comme notre projet bleu marine avec colonne encastrée et moulures couronnées.</p></div>
+    <div class="carte"><h3>Ajout d'armoires et de rangement</h3><p>Colonne garde-manger, armoires au-dessus du réfrigérateur, rangement supplémentaire : on complète ce qui manque pour que tout ait sa place.</p></div>
+    <div class="carte"><h3>Poignées et quincaillerie</h3><p>Nouvelles poignées, charnières et coulisses de tiroirs pour que tout ouvre et ferme en douceur, en plus d'avoir l'air neuf.</p></div>
+    <div class="carte"><h3>Finitions et moulures</h3><p>Moulures couronnées, panneaux de côté et retouches de finition qui donnent l'impression d'armoires faites sur mesure, du plancher au plafond.</p></div>
+  </div>
+</div></section>
+<section class="sombre"><div class="wrap">
+  <p class="kicker">Pourquoi le refacing</p><h2>Les avantages, concrètement</h2>
+  <div class="grille">
+    <div class="carte" style="background:#1e1e1e;border-color:#333"><h3 style="color:#fff">Moins de démolition</h3><p>On garde les caissons en bon état. Moins de poussière, moins de débris, et une cuisine qui reste utilisable plus longtemps pendant les travaux.</p></div>
+    <div class="carte" style="background:#1e1e1e;border-color:#333"><h3 style="color:#fff">Un vrai changement de look</h3><p>Les portes et les couleurs font presque tout le visuel d'une cuisine. Les changer, c'est transformer la pièce au complet.</p></div>
+    <div class="carte" style="background:#1e1e1e;border-color:#333"><h3 style="color:#fff">Bon pour l'environnement</h3><p>Réutiliser des caissons solides, c'est moins de matériaux qui partent au dépotoir et moins de neuf à fabriquer.</p></div>
+    <div class="carte" style="background:#1e1e1e;border-color:#333"><h3 style="color:#fff">Adapté à votre maison</h3><p>On travaille avec votre disposition actuelle, vos électroménagers et votre style, au lieu de vous imposer un plan tout fait.</p></div>
+  </div>
+</div></section>
+<section id="galerie"><div class="wrap">
+  <p class="kicker">Réalisations</p><h2>Des projets récents en Outaouais</h2>
+  <p style="max-width:720px">Voici de vraies photos tirées de nos chantiers : cuisines blanches lumineuses, îlot en bois, vanité bleu marine et transformations avant-après.</p>
+  <div class="galerie">
+    <figure><img src="browser-download-20270102T040610.162049841Z-6-122100066075577631.jpg" alt="Cuisine blanche avec comptoir en granit et portes vitrées"><figcaption>Cuisine blanche, comptoir de granit et portes vitrées</figcaption></figure>
+    <figure><img src="browser-download-20270102T040338.394076407Z-1-122104199343577631.jpg" alt="Vanité de salle de bain bleu marine en cours d'installation"><figcaption>Vanité bleu marine et colonne encastrée</figcaption></figure>
+    <figure><img src="browser-download-20270102T040408.462880890Z-2-935474116_122102677755577631_1079950463164118570_n.jpg" alt="Cuisine avec îlot en bois et armoires blanches"><figcaption>Îlot en bois et armoires blanches</figcaption></figure>
+    <figure><img src="browser-download-20270102T040503.834594444Z-4-933529350_122100086403577631_3240292715357040414_n.jpg" alt="Cuisine refaite en blanc cassé avec dosseret en pierre"><figcaption>Blanc cassé et dosseret en pierre</figcaption></figure>
+    <figure><img src="browser-download-20270102T040531.469526747Z-5-933676663_122100086187577631_561211125604458148_n.jpg" alt="Armoires de cuisine en bois avant transformation"><figcaption>Le point de départ : armoires en bois d'origine</figcaption></figure>
+    <figure><img src="browser-download-20270102T040433.740986752Z-3-935607375_122102677749577631_1003101901661608601_n.jpg" alt="Vue d'ensemble d'une cuisine rénovée le soir"><figcaption>Vue d'ensemble, le soir venu</figcaption></figure>
+    <figure><img src="browser-download-20270102T040302.314332011Z-0-122104199481577631.jpg" alt="Colonne d'armoires bleu marine avec moulure couronnée"><figcaption>Colonne sur mesure, moulure couronnée</figcaption></figure>
+    <figure><img src="browser-download-20270102T040746.495879665Z-7-935958902_122102677683577631_7102627451471397758_n.jpg" alt="Comptoir et armoires blanches avec plante sur le comptoir"><figcaption>Détails soignés, jusqu'au comptoir</figcaption></figure>
+  </div>
+</div></section>
+<section id="processus" style="background:#fff"><div class="wrap">
+  <p class="kicker">Processus</p><h2>Comment ça se passe, étape par étape</h2>
+  <div class="grille etapes">
+    <div class="etape"><h3>Premier appel</h3><p>Appelez-nous au (819) 360-1683 ou écrivez-nous. Parlez-nous de votre cuisine, de ce que vous aimez et de ce que vous voulez changer.</p></div>
+    <div class="etape"><h3>Visite et mesures</h3><p>On se déplace pour voir vos armoires, vérifier l'état des caissons et prendre les mesures exactes de chaque porte et tiroir.</p></div>
+    <div class="etape"><h3>Choix des styles et couleurs</h3><p>On choisit ensemble le style de porte, la couleur et les poignées qui s'agencent à votre maison et à votre goût.</p></div>
+    <div class="etape"><h3>Préparation</h3><p>Les portes et devantures sont préparées aux bonnes dimensions pendant que vous continuez d'utiliser votre cuisine.</p></div>
+    <div class="etape"><h3>Installation</h3><p>On installe les nouvelles portes, devantures, moulures et quincaillerie, en protégeant vos planchers et comptoirs.</p></div>
+    <div class="etape"><h3>Finitions et vérification</h3><p>Alignements, ajustements et retouches finales. On fait le tour avec vous pour s'assurer que tout est à votre goût.</p></div>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <p class="kicker">Zones desservies</p><h2>On se déplace partout en Outaouais</h2>
+  <p>Basés à Gatineau, on réalise des projets dans toute la région. Si votre ville n'est pas dans la liste, appelez-nous quand même : on trouvera une façon de s'arranger.</p>
+  <div class="zones"><span>Gatineau</span><span>Hull</span><span>Aylmer</span><span>Buckingham</span><span>Masson-Angers</span><span>Cantley</span><span>Chelsea</span><span>Val-des-Monts</span><span>Thurso</span><span>Papineauville</span><span>Val-des-Bois</span><span>Notre-Dame-du-Laus</span><span>Wakefield</span><span>Maniwaki</span></div>
+</div></section>
+<section id="faq" style="background:#fff"><div class="wrap">
+  <p class="kicker">Questions fréquentes</p><h2>Ce que les clients nous demandent</h2>
+  <details><summary>C'est quoi, exactement, le refacing ?</summary><p>C'est le remplacement des portes, des devantures de tiroirs et des finitions visibles de vos armoires existantes, en conservant les caissons quand ils sont encore solides. Le résultat visuel est celui d'une cuisine neuve, sans tout démolir.</p></details>
+  <details><summary>Est-ce que mes caissons sont assez bons pour un refacing ?</summary><p>Dans la plupart des cas, oui. Lors de la visite, on vérifie la solidité des caissons et on vous dit honnêtement si le refacing est la bonne option pour vous.</p></details>
+  <details><summary>Puis-je changer de couleur complètement ?</summary><p>Oui. Passer du bois naturel au blanc cassé, au bleu marine ou à une autre couleur, c'est exactement le genre de transformation qu'on fait, comme on le voit dans nos photos de projets.</p></details>
+  <details><summary>Est-ce que vous faites aussi les salles de bain ?</summary><p>Oui, vanités et armoires de rangement de salle de bain font partie de nos projets réguliers, y compris les colonnes encastrées avec moulures.</p></details>
+  <details><summary>Comment je commence ?</summary><p>Un appel au (819) 360-1683 ou un courriel à as.services360@gmail.com. Décrivez-nous votre projet et on planifiera la suite ensemble.</p></details>
+</div></section>
+<section id="contact" class="contact"><div class="wrap">
+  <p class="kicker">Contact</p><h2>Parlons de votre cuisine</h2>
+  <p style="max-width:680px">Un projet de refacing en tête, ou simplement des questions ? Appelez-nous ou écrivez-nous, ça nous fera plaisir de vous répondre.</p>
+  <div class="coord">
+    <div><b>Téléphone</b><a href="tel:+18193601683">(819) 360-1683</a></div>
+    <div><b>Courriel</b><a href="mailto:as.services360@gmail.com">as.services360@gmail.com</a></div>
+    <div><b>Adresse</b>1500, boulevard Saint-René Est<br>Gatineau (Québec)</div>
+    <div><b>Entreprise</b>Armoires et Refacing Gatineau Outaouais<br>AS Services 360</div>
+  </div>
+  <p style="margin-top:34px"><a class="btn" href="tel:+18193601683">Appeler maintenant</a></p>
+</div></section>
+</main>
+<footer><div class="wrap">Armoires et Refacing Gatineau Outaouais — AS Services 360, Gatineau, Québec. Refacing d'armoires de cuisine et de salle de bain en Outaouais.</div></footer>
+<a class="btn appel" href="tel:+18193601683">(819) 360-1683</a>
+<script>
+window.addEventListener('load',function(){
+  setTimeout(function(){
+    var l=document.getElementById('loader');
+    if(l){l.classList.add('done');setTimeout(function(){l.remove();},700);}
+  },1750);
+});
+</script>
+</body>
+</html>
