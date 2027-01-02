@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platinum Plomberie — Plombier à Shawinigan et Trois-Rivières</title>
+<meta name="description" content="Platinum Plomberie à Shawinigan : urgence plomberie, débouchage, inspection par caméra, chauffe-eau, excavation et salle de montre en Mauricie.">
+<style>
+:root{--noir:#14161a;--rouge:#d9232e;--gris:#f3f4f6;--texte:#272a2f}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--texte);line-height:1.65;background:#fff}
+#loader{position:fixed;inset:0;background:var(--noir);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .6s}
+#loader.done{opacity:0;pointer-events:none}
+.pipe{width:min(430px,86vw)}
+.water{stroke:#38bdf8;stroke-width:7;fill:none;stroke-linecap:round;stroke-dasharray:520;stroke-dashoffset:520;animation:flow 1.9s ease forwards}
+@keyframes flow{to{stroke-dashoffset:0}}
+.drop{fill:#38bdf8;opacity:0;animation:drop 1.9s ease forwards}
+@keyframes drop{0%{opacity:0;transform:translateY(-14px)}35%{opacity:1}100%{opacity:0;transform:translateY(46px)}}
+.loadname{color:#fff;letter-spacing:4px;font-weight:900;text-transform:uppercase}.loadname span{color:var(--rouge)}
+.bar{width:min(320px,76vw);height:5px;background:#333;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--rouge);animation:load 1.9s ease forwards}
+@keyframes load{to{width:100%}}
+header{position:sticky;top:0;background:rgba(20,22,26,.97);color:#fff;z-index:50}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;gap:16px}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px}.logo span{color:var(--rouge)}.logo small{display:block;font-size:10px;letter-spacing:4px;color:#bbb;font-weight:400}
+nav a{color:#eee;text-decoration:none;margin-left:24px;font-size:14px;text-transform:uppercase;letter-spacing:1px}nav a:hover{color:var(--rouge)}
+.tel{background:var(--rouge);color:#fff!important;padding:10px 16px;border-radius:4px;font-weight:700}
+.hero{min-height:88vh;display:flex;align-items:center;color:#fff;background:linear-gradient(112deg,#101216 52%,#5c0d13)}
+.wrap{max-width:1180px;margin:auto;padding:0 24px;width:100%}
+.eyebrow{color:#ff8b94;letter-spacing:4px;text-transform:uppercase;font-size:13px;font-weight:700}
+h1{font-size:clamp(42px,7vw,82px);line-height:1.02;text-transform:uppercase;margin:16px 0}h1 span{color:var(--rouge)}
+.hero p{max-width:640px;font-size:19px;color:#e9e9e9}
+.btns{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--rouge);color:#fff;text-decoration:none;padding:15px 26px;border-radius:4px;font-weight:700;text-transform:uppercase;letter-spacing:1px;border:2px solid var(--rouge)}
+.btn.ghost{background:transparent;border-color:#fff}
+section{padding:92px 0}.alt{background:var(--gris)}.dark{background:var(--noir);color:#eee}
+h2{font-size:clamp(30px,4.5vw,48px);line-height:1.12;text-transform:uppercase;margin:10px 0 18px}h2 span{color:var(--rouge)}
+.lead{max-width:780px;font-size:18px;color:#555}.dark .lead{color:#c9c9c9}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:44px}
+.card{background:#fff;border-top:4px solid var(--rouge);padding:30px;box-shadow:0 8px 28px rgba(0,0,0,.08)}
+.dark .card{background:#1e2127;color:#ddd}.card h3{font-size:21px;margin-bottom:10px;text-transform:uppercase}
+.num{font-size:42px;font-weight:900;color:var(--rouge);line-height:1}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.split iframe{width:100%;height:540px;border:0;border-radius:6px;background:#fff}
+.check{list-style:none;margin-top:22px}.check li{padding:9px 0 9px 30px;position:relative;border-bottom:1px solid #ddd}
+.check li:before{content:'';position:absolute;left:0;top:17px;width:14px;height:4px;background:var(--rouge)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:42px}
+.gal iframe{width:100%;height:560px;border:0;background:#fff;border-radius:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;margin-top:44px}
+.step{padding:28px;background:#fff;border:1px solid #e2e2e2}
+.zones{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}.zones span{background:var(--noir);color:#fff;padding:10px 18px;border-radius:30px}
+details{background:#fff;border:1px solid #e0e0e0;margin-top:14px;padding:20px 24px}summary{font-weight:700;cursor:pointer;font-size:17px}details p{margin-top:10px;color:#555}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+label{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:1px}
+input,select,textarea{width:100%;padding:14px;margin-top:6px;border:1px solid #bbb;border-radius:4px;font:inherit;background:#fff}
+.full{grid-column:1/-1}button.btn{cursor:pointer;font:inherit}
+#msg{display:none;background:#e9f7ee;border:1px solid #7bc48d;padding:16px;margin-top:18px;border-radius:4px}
+footer{background:#0b0c0f;color:#aaa;padding:48px 0}footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}footer a{color:#fff}
+.reveal{opacity:0;transform:translateY(26px);transition:all .7s ease}.reveal.on{opacity:1;transform:none}
+@media(max-width:820px){nav a:not(.tel){display:none}.split{grid-template-columns:1fr}form{grid-template-columns:1fr}section{padding:64px 0}.wrap{padding:0 20px}.nav{padding:14px 20px}.hero{min-height:78vh}}
+</style></head><body>
+<div id="loader" aria-hidden="true"><svg class="pipe" viewBox="0 0 430 170"><path d="M40 35 H250 Q285 35 285 70 V95" fill="none" stroke="#4b5563" stroke-width="22" stroke-linecap="round"/><path d="M40 35 H250 Q285 35 285 70 V95" fill="none" stroke="#9ca3af" stroke-width="8" stroke-linecap="round"/><path class="water" d="M285 100 V150"/><circle class="drop" cx="285" cy="108" r="8"/><circle class="drop" cx="262" cy="112" r="5"/><circle class="drop" cx="308" cy="112" r="5"/></svg><div class="loadname">Platinum <span>Plomberie</span></div><div class="bar"><i></i></div></div>
+<header><div class="nav"><div class="logo">PLATINUM <span>PLOMBERIE</span><small>SHAWINIGAN · MAURICIE</small></div><nav><a href="#apropos">À propos</a><a href="#services">Services</a><a href="#galerie">Réalisations</a><a href="#processus">Processus</a><a href="#faq">FAQ</a><a class="tel" href="tel:+18195380034">819-538-0034</a></nav></div></header>
+<main><div class="hero"><div class="wrap"><div class="eyebrow">Urgence 24/7 · Shawinigan et Trois-Rivières</div><h1>Un problème de plomberie?<br><span>On s'en occupe.</span></h1><p>Platinum Plomberie dessert Shawinigan, Trois-Rivières et la Mauricie : urgences, débouchage, inspection par caméra, chauffe-eau, excavation et salle de montre. Un seul appel, une équipe d'ici.</p><div class="btns"><a class="btn" href="#soumission">Demander une soumission</a><a class="btn ghost" href="tel:+18195380034">Appeler maintenant</a></div></div></div>
+<section id="apropos"><div class="wrap split reveal"><div><div class="eyebrow">À propos</div><h2>Une équipe locale, <span>depuis 2017</span></h2><p class="lead">Installée au 211, avenue Saint-Georges à Shawinigan, Platinum Plomberie accompagne les propriétaires, commerces et entrepreneurs de la Mauricie pour tous leurs travaux de plomberie, du petit robinet qui goutte à l'excavation complète.</p><ul class="check"><li>Service d'urgence jour et nuit, 7 jours sur 7</li><li>Salle de montre et fourniture de plomberie de A à Z</li><li>Inspection par caméra pour diagnostiquer avant de creuser</li><li>Entreprise détentrice d'une licence RBQ (5739-6574-01)</li><li>Service en français, par des gens de la région</li></ul></div><iframe src="https://www.instagram.com/p/Dg0Ws-8DDw6/embed" loading="lazy" title="Platinum Plomberie sur Instagram"></iframe></div></section>
+<section id="services" class="alt"><div class="wrap reveal"><div class="eyebrow">Nos services</div><h2>Ce qu'on fait <span>pour vous</span></h2><p class="lead">Résidentiel, commercial ou chantier : voici les services offerts par notre équipe à Shawinigan, Trois-Rivières et partout en Mauricie.</p><div class="grid">
+<article class="card"><h3>Urgence plomberie 24/7</h3><p>Fuite importante, refoulement ou tuyau éclaté : on répond jour et nuit pour limiter les dégâts et remettre vos installations en fonction.</p></article>
+<article class="card"><h3>Débouchage d'égout</h3><p>Éviers, toilettes, drains et conduites principales bouchés : équipement adapté pour dégager le passage et retrouver un écoulement normal.</p></article>
+<article class="card"><h3>Inspection par caméra</h3><p>On voit l'intérieur de vos conduites sans tout ouvrir : racines, fissures, affaissements et blocages sont localisés précisément avant les travaux.</p></article>
+<article class="card"><h3>Chauffe-eau</h3><p>Remplacement, installation et entretien de chauffe-eau, avec conseils sur le modèle adapté à la taille de votre maisonnée.</p></article>
+<article class="card"><h3>Dégel de tuyaux</h3><p>Tuyaux gelés par le froid mauricien : dégel sécuritaire et vérification des conduites pour éviter les éclatements et les dégâts d'eau.</p></article>
+<article class="card"><h3>Excavation</h3><p>Travaux d'excavation liés à vos conduites d'eau et d'égout, coordonnés avec nos services de plomberie pour un chantier clé en main.</p></article>
+<article class="card"><h3>Rénovation et installation</h3><p>Salles de bain, cuisines et sous-sols : installation d'appareils, robinetterie et tuyauterie neuve, en rénovation comme en construction.</p></article>
+<article class="card"><h3>Salle de montre</h3><p>Passez voir nos produits et fournitures de plomberie de A à Z à Shawinigan, avec des conseils d'installation par notre équipe.</p></article>
+</div></div></section>
+<section class="dark"><div class="wrap reveal"><div class="eyebrow">Pourquoi Platinum</div><h2>Les avantages <span>d'une équipe d'ici</span></h2><div class="grid">
+<article class="card"><div class="num">01</div><h3>Disponible en urgence</h3><p>Les dégâts d'eau n'attendent pas les heures de bureau. Notre service 24/7 répond quand ça presse vraiment.</p></article>
+<article class="card"><div class="num">02</div><h3>Diagnostic avant travaux</h3><p>L'inspection par caméra évite de creuser au hasard : on cible le problème, puis on répare ce qu'il faut, seulement ce qu'il faut.</p></article>
+<article class="card"><div class="num">03</div><h3>Tout sous un même toit</h3><p>Plomberie, excavation et salle de montre : moins d'intervenants à coordonner, un chantier plus simple pour vous.</p></article>
+<article class="card"><div class="num">04</div><h3>Bien implanté en Mauricie</h3><p>Shawinigan, Trois-Rivières et les environs : on connaît le parc immobilier de la région et ses particularités.</p></article>
+</div></div></section>
+<section id="galerie"><div class="wrap reveal"><div class="eyebrow">Réalisations</div><h2>Notre travail <span>en images</span></h2><p class="lead">Un aperçu de nos interventions et de notre équipe, tiré de notre page Instagram. Suivez-nous pour voir les chantiers récents en Mauricie.</p><div class="gal"><iframe src="https://www.instagram.com/p/Dg0Ws-8DDw6/embed" loading="lazy" title="Réalisation Platinum Plomberie"></iframe><iframe src="https://www.instagram.com/p/Dgzx99FkVc2/embed" loading="lazy" title="Réalisation Platinum Plomberie"></iframe></div></div></section>
+<section id="processus" class="alt"><div class="wrap reveal"><div class="eyebrow">Processus</div><h2>Comment ça se passe, <span>étape par étape</span></h2><div class="steps">
+<div class="step"><div class="num">1</div><h3>Appel ou demande</h3><p>Décrivez le problème par téléphone ou avec le formulaire. En urgence, appelez directement au 819-538-0034.</p></div>
+<div class="step"><div class="num">2</div><h3>Diagnostic</h3><p>On se déplace, on inspecte — par caméra au besoin — et on vous explique la cause du problème en termes clairs.</p></div>
+<div class="step"><div class="num">3</div><h3>Soumission</h3><p>Vous recevez une estimation des travaux proposés avant qu'on commence. Aucune surprise sans votre accord.</p></div>
+<div class="step"><div class="num">4</div><h3>Travaux</h3><p>Réparation, remplacement ou excavation, réalisés proprement en protégeant vos planchers et vos installations.</p></div>
+<div class="step"><div class="num">5</div><h3>Vérification</h3><p>On teste l'installation avec vous, on nettoie les lieux et on vous explique l'entretien à prévoir.</p></div>
+</div></div></section>
+<section><div class="wrap reveal"><div class="eyebrow">Zones desservies</div><h2>Shawinigan, Trois-Rivières <span>et la Mauricie</span></h2><p class="lead">Notre équipe se déplace dans toute la région pour les urgences comme pour les projets planifiés.</p><div class="zones"><span>Shawinigan</span><span>Trois-Rivières</span><span>Grand-Mère</span><span>Saint-Boniface</span><span>Saint-Étienne-des-Grès</span><span>Notre-Dame-du-Mont-Carmel</span><span>Saint-Tite</span><span>Louiseville</span><span>Yamachiche</span><span>Bécancour</span></div></div></section>
+<section id="faq" class="alt"><div class="wrap reveal"><div class="eyebrow">Questions fréquentes</div><h2>Avant de nous <span>appeler</span></h2>
+<details><summary>Offrez-vous vraiment le service d'urgence 24/7?</summary><p>Oui, pour les situations qui ne peuvent pas attendre : fuite majeure, refoulement d'égout, tuyau éclaté. Appelez au 819-538-0034 en tout temps.</p></details>
+<details><summary>Comment savoir si ma conduite d'égout est endommagée?</summary><p>Refoulements répétés, odeurs persistantes et drains lents sont des signes. L'inspection par caméra permet de confirmer l'état de la conduite sans excavation inutile.</p></details>
+<details><summary>Que faire en attendant le plombier en cas de fuite?</summary><p>Fermez la valve d'entrée d'eau principale si vous la connaissez, coupez l'alimentation du chauffe-eau au besoin et épongez l'eau pour limiter les dégâts.</p></details>
+<details><summary>Puis-je acheter mes appareils chez vous?</summary><p>Oui, notre salle de montre à Shawinigan offre la fourniture de plomberie de A à Z, et notre équipe peut installer ce que vous y choisissez.</p></details>
+<details><summary>Vous déplacez-vous à Trois-Rivières?</summary><p>Oui, nous desservons Shawinigan et Trois-Rivières, ainsi que les municipalités de la Mauricie environnantes.</p></details>
+</div></section>
+<section id="soumission"><div class="wrap reveal"><div class="eyebrow">Contact</div><h2>Demande de <span>soumission</span></h2><p class="lead">Décrivez votre projet ou votre problème et on vous revient. Urgence? Appelez au <a href="tel:+18195380034">819-538-0034</a>. Vous pouvez aussi nous écrire à <a href="mailto:info@platinumplomberie.com">info@platinumplomberie.com</a> ou passer au 211, avenue Saint-Georges, Shawinigan.</p>
+<form id="form"><div><label for="nom">Votre nom</label><input id="nom" required placeholder="Nom complet"></div><div><label for="tel">Téléphone</label><input id="tel" type="tel" required placeholder="819-000-0000"></div><div><label for="ville">Ville</label><input id="ville" placeholder="Shawinigan, Trois-Rivières..."></div><div><label for="type">Type de travaux</label><select id="type"><option>Urgence plomberie</option><option>Débouchage</option><option>Inspection par caméra</option><option>Chauffe-eau</option><option>Excavation</option><option>Rénovation / installation</option><option>Autre demande</option></select></div><div class="full"><label for="details">Description</label><textarea id="details" rows="5" required placeholder="Décrivez le problème ou le projet : depuis quand, quelle pièce, ce que vous avez déjà essayé..."></textarea></div><div class="full"><button class="btn" type="submit">Envoyer ma demande</button></div></form><div id="msg">Merci! Votre demande est prête à être envoyée. Si votre logiciel de courriel ne s'est pas ouvert, écrivez-nous à info@platinumplomberie.com ou appelez au 819-538-0034.</div></div></section>
+</main><footer><div class="wrap"><div><strong style="color:#fff">PLATINUM PLOMBERIE</strong><br>211, avenue Saint-Georges<br>Shawinigan (Québec)</div><div>Téléphone : <a href="tel:+18195380034">819-538-0034</a><br>Courriel : <a href="mailto:info@platinumplomberie.com">info@platinumplomberie.com</a><br>Instagram : <a href="https://www.instagram.com/platinumplomberie/">@platinumplomberie</a></div><div>Urgence 24/7 · RBQ 5739-6574-01</div></div></footer>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('done');},2000);});
+setTimeout(function(){document.getElementById('loader').classList.add('done');},3600);
+var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+document.getElementById('form').addEventListener('submit',function(ev){ev.preventDefault();var nom=document.getElementById('nom').value;var tel=document.getElementById('tel').value;var ville=document.getElementById('ville').value;var type=document.getElementById('type').value;var det=document.getElementById('details').value;var sujet=encodeURIComponent('Demande de soumission — '+type);var corps=encodeURIComponent('Nom : '+nom+'\nTéléphone : '+tel+'\nVille : '+ville+'\nType de travaux : '+type+'\n\n'+det);window.location.href='mailto:info@platinumplomberie.com?subject='+sujet+'&body='+corps;document.getElementById('msg').style.display='block';});
+</script></body></html>
